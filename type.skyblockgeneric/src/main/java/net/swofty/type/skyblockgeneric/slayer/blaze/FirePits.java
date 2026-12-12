@@ -127,7 +127,7 @@ public final class FirePits {
         for (int dy = 1; dy >= -4; dy--) {
             Point candidate = new Vec(at.blockX(), at.blockY() + dy - 1, at.blockZ());
             Block block = instance.getBlock(candidate);
-            if (block.isSolid() && !block.compare(Block.ORANGE_TERRACOTTA)
+            if (block.solid() && !block.compare(Block.ORANGE_TERRACOTTA)
                 && instance.getBlock(candidate.add(0, 1, 0)).air()) {
                 return candidate;
             }

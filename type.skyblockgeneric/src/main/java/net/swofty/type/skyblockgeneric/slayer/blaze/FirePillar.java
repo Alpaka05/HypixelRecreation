@@ -68,7 +68,7 @@ public final class FirePillar {
             Pos at = near.add(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
             for (int dy = 2; dy >= -4; dy--) {
                 Point base = new Vec(at.blockX(), at.blockY() + dy, at.blockZ());
-                if (instance.isChunkLoaded(base) && instance.getBlock(base.sub(0, 1, 0)).isSolid()
+                if (instance.isChunkLoaded(base) && instance.getBlock(base.sub(0, 1, 0)).solid()
                     && clear(instance, base)) {
                     return new FirePillar(instance, base, onExplode);
                 }

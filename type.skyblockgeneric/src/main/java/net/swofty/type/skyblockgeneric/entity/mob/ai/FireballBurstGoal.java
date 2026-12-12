@@ -130,7 +130,7 @@ public class FireballBurstGoal extends GoalSelector {
                 return;
             }
             Pos next = getPosition().add(perTick);
-            if (!instance.isChunkLoaded(next) || instance.getBlock(next).isSolid()) {
+            if (!instance.isChunkLoaded(next) || instance.getBlock(next).solid()) {
                 remove();
                 return;
             }

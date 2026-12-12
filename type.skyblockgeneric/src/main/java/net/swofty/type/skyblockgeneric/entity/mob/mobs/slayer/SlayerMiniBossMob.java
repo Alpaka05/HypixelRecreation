@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer;
 
+import net.kyori.adventure.key.Key;
 import java.util.List;
 import java.util.UUID;
 import lombok.NonNull;
@@ -14,6 +15,7 @@ import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
@@ -97,10 +99,10 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
     @Override
     public @Nullable SkyBlockLootTable getLootTable() {
         int ashes = live().derelictAshe;
-        return new SkyBlockLootTable() {
+        return new SkyBlockLootTable(Key.key("skyblock", "slayer_miniboss/" + getClass().getSimpleName().toLowerCase())) {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
-                return List.of(new LootRecord(ItemType.DERELICT_ASHE, ashes, 100));
+                return List.of(new LootRecord(ItemType.DERELICT_ASHE, ashes, 100, BestiaryDropRarity.COMMON));
             }
 
             @Override

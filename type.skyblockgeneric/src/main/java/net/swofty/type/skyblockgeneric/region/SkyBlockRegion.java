@@ -110,7 +110,7 @@ public class SkyBlockRegion {
             for (Pos at = randomPosition; at.blockY() > minY; at = at.sub(0, 1, 0)) {
                 if (instance.getBlock(at).air()
                     && instance.getBlock(at.add(0, 1, 0)).air()
-                    && instance.getBlock(at.sub(0, 1, 0)).isSolid()) {
+                    && instance.getBlock(at.sub(0, 1, 0)).solid()) {
                     return new Pos(at.blockX() + 0.5, at.blockY(), at.blockZ() + 0.5);
                 }
             }

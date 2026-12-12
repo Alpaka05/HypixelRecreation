@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle;
 
+import net.kyori.adventure.key.Key;
 import java.util.List;
 import lombok.NonNull;
 import net.minestom.server.entity.EntityType;
@@ -10,6 +11,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import org.jetbrains.annotations.NotNull;
@@ -48,12 +50,12 @@ public class MobSmolderingBlaze extends CrimsonBlazeMob {
 
     @Override
     public @Nullable SkyBlockLootTable getLootTable() {
-        return new SkyBlockLootTable() {
+        return new SkyBlockLootTable(Key.key("skyblock", "mob/smoldering_blaze")) {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
                 return List.of(
-                        new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(8, 8), 100),
-                        new LootRecord(ItemType.ENCHANTED_BLAZE_POWDER, makeAmountBetween(1, 1), 5)
+                        new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(8, 8), 100, BestiaryDropRarity.COMMON),
+                        new LootRecord(ItemType.ENCHANTED_BLAZE_POWDER, makeAmountBetween(1, 1), 5, BestiaryDropRarity.UNCOMMON)
                 );
             }
 

@@ -80,7 +80,7 @@ public final class BlockDrops {
             ItemStack tool = e.getPlayer().getItemInMainHand();
             Tool component = tool.get(DataComponents.TOOL);
             boolean correct = !e.getBlock().requiresTool()
-                    || (component != null && component.isCorrectForDrops(e.getBlock().registryKey()));
+                    || (component != null && component.isCorrectForDrops(e.getBlock().registryKey(), Block.staticRegistry()));
             DropContext ctx = new DropContext(e.getPlayer(), e.getBlock(), tool,
                     Enchants.level(tool, FORTUNE), Enchants.level(tool, SILK_TOUCH) > 0, correct);
 
