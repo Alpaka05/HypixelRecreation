@@ -106,29 +106,84 @@ func WaitHealthy(ctx context.Context, name string, timeout time.Duration) error 
 	ticker := time.NewTicker(2 * time.Second)
 	defer ticker.Stop()
 
+	last := "not created"
 	for {
 		inspect, err := cli.ContainerInspect(deadline, name, client.ContainerInspectOptions{})
 		container := inspect.Container
 		if err == nil && container.State != nil {
+			last = string(container.State.Status)
 			if container.State.Health != nil {
-				switch container.State.Health.Status {
-				case "healthy":
+				last = string(container.State.Health.Status)
+				if container.State.Health.Status == "healthy" {
 					return nil
-				case "unhealthy":
-					return fmt.Errorf("%s is unhealthy", name)
 				}
 			}
-			if container.State.Status == "exited" {
-				return fmt.Errorf("%s exited", name)
+			if container.State.Status == "exited" || container.State.Status == "dead" {
+				return fmt.Errorf("%s stopped with exit code %d", name, container.State.ExitCode)
+			}
+			if inspect.Container.RestartCount >= 2 {
+				return fmt.Errorf("%s keeps crashing (restarted %d times)", name, inspect.Container.RestartCount)
 			}
 		}
 
 		select {
 		case <-deadline.Done():
-			return fmt.Errorf("%s did not become healthy within %s", name, timeout)
+			return fmt.Errorf("%s was still %s after %s", name, last, timeout)
 		case <-ticker.C:
 		}
 	}
+}
+
+func DiagnoseContainer(ctx context.Context, name string) (string, []string) {
+	cli, err := DockerClient()
+	if err != nil {
+		return err.Error(), nil
+	}
+	defer cli.Close()
+
+	inspect, err := cli.ContainerInspect(ctx, name, client.ContainerInspectOptions{})
+	if err != nil {
+		return err.Error(), nil
+	}
+	state := inspect.Container.State
+	if state == nil {
+		return "no state reported", nil
+	}
+	exitCode := state.ExitCode
+
+	parts := []string{
+		fmt.Sprintf("status %s", state.Status),
+		fmt.Sprintf("exit code %d", exitCode),
+		fmt.Sprintf("restarts %d", inspect.Container.RestartCount),
+	}
+	if state.OOMKilled {
+		parts = append(parts, "killed for running out of memory")
+	}
+	if state.Error != "" {
+		parts = append(parts, "error: "+state.Error)
+	}
+	if state.Health != nil && len(state.Health.Log) > 0 {
+		check := state.Health.Log[len(state.Health.Log)-1]
+		parts = append(parts, fmt.Sprintf("last health check exit %d: %s", check.ExitCode, strings.TrimSpace(check.Output)))
+	}
+	return strings.Join(parts, ", "), exitHints(name, exitCode, state.OOMKilled)
+}
+
+func exitHints(container string, exitCode int, oomKilled bool) []string {
+	mongo := container == "hypixel_mongo"
+	switch {
+	case oomKilled:
+		return []string{"Docker ran out of memory. Give Docker more memory (Docker Desktop: Settings > Resources, WSL: memory= in .wslconfig) or select fewer servers."}
+	case exitCode == 137:
+		return []string{"The process received SIGKILL. Check OOMKilled and Docker/host logs; exit 137 alone does not establish memory exhaustion."}
+	case mongo && exitCode == 132:
+		return []string{"MongoDB received an illegal instruction. Check the Docker CPU: AVX is required on amd64, ARMv8.2-A or later on arm64. On a VM, verify CPU passthrough."}
+	case mongo && exitCode == 139:
+		return []string{"MongoDB received a segmentation fault. Read the MongoDB log and check the Docker daemon kernel against MongoDB production notes before restarting."}
+	case mongo && exitCode == 62:
+		return []string{"MongoDB reported incompatible data files. Preserve and back up the volume, read the log for the required version/FCV, and follow the supported MongoDB upgrade path. Do not delete or downgrade the database."}
+	}
+	return nil
 }
 
 const (
