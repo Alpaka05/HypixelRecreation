@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentProjectileProtection;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.damage.EntityDamage;
 import net.minestom.server.event.entity.EntityAttackEvent;
@@ -35,6 +37,12 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         }
     }
 
+    private static double projectileProtection(SkyBlockPlayer player) {
+        return player.getStatistics().getAllOfEnchants(EnchantmentType.PROJECTILE_PROTECTION, false).entrySet().stream()
+                .mapToDouble(entry -> entry.getKey() * entry.getValue() * EnchantmentProjectileProtection.DEFENSE_PER_LEVEL)
+                .sum();
+    }
+
     public static void damagePlayer(SkyBlockMob mob, SkyBlockPlayer player, boolean melee) {
         if (mob.getLastAttack() + mob.damageCooldown() > System.currentTimeMillis()) return;
         mob.setLastAttack(System.currentTimeMillis());
@@ -47,6 +55,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
 
         double baseDefense = playerStatistics.getOverall(ItemStatistic.DEFENSE);
         double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob);
+        if (!melee) resistance += projectileProtection(player);
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));
         PlayerDamagedByMobValueUpdateEvent valueEvent = new PlayerDamagedByMobValueUpdateEvent(

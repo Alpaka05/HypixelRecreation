@@ -56,10 +56,9 @@ public class EnchantmentFirstStrike implements Ench, EnchFromTable, EventBasedEn
             mob = skyBlockMob;
         } else return ItemStatistics.empty();
 
-        if (mob.isHasBeenDamaged()) return ItemStatistics.empty();
+        if (mob.getHitsBy(causer.getUuid()) > 0) return ItemStatistics.empty();
 
-        mob.setHasBeenDamaged(true);
-        return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, MULTIPLIERS[level - 1]).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, MULTIPLIERS[level - 1]).build();
     }
 
     @Override

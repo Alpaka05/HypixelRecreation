@@ -1049,7 +1049,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     @Override
     public void kill() {
-        setHealth(getMaxHealth());
+        setHealth(Math.max(1, getMaxHealth()));
         net.swofty.type.skyblockgeneric.slayer.SlayerService.handlePlayerDeath(this);
         sendTo(HypixelConst.getTypeLoader().getType());
 
@@ -1088,6 +1088,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return (float) event.getValue();
     }
 
+    public double reduceTrueDamage(double damage) {
+        double trueDefense = Math.max(0, getStatistics().allStatistics().getOverall(ItemStatistic.TRUE_DEFENSE));
+        return damage * 100 / (100 + trueDefense);
+    }
+
     @Override
     public float getHealth() {
         return this.health;
@@ -1096,7 +1101,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Override
     public void setHealth(float health) {
         if ((System.currentTimeMillis() - joined) < 3000) return;
-        if (health < 0) {
+        if (health <= 0) {
             kill();
             return;
         }

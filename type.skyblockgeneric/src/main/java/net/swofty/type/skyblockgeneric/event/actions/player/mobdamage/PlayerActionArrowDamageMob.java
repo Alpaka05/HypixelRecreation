@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
+import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
+import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -45,12 +47,15 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         // Add the arrow's statistics to the player's statistics
         playerStats = ItemStatistics.add(playerStats, arrowItem.getAttributeHandler().getStatistics());
 
-        Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, entityStats);
+        Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, entityStats, collidedWith);
         double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), collidedWith, true);
         boolean critical = hit.getValue();
 
-        float damageAmount = (float) damage;
+        PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(shooter, (float) damage, collidedWith);
+        SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
+        float damageAmount = ((Number) valueEvent.getValue()).floatValue();
         if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical)) return;
+        collidedWith.recordHit(shooter.getUuid());
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY);
         AttackService.scheduleExtraHits(shooter, collidedWith, damageAmount, critical, ferocity);

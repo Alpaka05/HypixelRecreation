@@ -238,7 +238,7 @@ final class InfernoDemonlordAbility extends SlayerAbilitySupport {
         if (damage <= 0 || player.isRemoved() || player.isDead()) {
             return;
         }
-        float left = (float) (player.getHealth() - damage);
+        float left = (float) (player.getHealth() - player.reduceTrueDamage(damage));
         if (left <= 0) {
             player.kill();
             return;

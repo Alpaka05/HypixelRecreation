@@ -51,6 +51,11 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         else return;
         LivingEntity targetLivingEntity = (LivingEntity) targetEntity;
 
+        if (COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
+                return;
+        COOLDOWN.put(player.getUuid(), System.currentTimeMillis() +
+                MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
+
         ItemStatistics entityStats = mob.getStatistics();
         Map.Entry<Double, Boolean> hit = player.getStatistics().runPrimaryDamageFormula(entityStats, player, targetLivingEntity);
 
@@ -61,14 +66,9 @@ public class PlayerActionDamageMob implements HypixelEventClass {
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
 
-        if (COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
-                return;
-        COOLDOWN.put(player.getUuid(), System.currentTimeMillis() +
-                MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
-
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();
         if (!AttackService.applyHit(player, mob, damageAmount, critical)) return;
-
+        mob.recordHit(player.getUuid());
 
         double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY);
         if (player.getPosition().distance(mob.getPosition()) <= AttackService.MAX_MELEE_FEROCITY_DISTANCE)

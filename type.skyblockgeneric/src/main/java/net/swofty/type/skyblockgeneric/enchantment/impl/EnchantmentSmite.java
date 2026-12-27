@@ -59,7 +59,7 @@ public class EnchantmentSmite implements Ench, EnchFromTable, EventBasedEnchant 
             if (skyBlockMob.getMobTypes().contains(MobType.WITHER) ||
                     skyBlockMob.getMobTypes().contains(MobType.SKELETAL) ||
                     skyBlockMob.getMobTypes().contains(MobType.UNDEAD)) {
-                return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, MULTIPLIERS[level - 1]).build();
+                return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, MULTIPLIERS[level - 1]).build();
             }
         }
 

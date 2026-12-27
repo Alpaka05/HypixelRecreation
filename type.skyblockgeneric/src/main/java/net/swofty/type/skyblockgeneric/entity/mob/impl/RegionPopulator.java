@@ -28,9 +28,6 @@ public interface RegionPopulator {
 
         if (randomPosition == null) return;
 
-        if (!HypixelConst.getInstanceContainer().isChunkLoaded(randomPosition))
-            HypixelConst.getInstanceContainer().loadChunk(randomPosition).join();
-
         SkyBlockMob mob = registry.asMob();
         mob.setInstance(HypixelConst.getInstanceContainer(), randomPosition);
     }

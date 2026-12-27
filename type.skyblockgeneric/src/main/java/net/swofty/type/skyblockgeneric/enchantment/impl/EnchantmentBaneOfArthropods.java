@@ -51,7 +51,7 @@ public class EnchantmentBaneOfArthropods implements Ench, EnchFromTable, EventBa
     @Override
     public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
         if (receiver instanceof SkyBlockMob skyBlockMob && skyBlockMob.getMobTypes().contains(MobType.ARTHROPOD)) {
-            return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, DAMAGE_MULTIPLIERS[level - 1]).build();
+            return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, DAMAGE_MULTIPLIERS[level - 1]).build();
         }
 
         return ItemStatistics.empty();

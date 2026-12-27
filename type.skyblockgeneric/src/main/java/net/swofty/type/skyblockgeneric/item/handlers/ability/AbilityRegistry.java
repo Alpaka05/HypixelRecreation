@@ -33,7 +33,8 @@ public class AbilityRegistry {
                 (player, _, _, _) -> {
                     for (Entity entity : player.getInstance().getNearbyEntities(player.getPosition(), 6)) {
                         if (!(entity instanceof SkyBlockMob mob)) continue;
-                        mob.damage(new Damage(DamageType.MAGIC, player, player, player.getPosition(), 12000));
+                        mob.damage(new Damage(DamageType.MAGIC, player, player, player.getPosition(),
+                                (float) player.getStatistics().runAbilityDamageFormula(12000, 0.1, mob)));
                         mob.setVelocity(mob.getPosition().sub(player.getPosition()).asVec().normalize().mul(14).withY(7));
                     }
                     return true;
