@@ -1,0 +1,165 @@
+items:
+  - id: SMALL_ENCHANTED_CHEST
+    material: chest
+    name: "Small Storage"
+    rarity: COMMON
+    lore:
+      - Place this chest next to a minion
+      - and the minion will store items
+      - inside once its storage is full!
+      - ""
+      - "Storage space: <b>3 <7>items"
+    components:
+      - id: PLACE_EVENT
+        handler_id: minion_storage
+      - id: SELLABLE
+        value: 65.0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: OAK_LOG
+                amount: 8
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SMALL_ENCHANTED_CHEST
+              amount: 1
+  - id: MEDIUM_ENCHANTED_CHEST
+    material: chest
+    name: "Medium Storage"
+    rarity: UNCOMMON
+    lore:
+      - Place this chest next to a minion
+      - and the minion will store items
+      - inside once its storage is full!
+      - ""
+      - "Storage space: <b>9 <7>items"
+    components:
+      - id: PLACE_EVENT
+        handler_id: minion_storage
+      - id: SELLABLE
+        value: 1200.0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_OAK_LOG
+                amount: 1
+              B:
+                type: SMALL_ENCHANTED_CHEST
+                amount: 1
+            result:
+              type: MEDIUM_ENCHANTED_CHEST
+              amount: 1
+  - id: LARGE_ENCHANTED_CHEST
+    material: chest
+    name: "Large Storage"
+    rarity: RARE
+    lore:
+      - Place this chest next to a minion
+      - and the minion will store items
+      - inside once its storage is full!
+      - ""
+      - "Storage space: <b>15 <7>items"
+    components:
+      - id: PLACE_EVENT
+        handler_id: minion_storage
+      - id: SELLABLE
+        value: 40000.0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_OAK_LOG
+                amount: 32
+              B:
+                type: MEDIUM_ENCHANTED_CHEST
+                amount: 1
+            result:
+              type: LARGE_ENCHANTED_CHEST
+              amount: 1
+  - id: XLARGE_ENCHANTED_CHEST
+    material: chest
+    name: "X-Large Storage"
+    rarity: EPIC
+    lore:
+      - Place this chest next to a minion
+      - and the minion will store items
+      - inside once its storage is full!
+      - ""
+      - "Storage space: <b>21 <7>items"
+    components:
+      - id: PLACE_EVENT
+        handler_id: minion_storage
+      - id: SELLABLE
+        value: 40000.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - AB
+            ingredients:
+              A:
+                type: LARGE_ENCHANTED_CHEST
+                amount: 1
+              B:
+                type: MINION_STORAGE_EXPANDER
+                amount: 1
+            result:
+              type: XLARGE_ENCHANTED_CHEST
+              amount: 1
+  - id: XXLARGE_ENCHANTED_CHEST
+    material: chest
+    name: "XX-Large Storage"
+    rarity: SPECIAL
+    lore:
+      - Place this chest next to a minion
+      - and the minion will store items
+      - inside once its storage is full!
+      - ""
+      - "Storage space: <b>27 <7>items"
+    components:
+      - id: PLACE_EVENT
+        handler_id: minion_storage
+      - id: SELLABLE
+        value: 40000.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - AB
+            ingredients:
+              A:
+                type: XLARGE_ENCHANTED_CHEST
+                amount: 1
+              B:
+                type: MINION_STORAGE_EXPANDER
+                amount: 1
+            result:
+              type: XXLARGE_ENCHANTED_CHEST
+              amount: 1

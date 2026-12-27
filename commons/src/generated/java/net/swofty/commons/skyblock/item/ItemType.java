@@ -924,6 +924,8 @@ public enum ItemType {
 
   CHUM_SINKER(Material.PLAYER_HEAD, Rarity.RARE),
 
+  CLAY(Material.CLAY, Rarity.COMMON),
+
   CLAY_BALL(Material.CLAY_BALL, Rarity.COMMON),
 
   CLAY_MINION(Material.PLAYER_HEAD, Rarity.COMMON),
@@ -2810,6 +2812,8 @@ public enum ItemType {
 
   LARGE_ENCHANTED_AGRONOMY_SACK(Material.PLAYER_HEAD, Rarity.EPIC),
 
+  LARGE_ENCHANTED_CHEST(Material.CHEST, Rarity.RARE),
+
   LARGE_ENCHANTED_COMBAT_SACK(Material.PLAYER_HEAD, Rarity.EPIC),
 
   LARGE_ENCHANTED_FISHING_SACK(Material.PLAYER_HEAD, Rarity.EPIC),
@@ -3085,6 +3089,8 @@ public enum ItemType {
   MEDIUM_BACKPACK(Material.PLAYER_HEAD, Rarity.RARE),
 
   MEDIUM_COMBAT_SACK(Material.PLAYER_HEAD, Rarity.RARE),
+
+  MEDIUM_ENCHANTED_CHEST(Material.CHEST, Rarity.UNCOMMON),
 
   MEDIUM_FISHING_SACK(Material.PLAYER_HEAD, Rarity.RARE),
 
@@ -4688,6 +4694,8 @@ public enum ItemType {
 
   SMALL_COMBAT_SACK(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
+  SMALL_ENCHANTED_CHEST(Material.CHEST, Rarity.COMMON),
+
   SMALL_FISHING_SACK(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
   SMALL_FISH_BOWL(Material.PLAYER_HEAD, Rarity.COMMON),
@@ -5623,6 +5631,10 @@ public enum ItemType {
   WYLD_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.UNCOMMON),
 
   WYLD_SWORD(Material.WOODEN_SWORD, Rarity.UNCOMMON),
+
+  XLARGE_ENCHANTED_CHEST(Material.CHEST, Rarity.EPIC),
+
+  XXLARGE_ENCHANTED_CHEST(Material.CHEST, Rarity.SPECIAL),
 
   YELLOW_BANNER(Material.YELLOW_BANNER, Rarity.COMMON),
 

@@ -5,6 +5,14 @@ items:
     components:
       - id: SELLABLE
         value: 3.0
+  - id: CLAY
+    material: clay
+    name: "Clay"
+    rarity: COMMON
+    components:
+      - id: PLACEABLE
+      - id: SELLABLE
+        value: 12.0
   - id: RAW_FISH
     material: cod
     name: "Raw Fish"
