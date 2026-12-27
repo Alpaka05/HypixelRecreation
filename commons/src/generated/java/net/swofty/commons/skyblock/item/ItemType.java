@@ -112,13 +112,21 @@ public enum ItemType {
 
   ANDESITE_WALL(Material.ANDESITE_WALL, Rarity.COMMON),
 
+  ANGLER_BELT(Material.PLAYER_HEAD, Rarity.COMMON),
+
   ANGLER_BOOTS(Material.LEATHER_BOOTS, Rarity.COMMON),
 
+  ANGLER_BRACELET(Material.PLAYER_HEAD, Rarity.COMMON),
+
   ANGLER_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.COMMON),
+
+  ANGLER_CLOAK(Material.PLAYER_HEAD, Rarity.COMMON),
 
   ANGLER_HELMET(Material.DIAMOND_HELMET, Rarity.COMMON),
 
   ANGLER_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.COMMON),
+
+  ANGLER_NECKLACE(Material.PLAYER_HEAD, Rarity.COMMON),
 
   ANGUISH_ARTIFACT(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
@@ -141,6 +149,8 @@ public enum ItemType {
   ANVIL(Material.ANVIL, Rarity.COMMON),
 
   APPLE(Material.APPLE, Rarity.COMMON),
+
+  AQUAMARINE_DYE(Material.CYAN_DYE, Rarity.LEGENDARY),
 
   ARACHNE_BOOTS(Material.LEATHER_BOOTS, Rarity.RARE),
 
@@ -252,13 +262,21 @@ public enum ItemType {
 
   BABY_YETI_PET(Material.PLAYER_HEAD, Rarity.MYTHIC),
 
+  BACKWATER_BELT(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
   BACKWATER_BOOTS(Material.LEATHER_BOOTS, Rarity.UNCOMMON),
 
   BACKWATER_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.UNCOMMON),
 
+  BACKWATER_CLOAK(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
+  BACKWATER_GLOVES(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
   BACKWATER_HELMET(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
   BACKWATER_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.UNCOMMON),
+
+  BACKWATER_NECKLACE(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
   BAKED_POTATO(Material.BAKED_POTATO, Rarity.COMMON),
 
@@ -337,6 +355,10 @@ public enum ItemType {
   BAT_TALISMAN(Material.PLAYER_HEAD, Rarity.RARE),
 
   BAT_WAND(Material.PAPER, Rarity.LEGENDARY),
+
+  BAYOU_TRAVEL_SCROLL(Material.MAP, Rarity.RARE),
+
+  BAYOU_WATER_ORB(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   BEACH_DYE(Material.CYAN_DYE, Rarity.MYTHIC),
 
@@ -544,6 +566,8 @@ public enum ItemType {
 
   BLUE_WOOL(Material.BLUE_WOOL, Rarity.COMMON),
 
+  BOBBIN_SCRIPTURES(Material.PLAYER_HEAD, Rarity.RARE),
+
   BOB_OMB(Material.PLAYER_HEAD, Rarity.RARE),
 
   BONE(Material.BONE, Rarity.COMMON),
@@ -575,6 +599,8 @@ public enum ItemType {
   BOW(Material.BOW, Rarity.COMMON),
 
   BOWL(Material.BOWL, Rarity.COMMON),
+
+  BOX_OF_JUNK(Material.PLAYER_HEAD, Rarity.RARE),
 
   BOX_OF_SEEDS(Material.PLAYER_HEAD, Rarity.RARE),
 
@@ -705,6 +731,8 @@ public enum ItemType {
   CACTUS_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.COMMON),
 
   CACTUS_MINION(Material.PLAYER_HEAD, Rarity.COMMON),
+
+  CALCIFIED_HEART(Material.PLAYER_HEAD, Rarity.RARE),
 
   CAMPFIRE_TALISMAN_1(Material.PLAYER_HEAD, Rarity.COMMON),
 
@@ -985,6 +1013,8 @@ public enum ItemType {
   COMPOST_BUNDLE(Material.PLAYER_HEAD, Rarity.COMMON),
 
   CONCENTRATED_STONE(Material.PLAYER_HEAD, Rarity.RARE),
+
+  CONDENSED_LILY_PAD(Material.LILY_PAD, Rarity.RARE),
 
   CONJURING_SWORD(Material.STONE_SWORD, Rarity.RARE),
 
@@ -1511,6 +1541,8 @@ public enum ItemType {
   ENCHANTED_COOKED_FISH(Material.COOKED_COD, Rarity.RARE),
 
   ENCHANTED_COOKED_MUTTON(Material.COOKED_MUTTON, Rarity.RARE),
+
+  ENCHANTED_COOKED_PUFFERFISH(Material.PUFFERFISH, Rarity.RARE),
 
   ENCHANTED_COOKED_SALMON(Material.COOKED_SALMON, Rarity.RARE),
 
@@ -3198,6 +3230,8 @@ public enum ItemType {
 
   MITHRIL_NECKLACE(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
+  MOBY_DUCK(Material.BOOK, Rarity.RARE),
+
   MOLE_HAT(Material.PLAYER_HEAD, Rarity.COMMON),
 
   MOLE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
@@ -3436,6 +3470,8 @@ public enum ItemType {
 
   OVERDRIVE_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
 
+  OVERFLOWING_TRASH_CAN(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
   OVERFLUX_CAPACITOR(Material.QUARTZ, Rarity.EPIC),
 
   OVERGROWN_GRASS(Material.GRASS_BLOCK, Rarity.RARE),
@@ -3617,6 +3653,8 @@ public enum ItemType {
   PODZOL(Material.PODZOL, Rarity.COMMON),
 
   POISONOUS_POTATO(Material.POISONOUS_POTATO, Rarity.COMMON),
+
+  POISON_SAMPLE(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
   POISON_SPLASH_POTION(Material.SPLASH_POTION, Rarity.COMMON),
 
@@ -4710,6 +4748,8 @@ public enum ItemType {
 
   SNAIL_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
+  SNAKE_EYES(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
   SNIPER_BOW(Material.BOW, Rarity.RARE),
 
   SNORKELING_BOOTS(Material.LEATHER_BOOTS, Rarity.UNCOMMON),
@@ -5324,6 +5364,8 @@ public enum ItemType {
 
   TITANIUM_TALISMAN(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
+  TITANOBOA_SHED(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
   TITAN_LINE(Material.PLAYER_HEAD, Rarity.RARE),
 
   TNT(Material.TNT, Rarity.COMMON),
@@ -5477,6 +5519,8 @@ public enum ItemType {
   WATER_BREATHING_POTION(Material.POTION, Rarity.COMMON),
 
   WATER_BUCKET(Material.WATER_BUCKET, Rarity.COMMON),
+
+  WATER_ORB(Material.PLAYER_HEAD, Rarity.EPIC),
 
   WEAKNESS_SPLASH_POTION(Material.SPLASH_POTION, Rarity.COMMON),
 
