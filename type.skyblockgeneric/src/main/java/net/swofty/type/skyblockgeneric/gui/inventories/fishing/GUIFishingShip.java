@@ -10,8 +10,11 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
 import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.fishing.ship.FishingShipService;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.FishingShipPartComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class GUIFishingShip extends HypixelInventoryGUI {
@@ -136,6 +139,27 @@ public class GUIFishingShip extends HypixelInventoryGUI {
     @Override
     public void onBottomClick(InventoryPreClickEvent e) {
         e.setCancelled(true);
+        SkyBlockPlayer player = (SkyBlockPlayer) e.getPlayer();
+        ItemStack clicked = player.getInventory().getItemStack(e.getSlot());
+        if (clicked.isAir()) {
+            return;
+        }
+        SkyBlockItem item = new SkyBlockItem(clicked);
+        if (!item.hasComponent(FishingShipPartComponent.class)) {
+            return;
+        }
+        FishingShipPartComponent part = item.getComponent(FishingShipPartComponent.class);
+        if (part.getItemId().equals(FishingShipService.getInstalledPart(player, part.getSlot()))) {
+            player.sendMessage("<c>This part is already attached to your Ship!");
+            return;
+        }
+
+        player.getInventory().setItemStack(e.getSlot(), clicked.consume(1));
+        FishingShipService.installPart(player, part.getItemId(), part);
+        BayouChapterService.onShipPartInstalled(player);
+        player.playSuccessSound();
+        player.sendMessage("<a>You attached the {} to your <6>Ship<a>!", part.getDisplayName());
+        updateItemStacks(getInventory(), player);
     }
 
     private static String resolvePartName(String itemId, String fallback) {
