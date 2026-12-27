@@ -1,11 +1,14 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
 import java.util.List;
+import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
+import net.minestom.server.entity.damage.Damage;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -24,11 +27,16 @@ public final class SeaCreatureMob extends SkyBlockMob {
 
     private static final ThreadLocal<SeaCreatureProfile> IN_CONSTRUCTION = new ThreadLocal<>();
 
+    private static final double LAVA_SWIM_SPEED = 5;
+    private static final double LAVA_RISE_SPEED = 6;
+
     private final SeaCreatureProfile profile;
+    private final SeaCreatureAbility ability;
 
     private SeaCreatureMob(SeaCreatureProfile profile) {
         super(profile.entityType());
         this.profile = profile;
+        this.ability = profile.ability().get();
     }
 
     public static SeaCreatureMob create(SeaCreatureProfile profile) {
@@ -54,7 +62,7 @@ public final class SeaCreatureMob extends SkyBlockMob {
     @Override public ItemStatistics getBaseStatistics() { return live().asBaseStatistics(); }
     @Override public OtherLoot getOtherLoot() { return live().asOtherLoot(); }
     @Override public long damageCooldown() { return live().damageCooldownMs(); }
-    @Override public @Nullable SkyBlockLootTable getLootTable() { return live().lootTable(); }
+    @Override public @Nullable SkyBlockLootTable getLootTable() { return ability.dropsLoot() ? live().lootTable() : null; }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.FISHING; }
 
     @Override
@@ -65,6 +73,34 @@ public final class SeaCreatureMob extends SkyBlockMob {
     @Override
     public List<TargetSelector> getTargetSelectors() {
         return live().behaviour().targets(this);
+    }
+
+    @Override
+    public void tick(long time) {
+        super.tick(time);
+        if (getInstance() == null || isDead()) return;
+        swimInLava();
+        ability.tick(this);
+    }
+
+    /** Lava is impassable for the navigator and has no buoyancy, so creatures reeled out of it would sink out of reach. */
+    private void swimInLava() {
+        if (!FishingMedium.LAVA.matches(getInstance().getBlock(getPosition()))) return;
+        Vec towardsTarget = getTarget() == null ? Vec.ZERO
+                : getTarget().getPosition().sub(getPosition()).asVec().withY(0);
+        if (!towardsTarget.isZero()) towardsTarget = towardsTarget.normalize().mul(LAVA_SWIM_SPEED);
+        setVelocity(towardsTarget.withY(LAVA_RISE_SPEED));
+    }
+
+    @Override
+    public boolean damage(Damage damage) {
+        return !ability.isInvulnerable() && super.damage(damage);
+    }
+
+    @Override
+    public void kill() {
+        ability.onDeath(this);
+        super.kill();
     }
 
     private SeaCreatureProfile live() {

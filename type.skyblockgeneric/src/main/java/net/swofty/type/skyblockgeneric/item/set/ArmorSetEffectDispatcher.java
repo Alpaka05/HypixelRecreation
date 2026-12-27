@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.item.set;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.set.effects.SeaCreaturePeaceTreatyEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -57,6 +58,17 @@ public final class ArmorSetEffectDispatcher {
                 if (effect.isActive(context)) effect.onMobKill(context, mob);
             }
         }
+    }
+
+    public static boolean preventsSeaCreatures(SkyBlockPlayer player) {
+        Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
+        for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {
+            ArmorSetContext context = context(registry, player, wornItems);
+            for (ArmorSetEffect effect : registry.getEffects()) {
+                if (effect instanceof SeaCreaturePeaceTreatyEffect && effect.isActive(context)) return true;
+            }
+        }
+        return false;
     }
 
     private static ArmorSetContext context(ArmorSetRegistry registry, SkyBlockPlayer player, Set<ItemType> wornItems) {

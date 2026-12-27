@@ -1,7 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.set.effects;
 
-import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetBonusType;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
@@ -25,11 +25,11 @@ public abstract class SeaCreaturePeaceTreatyEffect extends ArmorSetEffect {
 
     @Override
     public float modifyIncomingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        return mob.getMobTypes().contains(MobType.AQUATIC) ? 0 : damage;
+        return mob instanceof SeaCreatureMob ? 0 : damage;
     }
 
     @Override
     public float modifyOutgoingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        return mob.getMobTypes().contains(MobType.AQUATIC) ? 0 : damage;
+        return mob instanceof SeaCreatureMob ? 0 : damage;
     }
 }
