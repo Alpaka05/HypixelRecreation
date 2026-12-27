@@ -12,6 +12,10 @@ import net.swofty.type.skyblockgeneric.levels.causes.*;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.museum.MuseumRewards;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.SlayerDefinition;
+import net.swofty.type.skyblockgeneric.slayer.SlayerLevelReward;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRegistry;
+import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.fairysouls.FairySoulExchangeLevels;
 import org.jetbrains.annotations.Nullable;
 
@@ -73,6 +77,14 @@ public class SkyBlockLevelCause {
         // Register all Mission rewards
         for (String missionID : MissionData.getAllMissionIDs()) {
             CAUSES.put("mission-" + missionID, new MissionLevelCause(missionID));
+        }
+
+        // Register all Slayer level rewards
+        for (SlayerDefinition slayer : SlayerRegistry.all()) {
+            for (SlayerLevelReward reward : slayer.levels()) {
+                if (reward.skyblockXp() <= 0) continue;
+                CAUSES.put(slayerKey(slayer.type(), reward.level()), new SlayerLevelCause(reward.skyblockXp()));
+            }
         }
 
         // Register all Museum rewards
@@ -181,6 +193,14 @@ public class SkyBlockLevelCause {
             }
         }
         return null;
+    }
+
+    public static @Nullable SkyBlockLevelCauseAbstr getSlayerCause(SlayerType type, int level) {
+        return CAUSES.get(slayerKey(type, level));
+    }
+
+    private static String slayerKey(SlayerType type, int level) {
+        return "slayer-" + type.name() + "-" + level;
     }
 
     public static @Nullable SkyBlockLevelCauseAbstr getCause(String key) {

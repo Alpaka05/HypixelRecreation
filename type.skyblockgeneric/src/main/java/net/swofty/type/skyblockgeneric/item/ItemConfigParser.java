@@ -190,12 +190,13 @@ public class ItemConfigParser {
 						String category = switch (type) {
 							case SKILL -> requirement.getString("skill", "");
 							case DUNGEON_SKILL, DUNGEON_TIER -> requirement.getString("dungeon", "CATACOMBS");
+							case SLAYER -> requirement.getString("slayer", "");
 							case PENDING -> "";
 						};
 						int level = type == ItemRequirementsComponent.Type.DUNGEON_TIER
 								? requirement.getInt("tier", 0)
 								: requirement.getInt("level", 0);
-						requirements.add(new ItemRequirementsComponent.Requirement(
+						requirements.add(ItemRequirementsComponent.Requirement.parse(
 								type, category, level, requirement.getString("description", "pending progression")));
 					}
 					yield new ItemRequirementsComponent(requirements);

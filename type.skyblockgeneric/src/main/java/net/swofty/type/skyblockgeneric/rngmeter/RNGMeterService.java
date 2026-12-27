@@ -68,7 +68,8 @@ public final class RNGMeterService {
 
             RNGMeterReward selected = definition.reward(current.selectedReward());
             double remaining = Math.max(0, current.storedXp() - selected.requiredXp());
-            set(player, key(definition), new RNGMeterState("", remaining));
+            String selection = definition.keepsSelectionAfterDrop() ? selected.id() : "";
+            set(player, key(definition), new RNGMeterState(selection, remaining));
             return true;
         }
     }

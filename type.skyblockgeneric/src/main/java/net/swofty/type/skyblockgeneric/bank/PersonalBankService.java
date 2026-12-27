@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.bank;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.data.DataMutexService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointBankData;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -12,6 +13,28 @@ public final class PersonalBankService {
 
     public static DatapointBankData.BankData data(SkyBlockPlayer player) {
         return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BANK_DATA, DatapointBankData.class).getValue();
+    }
+
+    /** Takes {@code amount} out of the bank if it holds that much. Blocks while a co-op bank is locked elsewhere. */
+    public static boolean withdraw(SkyBlockPlayer player, double amount) {
+        if (player.isCoop()) {
+            return DataMutexService.withSynchronizedData(
+                player.getSkyblockDataHandler().getCurrentProfileId(),
+                SkyBlockDataHandler.Data.BANK_DATA,
+                (DatapointBankData.BankData bank) -> withdraw(bank, amount, player) ? bank : null
+            ) == DataMutexService.Outcome.APPLIED;
+        }
+        DatapointBankData.BankData bank = data(player);
+        if (!withdraw(bank, amount, player)) return false;
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BANK_DATA, DatapointBankData.class).setValue(bank);
+        return true;
+    }
+
+    private static boolean withdraw(DatapointBankData.BankData bank, double amount, SkyBlockPlayer player) {
+        if (amount > bank.getAmount()) return false;
+        bank.removeAmount(amount);
+        bank.addTransaction(new DatapointBankData.Transaction(System.currentTimeMillis(), -amount, player.getUsername()));
+        return true;
     }
 
     public static boolean isUnlocked(SkyBlockPlayer player) {

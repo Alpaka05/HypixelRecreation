@@ -3,9 +3,16 @@ package net.swofty.type.skyblockgeneric.item.components;
 import lombok.Getter;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.SlayerDefinition;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRegistry;
+import net.swofty.type.skyblockgeneric.slayer.SlayerService;
+import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Getter
 public class ItemRequirementsComponent extends SkyBlockItemComponent {
@@ -30,7 +37,28 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
     }
 
     public record Requirement(Type type, String category, int level, String description) {
+        private static final Pattern SLAYER = Pattern.compile("slayer_boss_type=(\\w+) level=(\\d+)");
+
+        /** Slayer requirements are written as {@code PENDING} entries with a {@code slayer_boss_type=wolf level=3} description. */
+        public static Requirement parse(Type type, String category, int level, String description) {
+            Matcher slayer = SLAYER.matcher(description);
+            if (type != Type.PENDING || !slayer.matches()) {
+                return new Requirement(type, category, level, description);
+            }
+            return Arrays.stream(SlayerType.values())
+                    .filter(value -> value.categoryName().equalsIgnoreCase(slayer.group(1)))
+                    .findFirst()
+                    .map(value -> new Requirement(Type.SLAYER, value.name(), Integer.parseInt(slayer.group(2)), description))
+                    .orElseGet(() -> new Requirement(type, category, level, description));
+        }
+
         public boolean isMet(SkyBlockPlayer player) {
+            if (type == Type.SLAYER) {
+                SlayerType slayer = SlayerType.valueOf(category);
+                SlayerDefinition definition = SlayerRegistry.get(slayer);
+                return definition == null || !definition.enabled()
+                        || SlayerService.slayerLevel(player, slayer) >= level;
+            }
             if (type != Type.SKILL) return true;
             try {
                 SkillCategories skill = SkillCategories.valueOf(category);
@@ -45,6 +73,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
                 case SKILL -> category.substring(0, 1) + category.substring(1).toLowerCase() + " " + level;
                 case DUNGEON_SKILL -> category + " level " + level;
                 case DUNGEON_TIER -> category + " floor " + level + " completion";
+                case SLAYER -> SlayerType.valueOf(category).categoryName() + " Slayer " + level;
                 case PENDING -> description;
             };
         }
@@ -54,6 +83,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
         SKILL,
         DUNGEON_SKILL,
         DUNGEON_TIER,
+        SLAYER,
         PENDING
     }
 }

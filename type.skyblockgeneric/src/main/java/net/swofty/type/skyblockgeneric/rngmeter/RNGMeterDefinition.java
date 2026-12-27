@@ -36,6 +36,11 @@ public interface RNGMeterDefinition {
         return null;
     }
 
+    /** Whether the drop stays selected once it dropped, as on the Slayer meters. */
+    default boolean keepsSelectionAfterDrop() {
+        return false;
+    }
+
     default RNGMeterReward reward(String id) {
         return rewards().stream()
                 .filter(reward -> reward.id().equalsIgnoreCase(id))
