@@ -112,13 +112,21 @@ public enum ItemType {
 
   ANDESITE_WALL(Material.ANDESITE_WALL, Rarity.COMMON),
 
+  ANGLER_BELT(Material.LEATHER, Rarity.COMMON),
+
   ANGLER_BOOTS(Material.LEATHER_BOOTS, Rarity.COMMON),
 
+  ANGLER_BRACELET(Material.IRON_NUGGET, Rarity.COMMON),
+
   ANGLER_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.COMMON),
+
+  ANGLER_CLOAK(Material.BLUE_WOOL, Rarity.COMMON),
 
   ANGLER_HELMET(Material.DIAMOND_HELMET, Rarity.COMMON),
 
   ANGLER_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.COMMON),
+
+  ANGLER_NECKLACE(Material.STRING, Rarity.COMMON),
 
   ANGUISH_ARTIFACT(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
@@ -141,6 +149,8 @@ public enum ItemType {
   ANVIL(Material.ANVIL, Rarity.COMMON),
 
   APPLE(Material.APPLE, Rarity.COMMON),
+
+  AQUAMARINE_DYE(Material.CYAN_DYE, Rarity.LEGENDARY),
 
   ARACHNE_BOOTS(Material.LEATHER_BOOTS, Rarity.RARE),
 
@@ -528,6 +538,8 @@ public enum ItemType {
 
   BLUE_GOBLIN_EGG(Material.EGG, Rarity.COMMON),
 
+  BLUE_ICE_HUNK(Material.BLUE_ICE, Rarity.RARE),
+
   BLUE_ORCHID(Material.BLUE_ORCHID, Rarity.COMMON),
 
   BLUE_RING(Material.PLAYER_HEAD, Rarity.RARE),
@@ -543,6 +555,8 @@ public enum ItemType {
   BLUE_WHALE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   BLUE_WOOL(Material.BLUE_WOOL, Rarity.COMMON),
+
+  BOBBIN_SCRIPTURES(Material.WRITTEN_BOOK, Rarity.RARE),
 
   BOB_OMB(Material.PLAYER_HEAD, Rarity.RARE),
 
@@ -575,6 +589,20 @@ public enum ItemType {
   BOW(Material.BOW, Rarity.COMMON),
 
   BOWL(Material.BOWL, Rarity.COMMON),
+
+  BOX_OF_FISHING_BAIT_COMMON(Material.BARREL, Rarity.COMMON),
+
+  BOX_OF_FISHING_BAIT_EPIC(Material.BARREL, Rarity.EPIC),
+
+  BOX_OF_FISHING_BAIT_LEGENDARY(Material.BARREL, Rarity.LEGENDARY),
+
+  BOX_OF_FISHING_BAIT_MYTHIC(Material.BARREL, Rarity.MYTHIC),
+
+  BOX_OF_FISHING_BAIT_RARE(Material.BARREL, Rarity.RARE),
+
+  BOX_OF_FISHING_BAIT_UNCOMMON(Material.BARREL, Rarity.UNCOMMON),
+
+  BOX_OF_FISHING_BAIT_WHALE(Material.BARREL, Rarity.MYTHIC),
 
   BOX_OF_SEEDS(Material.PLAYER_HEAD, Rarity.RARE),
 
@@ -966,6 +994,8 @@ public enum ItemType {
 
   COMBAT_EXP_BOOST(Material.IRON_SWORD, Rarity.COMMON),
 
+  COMMON_BAIT(Material.PLAYER_HEAD, Rarity.COMMON),
+
   COMMON_HOOK(Material.PLAYER_HEAD, Rarity.RARE),
 
   COMPACT(Material.ENCHANTED_BOOK, Rarity.COMMON),
@@ -1134,7 +1164,7 @@ public enum ItemType {
 
   DANDELION(Material.DANDELION, Rarity.COMMON),
 
-  DARK_BAIT(Material.PLAYER_HEAD, Rarity.COMMON),
+  DARK_BAIT(Material.PLAYER_HEAD, Rarity.EPIC),
 
   DARK_OAK_BOAT(Material.DARK_OAK_BOAT, Rarity.COMMON),
 
@@ -1235,6 +1265,8 @@ public enum ItemType {
   DEDICATION_I(Material.ENCHANTED_BOOK, Rarity.COMMON),
 
   DEEP_ROOT(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
+  DEEP_SEA_ORB(Material.ENDER_PEARL, Rarity.EPIC),
 
   DEFENSE_ENRICHMENT(Material.PLAYER_HEAD, Rarity.COMMON),
 
@@ -1397,6 +1429,8 @@ public enum ItemType {
   ECTOPLASM(Material.GHAST_TEAR, Rarity.RARE),
 
   EDIBLE_MACE(Material.MUTTON, Rarity.RARE),
+
+  EDIBLE_SEAWEED(Material.KELP, Rarity.RARE),
 
   EERIE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
@@ -1952,6 +1986,12 @@ public enum ItemType {
 
   FINE_TOPAZ_GEM(Material.PLAYER_HEAD, Rarity.RARE),
 
+  FINWAVE_BELT(Material.LEATHER, Rarity.EPIC),
+
+  FINWAVE_CLOAK(Material.LIGHT_BLUE_WOOL, Rarity.EPIC),
+
+  FINWAVE_GLOVES(Material.PRISMARINE_CRYSTALS, Rarity.EPIC),
+
   FIREDUST_DAGGER(Material.STONE_SWORD, Rarity.RARE),
 
   FIREWORK_ROCKET(Material.FIREWORK_ROCKET, Rarity.COMMON),
@@ -2182,6 +2222,8 @@ public enum ItemType {
 
   GLASS_PANE(Material.GLASS_PANE, Rarity.COMMON),
 
+  GLISTENING_SCALE(Material.PRISMARINE_SHARD, Rarity.LEGENDARY),
+
   GLISTERING_MELON(Material.GLISTERING_MELON_SLICE, Rarity.COMMON),
 
   GLOOMLOCK_GRIMOIRE(Material.WRITTEN_BOOK, Rarity.EPIC),
@@ -2385,6 +2427,8 @@ public enum ItemType {
   GREAT_SPOOK_TALISMAN(Material.PLAYER_HEAD, Rarity.COMMON),
 
   GREAT_WHITE_SHARK_TOOTH(Material.GHAST_TEAR, Rarity.LEGENDARY),
+
+  GREAT_WHITE_TOOTH_MEAL(Material.BONE_MEAL, Rarity.LEGENDARY),
 
   GREENHOUSE_BLUEPRINT(Material.PAPER, Rarity.RARE),
 
@@ -2598,6 +2642,8 @@ public enum ItemType {
 
   HURRICANE_BOW(Material.BOW, Rarity.EPIC),
 
+  HYDRA_HEART(Material.HEART_OF_THE_SEA, Rarity.MYTHIC),
+
   HYPERCHARGE_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
 
   HYPERION(Material.IRON_SWORD, Rarity.LEGENDARY),
@@ -2612,13 +2658,25 @@ public enum ItemType {
 
   ICE(Material.ICE, Rarity.COMMON),
 
+  ICEBERG_DYE(Material.LIGHT_BLUE_DYE, Rarity.LEGENDARY),
+
   ICE_BAIT(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
+  ICE_ESSENCE(Material.PRISMARINE_CRYSTALS, Rarity.COMMON),
+
+  ICE_HUNK(Material.ICE, Rarity.UNCOMMON),
 
   ICE_MINION(Material.PLAYER_HEAD, Rarity.COMMON),
 
   ICE_ROD(Material.FISHING_ROD, Rarity.RARE),
 
   ICE_SPRAY_WAND(Material.STICK, Rarity.RARE),
+
+  ICHTHYIC_BELT(Material.LEATHER, Rarity.RARE),
+
+  ICHTHYIC_CLOAK(Material.CYAN_WOOL, Rarity.RARE),
+
+  ICHTHYIC_GLOVES(Material.PRISMARINE_SHARD, Rarity.RARE),
 
   ICY_SINKER(Material.PLAYER_HEAD, Rarity.RARE),
 
@@ -2631,6 +2689,8 @@ public enum ItemType {
   INFINI_TORCH(Material.TORCH, Rarity.EPIC),
 
   INK_SAC(Material.INK_SAC, Rarity.COMMON),
+
+  INK_SPLAT(Material.BLACK_DYE, Rarity.RARE),
 
   INK_WAND(Material.STICK, Rarity.EPIC),
 
@@ -2856,6 +2916,8 @@ public enum ItemType {
 
   LEATHER_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.COMMON),
 
+  LEECH_SUCKER(Material.RED_DYE, Rarity.RARE),
+
   LEECH_SWORD(Material.WOODEN_SWORD, Rarity.RARE),
 
   LEGEND_ROD(Material.FISHING_ROD, Rarity.EPIC),
@@ -2866,7 +2928,7 @@ public enum ItemType {
 
   LIGHTER_BLUE_ABICASE(Material.PLAYER_HEAD, Rarity.COMMON),
 
-  LIGHT_BAIT(Material.PLAYER_HEAD, Rarity.COMMON),
+  LIGHT_BAIT(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   LIGHT_BLUE_BANNER(Material.LIGHT_BLUE_BANNER, Rarity.COMMON),
 
@@ -2940,7 +3002,11 @@ public enum ItemType {
 
   LIVID_DAGGER(Material.IRON_SWORD, Rarity.LEGENDARY),
 
+  LUCKY_CLOVER_CORE(Material.EMERALD, Rarity.EPIC),
+
   LUCKY_DYE(Material.LIME_DYE, Rarity.MYTHIC),
+
+  LUCKY_HOOF(Material.LEATHER, Rarity.UNCOMMON),
 
   LUSHLILAC(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
@@ -3128,6 +3194,8 @@ public enum ItemType {
 
   MIDAS_SWORD(Material.GOLDEN_SWORD, Rarity.LEGENDARY),
 
+  MIDNIGHT_DYE(Material.PURPLE_DYE, Rarity.LEGENDARY),
+
   MILK_BUCKET(Material.MILK_BUCKET, Rarity.COMMON),
 
   MINECART(Material.MINECART, Rarity.COMMON),
@@ -3236,6 +3304,8 @@ public enum ItemType {
 
   MOSSY_STONE_BRICK_WALL(Material.MOSSY_STONE_BRICK_WALL, Rarity.COMMON),
 
+  MOUND_OF_SEAGRASS(Material.SEAGRASS, Rarity.EPIC),
+
   MOVE_JERRY(Material.VILLAGER_SPAWN_EGG, Rarity.COMMON),
 
   MOVE_SAM(Material.VILLAGER_SPAWN_EGG, Rarity.COMMON),
@@ -3261,6 +3331,8 @@ public enum ItemType {
   MYCELIUM(Material.MYCELIUM, Rarity.COMMON),
 
   MYSTERIOUS_CROP(Material.DEAD_BUSH, Rarity.COMMON),
+
+  MYTHIC_BAIT(Material.PLAYER_HEAD, Rarity.MYTHIC),
 
   MYTHOS_BOOTS(Material.LEATHER_BOOTS, Rarity.LEGENDARY),
 
@@ -3554,7 +3626,7 @@ public enum ItemType {
 
   PET_LUCK_POTION_1(Material.POTION, Rarity.COMMON),
 
-  PHANTOM_HOOK(Material.PLAYER_HEAD, Rarity.RARE),
+  PHANTOM_HOOK(Material.PLAYER_HEAD, Rarity.EPIC),
 
   PHANTOM_ROD(Material.FISHING_ROD, Rarity.LEGENDARY),
 
@@ -3816,6 +3888,8 @@ public enum ItemType {
 
   RABBIT_FOOT(Material.RABBIT_FOOT, Rarity.COMMON),
 
+  RABBIT_HAT(Material.RABBIT_HIDE, Rarity.UNCOMMON),
+
   RABBIT_HELMET(Material.PLAYER_HEAD, Rarity.COMMON),
 
   RABBIT_HIDE(Material.RABBIT_HIDE, Rarity.COMMON),
@@ -3843,6 +3917,10 @@ public enum ItemType {
   RAMPART_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.RARE),
 
   RAREFINDER_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
+
+  RARE_BAIT(Material.PLAYER_HEAD, Rarity.RARE),
+
+  RARE_HOOK(Material.PLAYER_HEAD, Rarity.RARE),
 
   RAT_PET(Material.PLAYER_HEAD, Rarity.MYTHIC),
 
@@ -4740,6 +4818,8 @@ public enum ItemType {
 
   SNOW_SUIT_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.EPIC),
 
+  SOGGY_SKULL(Material.SKELETON_SKULL, Rarity.UNCOMMON),
+
   SOLAR_PANEL(Material.DAYLIGHT_DETECTOR, Rarity.UNCOMMON),
 
   SORROW(Material.GHAST_TEAR, Rarity.RARE),
@@ -4989,6 +5069,10 @@ public enum ItemType {
   SQUEAKY_MOUSEMAT(Material.GRAY_CARPET, Rarity.EPIC),
 
   SQUEAKY_TOY(Material.RABBIT_FOOT, Rarity.RARE),
+
+  SQUID_BOOTS(Material.LEATHER_BOOTS, Rarity.UNCOMMON),
+
+  SQUID_HAT(Material.BLACK_WOOL, Rarity.COMMON),
 
   SQUID_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
@@ -5310,6 +5394,8 @@ public enum ItemType {
 
   TIGHTLY_TIED_HAY_BALE(Material.PLAYER_HEAD, Rarity.RARE),
 
+  TIKI_MASK(Material.CARVED_PUMPKIN, Rarity.LEGENDARY),
+
   TIME_KNIFE(Material.NETHER_STAR, Rarity.SPECIAL),
 
   TITANIC_EXP_BOTTLE(Material.EXPERIENCE_BOTTLE, Rarity.RARE),
@@ -5364,6 +5450,8 @@ public enum ItemType {
 
   TROUBLED_BUBBLE(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
+  TRUE_ICE(Material.PACKED_ICE, Rarity.LEGENDARY),
+
   TUNGSTEN(Material.PLAYER_HEAD, Rarity.COMMON),
 
   TURTLE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
@@ -5375,6 +5463,10 @@ public enum ItemType {
   ULTIMATE_CARROT_CANDY_UPGRADE(Material.PLAYER_HEAD, Rarity.SPECIAL),
 
   UMBER(Material.PLAYER_HEAD, Rarity.COMMON),
+
+  UNCOMMON_BAIT(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
+  UNCOMMON_HOOK(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
   UNDEAD_BOW(Material.BOW, Rarity.RARE),
 
@@ -5399,6 +5491,8 @@ public enum ItemType {
   VACCINE_TALISMAN(Material.PLAYER_HEAD, Rarity.COMMON),
 
   VALKYRIE(Material.IRON_SWORD, Rarity.LEGENDARY),
+
+  VAMPIRE_FANG(Material.GHAST_TEAR, Rarity.MYTHIC),
 
   VELVET_TOP_HAT(Material.LEATHER_HELMET, Rarity.RARE),
 
@@ -5425,6 +5519,10 @@ public enum ItemType {
   VOLTA(Material.PLAYER_HEAD, Rarity.RARE),
 
   VORPAL_KATANA(Material.BLAZE_ROD, Rarity.EPIC),
+
+  WALKER_SCUTE(Material.TURTLE_SCUTE, Rarity.COMMON),
+
+  WALNUT(Material.COCOA_BEANS, Rarity.UNCOMMON),
 
   WAND_OF_ATONEMENT(Material.STICK, Rarity.LEGENDARY),
 
@@ -5478,6 +5576,8 @@ public enum ItemType {
 
   WATER_BUCKET(Material.WATER_BUCKET, Rarity.COMMON),
 
+  WATER_HYDRA_HEAD(Material.ZOMBIE_HEAD, Rarity.EPIC),
+
   WEAKNESS_SPLASH_POTION(Material.SPLASH_POTION, Rarity.COMMON),
 
   WEIRD_TUBA(Material.HOPPER, Rarity.RARE),
@@ -5496,7 +5596,7 @@ public enum ItemType {
 
   WET_WATER(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
-  WHALE_BAIT(Material.PLAYER_HEAD, Rarity.RARE),
+  WHALE_BAIT(Material.PLAYER_HEAD, Rarity.MYTHIC),
 
   WHEAT(Material.WHEAT, Rarity.COMMON),
 
@@ -5537,6 +5637,8 @@ public enum ItemType {
   WILD_STRAWBERRY_DYE(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   WILSON_ENGINEERING_PLANS(Material.PAPER, Rarity.LEGENDARY),
+
+  WILTED_ROSE(Material.WITHER_ROSE, Rarity.EPIC),
 
   WINTER_ROD(Material.FISHING_ROD, Rarity.RARE),
 
