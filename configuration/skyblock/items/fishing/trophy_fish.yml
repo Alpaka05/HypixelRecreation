@@ -1,295 +1,797 @@
 items:
   - id: BRONZE_SULPHUR_SKITTER
     material: PLAYER_HEAD
-    name: "Bronze Sulphur Skitter"
+    name: "Sulphur Skitter Bronze"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Sulphur Skitter <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_SULPHUR_SKITTER
     material: PLAYER_HEAD
-    name: "Silver Sulphur Skitter"
+    name: "Sulphur Skitter Silver"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Sulphur Skitter <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_SULPHUR_SKITTER
     material: PLAYER_HEAD
-    name: "Gold Sulphur Skitter"
+    name: "Sulphur Skitter Gold"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Sulphur Skitter <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_SULPHUR_SKITTER
     material: PLAYER_HEAD
-    name: "Diamond Sulphur Skitter"
+    name: "Sulphur Skitter Diamond"
     rarity: COMMON
-  - id: BRONZE_BLOBFISH
-    material: PLAYER_HEAD
-    name: "Bronze Blobfish"
-    rarity: COMMON
-  - id: SILVER_BLOBFISH
-    material: PLAYER_HEAD
-    name: "Silver Blobfish"
-    rarity: COMMON
-  - id: GOLD_BLOBFISH
-    material: PLAYER_HEAD
-    name: "Gold Blobfish"
-    rarity: COMMON
-  - id: DIAMOND_BLOBFISH
-    material: PLAYER_HEAD
-    name: "Diamond Blobfish"
-    rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Sulphur Skitter <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_OBFUSCATED_1
     material: PLAYER_HEAD
-    name: "Bronze Obfuscated 1"
+    name: "Obfuscated 1 Bronze"
     rarity: COMMON
     components:
       - id: FISHING_BAIT
         mediums: [LAVA]
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f><k>Obfuscated 1</k> <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_OBFUSCATED_1
     material: PLAYER_HEAD
-    name: "Silver Obfuscated 1"
+    name: "Obfuscated 1 Silver"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f><k>Obfuscated 1</k> <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_OBFUSCATED_1
     material: PLAYER_HEAD
-    name: "Gold Obfuscated 1"
+    name: "Obfuscated 1 Gold"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f><k>Obfuscated 1</k> <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_OBFUSCATED_1
     material: PLAYER_HEAD
-    name: "Diamond Obfuscated 1"
+    name: "Obfuscated 1 Diamond"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f><k>Obfuscated 1</k> <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_STEAMING_HOT_FLOUNDER
     material: PLAYER_HEAD
-    name: "Bronze Steaming Hot Flounder"
+    name: "Steaming-Hot Flounder Bronze"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Steaming-Hot Flounder <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_STEAMING_HOT_FLOUNDER
     material: PLAYER_HEAD
-    name: "Silver Steaming Hot Flounder"
+    name: "Steaming-Hot Flounder Silver"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Steaming-Hot Flounder <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_STEAMING_HOT_FLOUNDER
     material: PLAYER_HEAD
-    name: "Gold Steaming Hot Flounder"
+    name: "Steaming-Hot Flounder Gold"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Steaming-Hot Flounder <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_STEAMING_HOT_FLOUNDER
     material: PLAYER_HEAD
-    name: "Diamond Steaming Hot Flounder"
+    name: "Steaming-Hot Flounder Diamond"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Steaming-Hot Flounder <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_GUSHER
     material: PLAYER_HEAD
-    name: "Bronze Gusher"
+    name: "Gusher Bronze"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Gusher <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_GUSHER
     material: PLAYER_HEAD
-    name: "Silver Gusher"
+    name: "Gusher Silver"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Gusher <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_GUSHER
     material: PLAYER_HEAD
-    name: "Gold Gusher"
+    name: "Gusher Gold"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Gusher <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_GUSHER
     material: PLAYER_HEAD
-    name: "Diamond Gusher"
+    name: "Gusher Diamond"
     rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Gusher <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: BRONZE_BLOBFISH
+    material: PLAYER_HEAD
+    name: "Blobfish Bronze"
+    rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Blobfish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: SILVER_BLOBFISH
+    material: PLAYER_HEAD
+    name: "Blobfish Silver"
+    rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Blobfish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: GOLD_BLOBFISH
+    material: PLAYER_HEAD
+    name: "Blobfish Gold"
+    rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Blobfish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: DIAMOND_BLOBFISH
+    material: PLAYER_HEAD
+    name: "Blobfish Diamond"
+    rarity: COMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<f>Blobfish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_OBFUSCATED_2
     material: PLAYER_HEAD
-    name: "Bronze Obfuscated 2"
-    rarity: COMMON
+    name: "Obfuscated 2 Bronze"
+    rarity: UNCOMMON
     components:
       - id: FISHING_BAIT
         mediums: [LAVA]
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a><k>Obfuscated 2</k> <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_OBFUSCATED_2
     material: PLAYER_HEAD
-    name: "Silver Obfuscated 2"
-    rarity: COMMON
+    name: "Obfuscated 2 Silver"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a><k>Obfuscated 2</k> <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_OBFUSCATED_2
     material: PLAYER_HEAD
-    name: "Gold Obfuscated 2"
-    rarity: COMMON
+    name: "Obfuscated 2 Gold"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a><k>Obfuscated 2</k> <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_OBFUSCATED_2
     material: PLAYER_HEAD
-    name: "Diamond Obfuscated 2"
-    rarity: COMMON
+    name: "Obfuscated 2 Diamond"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a><k>Obfuscated 2</k> <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_SLUGFISH
     material: PLAYER_HEAD
-    name: "Bronze Slugfish"
-    rarity: COMMON
+    name: "Slugfish Bronze"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Slugfish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_SLUGFISH
     material: PLAYER_HEAD
-    name: "Silver Slugfish"
-    rarity: COMMON
+    name: "Slugfish Silver"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Slugfish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_SLUGFISH
     material: PLAYER_HEAD
-    name: "Gold Slugfish"
-    rarity: COMMON
+    name: "Slugfish Gold"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Slugfish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_SLUGFISH
     material: PLAYER_HEAD
-    name: "Diamond Slugfish"
-    rarity: COMMON
-  - id: BRONZE_OBFUSCATED_3
-    material: PLAYER_HEAD
-    name: "Bronze Obfuscated 3"
-    rarity: COMMON
-  - id: SILVER_OBFUSCATED_3
-    material: PLAYER_HEAD
-    name: "Silver Obfuscated 3"
-    rarity: COMMON
-  - id: GOLD_OBFUSCATED_3
-    material: PLAYER_HEAD
-    name: "Gold Obfuscated 3"
-    rarity: COMMON
-  - id: DIAMOND_OBFUSCATED_3
-    material: PLAYER_HEAD
-    name: "Diamond Obfuscated 3"
-    rarity: COMMON
+    name: "Slugfish Diamond"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Slugfish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_FLYFISH
     material: PLAYER_HEAD
-    name: "Bronze Flyfish"
-    rarity: COMMON
+    name: "Flyfish Bronze"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Flyfish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_FLYFISH
     material: PLAYER_HEAD
-    name: "Silver Flyfish"
-    rarity: COMMON
+    name: "Flyfish Silver"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Flyfish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_FLYFISH
     material: PLAYER_HEAD
-    name: "Gold Flyfish"
-    rarity: COMMON
+    name: "Flyfish Gold"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Flyfish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_FLYFISH
     material: PLAYER_HEAD
-    name: "Diamond Flyfish"
-    rarity: COMMON
-  - id: BRONZE_VANILLE
+    name: "Flyfish Diamond"
+    rarity: UNCOMMON
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<a>Flyfish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: BRONZE_OBFUSCATED_3
     material: PLAYER_HEAD
-    name: "Bronze Vanille"
-    rarity: COMMON
-  - id: SILVER_VANILLE
+    name: "Obfuscated 3 Bronze"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9><k>Obfuscated 3</k> <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: SILVER_OBFUSCATED_3
     material: PLAYER_HEAD
-    name: "Silver Vanille"
-    rarity: COMMON
-  - id: GOLD_VANILLE
+    name: "Obfuscated 3 Silver"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9><k>Obfuscated 3</k> <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: GOLD_OBFUSCATED_3
     material: PLAYER_HEAD
-    name: "Gold Vanille"
-    rarity: COMMON
-  - id: DIAMOND_VANILLE
+    name: "Obfuscated 3 Gold"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9><k>Obfuscated 3</k> <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: DIAMOND_OBFUSCATED_3
     material: PLAYER_HEAD
-    name: "Diamond Vanille"
-    rarity: COMMON
+    name: "Obfuscated 3 Diamond"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9><k>Obfuscated 3</k> <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_LAVAHORSE
     material: PLAYER_HEAD
-    name: "Bronze Lavahorse"
-    rarity: COMMON
+    name: "Lavahorse Bronze"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Lavahorse <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_LAVAHORSE
     material: PLAYER_HEAD
-    name: "Silver Lavahorse"
-    rarity: COMMON
+    name: "Lavahorse Silver"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Lavahorse <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_LAVAHORSE
     material: PLAYER_HEAD
-    name: "Gold Lavahorse"
-    rarity: COMMON
+    name: "Lavahorse Gold"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Lavahorse <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_LAVAHORSE
     material: PLAYER_HEAD
-    name: "Diamond Lavahorse"
-    rarity: COMMON
+    name: "Lavahorse Diamond"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Lavahorse <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_MANA_RAY
     material: PLAYER_HEAD
-    name: "Bronze Mana Ray"
-    rarity: COMMON
+    name: "Mana Ray Bronze"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Mana Ray <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_MANA_RAY
     material: PLAYER_HEAD
-    name: "Silver Mana Ray"
-    rarity: COMMON
+    name: "Mana Ray Silver"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Mana Ray <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_MANA_RAY
     material: PLAYER_HEAD
-    name: "Gold Mana Ray"
-    rarity: COMMON
+    name: "Mana Ray Gold"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Mana Ray <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_MANA_RAY
     material: PLAYER_HEAD
-    name: "Diamond Mana Ray"
-    rarity: COMMON
+    name: "Mana Ray Diamond"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Mana Ray <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_VOLCANIC_STONEFISH
     material: PLAYER_HEAD
-    name: "Bronze Volcanic Stonefish"
-    rarity: COMMON
+    name: "Volcanic Stonefish Bronze"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Volcanic Stonefish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_VOLCANIC_STONEFISH
     material: PLAYER_HEAD
-    name: "Silver Volcanic Stonefish"
-    rarity: COMMON
+    name: "Volcanic Stonefish Silver"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Volcanic Stonefish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_VOLCANIC_STONEFISH
     material: PLAYER_HEAD
-    name: "Gold Volcanic Stonefish"
-    rarity: COMMON
+    name: "Volcanic Stonefish Gold"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Volcanic Stonefish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_VOLCANIC_STONEFISH
     material: PLAYER_HEAD
-    name: "Diamond Volcanic Stonefish"
-    rarity: COMMON
+    name: "Volcanic Stonefish Diamond"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Volcanic Stonefish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: BRONZE_VANILLE
+    material: PLAYER_HEAD
+    name: "Vanille Bronze"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Vanille <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: SILVER_VANILLE
+    material: PLAYER_HEAD
+    name: "Vanille Silver"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Vanille <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: GOLD_VANILLE
+    material: PLAYER_HEAD
+    name: "Vanille Gold"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Vanille <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: DIAMOND_VANILLE
+    material: PLAYER_HEAD
+    name: "Vanille Diamond"
+    rarity: RARE
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<9>Vanille <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_SKELETON_FISH
     material: PLAYER_HEAD
-    name: "Bronze Skeleton Fish"
-    rarity: COMMON
+    name: "Skeleton Fish Bronze"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Skeleton Fish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_SKELETON_FISH
     material: PLAYER_HEAD
-    name: "Silver Skeleton Fish"
-    rarity: COMMON
+    name: "Skeleton Fish Silver"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Skeleton Fish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_SKELETON_FISH
     material: PLAYER_HEAD
-    name: "Gold Skeleton Fish"
-    rarity: COMMON
+    name: "Skeleton Fish Gold"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Skeleton Fish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_SKELETON_FISH
     material: PLAYER_HEAD
-    name: "Diamond Skeleton Fish"
-    rarity: COMMON
+    name: "Skeleton Fish Diamond"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Skeleton Fish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_MOLDFIN
     material: PLAYER_HEAD
-    name: "Bronze Moldfin"
-    rarity: COMMON
+    name: "Moldfin Bronze"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Moldfin <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_MOLDFIN
     material: PLAYER_HEAD
-    name: "Silver Moldfin"
-    rarity: COMMON
+    name: "Moldfin Silver"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Moldfin <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_MOLDFIN
     material: PLAYER_HEAD
-    name: "Gold Moldfin"
-    rarity: COMMON
+    name: "Moldfin Gold"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Moldfin <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_MOLDFIN
     material: PLAYER_HEAD
-    name: "Diamond Moldfin"
-    rarity: COMMON
+    name: "Moldfin Diamond"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Moldfin <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_SOUL_FISH
     material: PLAYER_HEAD
-    name: "Bronze Soul Fish"
-    rarity: COMMON
+    name: "Soul Fish Bronze"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Soul Fish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_SOUL_FISH
     material: PLAYER_HEAD
-    name: "Silver Soul Fish"
-    rarity: COMMON
+    name: "Soul Fish Silver"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Soul Fish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_SOUL_FISH
     material: PLAYER_HEAD
-    name: "Gold Soul Fish"
-    rarity: COMMON
+    name: "Soul Fish Gold"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Soul Fish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_SOUL_FISH
     material: PLAYER_HEAD
-    name: "Diamond Soul Fish"
-    rarity: COMMON
+    name: "Soul Fish Diamond"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Soul Fish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_KARATE_FISH
     material: PLAYER_HEAD
-    name: "Bronze Karate Fish"
-    rarity: COMMON
+    name: "Karate Fish Bronze"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Karate Fish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_KARATE_FISH
     material: PLAYER_HEAD
-    name: "Silver Karate Fish"
-    rarity: COMMON
+    name: "Karate Fish Silver"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Karate Fish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_KARATE_FISH
     material: PLAYER_HEAD
-    name: "Gold Karate Fish"
-    rarity: COMMON
+    name: "Karate Fish Gold"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Karate Fish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_KARATE_FISH
     material: PLAYER_HEAD
-    name: "Diamond Karate Fish"
-    rarity: COMMON
+    name: "Karate Fish Diamond"
+    rarity: EPIC
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<5>Karate Fish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: BRONZE_GOLDEN_FISH
     material: PLAYER_HEAD
-    name: "Bronze Golden Fish"
-    rarity: COMMON
+    name: "Golden Fish Bronze"
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<6>Golden Fish <8><l>BRONZE</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: SILVER_GOLDEN_FISH
     material: PLAYER_HEAD
-    name: "Silver Golden Fish"
-    rarity: COMMON
+    name: "Golden Fish Silver"
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<6>Golden Fish <7><l>SILVER</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: GOLD_GOLDEN_FISH
     material: PLAYER_HEAD
-    name: "Gold Golden Fish"
-    rarity: COMMON
+    name: "Golden Fish Gold"
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<6>Golden Fish <6><l>GOLD</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
   - id: DIAMOND_GOLDEN_FISH
     material: PLAYER_HEAD
-    name: "Diamond Golden Fish"
-    rarity: COMMON
+    name: "Golden Fish Diamond"
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "<6>Golden Fish <b><l>DIAMOND</l>"
+      - id: EXTRA_RARITY
+        display: TROPHY FISH
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
