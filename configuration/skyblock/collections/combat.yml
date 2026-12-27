@@ -32,6 +32,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_BELT
   - amount: 5000
     rewards:
     - type: XP
@@ -50,6 +53,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: VANQUISHED_BLAZE_BELT
   - amount: 50000
     rewards:
     - type: XP
@@ -327,6 +333,9 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: VAMPIRISM_DISCOUNT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GHAST_CLOAK
   - amount: 5000
     rewards:
     - type: XP
@@ -345,6 +354,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: VANQUISHED_GHAST_CLOAK
 - itemType: GUNPOWDER
   rewards:
   - amount: 50
@@ -432,6 +444,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MAGMA_NECKLACE
   - amount: 5000
     rewards:
     - type: XP
@@ -447,6 +462,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: VANQUISHED_MAGMA_NECKLACE
   - amount: 50000
     rewards:
     - type: XP

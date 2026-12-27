@@ -724,6 +724,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GLOWSTONE_GAUNTLET
   - amount: 5000
     rewards:
     - type: XP
@@ -745,6 +748,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: VANQUISHED_GLOWSTONE_GAUNTLET
 - itemType: HARD_STONE
   rewards:
   - amount: 50
@@ -1069,6 +1075,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GAUNTLET_OF_CONTAGION
 - itemType: QUARTZ
   rewards:
   - amount: 50
@@ -1489,6 +1498,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SULPHUR_BOW
   - amount: 50000
     rewards:
     - type: XP
@@ -1499,3 +1511,6 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: IMPLOSION_BELT

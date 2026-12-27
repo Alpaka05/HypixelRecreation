@@ -43,3 +43,154 @@ items:
         texture: 353e10c0712ff28d877b9cef990d613b21d843732663f4aac385dc7db97ac54a
       - id: SELLABLE
         value: 1600.0
+  - id: LEATHER_CLOTH
+    material: LEATHER
+    name: "Leather Cloth"
+    rarity: EPIC
+    lore:
+      - "<7>The origin of that leather is a well"
+      - "<7>kept secret."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/leather_cloth
+      - id: ENCHANTED
+  - id: HALLOWED_SKULL
+    material: PAPER
+    name: "Hallowed Skull"
+    rarity: EPIC
+    lore:
+      - "<7>Incredibly heavy. Put one on each"
+      - "<7>side of a stick and you just crafted"
+      - "<7>yourself very stylish dumbbells."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/hallowed_skull
+  - id: LUMINO_FIBER
+    material: PAPER
+    name: "Lumino Fiber"
+    rarity: EPIC
+    lore:
+      - "<7>Changes color based on the angle you"
+      - "<7>look at it."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/lumino_fiber
+      - id: ENCHANTED
+  - id: SPELL_POWDER
+    material: GLOWSTONE_DUST
+    name: "Spell Powder"
+    rarity: EPIC
+    lore:
+      - "<7>Looks like Sulphur, smells like"
+      - "<7>Sulphur... Suspicious."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/spell_powder
+      - id: ENCHANTED
+  - id: COMPACT_OOZE
+    material: PAPER
+    name: "Compact Ooze"
+    rarity: EPIC
+    lore:
+      - "<7>Piglins sometimes chew on them, they"
+      - "<7>can even blow bubbles out of them."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/compact_ooze
+  - id: LAVA_SHELL
+    material: PAPER
+    name: "Lava Shell"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 3000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/lava_shell
+  - id: EMBER_FRAGMENT
+    material: PLAYER_HEAD
+    name: "Ember Fragment"
+    rarity: RARE
+    lore:
+      - "<7>Material extracted from the heart of"
+      - "<7>giant Magma Cubes. It can be used to"
+      - "<7>craft powerful items."
+    components:
+      - id: SKULL_HEAD
+        texture: 26c50e8976c9f8905754dd45f30d412b8c59fe56d397599f7ba7605f2bf5518f
+  - id: REKINDLED_EMBER_FRAGMENT
+    material: PAPER
+    name: "Rekindled Ember Fragment"
+    rarity: EPIC
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/rekindled_ember_fragment
+  - id: CUP_OF_BLOOD
+    material: PAPER
+    name: "Cup of Blood"
+    rarity: RARE
+    lore:
+      - "<7><i>Eww"
+    components:
+      - id: SELLABLE
+        value: 200
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/cup_of_blood
+  - id: LUMP_OF_MAGMA
+    material: PAPER
+    name: "Lump of Magma"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Self explanatory."
+    components:
+      - id: SELLABLE
+        value: 50
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/lump_of_magma
+      - id: ENCHANTED
+  - id: PYROCLASTIC_SCALE
+    material: PAPER
+    name: "Pyroclastic Scale"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Makes pretty 'drip' necklaces,"
+      - "<7>according to the local youth."
+    components:
+      - id: SELLABLE
+        value: 50
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/pyroclastic_scale
+      - id: ENCHANTED
+  - id: KUUDRA_TEETH
+    material: PAPER
+    name: "Kuudra Teeth"
+    rarity: EPIC
+    lore:
+      - "<7>Also known as mandibles."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/kuudra_teeth
+  - id: HEAVY_PEARL
+    material: PAPER
+    name: "Heavy Pearl"
+    rarity: LEGENDARY
+    lore:
+      - "<7>It can take years for Hellwisp to"
+      - "<7>create a pearl, but the Matriarch"
+      - "<7>secretes so much fluid that it can"
+      - "<7>make multiple of those pearls every"
+      - "<7>day."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/heavy_pearl
