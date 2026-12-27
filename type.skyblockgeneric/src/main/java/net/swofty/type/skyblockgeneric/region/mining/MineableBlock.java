@@ -3,6 +3,10 @@ package net.swofty.type.skyblockgeneric.region.mining;
 import lombok.Getter;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
+import net.swofty.commons.StringUtility;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.region.mining.handler.MiningHandlers;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
 
@@ -17,7 +21,7 @@ public enum MineableBlock {
     NETHERRACK(Material.NETHERRACK, MiningHandlers.pickaxe(4, 1), MiningBlockClassification.blockBlock()),
     COBBLESTONE(Material.COBBLESTONE, MiningHandlers.pickaxe(20, 1), MiningBlockClassification.blockBlock()),
     END_STONE(Material.END_STONE, MiningHandlers.pickaxe(30, 1), MiningBlockClassification.blockBlock()),
-    OBSIDIAN(Material.END_STONE, MiningHandlers.pickaxe(500, 4), MiningBlockClassification.blockBlock()),
+    OBSIDIAN(Material.OBSIDIAN, MiningHandlers.pickaxe(500, 4), MiningBlockClassification.blockBlock()),
 
     // Mineable blocks (same speed for all tools and hand)
     ICE(Material.ICE, MiningHandlers.hand(10, 1), MiningBlockClassification.blockBlock()),
@@ -28,6 +32,9 @@ public enum MineableBlock {
     ORE_GOLD(Material.GOLD_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
     ORE_DIAMOND(Material.DIAMOND_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
     ORE_REDSTONE(Material.REDSTONE_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
+    ORE_LAPIS(Material.LAPIS_ORE, MiningHandlers.pickaxe(30, 2), MiningBlockClassification.oreBlock()),
+    ORE_EMERALD(Material.EMERALD_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
+    PURE_DIAMOND(Material.DIAMOND_BLOCK, MiningHandlers.pickaxe(600, 3), MiningBlockClassification.oreBlock()),
 
     // Break time with axe = blockStrength / axe_strength from AxeComponent
     // Vanilla times: Hand=3s, Wooden=1.5s, Stone=0.75s, Iron=0.5s, Diamond=0.4s, Golden=0.25s
@@ -70,7 +77,7 @@ public enum MineableBlock {
     MITHRIL_MEDIUM2(Material.DARK_PRISMARINE, MiningHandlers.pickaxe(800, 4), MiningBlockClassification.dwarvenMetalBlock()),
     MITHRIL_MEDIUM3(Material.PRISMARINE_BRICKS, MiningHandlers.pickaxe(800, 4), MiningBlockClassification.dwarvenMetalBlock()),
     MITHRIL_STRONG(Material.LIGHT_BLUE_WOOL, MiningHandlers.pickaxe(1500, 4), MiningBlockClassification.dwarvenMetalBlock()),
-    TITANIUM(Material.POLISHED_DIORITE, MiningHandlers.pickaxe(2500, 5), MiningBlockClassification.dwarvenMetalBlock()),
+    TITANIUM(Material.POLISHED_DIORITE, MiningHandlers.pickaxe(2000, 5), MiningBlockClassification.dwarvenMetalBlock()),
     DWARVEN_GOLD(Material.GOLD_BLOCK, MiningHandlers.pickaxe(600, 3), MiningBlockClassification.oreBlock()),
     ;
 
@@ -96,6 +103,45 @@ public enum MineableBlock {
      */
     public int getMiningPowerRequirement() {
         return miningHandler.getMiningPowerRequirement();
+    }
+
+    public boolean isDwarvenMetal() {
+        return blockType.specificBlockFortune() == ItemStatistic.DWARVEN_METAL_FORTUNE;
+    }
+
+    public boolean isOre() {
+        return blockType.specificBlockFortune() == ItemStatistic.ORE_FORTUNE;
+    }
+
+    public boolean isMithril() {
+        return isDwarvenMetal() && this != TITANIUM;
+    }
+
+    /**
+     * Whether the block belongs to the mining skill, as opposed to farming or foraging.
+     */
+    public boolean isMiningBlock() {
+        return blockType.baseSkillFortune() == ItemStatistic.MINING_FORTUNE;
+    }
+
+    public int getMithrilPowder() {
+        return switch (this) {
+            case MITHRIL_WEAK, MITHRIL_WEAK2 -> 1;
+            case MITHRIL_MEDIUM, MITHRIL_MEDIUM2, MITHRIL_MEDIUM3 -> 2;
+            case MITHRIL_STRONG -> 5;
+            default -> 0;
+        };
+    }
+
+    public String getDisplayName() {
+        if (this == TITANIUM) return "Titanium";
+        return isMithril() ? "Mithril" : StringUtility.toNormalCase(material.key().value());
+    }
+
+    public static SkyBlockItem asBrokenItem(Material material) {
+        return material == Material.LAPIS_ORE
+                ? new SkyBlockItem(ItemType.LAPIS_LAZULI_ORE)
+                : new SkyBlockItem(material);
     }
 
     public static MineableBlock get(Block block) {

@@ -11,6 +11,7 @@ import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.levels.causes.*;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.museum.MuseumRewards;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.fairysouls.FairySoulExchangeLevels;
 import org.jetbrains.annotations.Nullable;
@@ -45,6 +46,19 @@ public class SkyBlockLevelCause {
 
         for (int dose = 1; dose <= 3; dose++) {
             CAUSES.put("metaphysical-serum-" + dose, new MetaphysicalSerumLevelCause(dose));
+        }
+
+        for (int tier = 1; tier <= HotmService.definition().tiers().size(); tier++) {
+            CAUSES.put("heart-of-the-mountain-" + tier,
+                    new FixedLevelCause(HotmService.definition().tier(tier).skyBlockExperienceReward()));
+        }
+        double[] coreOfTheMountain = {25, 35, 50, 65, 75, 100, 125, 150, 175, 200};
+        for (int level = 1; level <= coreOfTheMountain.length; level++) {
+            CAUSES.put("core-of-the-mountain-" + level, new FixedLevelCause(coreOfTheMountain[level - 1]));
+        }
+        double[] commissionMilestones = {20, 30, 30, 50, 50, 75};
+        for (int milestone = 1; milestone <= commissionMilestones.length; milestone++) {
+            CAUSES.put("commission-milestone-" + milestone, new FixedLevelCause(commissionMilestones[milestone - 1]));
         }
 
         // Register all collection causes

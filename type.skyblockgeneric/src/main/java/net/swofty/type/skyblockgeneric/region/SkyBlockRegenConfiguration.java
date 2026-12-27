@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
@@ -15,10 +16,12 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class SkyBlockRegenConfiguration {
 
-    public ArrayList<MiningTask> activeMiningTasks = new ArrayList<>();
+    private final Map<BlockVec, MiningTask> activeMiningTasks = new ConcurrentHashMap<>();
 
     public abstract MiningTask handleStageOne(MiningTask task, Pos brokenBlock);
 
@@ -49,8 +52,7 @@ public abstract class SkyBlockRegenConfiguration {
             }
 
             instance.setBlock(block, task.getIntermediaryBlock());
-            removeExistingTask(block);
-            activeMiningTasks.add(task);
+            activeMiningTasks.put(block.asBlockVec(), task);
         } else {
             // Stage 1 Handler
             var task = handleStageOne(new MiningTask(
@@ -63,25 +65,23 @@ public abstract class SkyBlockRegenConfiguration {
                     1,
                     null,
                     instance.getBlock(block)), block);
+            if (task.getIntermediaryBlock() == null || task.getReviveBlock() == null) return;
             task.setInitialReviveBlock(task.getReviveBlock());
-            activeMiningTasks.add(task);
+            activeMiningTasks.put(block.asBlockVec(), task);
             instance.setBlock(block, task.getIntermediaryBlock());
         }
     }
 
     private Optional<MiningTask> findMiningTask(Pos block) {
-        return activeMiningTasks.stream().filter(task -> task.getPosition().equals(block)).findFirst();
+        return Optional.ofNullable(activeMiningTasks.get(block.asBlockVec()));
     }
 
     public Optional<Block> getInitialBlockFromPos(Pos block) {
-        return activeMiningTasks.stream()
-                .filter(task -> task.getPosition().equals(block))
-                .map(MiningTask::getInitialReviveBlock)
-                .findFirst();
+        return findMiningTask(block).map(MiningTask::getInitialReviveBlock);
     }
 
     public void removeExistingTask(Pos block) {
-        activeMiningTasks.removeIf(task -> task.getPosition().equals(block));
+        activeMiningTasks.remove(block.asBlockVec());
     }
 
     public static void startRepeater(Scheduler scheduler) {
@@ -91,27 +91,20 @@ public abstract class SkyBlockRegenConfiguration {
                     .map(RegionType::getMiningHandler) // map to mining handlers
                     .filter(Objects::nonNull) // filter out null mining handlers
                     .forEach((mining) -> {
-                        List<Pos> toRemove = new ArrayList<>();
-                        List<MiningTask> toAdd = new ArrayList<>();
-
-                        mining.activeMiningTasks.forEach(task -> {
+                        mining.activeMiningTasks.forEach((position, task) -> {
                             if (task.getRegenerationTime() <= System.currentTimeMillis()) {
                                 task.getInstance().setBlock(task.getPosition(), task.getReviveBlock());
-
-                                toRemove.add(task.getPosition());
 
                                 if (task.getStage() == 2) {
                                     task.setStage(1);
                                     task.setRegenerationTime(System.currentTimeMillis() + mining.getRegenerationTime());
                                     task.setIntermediaryBlock(task.getReviveBlock());
                                     task.setReviveBlock(task.getInitialReviveBlock());
-                                    toAdd.add(task);
+                                } else {
+                                    mining.activeMiningTasks.remove(position, task);
                                 }
                             }
                         });
-
-                        toRemove.forEach(mining::removeExistingTask);
-                        mining.activeMiningTasks.addAll(toAdd);
                     });
             return TaskSchedule.tick(20);
         });
@@ -120,12 +113,12 @@ public abstract class SkyBlockRegenConfiguration {
     public static Block getRandomBlock(RegenerationConfig... regenerationConfigs) {
         int totalChance = Arrays.stream(regenerationConfigs).mapToInt(RegenerationConfig::chance).sum();
 
-        int random = (int) (Math.random() * totalChance);
+        int random = ThreadLocalRandom.current().nextInt(totalChance);
         int currentCumulativeChance = 0;
 
         for (RegenerationConfig config : regenerationConfigs) {
             currentCumulativeChance += config.chance();
-            if (random <= currentCumulativeChance) {
+            if (random < currentCumulativeChance) {
                 return config.block();
             }
         }

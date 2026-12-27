@@ -8,6 +8,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.SkillableMineComponent;
+import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 
 public class ActionSkillMiningHandler implements HypixelEventClass {
@@ -16,7 +17,7 @@ public class ActionSkillMiningHandler implements HypixelEventClass {
     public void run(CustomBlockBreakEvent event) {
         if (event.getPlayerPlaced()) return;
 
-        SkyBlockItem item = new SkyBlockItem(event.getMaterial());
+        SkyBlockItem item = MineableBlock.asBrokenItem(event.getMaterial());
 
         if (!item.hasComponent(SkillableMineComponent.class)) return;
 

@@ -70,7 +70,7 @@ public final class HotmSkillTree {
     private static TreeNodeDefinition pickobulus() {
         return node("pickobulus", "Pickobulus", 5, 8, 1).ability()
                 .powder(TreePowder.MITHRIL).value("stat", coreValue(60, 50))
-                .lore("", "<6>Pickaxe Ability: Pickobulus", "<7>Throw your pickaxe to create an", "<7>explosion on impact, mining all ores", "<7>within a <a>2 <7>block radius.", "<8>Cooldown: <a>{stat}s")
+                .lore("", "<6>Pickaxe Ability: Pickobulus", "<7>Throw your pickaxe to create an", "<7>explosion on impact, mining all ores", "<7>within a <a>3 <7>block radius.", "<8>Cooldown: <a>{stat}s")
                 .build();
     }
 
@@ -90,7 +90,7 @@ public final class HotmSkillTree {
 
     private static TreeNodeDefinition quickForge() {
         return node("quick_forge", "Quick Forge", 5, 7, 20)
-                .powder(TreePowder.MITHRIL).cost(4)
+                .powder(TreePowder.MITHRIL).cost(3.2)
                 .value("stat", context -> number(context.level() < 20 ? 10 + context.level() * 0.5 : 30))
                 .lore("<7>Decreases the time it takes to forge", "<7>by <a>{stat}%<7>.").build();
     }
@@ -117,7 +117,7 @@ public final class HotmSkillTree {
 
     private static TreeNodeDefinition mole() {
         return node("mole", "Mole", 3, 6, 200)
-                .powder(TreePowder.GEMSTONE).cost(2.2)
+                .powder(TreePowder.GEMSTONE).cost(2.17883)
                 .value("stat", context -> number(50 + ((context.level() - 1) * 350.0 / 199)))
                 .lore("<7>Grants <e>+{stat}▚ Mining Spread<7> when", "<7>mining Hard Stone.").build();
     }
@@ -149,7 +149,7 @@ public final class HotmSkillTree {
     private static TreeNodeDefinition coreOfTheMountain() {
         return node("core_of_the_mountain", "Core of the Mountain", 3, 5, 10)
                 .powder(level -> level < 3 ? TreePowder.MITHRIL : level < 7 ? TreePowder.GEMSTONE : TreePowder.GLACITE)
-                .costs(0, 50_000, 100_000, 200_000, 300_000, 400_000, 600_000, 750_000, 1_000_000, 1_250_000, 0)
+                .costs(0, 50_000, 100_000, 200_000, 300_000, 400_000, 500_000, 750_000, 1_000_000, 1_250_000, 0)
                 .customLore(HotmSkillTree::coreLore)
                 .build();
     }
@@ -176,7 +176,7 @@ public final class HotmSkillTree {
 
     private static TreeNodeDefinition subterraneanFisher() {
         return node("subterranean_fisher", "Subterranean Fisher", 2, 4, 40)
-                .powder(TreePowder.GEMSTONE).cost(3.7)
+                .powder(TreePowder.GEMSTONE).cost(3.07)
                 .value("statFishingSpeed", context -> number(context.level() * 0.5 + 5))
                 .value("statSeaCreatureChance", context -> number(context.level() * 0.1 + 1))
                 .require("keep_it_cool")
@@ -208,7 +208,7 @@ public final class HotmSkillTree {
         return node("maniac_miner", "Maniac Miner", 6, 4, 1).ability()
                 .powder(TreePowder.GEMSTONE).value("stat", coreValue(5, 10)).value("statDuration", coreValue(25, 30))
                 .require("core_of_the_mountain")
-                .lore("", "<6>Pickaxe Ability: Maniac Miner", "<7>Grants <2>+1Ⓟ Breaking Power<7> and a", "<7>stack of <6>+{stat}☘ Mining Fortune <8>(caps", "<8>at 1000) <7>per block broken for <a>{statDuration}s<7>.", "<7>Each block broken consumes <b>20 Mana<7>.", "<8>Cooldown: <a>120s").build();
+                .lore("", "<6>Pickaxe Ability: Maniac Miner", "<7>Grants <2>+1Ⓟ Breaking Power<7> and a", "<7>stack of <6>+{stat}☘ Mining Fortune <8>(caps", "<8>at 500) <7>per block broken for <a>{statDuration}s<7>.", "<7>Each block broken consumes <b>20 Mana<7>.", "<8>Cooldown: <a>120s").build();
     }
 
     private static TreeNodeDefinition powderBuff() {
@@ -292,7 +292,7 @@ public final class HotmSkillTree {
     private static TreeNodeDefinition gemstoneInfusion() {
         return node("gemstone_infusion", "Gemstone Infusion", 0, 0, 1).ability()
                 .powder(TreePowder.GLACITE).value("statDuration", coreValue(20, 25))
-                .lore("", "<6>Pickaxe Ability: Gemstone Infusion", "<7>Increases the effectiveness of", "<7><6>every Gemstone <7>in your pick's", "<7>Gemstone Slots by <a>100% <7>for <a>{statDuration}s<7>.", "<8>Cooldown: <a>140s").build();
+                .lore("", "<6>Pickaxe Ability: Gemstone Infusion", "<7>Increases the effectiveness of", "<7><6>every Gemstone <7>in your pick's", "<7>Gemstone Slots by <a>100% <7>for <a>{statDuration}s<7>.", "<8>Cooldown: <a>120s").build();
     }
 
     private static TreeNodeDefinition crystalline() {
@@ -309,7 +309,7 @@ public final class HotmSkillTree {
 
     private static TreeNodeDefinition miningMaster() {
         return node("mining_master", "Mining Master", 3, 0, 10)
-                .powder(TreePowder.GLACITE).cost(5).value("stat", level(0.1))
+                .powder(TreePowder.GLACITE).cost(level -> (long) Math.pow(level + 8, 5)).value("stat", level(0.1))
                 .lore("<7>Grants <5>+{stat}✧ Pristine<7>.").build();
     }
 
@@ -327,8 +327,8 @@ public final class HotmSkillTree {
 
     private static TreeNodeDefinition sheerForce() {
         return node("sheer_force", "Sheer Force", 6, 0, 1).ability()
-                .powder(TreePowder.GLACITE)
-                .lore("", "<6>Pickaxe Ability: Sheer Force", "<7>Grants <e>+200▚ Mining Spread<7> for <a><a>25s<7>.", "<8>Cooldown: <a>120s").build();
+                .powder(TreePowder.GLACITE).value("statDuration", coreValue(20, 25))
+                .lore("", "<6>Pickaxe Ability: Sheer Force", "<7>Grants <e>+200▚ Mining Spread<7> for <a>{statDuration}s<7>.", "<8>Cooldown: <a>120s").build();
     }
 
     private static TreeNodeDefinition.Builder node(String id, String name, int x, int y, int maxLevel) {

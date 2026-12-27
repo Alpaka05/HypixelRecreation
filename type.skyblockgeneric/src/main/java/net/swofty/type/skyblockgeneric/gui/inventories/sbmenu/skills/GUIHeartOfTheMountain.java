@@ -181,7 +181,9 @@ public class GUIHeartOfTheMountain implements StatefulView<GUIHeartOfTheMountain
         if (current < node.maxLevel()) {
             lore.add("");
             lore.add("<7>Cost");
-            if (current == 0) {
+            if (current == 0 && HotmService.isFree(node)) {
+                lore.add("<a>FREE");
+            } else if (current == 0) {
                 lore.add("<5><l>1 <5>Token of the Mountain");
             } else {
                 TreePowder powder = node.powder(current);
@@ -255,7 +257,7 @@ public class GUIHeartOfTheMountain implements StatefulView<GUIHeartOfTheMountain
     private net.minestom.server.item.ItemStack.Builder informationItem(SkyBlockPlayer player) {
         DatapointHOTM.PlayerHOTMData data = HotmService.data(player);
         List<String> lore = new ArrayList<>();
-        lore.add("<7>Token of the Mountain: <5>" + data.getAvailableTokens());
+        lore.add("<7>Token of the Mountain: <5>" + HotmService.availableTokens(player));
         lore.add("");
         lore.add("<8>Use <5>Token of the Mountain <8>to unlock");
         lore.add("<8>perks and abilities above!");
@@ -332,7 +334,7 @@ public class GUIHeartOfTheMountain implements StatefulView<GUIHeartOfTheMountain
 
     private void reset(SkyBlockPlayer player, ViewContext ctx) {
         if (HotmService.resetActiveTree(player) > 0) {
-            player.sendMessage(Text.of("<a>Your Heart of the Mountain perks have been reset."));
+            player.sendMessage(Text.of("<a>Reset your <5>Heart of the Mountain<a>! Your Perks and Abilities have been reset."));
             ctx.session(State.class).refresh();
         }
     }

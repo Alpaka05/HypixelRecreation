@@ -12,10 +12,12 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerDamageSkyBlockBlockEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.region.mining.BreakingTask;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
+import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.HashMap;
@@ -65,6 +67,12 @@ public class ActionPlayerDamageBlock implements HypixelEventClass {
             // If block doesn't break instantly and tool can't break it, return
             if (!handler.breaksInstantly() && !handler.canToolBreak(item)) {
                 return;
+            }
+            if (item.hasComponent(ItemRequirementsComponent.class)
+                    && !item.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return;
+            if (HotmAbilityService.breakingPower(player, item) < handler.getMiningPowerRequirement()) {
+                player.sendMessage("<c>You need a tool with a <a>Breaking Power <c>of <6>{}<c> to mine {}<c>! Speak to <d>Fragilis <c>by the entrance to the Crystal Hollows to learn more!",
+                        handler.getMiningPowerRequirement(), mineableBlock.getDisplayName());
             }
         }
 

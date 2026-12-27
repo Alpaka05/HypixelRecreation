@@ -155,7 +155,12 @@ public final class TreeNodeDefinition {
         }
 
         public Builder cost(double exponent) {
-            this.costProvider = level -> Math.round(Math.pow(level + 2, exponent));
+            this.costProvider = level -> (long) Math.pow(level + 2, exponent);
+            return this;
+        }
+
+        public Builder cost(Function<Integer, Long> provider) {
+            this.costProvider = provider;
             return this;
         }
 

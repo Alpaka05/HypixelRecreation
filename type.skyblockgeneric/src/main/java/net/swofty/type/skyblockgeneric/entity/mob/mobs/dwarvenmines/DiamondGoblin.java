@@ -2,15 +2,14 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines;
 
 import lombok.NonNull;
 import net.kyori.adventure.key.Key;
-import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
-import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.entity.mob.impl.OwnedGoblin;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
@@ -21,10 +20,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class DiamondGoblin extends BestiaryMob {
+public class DiamondGoblin extends OwnedGoblin {
 
-	public DiamondGoblin() {
-		super(EntityType.PLAYER);
+	@Override
+	public boolean isDiamond() {
+		return true;
 	}
 
 	@Override
@@ -90,7 +90,7 @@ public class DiamondGoblin extends BestiaryMob {
 			@Override
 			public @NonNull List<LootRecord> getLootTable() {
 				return List.of(
-                        new LootRecord(ItemType.MITHRIL, 20, 100, BestiaryDropRarity.COMMON)
+                        new LootRecord(ItemType.MITHRIL, 32, 100, BestiaryDropRarity.COMMON)
 				);
 			}
 
@@ -113,7 +113,7 @@ public class DiamondGoblin extends BestiaryMob {
 
 	@Override
 	public OtherLoot getOtherLoot() {
-		return new OtherLoot(20, 250, 100);
+		return new OtherLoot(163, 36, 100);
 	}
 
 	@Override

@@ -1,15 +1,25 @@
 package net.swofty.type.skyblockgeneric.skilltree;
 
+import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
+import net.swofty.type.skyblockgeneric.event.custom.PowderGainEvent;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class HotmService {
+    public static final ZoneId HYPIXEL_TIME_ZONE = ZoneId.of("America/New_York");
     private static final SkillTreeDefinition DEFINITION = SkillTreeRegistry.get(SkillTreeType.HOTM);
+    private static final String CORE = "core_of_the_mountain";
+    private static volatile double eventPowderMultiplier = 1;
 
     private HotmService() {
     }
@@ -79,7 +89,7 @@ public final class HotmService {
 
     public static boolean canAffordNextLevel(SkyBlockPlayer player, TreeNodeDefinition node) {
         int level = level(player, node);
-        if (level == 0) return data(player).getAvailableTokens() > 0;
+        if (level == 0) return isFree(node) || availableTokens(player) > 0;
         return data(player).getPowder(node.powder(level)) >= node.cost(level);
     }
 
@@ -93,7 +103,11 @@ public final class HotmService {
             int current = state.level(node.id());
             if (current >= node.maxLevel()) break;
             if (current == 0) {
-                if (!available(player, node) || !data.spendToken()) break;
+                if (!available(player, node)) break;
+                if (!isFree(node)) {
+                    if (availableTokens(player) <= 0) break;
+                    data.setTokensSpent(data.getTokensSpent() + 1);
+                }
             } else {
                 long cost = node.cost(current);
                 TreePowder powder = node.powder(current);
@@ -103,16 +117,82 @@ public final class HotmService {
             changed++;
         }
 
-        if (changed > 0) save(player, data);
+        if (changed > 0) {
+            save(player, data);
+            if (node.id().equals(CORE)) awardLevelCauses(player, "core-of-the-mountain-", state.level(CORE));
+        }
         return changed;
+    }
+
+    public static int availableTokens(SkyBlockPlayer player) {
+        DatapointHOTM.PlayerHOTMData data = data(player);
+        return Math.max(0, data.getTokens() + HotmPerks.bonusTokens(activeTree(player)) - data.getTokensSpent());
+    }
+
+    /**
+     * Core of the Mountain is the only perk that is unlocked without a token.
+     */
+    public static boolean isFree(TreeNodeDefinition node) {
+        return node.id().equals(CORE);
+    }
+
+    public static void addExperience(SkyBlockPlayer player, long amount) {
+        DatapointHOTM.PlayerHOTMData data = data(player);
+        data.addExperience(amount);
+        save(player, data);
+        awardLevelCauses(player, "heart-of-the-mountain-", data.getTier());
+    }
+
+    private static void awardLevelCauses(SkyBlockPlayer player, String causePrefix, int level) {
+        for (int current = 1; current <= level; current++) {
+            SkyBlockLevelCauseAbstr cause = SkyBlockLevelCause.getCause(causePrefix + current);
+            if (cause != null) player.getSkyBlockExperience().addExperience(cause);
+        }
+    }
+
+    /**
+     * @param mined whether the powder comes from breaking a block, which more bonuses apply to
+     */
+    public static void addPowder(SkyBlockPlayer player, TreePowder powder, double amount, boolean mined) {
+        SkillTreeState tree = activeTree(player);
+        boolean skyMall = mined && HotmPerks.hasSkyMallBuff(player, SkyMallBuff.POWDER);
+        double total = amount * HotmPerks.powderMultiplier(tree, skyMall) * eventPowderMultiplier;
+        long gained = (long) total;
+        if (ThreadLocalRandom.current().nextDouble() < total - gained) gained++;
+
+        DatapointHOTM.PlayerHOTMData data = data(player);
+        data.addPowder(powder, gained);
+        save(player, data);
+        HypixelEventHandler.callCustomEvent(new PowderGainEvent(player, powder, gained));
+    }
+
+    /**
+     * Daily Powder pays out for the first ore of each real-life day.
+     */
+    public static void claimDailyPowder(SkyBlockPlayer player, TreePowder powder) {
+        if (!HotmPerks.has(activeTree(player), "daily_powder")) return;
+        DatapointHOTM.PlayerHOTMData data = data(player);
+        long today = LocalDate.now(HYPIXEL_TIME_ZONE).toEpochDay();
+        if (data.getLastDailyPowder() == today) return;
+        data.setLastDailyPowder(today);
+        addPowder(player, powder, 500D * data.getTier(), false);
+    }
+
+    public static void setEventPowderMultiplier(double multiplier) {
+        eventPowderMultiplier = multiplier;
     }
 
     public static boolean toggleAbility(SkyBlockPlayer player, TreeNodeDefinition node) {
         if (!node.ability() || level(player, node) <= 0) return false;
         DatapointHOTM.PlayerHOTMData data = data(player);
         SkillTreeState state = activeTree(player);
-        state.setSelectedAbility(node.id().equals(state.getSelectedAbility()) ? null : node.id());
+        boolean select = !node.id().equals(state.getSelectedAbility());
+        state.setSelectedAbility(select ? node.id() : null);
         save(player, data);
+        if (select) {
+            player.sendMessage("<a>You selected <6>{} <a>as your Pickaxe Ability. This ability will apply to all of your pickaxes!",
+                    node.name());
+        }
         return true;
     }
 
@@ -132,7 +212,7 @@ public final class HotmService {
         int reset = 0;
 
         for (TreeNodeDefinition node : DEFINITION.nodes()) {
-            if (node.id().equals("core_of_the_mountain")) continue;
+            if (node.id().equals(CORE)) continue;
             int level = state.level(node.id());
             if (level <= 0) continue;
             data.setTokensSpent(Math.max(0, data.getTokensSpent() - 1));
@@ -152,7 +232,7 @@ public final class HotmService {
         return DEFINITION;
     }
 
-    private static void save(SkyBlockPlayer player, DatapointHOTM.PlayerHOTMData data) {
+    static void save(SkyBlockPlayer player, DatapointHOTM.PlayerHOTMData data) {
         player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).setValue(data);
     }
 }
