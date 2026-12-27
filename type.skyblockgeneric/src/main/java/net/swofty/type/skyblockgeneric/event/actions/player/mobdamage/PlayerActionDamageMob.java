@@ -33,7 +33,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
 
     @PhasedEvent(node = EventNodes.ALL, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)
     public void run(EntityAttackEvent event) {
-        if (event.getTarget().getEntityType().equals(EntityType.PLAYER)) return;
+        if (event.getTarget() instanceof SkyBlockPlayer) return;
         if (!event.getEntity().getEntityType().equals(EntityType.PLAYER)) return;
         SkyBlockPlayer player = (SkyBlockPlayer) event.getEntity();
         SkyBlockItem heldItem = new SkyBlockItem(player.getItemInMainHand());

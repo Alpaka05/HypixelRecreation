@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
+import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -50,10 +51,10 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         boolean critical = hit.getValue();
 
         float damageAmount = (float) damage;
-        if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical)) return;
+        if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical, DamageType.ARROW)) return;
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY);
-        AttackService.scheduleExtraHits(shooter, collidedWith, damageAmount, critical, ferocity);
+        AttackService.scheduleExtraHits(shooter, collidedWith, damageAmount, critical, ferocity, DamageType.ARROW);
 
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(shooter.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
         SkyBlockItem pet = shooter.getPetData().getEnabledPet();

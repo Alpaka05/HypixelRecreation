@@ -16,6 +16,7 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.utility.ScheduleUtility;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.custom.ArrowHitBlockEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import org.jetbrains.annotations.NotNull;
@@ -83,8 +84,8 @@ public class ArrowEntityImpl extends LivingEntity {
             if (collisionResult != null && collisionResult.entity() != shooter) {
                 Entity entity = collisionResult.entity();
                 EntityType entityType = entity.getEntityType();
-                if (entityType == EntityType.PLAYER ||
-                        entityType == EntityType.ARMOR_STAND) {
+                if (!(entity instanceof SkyBlockMob) && (entityType == EntityType.PLAYER ||
+                        entityType == EntityType.ARMOR_STAND)) {
                     return;
                 }
 

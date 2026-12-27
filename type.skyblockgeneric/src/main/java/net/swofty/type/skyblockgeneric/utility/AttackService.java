@@ -7,6 +7,7 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
+import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -23,12 +24,17 @@ public final class AttackService {
     }
 
     public static boolean applyHit(SkyBlockPlayer attacker, SkyBlockMob target, float damage, boolean critical) {
+        return applyHit(attacker, target, damage, critical, DamageType.PLAYER_ATTACK);
+    }
+
+    public static boolean applyHit(SkyBlockPlayer attacker, SkyBlockMob target, float damage, boolean critical,
+                                   RegistryKey<DamageType> type) {
         if (target.isRemoved() || target.isDead()) return false;
 
         Instance instance = target.getInstance();
         Pos position = target.getPosition();
         boolean applied = target.damage(new Damage(
-                DamageType.PLAYER_ATTACK,
+                type,
                 attacker,
                 attacker,
                 attacker.getPosition(),
@@ -53,13 +59,18 @@ public final class AttackService {
 
     public static void scheduleExtraHits(SkyBlockPlayer attacker, SkyBlockMob target,
                                          float damage, boolean critical, double ferocity) {
+        scheduleExtraHits(attacker, target, damage, critical, ferocity, DamageType.PLAYER_ATTACK);
+    }
+
+    public static void scheduleExtraHits(SkyBlockPlayer attacker, SkyBlockMob target, float damage,
+                                         boolean critical, double ferocity, RegistryKey<DamageType> type) {
         double effectiveFerocity = Math.max(0D, Math.min(MAX_FEROCITY, ferocity));
         int extraHits = calculateExtraHits(effectiveFerocity, ThreadLocalRandom.current().nextDouble(100D));
 
         for (int hit = 0; hit < extraHits; hit++) {
             int delay = EXTRA_HIT_DELAY_TICKS * (hit + 1);
             MinecraftServer.getSchedulerManager().scheduleTask(
-                    () -> applyHit(attacker, target, damage, critical),
+                    () -> applyHit(attacker, target, damage, critical, type),
                     TaskSchedule.tick(delay),
                     TaskSchedule.stop()
             );
