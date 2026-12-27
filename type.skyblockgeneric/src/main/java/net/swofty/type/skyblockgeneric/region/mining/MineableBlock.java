@@ -19,6 +19,11 @@ public enum MineableBlock {
     END_STONE(Material.END_STONE, MiningHandlers.pickaxe(30, 1), MiningBlockClassification.blockBlock()),
     OBSIDIAN(Material.END_STONE, MiningHandlers.pickaxe(500, 4), MiningBlockClassification.blockBlock()),
 
+    // Crimson Isle blocks that ignore Mining Speed
+    RED_SAND(Material.RED_SAND, MiningHandlers.shovel(0.5), MiningBlockClassification.blockBlock()),
+    MYCELIUM(Material.MYCELIUM, MiningHandlers.shovel(0.6), MiningBlockClassification.blockBlock()),
+    GLOWSTONE(Material.GLOWSTONE, MiningHandlers.shovel(0.3), MiningBlockClassification.blockBlock()),
+
     // Mineable blocks (same speed for all tools and hand)
     ICE(Material.ICE, MiningHandlers.hand(10, 1), MiningBlockClassification.blockBlock()),
 
@@ -27,6 +32,7 @@ public enum MineableBlock {
     ORE_COAL(Material.COAL_ORE, MiningHandlers.pickaxe(30, 1), MiningBlockClassification.oreBlock()),
     ORE_GOLD(Material.GOLD_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
     ORE_DIAMOND(Material.DIAMOND_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
+    ORE_QUARTZ(Material.NETHER_QUARTZ_ORE, MiningHandlers.pickaxe(30, 1), MiningBlockClassification.oreBlock()),
     ORE_REDSTONE(Material.REDSTONE_ORE, MiningHandlers.pickaxe(30, 3), MiningBlockClassification.oreBlock()),
 
     // Break time with axe = blockStrength / axe_strength from AxeComponent
