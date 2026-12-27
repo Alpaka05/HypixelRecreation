@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import lombok.NonNull;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
@@ -12,11 +14,16 @@ import java.util.List;
 import java.util.Map;
 
 public class EnchantmentLooting implements Ench, EnchFromTable {
-    public static final int[] MULTIPLIERS = new int[]{15, 30, 45, 60, 75};
+    public static final double[] MAGIC_FIND = new double[]{2.5, 5, 7.5, 10, 15};
 
     @Override
     public String getDescription(int level) {
-        return "Increases the chance of a Monster dropping an item by <a>" + MULTIPLIERS[level - 1] + "%<7>.";
+        return "Grants <a>+" + MAGIC_FIND[level - 1] + " <stat:magic_find><7>.";
+    }
+
+    @Override
+    public ItemStatistics getStatistics(int level) {
+        return ItemStatistics.builder().withBase(ItemStatistic.MAGIC_FIND, MAGIC_FIND[level - 1]).build();
     }
 
     @Override

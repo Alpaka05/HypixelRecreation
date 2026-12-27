@@ -6,4 +6,8 @@ public final class EnchantmentChance extends ExperimentRewardEnchantment {
     public EnchantmentChance() {
         super("Increases the chance of a monster dropping an item by <a>{level}5%<7>.", EnchantItemGroups.BOW);
     }
+
+    public static int dropChanceBonus(int level) {
+        return level * 10 + 5;
+    }
 }

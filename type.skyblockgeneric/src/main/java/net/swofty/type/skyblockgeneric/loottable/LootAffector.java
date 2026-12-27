@@ -4,7 +4,7 @@ import lombok.Getter;
 import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
-import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLooting;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentChance;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLuck;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -14,7 +14,6 @@ import java.util.Map;
 public enum LootAffector {
 
     MAGIC_FIND((player, original, mob) -> {
-        if (original >= 0.05) return original;
         if (mob != null) {
             return original + (original * player.getStatistics().allStatistics(player, mob).getOverall(ItemStatistic.MAGIC_FIND) * 0.01);
         } else {
@@ -39,11 +38,11 @@ public enum LootAffector {
         return original + (original * total * 0.01);
     }),
 
-    ENCHANTMENT_LOOTING((player, original, mob) -> {
-        Map<Integer, Integer> enchants = player.getStatistics().getAllOfEnchants(EnchantmentType.LOOTING, true);
+    ENCHANTMENT_CHANCE((player, original, mob) -> {
+        Map<Integer, Integer> enchants = player.getStatistics().getAllOfEnchants(EnchantmentType.CHANCE, true);
         int total = 0;
         for (int level : enchants.keySet()) {
-            total += EnchantmentLooting.MULTIPLIERS[level - 1] * enchants.get(level);
+            total += EnchantmentChance.dropChanceBonus(level) * enchants.get(level);
         }
         return original + (original * total * 0.01);
     });
