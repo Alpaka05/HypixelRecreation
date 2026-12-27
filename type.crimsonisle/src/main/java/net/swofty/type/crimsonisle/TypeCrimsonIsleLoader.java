@@ -6,6 +6,8 @@ import net.swofty.commons.CustomWorlds;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.redis.RedisMessageHandler;
+import net.swofty.type.crimsonisle.miniboss.CrimsonMinibossManager;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.SkyBlockTypeLoader;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
@@ -35,7 +37,7 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
 
     @Override
     public void afterInitialize(MinecraftServer server) {
-
+        CrimsonMinibossManager.initialize(HypixelConst.getInstanceContainer());
     }
 
     @Override
