@@ -80,6 +80,8 @@ items:
     material: PLAYER_HEAD
     name: Dwarf Turtle Shelmet
     components:
+      - id: PET_ITEM
+        statistics: {true_defense: 10}
       - id: SELLABLE
         value: 250000.0
       - id: SKULL_HEAD

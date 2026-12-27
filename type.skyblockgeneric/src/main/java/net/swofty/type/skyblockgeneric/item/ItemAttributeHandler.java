@@ -119,7 +119,9 @@ public class ItemAttributeHandler {
 
     public ItemAttributePetData.PetData getPetData() {
         if (item.hasComponent(PetComponent.class)) {
-            return ((ItemAttributePetData) item.getAttribute("pet_data")).getValue();
+            ItemAttributePetData.PetData data = ((ItemAttributePetData) item.getAttribute("pet_data")).getValue();
+            data.setMaxLevel(item.getComponent(PetComponent.class).getMaxLevel());
+            return data;
         } else {
             throw new RuntimeException("Item is not a pet");
         }

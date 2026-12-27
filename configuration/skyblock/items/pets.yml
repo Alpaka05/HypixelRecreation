@@ -917,6 +917,7 @@ items:
         skill_category: COMBAT
         skull_texture: 2e9f9b1fc014166cb46a093e5349b2bf6edd201b680d62e48dbf3af9b0459116
         handler_id: GOLDEN_DRAGON
+        max_level: 200
       - id: TRACKED_UNIQUE
   - id: GOLEM_PET
     material: player_head
@@ -1207,6 +1208,7 @@ items:
         skill_category: FORAGING
         skull_texture: 4099589796de185787ab92c3066d0d0af832ffad7153a42bb2e2d23598e7ea60
         handler_id: JADE_DRAGON
+        max_level: 200
       - id: TRACKED_UNIQUE
   - id: JELLYFISH_PET
     material: player_head
@@ -2076,6 +2078,7 @@ items:
         skill_category: FARMING
         skull_texture: 9b7c3de075a2bb238ef51431206b10d586cb2a5b1cc41fe851cc5f0b02d357c7
         handler_id: ROSE_DRAGON
+        max_level: 200
       - id: TRACKED_UNIQUE
   - id: SCATHA_PET
     material: player_head

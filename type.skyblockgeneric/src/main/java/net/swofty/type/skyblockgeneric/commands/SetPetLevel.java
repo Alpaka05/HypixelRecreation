@@ -1,7 +1,6 @@
 package net.swofty.type.skyblockgeneric.commands;
 
 import net.minestom.server.command.builder.arguments.number.ArgumentInteger;
-import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePetData;
 import net.swofty.type.generic.command.CommandParameters;
 import net.swofty.type.generic.command.HypixelCommand;
@@ -27,7 +26,7 @@ public class SetPetLevel extends HypixelCommand {
 
             player.updateItem(PlayerItemOrigin.MAIN_HAND, (item) -> {
                 ItemAttributePetData.PetData data = item.getAttributeHandler().getPetData();
-                data.setLevel(levelAsInt, Rarity.COMMON);
+                data.setLevel(levelAsInt, item.getAttributeHandler().getRarity());
                 item.getAttributeHandler().setPetData(data);
             });
 

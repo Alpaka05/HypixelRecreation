@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.player;
 
+import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
 import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.event.player.PlayerEntityInteractEvent;
 import net.swofty.type.generic.event.EventNodes;
@@ -18,9 +19,11 @@ public class ActionPlayerInteractPet implements HypixelEventClass {
         if (!(event.getTarget() instanceof PetEntityImpl target)) return;
 
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
-        SkyBlockItem skinItem = new SkyBlockItem(player.getItemInMainHand());
-        if (!skinItem.hasComponent(PetSkinComponent.class)) return;
-
-        skinItem.getComponent(PetSkinComponent.class).apply(player, skinItem, target);
+        SkyBlockItem heldItem = new SkyBlockItem(player.getItemInMainHand());
+        if (heldItem.hasComponent(PetSkinComponent.class)) {
+            heldItem.getComponent(PetSkinComponent.class).apply(player, heldItem, target);
+        } else if (heldItem.hasComponent(PetItemComponent.class)) {
+            heldItem.getComponent(PetItemComponent.class).apply(player, heldItem, target);
+        }
     }
 }

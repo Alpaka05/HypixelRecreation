@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import java.util.function.Predicate;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -143,6 +144,28 @@ public class PlayerStatistics {
         return total;
     }
 
+    /**
+     * Statistics of the worn armor pieces that match, including their reforges, gemstones and enchantments.
+     */
+    public ItemStatistics wornArmorStatistics(Predicate<ItemType> filter) {
+        ItemStatistics total = ItemStatistics.empty();
+        for (SkyBlockItem item : getPossibleRuneItems().subList(1, 5)) {
+            if (item == null || item.getAttributeHandler().getPotentialType() == null) continue;
+            if (!filter.test(item.getAttributeHandler().getPotentialType())) continue;
+            total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
+                    calculateExtraItemStatisticsToAdd(item, null, null)));
+        }
+        return total;
+    }
+
+    public ItemStatistics hotPotatoBookStatistics() {
+        ItemStatistics total = ItemStatistics.empty();
+        for (SkyBlockItem item : getPossibleRuneItems()) {
+            if (item != null) total = getHotPotatoBookStatistics(item, total);
+        }
+        return total;
+    }
+
     // Returns a map of Level : Amount of that level
     public @NonNull Map<Integer, Integer> getAllOfEnchants(EnchantmentType enchantmentType,
                                                            boolean includeAccessories) {
@@ -205,13 +228,7 @@ public class PlayerStatistics {
     private ItemStatistics petStats(SkyBlockItem pet, @Nullable LivingEntity entity) {
         ItemStatistics stats = ItemStatistics.empty();
         if (player.getPetData().getEnabledPet() == pet) {
-            PetComponent component = pet.getComponent(PetComponent.class);
-            ItemStatistics baseStatistics = component.getBaseStatistics();
-            ItemStatistics perLevelStatistics = component.getPerLevelStatistics(
-                    pet.getAttributeHandler().getRarity()
-            );
-            int level = pet.getAttributeHandler().getPetData().getAsLevel(pet.getAttributeHandler().getRarity());
-            stats = ItemStatistics.add(baseStatistics, ItemStatistics.multiply(perLevelStatistics, level));
+            stats = pet.getComponent(PetComponent.class).getStatistics(pet);
         }
         for (PetAbility ability : player.getPetData().getAbilities(pet)) {
             stats = ItemStatistics.add(stats, ability.getStatistics(player, pet, entity));

@@ -134,6 +134,8 @@ items:
     material: PLAYER_HEAD
     name: "Washed Up Souvenir"
     components:
+      - id: PET_ITEM
+        statistics: {sea_creature_chance: 5}
       - id: SELLABLE
         value: 250000.0
       - id: SKULL_HEAD
