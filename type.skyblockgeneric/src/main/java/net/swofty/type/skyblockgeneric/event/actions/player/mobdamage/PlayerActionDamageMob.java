@@ -1,7 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
 import net.minestom.server.entity.Entity;
-import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.event.entity.EntityAttackEvent;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -34,9 +33,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
 
     @PhasedEvent(node = EventNodes.ALL, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)
     public void run(EntityAttackEvent event) {
-        if (event.getTarget().getEntityType().equals(EntityType.PLAYER)) return;
-        if (!event.getEntity().getEntityType().equals(EntityType.PLAYER)) return;
-        SkyBlockPlayer player = (SkyBlockPlayer) event.getEntity();
+        if (event.getTarget() instanceof SkyBlockPlayer) return;
+        if (!(event.getEntity() instanceof SkyBlockPlayer player)) return;
         SkyBlockItem heldItem = new SkyBlockItem(player.getItemInMainHand());
         if (heldItem.hasComponent(ItemRequirementsComponent.class)
                 && !heldItem.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return;
