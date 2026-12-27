@@ -39,7 +39,7 @@ public abstract class SkyBlockMinion {
                     .withY(updatedYLevel), 2 + minion.getBonusRange());
 
             for (Pos position : positions) {
-                if (!Arrays.asList(material).contains(container.getBlock(position))) {
+                if (Arrays.stream(material).noneMatch(container.getBlock(position)::compare)) {
                     return false;
                 }
             }

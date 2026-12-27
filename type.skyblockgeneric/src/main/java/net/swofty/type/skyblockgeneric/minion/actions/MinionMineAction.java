@@ -5,8 +5,7 @@ import lombok.Getter;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
-import net.minestom.server.item.Material;
-import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
@@ -15,11 +14,23 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 @AllArgsConstructor
 @Getter
 public class MinionMineAction extends MinionAction {
     private final Block toMine;
+    private final ItemType drop;
+    private final int minimumAmount;
+    private final int maximumAmount;
+
+    public MinionMineAction(Block toMine) {
+        this(toMine, ItemType.get(toMine.key().value()), 1);
+    }
+
+    public MinionMineAction(Block toMine, ItemType drop, int amount) {
+        this(toMine, drop, amount, amount);
+    }
 
     @Override
     public @NotNull List<SkyBlockItem> onAction(MinionActionEvent event, IslandMinionData.IslandMinion minion, Instance island) {
@@ -50,28 +61,11 @@ public class MinionMineAction extends MinionAction {
 
         return hasAir ?
                 new ArrayList<>() :
-                List.of(new SkyBlockItem(Material.fromKey(toMine.key())));
+                List.of(new SkyBlockItem(drop, ThreadLocalRandom.current().nextInt(minimumAmount, maximumAmount + 1)));
     }
 
     @Override
     public boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island) {
-        List<ItemQuantifiable> items = minion.getItemsInMinion();
-
-        if (items.stream().noneMatch(item -> {
-            return item.getItem().getMaterial() == Material.fromKey(toMine.key());
-        })) {
-            return true;
-        }
-
-        boolean shouldAllow = false;
-        for (ItemQuantifiable item : items) {
-            if (item.getItem().getMaterial() == Material.fromKey(toMine.key())) {
-                if (item.getAmount() != 64) {
-                    shouldAllow = true;
-                }
-            }
-        }
-
-        return !shouldAllow;
+        return minion.isStorageFull();
     }
 }

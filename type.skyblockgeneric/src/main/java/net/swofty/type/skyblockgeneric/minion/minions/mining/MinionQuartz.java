@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.minion.minions.mining;
 import net.minestom.server.color.Color;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
 import net.swofty.type.skyblockgeneric.minion.actions.MinionMineAction;
@@ -76,6 +77,6 @@ public class MinionQuartz extends SkyBlockMinion {
 
     @Override
     public MinionAction getAction() {
-        return new MinionMineAction(Block.NETHER_QUARTZ_ORE);
+        return new MinionMineAction(Block.NETHER_QUARTZ_ORE, ItemType.QUARTZ, 1);
     }
 }

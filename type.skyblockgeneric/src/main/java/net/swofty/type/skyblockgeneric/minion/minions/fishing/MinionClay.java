@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.minion.minions.fishing;
 import net.minestom.server.color.Color;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
 import net.swofty.type.skyblockgeneric.minion.actions.MinionMineAction;
@@ -73,6 +74,6 @@ public class MinionClay extends SkyBlockMinion {
 
     @Override
     public MinionAction getAction() {
-        return new MinionMineAction(Block.CLAY);
+        return new MinionMineAction(Block.CLAY, ItemType.CLAY_BALL, 4);
     }
 }

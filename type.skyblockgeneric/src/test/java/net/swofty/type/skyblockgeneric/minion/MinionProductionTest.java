@@ -4,6 +4,7 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.utils.Direction;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.skyblockgeneric.entity.MinionEntityImpl;
@@ -21,7 +22,11 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -67,6 +72,53 @@ class MinionProductionTest {
 
         assertTrue(produced.getOrDefault(mainItem, 0) > 0, () -> "produced " + produced);
         assertTrue(meetsExpectations(minion), "minion must not break its own layout");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "COAL,COAL,1,1", "IRON,IRON_ORE,1,1", "GOLD,GOLD_ORE,1,1", "DIAMOND,DIAMOND,1,1",
+            "EMERALD,EMERALD,1,1", "QUARTZ,QUARTZ,1,1", "LAPIS,LAPIS_LAZULI,4,8", "REDSTONE,REDSTONE,3,6",
+            "MITHRIL,MITHRIL,2,2", "GLOWSTONE,GLOWSTONE_DUST,2,4", "SNOW,SNOWBALL,4,4", "HARD_STONE,HARD_STONE,2,2",
+            "CLAY,CLAY_BALL,4,4", "COCOA_BEANS,COCOA_BEANS,3,3", "COBBLESTONE,COBBLESTONE,1,1", "OBSIDIAN,OBSIDIAN,1,1",
+            "ENDSTONE,END_STONE,1,1", "GRAVEL,GRAVEL,1,1", "SAND,SAND,1,1", "ICE,ICE,1,1"
+    })
+    void harvestsTheRightAmountAndStoresIt(MinionRegistry type, ItemType item, int minimum, int maximum) {
+        IslandMinionData.IslandMinion minion = place(type);
+        MinionAction action = minion.getMinion().asSkyBlockMinion().getAction();
+        Set<Integer> amounts = new TreeSet<>();
+
+        for (int i = 0; i < ACTIONS; i++) {
+            assertTrue(meetsExpectations(minion), "minion must not break its own layout");
+            List<SkyBlockItem> harvest = perform(action, minion, island);
+            for (SkyBlockItem harvested : harvest) {
+                assertEquals(item, harvested.getAttributeHandler().getPotentialType());
+                amounts.add(harvested.getAmount());
+            }
+            MinionAction.onMinionIteration(minion, minion.getMinion().asSkyBlockMinion(), harvest);
+        }
+
+        assertEquals(IntStream.rangeClosed(minimum, maximum).boxed().collect(Collectors.toSet()), amounts);
+        assertEquals(1, minion.getItemsInMinion().size());
+        assertTrue(minion.getItemsInMinion().getFirst().getAmount() > 64 - maximum);
+    }
+
+    @Test
+    void cocoaBeansAreRipeAndAttachedToALog() {
+        IslandMinionData.IslandMinion minion = place(MinionRegistry.COCOA_BEANS);
+        work(minion, island);
+
+        int planted = 0;
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                Block block = island.getBlock(MINION.add(x, 0, z));
+                if (!block.compare(Block.COCOA)) continue;
+                planted++;
+                Direction facing = Direction.valueOf(block.getProperty("facing").toUpperCase());
+                assertEquals("2", block.getProperty("age"));
+                assertTrue(island.getBlock(MINION.add(x + facing.normalX(), 0, z + facing.normalZ())).compare(Block.JUNGLE_LOG));
+            }
+        }
+        assertTrue(planted >= 11, "planted " + planted);
     }
 
     @Test
