@@ -3008,6 +3008,8 @@ public enum ItemType {
 
   MAGMA_ROD(Material.FISHING_ROD, Rarity.RARE),
 
+  MAGMA_URCHIN(Material.FIRE_CHARGE, Rarity.EPIC),
+
   MAMMOTH_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   MANA_DISINTEGRATOR(Material.PLAYER_HEAD, Rarity.RARE),
@@ -3201,6 +3203,8 @@ public enum ItemType {
   MOLE_HAT(Material.PLAYER_HEAD, Rarity.COMMON),
 
   MOLE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
+  MOLTEN_CUBE(Material.MAGMA_CREAM, Rarity.RARE),
 
   MONKEY_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
