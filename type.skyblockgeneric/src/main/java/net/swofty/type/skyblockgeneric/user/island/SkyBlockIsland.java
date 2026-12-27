@@ -6,6 +6,7 @@ import net.hollowcube.polar.PolarLoader;
 import net.hollowcube.polar.PolarWorld;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.MinecraftServer;
+import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.instance.InstanceContainer;
@@ -34,6 +35,8 @@ import org.tinylog.Logger;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -69,9 +72,38 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
     @Setter
     private Integer islandVersion;
 
+    /** Guests who were kicked, they may return once the island has been unloaded. */
+    private final Set<UUID> kickedGuests = ConcurrentHashMap.newKeySet();
+    private final SkyBlockEditableWorldHandle guestHandle = new SkyBlockEditableWorldHandle() {
+        @Override
+        public WorldBuildLimits getBuildLimits() {
+            return BUILD_LIMITS;
+        }
+
+        @Override
+        public boolean canEdit(Point point) {
+            return false;
+        }
+
+        @Override
+        public Optional<String> getDeniedBuildMessage(Point point) {
+            return Optional.empty();
+        }
+    };
+
     @Override
     public WorldBuildLimits getBuildLimits() {
         return BUILD_LIMITS;
+    }
+
+    public List<SkyBlockPlayer> getGuests() {
+        return SkyBlockGenericLoader.getLoadedPlayers().stream()
+                .filter(player -> player.getVisitedIsland() == this).toList();
+    }
+
+    /** Stops announcing an island whose owner went visiting instead, so it can be hosted elsewhere. */
+    public synchronized void releaseUnloaded() {
+        if (loading == null) loadedIslands.remove(islandID, this);
     }
 
     public SkyBlockIsland(UUID islandID, UUID profileID) {

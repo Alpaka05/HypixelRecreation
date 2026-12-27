@@ -36,7 +36,7 @@ public class InteractableRegistry {
         ).build());
         register("MOVE_JERRY_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> {
-                    if (!HypixelConst.isIslandServer() && !HypixelConst.isGarden()) {
+                    if (player.isGuest() || !HypixelConst.isIslandServer() && !HypixelConst.isGarden()) {
                         player.sendMessage("<c>You can't move Jerry here! He doesn't belong here!");
                         return;
                     }
@@ -72,7 +72,7 @@ public class InteractableRegistry {
         ).build());
         register("MOVE_SAM_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> {
-                    if (!HypixelConst.isIslandServer()) {
+                    if (player.isGuest() || !HypixelConst.isIslandServer()) {
                         player.sendMessage("<c>You can't move Sam here! She doesn't belong here!");
                         return;
                     }
