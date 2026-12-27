@@ -29,6 +29,7 @@ import net.swofty.type.generic.data.datapoints.DatapointRank;
 import net.swofty.type.generic.data.datapoints.DatapointString;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.experience.PlayerExperienceHandler;
+import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.v2.StatefulView;
 import net.swofty.type.generic.gui.v2.StatelessView;
 import net.swofty.type.generic.gui.v2.View;
@@ -168,6 +169,17 @@ public class HypixelPlayer extends Player {
             }
             default -> throw new IllegalArgumentException("View must be either StatefulView or StatelessView");
         }
+	}
+
+	/**
+	 * Ends every open menu so that the items it holds are back in the player's data. Must run before the
+	 * data is written for the last time (quit, server transfer, shutdown). Safe to call repeatedly.
+	 */
+	public void releaseMenuItems() {
+		HypixelInventoryGUI gui = HypixelInventoryGUI.GUI_MAP.remove(getUuid());
+		if (gui != null) gui.suddenlyQuit(gui.getInventory(), this);
+		ViewNavigator.remove(this);
+		if (getOpenInventory() != null) closeInventory();
 	}
 
 	public ProxyPlayer asProxyPlayer() {

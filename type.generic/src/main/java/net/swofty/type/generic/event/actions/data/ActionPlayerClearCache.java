@@ -11,9 +11,9 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.generic.gui.HypixelAnvilGUI;
 import net.swofty.type.generic.gui.HypixelSignGUI;
-import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.generic.user.categories.CustomGroups;
+import org.tinylog.Logger;
 
 public class ActionPlayerClearCache implements HypixelEventClass {
 
@@ -21,6 +21,12 @@ public class ActionPlayerClearCache implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = false, phase = EventPhase.DISCONNECT)
     public void run(PlayerDisconnectEvent event) {
         final HypixelPlayer player = (HypixelPlayer) event.getPlayer();
+
+        try {
+            player.releaseMenuItems();
+        } catch (Exception exception) {
+            Logger.error(exception, "Failed to return the open menu's items to {}", player.getUuid());
+        }
 
         // Remove from caches
         CustomGroups.staffMembers.remove(player);
@@ -32,12 +38,6 @@ public class ActionPlayerClearCache implements HypixelEventClass {
         if (HypixelAnvilGUI.anvilGUIs.containsKey(player)) {
             HypixelAnvilGUI.anvilGUIs.get(player).getValue().complete(null);
             HypixelAnvilGUI.anvilGUIs.remove(player);
-        }
-        if (HypixelInventoryGUI.GUI_MAP.containsKey(player.getUuid())) {
-            HypixelInventoryGUI.GUI_MAP.get(player.getUuid()).suddenlyQuit(
-                    HypixelInventoryGUI.GUI_MAP.get(player.getUuid()).getInventory(),
-                    player);
-            HypixelInventoryGUI.GUI_MAP.remove(player.getUuid());
         }
         HypixelNPC.removeDialogueCache(player);
         PlayerHolograms.remove(player);

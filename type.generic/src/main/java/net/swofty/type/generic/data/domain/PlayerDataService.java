@@ -171,6 +171,7 @@ public final class PlayerDataService {
             boolean handedOff = consumeHandoff(uuid);
             List<PlayerDataDomain<?>> domains = active(type);
 
+            if (!handedOff && !discarded) releaseMenuItems(player);
             DataWriteQueue.drain(uuid);
             if (!handedOff && !discarded) {
                 for (PlayerDataDomain<?> domain : domains) {
@@ -189,6 +190,14 @@ public final class PlayerDataService {
         } finally {
             DataWriteQueue.remove(uuid);
             lock.unlock();
+        }
+    }
+
+    private static void releaseMenuItems(HypixelPlayer player) {
+        try {
+            player.releaseMenuItems();
+        } catch (Exception e) {
+            Logger.error(e, "Failed to return the open menu's items to {}", player.getUuid());
         }
     }
 
@@ -218,6 +227,7 @@ public final class PlayerDataService {
         ReentrantLock lock = lifecycleLock(uuid);
         lock.lock();
         try {
+            releaseMenuItems(player);
             DataWriteQueue.drain(uuid);
             for (PlayerDataDomain<?> domain : active(type)) domain.save(player);
             handoffs.put(uuid, System.currentTimeMillis());

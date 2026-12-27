@@ -69,6 +69,7 @@ import net.swofty.type.skyblockgeneric.skill.skills.RunecraftingSkill;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.DeathMessageCreator;
+import net.swofty.type.skyblockgeneric.utility.PlayerInventoryCrafting;
 import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -390,7 +391,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             takeItem(type, inventoryAmount);
             getSackItems().decrease(type, leftToTakeFromSacks);
         } else {
-            getSackItems().decrease(type, sacksAmount);
+            getSackItems().decrease(type, amount);
         }
 
         return true;
@@ -1101,6 +1102,17 @@ public class SkyBlockPlayer extends HypixelPlayer {
         }
         this.health = health;
         this.sendPacket(new UpdateHealthPacket((health / getMaxHealth()) * 20, 20, 20));
+    }
+
+    @Override
+    public void releaseMenuItems() {
+        if (SkyBlockDataHandler.getUser(this) == null) return;
+
+        ItemStack cursorItem = getInventory().getCursorItem();
+        getInventory().setCursorItem(ItemStack.AIR);
+        super.releaseMenuItems();
+        if (!cursorItem.isAir()) addAndUpdateItem(cursorItem);
+        PlayerInventoryCrafting.returnCraftingGrid(this);
     }
 
     @Override
