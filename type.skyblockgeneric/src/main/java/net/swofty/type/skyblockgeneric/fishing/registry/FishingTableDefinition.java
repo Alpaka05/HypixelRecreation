@@ -1,11 +1,13 @@
 package net.swofty.type.skyblockgeneric.fishing.registry;
 
 import java.util.List;
+import net.swofty.commons.ServerType;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 
 public record FishingTableDefinition(
     String id,
     List<String> regions,
+    List<ServerType> servers,
     List<FishingMedium> mediums,
     List<LootEntry> items,
     List<LootEntry> treasures,

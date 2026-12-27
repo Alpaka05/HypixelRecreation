@@ -87,6 +87,7 @@ public final class FishingRegistry {
             TABLES.put(id, new FishingTableDefinition(
                 id,
                 stringList(entry.get("regions")),
+                stringList(entry.get("servers")).stream().map(ServerType::valueOf).toList(),
                 parseMediums((List<Object>) entry.get("mediums")),
                 parseLootEntries((List<Map<String, Object>>) entry.get("items")),
                 parseLootEntries((List<Map<String, Object>>) entry.get("treasures")),
@@ -141,7 +142,10 @@ public final class FishingRegistry {
                 id,
                 intValue(entry, "requiredFishingLevel", 0),
                 doubleValue(entry, "skillXp", 0.0D),
-                net.swofty.type.skyblockgeneric.fishing.tag.FishingTagRegistry.resolve(stringList(entry.get("tags")))
+                net.swofty.type.skyblockgeneric.fishing.tag.FishingTagRegistry.resolve(stringList(entry.get("tags"))),
+                doubleValue(entry, "weight", 0.0D),
+                doubleValue(entry, "fixedChance", 0.0D),
+                nullableString(entry, "requiredBaitId")
             ));
         }
     }
