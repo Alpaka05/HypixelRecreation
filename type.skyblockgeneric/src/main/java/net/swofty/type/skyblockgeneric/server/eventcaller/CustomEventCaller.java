@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.server.eventcaller;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
@@ -7,12 +8,12 @@ import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.AbstractMap;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class CustomEventCaller {
-    private static final Map<SkyBlockPlayer, PlayerValues> playerValuesCache = new HashMap<>();
+    private static final Map<SkyBlockPlayer, PlayerValues> playerValuesCache = new ConcurrentHashMap<>();
     private static ServerValues serverValuesCache = null;
 
     public static void start() {
@@ -20,24 +21,23 @@ public class CustomEventCaller {
 
         // Per Player Caller
         scheduler.submitTask(() -> {
-            for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
-                if (!playerValuesCache.containsKey(player)) {
+            ScheduleUtility.forEachIsolated("player value events", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
+                PlayerValues previousValues = playerValuesCache.get(player);
+                if (previousValues == null) {
                     playerValuesCache.put(player, new PlayerValues(player, PlayerValues.Value.getValues()));
-                    return TaskSchedule.seconds(1);
+                    return;
                 }
 
                 PlayerValues newValues = new PlayerValues(player, PlayerValues.Value.getValues());
-                List<PlayerValues.Value> differentValues = playerValuesCache.get(player).getDifferentValues(newValues);
-
-                differentValues.forEach(playerValue -> {
-                    playerValue.getConsumer().accept(player, safeEntry(
-                            playerValuesCache.get(player).getValue(playerValue),
-                            newValues.getValue(playerValue)
-                    ));
-                });
-
+                List<PlayerValues.Value> differentValues = previousValues.getDifferentValues(newValues);
                 playerValuesCache.put(player, newValues);
-            }
+
+                ScheduleUtility.forEachIsolated("player value events", differentValues, playerValue ->
+                        playerValue.getConsumer().accept(player, safeEntry(
+                                previousValues.getValue(playerValue),
+                                newValues.getValue(playerValue)
+                        )));
+            });
 
             return TaskSchedule.seconds(1);
         });
@@ -52,13 +52,13 @@ public class CustomEventCaller {
             ServerValues newValues = new ServerValues(ServerValues.Value.getValues());
             List<ServerValues.Value> differentValues = serverValuesCache.getDifferentValues(newValues);
 
-            differentValues.forEach(serverValue -> {
-                if (serverValue.getShouldCall().apply(serverValuesCache.getValue(serverValue), newValues.getValue(serverValue))) {
+            ServerValues previousValues = serverValuesCache;
+            serverValuesCache = newValues;
+            ScheduleUtility.forEachIsolated("server value events", differentValues, serverValue -> {
+                if (serverValue.getShouldCall().apply(previousValues.getValue(serverValue), newValues.getValue(serverValue))) {
                     serverValue.getConsumer().accept(newValues.getValue(serverValue));
                 }
             });
-
-            serverValuesCache = newValues;
             return TaskSchedule.seconds(1);
         });
     }

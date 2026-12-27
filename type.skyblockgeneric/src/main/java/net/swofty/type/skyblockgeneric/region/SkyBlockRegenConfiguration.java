@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.region;
 
+import java.util.concurrent.CopyOnWriteArrayList;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -18,7 +20,7 @@ import java.util.*;
 
 public abstract class SkyBlockRegenConfiguration {
 
-    public ArrayList<MiningTask> activeMiningTasks = new ArrayList<>();
+    public final List<MiningTask> activeMiningTasks = new CopyOnWriteArrayList<>();
 
     public abstract MiningTask handleStageOne(MiningTask task, Pos brokenBlock);
 
@@ -90,7 +92,7 @@ public abstract class SkyBlockRegenConfiguration {
                     .parallel() // parallelism for time-consuming operations
                     .map(RegionType::getMiningHandler) // map to mining handlers
                     .filter(Objects::nonNull) // filter out null mining handlers
-                    .forEach((mining) -> {
+                    .forEach(mining -> ScheduleUtility.runIsolated("block regeneration", () -> {
                         List<Pos> toRemove = new ArrayList<>();
                         List<MiningTask> toAdd = new ArrayList<>();
 
@@ -112,7 +114,7 @@ public abstract class SkyBlockRegenConfiguration {
 
                         toRemove.forEach(mining::removeExistingTask);
                         mining.activeMiningTasks.addAll(toAdd);
-                    });
+                    }));
             return TaskSchedule.tick(20);
         });
     }
@@ -125,7 +127,7 @@ public abstract class SkyBlockRegenConfiguration {
 
         for (RegenerationConfig config : regenerationConfigs) {
             currentCumulativeChance += config.chance();
-            if (random <= currentCumulativeChance) {
+            if (random < currentCumulativeChance) {
                 return config.block();
             }
         }

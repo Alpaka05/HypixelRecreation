@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Getter;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
@@ -82,7 +83,7 @@ public class PetEntityImpl extends LivingEntity {
 
     public static void updateTextureLoop(Scheduler scheduler) {
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("pet textures", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 PetEntityImpl entity = player.getPetData().getEnabledPetEntityImpl();
                 if (entity == null || entity.isDead() || entity.getInstance() == null) return;
                 if (entity.isTextureTimeDependent()) {

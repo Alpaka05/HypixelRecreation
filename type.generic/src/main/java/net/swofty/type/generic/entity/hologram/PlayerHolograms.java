@@ -1,5 +1,6 @@
 package net.swofty.type.generic.entity.hologram;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Builder;
 import lombok.Getter;
 import net.minestom.server.coordinate.Pos;
@@ -60,10 +61,10 @@ public enum PlayerHolograms {
     public static void updateAll(Scheduler scheduler) {
         scheduler.submitTask(() -> {
             List<HypixelPlayer> toRemove = new ArrayList<>();
-            for (HypixelPlayer skyBlockPlayer : entities.keySet()) {
+            ScheduleUtility.forEachIsolated("player holograms", entities.keySet(), skyBlockPlayer -> {
                 if (!skyBlockPlayer.isOnline()) {
                     toRemove.add(skyBlockPlayer);
-                    continue;
+                    return;
                 }
 
                 List<Map.Entry<PlayerHolograms, HologramEntity>> currentEntities = entities.get(skyBlockPlayer);
@@ -105,7 +106,7 @@ public enum PlayerHolograms {
                         entity.remove();
                     }
                 }
-            }
+            });
             toRemove.forEach(PlayerHolograms::remove);
             return TaskSchedule.tick(10);
         });

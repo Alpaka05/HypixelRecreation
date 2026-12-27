@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.hunting;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.block.Block;
@@ -59,14 +60,14 @@ public final class HuntrapService {
             player.sendMessage("<a>Placed your <e>{}<a>!", tier.displayName());
         });
         MinecraftServer.getSchedulerManager().submitTask(() -> {
-            tick();
+            ScheduleUtility.runIsolated("huntraps", HuntrapService::tick);
             return TaskSchedule.seconds(1);
         }, ExecutionType.TICK_START);
     }
 
     private static void tick() {
         List<SkyBlockPlayer> loadedPlayers = SkyBlockGenericLoader.getLoadedPlayers();
-        for (SkyBlockPlayer player : loadedPlayers) {
+        ScheduleUtility.forEachIsolated("huntraps", loadedPlayers, player -> {
             String world = HypixelConst.getTypeLoader().getType().name();
             List<DatapointHunting.PlacedHuntrap> traps = player.getHuntingData().getTraps();
             for (int i = 0; i < traps.size(); i++) {
@@ -93,7 +94,7 @@ public final class HuntrapService {
                 HuntrapDisplay display = DISPLAYS.remove(key);
                 if (display != null) display.remove();
             });
-        }
+        });
         Set<UUID> loaded = loadedPlayers.stream().map(SkyBlockPlayer::getUuid).collect(Collectors.toSet());
         DISPLAYS.keySet().stream().filter(key -> !loaded.contains(key.owner)).toList().forEach(key -> {
             HuntrapDisplay display = DISPLAYS.remove(key);

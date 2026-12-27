@@ -1,5 +1,6 @@
 package net.swofty.type.generic.presence;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
@@ -20,7 +21,7 @@ import net.swofty.type.generic.user.HypixelPlayer;
 public final class PresenceHeartbeat {
 
     public static void start() {
-        MinecraftServer.getSchedulerManager().buildTask(PresenceHeartbeat::pulse)
+        MinecraftServer.getSchedulerManager().buildTask(() -> ScheduleUtility.runIsolated("presence heartbeat", PresenceHeartbeat::pulse))
                 .delay(TaskSchedule.seconds(2))
                 .repeat(TaskSchedule.seconds(10))
                 .schedule();

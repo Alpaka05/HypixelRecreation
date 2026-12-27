@@ -24,12 +24,16 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerActionDamageMob implements HypixelEventClass {
-    private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
+    private static final Map<UUID, Long> COOLDOWN = new ConcurrentHashMap<>();
+
+    public static void clearCache(UUID uuid) {
+        COOLDOWN.remove(uuid);
+    }
 
     @PhasedEvent(node = EventNodes.ALL, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)
     public void run(EntityAttackEvent event) {

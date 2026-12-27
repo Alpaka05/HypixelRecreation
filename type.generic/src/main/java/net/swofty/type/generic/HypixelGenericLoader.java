@@ -1,5 +1,6 @@
 package net.swofty.type.generic;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
@@ -255,9 +256,7 @@ public record HypixelGenericLoader(HypixelTypeLoader loader) {
 
         // Update NPCs for loaded players
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-            for (HypixelPlayer player : getLoadedPlayers()) {
-                HypixelNPC.updateForPlayer(player);
-            }
+            ScheduleUtility.forEachIsolated("NPC visibility", getLoadedPlayers(), HypixelNPC::updateForPlayer);
         }, TaskSchedule.tick(2), TaskSchedule.tick(2));
 
         // Register player provider given we aren't a SkyBlock server

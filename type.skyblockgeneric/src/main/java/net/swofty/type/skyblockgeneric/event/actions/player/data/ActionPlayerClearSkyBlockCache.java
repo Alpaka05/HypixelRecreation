@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.data;
 
+import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamageMob;
+import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import lombok.SneakyThrows;
 import net.minestom.server.event.player.PlayerDisconnectEvent;
 import net.swofty.type.generic.event.EventNodes;
@@ -27,5 +29,7 @@ public class ActionPlayerClearSkyBlockCache implements HypixelEventClass {
         PlayerItemOrigin.clearCache(player.getUuid());
         ActionPlayerStrayTooFar.startedStray.remove(player.getUuid());
         CustomEventCaller.clearCache(player);
+        PlayerStatistics.clearCache(player);
+        PlayerActionDamageMob.clearCache(player.getUuid());
     }
 }

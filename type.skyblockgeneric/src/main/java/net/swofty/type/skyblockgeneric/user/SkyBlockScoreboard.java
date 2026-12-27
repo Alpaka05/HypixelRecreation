@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.Player;
 import net.minestom.server.timer.Scheduler;
@@ -48,14 +49,14 @@ public class SkyBlockScoreboard {
                 skyblockName = 0;
             }
 
-            for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
+            ScheduleUtility.forEachIsolated("scoreboard", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 Locale l = player.getLocale();
                 SkyBlockDataHandler dataHandler = player.getSkyblockDataHandler();
                 SkyBlockRegion region = player.getRegion();
                 MissionData missionData = player.getMissionData();
 
                 if (dataHandler == null) {
-                    continue;
+                    return;
                 }
 
                 TextBody body = new TextBody();
@@ -183,7 +184,7 @@ public class SkyBlockScoreboard {
                 body.section("footer").line(BLANK).line(Text.key("scoreboard.common.footer"));
 
                 scoreboard.update(player, Text.of("  {}", getSidebarName(skyblockName, false, l)), body);
-            }
+            });
             return TaskSchedule.tick(4);
         });
     }

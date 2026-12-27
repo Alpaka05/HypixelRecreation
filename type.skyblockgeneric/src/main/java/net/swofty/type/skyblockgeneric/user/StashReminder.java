@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
@@ -13,8 +14,8 @@ public class StashReminder {
      */
     public static void start(Scheduler scheduler) {
         scheduler.submitTask(() -> {
-            for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
-                if (player.getSkyblockDataHandler() == null) continue;
+            ScheduleUtility.forEachIsolated("stash reminder", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
+                if (player.getSkyblockDataHandler() == null) return;
 
                 DatapointStash.PlayerStash stash = player.getStash();
 
@@ -27,7 +28,7 @@ public class StashReminder {
                 if (stash.getMaterialStashCount() > 0) {
                     sendMaterialStashReminder(player, stash);
                 }
-            }
+            });
             return TaskSchedule.tick(1200); // 60 seconds = 1200 ticks
         });
     }

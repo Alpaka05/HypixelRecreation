@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.slayer;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -60,7 +61,7 @@ public final class SlayerService {
         }
         started = true;
         MinecraftServer.getSchedulerManager().submitTask(() -> {
-            tick();
+            ScheduleUtility.runIsolated("slayer quests", SlayerService::tick);
             return TaskSchedule.tick(10);
         });
     }

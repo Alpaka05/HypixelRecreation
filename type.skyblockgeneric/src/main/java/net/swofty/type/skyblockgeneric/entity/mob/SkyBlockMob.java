@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -54,11 +55,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Setter
 public abstract class SkyBlockMob extends EntityCreature {
     @Getter
-    private static List<SkyBlockMob> mobs = new ArrayList<>();
+    private static List<SkyBlockMob> mobs = new CopyOnWriteArrayList<>();
     @Getter
     private long lastAttack = System.currentTimeMillis();
     @Getter
@@ -234,6 +236,7 @@ public abstract class SkyBlockMob extends EntityCreature {
 
     @Override
     public void kill() {
+        if (isDead()) return;
         super.kill();
         mobs.remove(this);
         removeNameTags();
@@ -376,7 +379,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         scheduler.submitTask(() -> {
             if (SkyBlockGenericLoader.getLoadedPlayers().isEmpty()) return TaskSchedule.seconds(10);
 
-            MobRegistry.getMobsToRegionPopulate().forEach(mobRegistry -> {
+            ScheduleUtility.forEachIsolated("region populators", MobRegistry.getMobsToRegionPopulate(), mobRegistry -> {
                 RegionPopulator regionPopulator = (RegionPopulator) mobRegistry.getMobCache();
                 if (!regionPopulator.canPopulate(HypixelConst.getInstanceContainer())) return;
 

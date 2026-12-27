@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.server.attribute;
 
+import java.util.concurrent.atomic.AtomicBoolean;
 import lombok.Getter;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.timer.ExecutionType;
@@ -64,9 +65,20 @@ public class SkyBlockServerAttributes {
         return type.cast(serverAttributes.get(attribute));
     }
 
+    private static final AtomicBoolean saveRunning = new AtomicBoolean();
+
     public static void saveAttributeLoop() {
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-            AttributeDatabase.saveDocument(toDocument());
+            if (!saveRunning.compareAndSet(false, true)) return;
+            Thread.startVirtualThread(() -> {
+                try {
+                    AttributeDatabase.saveDocument(toDocument());
+                } catch (Exception exception) {
+                    Logger.error(exception, "Failed to save the server attributes");
+                } finally {
+                    saveRunning.set(false);
+                }
+            });
         }, TaskSchedule.seconds(3), TaskSchedule.seconds(3), ExecutionType.TICK_END);
     }
 

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -59,9 +60,10 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerStatistics {
-    private static final Map<Player, BossBar> barCache = new HashMap<>();
+    private static final Map<Player, BossBar> barCache = new ConcurrentHashMap<>();
 
     private final SkyBlockPlayer player;
     @Setter
@@ -654,6 +656,10 @@ public class PlayerStatistics {
         }, TaskSchedule.tick(ticks), TaskSchedule.stop());
     }
 
+    public static void clearCache(Player player) {
+        barCache.remove(player);
+    }
+
     public void boostStatistic(TemporaryStatistic temporaryStatistic) {
         temporaryStatistics.add(temporaryStatistic);
     }
@@ -671,7 +677,9 @@ public class PlayerStatistics {
     }
 
     public void boostStatistic(TemporaryConditionalStatistic temporaryStatistic) {
-        temporaryConditionalStatistics.add(temporaryStatistic);
+        synchronized (temporaryStatistics) {
+            temporaryConditionalStatistics.add(temporaryStatistic);
+        }
     }
 
     public void boostHealthRegeneration(double percent, int ticks) {
@@ -733,7 +741,7 @@ public class PlayerStatistics {
     public static void barLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("action bar", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 SkyBlockActionBar actionBar = SkyBlockActionBar.getFor(player);
                 ItemStatistics statistics = player.getStatistics().allStatistics();
                 float maxHealth = player.getMaxHealth(statistics);
@@ -778,7 +786,7 @@ public class PlayerStatistics {
     public static void statisticsLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("accessory statistics", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 Thread.startVirtualThread(() -> {
                     player.getStatistics().updateAccessoryStatistics();
                 });
@@ -790,7 +798,7 @@ public class PlayerStatistics {
     public static void healthLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("health regeneration", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 if (player.getHealth() > player.getMaxHealth())
                     player.setHealth(player.getMaxHealth());
 
@@ -812,7 +820,7 @@ public class PlayerStatistics {
     public static void missionLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("mission bar", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 if (player.getRegion() == null) return;
                 RegionType region = player.getRegion().getType();
                 List<MissionData.ActiveMission> activeMissions = player.getMissionData().getActiveMissions(region);
@@ -862,7 +870,7 @@ public class PlayerStatistics {
     public static void manaLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("mana regeneration", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 if (player.getMana() > player.getMaxMana())
                     player.setMana(player.getMaxMana());
                 if (player.getMana() <= player.getMaxMana()) {

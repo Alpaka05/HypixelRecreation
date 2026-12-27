@@ -1,5 +1,6 @@
 package net.swofty.type.generic.tab;
 
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.kyori.adventure.text.Component;
 import net.minestom.server.color.TeamColor;
 import net.minestom.server.entity.GameMode;
@@ -51,7 +52,7 @@ public abstract class TablistManager {
     }
 
     public void runScheduler(Scheduler scheduler) {
-        scheduler.scheduleTask(() -> HypixelGenericLoader.getLoadedPlayers().forEach(this::updateForPlayer),
+        scheduler.scheduleTask(() -> ScheduleUtility.forEachIsolated("tablist", HypixelGenericLoader.getLoadedPlayers(), this::updateForPlayer),
                 TaskSchedule.seconds(5), TaskSchedule.seconds(3), ExecutionType.TICK_END);
     }
 
