@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ProfileWipeCoverageTest {
     @BeforeAll
     static void registerItemAttributes() {
-        ItemAttribute.registerItemAttributes();
+        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
     }
 
     @Test
