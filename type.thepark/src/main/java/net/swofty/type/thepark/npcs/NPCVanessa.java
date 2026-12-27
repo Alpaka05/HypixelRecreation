@@ -5,6 +5,8 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.thepark.gui.GUIVanessa;
 
 public class NPCVanessa extends HypixelNPC {
 
@@ -39,6 +41,6 @@ public class NPCVanessa extends HypixelNPC {
 
 	@Override
 	public void onClick(NPCInteractEvent event) {
-
+		((SkyBlockPlayer) event.player()).openView(new GUIVanessa());
 	}
 }
