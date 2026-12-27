@@ -23,6 +23,8 @@ public class StandardItemComponent extends SkyBlockItemComponent {
             addInheritedComponent(new RuneableComponent(this.type.getRuneApplicableTo()));
         if (this.type.potatoType != null)
             addInheritedComponent(new HotPotatoableComponent(this.type.getPotatoType()));
+        if (this.type == StandardItemType.BOW)
+            addInheritedComponent(new BowComponent("STANDARD_BOW_HANDLER", true));
     }
 
     @Getter

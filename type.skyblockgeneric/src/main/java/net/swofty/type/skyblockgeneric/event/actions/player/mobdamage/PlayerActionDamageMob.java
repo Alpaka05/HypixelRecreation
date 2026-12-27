@@ -18,6 +18,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
@@ -64,6 +65,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
 
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();
         if (!AttackService.applyHit(player, mob, damageAmount, critical)) return;
+        WeaponPassives.afterMeleeHit(player, heldItem, mob, damageAmount, critical);
 
 
         double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY);

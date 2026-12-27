@@ -142,6 +142,12 @@ public final class RecipeParser {
                 right = requiredMetricValue(config, "amount", id);
                 defaultOperation = ">=";
             }
+            case "SLAYER" -> {
+                parameter = requiredParameter(config, "slayer", id);
+                left = "%player.slayer_level:" + parameter + "%";
+                right = requiredMetricValue(config, "level", id);
+                defaultOperation = ">=";
+            }
             case "COINS", "BITS", "GEMS", "SKYBLOCK_LEVEL", "SKYBLOCK_XP", "FAIRY_SOULS",
                  "MAGICAL_POWER", "RUNE_LEVEL", "EMPTY_SLOTS", "COOP_MEMBERS" -> {
                 left = "%player." + normalizedType.toLowerCase() + "%";

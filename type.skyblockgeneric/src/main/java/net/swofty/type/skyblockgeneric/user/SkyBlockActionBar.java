@@ -76,6 +76,7 @@ public class SkyBlockActionBar {
         HEALTH("health"),
         DEFENSE("defense"),
         MANA("mana"),
+        VITALITY("vitality"),
         ;
 
         private static final BarSection[] VALUES = values();

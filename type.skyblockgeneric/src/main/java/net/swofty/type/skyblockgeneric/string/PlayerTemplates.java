@@ -5,6 +5,8 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRegistry;
+import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.function.BiFunction;
@@ -46,6 +48,12 @@ public enum PlayerTemplates {
         String skillName = input.split(":")[1];
         SkillCategories category = SkillCategories.valueOf(skillName);
         return Text.literal(String.format("%.2f", player.getSkills().getRaw(category)));
+    }),
+
+    SLAYER_LEVEL((player, input) -> {
+        SlayerType type = SlayerType.valueOf(input.split(":")[1]);
+        int xp = player.getSlayerData().progress(type).getXp();
+        return Text.literal(String.valueOf(SlayerRegistry.get(type).levelForXp(xp)));
     }),
 
     // SkyBlock Experience

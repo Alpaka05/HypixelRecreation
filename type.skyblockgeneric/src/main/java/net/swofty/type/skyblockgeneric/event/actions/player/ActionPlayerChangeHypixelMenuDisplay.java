@@ -16,10 +16,12 @@ import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointQuiver;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
+import net.swofty.type.skyblockgeneric.item.components.BowComponent;
 import net.swofty.type.skyblockgeneric.item.components.QuiverDisplayComponent;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -39,9 +41,9 @@ public class ActionPlayerChangeHypixelMenuDisplay implements HypixelEventClass {
         }
 
         // Check if item shows quiver
-        if (switchedTo.hasComponent(QuiverDisplayComponent.class)) {
+        QuiverDisplayComponent quiverDisplay = quiverDisplayOf(switchedTo);
+        if (quiverDisplay != null) {
             DatapointQuiver.PlayerQuiver quiver = player.getQuiver();
-            QuiverDisplayComponent quiverDisplay = switchedTo.getComponent(QuiverDisplayComponent.class);
 
             // If the bow should not be drawn back then also replace all arrows in inventory with a feather
             if (!quiverDisplay.isShouldBeArrow()) {
@@ -96,6 +98,12 @@ public class ActionPlayerChangeHypixelMenuDisplay implements HypixelEventClass {
         }
 
         setMainMenu(player);
+    }
+
+    private static @Nullable QuiverDisplayComponent quiverDisplayOf(SkyBlockItem item) {
+        if (item.hasComponent(QuiverDisplayComponent.class)) return item.getComponent(QuiverDisplayComponent.class);
+        BowComponent bow = BowComponent.of(item);
+        return bow == null ? null : new QuiverDisplayComponent(bow.isShouldBeArrow());
     }
 
     public static void setMainMenu(SkyBlockPlayer player) {

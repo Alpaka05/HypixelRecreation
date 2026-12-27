@@ -1,17 +1,12 @@
 package net.swofty.type.skyblockgeneric.item.handlers.ability;
 
-import net.minestom.server.coordinate.BlockVec;
-import net.minestom.server.coordinate.Point;
-import net.minestom.server.coordinate.Pos;
-import net.minestom.server.entity.Entity;
-import net.minestom.server.entity.damage.Damage;
-import net.minestom.server.entity.damage.DamageType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.event.EventNodes;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
-import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.BuildersWandAbility;
+import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.*;
+import net.swofty.type.skyblockgeneric.item.handlers.bow.BowRegistry;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -21,24 +16,10 @@ import java.util.Map;
 
 public class AbilityRegistry {
     private static final Map<String, RegisteredAbility> REGISTERED_ABILITIES = new HashMap<>();
+    private static final List<String> HURRICANE_UPGRADES = List.of("Double Shot", "Triple Shot", "Quadruple Shot", "Quintuple Shot");
 
     static {
-        register(new RegisteredAbility(
-                "DRAGON_RAGE",
-                "Dragon Rage",
-                (_, _) -> "<7>All Monsters in front of you take <a>12,000 <7>damage. Hit monsters take large knockback.",
-                RegisteredAbility.AbilityActivation.RIGHT_CLICK,
-                0,
-                new RegisteredAbility.AbilityManaCost(100),
-                (player, _, _, _) -> {
-                    for (Entity entity : player.getInstance().getNearbyEntities(player.getPosition(), 6)) {
-                        if (!(entity instanceof SkyBlockMob mob)) continue;
-                        mob.damage(new Damage(DamageType.MAGIC, player, player, player.getPosition(), 12000));
-                        mob.setVelocity(mob.getPosition().sub(player.getPosition()).asVec().normalize().mul(14).withY(7));
-                    }
-                    return true;
-                }
-        ));
+        register(new DragonRageAbility());
 
         register(new RegisteredAbility(
                 "PARLEY",
@@ -53,61 +34,10 @@ public class AbilityRegistry {
                 }
         ));
 
-        register(new RegisteredAbility(
-            "WITHER_IMPACT",
-            "Wither Impact",
-            (player, item) -> "<7>Teleports <a>10 Blocks <7>ahead of you. Then implode dealing <c>10000 <7>damage to nearby enemies. Also applies the wither shield scroll ability reducing mobdamage taken and granting an absorption shield for <e>5 <7>seconds.",
-            RegisteredAbility.AbilityActivation.RIGHT_CLICK,
-            50,
-            new RegisteredAbility.AbilityManaCost(25),
-            (player, _, _, _) -> {
-                BlockVec tpPos = player.getPosition().add(player.getPosition().direction().mul(10)).asBlockVec();
-                if (!player.getInstance().getBlock(tpPos.add(0, 1, 0)).air() || !player.getInstance().getBlock(tpPos.add(0, 2, 0)).air())
-                    return false;
-                player.teleport(tpPos.add(0, 1, 0).asPos(player.getPosition().yaw(), player.getPosition().pitch()));
-                return true;
-                // TODO: damage nearby mobs
-            }
-        ));
-
-        register(new RegisteredAbility(
-            "INSTANT_TRANSMISSION",
-            "Instant Transmission",
-            (player, item) -> "<7>Teleports <a>8 Blocks <7>ahead of you and gain <a>+50 <f>Speed for <a>3 seconds<7>.",
-            RegisteredAbility.AbilityActivation.RIGHT_CLICK,
-            5,
-            new RegisteredAbility.AbilityManaCost(50),
-            (player, _, _, _) -> {
-                BlockVec tpPos = player.getPosition().add(player.getPosition().direction().mul(8)).asBlockVec();
-                // TODO: Make it so you can't go through walls
-                if (!player.getInstance().getBlock(tpPos.add(0, 1, 0)).air() || !player.getInstance().getBlock(tpPos.add(0, 2, 0)).air())
-                    return false;
-                player.teleport(new Pos(tpPos.add(0, 1, 0), player.getPosition().yaw(), player.getPosition().pitch()));
-                ItemStatistics speedStats = ItemStatistics.builder().withBase(ItemStatistic.SPEED, 50.0).build();
-                TemporaryStatistic speedBoost = TemporaryStatistic.builder().withStatistics(speedStats).withExpirationInMs(3000).withDisplayName("Instant Transmission").build();
-                player.getStatistics().boostStatistic(speedBoost);
-                return true;
-            }
-        ));
-
-        register(new RegisteredAbility(
-            "ETHER_TRANSMISSION",
-            "Ether Transmission",
-            (_, _) -> "<7>Teleport to your targeted block up to <a>57 <7>blocks away.",
-            RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK,
-            5,
-            new RegisteredAbility.AbilityManaSoulflowCost(180, 1),
-            (player, _, _, _) -> {
-                // TODO: should not be able to go through 1 block holes.
-                Point targetedBlock = player.getTargetBlockPosition(57);
-                if (targetedBlock == null) return false;
-                BlockVec tpPos = targetedBlock.asBlockVec();
-                if (!player.getInstance().getBlock(tpPos.add(0, 1, 0)).air() || !player.getInstance().getBlock(tpPos.add(0, 2, 0)).air())
-                    return false;
-                player.teleport(tpPos.add(0, 1, 0).asPos(player.getPosition().yaw(), player.getPosition().pitch()));
-                return true;
-            }
-        ));
+        register(new WitherImpactAbility());
+        register(new InstantTransmissionAbility("INSTANT_TRANSMISSION", 50, true));
+        register(new InstantTransmissionAbility("INSTANT_TRANSMISSION_VOID", 45, false));
+        register(new EtherTransmissionAbility());
 
         register(new RegisteredAbility(
             "TRUE_DWARTH",
@@ -125,11 +55,12 @@ public class AbilityRegistry {
         register(new RegisteredAbility(
             "SPEED_BOOST",
             "Speed Boost",
-            (_, _) -> "<7>Grants <7>+100 Speed",
+            (_, _) -> "<7>Grants <f>+100 Speed <7>for <a>30s<7>.",
             RegisteredAbility.AbilityActivation.RIGHT_CLICK,
             20 * 5,
             new RegisteredAbility.AbilityManaCost(50),
             (player, _, _, _) -> {
+                if (player.getStatistics().hasActiveStatistic("Speed Boost")) return false;
                 ItemStatistics speedStats = ItemStatistics.builder().withBase(ItemStatistic.SPEED, 100.0).build();
                 TemporaryStatistic speedBoost = TemporaryStatistic.builder().withStatistics(speedStats).withExpirationInMs(30000).withDisplayName("Speed Boost").build();
                 player.getStatistics().boostStatistic(speedBoost);
@@ -179,6 +110,71 @@ public class AbilityRegistry {
 //		));
 
         register(new BuildersWandAbility());
+
+        register(new InstantHealAbility("INSTANT_HEAL_ZOMBIE", 320, 64, 7));
+        register(new InstantHealAbility("INSTANT_HEAL_ORNATE", 420, 84, 7));
+        register(new InstantHealAbility("INSTANT_HEAL_FLORID", 500, 100, 8));
+        register(new HealingWandAbility("SMALL_HEAL", "Small Heal", 60, 5));
+        register(new HealingWandAbility("MEDIUM_HEAL", "Medium Heal", 80, 5));
+        register(new HealingWandAbility("BIG_HEAL", "Big Heal", 100, 6));
+        register(new HealingWandAbility("HUGE_HEAL", "Huge Heal", 120, 6));
+        register(new HunkerDownAbility());
+        register(new LeapAbility("LEAP", 350));
+        register(new LeapAbility("LEAP_SILK_EDGE", 400));
+        register(new FireBlastAbility());
+        register(new InkBombAbility());
+        register(new IceBoltAbility("ICE_BOLT", 1_000, 50, false));
+        register(new IceBoltAbility("ICE_BOLT_GLACIAL", 1_500, 75, true));
+        register(new IceBoltAbility("ICE_BOLT_GLACIAL_STARRED", 1_700, 75, true));
+        register(new TerrainTossAbility("TERRAIN_TOSS", 15_000));
+        register(new TerrainTossAbility("TERRAIN_TOSS_STARRED", 17_000));
+        register(new MoltenWaveAbility("MOLTEN_WAVE", false));
+        register(new MoltenWaveAbility("MOLTEN_WAVE_STARRED", true));
+        register(new RapidFireAbility());
+        register(new ExtremeFocusAbility());
+        register(new BurningSoulsAbility());
+        register(new LightningStrikeAbility());
+        register(new StarfallAbility());
+        register(new GuidedBatAbility("GUIDED_BAT", 2_000));
+        register(new GuidedBatAbility("GUIDED_BAT_STARRED", 2_250));
+        register(new ShowtimeAbility("SHOWTIME", 1_000));
+        register(new ShowtimeAbility("SHOWTIME_STARRED", 1_100));
+        register(new IceSprayAbility("ICE_SPRAY", 17_000));
+        register(new IceSprayAbility("ICE_SPRAY_STARRED", 19_000));
+        register(new EnderWarpAbility());
+        register(new BonemerangAbility());
+
+        register(new RegisteredPassiveAbility("TEMPEST", "Tempest", (_, item) -> {
+            int kills = item.getAttributeHandler().getBowKills();
+            Integer next = BowRegistry.nextHurricaneUpgrade(kills);
+            String upgrade = next == null ? "" : "\n<7>Next Upgrade: <e>%s <8>(<a>%d<7>/<c>%d<8>)".formatted(
+                    HURRICANE_UPGRADES.get(BowRegistry.hurricaneAngles(kills).length - 1), kills, next);
+            return "<7>The more kills you get using this bow the more powerful it becomes! Reach <6>250 <7>kills to unlock its full potential."
+                    + upgrade + "\n\n<7>Kills: <b>" + kills;
+        }, List.of(new RegisteredPassiveAbility.Action<>(
+                PlayerKilledSkyBlockMobEvent.class,
+                EventNodes.CUSTOM,
+                event -> event.getPlayer().updateItemInSlot(event.getPlayer().getHeldSlot(), item ->
+                        item.getAttributeHandler().setBowKills(item.getAttributeHandler().getBowKills() + 1)),
+                RegisteredPassiveAbility.Action.createDefaultCondition("TEMPEST")
+        ))));
+        registerPassive("TRIPLE_SHOT", "Triple Shot", "<7>Shoots 3 arrows at a time! The 2 extra arrows deal <a>40% <7>of the damage and home to targets.");
+        registerPassive("EXPLOSIVE_SHOT", "Explosive Shot", "<7>Creates an explosion on impact! Every Monster caught in this explosion takes the full damage of the weapon!");
+        registerPassive("DRAGON_STALKER", "Dragon Stalker", "<7>Deal <a>15% <7>bonus damage to Dragons.");
+        registerPassive(WeaponPassives.CLEAVE, "Cleave", "<7>When hitting an entity, monsters in a <a>3 <7>block range will be hit for a portion of that damage too.");
+        registerInfusion("ARROW_INFUSION_MAGMA", "<7>Consumes 1 <6>Magma Cream <7>from the <e>Inventory <7>to <a>double <7>the damage per shot.");
+        registerInfusion("ARROW_INFUSION_SLIME", "<7>Will consume Slimeballs in your Inventory to deal <a>5x <7>damage to Magma Cubes and Slimes.");
+        registerInfusion("ARROW_INFUSION_PRISMARINE", "<7>Consumes Prismarine Shards in your Inventory to deal <a>+300% <7>damage to Squids, Guardians and Elder Guardians.");
+    }
+
+    private static void registerPassive(String id, String name, String description) {
+        register(new RegisteredPassiveAbility(id, name, (_, _) -> description, List.of()));
+    }
+
+    /** Shown in the lore only; the bow handler consumes the item when it shoots. */
+    private static void registerInfusion(String id, String description) {
+        register(new RegisteredAbility(id, "Arrow Infusion", (_, _) -> description,
+                RegisteredAbility.AbilityActivation.ON_SHOOT, 0, new RegisteredAbility.NoAbilityCost(), (_, _, _, _) -> false));
     }
 
     public static void register(RegisteredAbility ability) {

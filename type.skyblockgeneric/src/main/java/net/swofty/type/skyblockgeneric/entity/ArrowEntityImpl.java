@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.entity;
 
 import lombok.Getter;
+import lombok.Setter;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.collision.CollisionUtils;
 import net.minestom.server.collision.EntityCollisionResult;
@@ -16,11 +17,17 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.utility.ScheduleUtility;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.custom.ArrowHitBlockEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.function.BiConsumer;
+import java.util.function.ToDoubleFunction;
 
 public class ArrowEntityImpl extends LivingEntity {
     private long cooldown = 0;
@@ -29,6 +36,16 @@ public class ArrowEntityImpl extends LivingEntity {
     @Getter
     private final SkyBlockItem arrowItem;
     private boolean hasHit = false;
+    @Setter
+    @Getter
+    private ToDoubleFunction<SkyBlockMob> damageMultiplier = _ -> 1;
+    /** Called with the mob that was hit, or null when the arrow lands in a block. */
+    @Setter
+    @Getter
+    private BiConsumer<Pos, @Nullable SkyBlockMob> onImpact = (_, _) -> {
+    };
+    @Setter
+    private double homingRange;
 
     public ArrowEntityImpl(Entity player, SkyBlockItem arrowItem) {
         super(EntityType.ARROW);
@@ -57,9 +74,20 @@ public class ArrowEntityImpl extends LivingEntity {
         }, TaskSchedule.tick(30), TaskSchedule.stop());
     }
 
+    private void steerTowardsNearestMob() {
+        if (instance == null || hasHit) return;
+        AbilityDamage.mobsWithin(instance, getPosition(), homingRange).stream()
+                .min(Comparator.comparingDouble(mob -> mob.getPosition().distanceSquared(getPosition())))
+                .ifPresent(mob -> {
+                    Vec toMob = mob.getPosition().add(0, mob.getBoundingBox().height() / 2, 0).sub(getPosition()).asVec();
+                    if (!toMob.isZero()) setVelocity(toMob.normalize().mul(getVelocity().length()));
+                });
+    }
+
     @Override
     public void tick(long time) {
         final Pos posBefore = getPosition();
+        if (homingRange > 0) steerTowardsNearestMob();
         super.tick(time);
         final Pos posNow = getPosition();
 
@@ -85,7 +113,7 @@ public class ArrowEntityImpl extends LivingEntity {
                 EntityType entityType = entity.getEntityType();
                 if (entityType == EntityType.PLAYER ||
                         entityType == EntityType.ARMOR_STAND) {
-                    return;
+                    continue;
                 }
 
                 var e = new ProjectileCollideWithEntityEvent(
@@ -117,6 +145,7 @@ public class ArrowEntityImpl extends LivingEntity {
                     ArrowHitBlockEvent arrowHitBlockEvent = new ArrowHitBlockEvent(shooter, arrowItem, hitBlock, hitPosition);
                     HypixelEventHandler.callCustomEvent(arrowHitBlockEvent);
                     hasHit = true;
+                    onImpact.accept(hitPosition.asPos(), null);
                 }
             }
 

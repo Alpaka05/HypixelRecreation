@@ -475,6 +475,14 @@ public class ItemAttributeHandler {
         return ids.contains(npc.getId());
     }
 
+    public void setBowKills(int kills) {
+        ((ItemAttributeBowKills) item.getAttribute("bow_kills")).setValue(kills);
+    }
+
+    public int getBowKills() {
+        return ((ItemAttributeBowKills) item.getAttribute("bow_kills")).getValue();
+    }
+
     public void setStoredPotential(int storedPotential) {
         ((ItemAttributeStoredPotential) item.getAttribute("stored_potential")).setValue(storedPotential);
     }

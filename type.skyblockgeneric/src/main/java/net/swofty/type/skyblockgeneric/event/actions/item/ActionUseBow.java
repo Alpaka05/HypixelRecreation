@@ -28,12 +28,10 @@ public class ActionUseBow implements HypixelEventClass {
         double power = getBowPower(event.getUseDuration());
         if (power < MIN_POWER) return;
 
-        if (item.hasComponent(BowComponent.class)) {
-            BowComponent bow = item.getComponent(BowComponent.class);
-            if (bow.isShouldBeArrow()) {
-                bow.onBowShoot(player, item, power);
-                player.getInventory().update();
-            }
+        BowComponent bow = BowComponent.of(item);
+        if (bow != null && bow.isShouldBeArrow()) {
+            bow.onBowShoot(player, item, power);
+            player.getInventory().update();
         }
     }
 

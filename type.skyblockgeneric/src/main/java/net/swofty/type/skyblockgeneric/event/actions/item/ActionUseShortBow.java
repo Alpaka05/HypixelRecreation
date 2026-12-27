@@ -7,7 +7,6 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
 import net.swofty.type.skyblockgeneric.item.components.BowComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -26,7 +25,8 @@ public class ActionUseShortBow implements HypixelEventClass {
                 event.setCancelled(true);
                 return;
             }
-            BowComponent bow = item.getComponent(BowComponent.class);
+            BowComponent bow = BowComponent.of(item);
+            if (bow == null) return;
 
             if (!bow.isShouldBeArrow()) {
                 // Bow is a "shortbow", fires instantly at full power
@@ -34,7 +34,7 @@ public class ActionUseShortBow implements HypixelEventClass {
                 event.setCancelled(true);
             } else {
                 // If there is an arrow, lets make sure they have one
-                if (player.getAllOfComponentInInventory(ArrowComponent.class).isEmpty()) {
+                if (player.getArrow() == null) {
                     event.setCancelled(true);
                 }
             }

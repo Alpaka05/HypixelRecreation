@@ -92,6 +92,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
     public boolean isBankDelayed = false;
     @Setter
     private float mana = 100;
+    private float vitality = 100;
+    private boolean vitalityDiscovered = false;
     @Setter
     private boolean inLaunchpad = false;
     @Setter
@@ -102,6 +104,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     private SkyBlockIsland skyBlockIsland;
     @Setter
     private SkyBlockGardenHandle skyBlockGarden;
+    private static final float VITALITY_REGENERATION_PER_SECOND = 0.05F;
     private static final Tag<Integer> fallHeight = Tag.Integer("fallHeight");
 
     private static final Pattern SACK_PATTERN = Pattern.compile("^(?:(SMALL|MEDIUM|LARGE|ENCHANTED)_)?(.+?)_SACK$");
@@ -808,6 +811,27 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     public String getShortenedDisplayName() {
         return getUsername();
+    }
+
+    public float getMaxVitality(ItemStatistics statistics) {
+        return statistics.getOverall(ItemStatistic.VITALITY).floatValue();
+    }
+
+    public void spendVitality(float amount) {
+        vitality = Math.max(0, vitality - amount);
+        vitalityDiscovered = true;
+    }
+
+    public void refundVitality(float amount) {
+        vitality += amount;
+    }
+
+    public void regenerateVitality(float maxVitality) {
+        vitality = Math.min(maxVitality, vitality + maxVitality * VITALITY_REGENERATION_PER_SECOND);
+    }
+
+    public void heal(float amount) {
+        setHealth(Math.min(getMaxHealth(), getHealth() + amount));
     }
 
     public float getMaxMana() {

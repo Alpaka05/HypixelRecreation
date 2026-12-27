@@ -2,7 +2,9 @@ package net.swofty.type.skyblockgeneric.event.actions.item;
 
 import lombok.SneakyThrows;
 import net.minestom.server.event.player.PlayerBlockInteractEvent;
+import net.minestom.server.instance.block.BlockFace;
 import net.minestom.server.item.ItemStack;
+import net.minestom.server.item.Material;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
@@ -10,10 +12,16 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AbilityComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
-import net.swofty.type.skyblockgeneric.user.PlayerAbilityHandler;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.Set;
+
 public class ActionItemAbilityBlockRightUse implements HypixelEventClass {
+    private static final Set<String> FLATTENED_BY_SHOVEL = Set.of("grass_block", "dirt", "coarse_dirt", "podzol",
+            "mycelium", "rooted_dirt");
+    private static final Set<String> TILLED_BY_HOE = Set.of("grass_block", "dirt", "coarse_dirt", "dirt_path",
+            "rooted_dirt");
+
     @SneakyThrows
     @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(PlayerBlockInteractEvent event) {
@@ -25,23 +33,32 @@ public class ActionItemAbilityBlockRightUse implements HypixelEventClass {
             AbilityComponent abilityComponent = item.getComponent(AbilityComponent.class);
             RegisteredAbility ability;
             ability = abilityComponent.getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK_BLOCK);
-            if (ability != null) {
-                if (!ability.getCost().canUse(player)) {
-                    ability.getCost().onFail(player);
-                    return;
-                }
-
-                PlayerAbilityHandler abilityHandler = player.getAbilityHandler();
-                if (!abilityHandler.canUseAbility(item, ability.getCooldownTicks())) {
-                    player.sendMessage("<c>This ability is on cooldown for {}s.",
-                            Math.round((float) abilityHandler.getRemainingCooldown(item, ability.getCooldownTicks()) / 1000));
-                    return;
-                }
-
-                if(ability.execute(player, item, event.getBlockPosition(), event.getBlockFace())){
-                    abilityHandler.startAbilityCooldown(item);
+            if (ability == null && consumesUseOnBlock(itemStack.material(), event)) {
+                ability = abilityComponent.getAbility(player.isSneaking()
+                        ? RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK
+                        : RegisteredAbility.AbilityActivation.RIGHT_CLICK);
+                if (ability == null) {
+                    ability = abilityComponent.getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK);
                 }
             }
+            if (ability != null) {
+                player.getAbilityHandler().cast(item, ability, event.getBlockPosition(), event.getBlockFace());
+            }
         }
+    }
+
+    /**
+     * The client flattens or tills these blocks on its own and then never sends the item-use packet that
+     * {@link ActionItemAbilityRightUse} listens for.
+     */
+    private static boolean consumesUseOnBlock(Material material, PlayerBlockInteractEvent event) {
+        if (event.getBlockFace() == BlockFace.BOTTOM) return false;
+        Set<String> tillable = switch (material.key().value()) {
+            case String name when name.endsWith("_shovel") -> FLATTENED_BY_SHOVEL;
+            case String name when name.endsWith("_hoe") -> TILLED_BY_HOE;
+            default -> Set.of();
+        };
+        return tillable.contains(event.getBlock().key().value())
+                && event.getInstance().getBlock(event.getBlockPosition().add(0, 1, 0)).air();
     }
 }

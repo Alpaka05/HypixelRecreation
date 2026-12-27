@@ -12,6 +12,8 @@ import net.minestom.server.entity.*;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
 import net.minestom.server.entity.attribute.Attribute;
+import net.minestom.server.entity.attribute.AttributeModifier;
+import net.minestom.server.entity.attribute.AttributeOperation;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.network.packet.server.play.EntityHeadLookPacket;
@@ -74,6 +76,44 @@ public abstract class SkyBlockMob extends EntityCreature {
     // Fully self-contained vanilla navigator (own A* + own follow loop + vanilla physics). Every mob
     // movement goal paths through this instead of Minestom's Navigator.
     private final VanillaNavigator vanillaNavigator = new VanillaNavigator(this);
+
+    private static final Key ABILITY_SLOW = Key.key("skyblock", "ability_slow");
+    private volatile long frozenUntil;
+    private volatile long slowedUntilTick;
+    private volatile long exposedUntil;
+    private volatile double exposedMultiplier = 1;
+
+    /** Stops the mob from moving and attacking. It still takes damage and knockback. */
+    public void freeze(long durationMs) {
+        frozenUntil = Math.max(frozenUntil, System.currentTimeMillis() + durationMs);
+        vanillaNavigator.stop();
+    }
+
+    public boolean isFrozen() {
+        return System.currentTimeMillis() < frozenUntil;
+    }
+
+    public void slow(double fraction, int durationTicks) {
+        AttributeModifier modifier = new AttributeModifier(ABILITY_SLOW, -fraction, AttributeOperation.ADD_MULTIPLIED_TOTAL);
+        getAttribute(Attribute.MOVEMENT_SPEED).removeModifier(ABILITY_SLOW);
+        getAttribute(Attribute.MOVEMENT_SPEED).addModifier(modifier);
+        slowedUntilTick = getAliveTicks() + durationTicks;
+    }
+
+    /** Makes the mob take more damage from every source for a while. */
+    public void expose(double multiplier, long durationMs) {
+        exposedMultiplier = multiplier;
+        exposedUntil = System.currentTimeMillis() + durationMs;
+    }
+
+    public double getDamageTakenMultiplier() {
+        return System.currentTimeMillis() < exposedUntil ? exposedMultiplier : 1;
+    }
+
+    @Override
+    public void aiTick(long time) {
+        if (!isFrozen()) super.aiTick(time);
+    }
 
     public VanillaNavigator getVanillaNavigator() {
         return vanillaNavigator;
@@ -423,8 +463,13 @@ public abstract class SkyBlockMob extends EntityCreature {
             applyEntityCollision();
         }
 
+        if (slowedUntilTick != 0 && getAliveTicks() >= slowedUntilTick) {
+            slowedUntilTick = 0;
+            getAttribute(Attribute.MOVEMENT_SPEED).removeModifier(ABILITY_SLOW);
+        }
+
         // Drive our own vanilla navigator's path-follow loop.
-        this.vanillaNavigator.tick();
+        if (!isFrozen()) this.vanillaNavigator.tick();
 
         for (int i = 0; i < extraNameTags.size(); i++) {
             NameTagStand stand = extraNameTags.get(i);
