@@ -45,7 +45,7 @@ public final class SlayerMinionMob extends SkyBlockMob {
     @Override public @Nullable SkyBlockLootTable getLootTable() { return null; }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 700L; }
-    @Override public OtherLoot getOtherLoot() { return new OtherLoot(0, 0, 0); }
+    @Override public OtherLoot getOtherLoot() { return live().loot(); }
 
     @Override
     public List<GoalSelector> getGoalSelectors() {
@@ -77,7 +77,12 @@ public final class SlayerMinionMob extends SkyBlockMob {
         double health,
         double damage,
         double speed,
-        List<MobType> mobTypes
+        List<MobType> mobTypes,
+        OtherLoot loot
     ) {
+        public SlayerMinionProfile(String displayName, int level, EntityType entityType, double health,
+                                   double damage, double speed, List<MobType> mobTypes) {
+            this(displayName, level, entityType, health, damage, speed, mobTypes, new OtherLoot(0, 0, 0));
+        }
     }
 }

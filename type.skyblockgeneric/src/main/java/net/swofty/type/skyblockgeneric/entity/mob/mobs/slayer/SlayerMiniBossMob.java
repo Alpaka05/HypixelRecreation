@@ -60,7 +60,7 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     @Override
     public Text buildNameTag() {
-        return Text.of("<8>[<7>Lv{}<8>] <4>♨ " + live().colourTag + "<l>{}</l> <a>{}<f>/<a>{}<c>❤",
+        return Text.of("<8>[<7>Lv{}<8>] " + live().mobType.getColor() + live().mobType.getNameTagSymbol() + " " + live().colourTag + "<l>{}</l> <a>{}<f>/<a>{}<c>❤",
             live().level, live().displayName, SlayerFormat.health(getHealth()), SlayerFormat.health(live().health));
     }
 
@@ -80,10 +80,10 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     @Override public String getDisplayName() { return live().displayName; }
     @Override public Integer getLevel() { return live().level; }
-    @Override public List<MobType> getMobTypes() { return List.of(MobType.INFERNAL); }
+    @Override public List<MobType> getMobTypes() { return List.of(live().mobType); }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500L; }
-    @Override public OtherLoot getOtherLoot() { return new OtherLoot(live().combatXp, 0, 0); }
+    @Override public OtherLoot getOtherLoot() { return new OtherLoot(live().combatXp, live().coins, live().orbs); }
     @Override public List<GoalSelector> getGoalSelectors() { return SlayerBossBehaviour.goals(this); }
     @Override public List<TargetSelector> getTargetSelectors() { return SlayerBossBehaviour.targets(this); }
 
@@ -98,11 +98,11 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     @Override
     public @Nullable SkyBlockLootTable getLootTable() {
-        int ashes = live().derelictAshe;
+        Kind dropping = live();
         return new SkyBlockLootTable(Key.key("skyblock", "slayer_miniboss/" + getClass().getSimpleName().toLowerCase())) {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
-                return List.of(new LootRecord(ItemType.DERELICT_ASHE, ashes, 100, BestiaryDropRarity.COMMON));
+                return List.of(new LootRecord(dropping.token, dropping.tokenAmount, 100, BestiaryDropRarity.COMMON));
             }
 
             @Override
@@ -120,7 +120,19 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
     public enum Kind {
         FLARE_DEMON("Flare Demon", "<c>", EntityType.BLAZE, 381, 8_750_000, 3_000, 2_857, 1),
         KINDLEHEART_DEMON("Kindleheart Demon", "<c>", EntityType.BLAZE, 456, 17_500_000, 6_000, 3_420, 2),
-        BURNINGSOUL_DEMON("Burningsoul Demon", "<4>", EntityType.BLAZE, 522, 35_000_000, 9_000, 3_915, 5);
+        BURNINGSOUL_DEMON("Burningsoul Demon", "<4>", EntityType.BLAZE, 522, 35_000_000, 9_000, 3_915, 5),
+
+        TARANTULA_VERMIN("Tarantula Vermin", "<f>", EntityType.SPIDER, 143, 100_000, 600, 643, 429, MobType.ARTHROPOD, ItemType.TARANTULA_WEB, 1),
+        TARANTULA_BEAST("Tarantula Beast", "<f>", EntityType.SPIDER, 210, 500_000, 1_000, 1_260, 630, MobType.ARTHROPOD, ItemType.TARANTULA_WEB, 2),
+        MUTANT_TARANTULA("Mutant Tarantula", "<c>", EntityType.SPIDER, 251, 750_000, 2_000, 1_506, 753, MobType.ARTHROPOD, ItemType.TARANTULA_WEB, 5),
+        PRIMORDIAL_JOCKEY("Primordial Jockey", "<f>", EntityType.SKELETON, 304, 1_750_000, 3_000, 2_280, 912, MobType.ARTHROPOD, ItemType.TARANTULA_WEB, 4),
+        PRIMORDIAL_VISCOUNT("Primordial Viscount", "<c>", EntityType.CAVE_SPIDER, 342, 3_000_000, 4_000, 2_565, 1_026, MobType.ARTHROPOD, ItemType.TARANTULA_WEB, 8),
+
+        PACK_ENFORCER("Pack Enforcer", "<f>", EntityType.WOLF, 207, 500_000, 900, 931, 621, MobType.ANIMAL, ItemType.WOLF_TOOTH, 1),
+        SVEN_FOLLOWER("Sven Follower", "<f>", EntityType.WOLF, 260, 1_250_000, 1_500, 1_560, 780, MobType.ANIMAL, ItemType.WOLF_TOOTH, 2),
+        SVEN_ALPHA("Sven Alpha", "<c>", EntityType.WOLF, 296, 2_000_000, 2_200, 1_776, 888, MobType.ANIMAL, ItemType.WOLF_TOOTH, 5),
+        FOLLOWER_SOUL("Follower Soul", "<f>", EntityType.WOLF, 320, 3_000_000, 2_500, 2_400, 960, MobType.ANIMAL, ItemType.WOLF_TOOTH, 4),
+        PRIMAL_SOUL("Primal Soul", "<c>", EntityType.WOLF, 396, 10_000_000, 3_500, 2_970, 1_188, MobType.ANIMAL, ItemType.WOLF_TOOTH, 8);
 
         final String displayName;
         final String colourTag;
@@ -129,10 +141,25 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
         final double health;
         final double damage;
         final int combatXp;
-        final int derelictAshe;
+        final int coins;
+        final int orbs;
+        final MobType mobType;
+        final ItemType token;
+        final int tokenAmount;
 
         Kind(String displayName, String colourTag, EntityType entityType, int level, double health,
              double damage, int combatXp, int derelictAshe) {
+            this(displayName, colourTag, entityType, level, health, damage, combatXp, 0, 0,
+                MobType.INFERNAL, ItemType.DERELICT_ASHE, derelictAshe);
+        }
+
+        Kind(String displayName, String colourTag, EntityType entityType, int level, double health, double damage,
+             int combatXp, int orbs, MobType mobType, ItemType token, int tokenAmount) {
+            this(displayName, colourTag, entityType, level, health, damage, combatXp, 1, orbs, mobType, token, tokenAmount);
+        }
+
+        Kind(String displayName, String colourTag, EntityType entityType, int level, double health, double damage,
+             int combatXp, int coins, int orbs, MobType mobType, ItemType token, int tokenAmount) {
             this.displayName = displayName;
             this.colourTag = colourTag;
             this.entityType = entityType;
@@ -140,7 +167,11 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
             this.health = health;
             this.damage = damage;
             this.combatXp = combatXp;
-            this.derelictAshe = derelictAshe;
+            this.coins = coins;
+            this.orbs = orbs;
+            this.mobType = mobType;
+            this.token = token;
+            this.tokenAmount = tokenAmount;
         }
 
         public String displayName() {

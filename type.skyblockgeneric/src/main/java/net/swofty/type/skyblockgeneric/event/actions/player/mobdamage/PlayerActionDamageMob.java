@@ -14,12 +14,14 @@ import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
@@ -40,9 +42,9 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         if (heldItem.hasComponent(ItemRequirementsComponent.class)
                 && !heldItem.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return;
 
-        Entity targetEntity = event.getTarget();
+        Entity targetEntity = SlayerBossRider.resolve(event.getTarget());
         SkyBlockMob mob;
-        if (event.getTarget() instanceof SkyBlockMob skyBlockMob)
+        if (targetEntity instanceof SkyBlockMob skyBlockMob)
             mob = skyBlockMob;
         else return;
         LivingEntity targetLivingEntity = (LivingEntity) targetEntity;
@@ -73,6 +75,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         // Handle damage event enchantments
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(player.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
         double damageValue = damageAmount;
+        ArmorSetEffectDispatcher.onMeleeHit(player, mob);
 
         for (SkyBlockEnchantment enchantment : mainHandItem.getAttributeHandler().getEnchantments().toList()) {
             if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant) {

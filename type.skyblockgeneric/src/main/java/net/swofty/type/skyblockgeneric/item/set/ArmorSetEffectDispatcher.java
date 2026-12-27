@@ -48,6 +48,17 @@ public final class ArmorSetEffectDispatcher {
         return manaCost;
     }
 
+    public static void onMeleeHit(SkyBlockPlayer player, SkyBlockMob mob) {
+        Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
+        for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {
+            ArmorSetContext context = context(registry, player, wornItems);
+            if (context.wornPieces() == 0) continue;
+            for (ArmorSetEffect effect : registry.getEffects()) {
+                if (effect.isActive(context)) effect.onMeleeHit(context, mob);
+            }
+        }
+    }
+
     public static void onMobKill(SkyBlockPlayer player, SkyBlockMob mob) {
         Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
         for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {

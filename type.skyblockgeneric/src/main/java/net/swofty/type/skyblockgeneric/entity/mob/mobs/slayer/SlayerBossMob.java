@@ -2,13 +2,18 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer;
 
 import java.util.List;
 import java.util.UUID;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
+import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.timer.Task;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
 import net.swofty.type.skyblockgeneric.slayer.SlayerService;
+import net.swofty.type.skyblockgeneric.slayer.SlayerTier;
+import net.swofty.type.skyblockgeneric.slayer.SlayerType;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -27,6 +32,8 @@ public final class SlayerBossMob extends SkyBlockMob {
     private final UUID ownerUuid;
     private final String ownerName;
     private long lastTimerUpdate;
+    /** What the boss has turned into mid-fight, e.g. the Conjoined Brood. */
+    private volatile @Nullable Form form;
     /** While frozen (Inferno Demonlord mid-split) the boss neither moves nor attacks. */
     private volatile boolean frozen;
     private final SlayerBossAbility ability;
@@ -63,6 +70,10 @@ public final class SlayerBossMob extends SkyBlockMob {
     @Override
     public Text buildNameTag() {
         SlayerBossProfile live = live();
+        if (form != null) {
+            return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} <a>{}<f>/<a>{}<c>❤",
+                form.level(), form.displayName(), SlayerFormat.health(getHealth()), SlayerFormat.health(form.health()));
+        }
         return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} " + live.tier().tier().colourTag() + "{} <a>{}<f>/<a>{}<c>❤",
             live.tier().bossLevel(),
             live.type().displayName(),
@@ -89,6 +100,22 @@ public final class SlayerBossMob extends SkyBlockMob {
     /** The Hellion Shield / IMMUNE line of an Inferno Demonlord. */
     public void setShieldLine(Text text) {
         setExtraNameTagLine(2, text);
+    }
+
+    /** Turns the boss into its next form at full health. */
+    public void transform(Form next) {
+        form = next;
+        getAttribute(Attribute.MAX_HEALTH).setBaseValue(next.health());
+        setHealth((float) next.health());
+        updateCustomName(buildNameTag());
+    }
+
+    /** Sven Packmaster hurts through Maul and his abilities only, not by touching his target. */
+    @Override
+    public void attack(Entity target, boolean swingHand) {
+        if (live().type() != SlayerType.SVEN_PACKMASTER) {
+            super.attack(target, swingHand);
+        }
     }
 
     public boolean isFrozen() {
@@ -144,13 +171,33 @@ public final class SlayerBossMob extends SkyBlockMob {
     }
 
     public void trackAbilityTask(Task task) {
+        abilityTasks.removeIf(finished -> !finished.isAlive());
         abilityTasks.add(task);
     }
 
-    @Override public String getDisplayName() { return live().displayName(); }
-    @Override public Integer getLevel() { return live().tier().bossLevel(); }
-    @Override public List<MobType> getMobTypes() { return live().mobTypes(); }
-    @Override public ItemStatistics getBaseStatistics() { return live().asBaseStatistics(); }
+    @Override public String getDisplayName() { return form != null ? form.displayName() : live().displayName(); }
+    @Override public Integer getLevel() { return form != null ? form.level() : live().tier().bossLevel(); }
+
+    @Override
+    public List<MobType> getMobTypes() {
+        SlayerBossProfile live = live();
+        return live.type() == SlayerType.SVEN_PACKMASTER && live.tier().tier() == SlayerTier.V
+            ? List.of(MobType.ANIMAL, MobType.ARCANE)
+            : live.mobTypes();
+    }
+
+    @Override
+    public ItemStatistics getBaseStatistics() {
+        if (form == null) {
+            return live().asBaseStatistics();
+        }
+        return ItemStatistics.builder()
+            .withBase(ItemStatistic.HEALTH, form.health())
+            .withBase(ItemStatistic.DAMAGE, form.damage())
+            .withBase(ItemStatistic.SPEED, live().tier().bossSpeed())
+            .build();
+    }
+
     @Override public OtherLoot getOtherLoot() { return live().asOtherLoot(); }
     @Override public long damageCooldown() { return 500L; }
     @Override public @Nullable SkyBlockLootTable getLootTable() { return live().asLootTable(); }
@@ -158,7 +205,10 @@ public final class SlayerBossMob extends SkyBlockMob {
 
     @Override
     public List<GoalSelector> getGoalSelectors() {
-        return SlayerBossBehaviour.goals(this);
+        // The Broodfather's damage is listed per second, so it bites once a second.
+        return live().type() == SlayerType.TARANTULA_BROODFATHER
+            ? SlayerBossBehaviour.goals(this, 20)
+            : SlayerBossBehaviour.goals(this);
     }
 
     @Override
@@ -197,5 +247,8 @@ public final class SlayerBossMob extends SkyBlockMob {
 
     private SlayerBossProfile live() {
         return profile != null ? profile : IN_CONSTRUCTION.get();
+    }
+
+    public record Form(String displayName, int level, double health, double damage) {
     }
 }

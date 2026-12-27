@@ -137,7 +137,7 @@ public final class SlayerService {
         }
 
         SlayerDefinition definition = SlayerRegistry.get(quest.type());
-        if (definition == null || !definition.accepts(mob.getMobTypes())) {
+        if (definition == null || !definition.accepts(mob)) {
             return;
         }
 
@@ -156,7 +156,7 @@ public final class SlayerService {
                 progressedQuest = progressedQuest.markBossSpawned(boss.getUuid());
             }
         } else if (!(mob instanceof SlayerMiniBossMob)) {
-            maybeSpawnMiniBoss(player, quest, mob.getPosition());
+            maybeSpawnMiniBoss(player, progressedQuest, tierDefinition, mob.getPosition());
         }
 
         data.setActiveQuest(progressedQuest);
@@ -167,8 +167,18 @@ public final class SlayerService {
      * Inferno III+ grinding now and then brings a mini-boss: Flare Demon from III, Kindleheart and
      * Burningsoul Demon on IV. Hypixel's odds are not published; these are rough.
      */
-    private static void maybeSpawnMiniBoss(SkyBlockPlayer player, SlayerQuest quest, Pos at) {
-        if (quest.type() != SlayerType.INFERNO_DEMONLORD || player.getInstance() == null) {
+    private static void maybeSpawnMiniBoss(SkyBlockPlayer player, SlayerQuest quest, SlayerTierDefinition tier, Pos at) {
+        if (player.getInstance() == null) {
+            return;
+        }
+        if (SlayerMiniBossRoll.hasMiniBosses(quest.type())) {
+            SlayerDefinition wolf = SlayerRegistry.get(SlayerType.SVEN_PACKMASTER);
+            int wolfLevel = wolf == null ? 0 : wolf.levelForXp(data(player).progress(SlayerType.SVEN_PACKMASTER).getXp());
+            SlayerMiniBossRoll.roll(player.getUuid(), quest, tier.requiredCombatXp(), wolfLevel)
+                .ifPresent(kind -> spawnMiniBoss(player, kind, at));
+            return;
+        }
+        if (quest.type() != SlayerType.INFERNO_DEMONLORD) {
             return;
         }
         double roll = Math.random();
@@ -180,9 +190,12 @@ public final class SlayerService {
         } else if (quest.tier().number() >= 3 && roll < 0.08) {
             kind = SlayerMiniBossMob.Kind.FLARE_DEMON;
         }
-        if (kind == null) {
-            return;
+        if (kind != null) {
+            spawnMiniBoss(player, kind, at);
         }
+    }
+
+    private static void spawnMiniBoss(SkyBlockPlayer player, SlayerMiniBossMob.Kind kind, Pos at) {
         SlayerMiniBossMob miniBoss = SlayerMiniBossMob.create(player.getUuid(), kind);
         miniBoss.setInstance(player.getInstance(), at);
         player.sendMessage("<c><l>SLAYER MINI-BOSS </l><c>{} <c>has spawned!", kind.displayName());

@@ -15,6 +15,11 @@ public interface SlayerBossAbility {
 
     void onDeath(SlayerBossMob boss);
 
+    /** Whether arrows do nothing to the boss. */
+    default boolean isImmuneToRanged() {
+        return false;
+    }
+
     static SlayerBossAbility none() {
         return NoopSlayerBossAbility.INSTANCE;
     }

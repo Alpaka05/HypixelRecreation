@@ -3,7 +3,9 @@ package net.swofty.type.skyblockgeneric.slayer;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minestom.server.entity.EntityType;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 
 public record SlayerDefinition(
     SlayerType type,
@@ -15,6 +17,12 @@ public record SlayerDefinition(
 ) {
     public boolean accepts(List<MobType> mobTypes) {
         return mobTypes.stream().anyMatch(targetMobTypes::contains);
+    }
+
+    /** Whether killing this mob counts. Wolves share their mob type with every other animal. */
+    public boolean accepts(SkyBlockMob mob) {
+        return accepts(mob.getMobTypes())
+            && (type != SlayerType.SVEN_PACKMASTER || mob.getEntityType() == EntityType.WOLF);
     }
 
     public int levelForXp(int xp) {

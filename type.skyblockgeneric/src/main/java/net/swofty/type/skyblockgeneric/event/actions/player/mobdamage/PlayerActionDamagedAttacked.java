@@ -39,7 +39,19 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         if (mob.getLastAttack() + mob.damageCooldown() > System.currentTimeMillis()) return;
         mob.setLastAttack(System.currentTimeMillis());
 
-        ItemStatistics mobStatistics = mob.getStatistics();
+        hit(mob, player, mob.getStatistics());
+
+        if (melee && mob instanceof SlayerBossMob slayerBoss) {
+            slayerBoss.getAbility().onMeleeHit(slayerBoss, player);
+        }
+    }
+
+    /** A mob ability landing on a player: reduced like a normal hit, but not bound to the mob's attack cooldown. */
+    public static void hit(SkyBlockMob mob, SkyBlockPlayer player, double damage) {
+        hit(mob, player, ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, damage).build());
+    }
+
+    private static void hit(SkyBlockMob mob, SkyBlockPlayer player, ItemStatistics mobStatistics) {
         ItemStatistics playerStatistics = player.getStatistics().allStatistics();
 
         Map.Entry<Double, Boolean> damageDealt =
@@ -59,10 +71,6 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         float finalDamage = (float) damageEvent.damage();
 
         player.damage(new EntityDamage(mob, finalDamage));
-
-        if (melee && mob instanceof SlayerBossMob slayerBoss) {
-            slayerBoss.getAbility().onMeleeHit(slayerBoss, player);
-        }
 
         new DamageIndicator()
                 .damage(finalDamage)
