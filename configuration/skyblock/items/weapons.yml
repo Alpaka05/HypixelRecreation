@@ -579,14 +579,41 @@ items:
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: PENDING
-            description: slayer_boss_type=blaze level=4
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 4
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: COMBAT
             coins: 250000
           - gemstone: OPAL
             coins: 500000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 4
+                message: "<7>You must have <c>Blaze Slayer IV"
+            pattern:
+              - "A"
+              - "B"
+              - "C"
+            ingredients:
+              A:
+                type: GOLD_MAGMAFISH
+                amount: 1
+              B:
+                type: MOLTEN_POWDER
+                amount: 8
+              C:
+                type: FIREDUST_DAGGER
+                amount: 1
+            result:
+              type: BURSTFIRE_DAGGER
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/blaze/swords/kindlebane_dagger
   - id: BURSTMAW_DAGGER
@@ -605,14 +632,41 @@ items:
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: PENDING
-            description: slayer_boss_type=blaze level=4
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 4
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: COMBAT
             coins: 250000
           - gemstone: OPAL
             coins: 500000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 4
+                message: "<7>You must have <c>Blaze Slayer IV"
+            pattern:
+              - "A"
+              - "B"
+              - "C"
+            ingredients:
+              A:
+                type: ENCHANTED_SULPHUR_CUBE
+                amount: 1
+              B:
+                type: MOLTEN_POWDER
+                amount: 8
+              C:
+                type: MAWDUST_DAGGER
+                amount: 1
+            result:
+              type: BURSTMAW_DAGGER
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/blaze/swords/mawdredge_dagger
   - id: CELESTE_WAND
@@ -1036,12 +1090,39 @@ items:
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: PENDING
-            description: slayer_boss_type=blaze level=2
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 2
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: COMBAT
             coins: 250000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 2
+                message: "<7>You must have <c>Blaze Slayer II"
+            pattern:
+              - "A"
+              - "B"
+              - "C"
+            ingredients:
+              A:
+                type: SILVER_MAGMAFISH
+                amount: 30
+              B:
+                type: MOLTEN_POWDER
+                amount: 1
+              C:
+                type: STICK
+                amount: 1
+            result:
+              type: FIREDUST_DAGGER
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/blaze/swords/firedust_dagger
   - id: FIRE_FREEZE_STAFF
@@ -1368,14 +1449,44 @@ items:
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: PENDING
-            description: slayer_boss_type=blaze level=6
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 6
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: COMBAT
             coins: 250000
           - gemstone: OPAL
             coins: 500000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 6
+                message: "<7>You must have <c>Blaze Slayer VI"
+            pattern:
+              - " A "
+              - " B "
+              - "VCV"
+            ingredients:
+              A:
+                type: GOLD_MAGMAFISH
+                amount: 8
+              B:
+                type: MOLTEN_POWDER
+                amount: 64
+              C:
+                type: BURSTFIRE_DAGGER
+                amount: 1
+              V:
+                type: INFERNO_VERTEX
+                amount: 8
+            result:
+              type: HEARTFIRE_DAGGER
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/blaze/swords/pyrochaos_dagger
   - id: HEARTMAW_DAGGER
@@ -1395,14 +1506,44 @@ items:
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: PENDING
-            description: slayer_boss_type=blaze level=6
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 6
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: COMBAT
             coins: 250000
           - gemstone: OPAL
             coins: 500000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 6
+                message: "<7>You must have <c>Blaze Slayer VI"
+            pattern:
+              - " A "
+              - " B "
+              - "VCV"
+            ingredients:
+              A:
+                type: ENCHANTED_SULPHUR_CUBE
+                amount: 16
+              B:
+                type: MOLTEN_POWDER
+                amount: 64
+              C:
+                type: BURSTMAW_DAGGER
+                amount: 1
+              V:
+                type: INFERNO_VERTEX
+                amount: 8
+            result:
+              type: HEARTMAW_DAGGER
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/blaze/swords/deathripper_dagger
   - id: HELLSTORM_STAFF
@@ -1744,12 +1885,39 @@ items:
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: PENDING
-            description: slayer_boss_type=blaze level=2
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 2
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: COMBAT
             coins: 250000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 2
+                message: "<7>You must have <c>Blaze Slayer II"
+            pattern:
+              - "A"
+              - "B"
+              - "C"
+            ingredients:
+              A:
+                type: ENCHANTED_SULPHUR
+                amount: 5
+              B:
+                type: MOLTEN_POWDER
+                amount: 1
+              C:
+                type: STICK
+                amount: 1
+            result:
+              type: MAWDUST_DAGGER
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/blaze/swords/twilight_dagger
   - id: MERCENARY_AXE

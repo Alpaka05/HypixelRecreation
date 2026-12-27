@@ -20,7 +20,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 final class InfernoDemonlordBehaviour {
     private static final double FIREBALL_RANGE = 10;
-    private static final double FIREBALL_KNOCKBACK = 8;
+    private static final double FIREBALL_KNOCKBACK = 4;
     /** An immune demon stays this far from its target. */
     private static final double RETREAT_DISTANCE = 5;
 

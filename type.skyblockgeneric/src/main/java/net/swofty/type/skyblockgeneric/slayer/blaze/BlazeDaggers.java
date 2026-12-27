@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.slayer.blaze;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import lombok.AccessLevel;
@@ -35,7 +36,7 @@ import org.jetbrains.annotations.Nullable;
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlazeDaggers {
-    private static final int ABILITY_DELAY_SECONDS = 6;
+    private static final int ABILITY_DELAY_TICKS = 120;
     private static final double BURNING_VENGEANCE_CAP = 25_000_000;
 
     private static final Map<ItemType, Dagger> DAGGERS = Map.of(
@@ -120,12 +121,12 @@ public final class BlazeDaggers {
         if (dagger.line() == Line.FIREDUST) {
             float repeated = (float) burningVengeance(recentDamage);
             mob.scheduler().buildTask(() -> AttackService.applyHit(player, mob, repeated, false, HitType.ENCHANTMENT))
-                .delay(TaskSchedule.seconds(ABILITY_DELAY_SECONDS)).schedule();
+                .delay(TaskSchedule.tick(ABILITY_DELAY_TICKS)).schedule();
         } else {
             player.scheduler().buildTask(() -> {
                 float max = player.getMaxHealth();
                 player.setHealth((float) Math.min(max, player.getHealth() + wraithDrain(max)));
-            }).delay(TaskSchedule.seconds(ABILITY_DELAY_SECONDS)).schedule();
+            }).delay(TaskSchedule.tick(ABILITY_DELAY_TICKS)).schedule();
         }
     }
 
@@ -148,7 +149,7 @@ public final class BlazeDaggers {
         String infernal = MobType.INFERNAL.getColor() + MobType.INFERNAL.getNameTagSymbol() + " " + MobType.INFERNAL.getDisplayName();
         String secondary = line.secondaryTarget.getColor() + line.secondaryTarget.getNameTagSymbol() + " " + line.secondaryTarget.getDisplayName();
 
-        List<Text> lore = new java.util.ArrayList<>();
+        List<Text> lore = new ArrayList<>();
         lore.add(Text.of("<7>Deal <c>{}x <7>damage to " + infernal + " <7>mobs.", number(dagger.infernalDamage())));
         lore.add(Text.of("<7>Deal <c>{}x <7>damage to " + secondary + " <7>mobs.", number(dagger.secondaryDamage())));
         lore.add(Text.of("<7>Gain <3>+{} Combat Wisdom <7>against", dagger.combatWisdom()));

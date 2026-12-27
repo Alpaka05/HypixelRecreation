@@ -162,7 +162,12 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
          * @param value    The experience value to add to the existing skill.
          */
         public void increase(SkyBlockPlayer player, SkillCategories category, Double value) {
-            double wisdom = player.getStatistics().allStatistics().getOverall(category.getWisdomStatistic());
+            increase(player, category, value, 0);
+        }
+
+        /** @param bonusWisdom wisdom that only counts for this gain, on top of the player's own */
+        public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom) {
+            double wisdom = player.getStatistics().allStatistics().getOverall(category.getWisdomStatistic()) + bonusWisdom;
             double modifiedValue = value * (1D + wisdom / 100D);
             setRaw(player, category, getRaw(category) + modifiedValue);
         }

@@ -83,7 +83,7 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
     @Override public List<MobType> getMobTypes() { return List.of(MobType.INFERNAL); }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500L; }
-    @Override public OtherLoot getOtherLoot() { return new OtherLoot(live().combatXp, 0, 0); }
+    @Override public OtherLoot getOtherLoot() { return new OtherLoot(live().combatXp, 1, live().experience); }
     @Override public List<GoalSelector> getGoalSelectors() { return SlayerBossBehaviour.goals(this); }
     @Override public List<TargetSelector> getTargetSelectors() { return SlayerBossBehaviour.targets(this); }
 
@@ -118,9 +118,9 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     /** Values from Hypixel after the 2026 mob level rework. */
     public enum Kind {
-        FLARE_DEMON("Flare Demon", "<c>", EntityType.BLAZE, 381, 8_750_000, 3_000, 2_857, 1),
-        KINDLEHEART_DEMON("Kindleheart Demon", "<c>", EntityType.BLAZE, 456, 17_500_000, 6_000, 3_420, 2),
-        BURNINGSOUL_DEMON("Burningsoul Demon", "<4>", EntityType.BLAZE, 522, 35_000_000, 9_000, 3_915, 5);
+        FLARE_DEMON("Flare Demon", "<f>", EntityType.BLAZE, 381, 8_750_000, 3_000, 1_714, 1_143, 1),
+        KINDLEHEART_DEMON("Kindleheart Demon", "<f>", EntityType.BLAZE, 456, 17_500_000, 6_000, 2_736, 1_368, 2),
+        BURNINGSOUL_DEMON("Burningsoul Demon", "<4>", EntityType.BLAZE, 522, 35_000_000, 9_000, 3_132, 1_566, 5);
 
         final String displayName;
         final String colourTag;
@@ -129,10 +129,11 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
         final double health;
         final double damage;
         final int combatXp;
+        final int experience;
         final int derelictAshe;
 
         Kind(String displayName, String colourTag, EntityType entityType, int level, double health,
-             double damage, int combatXp, int derelictAshe) {
+             double damage, int combatXp, int experience, int derelictAshe) {
             this.displayName = displayName;
             this.colourTag = colourTag;
             this.entityType = entityType;
@@ -140,6 +141,7 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
             this.health = health;
             this.damage = damage;
             this.combatXp = combatXp;
+            this.experience = experience;
             this.derelictAshe = derelictAshe;
         }
 

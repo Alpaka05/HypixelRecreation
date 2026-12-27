@@ -44,6 +44,7 @@ import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -254,7 +255,9 @@ public abstract class SkyBlockMob extends EntityCreature {
 
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
-        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount());
+        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount(),
+                getSkillCategory() == SkillCategories.COMBAT
+                        ? BlazeDaggers.combatWisdom(new SkyBlockItem(player.getItemInMainHand()), getMobTypes()) : 0);
         player.playSound(Sound.sound(Key.key("entity." + getEntityType().name().toLowerCase().replace("minecraft:", "") + ".death"), Sound.Source.PLAYER, 1f, 1f), Sound.Emitter.self());
 
         awardDrops(player, getLootTable(), false);

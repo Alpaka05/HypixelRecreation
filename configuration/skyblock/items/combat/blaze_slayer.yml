@@ -1,0 +1,96 @@
+items:
+  - id: AMALGAMATED_CRIMSONITE_NEW
+    material: MAGMA_CREAM
+    name: "Amalgamated Crimsonite"
+    rarity: RARE
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - " GM"
+              - "C P"
+              - "RN "
+            ingredients:
+              G:
+                type: ENCHANTED_GLOWSTONE_DUST
+                amount: 32
+              M:
+                type: ENCHANTED_MYCELIUM
+                amount: 8
+              C:
+                type: ENCHANTED_MAGMA_CREAM
+                amount: 32
+              P:
+                type: ENCHANTED_BLAZE_POWDER
+                amount: 32
+              R:
+                type: ENCHANTED_RED_SAND
+                amount: 8
+              N:
+                type: ENCHANTED_NETHER_WART
+                amount: 32
+            result:
+              type: AMALGAMATED_CRIMSONITE_NEW
+              amount: 2
+  - id: MOLTEN_POWDER
+    material: BLAZE_POWDER
+    name: "Molten Powder"
+    rarity: RARE
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 2
+                message: "<7>You must have <c>Blaze Slayer II"
+            pattern:
+              - " D "
+              - "DAD"
+              - " D "
+            ingredients:
+              D:
+                type: DERELICT_ASHE
+                amount: 32
+              A:
+                type: AMALGAMATED_CRIMSONITE_NEW
+                amount: 1
+            result:
+              type: MOLTEN_POWDER
+              amount: 1
+  - id: HYPERGOLIC_IONIZED_CERAMICS
+    material: BRICK
+    name: "Hypergolic Ionized Ceramics"
+    rarity: EPIC
+    components:
+      - id: ENCHANTED
+  - id: INFERNO_VERTEX
+    material: BLAZE_POWDER
+    name: "Inferno Vertex"
+    rarity: EPIC
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - " P "
+              - "PHP"
+              - " P "
+            ingredients:
+              P:
+                type: MOLTEN_POWDER
+                amount: 16
+              H:
+                type: HYPERGOLIC_IONIZED_CERAMICS
+                amount: 6
+            result:
+              type: INFERNO_VERTEX
+              amount: 1
