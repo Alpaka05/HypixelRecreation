@@ -7,6 +7,8 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.Locale;
+
 public final class CharmingService {
     private CharmingService() {
     }
@@ -29,7 +31,7 @@ public final class CharmingService {
 
     private static AttributeDefinition shardFor(SkyBlockMob mob) {
         if (!(mob instanceof BestiaryMob bestiaryMob)) return null;
-        String mobId = bestiaryMob.getMobID();
+        String mobId = bestiaryMob.getMobID().toLowerCase(Locale.ROOT);
         return AttributeRegistry.values().stream()
                 .filter(definition -> definition.sources().stream()
                         .anyMatch(source -> source.mobIds().contains(mobId)))
