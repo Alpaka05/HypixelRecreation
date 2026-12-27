@@ -1,5 +1,6 @@
 package net.swofty.type.generic.entity;
 
+import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.property.ServerProperties;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
@@ -39,6 +40,14 @@ public class DragonEntity extends LivingEntity {
         super(EntityType.ENDER_DRAGON);
         setNoGravity(true);
         hasPhysics = false;
+    }
+
+    /** Minecraft caps this attribute at 1024, the base value keeps the dragon's real health. */
+    @Override
+    public double getAttributeValue(Attribute attribute) {
+        return attribute == Attribute.MAX_HEALTH
+                ? getAttribute(attribute).getBaseValue()
+                : super.getAttributeValue(attribute);
     }
 
     public void setTarget(Pos target, double speed) {
