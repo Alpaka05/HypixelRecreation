@@ -23,17 +23,21 @@ public final class AttackService {
     }
 
     public static boolean applyHit(SkyBlockPlayer attacker, SkyBlockMob target, float damage, boolean critical) {
+        return applyHit(attacker, target, damage, critical, HitType.OTHER);
+    }
+
+    public static boolean applyHit(SkyBlockPlayer attacker, SkyBlockMob target, float damage, boolean critical, HitType type) {
         if (target.isRemoved() || target.isDead()) return false;
 
         Instance instance = target.getInstance();
         Pos position = target.getPosition();
-        boolean applied = target.damage(new Damage(
+        boolean applied = target.damage(type.mark(new Damage(
                 DamageType.PLAYER_ATTACK,
                 attacker,
                 attacker,
                 attacker.getPosition(),
                 damage
-        ));
+        )));
         if (!applied) return false;
 
         String entityName = target.getEntityType().name().toLowerCase(Locale.ROOT).replace("minecraft:", "");

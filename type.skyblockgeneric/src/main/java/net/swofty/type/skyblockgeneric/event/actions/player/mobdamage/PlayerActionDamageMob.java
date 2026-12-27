@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
+import net.swofty.type.skyblockgeneric.utility.HitType;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -62,7 +63,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
                 MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
 
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();
-        if (!AttackService.applyHit(player, mob, damageAmount, critical)) return;
+        if (!AttackService.applyHit(player, mob, damageAmount, critical, HitType.MELEE)) return;
 
 
         double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY);

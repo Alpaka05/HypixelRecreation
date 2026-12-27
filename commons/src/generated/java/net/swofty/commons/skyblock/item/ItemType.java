@@ -96,6 +96,8 @@ public enum ItemType {
 
   ALL_SKILLS_EXP_BOOST(Material.DIAMOND, Rarity.COMMON),
 
+  AMALGAMATED_CRIMSONITE_NEW(Material.MAGMA_CREAM, Rarity.RARE),
+
   AMMONITE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   ANCIENT_CLAW(Material.FLINT, Rarity.RARE),
@@ -2610,6 +2612,8 @@ public enum ItemType {
 
   HYPERCHARGE_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
 
+  HYPERGOLIC_IONIZED_CERAMICS(Material.BRICK, Rarity.EPIC),
+
   HYPERION(Material.IRON_SWORD, Rarity.LEGENDARY),
 
   HYPER_CATALYST(Material.END_STONE, Rarity.EPIC),
@@ -2637,6 +2641,8 @@ public enum ItemType {
   INFERNO_FUEL_BLOCK(Material.PLAYER_HEAD, Rarity.RARE),
 
   INFERNO_ROD(Material.FISHING_ROD, Rarity.EPIC),
+
+  INFERNO_VERTEX(Material.BLAZE_POWDER, Rarity.EPIC),
 
   INFINI_TORCH(Material.TORCH, Rarity.EPIC),
 
@@ -3221,6 +3227,8 @@ public enum ItemType {
   MOLE_HAT(Material.PLAYER_HEAD, Rarity.COMMON),
 
   MOLE_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
+  MOLTEN_POWDER(Material.BLAZE_POWDER, Rarity.RARE),
 
   MONKEY_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 

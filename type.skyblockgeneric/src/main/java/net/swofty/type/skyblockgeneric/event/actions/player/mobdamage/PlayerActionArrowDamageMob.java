@@ -17,6 +17,7 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
+import net.swofty.type.skyblockgeneric.utility.HitType;
 
 import java.util.Map;
 
@@ -51,7 +52,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         boolean critical = hit.getValue();
 
         float damageAmount = (float) damage;
-        if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical)) return;
+        if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical, HitType.PROJECTILE)) return;
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY);
         AttackService.scheduleExtraHits(shooter, collidedWith, damageAmount, critical, ferocity);

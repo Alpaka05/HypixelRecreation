@@ -136,6 +136,12 @@ public final class RecipeParser {
                 right = requiredMetricValue(config, "xp", id);
                 defaultOperation = ">=";
             }
+            case "SLAYER" -> {
+                parameter = requiredParameter(config, "slayer", id);
+                left = "%player.slayer_level:" + parameter + "%";
+                right = requiredMetricValue(config, "level", id);
+                defaultOperation = ">=";
+            }
             case "COLLECTION" -> {
                 parameter = requiredParameter(config, "collection", id);
                 left = "%player.collection:" + parameter + "%";

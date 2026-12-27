@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
@@ -34,9 +35,9 @@ public final class InfernoDemonMob extends SkyBlockMob {
     private final Profile profile;
     private final UUID ownerUuid;
     private @Nullable HellionShield shield;
-    private boolean immune;
+    private volatile boolean immune;
     private @Nullable Consumer<InfernoDemonMob> onShieldSwitch;
-    private @Nullable Consumer<InfernoDemonMob> onDeath;
+    private @Nullable Consumer<Entity> onAttack;
 
     private InfernoDemonMob(UUID ownerUuid, Profile profile) {
         super(profile.demon().entityType);
@@ -83,8 +84,14 @@ public final class InfernoDemonMob extends SkyBlockMob {
         this.onShieldSwitch = listener;
     }
 
-    public void onDeath(Consumer<InfernoDemonMob> listener) {
-        this.onDeath = listener;
+    /** Run after every attack, with the entity attacked. */
+    public void onAttack(Consumer<Entity> listener) {
+        this.onAttack = listener;
+    }
+
+    public void heal(double amount) {
+        setHealth((float) Math.min(live().health(), getHealth() + amount));
+        updateCustomName(buildNameTag());
     }
 
     private void refreshShieldLine() {
@@ -119,7 +126,7 @@ public final class InfernoDemonMob extends SkyBlockMob {
         }
         float amount = damage.getAmount();
         if (shield != null) {
-            amount = shield.apply(damage, amount, () -> {
+            amount = shield.apply(this, damage, amount, () -> {
                 refreshShieldLine();
                 if (onShieldSwitch != null) {
                     onShieldSwitch.accept(this);
@@ -133,10 +140,10 @@ public final class InfernoDemonMob extends SkyBlockMob {
     }
 
     @Override
-    public void kill() {
-        super.kill();
-        if (onDeath != null) {
-            onDeath.accept(this);
+    public void attack(@NotNull Entity target, boolean swingHand) {
+        super.attack(target, swingHand);
+        if (onAttack != null) {
+            onAttack.accept(target);
         }
     }
 
@@ -147,8 +154,8 @@ public final class InfernoDemonMob extends SkyBlockMob {
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500L; }
     @Override public OtherLoot getOtherLoot() { return new OtherLoot(0, 0, 0); }
-    @Override public List<GoalSelector> getGoalSelectors() { return SlayerBossBehaviour.goals(this); }
-    @Override public List<TargetSelector> getTargetSelectors() { return SlayerBossBehaviour.targets(this); }
+    @Override public List<GoalSelector> getGoalSelectors() { return InfernoDemonlordBehaviour.demonGoals(this); }
+    @Override public List<TargetSelector> getTargetSelectors() { return InfernoDemonlordBehaviour.ownerOnly(this, this::getOwnerUuid); }
 
     @Override
     public ItemStatistics getBaseStatistics() {

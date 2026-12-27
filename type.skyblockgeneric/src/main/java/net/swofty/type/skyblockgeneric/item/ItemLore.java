@@ -358,24 +358,15 @@ public class ItemLore {
 	}
 
 	/**
-	 * The Blaze slayer daggers' Attunement ability and current mode. SkyHanni reads the
+	 * The Blaze slayer daggers' bonuses, abilities and current mode. SkyHanni reads the
 	 * {@code Attuned: Ashen} line from the inventory to know a dagger's mode.
 	 */
 	private static void fillBlazeDagger(LoreText lore) {
-		SkyBlockItem item = lore.item();
-		net.swofty.type.skyblockgeneric.slayer.blaze.Attunement current =
-				net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers.attunementOf(item);
-		if (current == null) return;
-		net.swofty.type.skyblockgeneric.slayer.blaze.Attunement[] modes =
-				net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers.modesOf(item);
+		List<Text> lines = net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers.lore(lore.item());
+		if (lines.isEmpty()) return;
 
-		TextBody.Section section = lore.section(LoreText.Sections.ABILITIES).child("blaze_attunement").separated();
-		section.line(Text.of("<6>Ability: Attunement  <e><l>RIGHT CLICK"));
-		Text.of("<7><wrap:40>Swap between " + modes[0].colourTag() + "{}<7> and " + modes[1].colourTag()
-						+ "{}<7> mode in order to attack through Hellion Shields.</wrap>",
-				modes[0].cleanName(), modes[1].cleanName()).lines().forEach(section::line);
-		section.line(Text.literal(" "));
-		section.line(Text.of("<7>Attuned: " + current.colourTag() + "{}", current.cleanName()));
+		TextBody.Section section = lore.section(LoreText.Sections.ABILITIES).child("blaze_dagger").separated();
+		lines.forEach(section::line);
 	}
 
 	private static void fillAbilities(LoreText lore) {

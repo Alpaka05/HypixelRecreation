@@ -7,6 +7,7 @@ import net.minestom.server.entity.damage.DamageType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
+import net.swofty.type.skyblockgeneric.utility.HitType;
 
 import java.util.Map;
 import java.util.UUID;
@@ -59,7 +60,7 @@ public class ThunderboltTracker {
 
         if (lightningDamage <= 0) return;
 
-        originalTarget.damage(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) lightningDamage));
+        originalTarget.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) lightningDamage)));
 
         new DamageIndicator()
                 .damage((float) lightningDamage)
