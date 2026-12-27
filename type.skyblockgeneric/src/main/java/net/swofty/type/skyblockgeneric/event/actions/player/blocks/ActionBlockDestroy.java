@@ -10,7 +10,7 @@ import net.swofty.type.skyblockgeneric.block.impl.BlockBreakable;
 
 public class ActionBlockDestroy implements HypixelEventClass {
 
-    @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
+    @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY, order = -10)
     public void onDestroy(PlayerBlockBreakEvent event) {
         if (SkyBlockBlock.isSkyBlockBlock(event.getBlock())) {
             SkyBlockBlock block = new SkyBlockBlock(event.getBlock());

@@ -108,9 +108,8 @@ class MinionProductionTest {
         }
 
         assertEquals(IntStream.rangeClosed(minimum, maximum).boxed().collect(Collectors.toSet()), amounts);
-        assertEquals(1, minion.getItemsInMinion().size());
-        assertEquals(minion.getMinion().asSkyBlockMinion().getTiers().getFirst().storage(),
-                minion.getItemsInMinion().getFirst().getAmount());
+        assertEquals(minion.getOwnSlots(), minion.getItemsInMinion().size());
+        assertTrue(minion.getItemsInMinion().stream().allMatch(stack -> stack.getAmount() == 64));
         assertTrue(minion.isStorageFull());
     }
 

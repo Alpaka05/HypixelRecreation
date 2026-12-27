@@ -1,15 +1,13 @@
 package net.swofty.type.island.lifecycle;
 
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
-import net.swofty.type.skyblockgeneric.minion.MinionAction;
-import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
+import net.swofty.type.skyblockgeneric.minion.MinionOfflineProduction;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecycleContext;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecyclePhase;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecycleStep;
 import org.bson.Document;
+import org.tinylog.Logger;
 
-import java.util.List;
 import java.util.Map;
 
 public class MinionLoadStep implements IslandLifecycleStep {
@@ -37,33 +35,16 @@ public class MinionLoadStep implements IslandLifecycleStep {
         long lastSaved = context.island().getLastSaved();
         long currentTime = System.currentTimeMillis();
 
-        minionData.getMinions().forEach(data -> {
-            int tierIndex = data.getTier();
-            SkyBlockMinion.MinionTier tier = data.getMinion().asSkyBlockMinion().getTiers().get(tierIndex - 1);
-
-            long timeBetweenActions = (long) tier.timeBetweenActions();
-            double percentageSpeedIncrease = data.getSpeedPercentage();
-
-            timeBetweenActions = (long) (timeBetweenActions / (1 + (percentageSpeedIncrease / 100)));
-
-            int amountOfActions = Math.round((float) (currentTime - lastSaved) / (timeBetweenActions * 1000L));
-
-            data.spawnMinion(context.island().getIslandInstance());
+        minionData.getMinions().forEach(minion -> {
             if (lastSaved != 0) {
-                Thread.startVirtualThread(() -> {
-                    for (int i = 0; i < amountOfActions; i++) {
-                        MinionAction action = data.getMinion().asSkyBlockMinion().getAction();
-                        List<SkyBlockItem> items = action.onAction(
-                                new MinionAction.MinionActionEvent(),
-                                data,
-                                context.island().getIslandInstance());
-
-                        if (!items.isEmpty()) {
-                            MinionAction.onMinionIteration(data, data.getMinionEntity().getMinion(), items);
-                        }
-                    }
-                });
+                try {
+                    MinionOfflineProduction.simulate(minion, context.island().getIslandInstance(), lastSaved, currentTime);
+                } catch (RuntimeException exception) {
+                    Logger.error(exception, "[{}] Failed to simulate the offline time of a {} minion",
+                            context.island().getIslandID(), minion.getMinion());
+                }
             }
+            minion.spawnMinion(context.island().getIslandInstance());
         });
     }
 }

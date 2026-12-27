@@ -1,7 +1,6 @@
 package net.swofty.type.skyblockgeneric.minion.minions.farming;
 
 import net.minestom.server.color.Color;
-import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
@@ -10,6 +9,8 @@ import net.swofty.type.skyblockgeneric.minion.actions.MinionMineCocoaBeansAction
 import java.util.List;
 
 public class MinionCocoaBeans extends SkyBlockMinion {
+    private static final MinionMineCocoaBeansAction ACTION = new MinionMineCocoaBeansAction();
+
     @Override
     public List<MinionTier> getTiers() {
         return List.of(
@@ -69,14 +70,11 @@ public class MinionCocoaBeans extends SkyBlockMinion {
 
     @Override
     public List<MinionExpectation> getExpectations() {
-        return List.of(
-                new BlockExpectation(0, Block.JUNGLE_LOG, Block.COCOA, Block.AIR),
-                new MobGapExpectation(1)
-        );
+        return List.of(ACTION);
     }
 
     @Override
     public MinionAction getAction() {
-        return new MinionMineCocoaBeansAction();
+        return ACTION;
     }
 }

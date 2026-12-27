@@ -70,6 +70,12 @@ public record MinionFarm(List<Block> soils, boolean tilled, @Nullable Block regr
                 : List.of(), drops);
     }
 
+    public Block idealSoil(int offsetX, int offsetZ) {
+        if (soils != CANE_SOIL) return soils.getFirst();
+        boolean water = Math.abs(offsetX) == 2 && Math.abs(offsetZ) == 1 || offsetX == 0 && Math.abs(offsetZ) == 2;
+        return water ? Block.WATER : Block.GRASS_BLOCK;
+    }
+
     private static boolean isOddCell(int offsetX, int offsetZ) {
         return ((offsetX + offsetZ) & 1) == 1;
     }

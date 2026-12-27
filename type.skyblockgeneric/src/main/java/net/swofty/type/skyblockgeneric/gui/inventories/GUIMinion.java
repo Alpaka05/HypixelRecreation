@@ -7,6 +7,7 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -16,11 +17,11 @@ import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
-import net.swofty.type.skyblockgeneric.data.monogdb.CoopDatabase;
+import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.recipe.GUIRecipe;
 import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.MinionComponent;
-import net.swofty.type.skyblockgeneric.item.components.MinionFuelComponent;
+import net.swofty.type.skyblockgeneric.item.crafting.SkyBlockRecipe;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
@@ -28,12 +29,16 @@ import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtension;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensionData;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensions;
+import net.swofty.type.skyblockgeneric.minion.extension.extensions.MinionShippingExtension;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
     private static final int[] SLOTS = new int[]{
@@ -50,20 +55,19 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
     }
 
     @Override
-    public void onOpen(InventoryGUIOpenEvent e) {
-        if (((SkyBlockPlayer) e.player()).isCoop()) {
-            CoopDatabase.Coop coop = ((SkyBlockPlayer) e.player()).getCoop();
-            coop.getOnlineMembers().forEach(member -> {
-                if (member.getUuid() == e.player().getUuid()) return;
-
-                if (net.swofty.type.generic.gui.inventory.HypixelInventoryGUI.GUI_MAP.containsKey(member.getUuid())) {
-                    if (net.swofty.type.generic.gui.inventory.HypixelInventoryGUI.GUI_MAP.get(member.getUuid()) instanceof GUIMinion) {
-                        e.player().closeInventory();
-                        e.player().sendMessage(Text.key("gui_minion.coop_member_open"));
-                    }
-                }
-            });
+    public void open(HypixelPlayer player) {
+        boolean openElsewhere = GUI_MAP.entrySet().stream()
+                .filter(entry -> !entry.getKey().equals(player.getUuid()))
+                .anyMatch(entry -> entry.getValue() instanceof GUIMinion other && other.minion == minion);
+        if (openElsewhere) {
+            player.sendMessage(Text.key("gui_minion.coop_member_open"));
+            return;
         }
+        super.open(player);
+    }
+
+    @Override
+    public void onOpen(InventoryGUIOpenEvent e) {
         fill(Material.BLACK_STAINED_GLASS_PANE, "");
 
         set(new GUIClickableItem(53) {
@@ -71,25 +75,20 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
                 player.closeInventory();
-                player.addAndUpdateItem(minion.asSkyBlockItem());
-                minion.getItemsInMinion().forEach(item -> player.addAndUpdateItem(item.toSkyBlockItem()));
-
-                for (SkyBlockItem item : minion.getExtensionData().getMinionUpgrades()) {
-                    player.addAndUpdateItem(item);
-                }
-
-                player.addAndUpdateItem(minion.getExtensionData().getMinionSkin());
-                player.addAndUpdateItem(minion.getExtensionData().getAutomatedShipping());
-
-                if (minion.getExtensionData().getFuel() != null) {
-                    long timeFuelLasts = minion.getExtensionData().getFuel().getComponent(MinionFuelComponent.class).getFuelLastTimeInMS();
-                    if (timeFuelLasts == 0) {
-                        player.addAndUpdateItem(minion.getExtensionData().getFuel());
-                    }
-                }
+                if (!player.getSkyBlockIsland().getMinionData().getMinions().remove(minion)) return;
 
                 minion.removeMinion();
-                player.getSkyBlockIsland().getMinionData().getMinions().remove(minion);
+                player.addAndUpdateItem(minion.asSkyBlockItem());
+                minion.takeAllItems().forEach(item -> minion.collect(player, item));
+
+                MinionExtensionData extensions = minion.getExtensionData();
+                for (SkyBlockItem item : extensions.getMinionUpgrades()) {
+                    player.addAndUpdateItem(item);
+                }
+                player.addAndUpdateItem(extensions.getMinionSkin());
+                player.addAndUpdateItem(extensions.getAutomatedShipping());
+                ((MinionShippingExtension) extensions.getOfType(MinionShippingExtension.class)).claimCoins(player);
+                player.addAndUpdateItem(minion.getFuelExtension().takeFuel());
 
                 player.sendMessage(Text.key("gui_minion.pickup_message",
                         player.getSkyBlockIsland().getMinionData().getMinions().size(),
@@ -109,18 +108,12 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                if (minion.getItemsInMinion().isEmpty()) {
+                List<ItemQuantifiable> collected = minion.takeAllItems();
+                if (collected.isEmpty()) {
                     player.sendMessage(Text.key("gui_minion.no_items_stored"));
                     return;
                 }
-
-                minion.getItemsInMinion().forEach(item -> {
-                    SkyBlockItem skyBlockItem = item.getItem();
-                    skyBlockItem.setAmount(item.getAmount());
-                    player.addAndUpdateItem(skyBlockItem);
-                });
-
-                minion.setItemsInMinion(new ArrayList<>());
+                collected.forEach(item -> minion.collect(player, item));
 
                 refreshItems(player);
             }
@@ -135,7 +128,7 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
         set(new GUIClickableItem(3) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                SkyBlockPlayer player = (SkyBlockPlayer) p;
+                p.openView(new GUIMinionIdealLayout(minion));
             }
 
             @Override
@@ -161,12 +154,22 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
         set(new GUIClickableItem(5) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                SkyBlockPlayer player = (SkyBlockPlayer) p;
-                // player.openView(new )
+                SkyBlockRecipe<?> recipe = getUpgradeRecipe();
+                if (recipe == null) return;
+                if (!recipe.getCanCraft().apply((SkyBlockPlayer) p).allowed()) {
+                    p.sendMessage(Text.key("gui_minion.recipe_locked"));
+                    return;
+                }
+                int index = SkyBlockRecipe.getFromType(minion.getMinion().getItemType()).indexOf(recipe);
+                p.openView(new GUIRecipe(recipe.getResult(), index));
             }
 
             @Override
             public ItemStack.Builder getItem(HypixelPlayer p) {
+                if (getUpgradeRecipe() == null) {
+                    return ItemStacks.item(Material.GOLD_INGOT, 1, Text.key("gui_minion.next_tier"),
+                            List.of(Text.key("gui_minion.max_tier.lore")));
+                }
                 List<SkyBlockMinion.MinionTier> minionTiers = minion.getMinion().asSkyBlockMinion().getTiers();
 
                 int speedPercentage = minion.getSpeedPercentage();
@@ -181,31 +184,77 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
             }
         });
 
-        MinionExtensionData extensionData = minion.getExtensionData();
-        Arrays.stream(MinionExtensions.values()).forEach(extensionValue -> {
-            for (int slot : extensionValue.getSlots()) {
-                MinionExtension minionExtension = extensionData.getMinionExtension(slot);
-                set(minionExtension.getDisplayItem(minion, slot));
+        set(new GUIClickableItem(50) {
+            @Override
+            public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                upgrade((SkyBlockPlayer) p);
+            }
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                SkyBlockRecipe<?> recipe = getUpgradeRecipe();
+                if (recipe == null) {
+                    return ItemStacks.item(Material.DIAMOND, 1, Text.key("gui_minion.quick_upgrade"),
+                            List.of(Text.key("gui_minion.max_tier.lore")));
+                }
+
+                List<Text> lore = new ArrayList<>(Text.keyLines("gui_minion.quick_upgrade.lore"));
+                lore.add(Text.empty());
+                Map<ItemType, Integer> missing = getMissingMaterials((SkyBlockPlayer) p, recipe);
+                missing.forEach((type, amount) ->
+                        lore.add(Text.key("gui_minion.quick_upgrade.missing", amount, type.getDisplayName())));
+                if (missing.isEmpty()) lore.add(Text.key("gui_minion.quick_upgrade.ready"));
+                return ItemStacks.item(Material.DIAMOND, 1, Text.key("gui_minion.quick_upgrade"), lore);
             }
         });
 
-        SkyBlockMinion.MinionTier minionTier = minion.getMinion().asSkyBlockMinion().getTiers().get(
-                minion.getTier() - 1
-        );
+        refreshItems(e.player());
+    }
 
-        int i = 0;
-        for (int slot : SLOTS) {
-            i++;
-            boolean unlocked = minionTier.getSlots() >= i;
+    private @Nullable SkyBlockRecipe<?> getUpgradeRecipe() {
+        return SkyBlockRecipe.getFromType(minion.getMinion().getItemType()).stream()
+                .filter(recipe -> recipe.getResult().getAttributeHandler().getMinionData().tier() == minion.getTier() + 1)
+                .findFirst().orElse(null);
+    }
 
-            set(new GUIItem(slot) {
-                @Override
-                public ItemStack.Builder getItem(HypixelPlayer p) {
-                    return unlocked ? ItemStack.builder(Material.AIR) :
-                            ItemStacks.named(Material.WHITE_STAINED_GLASS_PANE, "");
-                }
-            });
+    /** What the recipe needs besides the minion itself. */
+    private Map<ItemType, Integer> getMaterials(SkyBlockRecipe<?> recipe) {
+        Map<ItemType, Integer> materials = new EnumMap<>(ItemType.class);
+        for (SkyBlockItem ingredient : recipe.getRecipeDisplay()) {
+            if (ingredient == null || ingredient.hasComponent(MinionComponent.class)) continue;
+            materials.merge(ingredient.getAttributeHandler().getPotentialType(), ingredient.getAmount(), Integer::sum);
         }
+        return materials;
+    }
+
+    private Map<ItemType, Integer> getMissingMaterials(SkyBlockPlayer player, SkyBlockRecipe<?> recipe) {
+        Map<ItemType, Integer> missing = getMaterials(recipe);
+        missing.replaceAll((type, amount) ->
+                amount - player.getAmountInInventory(type) - player.getSackItems().getAmount(type));
+        missing.values().removeIf(amount -> amount <= 0);
+        return missing;
+    }
+
+    private void upgrade(SkyBlockPlayer player) {
+        SkyBlockRecipe<?> recipe = getUpgradeRecipe();
+        if (recipe == null) return;
+        if (!recipe.getCanCraft().apply(player).allowed()) {
+            player.sendMessage(Text.key("gui_minion.quick_upgrade.locked"));
+            return;
+        }
+        Map<ItemType, Integer> missing = getMissingMaterials(player, recipe);
+        if (!missing.isEmpty()) {
+            missing.forEach((type, amount) ->
+                    player.sendMessage(Text.key("gui_minion.quick_upgrade.missing", amount, type.getDisplayName())));
+            return;
+        }
+        if (!player.removeItemsFromPlayer(getMaterials(recipe))) return;
+
+        minion.upgradeTo(minion.getTier() + 1);
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.MINION_DATA, DatapointMinionData.class)
+                .recordCraft(minion.getMinion().name(), minion.getTier());
+        player.sendMessage(Text.key("gui_minion.quick_upgrade.success", StringUtility.getAsRomanNumeral(minion.getTier())));
+        new GUIMinion(minion).open(player);
     }
 
     @Override
@@ -224,14 +273,11 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
             }
         });
 
-        SkyBlockMinion.MinionTier minionTier = minion.getMinion().asSkyBlockMinion().getTiers().get(
-                minion.getTier() - 1
-        );
-
+        List<ItemQuantifiable> storedItems = minion.getItemsInMinion();
         int i = 0;
         for (int slot : SLOTS) {
             i++;
-            boolean unlocked = minionTier.getSlots() >= i;
+            boolean unlocked = minion.getOwnSlots() >= i;
 
             int finalI = i;
             set(new GUIClickableItem(slot) {
@@ -249,13 +295,11 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
                         e.setCancelled(true);
                         return;
                     }
-                    if (minion.getItemsInMinion().size() < finalI) return;
 
-                    ItemQuantifiable item = minion.getItemsInMinion().get(finalI - 1);
-                    minion.getItemsInMinion().remove(item);
+                    ItemQuantifiable item = minion.takeStack(finalI - 1);
+                    if (item == null) return;
 
-                    item.getItem().setAmount(item.getAmount());
-                    player.addAndUpdateItem(item.getItem());
+                    minion.collect(player, item);
                     refreshItems(player);
                 }
 
@@ -263,12 +307,9 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
                 public ItemStack.Builder getItem(HypixelPlayer p) {
                     if (!unlocked) return ItemStacks.named(Material.WHITE_STAINED_GLASS_PANE, "");
 
-                    if (minion.getItemsInMinion().size() < finalI) return ItemStack.builder(Material.AIR);
+                    if (storedItems.size() < finalI) return ItemStack.builder(Material.AIR);
 
-                    ItemQuantifiable item = minion.getItemsInMinion().get(finalI - 1);
-                    SkyBlockItem skyBlockItem = item.getItem();
-
-                    return new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
+                    return new NonPlayerItemUpdater(storedItems.get(finalI - 1).getItem()).getUpdatedItem();
                 }
             });
         }

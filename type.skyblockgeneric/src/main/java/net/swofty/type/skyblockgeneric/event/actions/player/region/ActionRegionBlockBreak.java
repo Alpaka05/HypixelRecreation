@@ -13,6 +13,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
 import net.swofty.type.skyblockgeneric.foraging.ForagingTreeManager;
@@ -75,7 +76,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
                 return;
             }
             event.getInstance().setBlock(event.getBlockPosition(), Block.AIR);
-            shouldItemDrop = true;
+            shouldItemDrop = BlockMinionStorage.getStorage(block) == null;
         }
 
         // Handle region-specific block breaks

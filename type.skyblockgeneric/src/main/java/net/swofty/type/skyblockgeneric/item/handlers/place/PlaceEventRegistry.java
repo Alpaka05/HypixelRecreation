@@ -2,10 +2,12 @@ package net.swofty.type.skyblockgeneric.item.handlers.place;
 
 import net.minestom.server.instance.block.Block;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
 import net.swofty.type.skyblockgeneric.item.components.MinionComponent;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
+import net.swofty.type.skyblockgeneric.minion.MinionStorage;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +32,7 @@ public class PlaceEventRegistry {
             IslandMinionData minionData = player.getSkyBlockIsland().getMinionData();
 
             if (minionData.getMinions().size() >= slots) {
-                player.sendMessage("<c>You have reached the maximum amount of minions you can place!");
+                player.sendMessage("<c>You can only place a maximum of {} minions!", slots);
                 event.setCancelled(true);
                 return;
             }
@@ -42,11 +44,20 @@ public class PlaceEventRegistry {
                     item.getAttributeHandler().getMinionData(),
                     item.getAttributeHandler().isMithrilInfused());
             minionData.spawn(minion);
+            BlockMinionStorage.claimAdjacentStorage(event.getInstance(), minionData, minion);
 
             event.setBlock(Block.AIR);
 
             player.sendMessage("<b>You placed a minion! ({}/{})",
                     minionData.getMinions().size(), playerData.getSlots());
+        });
+        register("minion_storage", (event, player, item) -> {
+            if (!HypixelConst.isIslandServer()) {
+                event.setCancelled(true);
+                return;
+            }
+            BlockMinionStorage.place(event, player,
+                    MinionStorage.fromItemType(item.getAttributeHandler().getPotentialType()));
         });
         register("CARROT_CRYSTAL_PLACE", (event, player, item) -> {
 

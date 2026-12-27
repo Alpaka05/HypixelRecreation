@@ -5,7 +5,6 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -59,25 +58,38 @@ public class DatapointMinionData extends SkyBlockDatapoint<DatapointMinionData.P
         this(key, new ProfileMinionData(new ArrayList<>()));
     }
 
-    public record ProfileMinionData(List<Map.Entry<String, List<Integer>>> craftedMinions) {
-        private static final Map<Integer, Integer> SLOTS_FOR_CRAFTED = new HashMap<>(Map.of(
-                0, 5,
-                5, 6,
-                11, 7
-        ));
+    public void recordCraft(String minion, int tier) {
+        ProfileMinionData minions = getValue();
+        minions.addCraft(minion, tier);
+        setValue(minions);
+    }
 
+    public record ProfileMinionData(List<Map.Entry<String, List<Integer>>> craftedMinions) {
+        private static final int DEFAULT_SLOTS = 5;
+        /** Unique crafts needed for each additional slot. */
+        private static final List<Integer> CRAFTS_FOR_BONUS_SLOT = List.of(
+                5, 15, 30, 50, 75, 100, 125, 150, 175, 200, 225,
+                250, 275, 300, 350, 400, 450, 500, 550, 600, 650, 700);
+
+        /** Every tier of every minion counts once. */
         public int getUniqueMinions() {
-            // Check for every unique key in the map
-            return (int) craftedMinions.stream().map(Map.Entry::getKey).distinct().count();
+            return craftedMinions.stream().mapToInt(minion -> (int) minion.getValue().stream().distinct().count()).sum();
         }
 
         public int getSlots() {
-            for (Map.Entry<Integer, Integer> entry : SLOTS_FOR_CRAFTED.entrySet()) {
-                if (getUniqueMinions() <= entry.getKey()) {
-                    return entry.getValue();
-                }
-            }
-            return 0;
+            int crafted = getUniqueMinions();
+            return DEFAULT_SLOTS + (int) CRAFTS_FOR_BONUS_SLOT.stream().filter(needed -> crafted >= needed).count();
+        }
+
+        public void addCraft(String minion, int tier) {
+            List<Integer> tiers = new ArrayList<>();
+            craftedMinions.stream().filter(crafted -> crafted.getKey().equals(minion))
+                    .forEach(crafted -> tiers.addAll(crafted.getValue()));
+            if (tiers.contains(tier)) return;
+
+            tiers.add(tier);
+            craftedMinions.removeIf(crafted -> crafted.getKey().equals(minion));
+            craftedMinions.add(Map.entry(minion, tiers));
         }
     }
 }

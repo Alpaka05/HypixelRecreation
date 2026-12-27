@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MinionFuelExtension extends MinionExtension {
+    private static final int MAX_STACK = 64;
+
     private long insertionTime = 0;
     private int count = 0;
 
@@ -39,25 +41,44 @@ public class MinionFuelExtension extends MinionExtension {
      * called from the minion tick as well as the GUI: fuel must expire while nobody
      * has the menu open.
      */
-    public boolean refresh() {
+    public synchronized boolean refresh(long now) {
         if (getItemTypePassedIn() == null) return false;
 
-        long duration = new SkyBlockItem(getItemTypePassedIn())
-                .getComponent(MinionFuelComponent.class).getFuelLastTimeInMS();
+        long duration = getDuration();
         if (duration == 0) return true;
 
-        long elapsed = Math.max(0, System.currentTimeMillis() - insertionTime);
-        long consumed = elapsed / duration;
+        long consumed = Math.max(0, now - insertionTime) / duration;
         if (consumed == 0) return count > 0;
 
-        count -= (int) Math.min(consumed, Integer.MAX_VALUE);
-        if (count <= 0) {
-            count = 0;
+        count -= (int) Math.min(consumed, count);
+        if (count == 0) {
             setItemTypePassedIn(null);
             return false;
         }
         insertionTime += consumed * duration;
         return true;
+    }
+
+    /** When the inserted fuel runs out, or Long.MAX_VALUE if it lasts forever. */
+    public synchronized long getExpiry() {
+        if (getItemTypePassedIn() == null) return 0;
+        long duration = getDuration();
+        return duration == 0 ? Long.MAX_VALUE : insertionTime + count * duration;
+    }
+
+    private long getDuration() {
+        return new SkyBlockItem(getItemTypePassedIn()).getComponent(MinionFuelComponent.class).getFuelLastTimeInMS();
+    }
+
+    /** Empties the slot. A fuel item that has started burning is lost, everything else is returned. */
+    public synchronized @Nullable SkyBlockItem takeFuel() {
+        ItemType type = refresh(System.currentTimeMillis()) ? getItemTypePassedIn() : null;
+        if (type == null) return null;
+
+        int refunded = getDuration() == 0 ? 1 : count - 1;
+        setItemTypePassedIn(null);
+        count = 0;
+        return refunded == 0 ? null : new SkyBlockItem(type, refunded);
     }
 
     @Override
@@ -67,9 +88,8 @@ public class MinionFuelExtension extends MinionExtension {
         if (getItemTypePassedIn() == null) {
             shouldDisplayItem = false;
         } else {
-            if (!refresh()) {
+            if (!refresh(System.currentTimeMillis())) {
                 shouldDisplayItem = false;
-                minion.getExtensionData().setData(slot, MinionFuelExtension.this);
             }
         }
 
@@ -82,8 +102,7 @@ public class MinionFuelExtension extends MinionExtension {
                     e.setCancelled(true);
 
                     if (fuelItem.hasComponent(MinionFuelComponent.class)) {
-                        p.getInventory().setCursorItem(ItemStack.AIR);
-                        MinionFuelExtension.this.addFuel(minion, slot, fuelItem);
+                        insertFromCursor(player, fuelItem);
                     } else {
                         player.sendMessage("<c>This item is not a valid Minion Fuel item.");
                     }
@@ -115,38 +134,24 @@ public class MinionFuelExtension extends MinionExtension {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                SkyBlockItem item = new SkyBlockItem(e.getClickedItem());
-                if (item.getComponent(MinionFuelComponent.class).getFuelLastTimeInMS() == 0) {
-                    player.addAndUpdateItem(getItemTypePassedIn());
-                    setItemTypePassedIn(null);
-                    minion.getExtensionData().setData(slot, MinionFuelExtension.this);
-                    new GUIMinion(minion).open(player);
-                    return;
-                }
-
-                if (e.getClick() instanceof Click.Right) {
-                    setItemTypePassedIn(null);
-                    minion.getExtensionData().setData(slot, MinionFuelExtension.this);
-                    new GUIMinion(minion).open(player);
-                    return;
-                }
-
+                e.setCancelled(true);
                 SkyBlockItem fuelItem = new SkyBlockItem(p.getInventory().getCursorItem());
-                if (!(fuelItem.hasComponent(MinionFuelComponent.class))) {
+
+                if (p.getInventory().getCursorItem().isAir()) {
+                    if (getItemTypePassedIn() != null && (getDuration() == 0 || e.getClick() instanceof Click.Right)) {
+                        player.addAndUpdateItem(takeFuel());
+                    }
+                } else if (!fuelItem.hasComponent(MinionFuelComponent.class)) {
                     player.sendMessage("<c>You can only put fuel in this slot.");
                     return;
+                } else {
+                    if (getItemTypePassedIn() != null
+                            && getItemTypePassedIn() != fuelItem.getAttributeHandler().getPotentialType()) {
+                        player.addAndUpdateItem(takeFuel());
+                        player.sendMessage("<a>Replaced your old fuel!");
+                    }
+                    insertFromCursor(player, fuelItem);
                 }
-
-                if (getItemTypePassedIn() != fuelItem.getAttributeHandler().getPotentialType())
-                    player.sendMessage("<a>Replaced your old fuel!");
-
-                int added = MinionFuelExtension.this.addFuel(minion, slot, fuelItem);
-                if (added > 0)
-                    fuelItem.setAmount(fuelItem.getAmount() - added);
-
-                if (fuelItem.getAmount() > 0) {
-                    p.getInventory().setCursorItem(new NonPlayerItemUpdater(fuelItem.getItemStack()).getUpdatedItem().build());
-                } else p.getInventory().setCursorItem(ItemStack.AIR);
 
                 new GUIMinion(minion).open(player);
             }
@@ -175,33 +180,27 @@ public class MinionFuelExtension extends MinionExtension {
         };
     }
 
-    // Returns the amount of fuel added
-    public int addFuel(IslandMinionData.IslandMinion minion, int slot, SkyBlockItem fuelItem) {
-        if (fuelItem.hasComponent(MinionFuelComponent.class)) {
+    private void insertFromCursor(SkyBlockPlayer player, SkyBlockItem fuelItem) {
+        int left = fuelItem.getAmount() - addFuel(fuelItem);
+        player.getInventory().setCursorItem(player.getInventory().getCursorItem().withAmount(left));
+    }
+
+    /** Returns how many of the items were used, one at most for fuel that lasts forever. */
+    public synchronized int addFuel(SkyBlockItem fuelItem) {
+        ItemType type = fuelItem.getAttributeHandler().getPotentialType();
+        if (!refresh(System.currentTimeMillis()) || getItemTypePassedIn() != type) {
+            setItemTypePassedIn(type);
             insertionTime = System.currentTimeMillis();
-            int added = fuelItem.getAmount();
-
-            if (getItemTypePassedIn() != fuelItem.getAttributeHandler().getPotentialType()) {
-                count = added;
-            } else {
-                int together = count + added;
-                if (together > 64) {
-                    added = 64 - count;
-                    count = 64;
-                } else {
-                    count = together;
-                }
-            }
-
-            setItemTypePassedIn(fuelItem.getAttributeHandler().getPotentialType());
-            minion.getExtensionData().setData(slot, MinionFuelExtension.this);
-            return added;
+            count = 0;
         }
-        return 0;
+
+        int added = Math.min(fuelItem.getAmount(), (getDuration() == 0 ? 1 : MAX_STACK) - count);
+        count += added;
+        return added;
     }
 
     @Override
-    public String toString() {
+    public synchronized String toString() {
         if (getItemTypePassedIn() == null) {
             return "null";
         }

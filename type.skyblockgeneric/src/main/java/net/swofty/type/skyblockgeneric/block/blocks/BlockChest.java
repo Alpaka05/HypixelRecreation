@@ -5,15 +5,18 @@ import net.kyori.adventure.sound.Sound;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.event.player.PlayerBlockBreakEvent;
 import net.minestom.server.event.player.PlayerBlockInteractEvent;
+import net.minestom.server.event.player.PlayerBlockPlaceEvent;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.sound.SoundEvent;
+import net.swofty.commons.text.Text;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.utility.ChestUtility;
 import net.swofty.type.skyblockgeneric.block.SkyBlockBlock;
 import net.swofty.type.skyblockgeneric.block.impl.BlockBreakable;
 import net.swofty.type.skyblockgeneric.block.impl.BlockInteractable;
+import net.swofty.type.skyblockgeneric.block.impl.BlockPlaceable;
 import net.swofty.type.skyblockgeneric.block.impl.CustomSkyBlockBlock;
 import net.swofty.type.skyblockgeneric.chest.Chest;
 import net.swofty.type.skyblockgeneric.chest.ChestAnimationType;
@@ -25,7 +28,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
 
-public class BlockChest implements CustomSkyBlockBlock, BlockInteractable, BlockBreakable {
+public class BlockChest implements CustomSkyBlockBlock, BlockPlaceable, BlockInteractable, BlockBreakable {
     @Override
     public @NonNull Block getDisplayMaterial() {
         return Block.CHEST;
@@ -39,6 +42,13 @@ public class BlockChest implements CustomSkyBlockBlock, BlockInteractable, Block
     @Override
     public @NonNull Boolean shouldDestroy(SkyBlockPlayer player) {
         return HypixelConst.isIslandServer();
+    }
+
+    @Override
+    public void onPlace(PlayerBlockPlaceEvent event, SkyBlockBlock block) {
+        if (!BlockMinionStorage.isNextToStorage(event.getInstance(), event.getBlockPosition())) return;
+        ((SkyBlockPlayer) event.getPlayer()).sendMessage(Text.key("gui_minion_storage.next_to_storage"));
+        event.setCancelled(true);
     }
 
     @Override
