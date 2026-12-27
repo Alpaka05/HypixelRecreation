@@ -92,8 +92,12 @@ public enum TravelScrollIslands {
 	}
 
 	public static @Nullable TravelScrollIslands getFromInternalName(String internalName) {
+		String warp = switch (internalName.toLowerCase()) {
+			case "isle", "nether", "ci" -> CRIMSON_ISLE.getInternalName();
+			default -> internalName;
+		};
 		for (TravelScrollIslands island : values()) {
-			if (island.getInternalName().equalsIgnoreCase(internalName)) {
+			if (island.getInternalName().equalsIgnoreCase(warp)) {
 				return island;
 			}
 		}
