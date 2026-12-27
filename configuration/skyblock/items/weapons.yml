@@ -294,12 +294,39 @@ items:
     material: BLAZE_ROD
     name: "Atomsplit Katana"
     rarity: LEGENDARY
+    lore:
+      - "<7>Deal <a>+300% <7>damage to Endermen."
+      - "<7>Receive <a>12% <7>less damage from"
+      - "<7>Endermen when held."
+      - "<7>Gain <3>+45 Combat Wisdom <7>against"
+      - "<7>Endermen."
     default_statistics:
       damage: 305
       strength: 100
       critical_damage: 50
       intelligence: 300
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "A"
+              - "A"
+              - "B"
+            ingredients:
+              "A":
+                type: NULL_BLADE
+                amount: 1
+              "B":
+                type: VORPAL_KATANA
+                amount: 1
+            result:
+              type: ATOMSPLIT_KATANA
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - SOULCRY_ATOMSPLIT
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -1324,6 +1351,31 @@ items:
     name: "Gyrokinetic Wand"
     rarity: EPIC
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ACA"
+            ingredients:
+              "A":
+                type: NULL_OVOID
+                amount: 16
+              "B":
+                type: ENCHANTED_EYE_OF_ENDER
+                amount: 30
+              "C":
+                type: ENCHANTED_BLAZE_ROD
+                amount: 15
+            result:
+              type: GYROKINETIC_WAND
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - GRAVITY_STORM
+          - CELLS_ALIGNMENT
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -1894,6 +1946,27 @@ items:
     name: "Null Blade"
     rarity: LEGENDARY
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "ABA"
+              - "CBC"
+              - "ABA"
+            ingredients:
+              "A":
+                type: NULL_OVOID
+                amount: 16
+              "B":
+                type: NULL_EDGE
+                amount: 1
+              "C":
+                type: ENCHANTED_QUARTZ_BLOCK
+                amount: 32
+            result:
+              type: NULL_BLADE
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1903,6 +1976,24 @@ items:
     name: "Null Edge"
     rarity: EPIC
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "ABA"
+              - "ABA"
+              - "ABA"
+            ingredients:
+              "A":
+                type: ENCHANTED_MITHRIL
+                amount: 32
+              "B":
+                type: NULL_ATOM
+                amount: 1
+            result:
+              type: NULL_EDGE
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -3299,12 +3390,42 @@ items:
     material: BLAZE_ROD
     name: "Voidedge Katana"
     rarity: RARE
+    lore:
+      - "<7>Deal <a>+200% <7>damage to Endermen."
+      - "<7>Receive <a>6% <7>less damage from"
+      - "<7>Endermen when held."
+      - "<7>Gain <3>+15 Combat Wisdom <7>against"
+      - "<7>Endermen."
     default_statistics:
       damage: 155
       strength: 60
       critical_damage: 25
       intelligence: 50
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "A"
+              - "B"
+              - "C"
+            ingredients:
+              "A":
+                type: REFINED_MITHRIL
+                amount: 1
+              "B":
+                type: NULL_OVOID
+                amount: 1
+              "C":
+                type: VOIDWALKER_KATANA
+                amount: 1
+            result:
+              type: VOIDEDGE_KATANA
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - SOULCRY_VOIDEDGE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3327,11 +3448,33 @@ items:
     material: BLAZE_ROD
     name: "Voidwalker Katana"
     rarity: UNCOMMON
+    lore:
+      - "<7>Deal <a>+150% <7>damage to Endermen."
+      - "<7>Receive <a>3% <7>less damage from"
+      - "<7>Endermen when held."
     default_statistics:
       damage: 105
       strength: 40
       critical_damage: 15
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "A"
+              - "A"
+              - "B"
+            ingredients:
+              "A":
+                type: NULL_SPHERE
+                amount: 16
+              "B":
+                type: STICK
+                amount: 1
+            result:
+              type: VOIDWALKER_KATANA
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -3350,12 +3493,48 @@ items:
     material: BLAZE_ROD
     name: "Vorpal Katana"
     rarity: EPIC
+    lore:
+      - "<7>Deal <a>+250% <7>damage to Endermen."
+      - "<7>Receive <a>9% <7>less damage from"
+      - "<7>Endermen when held."
+      - "<7>Gain <3>+30 Combat Wisdom <7>against"
+      - "<7>Endermen."
     default_statistics:
       damage: 190
       strength: 80
       critical_damage: 30
       intelligence: 200
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "OAO"
+              - "OBO"
+              - "CDC"
+            ingredients:
+              "A":
+                type: NULL_EDGE
+                amount: 1
+              "B":
+                type: NULL_OVOID
+                amount: 8
+              "C":
+                type: REFINED_MITHRIL
+                amount: 4
+              "D":
+                type: VOIDEDGE_KATANA
+                amount: 1
+              "O":
+                type: AIR
+                amount: 1
+            result:
+              type: VORPAL_KATANA
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - SOULCRY_VORPAL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS

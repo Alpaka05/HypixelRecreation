@@ -32,6 +32,7 @@ import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
+import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.MobPlayerSkin;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.RegionPopulator;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
@@ -254,7 +255,8 @@ public abstract class SkyBlockMob extends EntityCreature {
 
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
-        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount());
+        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount(),
+                EndermanKatana.combatWisdom(player, this));
         player.playSound(Sound.sound(Key.key("entity." + getEntityType().name().toLowerCase().replace("minecraft:", "") + ".death"), Sound.Source.PLAYER, 1f, 1f), Sound.Emitter.self());
 
         awardDrops(player, getLootTable(), false);

@@ -75,6 +75,27 @@ items:
     material: ENDERMAN_SPAWN_EGG
     name: "Null Ovoid"
     components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "OAO"
+              - "ABA"
+              - "OAO"
+            ingredients:
+              "A":
+                type: NULL_SPHERE
+                amount: 32
+              "B":
+                type: ENCHANTED_OBSIDIAN
+                amount: 32
+              "O":
+                type: AIR
+                amount: 1
+            result:
+              type: NULL_OVOID
+              amount: 1
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/enderman/null_ovoid
   - id: NULL_SPHERE

@@ -15,6 +15,9 @@ items:
     name: "Soulflow"
     rarity: RARE
     components:
+      - id: ENCHANTED
+        recipe_type: VOIDGLOOM_SERAPH
+        item_id: RAW_SOULFLOW
       - id: SOULFLOW
         amount: 160
       - id: SKULL_HEAD
