@@ -9,8 +9,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 
 import java.util.List;
 
-@PetAbilityRegistration(pet = PetHandler.GOLDEN_DRAGON, minimumRarity = Rarity.LEGENDARY, order = 4,
-        implemented = false, notImplementedReason = "awaits a level-200 Golden Dragon + maxed Combat Pet detection")
+@PetAbilityRegistration(pet = PetHandler.GOLDEN_DRAGON, minimumRarity = Rarity.LEGENDARY, order = 4)
 public final class SymbiosisAbility implements PetAbility {
     @Override
     public String getName() {
@@ -27,7 +26,8 @@ public final class SymbiosisAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onKilledMob(PetEvent.KilledMob event) {
-
+    public void onKill(PetEvent.KilledMob event) {
+        int coins = 5 * event.player().getPetData().countOtherMaxedPets(event.pet());
+        if (coins > 0) event.player().addCoins(coins);
     }
 }

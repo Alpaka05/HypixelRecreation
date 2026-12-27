@@ -6,16 +6,18 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.utility.AttackService;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SNOWMAN, minimumRarity = Rarity.LEGENDARY, order = 2,
-        implemented = false, notImplementedReason = "awaits a snowball projectile system")
+@PetAbilityRegistration(pet = PetHandler.SNOWMAN, minimumRarity = Rarity.LEGENDARY, order = 2)
 public final class SnowCannonAbility implements PetAbility {
     private static final double DAMAGE_BASE = 10;
     private static final double DAMAGE_PER_LEVEL = 0.1;
+    private static final double MAX_DAMAGE = 200_000;
+    private long lastShot;
 
     @Override
     public String getName() {
@@ -36,6 +38,10 @@ public final class SnowCannonAbility implements PetAbility {
 
     @PetEventHandler
     public void onMeleeDamageDealt(PetEvent.MeleeDamageDealt event) {
-
+        if (System.currentTimeMillis() - lastShot < 1000) return;
+        lastShot = System.currentTimeMillis();
+        double damage = Math.min(MAX_DAMAGE, event.damage() * (DAMAGE_BASE + DAMAGE_PER_LEVEL * event.level()) / 100);
+        if (event.player().getPetData().hasActiveAbility(OuchAbility.class) && Math.random() < 0.5) damage *= 2;
+        AttackService.applyHit(event.player(), event.mob(), (float) damage, false);
     }
 }

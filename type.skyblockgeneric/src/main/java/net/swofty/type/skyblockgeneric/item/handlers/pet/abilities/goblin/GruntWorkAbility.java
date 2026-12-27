@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.goblin;
 
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
@@ -12,8 +13,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.commaify;
 
-@PetAbilityRegistration(pet = PetHandler.GOBLIN, minimumRarity = Rarity.LEGENDARY, order = 0,
-        implemented = false, notImplementedReason = "awaits dispatch(PetEvent.BlockMined) + an ore-conditional Mining Speed buff")
+@PetAbilityRegistration(pet = PetHandler.GOBLIN, minimumRarity = Rarity.LEGENDARY, order = 0)
 public final class GruntWorkAbility implements PetAbility {
     private static final RarityValue<Double> MINING_SPEED_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.0, 2.5, 0.0, 0.0);
@@ -34,7 +34,8 @@ public final class GruntWorkAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onBlockMined(PetEvent.BlockMining event) {
-
+    public void onBlockMining(PetEvent.BlockMining event) {
+        if (!(event.block().getBlockType().specificBlockFortune() == ItemStatistic.ORE_FORTUNE)) return;
+        event.miningSpeed(event.miningSpeed() + MINING_SPEED_PER_LEVEL.getForRarity(event.rarity()) * event.level());
     }
 }

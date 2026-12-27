@@ -1,5 +1,6 @@
 package net.swofty.type.dwarvenmines.gui;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
@@ -81,7 +82,8 @@ public class GUICommisions extends HypixelInventoryGUI {
 						}
 
 						if (reward.mithrilPowder() > 0) {
-							hotmData.addMithrilPowder(reward.mithrilPowder());
+							hotmData.addMithrilPowder(Math.round(player.getPetData().dispatch(new PetEvent.ResourceGain(
+									player, null, PetEvent.Resource.MITHRIL_POWDER, reward.mithrilPowder())).amount()));
 							dataHandler.get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).setValue(hotmData);
 						}
 

@@ -1,5 +1,6 @@
 package net.swofty.type.theend.events;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -41,7 +42,9 @@ public class ActionEndMobKill implements HypixelEventClass {
         double chance = killedMob instanceof MobZealotBruiser
                 ? BRUISER_SPECIAL_ZEALOT_CHANCE
                 : killedMob instanceof MobZealot ? SPECIAL_ZEALOT_CHANCE : 0;
-        if (chance == 0 || ThreadLocalRandom.current().nextDouble() >= chance) return;
+        if (chance == 0) return;
+        chance = player.getPetData().dispatch(new PetEvent.SpecialZealotChance(player, null, chance)).chance();
+        if (ThreadLocalRandom.current().nextDouble() >= chance) return;
         if (killedMob.getInstance() == null) return;
 
         MobSpecialZealot specialZealot = new MobSpecialZealot();

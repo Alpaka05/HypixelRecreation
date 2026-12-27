@@ -51,6 +51,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         Map.Entry<Double, Boolean> hit = player.getStatistics().runPrimaryDamageFormula(entityStats, player, targetLivingEntity);
 
         double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false);
+        damage = player.getPetData().dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, damage)).damage();
         boolean critical = hit.getValue();
 
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(

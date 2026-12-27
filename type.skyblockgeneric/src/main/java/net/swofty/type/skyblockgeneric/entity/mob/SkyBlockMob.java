@@ -1,5 +1,10 @@
 package net.swofty.type.skyblockgeneric.entity.mob;
 
+import net.minestom.server.entity.attribute.AttributeOperation;
+import net.minestom.server.entity.attribute.AttributeModifier;
+import net.minestom.server.entity.attribute.AttributeInstance;
+import java.time.Duration;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -64,6 +69,14 @@ public abstract class SkyBlockMob extends EntityCreature {
     @Getter
     private boolean hasBeenDamaged = false;
     private final Map<UUID, Double> damageContributions = new LinkedHashMap<>();
+
+    private static final Key SLOW_MODIFIER = Key.key("skyblock", "slow");
+    private volatile long slowedUntil;
+    private volatile double slowPercent;
+    private volatile double damageReductionPercent;
+    private volatile long damageReducedUntil;
+    private volatile double healingReductionPercent;
+    private volatile long healingReducedUntil;
 
     private Text customName;
     /** The name tag Hypixel-style: an armour stand with this mob's entity id + 1, see {@link NameTagStand}. */
@@ -243,7 +256,7 @@ public abstract class SkyBlockMob extends EntityCreature {
 
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
-        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount());
+        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount(), this);
         player.playSound(Sound.sound(Key.key("entity." + getEntityType().name().toLowerCase().replace("minecraft:", "") + ".death"), Sound.Source.PLAYER, 1f, 1f), Sound.Emitter.self());
 
         awardDrops(player, getLootTable(), false);
@@ -294,10 +307,53 @@ public abstract class SkyBlockMob extends EntityCreature {
         for (SkyBlockLootTable.LootRecord record : drops) {
             if (SkyBlockLootTable.LootRecord.isNone(record)) continue;
 
-            SkyBlockItem item = new SkyBlockItem(record.getItemType(), record.getAmount());
-            player.giveLoot(item, record.getAmount(), getPosition());
+            int amount = player.getPetData().dispatch(new PetEvent.MobDrop(
+                    player, null, this, record.getItemType(), record.getAmount())).amount();
+            player.giveLoot(new SkyBlockItem(record.getItemType(), amount), amount, getPosition());
             record.getRarity().announcement().announce(player, record.getItemType().getDisplayName());
         }
+    }
+
+    /**
+     * Slows this mob down for a while. A stronger slow that is still running is kept.
+     */
+    public void slow(double percent, long durationMs) {
+        AttributeInstance speed = getAttribute(Attribute.MOVEMENT_SPEED);
+        if (System.currentTimeMillis() < slowedUntil && slowPercent > percent) return;
+        slowPercent = percent;
+        slowedUntil = System.currentTimeMillis() + durationMs;
+        speed.removeModifier(SLOW_MODIFIER);
+        speed.addModifier(new AttributeModifier(SLOW_MODIFIER, -Math.clamp(percent / 100, 0, 1),
+                AttributeOperation.ADD_MULTIPLIED_TOTAL));
+        scheduler().buildTask(() -> {
+            if (System.currentTimeMillis() + 50 >= slowedUntil) speed.removeModifier(SLOW_MODIFIER);
+        }).delay(Duration.ofMillis(durationMs)).schedule();
+    }
+
+    /**
+     * Neither moves nor attacks until the stun is over.
+     */
+    public void stun(long durationMs) {
+        slow(100, durationMs);
+        setLastAttack(System.currentTimeMillis() + durationMs - damageCooldown());
+    }
+
+    public void reduceDamage(double percent, long durationMs) {
+        damageReductionPercent = percent;
+        damageReducedUntil = System.currentTimeMillis() + durationMs;
+    }
+
+    public double getDamageMultiplier() {
+        return System.currentTimeMillis() < damageReducedUntil ? 1 - damageReductionPercent / 100 : 1;
+    }
+
+    public void reduceHealing(double percent, long durationMs) {
+        healingReductionPercent = percent;
+        healingReducedUntil = System.currentTimeMillis() + durationMs;
+    }
+
+    public double getHealingMultiplier() {
+        return System.currentTimeMillis() < healingReducedUntil ? 1 - healingReductionPercent / 100 : 1;
     }
 
     public void updateCustomName(Text newName) {

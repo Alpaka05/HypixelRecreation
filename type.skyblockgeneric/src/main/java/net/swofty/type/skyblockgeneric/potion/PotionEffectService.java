@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.potion;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePotionData;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -29,7 +30,8 @@ public class PotionEffectService {
         // Get Alchemy skill level for duration bonus
         DatapointSkills.PlayerSkills skills = player.getSkills();
         int alchemyLevel = skills.getCurrentLevel(SkillCategories.ALCHEMY);
-        long durationMs = potionData.getFinalDurationMs(alchemyLevel);
+        long durationMs = player.getPetData().dispatch(new PetEvent.PotionDuration(
+                player, null, effectType, potionData.getFinalDurationMs(alchemyLevel))).durationMs();
 
         // Delegate to handler
         PotionEffectHandler handler = effectType.getHandler();

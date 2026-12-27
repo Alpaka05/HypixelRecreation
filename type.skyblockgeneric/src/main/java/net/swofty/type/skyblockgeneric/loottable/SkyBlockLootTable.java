@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.loottable;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
@@ -66,6 +67,10 @@ public abstract class SkyBlockLootTable {
                 modifiers.add((context, ignored, chance) -> context.player() == null
                         ? chance
                         : adjustChance(context.player(), record, chance));
+                modifiers.add((context, ignored, chance) -> context.player() == null
+                        ? chance
+                        : context.player().getPetData().dispatch(new PetEvent.LootChance(
+                                context.player(), null, context.source(), record.itemType, chance)).chance());
                 for (LootAffector affector : affectors.apply(record)) {
                     modifiers.add((context, ignored, chance) -> context.player() == null
                             ? chance

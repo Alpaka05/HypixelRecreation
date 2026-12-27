@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.fishing.resolver;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.kyori.adventure.key.Key;
@@ -183,14 +184,19 @@ public final class FishingLootResolver {
 
         double multiplier = 1 + charmBonus / 100D;
         List<LootEntry<FishingContext, TrophyTier>> entries = List.of(
-                new LootEntry<>(key("tier/diamond"), TrophyTier.DIAMOND, 0.002D * multiplier),
-                new LootEntry<>(key("tier/gold"), TrophyTier.GOLD, 0.02D * multiplier),
+                new LootEntry<>(key("tier/diamond"), TrophyTier.DIAMOND, petTierChance(context, TrophyTier.DIAMOND, 0.002D * multiplier)),
+                new LootEntry<>(key("tier/gold"), TrophyTier.GOLD, petTierChance(context, TrophyTier.GOLD, 0.02D * multiplier)),
                 new LootEntry<>(key("tier/silver"), TrophyTier.SILVER, 0.25D * multiplier),
                 new LootEntry<>(key("tier/bronze"), TrophyTier.BRONZE, 1)
         );
         return new LootTable<FishingContext, TrophyTier>(key("trophy_tier"), List.of(
                 new LootPool<>(key("tier"), LootPool.Mode.FIRST_SUCCESS, entries)
         )).roll(context).getFirst().value();
+    }
+
+    private static double petTierChance(FishingContext context, TrophyTier tier, double chance) {
+        return context.player().getPetData()
+                .dispatch(new PetEvent.TrophyTierChance(context.player(), null, tier, chance)).chance();
     }
 
     private static Optional<CatchPayload> tryResolveSeaCreature(FishingContext context) {

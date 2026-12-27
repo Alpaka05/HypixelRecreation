@@ -1,14 +1,20 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet;
 
+import net.minestom.server.timer.ExecutionType;
+import net.minestom.server.timer.Scheduler;
+import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 import org.reflections.Reflections;
+import org.tinylog.Logger;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -58,6 +64,20 @@ public final class PetAbilityRegistry {
                 }
             }
         }
+    }
+
+    public static void startPulseLoop(Scheduler scheduler) {
+        scheduler.submitTask(() -> {
+            for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
+                if (player.getInstance() == null) continue;
+                try {
+                    player.getPetData().dispatch(new PetEvent.Pulse(player, null));
+                } catch (RuntimeException exception) {
+                    Logger.error(exception, "Pet pulse failed for {}", player.getUsername());
+                }
+            }
+            return TaskSchedule.seconds(1);
+        }, ExecutionType.TICK_END);
     }
 
     private static Map<PetHandler, List<AbilityDescriptor>> load() {

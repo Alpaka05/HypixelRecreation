@@ -12,8 +12,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SKELETON, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "awaits a Dungeons system")
+@PetAbilityRegistration(pet = PetHandler.SKELETON, minimumRarity = Rarity.COMMON)
 public final class BoneArrowsAbility implements PetAbility {
     private static final RarityValue<Double> PER_LEVEL =
             new RarityValue<>(0.1, 0.2, 0.35, 0.5, 0.75, 0.0, 0.0);
@@ -34,7 +33,7 @@ public final class BoneArrowsAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onRangedDamageDealt(PetEvent.RangedDamageDealt event) {
-
+    public void onOutgoingDamage(PetEvent.OutgoingDamage event) {
+        if (event.ranged()) event.damage(event.damage() * (1 + PER_LEVEL.getForRarity(event.rarity()) * event.level() / 100));
     }
 }

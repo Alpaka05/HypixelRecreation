@@ -1,5 +1,6 @@
 package net.swofty.type.garden.events.custom;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.garden.GardenCropRegistry;
@@ -42,7 +43,9 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             + (crop.specificFortune() == null
             ? 0D
             : player.getStatistics().allStatistics().getOverall(crop.specificFortune()));
-        personal.setSowdust(personal.getSowdust() + GardenServices.chips().calculateGardenSowdust(totalFortune, crop.doubleBreakCrop()));
+        personal.setSowdust(personal.getSowdust() + Math.round(player.getPetData().dispatch(new PetEvent.ResourceGain(
+            player, null, PetEvent.Resource.SOWDUST,
+            GardenServices.chips().calculateGardenSowdust(totalFortune, crop.doubleBreakCrop()))).amount()));
 
         long harvestedAmount = getHarvestedAmount(event, crop.cropId());
         GardenServices.milestones().advanceCropMilestone(player, crop.cropId(), harvestedAmount);

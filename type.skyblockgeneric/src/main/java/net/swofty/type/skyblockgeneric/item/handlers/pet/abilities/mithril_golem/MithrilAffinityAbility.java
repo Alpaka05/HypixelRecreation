@@ -12,8 +12,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.commaify;
 
-@PetAbilityRegistration(pet = PetHandler.MITHRIL_GOLEM, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "awaits BlockMined dispatch in CustomBlockBreakEvent + a Mithril block check")
+@PetAbilityRegistration(pet = PetHandler.MITHRIL_GOLEM, minimumRarity = Rarity.COMMON)
 public final class MithrilAffinityAbility implements PetAbility {
     private static final RarityValue<Double> MINING_SPEED_PER_LEVEL =
             new RarityValue<>(1.0, 1.5, 1.5, 2.0, 2.0, 2.0, 0.0);
@@ -34,6 +33,8 @@ public final class MithrilAffinityAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onBlockMined(PetEvent.BlockMined event) {
+    public void onBlockMining(PetEvent.BlockMining event) {
+        if (!(event.block().name().startsWith("MITHRIL_"))) return;
+        event.miningSpeed(event.miningSpeed() + MINING_SPEED_PER_LEVEL.getForRarity(event.rarity()) * event.level());
     }
 }

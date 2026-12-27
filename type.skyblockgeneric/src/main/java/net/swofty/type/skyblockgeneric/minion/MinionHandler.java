@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
 import lombok.Setter;
 import net.minestom.server.coordinate.Pos;
@@ -73,6 +75,12 @@ public record MinionHandler(Scheduler scheduler) {
 
         //Handle percentage speed increase from both fuels and minion upgrades
         double percentageSpeedIncrease = islandMinion.getSpeedPercentage();
+        percentageSpeedIncrease += instance.getPlayers().stream()
+                .filter(SkyBlockPlayer.class::isInstance)
+                .map(SkyBlockPlayer.class::cast)
+                .mapToDouble(player -> player.getPetData().dispatch(new PetEvent.MinionSpeed(
+                        player, null, islandMinion.getMinion().getItemType(), 0)).percentage())
+                .max().orElse(0);
         timeBetweenActions = (long) (timeBetweenActions / (1 + (percentageSpeedIncrease / 100)));
 
         if (!instance.isChunkLoaded(minionEntity.getPosition().chunkX(), minionEntity.getPosition().chunkZ())) return;

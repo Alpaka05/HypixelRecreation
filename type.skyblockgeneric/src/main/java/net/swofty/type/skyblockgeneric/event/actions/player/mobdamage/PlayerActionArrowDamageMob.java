@@ -49,6 +49,8 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), collidedWith, true);
         boolean critical = hit.getValue();
 
+        damage = shooter.getPetData().dispatch(
+                new PetEvent.OutgoingDamage(shooter, null, collidedWith, true, damage)).damage();
         float damageAmount = (float) damage;
         if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical)) return;
 

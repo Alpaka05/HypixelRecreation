@@ -1,23 +1,18 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.giraffe;
 
-import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.item.Rarity;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
-import net.swofty.commons.skyblock.statistics.ItemStatistics;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.GIRAFFE, minimumRarity = Rarity.LEGENDARY,
-        implemented = false, notImplementedReason = "can't determine damage type")
+@PetAbilityRegistration(pet = PetHandler.GIRAFFE, minimumRarity = Rarity.LEGENDARY)
 public final class LongNeckAbility implements PetAbility {
     private static final double BASE_DAMAGE = 50;
     private static final RarityValue<Double> DAMAGE_PER_LEVEL =
@@ -39,18 +34,9 @@ public final class LongNeckAbility implements PetAbility {
         );
     }
 
-    @Override
-    public ItemStatistics getStatistics(SkyBlockPlayer player, SkyBlockItem pet, @Nullable LivingEntity entity) {
-        if (entity == null) return ItemStatistics.empty();
-
-        double distance = player.getPosition().distance(entity.getPosition());
-        if (distance <= 3) return ItemStatistics.empty();
-
-        Rarity rarity = pet.getAttributeHandler().getRarity();
-        int level = pet.getAttributeHandler().getPetData().getAsLevel(rarity);
-        return ItemStatistics.builder()
-                .withMultiplicative(ItemStatistic.DAMAGE,
-                        1 + (BASE_DAMAGE + DAMAGE_PER_LEVEL.getForRarity(rarity) * level) / 100)
-                .build();
+    @PetEventHandler
+    public void onOutgoingDamage(PetEvent.OutgoingDamage event) {
+        if (!(!event.ranged() && event.player().getPosition().distance(event.mob().getPosition()) > 3)) return;
+        event.damage(event.damage() * (1 + (BASE_DAMAGE + DAMAGE_PER_LEVEL.getForRarity(event.rarity()) * event.level()) / 100));
     }
 }

@@ -12,8 +12,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SPIDER, minimumRarity = Rarity.RARE,
-        implemented = false, notImplementedReason = "awaits DamageDealt dispatch in PlayerActionDamageMob + a mob slow effect")
+@PetAbilityRegistration(pet = PetHandler.SPIDER, minimumRarity = Rarity.RARE)
 public final class WebWeaverAbility implements PetAbility {
     private static final RarityValue<Double> SLOWNESS_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.4, 0.4, 0.4, 0.4, 0.0);
@@ -34,6 +33,7 @@ public final class WebWeaverAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onDamageDealt(PetEvent.DamageDealt event) {
+    public void onMeleeDamageDealt(PetEvent.MeleeDamageDealt event) {
+        event.mob().slow(SLOWNESS_PER_LEVEL.getForRarity(event.rarity()) * event.level(), 5000);
     }
 }

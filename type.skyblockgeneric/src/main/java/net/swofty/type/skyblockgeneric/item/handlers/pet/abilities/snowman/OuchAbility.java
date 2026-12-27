@@ -7,8 +7,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistr
 
 import java.util.List;
 
-@PetAbilityRegistration(pet = PetHandler.SNOWMAN, minimumRarity = Rarity.MYTHIC, order = 3,
-        implemented = false, notImplementedReason = "awaits a snowball projectile system")
+@PetAbilityRegistration(pet = PetHandler.SNOWMAN, minimumRarity = Rarity.MYTHIC, order = 3)
 public final class OuchAbility implements PetAbility {
 
     @Override

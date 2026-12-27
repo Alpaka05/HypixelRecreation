@@ -2,7 +2,6 @@ package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.armadillo;
 
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
@@ -10,7 +9,6 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
@@ -52,8 +50,6 @@ public final class RollingMinerAbility implements PetAbility {
         if (System.currentTimeMillis() - lastProc < intervalMillis) return;
         lastProc = System.currentTimeMillis();
 
-        List<SkyBlockItem> doubled = new ArrayList<>(event.drops());
-        doubled.addAll(event.drops());
-        event.drops(doubled);
+        event.doubleDrops();
     }
 }

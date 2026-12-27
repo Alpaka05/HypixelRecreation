@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import java.util.concurrent.ConcurrentHashMap;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -73,7 +75,7 @@ public class DatapointPetData extends SkyBlockDatapoint<DatapointPetData.UserPet
         private HashMap<SkyBlockItem, Boolean> petsMap;
         private PetEntityImpl enabledPetEntityImpl = null;
         @Getter(AccessLevel.NONE)
-        private final transient Map<SkyBlockItem, List<PetAbility>> abilities = new HashMap<>();
+        private final transient Map<SkyBlockItem, List<PetAbility>> abilities = new ConcurrentHashMap<>();
 
         public UserPetData() {
             this.petsMap = new HashMap<>();
@@ -141,6 +143,24 @@ public class DatapointPetData extends SkyBlockDatapoint<DatapointPetData.UserPet
         public List<PetAbility> getAbilities(SkyBlockItem pet) {
             abilities.keySet().removeIf(cached -> !isActive(cached));
             return abilities.computeIfAbsent(pet, PetAbilityRegistry::getAbilities);
+        }
+
+        /**
+         * How many other pets for the same skill are at their maximum level, or 0 while the given pet is below level 200.
+         */
+        public int countOtherMaxedPets(SkyBlockItem pet) {
+            if (pet.getAttributeHandler().getPetData().getAsLevel(pet.getAttributeHandler().getRarity()) < 200) return 0;
+            SkillCategories skill = pet.getComponent(PetComponent.class).getSkillCategory();
+            return (int) petsMap.keySet().stream()
+                    .filter(other -> other != pet)
+                    .filter(other -> other.getComponent(PetComponent.class).getSkillCategory() == skill)
+                    .filter(other -> other.getAttributeHandler().getPetData()
+                            .isMaxLevel(other.getAttributeHandler().getRarity()))
+                    .count();
+        }
+
+        public boolean hasActiveAbility(Class<? extends PetAbility> ability) {
+            return getActivePets().stream().flatMap(pet -> getAbilities(pet).stream()).anyMatch(ability::isInstance);
         }
 
         public <E extends PetEvent> E dispatch(E event) {

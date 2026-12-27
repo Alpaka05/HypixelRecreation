@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -879,6 +881,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
         if (handler.getStrength() > 0) {
             // Use handler's speed statistic
             double speed = this.getStatistics().allStatistics().getOverall(handler.getSpeedStatistic());
+            speed = getPetData().dispatch(new PetEvent.BlockMining(this, null, block, speed)).miningSpeed();
             double time = Math.round(handler.getStrength() * 30) / (Math.max(speed, 1));
             ValueUpdateEvent event = new MiningValueUpdateEvent(this, time, item);
             SkyBlockValueEvent.callValueUpdateEvent(event);
@@ -1061,7 +1064,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
         if (HypixelConst.isIslandServer()) return;
 
-        if (!isBoosterCookieActive()) {
+        if (!isBoosterCookieActive() && !getPetData().hasActiveAbility(EternalCoinsAbility.class)) {
             sendMessage("<c>You died and lost {:.1} coins!", getCoins() / 2);
             setCoins(getCoins() / 2);
         }

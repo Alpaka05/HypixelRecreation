@@ -4,14 +4,15 @@ import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.PARROT, minimumRarity = Rarity.EPIC, order = 1,
-        implemented = false, notImplementedReason = "awaits a PotionEffectApplied event + potion duration hook")
+@PetAbilityRegistration(pet = PetHandler.PARROT, minimumRarity = Rarity.EPIC, order = 1)
 public final class RepeatAbility implements PetAbility {
     private static final RarityValue<Double> DURATION_BASE =
             new RarityValue<>(0.0, 0.0, 0.0, 5.0, 5.0, 0.0, 0.0);
@@ -31,5 +32,11 @@ public final class RepeatAbility implements PetAbility {
         return List.of(
                 "<7>Boosts potions duration by <a>" + percent + "%<7>."
         );
+    }
+
+    @PetEventHandler
+    public void onPotionDuration(PetEvent.PotionDuration event) {
+        double percent = DURATION_BASE.getForRarity(event.rarity()) + DURATION_PER_LEVEL.getForRarity(event.rarity()) * event.level();
+        event.durationMs(Math.round(event.durationMs() * (1 + percent / 100)));
     }
 }

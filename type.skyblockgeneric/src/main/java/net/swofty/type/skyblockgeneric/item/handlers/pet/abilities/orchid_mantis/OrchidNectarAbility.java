@@ -1,6 +1,8 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.orchid_mantis;
 
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
@@ -12,8 +14,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.ORCHID_MANTIS, minimumRarity = Rarity.LEGENDARY,
-        implemented = false, notImplementedReason = "awaits CropHarvested dispatch + a Jelly/Plant Matter drop system")
+@PetAbilityRegistration(pet = PetHandler.ORCHID_MANTIS, minimumRarity = Rarity.LEGENDARY)
 public final class OrchidNectarAbility implements PetAbility {
     private static final RarityValue<Double> CHANCE_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.0002, 0.0, 0.0);
@@ -36,5 +37,7 @@ public final class OrchidNectarAbility implements PetAbility {
 
     @PetEventHandler
     public void onCropHarvested(PetEvent.CropHarvested event) {
+        if (!(Math.random() * 100 < CHANCE_PER_LEVEL.getForRarity(event.rarity()) * event.level())) return;
+        event.bonusDrops().add(new SkyBlockItem(Math.random() < 0.5 ? ItemType.JELLY : ItemType.PLANT_MATTER));
     }
 }

@@ -11,10 +11,11 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.TYRANNOSAURUS, minimumRarity = Rarity.LEGENDARY,
-        implemented = false, notImplementedReason = "awaits DamageDealt dispatch in PlayerActionDamageMob + a stun effect")
+@PetAbilityRegistration(pet = PetHandler.TYRANNOSAURUS, minimumRarity = Rarity.LEGENDARY)
 public final class FerociousRoarAbility implements PetAbility {
     private static final double PER_LEVEL = 0.1;
+    private static final long STUN_MILLIS = 1000;
+    private long lastRoar;
 
     @Override
     public String getName() {
@@ -33,5 +34,9 @@ public final class FerociousRoarAbility implements PetAbility {
 
     @PetEventHandler
     public void onDamageDealt(PetEvent.DamageDealt event) {
+        if (System.currentTimeMillis() - lastRoar < 10_000) return;
+        if (Math.random() * 100 >= PER_LEVEL * event.level()) return;
+        lastRoar = System.currentTimeMillis();
+        event.mob().stun(STUN_MILLIS);
     }
 }

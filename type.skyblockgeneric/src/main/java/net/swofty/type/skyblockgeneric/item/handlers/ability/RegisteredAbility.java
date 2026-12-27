@@ -54,7 +54,7 @@ public class RegisteredAbility {
             return false;
         }
         cost.onUse(player, this);
-        player.getPetData().dispatch(new PetEvent.AbilityCast(player, player.getPetData().getEnabledPet()));
+        player.getPetData().dispatch(new PetEvent.AbilityCast(player, player.getPetData().getEnabledPet(), this));
         return true;
     }
 

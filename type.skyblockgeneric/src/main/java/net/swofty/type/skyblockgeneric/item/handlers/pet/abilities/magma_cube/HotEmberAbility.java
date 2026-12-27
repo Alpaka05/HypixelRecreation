@@ -1,17 +1,18 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.magma_cube;
 
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.MAGMA_CUBE, minimumRarity = Rarity.LEGENDARY,
-        implemented = false, notImplementedReason = "awaits a per-item stat augmentation system for Rekindled Ember Armor")
+@PetAbilityRegistration(pet = PetHandler.MAGMA_CUBE, minimumRarity = Rarity.LEGENDARY)
 public final class HotEmberAbility implements PetAbility {
     private static final RarityValue<Double> BUFF_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0);
@@ -29,5 +30,11 @@ public final class HotEmberAbility implements PetAbility {
                 "<7>Buffs the stats of <5>Rekindled Ember",
                 "<5>Armor <7>by <a>" + percent + "%<7>."
         );
+    }
+
+    @Override
+    public ItemStatistics getStatistics(SkyBlockPlayer player, Rarity rarity, int level) {
+        return ItemStatistics.multiply(player.getStatistics().wornArmorStatistics(
+                type -> type.name().startsWith("REKINDLED_EMBER_")), BUFF_PER_LEVEL.getForRarity(rarity) * level / 100);
     }
 }

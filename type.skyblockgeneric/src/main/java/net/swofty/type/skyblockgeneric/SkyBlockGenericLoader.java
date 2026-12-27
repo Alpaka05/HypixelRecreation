@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.PetAbilityRegistry;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
@@ -159,6 +160,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         HuntrapService.initialize();
         PlayerItemUpdater.updateLoop(MinecraftServer.getSchedulerManager());
         PetEntityImpl.updateTextureLoop(MinecraftServer.getSchedulerManager());
+        PetAbilityRegistry.startPulseLoop(MinecraftServer.getSchedulerManager());
         File configDir = new File("./configuration/skyblock");
         File itemsDir = new File(configDir, "items");
         try {

@@ -4,17 +4,29 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minestom.server.coordinate.Point;
+import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.damage.DamageType;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.item.Material;
+import net.minestom.server.potion.Potion;
+import net.minestom.server.potion.PotionEffect;
 import net.minestom.server.registry.RegistryKey;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchPayload;
+import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
+import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
+import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Getter
@@ -31,6 +43,25 @@ public abstract sealed class PetEvent {
     public PetEvent pet(SkyBlockItem pet) {
         this.pet = pet;
         return this;
+    }
+
+    public Rarity rarity() {
+        return pet.getAttributeHandler().getRarity();
+    }
+
+    public int level() {
+        return pet.getAttributeHandler().getPetData().getAsLevel(rarity());
+    }
+
+    public List<SkyBlockMob> mobsAround(Point center, double range) {
+        Instance instance = player.getInstance();
+        if (instance == null) return List.of();
+        return instance.getNearbyEntities(center, range).stream()
+                .filter(SkyBlockMob.class::isInstance)
+                .map(SkyBlockMob.class::cast)
+                .filter(mob -> !mob.isDead())
+                .sorted(Comparator.comparingDouble(mob -> mob.getPosition().distanceSquared(center)))
+                .toList();
     }
 
     /**
@@ -64,19 +95,28 @@ public abstract sealed class PetEvent {
     @Getter
     @Accessors(fluent = true)
     public static final class AbilityCast extends PetEvent {
-        public AbilityCast(SkyBlockPlayer player, SkyBlockItem pet) {
+        private final RegisteredAbility ability;
+
+        public AbilityCast(SkyBlockPlayer player, SkyBlockItem pet, RegisteredAbility ability) {
             super(player, pet);
+            this.ability = ability;
         }
     }
 
     /**
-     * when the block is being mined
+     * when the time to mine a block is calculated
      */
     @Getter
     @Accessors(fluent = true)
     public static final class BlockMining extends PetEvent {
-        public BlockMining(SkyBlockPlayer player, SkyBlockItem pet) {
+        private final MineableBlock block;
+        @Setter
+        private double miningSpeed;
+
+        public BlockMining(SkyBlockPlayer player, SkyBlockItem pet, MineableBlock block, double miningSpeed) {
             super(player, pet);
+            this.block = block;
+            this.miningSpeed = miningSpeed;
         }
     }
 
@@ -233,39 +273,276 @@ public abstract sealed class PetEvent {
         }
     }
 
+    /**
+     * after a block is broken; drop amounts may be changed, extra items go into bonusDrops
+     */
     @Getter
     @Accessors(fluent = true)
-    public static final class CropHarvested extends PetEvent {
+    public static non-sealed abstract class BlockBroken extends PetEvent {
         private final Material material;
-        @Setter
-        private int crops;
+        private final List<SkyBlockItem> drops;
+        private final List<SkyBlockItem> bonusDrops = new ArrayList<>();
 
-        public CropHarvested(SkyBlockPlayer player, SkyBlockItem pet, Material material, int crops) {
+        protected BlockBroken(SkyBlockPlayer player, SkyBlockItem pet, Material material, List<SkyBlockItem> drops) {
             super(player, pet);
             this.material = material;
-            this.crops = crops;
+            this.drops = drops;
+        }
+
+        public void doubleDrops() {
+            drops.forEach(drop -> drop.setAmount(drop.getAmount() * 2));
+        }
+    }
+
+    public static final class CropHarvested extends BlockBroken {
+        public CropHarvested(SkyBlockPlayer player, SkyBlockItem pet, Material material, List<SkyBlockItem> drops) {
+            super(player, pet, material, drops);
+        }
+    }
+
+    @Getter
+    @Accessors(fluent = true)
+    public static final class BlockMined extends BlockBroken {
+        private final Point point;
+        @Nullable
+        private final SkillCategories skill;
+
+        public BlockMined(SkyBlockPlayer player, SkyBlockItem pet, Material material, Point point,
+                          @Nullable SkillCategories skill, List<SkyBlockItem> drops) {
+            super(player, pet, material, drops);
+            this.point = point;
+            this.skill = skill;
         }
     }
 
     /**
-     * after the block is mined
+     * before the player hits a mob
      */
     @Getter
     @Accessors(fluent = true)
-    public static final class BlockMined extends PetEvent {
-        private final Material material;
-        private final Point point;
-        private final SkyBlockItem heldItem;
+    public static final class OutgoingDamage extends PetEvent {
+        private final SkyBlockMob mob;
+        private final boolean ranged;
         @Setter
-        private List<SkyBlockItem> drops;
+        private double damage;
 
-        public BlockMined(SkyBlockPlayer player, SkyBlockItem pet, Material material, Point point,
-                          SkyBlockItem heldItem, List<SkyBlockItem> drops) {
+        public OutgoingDamage(SkyBlockPlayer player, SkyBlockItem pet, SkyBlockMob mob, boolean ranged, double damage) {
             super(player, pet);
-            this.material = material;
-            this.point = point;
-            this.heldItem = heldItem;
-            this.drops = drops;
+            this.mob = mob;
+            this.ranged = ranged;
+            this.damage = damage;
         }
+    }
+
+    /**
+     * before Skill XP is added; source is the mob that was killed for it
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class SkillExperience extends PetEvent {
+        private final SkillCategories skill;
+        @Nullable
+        private final SkyBlockMob source;
+        @Setter
+        private double amount;
+
+        public SkillExperience(SkyBlockPlayer player, SkyBlockItem pet, SkillCategories skill, @Nullable SkyBlockMob source, double amount) {
+            super(player, pet);
+            this.skill = skill;
+            this.source = source;
+            this.amount = amount;
+        }
+    }
+
+    /**
+     * before the pet gains experience
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class PetExperience extends PetEvent {
+        @Setter
+        private double amount;
+
+        public PetExperience(SkyBlockPlayer player, SkyBlockItem pet, double amount) {
+            super(player, pet);
+            this.amount = amount;
+        }
+    }
+
+    /**
+     * when the chance of a mob drop is rolled
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class LootChance extends PetEvent {
+        @Nullable
+        private final LivingEntity mob;
+        private final ItemType item;
+        @Setter
+        private double chance;
+
+        public LootChance(SkyBlockPlayer player, SkyBlockItem pet, @Nullable LivingEntity mob, ItemType item, double chance) {
+            super(player, pet);
+            this.mob = mob;
+            this.item = item;
+            this.chance = chance;
+        }
+    }
+
+    /**
+     * when a mob drop is handed out
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class MobDrop extends PetEvent {
+        private final SkyBlockMob mob;
+        private final ItemType item;
+        @Setter
+        private int amount;
+
+        public MobDrop(SkyBlockPlayer player, SkyBlockItem pet, SkyBlockMob mob, ItemType item, int amount) {
+            super(player, pet);
+            this.mob = mob;
+            this.item = item;
+            this.amount = amount;
+        }
+    }
+
+    /**
+     * when a minion on the island of the player calculates its speed
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class MinionSpeed extends PetEvent {
+        private final ItemType minion;
+        @Setter
+        private double percentage;
+
+        public MinionSpeed(SkyBlockPlayer player, SkyBlockItem pet, ItemType minion, double percentage) {
+            super(player, pet);
+            this.minion = minion;
+            this.percentage = percentage;
+        }
+    }
+
+    /**
+     * when the player drinks a potion
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class PotionDuration extends PetEvent {
+        private final PotionEffectType effect;
+        @Setter
+        private long durationMs;
+
+        public PotionDuration(SkyBlockPlayer player, SkyBlockItem pet, PotionEffectType effect, long durationMs) {
+            super(player, pet);
+            this.effect = effect;
+            this.durationMs = durationMs;
+        }
+    }
+
+    /**
+     * when the player starts to brew potions
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class BrewingTime extends PetEvent {
+        @Setter
+        private double seconds;
+
+        public BrewingTime(SkyBlockPlayer player, SkyBlockItem pet, double seconds) {
+            super(player, pet);
+            this.seconds = seconds;
+        }
+    }
+
+    /**
+     * when the player gains a currency that is not an item
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class ResourceGain extends PetEvent {
+        private final Resource resource;
+        @Setter
+        private double amount;
+
+        public ResourceGain(SkyBlockPlayer player, SkyBlockItem pet, Resource resource, double amount) {
+            super(player, pet);
+            this.resource = resource;
+            this.amount = amount;
+        }
+    }
+
+    /**
+     * when the chance of a Trophy Fish tier is calculated
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class TrophyTierChance extends PetEvent {
+        private final TrophyTier tier;
+        @Setter
+        private double chance;
+
+        public TrophyTierChance(SkyBlockPlayer player, SkyBlockItem pet, TrophyTier tier, double chance) {
+            super(player, pet);
+            this.tier = tier;
+            this.chance = chance;
+        }
+    }
+
+    /**
+     * after the player fished up a Sea Creature
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class SeaCreatureSpawned extends PetEvent {
+        private final SkyBlockMob mob;
+
+        public SeaCreatureSpawned(SkyBlockPlayer player, SkyBlockItem pet, SkyBlockMob mob) {
+            super(player, pet);
+            this.mob = mob;
+        }
+    }
+
+    /**
+     * when a killed Zealot may turn into a special one
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class SpecialZealotChance extends PetEvent {
+        @Setter
+        private double chance;
+
+        public SpecialZealotChance(SkyBlockPlayer player, SkyBlockItem pet, double chance) {
+            super(player, pet);
+            this.chance = chance;
+        }
+    }
+
+    /**
+     * once per second while the pet is active
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class Pulse extends PetEvent {
+        public Pulse(SkyBlockPlayer player, SkyBlockItem pet) {
+            super(player, pet);
+        }
+
+        /**
+         * Keeps a vanilla effect running without weakening one that comes from somewhere else.
+         */
+        public void keepEffect(PotionEffect effect, int level) {
+            int amplifier = level - 1;
+            if (player().hasEffect(effect) && player().getEffectLevel(effect) > amplifier) return;
+            player().addEffect(new Potion(effect, amplifier, 220, Potion.ICON_FLAG));
+        }
+    }
+
+    public enum Resource {
+        SOWDUST,
+        COPPER,
+        MITHRIL_POWDER
     }
 }

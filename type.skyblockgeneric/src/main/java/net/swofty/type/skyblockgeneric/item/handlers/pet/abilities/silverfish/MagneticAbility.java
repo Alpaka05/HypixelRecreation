@@ -4,14 +4,16 @@ import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SILVERFISH, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "awaits a unified XP-modifier pipeline")
+@PetAbilityRegistration(pet = PetHandler.SILVERFISH, minimumRarity = Rarity.COMMON)
 public final class MagneticAbility implements PetAbility {
     private static final RarityValue<Double> EXP_PER_LEVEL =
             new RarityValue<>(0.3, 0.4, 0.4, 0.5, 0.5, 0.0, 0.0);
@@ -29,5 +31,10 @@ public final class MagneticAbility implements PetAbility {
                 "<7>Earn <a>+" + exp + "% <7>more Exp",
                 "<7>when mining."
         );
+    }
+
+    @PetEventHandler
+    public void onSkillExperience(PetEvent.SkillExperience event) {
+        if (event.skill() == SkillCategories.MINING) event.amount(event.amount() * (1 + EXP_PER_LEVEL.getForRarity(event.rarity()) * event.level() / 100));
     }
 }

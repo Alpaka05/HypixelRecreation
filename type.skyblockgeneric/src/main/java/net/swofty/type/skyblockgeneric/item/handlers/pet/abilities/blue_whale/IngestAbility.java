@@ -13,9 +13,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.BLUE_WHALE, minimumRarity = Rarity.COMMON,
-        implemented = false,
-        notImplementedReason = "awaits a dispatch(PetEvent.Damaged) hook")
+@PetAbilityRegistration(pet = PetHandler.BLUE_WHALE, minimumRarity = Rarity.COMMON)
 public final class IngestAbility implements PetAbility {
     @Override
     public String getName() {

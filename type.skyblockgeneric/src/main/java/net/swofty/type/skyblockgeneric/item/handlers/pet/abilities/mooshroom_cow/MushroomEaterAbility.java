@@ -1,6 +1,8 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.mooshroom_cow;
 
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
@@ -12,8 +14,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.MOOSHROOM_COW, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "awaits CropHarvested dispatch in the farming crop harvest + a Mushroom drop handler")
+@PetAbilityRegistration(pet = PetHandler.MOOSHROOM_COW, minimumRarity = Rarity.COMMON)
 public final class MushroomEaterAbility implements PetAbility {
     private static final RarityValue<Double> CHANCE_PER_LEVEL =
             new RarityValue<>(0.5, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0);
@@ -35,5 +36,7 @@ public final class MushroomEaterAbility implements PetAbility {
 
     @PetEventHandler
     public void onCropHarvested(PetEvent.CropHarvested event) {
+        if (!(Math.random() * 100 < CHANCE_PER_LEVEL.getForRarity(event.rarity()) * event.level())) return;
+        event.bonusDrops().add(new SkyBlockItem(Math.random() < 0.5 ? ItemType.RED_MUSHROOM : ItemType.BROWN_MUSHROOM));
     }
 }

@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.fishing.catches;
 
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -74,7 +76,8 @@ public sealed interface CatchPayload {
                 ctx.player().sendMessage("<a><l>DOUBLE HOOK!");
             }
             for (int i = 0; i < spawnCount; i++) {
-                SeaCreatureSpawner.spawn(ctx.player(), seaCreatureId, ctx.hookPosition());
+                SeaCreatureMob mob = SeaCreatureSpawner.spawn(ctx.player(), seaCreatureId, ctx.hookPosition());
+                if (mob != null) ctx.player().getPetData().dispatch(new PetEvent.SeaCreatureSpawned(ctx.player(), null, mob));
             }
         }
     }
