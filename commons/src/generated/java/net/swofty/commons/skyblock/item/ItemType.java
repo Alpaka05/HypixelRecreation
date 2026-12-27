@@ -576,6 +576,8 @@ public enum ItemType {
 
   BOWL(Material.BOWL, Rarity.COMMON),
 
+  BOWL_OF_FRESH_AIR(Material.PAPER, Rarity.EPIC),
+
   BOX_OF_SEEDS(Material.PLAYER_HEAD, Rarity.RARE),
 
   BRAIDED_GRIFFIN_FEATHER(Material.STRING, Rarity.EPIC),
@@ -585,6 +587,8 @@ public enum ItemType {
   BREWING_STAND(Material.BREWING_STAND, Rarity.COMMON),
 
   BRICKS(Material.BRICKS, Rarity.COMMON),
+
+  BRICK_RED_DYE(Material.RED_DYE, Rarity.LEGENDARY),
 
   BRICK_SLAB(Material.BRICK_SLAB, Rarity.COMMON),
 
@@ -691,6 +695,8 @@ public enum ItemType {
   BURSTSTOPPER_TALISMAN(Material.PLAYER_HEAD, Rarity.RARE),
 
   BUSTED_BELT_BUCKLE(Material.PLAYER_HEAD, Rarity.RARE),
+
+  BYZANTIUM_DYE(Material.PURPLE_DYE, Rarity.LEGENDARY),
 
   CACTUS(Material.CACTUS, Rarity.COMMON),
 
@@ -805,6 +811,8 @@ public enum ItemType {
   CELESTE_BOOTS(Material.LEATHER_BOOTS, Rarity.UNCOMMON),
 
   CELESTE_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.UNCOMMON),
+
+  CELESTE_DYE(Material.LIGHT_BLUE_DYE, Rarity.LEGENDARY),
 
   CELESTE_HELMET(Material.LEATHER_HELMET, Rarity.UNCOMMON),
 
@@ -1804,6 +1812,8 @@ public enum ItemType {
 
   EVERGREEN_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
 
+  EVER_REGENERATING_HEART(Material.PAPER, Rarity.LEGENDARY),
+
   EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   EXPERIENCE_BOTTLE(Material.EXPERIENCE_BOTTLE, Rarity.COMMON),
@@ -1902,6 +1912,8 @@ public enum ItemType {
 
   FERVOR_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.LEGENDARY),
 
+  FESTERING_MAGGOT(Material.PLAYER_HEAD, Rarity.EPIC),
+
   FESTIVE_SINKER(Material.PLAYER_HEAD, Rarity.RARE),
 
   FIERY_KUUDRA_CORE(Material.PLAYER_HEAD, Rarity.EPIC),
@@ -1993,6 +2005,8 @@ public enum ItemType {
   FLAME_BREAKER_HELMET(Material.CHAINMAIL_HELMET, Rarity.EPIC),
 
   FLAME_BREAKER_LEGGINGS(Material.CHAINMAIL_LEGGINGS, Rarity.EPIC),
+
+  FLAME_DYE(Material.ORANGE_DYE, Rarity.LEGENDARY),
 
   FLAMING_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.RARE),
 
@@ -2113,6 +2127,8 @@ public enum ItemType {
   FTX_3070(Material.PLAYER_HEAD, Rarity.RARE),
 
   FUMING_POTATO_BOOK(Material.BOOK, Rarity.EPIC),
+
+  FURBALL(Material.PAPER, Rarity.RARE),
 
   FURNACE(Material.FURNACE, Rarity.COMMON),
 
@@ -2448,6 +2464,8 @@ public enum ItemType {
 
   HAMSTER_WHEEL(Material.OAK_TRAPDOOR, Rarity.RARE),
 
+  HANDY_BLOOD_CHALICE(Material.PLAYER_HEAD, Rarity.COMMON),
+
   HARDENED_DIAMOND_BOOTS(Material.DIAMOND_BOOTS, Rarity.RARE),
 
   HARDENED_DIAMOND_CHESTPLATE(Material.DIAMOND_CHESTPLATE, Rarity.RARE),
@@ -2475,6 +2493,8 @@ public enum ItemType {
   HASTE_RING(Material.PLAYER_HEAD, Rarity.RARE),
 
   HAY_BALE(Material.HAY_BLOCK, Rarity.RARE),
+
+  HAZMAT_ENDERMAN(Material.PAPER, Rarity.LEGENDARY),
 
   HEALING_CIRCLE_ITEM(Material.STICK, Rarity.RARE),
 
@@ -3074,6 +3094,8 @@ public enum ItemType {
 
   MASTIFF_LEGGINGS(Material.DIAMOND_LEGGINGS, Rarity.EPIC),
 
+  MATCHA_DYE(Material.GREEN_DYE, Rarity.LEGENDARY),
+
   MATRIARCHS_PERFUME(Material.RABBIT_STEW, Rarity.COMMON),
 
   MAWDUST_DAGGER(Material.IRON_SWORD, Rarity.RARE),
@@ -3271,6 +3293,8 @@ public enum ItemType {
   MYTHOS_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.LEGENDARY),
 
   NADESHIKO_DYE(Material.PINK_DYE, Rarity.LEGENDARY),
+
+  NATURE_SPIRIT(Material.PAPER, Rarity.LEGENDARY),
 
   NECROMANCER_SWORD(Material.IRON_SWORD, Rarity.LEGENDARY),
 
@@ -3612,9 +3636,15 @@ public enum ItemType {
 
   PLASMA_BUCKET(Material.LAVA_BUCKET, Rarity.MYTHIC),
 
+  PLASMA_NUCLEUS(Material.PURPLE_DYE, Rarity.LEGENDARY),
+
+  POCKET_ESPRESSO_MACHINE(Material.PLAYER_HEAD, Rarity.COMMON),
+
   POCKET_SACK_IN_A_SACK(Material.PLAYER_HEAD, Rarity.SPECIAL),
 
   PODZOL(Material.PODZOL, Rarity.COMMON),
+
+  POINTY_EYE(Material.PAPER, Rarity.LEGENDARY),
 
   POISONOUS_POTATO(Material.POISONOUS_POTATO, Rarity.COMMON),
 
@@ -3697,6 +3727,8 @@ public enum ItemType {
   PRIMORDIAL_BOOTS(Material.LEATHER_BOOTS, Rarity.LEGENDARY),
 
   PRIMORDIAL_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.LEGENDARY),
+
+  PRIMORDIAL_EYE(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   PRIMORDIAL_HELMET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
@@ -4125,6 +4157,8 @@ public enum ItemType {
   SCAVENGER_RING(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
   SCAVENGER_TALISMAN(Material.PLAYER_HEAD, Rarity.COMMON),
+
+  SCORCHED_BOOKS(Material.PAPER, Rarity.MYTHIC),
 
   SCORCHED_POWER_CRYSTAL(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
@@ -4586,6 +4620,8 @@ public enum ItemType {
 
   SHREDDED_LINE(Material.PLAYER_HEAD, Rarity.RARE),
 
+  SHRIVELED_WASP(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
   SIGNAL_ENHANCER(Material.PAPER, Rarity.LEGENDARY),
 
   SILENT_DEATH(Material.IRON_SWORD, Rarity.RARE),
@@ -4663,6 +4699,8 @@ public enum ItemType {
   SKELETON_TALISMAN(Material.SKELETON_SKULL, Rarity.COMMON),
 
   SKYBLOCK_MENU(Material.NETHER_STAR, Rarity.COMMON),
+
+  SLAYENT_RING(Material.PAPER, Rarity.EPIC),
 
   SLIME_BALL(Material.SLIME_BALL, Rarity.COMMON),
 
@@ -4823,6 +4861,8 @@ public enum ItemType {
   SOUL_ESOWARD(Material.OAK_SAPLING, Rarity.RARE),
 
   SOUL_FRAGMENT(Material.PLAYER_HEAD, Rarity.EPIC),
+
+  SOUL_OF_THE_OMEGA(Material.PAPER, Rarity.LEGENDARY),
 
   SOUL_SAND(Material.SOUL_SAND, Rarity.COMMON),
 
@@ -5246,6 +5286,8 @@ public enum ItemType {
 
   TARANTULA_BOOTS(Material.LEATHER_BOOTS, Rarity.EPIC),
 
+  TARANTULA_CATALYST(Material.PAPER, Rarity.EPIC),
+
   TARANTULA_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.EPIC),
 
   TARANTULA_FANG(Material.STONE_SWORD, Rarity.RARE),
@@ -5257,6 +5299,8 @@ public enum ItemType {
   TARANTULA_PET(Material.PLAYER_HEAD, Rarity.MYTHIC),
 
   TARANTULA_SILK(Material.COBWEB, Rarity.RARE),
+
+  TARANTULA_TALISMAN(Material.PLAYER_HEAD, Rarity.EPIC),
 
   TARANTULA_WEB(Material.STRING, Rarity.UNCOMMON),
 
@@ -5407,6 +5451,8 @@ public enum ItemType {
   VENOMS_TOUCH(Material.BOW, Rarity.EPIC),
 
   VERMIN_VAPORIZER_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
+
+  VIAL_OF_VENOM(Material.PLAYER_HEAD, Rarity.EPIC),
 
   VIBRANT_CORAL(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
