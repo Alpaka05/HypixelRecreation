@@ -29,6 +29,27 @@ items:
     components:
       - id: INTERACTABLE
         handler_id: MADDOX_BATPHONE_INTERACT
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - AAA
+              - ABA
+              - ACA
+            ingredients:
+              A:
+                type: ENCHANTED_COBBLESTONE
+                amount: 1
+              B:
+                type: ENCHANTED_REDSTONE
+                amount: 1
+              C:
+                type: ENCHANTED_IRON_INGOT
+                amount: 1
+            result:
+              type: MADDOX_BATPHONE
+              amount: 1
   - id: AGARIMOO_TONGUE
     rarity: RARE
     material: MUTTON

@@ -1,0 +1,217 @@
+items:
+  - id: FESTERING_MAGGOT
+    material: PLAYER_HEAD
+    name: "Festering Maggot"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: e828af3fa80154ccee135c64cd57412feda895cd1d21f240d876773ba9d6a56d
+      - id: SELLABLE
+        value: 250000.0
+  - id: TARANTULA_CATALYST
+    material: PAPER
+    name: "Tarantula Catalyst"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 10000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/tarantula_catalyst
+  - id: TARANTULA_TALISMAN
+    material: PLAYER_HEAD
+    name: "Tarantula Talisman"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: 2f0f123f10c9a19665d5561792d2c9aea067418a0f92dc20490dade70ed38cb1
+      - id: ACCESSORY
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=spider level=6
+  - id: VIAL_OF_VENOM
+    material: PLAYER_HEAD
+    name: "Vial of Venom"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: 778067c034da7bfe4988e0bf515b0499f8ac2c992fd7fd0606fa02259f5a8c6f
+      - id: SELLABLE
+        value: 250000.0
+  - id: SHRIVELED_WASP
+    material: PLAYER_HEAD
+    name: "Shriveled Wasp"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: 1ddc903ba80f44000fecef7cccf27fae6f0dcb2d094c567592bf2c1db4b2e970
+      - id: SELLABLE
+        value: 100000.0
+  - id: PRIMORDIAL_EYE
+    material: PLAYER_HEAD
+    name: "Primordial Eye"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: aad44b4c4635648d5bd21210dcb6b314d489dcd75bc7932c5690e12d88982a34
+  - id: FURBALL
+    material: PAPER
+    name: "Furball"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 1.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/power_stones/furball
+  - id: SLAYENT_RING
+    material: PAPER
+    name: "Slayen't Ring"
+    rarity: EPIC
+    components:
+      - id: ACCESSORY
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=wolf level=6
+      - id: SELLABLE
+        value: 100000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/slayent_ring
+  - id: BOWL_OF_FRESH_AIR
+    material: PAPER
+    name: "Bowl of Fresh Air"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 250000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/bowl_of_fresh_air
+  - id: EVER_REGENERATING_HEART
+    material: PAPER
+    name: "Ever Regenerating Heart"
+    rarity: LEGENDARY
+    components:
+      - id: SELLABLE
+        value: 100000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/ever_regenerating_heart
+  - id: NATURE_SPIRIT
+    material: PAPER
+    name: "Nature Spirit"
+    rarity: LEGENDARY
+    components:
+      - id: SELLABLE
+        value: 1000000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/nature_spirit
+  - id: POINTY_EYE
+    material: PAPER
+    name: "Pointy Eye"
+    rarity: LEGENDARY
+    components:
+      - id: SELLABLE
+        value: 1000000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/pointy_eye
+  - id: SOUL_OF_THE_OMEGA
+    material: PAPER
+    name: "Soul of the Omega"
+    rarity: LEGENDARY
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/spirit_of_the_omega
+  - id: PLASMA_NUCLEUS
+    material: PURPLE_DYE
+    name: "Plasma Nucleus"
+    rarity: LEGENDARY
+  - id: HAZMAT_ENDERMAN
+    material: PAPER
+    name: "Hazmat Enderman"
+    rarity: LEGENDARY
+    components:
+      - id: SELLABLE
+        value: 10000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/power_stones/hazmat_enderman
+  - id: POCKET_ESPRESSO_MACHINE
+    material: PLAYER_HEAD
+    name: "Pocket Espresso Machine"
+    rarity: COMMON
+    components:
+      - id: SKULL_HEAD
+        texture: 666070ce03a545ee4d263bcf27f36338d249d7cb7a2376f92c1673ae134e04b6
+      - id: ACCESSORY
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=enderman level=4
+      - id: SELLABLE
+        value: 50000.0
+  - id: HANDY_BLOOD_CHALICE
+    material: PLAYER_HEAD
+    name: "Handy Blood Chalice"
+    rarity: COMMON
+    components:
+      - id: SKULL_HEAD
+        texture: 431cd7ed4e4bf07c3dfd9ba498708e730e69d807335affabc12d87ff542f6a88
+      - id: ACCESSORY
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=enderman level=5
+      - id: SELLABLE
+        value: 100000.0
+  - id: SCORCHED_BOOKS
+    material: PAPER
+    name: "Scorched Books"
+    rarity: MYTHIC
+    components:
+      - id: SELLABLE
+        value: 10000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/power_stones/scorched_books
+  - id: MATCHA_DYE
+    material: GREEN_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<2>Matcha Dye'
+      - id: ARMOR_DYE
+        from_color: '#74A12E'
+        display_color: '<2>'
+  - id: BRICK_RED_DYE
+    material: RED_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<c>Brick Red Dye'
+      - id: ARMOR_DYE
+        from_color: '#CB4154'
+        display_color: '<c>'
+  - id: CELESTE_DYE
+    material: LIGHT_BLUE_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<b>Celeste Dye'
+      - id: ARMOR_DYE
+        from_color: '#B2FFFF'
+        display_color: '<b>'
+  - id: BYZANTIUM_DYE
+    material: PURPLE_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<5>Byzantium Dye'
+      - id: ARMOR_DYE
+        from_color: '#702963'
+        display_color: '<5>'
+  - id: FLAME_DYE
+    material: ORANGE_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<6>Flame Dye'
+      - id: ARMOR_DYE
+        from_color: '#E25822'
+        display_color: '<6>'
