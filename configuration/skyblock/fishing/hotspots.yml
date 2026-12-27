@@ -1,19 +1,22 @@
 hotspots:
-  - id: BAYOU_WATER_1
+  # Each hotspot grants one of these buffs. Without spawnPoints it appears on any open water of the region.
+  - id: BAYOU_WATER
     medium: WATER
     regions:
       - BACKWATER_BAYOU
     serverType: BACKWATER_BAYOU
-    durationSeconds: 120
+    durationSeconds: 240
     maxActive: 2
     buffs:
       FISHING_SPEED: 15
       SEA_CREATURE_CHANCE: 5
       DOUBLE_HOOK_CHANCE: 2
-      TROPHY_FISH_CHANCE: 5
+      TROPHY_FISH_CHANCE: 0
       TREASURE_CHANCE: 1
-    spawnPoints:
-      - serverType: BACKWATER_BAYOU
-        x: 100
-        y: 50
-        z: 100
+    seaCreatures:
+      - FROG_MAN
+      - INKLING
+      - SNAPPING_TURTLE
+      - MANTA_RAY
+      - BLUE_RINGED_OCTOPUS
+      - WIKI_TIKI

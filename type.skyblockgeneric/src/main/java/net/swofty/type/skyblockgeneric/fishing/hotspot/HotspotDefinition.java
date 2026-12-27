@@ -7,6 +7,7 @@ import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 public record HotspotDefinition(
     String id,
     String displayName,
+    String serverType,
     List<String> regions,
     FishingMedium medium,
     int maxActive,

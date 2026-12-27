@@ -19,6 +19,7 @@ public final class SeaCreatureSpawner {
 
     static {
         SeaCreatureProfiles.CANONICAL.forEach(SeaCreatureSpawner::register);
+        BayouSeaCreatures.ALL.forEach(SeaCreatureSpawner::register);
     }
 
     public static void register(SeaCreatureProfile profile) {
@@ -53,7 +54,11 @@ public final class SeaCreatureSpawner {
     }
 
     private static void broadcastCatch(SkyBlockPlayer angler, SeaCreatureProfile profile, Instance instance, Pos position) {
-        angler.sendMessage("<3><l>SEA CREATURE! </l><b>A {} has spawned!", profile.displayName().toUpperCase());
+        if (profile.catchMessage() != null) {
+            angler.sendMessage("<a>{}", profile.catchMessage());
+        } else {
+            angler.sendMessage("<3><l>SEA CREATURE! </l><b>A {} has spawned!", profile.displayName().toUpperCase());
+        }
 
         Text nearbyMessage = Text.of("<3><l>SEA CREATURE! </l><b>{} caught <a>{}<b>!",
                 angler.getUsername(), profile.displayName());

@@ -1,12 +1,17 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
 import java.util.List;
+import java.util.Map;
 import net.minestom.server.entity.EntityType;
+import net.minestom.server.entity.EquipmentSlot;
+import net.minestom.server.entity.PlayerSkin;
+import net.minestom.server.item.ItemStack;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Immutable, declarative description of a sea creature. The concrete mob
@@ -27,8 +32,17 @@ public record SeaCreatureProfile(
         int xpOrbs,
         List<MobType> mobTypes,
         SeaCreatureBehaviour behaviour,
-        SkyBlockLootTable lootTable
+        SkyBlockLootTable lootTable,
+        int coins,
+        @Nullable String catchMessage,
+        SeaCreatureAppearance appearance,
+        @Nullable Split split,
+        boolean oneDamagePerHit
 ) {
+
+    /** Creatures left behind when this one is killed. */
+    public record Split(SeaCreatureProfile into, int minimum, int maximum) {
+    }
 
     public ItemStatistics asBaseStatistics() {
         return ItemStatistics.builder()
@@ -39,7 +53,7 @@ public record SeaCreatureProfile(
     }
 
     public OtherLoot asOtherLoot() {
-        return new OtherLoot(fishingXpReward, 0, xpOrbs);
+        return new OtherLoot(fishingXpReward, coins, xpOrbs);
     }
 
     public static Builder builder(String id) {
@@ -60,6 +74,14 @@ public record SeaCreatureProfile(
         private List<MobType> mobTypes = List.of(MobType.AQUATIC);
         private SeaCreatureBehaviour behaviour = SeaCreatureBehaviour.passive(8);
         private SkyBlockLootTable lootTable = null;
+        private int coins = 0;
+        private String catchMessage = null;
+        private PlayerSkin skin = null;
+        private Map<EquipmentSlot, ItemStack> equipment = Map.of();
+        private int slimeSize = 0;
+        private boolean invisible = false;
+        private Split split = null;
+        private boolean oneDamagePerHit = false;
 
         private Builder(String id) {
             this.id = id;
@@ -79,11 +101,23 @@ public record SeaCreatureProfile(
         public Builder behaviour(SeaCreatureBehaviour behaviour) { this.behaviour = behaviour; return this; }
         public Builder lootTable(SkyBlockLootTable lootTable) { this.lootTable = lootTable; return this; }
 
+        public Builder coins(int coins) { this.coins = coins; return this; }
+        public Builder catchMessage(String catchMessage) { this.catchMessage = catchMessage; return this; }
+        public Builder skin(PlayerSkin skin) { this.skin = skin; return this; }
+        public Builder equipment(Map<EquipmentSlot, ItemStack> equipment) { this.equipment = equipment; return this; }
+        public Builder slimeSize(int slimeSize) { this.slimeSize = slimeSize; return this; }
+        public Builder invisible(boolean invisible) { this.invisible = invisible; return this; }
+        public Builder splitsInto(SeaCreatureProfile into, int minimum, int maximum) { this.split = new Split(into, minimum, maximum); return this; }
+        public Builder oneDamagePerHit(boolean oneDamagePerHit) { this.oneDamagePerHit = oneDamagePerHit; return this; }
+
         public SeaCreatureProfile build() {
             return new SeaCreatureProfile(
                     id, displayName, level, entityType,
                     health, damage, speed, damageCooldownMs,
-                    fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable
+                    fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable,
+                    coins, catchMessage,
+                    new SeaCreatureAppearance(skin, equipment, slimeSize, invisible),
+                    split, oneDamagePerHit
             );
         }
     }

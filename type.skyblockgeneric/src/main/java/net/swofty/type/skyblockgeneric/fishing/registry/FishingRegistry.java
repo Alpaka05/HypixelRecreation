@@ -158,14 +158,7 @@ public final class FishingRegistry {
             String serverType = normalizeServerType(nullableString(entry, "serverType"));
             List<Map<String, Object>> rawSpawnPoints = (List<Map<String, Object>>) entry.get("spawnPoints");
             List<HotspotDefinition.SpawnPoint> spawnPoints = new ArrayList<>();
-            if (rawSpawnPoints == null || rawSpawnPoints.isEmpty()) {
-                spawnPoints.add(new HotspotDefinition.SpawnPoint(
-                    serverType,
-                    doubleValue(entry.get("x"), 0.0D),
-                    doubleValue(entry.get("y"), 0.0D),
-                    doubleValue(entry.get("z"), 0.0D)
-                ));
-            } else {
+            if (rawSpawnPoints != null) {
                 for (Map<String, Object> spawnPoint : rawSpawnPoints) {
                     spawnPoints.add(new HotspotDefinition.SpawnPoint(
                         normalizeServerType(nullableString(spawnPoint, "serverType"), serverType),
@@ -185,6 +178,7 @@ public final class FishingRegistry {
             HOTSPOTS.put(id, new HotspotDefinition(
                 id,
                 nullableString(entry, "displayName") == null ? "Hotspot" : nullableString(entry, "displayName"),
+                serverType,
                 stringList(entry.get("regions")),
                 entry.containsKey("medium") ? FishingMedium.valueOf(String.valueOf(entry.get("medium")).toUpperCase()) : FishingMedium.WATER,
                 intValue(entry, "maxActive", defaultMaxActiveForServer(serverType)),
