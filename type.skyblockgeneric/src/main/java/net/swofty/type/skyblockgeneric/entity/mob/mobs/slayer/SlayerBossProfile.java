@@ -51,7 +51,9 @@ public record SlayerBossProfile(
                 + "/" + tier.tier().name().toLowerCase())) {
             @Override
             public List<LootRecord> getLootTable() {
-                return List.of(new LootRecord(item.get(), tier.tokenDrops(), 100, BestiaryDropRarity.COMMON));
+                return List.of(new LootRecord(item.get(),
+                    makeAmountBetween(tier.tokenDrops(), Math.max(tier.tokenDrops(), tier.tokenDropsMax())), 100,
+                    BestiaryDropRarity.COMMON));
             }
 
             @Override

@@ -26,6 +26,14 @@ public class InteractableRegistry {
                     return false;
                 })
         ).build());
+        // Hypixel's Maddox Batphone: rings Maddox and opens his Slayer menu from anywhere. This is
+        // how slayer quests are started away from the Hub, the Crimson Isle above all.
+        register("MADDOX_BATPHONE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                ((player, skyBlockItem) -> net.swofty.type.skyblockgeneric.slayer.MaddoxPhone.call(player))
+        ).build());
+        register("BLAZE_DAGGER_ATTUNE", InteractableItemConfig.builder().rightClickHandler(
+                net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers::attune
+        ).build());
         register("MOVE_JERRY_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> {
                     if (!HypixelConst.isIslandServer() && !HypixelConst.isGarden()) {

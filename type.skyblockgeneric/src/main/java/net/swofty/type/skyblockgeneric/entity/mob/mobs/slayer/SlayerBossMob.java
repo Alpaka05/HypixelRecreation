@@ -6,6 +6,9 @@ import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.timer.Task;
+import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
+import net.swofty.type.skyblockgeneric.slayer.SlayerService;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -18,26 +21,114 @@ import org.jetbrains.annotations.Nullable;
 
 public final class SlayerBossMob extends SkyBlockMob {
     private static final ThreadLocal<SlayerBossProfile> IN_CONSTRUCTION = new ThreadLocal<>();
+    private static final ThreadLocal<String> OWNER_NAME_IN_CONSTRUCTION = new ThreadLocal<>();
 
     private final SlayerBossProfile profile;
     private final UUID ownerUuid;
+    private final String ownerName;
+    private long lastTimerUpdate;
+    /** While frozen (Inferno Demonlord mid-split) the boss neither moves nor attacks. */
+    private volatile boolean frozen;
     private final SlayerBossAbility ability;
     private final List<Task> abilityTasks = new java.util.concurrent.CopyOnWriteArrayList<>();
 
-    private SlayerBossMob(UUID ownerUuid, SlayerBossProfile profile) {
+    private SlayerBossMob(UUID ownerUuid, String ownerName, SlayerBossProfile profile) {
         super(profile.entityType());
         this.ownerUuid = ownerUuid;
+        this.ownerName = ownerName;
         this.profile = profile;
         this.ability = SlayerBossAbilityFactory.create(profile.type());
     }
 
-    public static SlayerBossMob create(UUID ownerUuid, SlayerBossProfile profile) {
+    public static SlayerBossMob create(UUID ownerUuid, String ownerName, SlayerBossProfile profile) {
         IN_CONSTRUCTION.set(profile);
+        OWNER_NAME_IN_CONSTRUCTION.set(ownerName);
         try {
-            return new SlayerBossMob(ownerUuid, profile);
+            return new SlayerBossMob(ownerUuid, ownerName, profile);
         } finally {
             IN_CONSTRUCTION.remove();
+            OWNER_NAME_IN_CONSTRUCTION.remove();
         }
+    }
+
+    public String getOwnerName() {
+        return ownerName != null ? ownerName : OWNER_NAME_IN_CONSTRUCTION.get();
+    }
+
+    /**
+     * Hypixel's boss tag: {@code [Lv436] ☠ Inferno Demonlord I 2.5M/2.5M❤}. SkyHanni's slayer name
+     * filter, Skyblocker and AlpakaAddons find a boss by the ☠, the boss name and the tier after it;
+     * Skyblocker treats a tag ending in {@code  0❤} as a dead boss.
+     */
+    @Override
+    public Text buildNameTag() {
+        SlayerBossProfile live = live();
+        return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} " + live.tier().tier().colourTag() + "{} <a>{}<f>/<a>{}<c>❤",
+            live.tier().bossLevel(),
+            live.type().displayName(),
+            live.tier().tier().numeral(),
+            SlayerFormat.health(getHealth()),
+            SlayerFormat.health(live.tier().bossHealth()));
+    }
+
+    /**
+     * Above the name, bottom to top: the time left, whose boss it is (entity ids + 2 and + 3; SkyHanni
+     * reads the owner from the name stand's id + 2), and for the Inferno Demonlord its Hellion Shield
+     * line ({@code ASHEN ♨8}, {@code IMMUNE}) on top.
+     */
+    @Override
+    protected List<Text> getExtraNameTagLines() {
+        Text timer = Text.of("<c>{}", SlayerFormat.timer(live().tier().timeLimitSeconds() * 1000L));
+        Text owner = Text.of("<8>{}'s <c><l>SLAYER BOSS", getOwnerName());
+        if (live().type() == net.swofty.type.skyblockgeneric.slayer.SlayerType.INFERNO_DEMONLORD) {
+            return List.of(timer, owner, Text.literal(""));
+        }
+        return List.of(timer, owner);
+    }
+
+    /** The Hellion Shield / IMMUNE line of an Inferno Demonlord. */
+    public void setShieldLine(Text text) {
+        setExtraNameTagLine(2, text);
+    }
+
+    public boolean isFrozen() {
+        return frozen;
+    }
+
+    /** Stops the boss in place (no AI, no pathing), e.g. while its demons fight. */
+    public void setFrozen(boolean frozen) {
+        this.frozen = frozen;
+        if (frozen) {
+            getVanillaNavigator().stop();
+            setVelocity(net.minestom.server.coordinate.Vec.ZERO);
+        }
+    }
+
+    @Override
+    public void aiTick(long time) {
+        if (!frozen) {
+            super.aiTick(time);
+        }
+    }
+
+    @Override
+    public void tick(long time) {
+        super.tick(time);
+        if (time - lastTimerUpdate >= 250) {
+            lastTimerUpdate = time;
+            long left = SlayerService.bossTimeLeft(ownerUuid);
+            if (left >= 0) {
+                setExtraNameTagLine(0, Text.of("<c>{}", SlayerFormat.timer(left)));
+            }
+        }
+    }
+
+    /** Takes the boss away without a kill (quest failed, cancelled, owner gone). */
+    public void despawnBoss() {
+        ability.onDeath(this);
+        abilityTasks.forEach(Task::cancel);
+        abilityTasks.clear();
+        despawnQuietly();
     }
 
     public UUID getOwnerUuid() {
