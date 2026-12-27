@@ -505,9 +505,8 @@ public enum PotionEffectType {
     public PotionEffectHandler getHandler() {
         return switch (this) {
             // Instant effects
-            case HEALING -> new InstantHealingHandler();
+            case HEALING, STAMINA -> new InstantHealingHandler(this);
             case DAMAGE -> new InstantDamageHandler();
-            case STAMINA -> new InstantHealingHandler(); // Similar to healing
 
             // Debuffs
             case POISON, WEAKNESS, SLOWNESS, BLINDNESS, VENOMOUS, WOUNDED -> new DebuffHandler(this);

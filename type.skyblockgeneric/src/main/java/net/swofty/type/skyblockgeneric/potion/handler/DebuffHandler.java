@@ -1,5 +1,10 @@
 package net.swofty.type.skyblockgeneric.potion.handler;
 
+import java.util.concurrent.atomic.AtomicLong;
+import net.minestom.server.timer.TaskSchedule;
+import net.minestom.server.entity.damage.DamageType;
+import net.minestom.server.entity.damage.Damage;
+import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.potion.Potion;
 import net.minestom.server.potion.PotionEffect;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -47,8 +52,7 @@ public class DebuffHandler implements PotionEffectHandler {
             player.addEffect(new Potion(minestomEffect, amplifier, durationTicks));
         }
 
-        // Handle poison special case - damage over time would be implemented here
-        // with a scheduled task if needed
+        poison(player, level, durationMs);
     }
 
     @Override
@@ -63,6 +67,20 @@ public class DebuffHandler implements PotionEffectHandler {
             byte amplifier = (byte) Math.max(0, level - 1);
             mob.addEffect(new Potion(minestomEffect, amplifier, durationTicks));
         }
+        poison(mob, level, adjustedDuration);
+    }
+
+    /** Runs on the victim's own scheduler, so it ends with the entity. */
+    private void poison(LivingEntity victim, int level, long durationMs) {
+        float damage = (float) effectType.getPoisonDamagePerSecond(level);
+        if (damage <= 0) return;
+
+        AtomicLong secondsLeft = new AtomicLong(durationMs / 1000);
+        victim.scheduler().scheduleTask(() -> {
+            if (victim.isDead() || secondsLeft.getAndDecrement() <= 0) return TaskSchedule.stop();
+            victim.damage(new Damage(DamageType.MAGIC, null, null, null, damage));
+            return TaskSchedule.seconds(1);
+        }, TaskSchedule.seconds(1));
     }
 
     @Override
