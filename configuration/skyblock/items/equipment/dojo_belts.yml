@@ -1,0 +1,97 @@
+items:
+  - id: DOJO_WHITE_BELT
+    material: PAPER
+    name: "White Belt"
+    rarity: COMMON
+    lore:
+      - Reduces damage taken by <c>0.5%<7>.
+    default_statistics:
+      health: 10
+      defense: 5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: White Belt
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+  - id: DOJO_YELLOW_BELT
+    material: PAPER
+    name: "Yellow Belt"
+    rarity: UNCOMMON
+    lore:
+      - Reduces damage taken by <c>1%<7>.
+    default_statistics:
+      health: 15
+      defense: 5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Yellow Belt
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+  - id: DOJO_GREEN_BELT
+    material: PAPER
+    name: "Green Belt"
+    rarity: UNCOMMON
+    lore:
+      - Reduces damage taken by <c>3%<7>.
+    default_statistics:
+      health: 20
+      defense: 10
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Green Belt
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+  - id: DOJO_BLUE_BELT
+    material: PAPER
+    name: "Blue Belt"
+    rarity: RARE
+    lore:
+      - Reduces damage taken by <c>4%<7>.
+    default_statistics:
+      health: 25
+      defense: 15
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Blue Belt
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+  - id: DOJO_BROWN_BELT
+    material: PAPER
+    name: "Brown Belt"
+    rarity: EPIC
+    lore:
+      - Reduces damage taken by <c>5%<7>.
+    default_statistics:
+      health: 30
+      defense: 20
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Brown Belt
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+  - id: DOJO_BLACK_BELT
+    material: PAPER
+    name: "Black Belt"
+    rarity: LEGENDARY
+    lore:
+      - Reduces damage taken by <c>6%<7>.
+    default_statistics:
+      health: 35
+      defense: 25
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Black Belt
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
