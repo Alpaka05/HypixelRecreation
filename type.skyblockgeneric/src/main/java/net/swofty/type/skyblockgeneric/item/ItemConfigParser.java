@@ -5,6 +5,7 @@ import net.minestom.server.color.Color;
 import net.minestom.server.item.ItemAnimation;
 import net.minestom.server.item.Material;
 import net.minestom.server.particle.Particle;
+import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.skyblock.item.Rarity;
@@ -339,7 +340,10 @@ public class ItemConfigParser {
                         safeConfig.getDouble("trophy_fish_chance_bonus", 0.0),
                         safeConfig.getDouble("double_hook_chance_bonus", 0.0),
                         mediums,
-                        safeConfig.getString("texture", null)
+                        safeConfig.getString("texture", null),
+                        safeConfig.containsKey("server_type")
+                            ? ServerType.valueOf(safeConfig.getString("server_type"))
+                            : null
                     );
                 }
                 case "FISHING_SHIP_PART" -> {

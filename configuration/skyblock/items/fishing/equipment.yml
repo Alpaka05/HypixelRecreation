@@ -1,0 +1,268 @@
+items:
+  - id: ANGLER_NECKLACE
+    material: STRING
+    name: "Angler Necklace"
+    rarity: COMMON
+    default_statistics:
+      fishing_speed: 1
+      sea_creature_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 50
+  - id: ANGLER_CLOAK
+    material: BLUE_WOOL
+    name: "Angler Cloak"
+    rarity: COMMON
+    default_statistics:
+      fishing_speed: 1
+      sea_creature_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 50
+  - id: ANGLER_BELT
+    material: LEATHER
+    name: "Angler Belt"
+    rarity: COMMON
+    default_statistics:
+      fishing_speed: 1
+      sea_creature_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 50
+  - id: ANGLER_BRACELET
+    material: IRON_NUGGET
+    name: "Angler Bracelet"
+    rarity: COMMON
+    default_statistics:
+      fishing_speed: 1
+      sea_creature_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BRACELET
+      - id: SELLABLE
+        value: 50
+  - id: ICHTHYIC_CLOAK
+    material: CYAN_WOOL
+    name: "Ichthyic Cloak"
+    rarity: RARE
+    default_statistics:
+      health: 10
+      fishing_speed: 6
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABA
+              - COC
+              - COC
+            ingredients:
+              A:
+                type: BLUE_SHARK_TOOTH
+                amount: 8
+              B:
+                type: NURSE_SHARK_TOOTH
+                amount: 32
+              C:
+                type: ENCHANTED_SHARK_FIN
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: ICHTHYIC_CLOAK
+              amount: 1
+      - id: SELLABLE
+        value: 4500
+  - id: ICHTHYIC_BELT
+    material: LEATHER
+    name: "Ichthyic Belt"
+    rarity: RARE
+    default_statistics:
+      health: 12
+      fishing_speed: 6
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - AOA
+              - BCB
+            ingredients:
+              A:
+                type: BLUE_SHARK_TOOTH
+                amount: 8
+              B:
+                type: NURSE_SHARK_TOOTH
+                amount: 16
+              C:
+                type: ENCHANTED_SHARK_FIN
+                amount: 4
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: ICHTHYIC_BELT
+              amount: 1
+      - id: SELLABLE
+        value: 4500
+  - id: ICHTHYIC_GLOVES
+    material: PRISMARINE_SHARD
+    name: "Ichthyic Gloves"
+    rarity: RARE
+    default_statistics:
+      health: 8
+      fishing_speed: 6
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - BCB
+              - OOO
+            ingredients:
+              A:
+                type: BLUE_SHARK_TOOTH
+                amount: 4
+              B:
+                type: NURSE_SHARK_TOOTH
+                amount: 16
+              C:
+                type: ENCHANTED_SHARK_FIN
+                amount: 4
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: ICHTHYIC_GLOVES
+              amount: 1
+      - id: SELLABLE
+        value: 4500
+  - id: FINWAVE_CLOAK
+    material: LIGHT_BLUE_WOOL
+    name: "Finwave Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 15
+      fishing_speed: 10
+      health_regeneration: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABA
+              - COC
+              - COC
+            ingredients:
+              A:
+                type: GREAT_WHITE_TOOTH_MEAL
+                amount: 1
+              B:
+                type: ICHTHYIC_CLOAK
+                amount: 1
+              C:
+                type: TIGER_SHARK_TOOTH
+                amount: 6
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FINWAVE_CLOAK
+              amount: 1
+      - id: SELLABLE
+        value: 9000
+  - id: FINWAVE_BELT
+    material: LEATHER
+    name: "Finwave Belt"
+    rarity: EPIC
+    default_statistics:
+      health: 18
+      fishing_speed: 10
+      health_regeneration: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - COC
+              - ABA
+            ingredients:
+              A:
+                type: GREAT_WHITE_TOOTH_MEAL
+                amount: 1
+              B:
+                type: ICHTHYIC_BELT
+                amount: 1
+              C:
+                type: TIGER_SHARK_TOOTH
+                amount: 6
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FINWAVE_BELT
+              amount: 1
+      - id: SELLABLE
+        value: 9000
+  - id: FINWAVE_GLOVES
+    material: PRISMARINE_CRYSTALS
+    name: "Finwave Gloves"
+    rarity: EPIC
+    default_statistics:
+      health: 12
+      fishing_speed: 10
+      health_regeneration: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABA
+              - CCC
+              - OOO
+            ingredients:
+              A:
+                type: GREAT_WHITE_TOOTH_MEAL
+                amount: 1
+              B:
+                type: ICHTHYIC_GLOVES
+                amount: 1
+              C:
+                type: TIGER_SHARK_TOOTH
+                amount: 6
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FINWAVE_GLOVES
+              amount: 1
+      - id: SELLABLE
+        value: 9000

@@ -1,0 +1,290 @@
+items:
+  - id: WALKER_SCUTE
+    material: TURTLE_SCUTE
+    name: "Walker Scute"
+    rarity: COMMON
+    lore:
+      - "\xA77\xA7oCovered in scratches and dents,"
+      - "\xA77\xA7othat Sea Walker must've been in"
+      - "\xA77\xA7omany fights."
+    components:
+      - id: SELLABLE
+        value: 1000
+  - id: SOGGY_SKULL
+    material: SKELETON_SKULL
+    name: "Soggy Skull"
+    rarity: UNCOMMON
+    lore:
+      - "\xA77\xA7oMalformed and chalky, though fish"
+      - "\xA77\xA7oseem to like it."
+    components:
+      - id: SELLABLE
+        value: 2500
+  - id: LEECH_SUCKER
+    material: RED_DYE
+    name: "Leech Sucker"
+    rarity: RARE
+    lore:
+      - "\xA77\xA7oSoft, slimy, and sticks to you."
+    components:
+      - id: SELLABLE
+        value: 5000
+  - id: WILTED_ROSE
+    material: WITHER_ROSE
+    name: "Wilted Rose"
+    rarity: EPIC
+    lore:
+      - "\xA77\xA7oProof that sometimes too much can"
+      - "\xA77\xA7obe just as damaging as too little."
+    components:
+      - id: SELLABLE
+        value: 10000
+  - id: GLISTENING_SCALE
+    material: PRISMARINE_SHARD
+    name: "Glistening Scale"
+    rarity: LEGENDARY
+    lore:
+      - "\xA77\xA7oAn ancient scale, covered in"
+      - "\xA77\xA7oscratches and scars from a bygone"
+      - "\xA77\xA7oage."
+    components:
+      - id: SELLABLE
+        value: 25000
+  - id: HYDRA_HEART
+    material: HEART_OF_THE_SEA
+    name: "Hydra Heart"
+    rarity: MYTHIC
+    lore:
+      - "\xA77\xA7oThe heart of a Hydra, still beating"
+      - "\xA77\xA7ofaintly. It still seems to be trying"
+      - "\xA77\xA7oto replicate its remaining cells."
+    components:
+      - id: SELLABLE
+        value: 50000
+  - id: WATER_HYDRA_HEAD
+    material: ZOMBIE_HEAD
+    name: "Water Hydra Head"
+    rarity: EPIC
+    default_statistics:
+      health: 100
+      defense: 100
+      sea_creature_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SELLABLE
+        value: 500
+  - id: SQUID_BOOTS
+    material: LEATHER_BOOTS
+    name: "Squid Boots"
+    rarity: UNCOMMON
+    lore:
+      - "\xA77Your shoes spit out Squid ink!"
+    default_statistics:
+      health: 100
+      sea_creature_chance: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: 0
+        g: 0
+        b: 0
+      - id: SELLABLE
+        value: 15
+  - id: SQUID_HAT
+    material: BLACK_WOOL
+    name: "Squid Hat"
+    rarity: COMMON
+    lore:
+      - "\xA77Extra chance to fish up Squids!"
+    default_statistics:
+      speed: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: INK_SAC
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SQUID_HAT
+              amount: 1
+      - id: SELLABLE
+        value: 10
+  - id: RABBIT_HAT
+    material: RABBIT_HIDE
+    name: "Rabbit Hat"
+    rarity: UNCOMMON
+    default_statistics:
+      intelligence: 5
+      speed: 5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SELLABLE
+        value: 5000
+  - id: TIKI_MASK
+    material: CARVED_PUMPKIN
+    name: "Tiki Mask"
+    rarity: LEGENDARY
+    default_statistics:
+      health: 300
+      defense: 100
+      sea_creature_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SELLABLE
+        value: 1000000
+  - id: INK_SPLAT
+    material: BLACK_DYE
+    name: "Ink Splat"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 25000
+  - id: EDIBLE_SEAWEED
+    material: KELP
+    name: "Edible Seaweed"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 50000
+  - id: BOBBIN_SCRIPTURES
+    material: WRITTEN_BOOK
+    name: "Bobbin' Scriptures"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 35000
+  - id: MOUND_OF_SEAGRASS
+    material: SEAGRASS
+    name: "Mound of Seagrass"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 250000
+  - id: LUCKY_CLOVER_CORE
+    material: EMERALD
+    name: "Lucky Clover Core"
+    rarity: EPIC
+  - id: LUCKY_HOOF
+    material: LEATHER
+    name: "Lucky Hoof"
+    rarity: UNCOMMON
+    lore:
+      - "\xA77Find \xA7a100% \xA77more Trick or Treat"
+      - "\xA77Chests during the \xA76Spooky"
+      - "\xA76Festival\xA77."
+    components:
+      - id: ACCESSORY
+      - id: SELLABLE
+        value: 50000
+  - id: DEEP_SEA_ORB
+    material: ENDER_PEARL
+    name: "Deep Sea Orb"
+    rarity: EPIC
+    lore:
+      - "\xA78\xA7oThe smell of the deep sea"
+      - "\xA78\xA7oattracts sea monsters."
+    components:
+      - id: SELLABLE
+        value: 1
+  - id: VAMPIRE_FANG
+    material: GHAST_TEAR
+    name: "Vampire Fang"
+    rarity: MYTHIC
+    components:
+      - id: SELLABLE
+        value: 500000
+  - id: ICE_HUNK
+    material: ICE
+    name: "Hunk of Ice"
+    rarity: UNCOMMON
+    components:
+      - id: SELLABLE
+        value: 500
+  - id: BLUE_ICE_HUNK
+    material: BLUE_ICE
+    name: "Hunk of Blue Ice"
+    rarity: RARE
+    components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OAO
+              - AAA
+              - OAO
+            ingredients:
+              A:
+                type: ICE_HUNK
+                amount: 32
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BLUE_ICE_HUNK
+              amount: 1
+      - id: SELLABLE
+        value: 25000
+  - id: WALNUT
+    material: COCOA_BEANS
+    name: "Walnut"
+    rarity: UNCOMMON
+    components:
+      - id: SELLABLE
+        value: 200
+  - id: TRUE_ICE
+    material: PACKED_ICE
+    name: "True Ice"
+    rarity: LEGENDARY
+    components:
+      - id: SELLABLE
+        value: 100000
+  - id: ICE_ESSENCE
+    material: PRISMARINE_CRYSTALS
+    name: "Ice Essence"
+    rarity: COMMON
+  - id: GREAT_WHITE_TOOTH_MEAL
+    material: BONE_MEAL
+    name: "Great White Tooth Meal"
+    rarity: LEGENDARY
+    components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: GREAT_WHITE_SHARK_TOOTH
+                amount: 1
+              B:
+                type: ENCHANTED_BONE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: GREAT_WHITE_TOOTH_MEAL
+              amount: 1
+      - id: SELLABLE
+        value: 12000

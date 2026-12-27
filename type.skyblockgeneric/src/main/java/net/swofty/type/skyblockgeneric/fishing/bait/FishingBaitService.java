@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 
 import net.minestom.server.item.ItemStack;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
@@ -28,6 +29,10 @@ public final class FishingBaitService {
                 continue;
             }
             if (!baitComponent.getMediums().isEmpty() && !baitComponent.getMediums().contains(medium)) {
+                continue;
+            }
+            if (baitComponent.getServerType() != null
+                    && baitComponent.getServerType() != HypixelConst.getTypeLoader().getType()) {
                 continue;
             }
             return baitComponent;

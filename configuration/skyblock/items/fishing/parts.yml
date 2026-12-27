@@ -12,6 +12,70 @@ items:
         texture: d235388f091b7fd13397151fca580fdf9a41c2a0a297f887838710f629aa3fd6
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod_part/hook/common_hook
+  - id: UNCOMMON_HOOK
+    material: PLAYER_HEAD
+    name: "Uncommon Hook"
+    rarity: UNCOMMON
+    components:
+      - id: FISHING_ROD_PART
+        category: HOOK
+        tag_bonuses:
+          UNCOMMON: 25
+        texture: d235388f091b7fd13397151fca580fdf9a41c2a0a297f887838710f629aa3fd6
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOA
+              - OOA
+              - OBO
+            ingredients:
+              A:
+                type: ENCHANTED_LILY_PAD
+                amount: 1
+              B:
+                type: BUSTED_BELT_BUCKLE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: UNCOMMON_HOOK
+              amount: 1
+  - id: RARE_HOOK
+    material: PLAYER_HEAD
+    name: "Rare Hook"
+    rarity: RARE
+    components:
+      - id: FISHING_ROD_PART
+        category: HOOK
+        tag_bonuses:
+          RARE: 25
+        texture: d235388f091b7fd13397151fca580fdf9a41c2a0a297f887838710f629aa3fd6
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOA
+              - OOA
+              - OBO
+            ingredients:
+              A:
+                type: ENCHANTED_LILY_PAD
+                amount: 32
+              B:
+                type: OLD_LEATHER_BOOT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: RARE_HOOK
+              amount: 1
   - id: HOTSPOT_HOOK
     material: PLAYER_HEAD
     name: "Hotspot Hook"
@@ -21,20 +85,20 @@ items:
         category: HOOK
         required_fishing_level: 20
         tag_bonuses:
-          HOTSPOT: 100
+          HOTSPOT: 20
         texture: 17415df9f4c8cdabdacd442da80826188e46a3d166f56fd1509bba26faac76dd
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod_part/hook/hotspot_hook
   - id: PHANTOM_HOOK
     material: PLAYER_HEAD
-    name: "Phantom Hook"
-    rarity: RARE
+    name: "Spooky Hook"
+    rarity: EPIC
     components:
       - id: FISHING_ROD_PART
         category: HOOK
         required_fishing_level: 21
         tag_bonuses:
-          SPOOKY: 100
+          SPOOKY: 20
         texture: c95eff1654366d5245238ddbfb65a7a7128468a9ce343861fe239e87c14c3f6d
       - id: SELLABLE
         value: 250000.0

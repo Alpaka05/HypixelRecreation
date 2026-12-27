@@ -127,6 +127,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SQUID_HAT
   - amount: 100
     rewards:
     - type: XP
@@ -195,21 +198,33 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: UNCOMMON_HOOK
   - amount: 1500
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CHAMP_ROD
   - amount: 3000
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RARE_HOOK
   - amount: 6000
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LEGEND_ROD
   - amount: 10000
     rewards:
     - type: XP
@@ -370,6 +385,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIKED_BAIT
   - amount: 50
     rewards:
     - type: XP
@@ -448,6 +466,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: FISHING_MINION
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MINNOW_BAIT
   - amount: 100
     rewards:
     - type: XP
@@ -544,11 +565,26 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FISH_BAIT
   - amount: 1000
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SALMON_HELMET_NEW
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SALMON_CHESTPLATE_NEW
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SALMON_LEGGINGS_NEW
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SALMON_BOOTS_NEW
   - amount: 2500
     rewards:
     - type: XP
@@ -629,3 +665,15 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPONGE_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPONGE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPONGE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPONGE_BOOTS

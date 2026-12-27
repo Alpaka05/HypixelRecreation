@@ -120,6 +120,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CARROT_BAIT
   - amount: 1750
     rewards:
     - type: XP
@@ -783,6 +786,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_PUMPKIN
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPOOKY_BAIT
   - amount: 1000
     rewards:
     - type: XP
