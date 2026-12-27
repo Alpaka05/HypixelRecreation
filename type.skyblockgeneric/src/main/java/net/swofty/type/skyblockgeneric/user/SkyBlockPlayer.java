@@ -92,6 +92,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     public boolean isBankDelayed = false;
     @Setter
     private float mana = 100;
+    private final VitalityPool vitalityPool = new VitalityPool(System::currentTimeMillis);
     @Setter
     private boolean inLaunchpad = false;
     @Setter
@@ -1078,6 +1079,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     public float getMaxHealth() {
         return getMaxHealth(getStatistics().allStatistics());
+    }
+
+    public double getMaxVitality() {
+        return getStatistics().allStatistics().getOverall(ItemStatistic.VITALITY);
     }
 
     public float getMaxHealth(ItemStatistics statistics) {

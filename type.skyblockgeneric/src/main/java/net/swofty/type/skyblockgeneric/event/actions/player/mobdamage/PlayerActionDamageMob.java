@@ -21,6 +21,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.slayer.zombie.ZombieSlayerWeapon;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 
@@ -79,6 +80,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
                 damageEventEnchant.onDamageDealt(player, targetLivingEntity, damageValue, enchantment.level());
             }
         }
+
+        ZombieSlayerWeapon.onHit(player, mainHandItem);
 
         SkyBlockItem pet = player.getPetData().getEnabledPet();
         player.getPetData().dispatch(new PetEvent.MeleeDamageDealt(player, pet, mob, mainHandItem, damageValue));

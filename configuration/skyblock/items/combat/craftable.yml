@@ -35,11 +35,16 @@ items:
   - id: REAPER_FALCHION
     material: diamond_sword
     name: "Reaper Falchion"
-    rarity: COMMON
+    rarity: EPIC
     default_statistics:
       damage: 120.0
       strength: 100.0
       intelligence: 200.0
+    lore:
+      - Heal <sbstat:health:10> per hit.
+      - Deal <a>+200% <7>damage to <2>Undead <7>mobs.
+      - Gain <sbstat:combat_wisdom:+45> against
+      - <2>Undead <7>mobs.
     components:
       - id: DEFAULT_CRAFTABLE
         recipes:
@@ -64,13 +69,18 @@ items:
               amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=zombie level=6
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/zombie/weapons/reaper_falchion
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: JASPER
             coins: 50000
             items:
               - FINE_JASPER_GEM:20
-      - id: NOT_FINISHED_YET
   - id: REAPER_MASK
     material: player_head
     name: "Reaper Mask"
@@ -79,6 +89,11 @@ items:
       health: 150.0
       defense: 100.0
       intelligence: 100.0
+      vitality: 60.0
+      mending: 60.0
+    lore:
+      - While wearing, <a>Zombie Armor
+      - triggers on all hits.
     components:
       - id: SKULL_HEAD
         texture: 1fc0184473fe882d2895ce7cbc8197bd40ff70bf10d3745de97b6c2a9c5fc78f
@@ -120,7 +135,6 @@ items:
       - id: TRACKED_UNIQUE
       - id: STANDARD_ITEM
         standard_item_type: HELMET
-      - id: NOT_FINISHED_YET
   - id: REAPER_SCYTHE
     material: diamond_hoe
     name: "Reaper Scythe"
@@ -161,11 +175,13 @@ items:
   - id: REVENANT_FALCHION
     material: diamond_sword
     name: "Revenant Falchion"
-    rarity: COMMON
+    rarity: RARE
     default_statistics:
       damage: 90.0
       strength: 50.0
       intelligence: 100.0
+    lore:
+      - Deals <a>+150% <7>damage to <2>Undead <7>mobs.
     components:
       - id: DEFAULT_CRAFTABLE
         recipes:
@@ -186,11 +202,16 @@ items:
                 type: UNDEAD_SWORD
                 amount: 1
             result:
-              type: REAPER_FALCHION
+              type: REVENANT_FALCHION
               amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
-      - id: NOT_FINISHED_YET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=zombie level=3
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/zombie/weapons/revenant_falchion
   - id: REVIVED_HEART
     material: player_head
     name: "Revived Heart"

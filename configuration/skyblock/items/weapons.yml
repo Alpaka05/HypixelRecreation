@@ -324,12 +324,22 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/katanas/atomsplit_katana
   - id: AXE_OF_THE_SHREDDED
     material: DIAMOND_SWORD
-    name: "Axe Of The Shredded"
+    name: "Halberd of the Shredded"
     rarity: LEGENDARY
     default_statistics:
       damage: 140
       strength: 115
+    lore:
+      - Heal <sbstat:health:25> per hit.
+      - Deal <a>+250% <7>damage to <2>Undead <7>mobs.
+      - Gain <sbstat:combat_wisdom:+45> against
+      - <2>Undead <7>mobs.
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Halberd of the Shredded
+      - id: ABILITY
+        abilities:
+          - HALBERD_THROW
       - id: DEFAULT_CRAFTABLE
         recipes:
           - type: SHAPED
@@ -2109,6 +2119,11 @@ items:
       damage: 120
       strength: 100
       intelligence: 200
+    lore:
+      - Heal <sbstat:health:10> per hit.
+      - Deal <a>+200% <7>damage to <2>Undead <7>mobs.
+      - Gain <sbstat:combat_wisdom:+45> against
+      - <2>Undead <7>mobs.
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
@@ -2148,6 +2163,8 @@ items:
       damage: 90
       strength: 50
       intelligence: 100
+    lore:
+      - Deals <a>+150% <7>damage to <2>Undead <7>mobs.
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
@@ -3228,13 +3245,11 @@ items:
   - id: UNDEAD_SWORD
     material: IRON_SWORD
     name: "Undead Sword"
-    rarity: UNCOMMON
+    rarity: COMMON
     default_statistics:
       damage: 30
     lore:
-      - Deals <a>+100% <7>damage to Zombies,
-      - Skeletons, Zombie Pigmen, and
-      - Withers.
+      - Deals <a>+100% <7>damage to <2>Undead <7>mobs.
     components:
       - id: SELLABLE
         value: 5.0
@@ -3378,6 +3393,33 @@ items:
     material: STICK
     rarity: LEGENDARY
     components:
+      - id: ABILITY
+        abilities:
+          - HUGE_HEAL
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              A:
+                type: REVENANT_VISCERA
+                amount: 64
+              B:
+                type: WAND_OF_RESTORATION
+                amount: 1
+              C:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: WAND_OF_ATONEMENT
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3390,6 +3432,33 @@ items:
     material: STICK
     rarity: UNCOMMON
     components:
+      - id: ABILITY
+        abilities:
+          - SMALL_HEAL
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              A:
+                type: REVENANT_FLESH
+                amount: 8
+              B:
+                type: STICK
+                amount: 1
+              C:
+                type: REVENANT_FLESH
+                amount: 8
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: WAND_OF_HEALING
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3402,6 +3471,33 @@ items:
     material: STICK
     rarity: RARE
     components:
+      - id: ABILITY
+        abilities:
+          - MEDIUM_HEAL
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              A:
+                type: REVENANT_VISCERA
+                amount: 1
+              B:
+                type: WAND_OF_HEALING
+                amount: 1
+              C:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 12
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: WAND_OF_MENDING
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3422,6 +3518,33 @@ items:
     material: STICK
     rarity: EPIC
     components:
+      - id: ABILITY
+        abilities:
+          - BIG_HEAL
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              A:
+                type: REVENANT_VISCERA
+                amount: 16
+              B:
+                type: WAND_OF_MENDING
+                amount: 1
+              C:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: WAND_OF_RESTORATION
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS

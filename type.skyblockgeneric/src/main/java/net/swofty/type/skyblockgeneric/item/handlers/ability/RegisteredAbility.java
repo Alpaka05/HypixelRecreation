@@ -141,6 +141,39 @@ public class RegisteredAbility {
         }
     }
 
+    public static class AbilityVitalityCost extends AbilityCost {
+        private final int cost;
+
+        public AbilityVitalityCost(int cost) {
+            this.cost = cost;
+        }
+
+        @Override
+        public boolean canUse(@NotNull SkyBlockPlayer player) {
+            return player.getVitalityPool().available(player.getMaxVitality()) >= cost;
+        }
+
+        @Override
+        public void onUse(@NonNull SkyBlockPlayer player, @NonNull RegisteredAbility ability) {
+            player.getVitalityPool().spend(player.getMaxVitality(), cost);
+        }
+
+        @Override
+        public void onFail(@NonNull SkyBlockPlayer player) {
+            SkyBlockActionBar.getFor(player).addReplacement(
+                    SkyBlockActionBar.BarSection.VITALITY,
+                    Text.of("<c><l>NOT ENOUGH VITALITY"),
+                    20 * 2,
+                    2
+            );
+        }
+
+        @Override
+        public String getLoreDisplay() {
+            return "<8>Vitality Cost: <4>" + cost;
+        }
+    }
+
     public static class AbilityManaSoulflowCost extends AbilityCost {
         private final int cost;
         private final int soulflow;

@@ -434,7 +434,7 @@ public class ItemLore {
 				if (!first) section.line(Text.empty());
 				first = false;
 				section.line(Text.key("items.lore.armor_bonus", effect.getType().getDisplayName(), effect.getName(), activePieces, requiredPieces));
-				effect.getDescription(context).forEach(line -> section.line(Text.parseLenient("<gray>" + line)));
+				effect.getDescription(context, item).forEach(line -> section.line(Text.parseLenient("<gray>" + line)));
 			}
 		}
 	}

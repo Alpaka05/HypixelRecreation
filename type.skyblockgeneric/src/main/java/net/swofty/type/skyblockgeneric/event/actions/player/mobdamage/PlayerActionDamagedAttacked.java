@@ -15,6 +15,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamagedByMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.set.effects.ZombieProjectileAbsorptionEffect;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
@@ -59,6 +60,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         float finalDamage = (float) damageEvent.damage();
 
         player.damage(new EntityDamage(mob, finalDamage));
+        ZombieProjectileAbsorptionEffect.onHit(player, !melee);
 
         if (melee && mob instanceof SlayerBossMob slayerBoss) {
             slayerBoss.getAbility().onMeleeHit(slayerBoss, player);

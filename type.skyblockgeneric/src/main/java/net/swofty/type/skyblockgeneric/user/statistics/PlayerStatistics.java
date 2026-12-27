@@ -752,6 +752,13 @@ public class PlayerStatistics {
                 actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.MANA,
                         Text.of("<b>{}/{}✎ Mana", Math.round(player.getMana()), Math.round(maxMana)));
 
+                if (player.getVitalityPool().hasBeenUsed()) {
+                    double maxVitality = statistics.getOverall(ItemStatistic.VITALITY);
+                    actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.VITALITY,
+                            Text.of("<4>{}/{}<glyph:stat_vitality>",
+                                    (int) player.getVitalityPool().available(maxVitality), Math.round(maxVitality)));
+                }
+
                 updateMovementSpeed(player, statistics);
 
                 player.sendActionBar(actionBar.render());
