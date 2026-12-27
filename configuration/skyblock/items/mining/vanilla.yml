@@ -98,6 +98,9 @@ items:
     rarity: COMMON
     components:
       - id: PLACEABLE
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 20.0
       - id: SELLABLE
         value: 72.0
       - id: DEFAULT_CRAFTABLE

@@ -10,7 +10,10 @@ items:
             drops:
               - item: TITANIUM
                 chance: 1
-                amount: 1
+                amount: 2
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 100.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 2.0

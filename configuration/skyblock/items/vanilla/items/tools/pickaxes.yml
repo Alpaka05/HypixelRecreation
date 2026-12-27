@@ -3,7 +3,7 @@ items:
     material: wooden_pickaxe
     rarity: COMMON
     default_statistics:
-      mining_speed: 70.0
+      mining_speed: 25.0
       damage: 15.0
       breaking_power: 1.0
     components:
@@ -35,7 +35,7 @@ items:
     material: stone_pickaxe
     rarity: COMMON
     default_statistics:
-      mining_speed: 110.0
+      mining_speed: 50.0
       damage: 20.0
       breaking_power: 2.0
     components:
@@ -67,7 +67,7 @@ items:
     material: iron_pickaxe
     rarity: COMMON
     default_statistics:
-      mining_speed: 160.0
+      mining_speed: 80.0
       damage: 24.0
       breaking_power: 3.0
     components:
@@ -99,7 +99,7 @@ items:
     material: golden_pickaxe
     rarity: COMMON
     default_statistics:
-      mining_speed: 250.0
+      mining_speed: 150.0
       damage: 15.0
       breaking_power: 1.0
     components:
@@ -131,7 +131,7 @@ items:
     material: diamond_pickaxe
     rarity: UNCOMMON
     default_statistics:
-      mining_speed: 230.0
+      mining_speed: 100.0
       breaking_power: 4.0
       damage: 30.0
     components:

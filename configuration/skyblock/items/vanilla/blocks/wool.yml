@@ -91,6 +91,9 @@ items:
               - item: MITHRIL
                 chance: 1
                 amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 45.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 2.0
@@ -138,7 +141,10 @@ items:
             drops:
               - item: MITHRIL
                 chance: 1
-                amount: 1
+                amount: 5
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 45.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 2.0
