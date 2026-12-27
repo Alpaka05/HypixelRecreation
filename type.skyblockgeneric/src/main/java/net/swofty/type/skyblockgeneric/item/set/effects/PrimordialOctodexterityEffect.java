@@ -2,13 +2,13 @@ package net.swofty.type.skyblockgeneric.item.set.effects;
 
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetBonusType;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
-import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 
 import java.util.List;
 
-public final class PrimordialOctodexterityEffect extends ArmorSetEffect {
-    @Override
-    public String getName() { return "Octodexterity"; }
+public final class PrimordialOctodexterityEffect extends OctodexterityEffect {
+    public PrimordialOctodexterityEffect() {
+        super(3);
+    }
 
     @Override
     public ArmorSetBonusType getType() { return ArmorSetBonusType.TIERED; }
@@ -20,4 +20,10 @@ public final class PrimordialOctodexterityEffect extends ArmorSetEffect {
 
     @Override
     public int getRequiredPieces(ArmorSetContext context) { return 2; }
+
+    @Override
+    protected double damageBonus(int wornPieces) { return 0.5 * wornPieces; }
+
+    @Override
+    protected double healingReduction(int wornPieces) { return 0.1 * wornPieces; }
 }

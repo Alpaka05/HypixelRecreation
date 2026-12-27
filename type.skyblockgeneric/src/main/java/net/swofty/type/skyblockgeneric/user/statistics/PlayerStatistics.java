@@ -47,6 +47,8 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
+import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
+import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.levels.unlocks.SkyBlockLevelStatisticUnlock;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
@@ -54,6 +56,7 @@ import net.swofty.type.skyblockgeneric.mission.SkyBlockProgressMission;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skill.SkillCategory;
+import net.swofty.type.skyblockgeneric.slayer.gear.TarantulaGear;
 import net.swofty.type.skyblockgeneric.user.SkyBlockActionBar;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -211,7 +214,9 @@ public class PlayerStatistics {
                     pet.getAttributeHandler().getRarity()
             );
             int level = pet.getAttributeHandler().getPetData().getAsLevel(pet.getAttributeHandler().getRarity());
-            stats = ItemStatistics.add(baseStatistics, ItemStatistics.multiply(perLevelStatistics, level));
+            stats = ItemStatistics.multiply(
+                    ItemStatistics.add(baseStatistics, ItemStatistics.multiply(perLevelStatistics, level)),
+                    TarantulaGear.petStatMultiplier(player, pet.getAttributeHandler().getPotentialType()));
         }
         for (PetAbility ability : player.getPetData().getAbilities(pet)) {
             stats = ItemStatistics.add(stats, ability.getStatistics(player, pet, entity));
@@ -253,7 +258,17 @@ public class PlayerStatistics {
 
     public ItemStatistics allStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
         ItemStatistics base = allNonPetStatistics(causer, enemy);
-        return ItemStatistics.add(base, petStatistics(enemy));
+        return applyArmorConversions(ItemStatistics.add(base, petStatistics(enemy)));
+    }
+
+    private ItemStatistics applyArmorConversions(ItemStatistics total) {
+        for (ArmorSetRegistry registry : getWornArmorSets()) {
+            ArmorSetContext context = ArmorSetContext.of(registry, player);
+            for (ArmorSetEffect effect : registry.getEffects()) {
+                if (effect.isActive(context)) total = effect.convertStatistics(total);
+            }
+        }
+        return total;
     }
 
     public ItemStatistics allNonPetStatistics(SkyBlockPlayer causer, LivingEntity enemy) {

@@ -17,7 +17,7 @@ public final class TarantulaDoubleJumpEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Sneak in mid-air to double jump, consuming 40 Mana.");
+        return List.of("Jump in mid-air to double jump, consuming 40 Mana.");
     }
 
     @Override

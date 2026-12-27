@@ -12,6 +12,7 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.BuildersWandAbility;
+import net.swofty.type.skyblockgeneric.slayer.gear.SlayerAbilities;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -179,6 +180,7 @@ public class AbilityRegistry {
 //		));
 
         register(new BuildersWandAbility());
+        SlayerAbilities.all().forEach(AbilityRegistry::register);
     }
 
     public static void register(RegisteredAbility ability) {
