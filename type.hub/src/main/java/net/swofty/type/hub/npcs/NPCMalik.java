@@ -7,6 +7,7 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.gui.inventories.blacksmith.GUIDungeonBlacksmith;
 
 public class NPCMalik extends HypixelNPC {
 
@@ -41,7 +42,7 @@ public class NPCMalik extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        e.player().notImplemented();
+        e.player().openView(new GUIDungeonBlacksmith());
     }
 
 }

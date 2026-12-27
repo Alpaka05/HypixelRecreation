@@ -4,15 +4,24 @@ import lombok.Getter;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.List;
 
 @Getter
 public class UpgradesComponent extends SkyBlockItemComponent {
     private final List<UpgradeLevel> levels;
+    private final @Nullable Prestige prestige;
 
-    public UpgradesComponent(List<UpgradeLevel> levels) {
+    public UpgradesComponent(List<UpgradeLevel> levels, @Nullable Prestige prestige) {
         this.levels = levels;
+        this.prestige = prestige;
     }
+
+    public record Prestige(
+            ItemType item,
+            List<UpgradeRequirement> requirements
+    ) {}
 
     public record UpgradeLevel(
             int level,
@@ -25,7 +34,8 @@ public class UpgradesComponent extends SkyBlockItemComponent {
     ) {
         public enum RequirementType {
             ESSENCE,
-            ITEM
+            ITEM,
+            COINS
         }
 
         public record EssenceRequirement(
