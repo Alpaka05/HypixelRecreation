@@ -474,6 +474,8 @@ public enum ItemType {
 
   BLAST_O_LANTERN(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
+  BLAZE_ASHES(Material.PAPER, Rarity.UNCOMMON),
+
   BLAZE_BOOTS(Material.LEATHER_BOOTS, Rarity.EPIC),
 
   BLAZE_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.EPIC),
@@ -2988,6 +2990,8 @@ public enum ItemType {
 
   MAGMA_BUCKET(Material.LAVA_BUCKET, Rarity.LEGENDARY),
 
+  MAGMA_CHUNK(Material.PAPER, Rarity.UNCOMMON),
+
   MAGMA_CORE(Material.MAGMA_CREAM, Rarity.RARE),
 
   MAGMA_CREAM(Material.MAGMA_CREAM, Rarity.COMMON),
@@ -4835,6 +4839,8 @@ public enum ItemType {
   SOWLEDGE_GARDEN_CHIP(Material.PLAYER_HEAD, Rarity.RARE),
 
   SPACE_HELMET(Material.PLAYER_HEAD, Rarity.SPECIAL),
+
+  SPECTRE_DUST(Material.PAPER, Rarity.UNCOMMON),
 
   SPEEDSTER_BOOTS(Material.LEATHER_BOOTS, Rarity.UNCOMMON),
 
