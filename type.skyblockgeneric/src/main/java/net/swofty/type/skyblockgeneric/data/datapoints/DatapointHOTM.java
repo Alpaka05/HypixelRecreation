@@ -22,6 +22,8 @@ public class DatapointHOTM extends SkyBlockDatapoint<DatapointHOTM.PlayerHOTMDat
 			json.put("glacitePowder", value.glacitePowder);
 			json.put("tokens", value.tokens);
 			json.put("tokensSpent", value.tokensSpent);
+			json.put("abilityReadyAt", value.abilityReadyAt);
+			json.put("lastDailyPowder", value.lastDailyPowder);
 			JSONArray treeStates = new JSONArray();
 			SkillTreeState[] states = value.treeStates == null ? PlayerHOTMData.createTreeStates() : value.treeStates;
 			for (SkillTreeState treeState : states) {
@@ -55,6 +57,8 @@ public class DatapointHOTM extends SkyBlockDatapoint<DatapointHOTM.PlayerHOTMDat
 				data.glacitePowder = obj.optLong("glacitePowder", 0L);
 				data.tokens = obj.optInt("tokens", 0);
 				data.tokensSpent = obj.optInt("tokensSpent", 0);
+				data.abilityReadyAt = obj.optLong("abilityReadyAt", 0L);
+				data.lastDailyPowder = obj.optLong("lastDailyPowder", 0L);
 				JSONArray treeStates = obj.optJSONArray("treeStates");
 				if (treeStates != null) {
 					for (int i = 0; i < Math.min(data.treeStates.length, treeStates.length()); i++) {
@@ -92,6 +96,8 @@ public class DatapointHOTM extends SkyBlockDatapoint<DatapointHOTM.PlayerHOTMDat
 			cloned.glacitePowder = value.glacitePowder;
 			cloned.tokens = value.tokens;
 			cloned.tokensSpent = value.tokensSpent;
+			cloned.abilityReadyAt = value.abilityReadyAt;
+			cloned.lastDailyPowder = value.lastDailyPowder;
 			SkillTreeState[] sourceStates = value.treeStates == null ? PlayerHOTMData.createTreeStates() : value.treeStates;
 			cloned.treeStates = new SkillTreeState[sourceStates.length];
 			for (int i = 0; i < sourceStates.length; i++) {
@@ -125,6 +131,8 @@ public class DatapointHOTM extends SkyBlockDatapoint<DatapointHOTM.PlayerHOTMDat
 		private long glacitePowder;
 		private int tokens;
 		private int tokensSpent;
+		private long abilityReadyAt;
+		private long lastDailyPowder;
 		private SkillTreeState[] treeStates = createTreeStates();
 
 		public PlayerHOTMData(long experience, long mithrilPowder, long gemstonePowder, int tokens, int tokensSpent) {
@@ -241,16 +249,6 @@ public class DatapointHOTM extends SkyBlockDatapoint<DatapointHOTM.PlayerHOTMDat
 
 		public void addGemstonePowder(long amount) {
 			gemstonePowder += amount;
-		}
-
-		public int getAvailableTokens() {
-			return Math.max(0, tokens - tokensSpent);
-		}
-
-		public boolean spendToken() {
-			if (getAvailableTokens() <= 0) return false;
-			tokensSpent++;
-			return true;
 		}
 
 		public int getProgressPercent() {

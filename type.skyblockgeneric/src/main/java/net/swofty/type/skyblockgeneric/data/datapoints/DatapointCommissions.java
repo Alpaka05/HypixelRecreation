@@ -6,11 +6,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.swofty.commons.protocol.Serializer;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -152,7 +152,7 @@ public class DatapointCommissions extends SkyBlockDatapoint<DatapointCommissions
         }
 
         public boolean checkAndResetDaily() {
-            long todayStart = LocalDate.now(ZoneOffset.UTC).atStartOfDay(ZoneOffset.UTC).toEpochSecond() * 1000;
+            long todayStart = LocalDate.now(HotmService.HYPIXEL_TIME_ZONE).atStartOfDay(HotmService.HYPIXEL_TIME_ZONE).toEpochSecond() * 1000;
             if (lastDailyReset < todayStart) {
                 dailyCompletedCount = 0;
                 lastDailyReset = System.currentTimeMillis();

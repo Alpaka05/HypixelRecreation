@@ -54,6 +54,8 @@ import net.swofty.type.skyblockgeneric.mission.SkyBlockProgressMission;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skill.SkillCategory;
+import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
+import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
 import net.swofty.type.skyblockgeneric.user.SkyBlockActionBar;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -266,8 +268,19 @@ public class PlayerStatistics {
         base = ItemStatistics.add(base, getTemporaryStatistics());
         base = ItemStatistics.add(base, accessoryStatistics);
         base = ItemStatistics.add(base, AttributeEffectService.statistics(player));
+        base = ItemStatistics.add(base, HotmPerks.statistics(player));
+        base = ItemStatistics.add(base, pickaxeAbilityStatistics());
         base = ItemStatistics.add(base, ItemStatistic.getOfAllBaseValues());
         return base;
+    }
+
+    private ItemStatistics pickaxeAbilityStatistics() {
+        if (HotmAbilityService.isActive(player, HotmAbilityService.GEMSTONE_INFUSION)) {
+            SkyBlockItem tool = getMainHandItem();
+            return HotmAbilityService.isPickaxe(tool)
+                    ? getGemstoneStatistics(tool, ItemStatistics.empty()) : ItemStatistics.empty();
+        }
+        return HotmAbilityService.statistics(player);
     }
 
     public List<StatisticSource> statisticSources() {
@@ -316,6 +329,10 @@ public class PlayerStatistics {
         addProgressionModifiers(modifiers);
         addModifier(modifiers, "Attributes", AttributeEffectService.statistics(player),
                 StatisticSourceType.ATTRIBUTE, StatisticModifierType.ATTRIBUTE, null, Material.PRISMARINE_SHARD, null);
+        addModifier(modifiers, "Heart of the Mountain", HotmPerks.statistics(player),
+                StatisticSourceType.HEART_OF_THE_MOUNTAIN, StatisticModifierType.PROGRESSION, null, Material.EMERALD, null);
+        addModifier(modifiers, "Pickaxe Ability", pickaxeAbilityStatistics(),
+                StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.BUFF, null, Material.EMERALD_BLOCK, null);
         addTemporaryModifiers(modifiers);
 
         for (SkyBlockItem pet : player.getPetData().getActivePets()) {

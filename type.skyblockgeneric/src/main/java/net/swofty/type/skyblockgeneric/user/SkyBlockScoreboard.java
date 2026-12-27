@@ -4,6 +4,7 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.Player;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.commons.ServerType;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.auctions.DarkAuctionPhase;
 import net.swofty.commons.skyblock.item.ItemType;
@@ -14,6 +15,7 @@ import net.swofty.type.generic.data.datapoints.DatapointDouble;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.scoreboard.HypixelScoreboard;
 import net.swofty.type.generic.utility.BlockUtility;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.darkauction.DarkAuctionHandler;
@@ -115,6 +117,13 @@ public class SkyBlockScoreboard {
                         bitsLine.line(Text.key("scoreboard.skyblock.bits_line",
                             StringUtility.commaify(bits)));
                     }
+                }
+
+                boolean showPowder = HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_DWARVEN_MINES;
+                TextBody.Section powder = body.section("powder").when(() -> showPowder);
+                if (showPowder) {
+                    powder.line("<2>᠅ <f>Mithril: <2>{}",
+                        StringUtility.commaify(HotmService.data(player).getMithrilPowder()));
                 }
 
                 boolean darkAuction = !electionRoom

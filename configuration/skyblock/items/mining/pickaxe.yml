@@ -16,3 +16,51 @@ items:
         value: 10.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/promising_pickaxe
+  - id: FRACTURED_MITHRIL_PICKAXE
+    material: stone_pickaxe
+    name: "Fractured Mithril Pickaxe"
+    rarity: UNCOMMON
+    default_statistics:
+      damage: 30.0
+      mining_speed: 225.0
+      mining_fortune: 2.0
+      breaking_power: 5.0
+    components:
+      - id: PICKAXE
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 500.0
+  - id: BANDAGED_MITHRIL_PICKAXE
+    material: iron_pickaxe
+    name: "Bandaged Mithril Pickaxe"
+    rarity: UNCOMMON
+    default_statistics:
+      damage: 30.0
+      mining_speed: 250.0
+      mining_fortune: 4.0
+      breaking_power: 5.0
+    components:
+      - id: PICKAXE
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 500.0
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 2
+  - id: RUSTY_TITANIUM_PICKAXE
+    material: wooden_pickaxe
+    name: "Rusty Titanium Pickaxe"
+    rarity: UNCOMMON
+    lore:
+      - "\xA77Grants \xA76+25 Mining Fortune \xA77when"
+      - "\xA77mining \xA7fTitanium Ore\xA77."
+    default_statistics:
+      damage: 55.0
+      mining_speed: 100.0
+      breaking_power: 5.0
+    components:
+      - id: PICKAXE
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 2500.0

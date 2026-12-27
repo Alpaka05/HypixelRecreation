@@ -32,6 +32,9 @@ import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import net.swofty.type.skyblockgeneric.text.LoreText;
+import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
+import net.swofty.type.skyblockgeneric.skilltree.TreeNodeDefinition;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -88,6 +91,7 @@ public class ItemLore {
 		fillCustomLore(lore);
 		fillConfigLore(lore);
 		fillAbilities(lore);
+		fillPickaxeAbility(lore);
 		fillBlazeDagger(lore);
 		fillFullSetBonus(lore);
 		fillRecipes(lore);
@@ -367,6 +371,19 @@ public class ItemLore {
 
 		TextBody.Section section = lore.section(LoreText.Sections.ABILITIES).child("blaze_dagger").separated();
 		lines.forEach(section::line);
+	}
+
+	private static void fillPickaxeAbility(LoreText lore) {
+		SkyBlockPlayer viewer = lore.viewer();
+		if (viewer == null || !HotmAbilityService.isPickaxe(lore.item())) return;
+		TreeNodeDefinition ability = HotmAbilityService.selectedAbility(viewer);
+		if (ability == null) return;
+
+		TextBody.Section section = lore.section(LoreText.Sections.ABILITIES).child("pickaxe_ability").separated();
+		int core = HotmService.level(viewer, HotmService.node("core_of_the_mountain"));
+		ability.renderLore(1, HotmService.data(viewer).getTier(), core).stream()
+				.dropWhile(String::isEmpty)
+				.forEach(line -> section.line(Text.of(line)));
 	}
 
 	private static void fillAbilities(LoreText lore) {

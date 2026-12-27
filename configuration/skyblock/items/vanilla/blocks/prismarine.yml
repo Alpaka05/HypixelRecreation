@@ -10,7 +10,10 @@ items:
             drops:
               - item: MITHRIL
                 chance: 1
-                amount: 1
+                amount: 2
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 45.0
       - id: SELLABLE
         value: 5.0
   - id: DARK_PRISMARINE
@@ -24,7 +27,10 @@ items:
             drops:
               - item: MITHRIL
                 chance: 1
-                amount: 1
+                amount: 2
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 45.0
   - id: PRISMARINE_BRICKS
     material: PRISMARINE_BRICKS
     rarity: COMMON
@@ -36,4 +42,7 @@ items:
             drops:
               - item: MITHRIL
                 chance: 1
-                amount: 1
+                amount: 2
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 45.0

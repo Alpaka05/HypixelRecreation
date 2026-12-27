@@ -1,11 +1,9 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.region;
 
 import net.minestom.server.event.player.PlayerBlockBreakEvent;
-import net.minestom.server.instance.SharedInstance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.minestom.server.tag.Tag;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.EventNodes;
@@ -23,7 +21,9 @@ import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
+import net.swofty.type.skyblockgeneric.region.mining.RegionMining;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
+import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -56,7 +56,6 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
 
         Block block = event.getBlock();
         Material material = Material.fromKey(block.name());
-        boolean shouldItemDrop = false;
 
         // Leaves on public foraging islands are authored parts of their tree. Handle them before
         // region mineability validation so players can remove them and the tree can restore them.
@@ -75,11 +74,13 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
                 return;
             }
             event.getInstance().setBlock(event.getBlockPosition(), Block.AIR);
-            shouldItemDrop = true;
+            RegionMining.awardDrops(player, item, player.getStatistics().allStatistics(), region, block, event.getBlockPosition());
         }
 
         // Handle region-specific block breaks
         else if (region != null) {
+            // Someone else may have finished this block first.
+            if (!event.getInstance().getBlock(event.getBlockPosition()).key().equals(block.key())) return;
             RegionType type = region.getType();
             SkyBlockRegenConfiguration mining = type.getMiningHandler();
 
@@ -102,7 +103,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
                 }
 
                 // Check breaking power requirement
-                int playerBreakingPower = heldItem.getAttributeHandler().getBreakingPower();
+                int playerBreakingPower = HotmAbilityService.breakingPower(player, heldItem);
                 if (playerBreakingPower < handler.getMiningPowerRequirement()) {
                     event.setCancelled(true);
                     return;
@@ -123,59 +124,13 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
 
             // Queue block for mining if in valid region
             if (mining != null && material != null) {
-                mining.addToQueue(player, event.getBlockPosition().asPos(), (SharedInstance) player.getInstance());
-                shouldItemDrop = true;
+                RegionMining.mine(player, heldItem, event.getBlockPosition());
             }
         }
         // Cancel if not in a region at all
         else {
             event.setCancelled(true);
             return;
-        }
-
-        // Handle item drops for valid breaks
-        if (material != null && shouldItemDrop) {
-            SkyBlockItem brokenBlockItem = new SkyBlockItem(material);
-
-            // Determine which item(s) should be dropped using CustomDropComponent
-            List<SkyBlockItem> customDrops = CustomDropComponent.simulateDrop(
-                    brokenBlockItem,
-                    player,
-                    new SkyBlockItem(player.getItemInMainHand()),
-                    region,
-                    HypixelConst.getTypeLoader().getType(),
-                    HypixelConst.isIslandServer()
-            );
-
-            // Call custom break event
-            boolean playerPlaced = block.hasTag(Tag.Boolean("player_placed")) && block.getTag(Tag.Boolean("player_placed"));
-
-            HypixelEventHandler.callCustomEvent(new CustomBlockBreakEvent(
-                    player, material, event.getBlockPosition(), customDrops, playerPlaced
-            ));
-
-            // Process each drop with fortune multiplier
-            for (SkyBlockItem dropItem : customDrops) {
-                // Calculate drop amount with fortune multiplier
-                int dropAmount = dropItem.getAmount(); // Base amount from CustomDropComponent
-
-                try {
-                    MineableBlock mineableBlock = MineableBlock.get(block);
-                    if (mineableBlock != null) {
-                        double baseFortune = player.getStatistics().allStatistics().getOverall(mineableBlock.getBlockType().baseSkillFortune());
-                        double specificFortune = player.getStatistics().allStatistics().getOverall(mineableBlock.getBlockType().specificBlockFortune());
-                        double fortune = baseFortune + specificFortune;
-                        double dropMultiplier = (1 + (fortune * 0.01));
-                        dropAmount = (int) Math.ceil(dropAmount * dropMultiplier);
-                    }
-                } catch (NullPointerException e) {
-                    // Keep base amount if fortune calculation fails
-                }
-
-                // Update the drop item amount
-                dropItem.setAmount(dropAmount);
-                player.giveLoot(dropItem, dropAmount, event.getBlockPosition().asPos());
-            }
         }
     }
 

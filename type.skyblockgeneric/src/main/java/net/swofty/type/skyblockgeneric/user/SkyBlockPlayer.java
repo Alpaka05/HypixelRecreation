@@ -64,7 +64,11 @@ import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.noteblock.SkyBlockSongsHandler;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
+import net.swofty.type.skyblockgeneric.region.mining.MiningFormulas;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
+import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
+import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.skill.skills.RunecraftingSkill;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
@@ -867,7 +871,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
         }
 
         // Check breaking power requirement
-        if (handler.getMiningPowerRequirement() > item.getAttributeHandler().getBreakingPower()) {
+        if (handler.getMiningPowerRequirement() > HotmAbilityService.breakingPower(this, item)) {
             return -1;
         }
 
@@ -879,7 +883,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
         if (handler.getStrength() > 0) {
             // Use handler's speed statistic
             double speed = this.getStatistics().allStatistics().getOverall(handler.getSpeedStatistic());
-            double time = Math.round(handler.getStrength() * 30) / (Math.max(speed, 1));
+            speed += HotmPerks.blockMiningSpeed(HotmService.activeTree(this), block);
+            double time = MiningFormulas.breakTicks(handler.getStrength(), speed, !block.isOre() && !block.isDwarvenMetal());
             ValueUpdateEvent event = new MiningValueUpdateEvent(this, time, item);
             SkyBlockValueEvent.callValueUpdateEvent(event);
             time = (double) event.getValue();

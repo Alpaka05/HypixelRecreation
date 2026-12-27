@@ -23,4 +23,5 @@ dependencies {
     }
     implementation(libs.tinylog.api)
     implementation(libs.tinylog.impl)
+    testImplementation(libs.minestom)
 }

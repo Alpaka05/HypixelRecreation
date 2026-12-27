@@ -70,6 +70,10 @@ public final class SkillTreeDefinition {
         return nodesByPosition.get(position(x, y));
     }
 
+    public List<TreeTierDefinition> tiers() {
+        return tiers;
+    }
+
     public TreeTierDefinition tier(int tier) {
         return tiers.stream().filter(definition -> definition.tier() == tier).findFirst().orElse(null);
     }

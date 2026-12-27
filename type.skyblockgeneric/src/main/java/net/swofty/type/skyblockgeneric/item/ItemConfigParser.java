@@ -191,7 +191,7 @@ public class ItemConfigParser {
 							case SKILL -> requirement.getString("skill", "");
 							case DUNGEON_SKILL, DUNGEON_TIER -> requirement.getString("dungeon", "CATACOMBS");
 							case SLAYER -> requirement.getString("slayer", "");
-							case PENDING -> "";
+							case HEART_OF_THE_MOUNTAIN, PENDING -> "";
 						};
 						int level = type == ItemRequirementsComponent.Type.DUNGEON_TIER
 								? requirement.getInt("tier", 0)

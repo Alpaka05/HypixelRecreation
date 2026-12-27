@@ -17,6 +17,9 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCommissions;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
+import net.swofty.type.skyblockgeneric.skilltree.TreePowder;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -36,13 +39,8 @@ public class GUICommisions extends HypixelInventoryGUI {
 		DatapointCommissions.PlayerCommissionData commissionData = Commissions.getCommissionData(player);
 		commissionData.checkAndResetDaily();
 
-		if (Commissions.needsGeneration(player)) {
-			Commissions.generateCommissions(player);
-			commissionData = Commissions.getCommissionData(player); // refresh
-		}
-
-		int slotCount = commissionData.getCommissionSlots();
-		int[] slots = Commissions.getGuiSlots(slotCount);
+		Commissions.fillSlots(player);
+		int[] slots = Commissions.getGuiSlots(Commissions.getCommissionSlots(player));
 
 		List<DatapointCommissions.ActiveCommission> activeCommissions = commissionData.getActiveCommissions();
 
@@ -76,13 +74,15 @@ public class GUICommisions extends HypixelInventoryGUI {
 						CommissionReward reward = CommissionReward.calculate(hotmTier, isHotmMaxed, isDailyBonus);
 
 						if (reward.hotmXp() > 0) {
-							hotmData.addExperience(reward.hotmXp());
-							dataHandler.get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).setValue(hotmData);
+							HotmService.addExperience(player, reward.hotmXp());
 						}
 
 						if (reward.mithrilPowder() > 0) {
-							hotmData.addMithrilPowder(reward.mithrilPowder());
-							dataHandler.get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).setValue(hotmData);
+							HotmService.addPowder(player, TreePowder.MITHRIL, reward.mithrilPowder(), false);
+						}
+						if (commissionData.getDailyCompletedCount() == 0
+								&& HotmPerks.has(HotmService.activeTree(player), "daily_grind")) {
+							HotmService.addPowder(player, TreePowder.MITHRIL, 500D * hotmTier, false);
 						}
 
 						if (reward.miningXp() > 0) {
@@ -92,7 +92,6 @@ public class GUICommisions extends HypixelInventoryGUI {
 						activeCommission.setClaimed(true);
 						commissionData.completeCommission();
 						Commissions.saveCommissionData(player, commissionData);
-						Commissions.replaceCommissionAt(player, index);
 						new GUICommisions().open(player);
 					}
 				}

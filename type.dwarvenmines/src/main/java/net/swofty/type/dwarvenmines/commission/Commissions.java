@@ -3,6 +3,9 @@ package net.swofty.type.dwarvenmines.commission;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCommissions;
 import net.swofty.type.skyblockgeneric.region.RegionType;
+import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -104,7 +107,7 @@ public class Commissions {
 					false
 			),
 
-			new Commission("Golden Goblin Slayer", CommissionCategory.SITUATIONAL,
+			new Commission("Elusive Goblin Slayer", CommissionCategory.SITUATIONAL,
 					new Objective(ObjectiveType.SLAY, Objective.BlockTarget.GOLDEN_GOBLIN, 1, LocationSelector.any(), EventType.NONE),
 					false
 			),
@@ -150,7 +153,7 @@ public class Commissions {
 
 	public static int getCommissionSlots(SkyBlockPlayer player) {
 		DatapointCommissions.PlayerCommissionData data = getCommissionData(player);
-		return data.getCommissionSlots();
+		return data.getCommissionSlots() + HotmPerks.bonusCommissionSlots(HotmService.activeTree(player));
 	}
 
 	public static DatapointCommissions.PlayerCommissionData getCommissionData(SkyBlockPlayer player) {
@@ -163,38 +166,65 @@ public class Commissions {
 		dataHandler.get(SkyBlockDataHandler.Data.COMMISSIONS, DatapointCommissions.class).setValue(data);
 	}
 
-	public static void generateCommissions(SkyBlockPlayer player) {
+	/**
+	 * Fills every slot and swaps out commissions that cannot be completed on this server.
+	 */
+	public static void fillSlots(SkyBlockPlayer player) {
 		DatapointCommissions.PlayerCommissionData data = getCommissionData(player);
+		List<DatapointCommissions.ActiveCommission> active = data.getActiveCommissions();
+		boolean changed = false;
 
-		data.getActiveCommissions().clear();
-		int slots = data.getCommissionSlots();
-		List<String> usedNames = new ArrayList<>();
-
-		for (int i = 0; i < slots; i++) {
-			Commission commission;
-
-			if (i % 2 == 0) {
-				commission = selectRandomCommission(CONSISTENT, usedNames);
-			} else {
-				commission = selectRandomCommission(SITUATIONAL, usedNames);
-				if (commission == null) {
-					commission = selectRandomCommission(CONSISTENT, usedNames);
-				}
-			}
-
-			if (commission != null) {
-				usedNames.add(commission.name);
-				data.getActiveCommissions().add(new DatapointCommissions.ActiveCommission(commission.name));
+		for (int i = active.size() - 1; i >= 0; i--) {
+			DatapointCommissions.ActiveCommission current = active.get(i);
+			Commission commission = getCommissionByName(current.getCommissionName());
+			if (current.isClaimed() || !current.isCompleted() && (commission == null || !isAvailable(commission))) {
+				active.remove(i);
+				changed = true;
 			}
 		}
+		while (active.size() < getCommissionSlots(player)) {
+			Commission commission = nextCommission(active);
+			if (commission == null) break;
+			active.add(new DatapointCommissions.ActiveCommission(commission.name));
+			changed = true;
+		}
+		if (changed) saveCommissionData(player, data);
+	}
 
-		saveCommissionData(player, data);
+	/**
+	 * There is always at least one commission of each group.
+	 */
+	private static Commission nextCommission(List<DatapointCommissions.ActiveCommission> active) {
+		List<String> usedNames = active.stream().map(DatapointCommissions.ActiveCommission::getCommissionName).toList();
+		boolean hasConsistent = CONSISTENT.stream().anyMatch(commission -> usedNames.contains(commission.name));
+		boolean hasSituational = SITUATIONAL.stream().anyMatch(commission -> usedNames.contains(commission.name));
+		List<Commission> preferred = !hasConsistent ? CONSISTENT
+				: !hasSituational || ThreadLocalRandom.current().nextBoolean() ? SITUATIONAL : CONSISTENT;
+		Commission commission = selectRandomCommission(preferred, usedNames);
+		return commission != null ? commission
+				: selectRandomCommission(preferred == CONSISTENT ? SITUATIONAL : CONSISTENT, usedNames);
+	}
+
+	static boolean isAvailable(Commission commission) {
+		Objective objective = commission.objective;
+		if (objective.event == EventType.RAFFLE) return false;
+		if (!objective.location.getRegion().map(Commissions::isOnMap).orElse(true)) return false;
+		return switch (objective.target) {
+			case GOBLIN -> isOnMap(RegionType.GOBLIN_BURROWS);
+			case GLACITE_WALKER -> isOnMap(RegionType.GREAT_ICE_WALL);
+			case TREASURE_HOARDER, STAR_SENTRY -> false;
+			case NONE, GOLDEN_GOBLIN, MITHRIL, TITANIUM -> true;
+		};
+	}
+
+	private static boolean isOnMap(RegionType type) {
+		return SkyBlockRegion.getRandomRegionOfType(type) != null;
 	}
 
 	private static Commission selectRandomCommission(List<Commission> pool, List<String> usedNames) {
 		List<Commission> available = new ArrayList<>();
 		for (Commission commission : pool) {
-			if (!usedNames.contains(commission.name)) {
+			if (!usedNames.contains(commission.name) && isAvailable(commission)) {
 				available.add(commission);
 			}
 		}
@@ -219,23 +249,6 @@ public class Commissions {
 		return null;
 	}
 
-	public static boolean needsGeneration(SkyBlockPlayer player) {
-		DatapointCommissions.PlayerCommissionData data = getCommissionData(player);
-		if (data.getActiveCommissions().isEmpty()) {
-			return true;
-		}
-
-		boolean allCompleted = true;
-		for (DatapointCommissions.ActiveCommission ac : data.getActiveCommissions()) {
-			if (!ac.isCompleted()) {
-				allCompleted = false;
-				break;
-			}
-		}
-
-		return allCompleted;
-	}
-
 	public static int[] getGuiSlots(int slotCount) {
 		return switch (slotCount) {
 			case 2 -> new int[]{12, 14};
@@ -244,36 +257,4 @@ public class Commissions {
 			default -> new int[]{};
 		};
 	}
-
-	@Deprecated
-	public static int getCommissionLevel(SkyBlockPlayer player) {
-		return getCommissionSlots(player);
-	}
-
-	public static void replaceCommissionAt(SkyBlockPlayer player, int slotIndex) {
-		DatapointCommissions.PlayerCommissionData data = getCommissionData(player);
-		if (slotIndex < 0 || slotIndex >= data.getActiveCommissions().size()) return;
-
-		List<String> usedNames = new ArrayList<>();
-		for (DatapointCommissions.ActiveCommission ac : data.getActiveCommissions()) {
-			if (ac != null && ac.getCommissionName() != null) usedNames.add(ac.getCommissionName());
-		}
-
-		Commission newComm;
-		if (slotIndex % 2 == 0) {
-			newComm = selectRandomCommission(CONSISTENT, usedNames);
-		} else {
-			newComm = selectRandomCommission(SITUATIONAL, usedNames);
-			if (newComm == null) newComm = selectRandomCommission(CONSISTENT, usedNames);
-		}
-
-		if (newComm == null) {
-			data.getActiveCommissions().remove(slotIndex);
-		} else {
-			data.getActiveCommissions().set(slotIndex, new DatapointCommissions.ActiveCommission(newComm.name));
-		}
-
-		saveCommissionData(player, data);
-	}
-
 }

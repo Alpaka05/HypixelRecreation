@@ -11,10 +11,15 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerDamageSkyBlockBlockEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class BreakingTask {
-    private int counter = 0;
+    private static final double COMPLETE = 1 - 1e-9;
+
+    private double progress = 0;
+    private final PrecisionTarget precisionTarget;
     private final SkyBlockPlayer player;
     private final PositionedBlock block;
     private final double breakTime;
@@ -32,11 +37,16 @@ public class BreakingTask {
             // Player can't mine this block - keep running to stall progress
             sendBlockBreak(0);
             this.breakTime = -1;
+            this.precisionTarget = null;
             this.nextSchedule = TaskSchedule.tick(1);
             return;
         }
 
-        this.breakTime = miningTime;
+        this.breakTime = Math.max(1, miningTime);
+        MineableBlock mineable = MineableBlock.get(block.block());
+        boolean precise = mineable != null && (mineable.isOre() || mineable.isDwarvenMetal())
+                && HotmPerks.has(HotmService.activeTree(player), "precision_mining");
+        this.precisionTarget = precise ? new PrecisionTarget(player, block.pos()) : null;
         this.nextSchedule = TaskSchedule.tick(1);
     }
 
@@ -52,11 +62,11 @@ public class BreakingTask {
             return TaskSchedule.tick(1);
         }
 
-        int dmg = (int) ((counter / (float) breakTime) * 10);
-        sendBlockBreak(dmg);
-        counter += 1;
+        sendBlockBreak((int) (progress * 10));
+        boolean aimed = precisionTarget != null && precisionTarget.update(player);
+        progress += (aimed ? PrecisionTarget.SPEED_MULTIPLIER : 1) / breakTime;
 
-        if (counter >= breakTime) {
+        if (progress >= COMPLETE) {
             MinecraftServer.getGlobalEventHandler().call(new PlayerBlockBreakEvent(
                     player,
                 player.getInstance(),
@@ -65,7 +75,7 @@ public class BreakingTask {
                 block.pos().asBlockVec(),
                     BlockFace.BOTTOM));
 
-            this.counter = 0;
+            this.progress = 0;
             // Handle if the player continues to break the block without a release tick
             MinecraftServer.getSchedulerManager().scheduleNextTick(() -> {
                 // Minecraft won't send a cancel digging packet if the player is still holding the block,
