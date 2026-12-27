@@ -102,6 +102,13 @@ public class SkyBlockPlayer extends HypixelPlayer {
     private SkyBlockIsland skyBlockIsland;
     @Setter
     private SkyBlockGardenHandle skyBlockGarden;
+    /**
+     * Set while the player is inside a challenge arena outside the island's regions, where the
+     * SkyBlock Menu is replaced and straying is allowed.
+     */
+    @Getter
+    @Setter
+    private boolean inChallenge = false;
     private static final Tag<Integer> fallHeight = Tag.Integer("fallHeight");
 
     private static final Pattern SACK_PATTERN = Pattern.compile("^(?:(SMALL|MEDIUM|LARGE|ENCHANTED)_)?(.+?)_SACK$");

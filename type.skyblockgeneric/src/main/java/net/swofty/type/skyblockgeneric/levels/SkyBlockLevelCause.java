@@ -4,6 +4,7 @@ import lombok.NonNull;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
+import net.swofty.type.skyblockgeneric.crimson.ReputationTier;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
@@ -73,6 +74,11 @@ public class SkyBlockLevelCause {
         // Register all Mission rewards
         for (String missionID : MissionData.getAllMissionIDs()) {
             CAUSES.put("mission-" + missionID, new MissionLevelCause(missionID));
+        }
+
+        // Register all Crimson Isle reputation tiers
+        for (ReputationTier tier : ReputationTier.values()) {
+            CAUSES.put("crimson-reputation-" + tier.name(), new CrimsonReputationLevelCause(tier));
         }
 
         // Register all Museum rewards

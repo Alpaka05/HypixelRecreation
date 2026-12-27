@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.fishing.catches;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
@@ -92,6 +93,7 @@ public sealed interface CatchPayload {
             ctx.player().getSkyblockDataHandler()
                     .get(SkyBlockDataHandler.Data.TROPHY_FISH, DatapointTrophyFish.class)
                     .setValue(data);
+            CrimsonIsleService.onTrophyFishCaught(ctx.player(), definitionId);
 
             ctx.player().sendMessage("<b><l>TROPHY FISH! </l><7>You reeled in a <color:{0}>{1} <a>{2}<7>!",
                     tier.colour(), tier.displayName(), definitionId);

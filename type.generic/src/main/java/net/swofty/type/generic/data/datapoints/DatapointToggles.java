@@ -136,6 +136,9 @@ public class DatapointToggles extends Datapoint<DatapointToggles.Toggles> {
             HAS_COMPLETED_TYZZO(false),
             HAS_COMPLETED_LONE_ADVENTURER(false),
             HAS_RECEIVED_DRAGON_SHORTBOW(false),
+            HAS_SPOKEN_TO_MAGE_EMISSARY(false),
+            HAS_SPOKEN_TO_BARBARIAN_EMISSARY(false),
+            HAS_SPOKEN_TO_MASTER_TAO(false),
             ;
 
             private final boolean defaultValue;

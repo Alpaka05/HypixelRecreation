@@ -32,6 +32,7 @@ public class ActionPlayerChangeHypixelMenuDisplay implements HypixelEventClass {
     }
 
     public static void runCheck(SkyBlockPlayer player) {
+        if (player.isInChallenge()) return;
         SkyBlockItem switchedTo = new SkyBlockItem(player.getItemInMainHand());
         if (switchedTo.isNA() || switchedTo.toConfigurableItem() == null) {
             setMainMenu(player);
@@ -99,6 +100,7 @@ public class ActionPlayerChangeHypixelMenuDisplay implements HypixelEventClass {
     }
 
     public static void setMainMenu(SkyBlockPlayer player) {
+        if (player.isInChallenge()) return;
         for (int index = 0; index < player.getInventory().getSize(); index++) {
             SkyBlockItem item = new SkyBlockItem(player.getInventory().getItemStack(index));
             if (item.hasComponent(ArrowComponent.class)) {

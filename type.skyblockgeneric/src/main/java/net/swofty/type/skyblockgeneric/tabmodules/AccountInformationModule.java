@@ -8,8 +8,11 @@ import net.swofty.type.generic.data.datapoints.DatapointString;
 import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.generic.tab.TablistSkinRegistry;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
+import net.swofty.type.skyblockgeneric.crimson.FactionQuest;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointBankData;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkillCategory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -100,8 +103,29 @@ public class AccountInformationModule extends TablistModule {
                             entries.add(entry("§f " + selected.display + ": §f" + stats.getOverall(statistic)));
                     }
             }
+            case REPUTATION -> {
+                DatapointCrimsonIsle.CrimsonIsleData crimson = CrimsonIsleService.getData(player);
+                if (crimson.getFaction() == null) return;
+                entries.add(entry("§e§l" + crimson.getFaction().getDisplayName() + " Reputation:"));
+                entries.add(entry("§f " + StringUtility.commaify(crimson.getReputation(crimson.getFaction()))));
+            }
+            case FACTION_QUESTS -> {
+                List<FactionQuest> quests = CrimsonIsleService.refreshDaily(player);
+                if (quests.isEmpty()) return;
+                entries.add(entry("§e§lFaction Quests:"));
+                for (FactionQuest quest : quests) entries.add(entry(factionQuestLine(quest)));
+            }
             default -> { /* No fabricated values for systems without a server-side provider. */ }
         }
+    }
+
+    private String factionQuestLine(FactionQuest quest) {
+        String name = switch (quest.getCategory()) {
+            case DOJO -> quest.getTargetName() + " Rank " + quest.getRank().name();
+            case FISHING, FETCH, MINIBOSS -> quest.getTargetName() + " §8x" + quest.getAmount();
+            case RESCUE -> quest.getTargetName();
+        };
+        return (quest.isComplete() ? "§a ✔ §f" : "§c ✖ §f") + name;
     }
 
     private ItemStatistic statistic(TablistStat stat) {
