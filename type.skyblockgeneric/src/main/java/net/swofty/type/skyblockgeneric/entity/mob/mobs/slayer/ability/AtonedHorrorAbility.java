@@ -9,6 +9,7 @@ import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.entity.damage.EntityDamage;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
@@ -157,22 +158,25 @@ final class AtonedHorrorAbility extends ZombieSlayerAbility {
     }
 
     private void detonate(SlayerBossMob boss, GroundCircle circle) {
-        for (int bolt = 0; bolt < LIGHTNING_BOLTS; bolt++) {
-            double angle = ThreadLocalRandom.current().nextDouble(Math.TAU);
-            double distance = Math.sqrt(ThreadLocalRandom.current().nextDouble()) * THERMONUCLEAR_RADIUS;
-            lightning(boss.getPosition().add(new Vec(Math.cos(angle) * distance, 0, Math.sin(angle) * distance)),
-                boss.getInstance());
-        }
-        nearbyPlayers(boss, THERMONUCLEAR_RADIUS).forEach(player -> execute(boss, player));
-        for (Entity entity : boss.getInstance().getNearbyEntities(boss.getPosition(), THERMONUCLEAR_RADIUS)) {
-            if (entity instanceof SkyBlockMob mob && !(mob instanceof SlayerBossMob)) {
-                mob.damage(new EntityDamage(boss, mob.getHealth() + 1F));
-            }
-        }
+        // Killing the owner fails the quest, which removes the boss before this method is done.
+        Instance instance = boss.getInstance();
+        Pos center = boss.getPosition();
         circle.clear();
         circles.remove(circle);
         boss.setStatusLine(Text.literal(""));
         boss.setFrozen(false);
+
+        for (int bolt = 0; bolt < LIGHTNING_BOLTS; bolt++) {
+            double angle = ThreadLocalRandom.current().nextDouble(Math.TAU);
+            double distance = Math.sqrt(ThreadLocalRandom.current().nextDouble()) * THERMONUCLEAR_RADIUS;
+            lightning(center.add(new Vec(Math.cos(angle) * distance, 0, Math.sin(angle) * distance)), instance);
+        }
+        nearbyPlayers(boss, THERMONUCLEAR_RADIUS).forEach(player -> execute(boss, player));
+        for (Entity entity : instance.getNearbyEntities(center, THERMONUCLEAR_RADIUS)) {
+            if (entity instanceof SkyBlockMob mob && !(mob instanceof SlayerBossMob)) {
+                mob.damage(new EntityDamage(boss, mob.getHealth() + 1F));
+            }
+        }
     }
 
     static Pos flightPosition(Pos start, Pos end, double progress) {
