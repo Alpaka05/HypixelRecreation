@@ -9,9 +9,18 @@ import java.util.Map;
 public class PlayerAbilityHandler {
     private final SkyBlockPlayer player;
     private final Map<String, Long> abilityCooldowns = new HashMap<>();
+    private volatile long disabledUntil;
 
     public PlayerAbilityHandler(SkyBlockPlayer player) {
         this.player = player;
+    }
+
+    public void disableAbilities(long millis) {
+        disabledUntil = Math.max(disabledUntil, System.currentTimeMillis() + millis);
+    }
+
+    public boolean areAbilitiesDisabled() {
+        return System.currentTimeMillis() < disabledUntil;
     }
 
     public boolean canUseAbility(SkyBlockItem item, int coolDownDurationTicks) {

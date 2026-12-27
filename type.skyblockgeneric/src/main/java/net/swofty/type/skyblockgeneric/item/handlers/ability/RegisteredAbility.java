@@ -46,6 +46,7 @@ public class RegisteredAbility {
     }
 
     public boolean execute(SkyBlockPlayer player, SkyBlockItem item, Point targetedBlock, BlockFace blockFace) {
+        if (player.getAbilityHandler().areAbilitiesDisabled()) return false;
         if (!cost.canUse(player)) {
             cost.onFail(player);
             return false;

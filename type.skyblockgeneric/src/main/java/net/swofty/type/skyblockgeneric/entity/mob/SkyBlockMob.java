@@ -252,6 +252,11 @@ public abstract class SkyBlockMob extends EntityCreature {
         if (getLastDamageSource() == null
                 || !(getLastDamageSource().getAttacker() instanceof SkyBlockPlayer player)) return;
 
+        rewardKill(player);
+    }
+
+    /** Hands out everything a kill is worth. Mobs with their own reward rules override this. */
+    protected void rewardKill(SkyBlockPlayer player) {
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
         player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount());
