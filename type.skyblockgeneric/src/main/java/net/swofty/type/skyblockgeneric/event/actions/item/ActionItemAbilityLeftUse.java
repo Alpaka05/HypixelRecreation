@@ -43,14 +43,14 @@ public class ActionItemAbilityLeftUse implements HypixelEventClass {
                 }
 
                 PlayerAbilityHandler abilityHandler = player.getAbilityHandler();
-                if (!abilityHandler.canUseAbility(item, ability.getCooldownTicks())) {
+                if (!abilityHandler.canUseAbility(item, ability)) {
                     player.sendMessage("<c>This ability is on cooldown for {}s.",
-                            Math.round((float) abilityHandler.getRemainingCooldown(item, ability.getCooldownTicks()) / 1000));
+                            Math.round((float) abilityHandler.getRemainingCooldown(item, ability) / 1000));
                     return;
                 }
 
                 if(ability.execute(player, item)){
-                    abilityHandler.startAbilityCooldown(item);
+                    abilityHandler.startAbilityCooldown(item, ability);
                 }
             }
         }
