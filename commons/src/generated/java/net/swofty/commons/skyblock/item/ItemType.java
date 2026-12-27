@@ -2340,6 +2340,8 @@ public enum ItemType {
 
   GRANITE_WALL(Material.GRANITE_WALL, Rarity.COMMON),
 
+  GRAPPLING_HOOK(Material.FISHING_ROD, Rarity.UNCOMMON),
+
   GRASS_BLOCK(Material.GRASS_BLOCK, Rarity.COMMON),
 
   GRAVEL(Material.GRAVEL, Rarity.COMMON),
