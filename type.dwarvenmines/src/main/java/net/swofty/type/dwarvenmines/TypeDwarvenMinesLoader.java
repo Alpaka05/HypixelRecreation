@@ -11,6 +11,7 @@ import net.swofty.commons.ServerType;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.redis.RedisMessageHandler;
 import net.swofty.commons.text.Text;
+import net.swofty.type.dwarvenmines.event.MiningEventManager;
 import net.swofty.type.dwarvenmines.gui.GUIGemstoneGrinder;
 import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.HypixelConst;
@@ -44,6 +45,8 @@ public class TypeDwarvenMinesLoader implements SkyBlockTypeLoader {
 
     @Override
     public void afterInitialize(MinecraftServer server) {
+        MiningEventManager.start();
+
         Point gemstoneGrinderPos = new Pos(85.5, 199, -116.5);
 
         InteractionEntity gemstoneGrinder = new InteractionEntity(1.1f, 1.1f, (p, event) -> {

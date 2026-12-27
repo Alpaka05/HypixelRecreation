@@ -14,6 +14,7 @@ import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCommissions;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -177,7 +178,8 @@ public class GUICommissionMilestones extends HypixelInventoryGUI {
 		Commissions.saveCommissionData(player, data);
 
 		player.getSkills().increase(player, SkillCategories.MINING, (double) milestone.getMiningXpReward());
-		player.getExperienceHandler().addExperience(milestone.getSkyBlockXpReward());
+		player.getSkyBlockExperience().addExperience(
+				SkyBlockLevelCause.getCause("commission-milestone-" + milestone.getTier()));
 
 
 		player.sendMessage("<6><l> MILESTONE CLAIMED! <r><e>Tier {:roman}", milestone.getTier());

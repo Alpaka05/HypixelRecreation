@@ -25,21 +25,10 @@ public record CommissionReward(int hotmXp, int miningXp, int mithrilPowder, bool
 		}
 
 		miningXp = ThreadLocalRandom.current().nextInt(5_000, 10_001);
-		if (!isHotmMaxed) {
-			mithrilPowder = ThreadLocalRandom.current().nextInt(100, 201);
-		} else {
-			mithrilPowder = 500;
-		}
+		mithrilPowder = isHotmMaxed ? 1_000 : 500;
 
-		int dailyBonusHotmXp = 0;
-		int dailyBonusPowder = 0;
-		if (isDailyBonus) {
-			if (!isHotmMaxed) {
-				dailyBonusHotmXp = 900;
-			} else {
-				dailyBonusPowder = 2000;
-			}
-		}
+		int dailyBonusHotmXp = isDailyBonus && !isHotmMaxed ? 900 : 0;
+		int dailyBonusPowder = isDailyBonus && isHotmMaxed ? 1_600 : 0;
 
 		return new CommissionReward(
 				hotmXp + dailyBonusHotmXp,
@@ -69,14 +58,10 @@ public record CommissionReward(int hotmXp, int miningXp, int mithrilPowder, bool
 			}
 		}
 
-		if (!isHotmMaxed) {
-			if (isDailyBonus) {
-				lore.add(Text.of("<7>- <2>+100 Mithril Powder"));
-			} else {
-				lore.add(Text.of("<7>- <2>+100 Mithril Powder"));
-			}
+		if (isHotmMaxed && isDailyBonus) {
+			lore.add(Text.of("<7>- <2>+{:,} Mithril Powder <e>(Daily Bonus)", 2_600));
 		} else {
-			lore.add(Text.of("<7>- <2>+500 Mithril Powder"));
+			lore.add(Text.of("<7>- <2>+{:,} Mithril Powder", isHotmMaxed ? 1_000 : 500));
 		}
 
 		lore.add(Text.of("<7>- <3>+7.5k Mining XP"));

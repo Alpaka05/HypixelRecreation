@@ -43,7 +43,7 @@ public class EmissaryBraum extends HypixelNPC {
 	public void onClick(NPCInteractEvent event) {
 		HypixelPlayer player = event.player();
 		if (isInDialogue(player)) return;
-		if (player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_EMISSARY_BRAUM)) {
+		if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_EMISSARY_BRAUM)) {
 			setDialogue(player, "first-interaction").thenRun(() -> {
 				player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_EMISSARY_BRAUM, true);
 			});

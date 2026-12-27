@@ -1,55 +1,83 @@
 package net.swofty.type.dwarvenmines.events;
 
-import net.minestom.server.event.player.PlayerBlockBreakEvent;
-import net.minestom.server.item.Material;
 import net.swofty.type.dwarvenmines.commission.Commission;
 import net.swofty.type.dwarvenmines.commission.Commissions;
+import net.swofty.type.dwarvenmines.commission.EventType;
 import net.swofty.type.dwarvenmines.commission.Objective;
 import net.swofty.type.dwarvenmines.commission.ObjectiveType;
+import net.swofty.type.dwarvenmines.event.GoblinRaid;
+import net.swofty.type.dwarvenmines.event.MiningEvent;
+import net.swofty.type.dwarvenmines.event.MiningEventManager;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
-import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCommissions;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.impl.OwnedGoblin;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.MobGlaciteWalker;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.goblin.MobGoblin;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.goblin.MobGoblinRaider;
+import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
+import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.event.custom.PowderGainEvent;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
+import net.swofty.type.skyblockgeneric.skilltree.HotmService;
+import net.swofty.type.skyblockgeneric.skilltree.TreePowder;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-
-import java.util.Set;
 
 public class ActionPlayerCommissions implements HypixelEventClass {
 
-	private static final Set<Material> MITHRIL_BLOCKS = Set.of(Material.LIGHT_BLUE_WOOL, Material.GRAY_WOOL, Material.CYAN_TERRACOTTA, Material.PRISMARINE, Material.DARK_PRISMARINE, Material.PRISMARINE_BRICKS);
+	@PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
+	public void onBlockMined(CustomBlockBreakEvent event) {
+		MineableBlock block = MineableBlock.get(event.getMaterial().block());
+		if (block == null || !block.isDwarvenMetal()) return;
 
-	private static final Set<Material> TITANIUM_BLOCKS = Set.of(Material.POLISHED_DIORITE);
-
-	@PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
-	public void run(PlayerBlockBreakEvent event) {
-		if (!(event.getPlayer() instanceof SkyBlockPlayer player)) return;
-
-		Material brokenMaterial = event.getBlock().material();
-		if (brokenMaterial == null) return;
-
-		Objective.BlockTarget target = null;
-		if (MITHRIL_BLOCKS.contains(brokenMaterial)) {
-			target = Objective.BlockTarget.MITHRIL;
-		} else if (TITANIUM_BLOCKS.contains(brokenMaterial)) {
-			target = Objective.BlockTarget.TITANIUM;
-		}
-
-		if (target == null) return;
-
-		SkyBlockRegion region = player.getRegion();
-		RegionType regionType = region != null ? region.getType() : null;
-
-		updateCommissionProgress(player, ObjectiveType.MINE, target, 1, regionType);
+		SkyBlockRegion region = SkyBlockRegion.getRegionOfPosition(event.getPoint());
+		Objective.BlockTarget target = block == MineableBlock.TITANIUM
+				? Objective.BlockTarget.TITANIUM : Objective.BlockTarget.MITHRIL;
+		updateCommissionProgress(event.getPlayer(), ObjectiveType.MINE, target, 1, region == null ? null : region.getType());
 	}
 
-	public static void updateCommissionProgress(SkyBlockPlayer player, ObjectiveType type, Objective.BlockTarget target, int amount, RegionType regionType) {
-		SkyBlockDataHandler dataHandler = player.getSkyblockDataHandler();
-		DatapointCommissions.PlayerCommissionData commissionData = dataHandler.get(SkyBlockDataHandler.Data.COMMISSIONS, DatapointCommissions.class).getValue();
+	@PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
+	public void onMobKilled(PlayerKilledSkyBlockMobEvent event) {
+		SkyBlockPlayer player = event.getPlayer();
+		SkyBlockMob mob = event.getKilledMob();
+		SkyBlockRegion region = player.getRegion();
+		RegionType regionType = region == null ? null : region.getType();
 
+		switch (mob) {
+			case OwnedGoblin goblin -> {
+				HotmService.addPowder(player, TreePowder.MITHRIL, goblin.isDiamond() ? 1000 : 500, false);
+				if (goblin.isDiamond()) HotmService.addPowder(player, TreePowder.GEMSTONE, 1000, false);
+				updateCommissionProgress(player, ObjectiveType.SLAY, Objective.BlockTarget.GOLDEN_GOBLIN, 1, regionType);
+			}
+			case MobGoblin goblin -> {
+				if (goblin instanceof MobGoblinRaider && MiningEventManager.isActive(MiningEvent.GOBLIN_RAID)) {
+					GoblinRaid.onKill(player);
+					updateCommissionProgress(player, ObjectiveType.PARTICIPATE, Objective.BlockTarget.NONE, 1, regionType);
+				}
+				updateCommissionProgress(player, ObjectiveType.SLAY, Objective.BlockTarget.GOBLIN, 1, regionType);
+			}
+			case MobGlaciteWalker _ ->
+					updateCommissionProgress(player, ObjectiveType.SLAY, Objective.BlockTarget.GLACITE_WALKER, 1, regionType);
+			default -> {
+			}
+		}
+	}
+
+	@PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
+	public void onPowderGained(PowderGainEvent event) {
+		if (event.powder() != TreePowder.MITHRIL) return;
+		updateCommissionProgress(event.player(), ObjectiveType.COLLECT, Objective.BlockTarget.MITHRIL,
+				(int) event.amount(), null);
+	}
+
+	public static void updateCommissionProgress(SkyBlockPlayer player, ObjectiveType type, Objective.BlockTarget target,
+												int amount, RegionType regionType) {
+		DatapointCommissions.PlayerCommissionData commissionData = Commissions.getCommissionData(player);
 		boolean anyUpdated = false;
 
 		for (DatapointCommissions.ActiveCommission activeCommission : commissionData.getActiveCommissions()) {
@@ -57,14 +85,9 @@ public class ActionPlayerCommissions implements HypixelEventClass {
 
 			Commission commission = Commissions.getCommissionByName(activeCommission.getCommissionName());
 			if (commission == null) continue;
-
-			// Check if this commission matches the action
-			if (commission.objective.type != type) continue;
-			if (commission.objective.target != target) continue;
-
-			if (!commission.objective.location.isAny() && regionType != null) {
-				if (!commission.objective.location.allows(regionType)) continue;
-			}
+			if (commission.objective.type != type || commission.objective.target != target) continue;
+			if (!commission.objective.location.allows(regionType)) continue;
+			if (!isEventActive(commission.objective.event)) continue;
 
 			int newProgress = activeCommission.getProgress() + amount;
 			activeCommission.setProgress(newProgress);
@@ -72,7 +95,8 @@ public class ActionPlayerCommissions implements HypixelEventClass {
 
 			if (newProgress >= commission.objective.amount) {
 				activeCommission.setCompleted(true);
-				onCommissionComplete(player, commission);
+				player.sendMessage("<a><l>{} </l><e>Commission Complete! Visit the King to claim your rewards!",
+						commission.name.toUpperCase());
 			}
 		}
 
@@ -81,7 +105,12 @@ public class ActionPlayerCommissions implements HypixelEventClass {
 		}
 	}
 
-	private static void onCommissionComplete(SkyBlockPlayer player, Commission commission) {
-		player.sendMessage("<a><l>{} </l><e>Commission Complete! Visit the King to claim your rewards!", commission.name);
+	private static boolean isEventActive(EventType event) {
+		return switch (event) {
+			case NONE -> true;
+			case GOBLIN_RAID -> MiningEventManager.isActive(MiningEvent.GOBLIN_RAID);
+			case DOUBLE_POWDER -> MiningEventManager.isActive(MiningEvent.DOUBLE_POWDER);
+			case RAFFLE -> false;
+		};
 	}
 }
