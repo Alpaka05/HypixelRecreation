@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * A slayer mini-boss that turns up while grinding a high-tier quest (Flare Demon on Inferno III+,
- * Kindleheart and Burningsoul Demon on IV). Its kill counts toward the quest; it leaves after 60 s
+ * Kindleheart and Burningsoul Demon on IV, the Revenants and Atoned on Revenant Horror III to V). Its kill counts toward the quest; it leaves after 60 s
  * without being hit. Mods spot them by the name ({@code Flare Demon} ...).
  */
 public final class SlayerMiniBossMob extends SkyBlockMob {
@@ -60,7 +60,7 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     @Override
     public Text buildNameTag() {
-        return Text.of("<8>[<7>Lv{}<8>] <4>♨ " + live().colourTag + "<l>{}</l> <a>{}<f>/<a>{}<c>❤",
+        return Text.of("<8>[<7>Lv{}<8>] <4>" + live().symbol + " " + live().colourTag + "<l>{}</l> <a>{}<f>/<a>{}<c>❤",
             live().level, live().displayName, SlayerFormat.health(getHealth()), SlayerFormat.health(live().health));
     }
 
@@ -80,7 +80,7 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     @Override public String getDisplayName() { return live().displayName; }
     @Override public Integer getLevel() { return live().level; }
-    @Override public List<MobType> getMobTypes() { return List.of(MobType.INFERNAL); }
+    @Override public List<MobType> getMobTypes() { return List.of(live().mobType); }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500L; }
     @Override public OtherLoot getOtherLoot() { return new OtherLoot(live().combatXp, 0, 0); }
@@ -98,11 +98,11 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
 
     @Override
     public @Nullable SkyBlockLootTable getLootTable() {
-        int ashes = live().derelictAshe;
-        return new SkyBlockLootTable(Key.key("skyblock", "slayer_miniboss/" + getClass().getSimpleName().toLowerCase())) {
+        Kind current = live();
+        return new SkyBlockLootTable(Key.key("skyblock", "slayer_miniboss/" + current.name().toLowerCase())) {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
-                return List.of(new LootRecord(ItemType.DERELICT_ASHE, ashes, 100, BestiaryDropRarity.COMMON));
+                return List.of(new LootRecord(current.drop, current.dropAmount, 100, BestiaryDropRarity.COMMON));
             }
 
             @Override
@@ -120,7 +120,12 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
     public enum Kind {
         FLARE_DEMON("Flare Demon", "<c>", EntityType.BLAZE, 381, 8_750_000, 3_000, 2_857, 1),
         KINDLEHEART_DEMON("Kindleheart Demon", "<c>", EntityType.BLAZE, 456, 17_500_000, 6_000, 3_420, 2),
-        BURNINGSOUL_DEMON("Burningsoul Demon", "<4>", EntityType.BLAZE, 522, 35_000_000, 9_000, 3_915, 5);
+        BURNINGSOUL_DEMON("Burningsoul Demon", "<4>", EntityType.BLAZE, 522, 35_000_000, 9_000, 3_915, 5),
+        REVENANT_SYCOPHANT("Revenant Sycophant", 114, 50_000, 400, 513, 1),
+        REVENANT_CHAMPION("Revenant Champion", 179, 250_000, 800, 1_074, 2),
+        DEFORMED_REVENANT("Deformed Revenant", 217, 500_000, 1_200, 1_302, 5),
+        ATONED_CHAMPION("Atoned Champion", 271, 1_000_000, 2_400, 2_032, 2),
+        ATONED_REVENANT("Atoned Revenant", 329, 2_500_000, 3_600, 2_467, 5);
 
         final String displayName;
         final String colourTag;
@@ -129,10 +134,25 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
         final double health;
         final double damage;
         final int combatXp;
-        final int derelictAshe;
+        final MobType mobType;
+        final String symbol;
+        final ItemType drop;
+        final int dropAmount;
 
         Kind(String displayName, String colourTag, EntityType entityType, int level, double health,
-             double damage, int combatXp, int derelictAshe) {
+             double damage, int combatXp, int dropAmount) {
+            this(displayName, colourTag, entityType, MobType.INFERNAL, "♨", level, health, damage, combatXp,
+                ItemType.DERELICT_ASHE, dropAmount);
+        }
+
+        /** A Zombie slayer mini-boss. */
+        Kind(String displayName, int level, double health, double damage, int combatXp, int revenantFlesh) {
+            this(displayName, "<c>", EntityType.ZOMBIE, MobType.UNDEAD, MobType.UNDEAD.getNameTagSymbol(), level, health,
+                damage, combatXp, ItemType.REVENANT_FLESH, revenantFlesh);
+        }
+
+        Kind(String displayName, String colourTag, EntityType entityType, MobType mobType, String symbol, int level,
+             double health, double damage, int combatXp, ItemType drop, int dropAmount) {
             this.displayName = displayName;
             this.colourTag = colourTag;
             this.entityType = entityType;
@@ -140,7 +160,10 @@ public final class SlayerMiniBossMob extends SkyBlockMob {
             this.health = health;
             this.damage = damage;
             this.combatXp = combatXp;
-            this.derelictAshe = derelictAshe;
+            this.mobType = mobType;
+            this.symbol = symbol;
+            this.drop = drop;
+            this.dropAmount = dropAmount;
         }
 
         public String displayName() {

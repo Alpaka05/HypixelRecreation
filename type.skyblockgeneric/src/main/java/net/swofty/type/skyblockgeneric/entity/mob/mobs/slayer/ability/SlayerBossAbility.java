@@ -15,6 +15,15 @@ public interface SlayerBossAbility {
 
     void onDeath(SlayerBossMob boss);
 
+    /** Whether the boss takes no damage from an arrow that would have dealt {@code amount}. */
+    default boolean absorbArrow(SlayerBossMob boss, float amount) {
+        return false;
+    }
+
+    default double damageMultiplier() {
+        return 1D;
+    }
+
     static SlayerBossAbility none() {
         return NoopSlayerBossAbility.INSTANCE;
     }

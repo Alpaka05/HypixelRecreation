@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
@@ -50,6 +51,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         boolean critical = hit.getValue();
 
         float damageAmount = (float) damage;
+        if (collidedWith instanceof SlayerBossMob boss && boss.getAbility().absorbArrow(boss, damageAmount)) return;
         if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical)) return;
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY);

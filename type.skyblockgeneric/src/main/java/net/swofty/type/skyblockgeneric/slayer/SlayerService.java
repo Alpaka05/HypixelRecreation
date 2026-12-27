@@ -51,6 +51,7 @@ public final class SlayerService {
     /** Recently finished quests, by owner, for the sidebar's "Boss slain!" line. */
     private static final Map<UUID, SlainQuest> RECENTLY_SLAIN = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> SEEN_SINCE = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> LAST_MINI_BOSS = new ConcurrentHashMap<>();
 
     private static boolean started;
 
@@ -156,7 +157,7 @@ public final class SlayerService {
                 progressedQuest = progressedQuest.markBossSpawned(boss.getUuid());
             }
         } else if (!(mob instanceof SlayerMiniBossMob)) {
-            maybeSpawnMiniBoss(player, quest, mob.getPosition());
+            maybeSpawnMiniBoss(player, progressedQuest, tierDefinition, mob.getPosition());
         }
 
         data.setActiveQuest(progressedQuest);
@@ -167,13 +168,18 @@ public final class SlayerService {
      * Inferno III+ grinding now and then brings a mini-boss: Flare Demon from III, Kindleheart and
      * Burningsoul Demon on IV. Hypixel's odds are not published; these are rough.
      */
-    private static void maybeSpawnMiniBoss(SkyBlockPlayer player, SlayerQuest quest, Pos at) {
-        if (quest.type() != SlayerType.INFERNO_DEMONLORD || player.getInstance() == null) {
+    private static void maybeSpawnMiniBoss(SkyBlockPlayer player, SlayerQuest quest, SlayerTierDefinition tier, Pos at) {
+        if (player.getInstance() == null) {
             return;
         }
         double roll = Math.random();
         SlayerMiniBossMob.Kind kind = null;
-        if (quest.tier().number() >= 4 && roll < 0.015) {
+        if (quest.type() == SlayerType.REVENANT_HORROR) {
+            kind = ZombieMiniBosses.roll(quest.tier(), quest.combatXp() / (double) tier.requiredCombatXp(),
+                System.currentTimeMillis() - LAST_MINI_BOSS.getOrDefault(player.getUuid(), 0L), roll, Math.random());
+        } else if (quest.type() != SlayerType.INFERNO_DEMONLORD) {
+            return;
+        } else if (quest.tier().number() >= 4 && roll < 0.015) {
             kind = SlayerMiniBossMob.Kind.BURNINGSOUL_DEMON;
         } else if (quest.tier().number() >= 4 && roll < 0.045) {
             kind = SlayerMiniBossMob.Kind.KINDLEHEART_DEMON;
@@ -183,6 +189,7 @@ public final class SlayerService {
         if (kind == null) {
             return;
         }
+        LAST_MINI_BOSS.put(player.getUuid(), System.currentTimeMillis());
         SlayerMiniBossMob miniBoss = SlayerMiniBossMob.create(player.getUuid(), kind);
         miniBoss.setInstance(player.getInstance(), at);
         player.sendMessage("<c><l>SLAYER MINI-BOSS </l><c>{} <c>has spawned!", kind.displayName());
@@ -206,6 +213,17 @@ public final class SlayerService {
         despawnBoss(player.getUuid());
         RECENTLY_SLAIN.remove(player.getUuid());
         SEEN_SINCE.remove(player.getUuid());
+        LAST_MINI_BOSS.remove(player.getUuid());
+    }
+
+    /** The boss went somewhere it may not be, e.g. a Revenant Horror into the Village: it despawns and the quest fails. */
+    public static void handleBossLost(UUID owner) {
+        SkyBlockPlayer player = loadedPlayer(owner);
+        if (player != null) {
+            failQuest(player, "Your Slayer boss despawned!");
+        } else {
+            despawnBoss(owner);
+        }
     }
 
     public static @Nullable SlayerBossMob activeBoss(UUID owner) {

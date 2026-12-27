@@ -9,6 +9,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
+import net.swofty.type.skyblockgeneric.slayer.SlayerTier;
 import net.swofty.type.skyblockgeneric.slayer.SlayerTierDefinition;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 
@@ -26,7 +27,16 @@ public record SlayerBossProfile(
     }
 
     public String displayName() {
-        return type.displayName() + " " + tier.tier().numeral();
+        return isAtonedHorror() ? bossName() : bossName() + " " + tier.tier().numeral();
+    }
+
+    /** The name without a tier; tier V of the Zombie slayer goes by its own name and shows no numeral. */
+    public String bossName() {
+        return isAtonedHorror() ? "Atoned Horror" : type.displayName();
+    }
+
+    public boolean isAtonedHorror() {
+        return type == SlayerType.REVENANT_HORROR && tier.tier() == SlayerTier.V;
     }
 
     public ItemStatistics asBaseStatistics() {

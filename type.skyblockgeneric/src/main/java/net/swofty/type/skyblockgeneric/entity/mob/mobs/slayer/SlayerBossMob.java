@@ -37,7 +37,7 @@ public final class SlayerBossMob extends SkyBlockMob {
         this.ownerUuid = ownerUuid;
         this.ownerName = ownerName;
         this.profile = profile;
-        this.ability = SlayerBossAbilityFactory.create(profile.type());
+        this.ability = SlayerBossAbilityFactory.create(profile);
     }
 
     public static SlayerBossMob create(UUID ownerUuid, String ownerName, SlayerBossProfile profile) {
@@ -63,6 +63,13 @@ public final class SlayerBossMob extends SkyBlockMob {
     @Override
     public Text buildNameTag() {
         SlayerBossProfile live = live();
+        if (live.isAtonedHorror()) {
+            return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} <a>{}<f>/<a>{}<c>❤",
+                live.tier().bossLevel(),
+                live.bossName(),
+                SlayerFormat.health(getHealth()),
+                SlayerFormat.health(live.tier().bossHealth()));
+        }
         return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} " + live.tier().tier().colourTag() + "{} <a>{}<f>/<a>{}<c>❤",
             live.tier().bossLevel(),
             live.type().displayName(),
@@ -80,7 +87,7 @@ public final class SlayerBossMob extends SkyBlockMob {
     protected List<Text> getExtraNameTagLines() {
         Text timer = Text.of("<c>{}", SlayerFormat.timer(live().tier().timeLimitSeconds() * 1000L));
         Text owner = Text.of("<8>{}'s <c><l>SLAYER BOSS", getOwnerName());
-        if (live().type() == net.swofty.type.skyblockgeneric.slayer.SlayerType.INFERNO_DEMONLORD) {
+        if (live().type() == net.swofty.type.skyblockgeneric.slayer.SlayerType.INFERNO_DEMONLORD || live().isAtonedHorror()) {
             return List.of(timer, owner, Text.literal(""));
         }
         return List.of(timer, owner);
@@ -88,6 +95,11 @@ public final class SlayerBossMob extends SkyBlockMob {
 
     /** The Hellion Shield / IMMUNE line of an Inferno Demonlord. */
     public void setShieldLine(Text text) {
+        setExtraNameTagLine(2, text);
+    }
+
+    /** The line above the owner line, e.g. the Atoned Horror's {@code Boom!}. */
+    public void setStatusLine(Text text) {
         setExtraNameTagLine(2, text);
     }
 
@@ -158,7 +170,18 @@ public final class SlayerBossMob extends SkyBlockMob {
 
     @Override
     public List<GoalSelector> getGoalSelectors() {
-        return SlayerBossBehaviour.goals(this);
+        // Hypixel lists the Zombie slayer bosses' damage per second, so they hit once a second.
+        return live().type() == net.swofty.type.skyblockgeneric.slayer.SlayerType.REVENANT_HORROR
+            ? SlayerBossBehaviour.goals(this, 20)
+            : SlayerBossBehaviour.goals(this);
+    }
+
+    @Override
+    public ItemStatistics getStatistics() {
+        ItemStatistics statistics = super.getStatistics();
+        double multiplier = ability.damageMultiplier();
+        return multiplier == 1D ? statistics : ItemStatistics.add(statistics, ItemStatistics.builder()
+            .withMultiplicative(net.swofty.commons.skyblock.statistics.ItemStatistic.DAMAGE, multiplier).build());
     }
 
     @Override
