@@ -356,6 +356,17 @@ public abstract class SkyBlockMob extends EntityCreature {
         extraNameTags.forEach(NameTagStand::remove);
     }
 
+    /** Shows or hides the mob together with its name tags. It keeps its entity ids. */
+    protected void setVisibleToPlayers(boolean visible) {
+        setAutoViewable(visible);
+        nameDisplayEntity.setAutoViewable(visible);
+        extraNameTags.forEach(stand -> stand.setAutoViewable(visible));
+    }
+
+    public boolean wasDamagedBy(UUID player) {
+        return damageContributions.containsKey(player);
+    }
+
     /** Removes the mob without a kill: no drops, no XP, no kill events. */
     public void despawnQuietly() {
         remove();

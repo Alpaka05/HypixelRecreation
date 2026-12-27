@@ -15,6 +15,7 @@ import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
+import net.swofty.type.skyblockgeneric.utility.HitType;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 import org.jetbrains.annotations.NotNull;
 
@@ -131,7 +132,7 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
                     return;
                 }
 
-                target.damage(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) damagePerSecond));
+                target.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) damagePerSecond)));
 
                 new DamageIndicator()
                         .damage((float) damagePerSecond)

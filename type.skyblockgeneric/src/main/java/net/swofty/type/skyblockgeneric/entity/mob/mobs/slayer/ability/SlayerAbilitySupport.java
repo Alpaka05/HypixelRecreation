@@ -12,6 +12,7 @@ import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.server.timer.Task;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMinionMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -76,6 +77,13 @@ abstract class SlayerAbilitySupport implements SlayerBossAbility {
         new DamageIndicator().damage((float) damage).pos(player.getPosition()).critical(false).display(player.getInstance());
         player.sendMessage("<c>{} dealt {} true damage!", source, Math.round(damage));
         player.playSound(Sound.sound(Key.key("entity.player.hurt"), Sound.Source.PLAYER, 0.8f, 0.8f), Sound.Emitter.self());
+    }
+
+    /** Damage past every defense, dealt silently and credited to {@code source}. */
+    static void trueDamage(SkyBlockMob source, SkyBlockPlayer player, double damage) {
+        if (damage > 0 && !player.isRemoved() && !player.isDead()) {
+            player.damage(new EntityDamage(source, (float) damage));
+        }
     }
 
     protected void damage(SlayerBossMob boss, SkyBlockPlayer player, double damage) {

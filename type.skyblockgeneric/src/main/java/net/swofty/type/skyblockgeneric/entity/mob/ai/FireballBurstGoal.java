@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob.ai;
 
+import java.util.function.BiConsumer;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.minestom.server.coordinate.Pos;
@@ -25,6 +26,7 @@ public class FireballBurstGoal extends GoalSelector {
     private final int ticksBetweenShots;
     private final int ticksBetweenBursts;
     private final double speed;
+    private final BiConsumer<SkyBlockPlayer, Vec> onHit;
 
     private Entity target;
     private int shotsLeft;
@@ -32,7 +34,16 @@ public class FireballBurstGoal extends GoalSelector {
 
     public FireballBurstGoal(@NotNull EntityCreature entityCreature, double range, int shotsPerBurst,
                              int ticksBetweenShots, int ticksBetweenBursts, double speed) {
+        this(entityCreature, range, shotsPerBurst, ticksBetweenShots, ticksBetweenBursts, speed,
+            (player, direction) -> entityCreature.attack(player, false));
+    }
+
+    /** @param onHit what a fireball does to the player it reaches, given its flight direction */
+    public FireballBurstGoal(@NotNull EntityCreature entityCreature, double range, int shotsPerBurst,
+                             int ticksBetweenShots, int ticksBetweenBursts, double speed,
+                             BiConsumer<SkyBlockPlayer, Vec> onHit) {
         super(entityCreature);
+        this.onHit = onHit;
         this.range = range;
         this.shotsPerBurst = shotsPerBurst;
         this.ticksBetweenShots = ticksBetweenShots;
@@ -104,7 +115,7 @@ public class FireballBurstGoal extends GoalSelector {
         Vec aim = target.getPosition().add(0, 1.0, 0).sub(from).asVec();
         // A little spread, like the vanilla blaze.
         aim = aim.normalize().add((Math.random() - 0.5) * 0.08, (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.08).normalize();
-        new MobFireball(entityCreature, aim.mul(speed)).setInstance(instance, from.add(aim.mul(0.8)));
+        new MobFireball(entityCreature, aim.mul(speed), onHit).setInstance(instance, from.add(aim.mul(0.8)));
         instance.playSound(Sound.sound(Key.key("entity.blaze.shoot"), Sound.Source.HOSTILE, 1f, 1f), from);
     }
 
@@ -113,12 +124,14 @@ public class FireballBurstGoal extends GoalSelector {
         private static final int MAX_AGE_TICKS = 80;
         private final EntityCreature shooter;
         private final Vec perTick;
+        private final BiConsumer<SkyBlockPlayer, Vec> onHit;
         private int age;
 
-        public MobFireball(EntityCreature shooter, Vec blocksPerTick) {
+        public MobFireball(EntityCreature shooter, Vec blocksPerTick, BiConsumer<SkyBlockPlayer, Vec> onHit) {
             super(EntityType.SMALL_FIREBALL);
             this.shooter = shooter;
             this.perTick = blocksPerTick;
+            this.onHit = onHit;
             setNoGravity(true);
         }
 
@@ -136,7 +149,7 @@ public class FireballBurstGoal extends GoalSelector {
             }
             for (Entity nearby : instance.getNearbyEntities(next, 1.2)) {
                 if (nearby instanceof SkyBlockPlayer player && !player.isDead()) {
-                    shooter.attack(player, false);
+                    onHit.accept(player, perTick);
                     remove();
                     return;
                 }

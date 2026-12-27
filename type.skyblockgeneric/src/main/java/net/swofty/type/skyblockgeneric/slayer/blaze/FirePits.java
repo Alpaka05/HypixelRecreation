@@ -1,140 +1,87 @@
 package net.swofty.type.skyblockgeneric.slayer.blaze;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.function.BiConsumer;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
-import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
-import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
-import net.minestom.server.timer.Task;
-import net.minestom.server.timer.TaskSchedule;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /**
- * The Inferno Demonlord's fire pits (DDR Apocalypse).
+ * One wave of the Inferno Demonlord's fire pits (DDR Apocalypse).
  *
- * <p>A small cross of orange terracotta appears in the floor near the player and turns to fire
- * 1.5 s later; standing in it burns. The floor really changes: AlpakaAddons' fire pit marker and
- * SkyHanni's warning work from exactly these block updates (a block turning into clay or
- * terracotta during the fight), and the column goes away when the block is turned back.
+ * <p>Up to five small crosses of orange terracotta appear in the floor near the player and turn to
+ * fire 1.5 s later; standing in one burns. The floor really changes: AlpakaAddons' fire pit marker
+ * and SkyHanni's warning work from exactly these block updates (a block turning into clay or
+ * terracotta during the fight), and the marker goes away when the block is turned back.
  */
-@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class FirePits {
     private static final Vec[] CROSS = {
         Vec.ZERO, new Vec(1, 0, 0), new Vec(-1, 0, 0), new Vec(0, 0, 1), new Vec(0, 0, -1)
     };
-    private static final int WARN_TICKS = 30;
-    private static final int BURN_TICKS = 80;
+    private static final int PITS = 5;
+    private static final double SPREAD = 5;
+    public static final int WARN_TICKS = 30;
+    public static final int BURN_TICKS = 80;
 
-    /** Blocks currently replaced by a pit, with what was there before. Restored on shutdown too. */
-    private static final Map<Key, Block> REPLACED = new LinkedHashMap<>();
+    private final ArenaBlocks arena;
+    private final List<Point> floor = new ArrayList<>();
+    private int age;
 
-    /**
-     * Opens one pit under or next to {@code around}.
-     *
-     * @param burn called once per second for every player standing in the burning pit
-     * @param track receives the pit's tasks so the boss can cancel them when it goes
-     */
-    public static void open(Instance instance, Pos around, BiConsumer<SkyBlockPlayer, Integer> burn, java.util.function.Consumer<Task> track) {
-        Pos centre = around.add((Math.random() - 0.5) * 6, 0, (Math.random() - 0.5) * 6);
-        List<Point> floor = new ArrayList<>();
-        for (Vec offset : CROSS) {
-            Point floorBlock = findFloor(instance, centre.add(offset));
-            if (floorBlock != null) {
-                floor.add(floorBlock);
-            }
-        }
-        if (floor.isEmpty()) {
-            return;
-        }
-
-        for (Point point : floor) {
-            Key key = new Key(instance, point.blockX(), point.blockY(), point.blockZ());
-            REPLACED.putIfAbsent(key, instance.getBlock(point));
-            instance.setBlock(point, Block.ORANGE_TERRACOTTA);
-        }
-        instance.playSound(Sound.sound(net.kyori.adventure.key.Key.key("block.fire.ambient"), Sound.Source.HOSTILE, 1f, 1f), centre);
-
-        track.accept(MinecraftServer.getSchedulerManager().buildTask(() -> {
-            for (Point point : floor) {
-                Point above = point.add(0, 1, 0);
-                if (instance.getBlock(above).air()) {
-                    instance.setBlock(above, Block.FIRE);
-                }
-            }
-            int[] ticks = {0};
-            Task[] burner = new Task[1];
-            burner[0] = MinecraftServer.getSchedulerManager().buildTask(() -> {
-                ticks[0] += 20;
-                for (var viewer : instance.getPlayers()) {
-                    if (viewer instanceof SkyBlockPlayer player && standsOn(player, floor)) {
-                        burn.accept(player, ticks[0]);
-                    }
-                }
-                if (ticks[0] >= BURN_TICKS) {
-                    close(instance, floor);
-                    burner[0].cancel();
-                }
-            }).repeat(TaskSchedule.tick(20)).schedule();
-            track.accept(burner[0]);
-        }).delay(TaskSchedule.tick(WARN_TICKS)).schedule());
+    private FirePits(ArenaBlocks arena) {
+        this.arena = arena;
     }
 
-    /** Puts every replaced block of this instance back (boss gone, quest over). */
-    public static void restoreAll(Instance instance) {
-        List<Point> points = new ArrayList<>();
-        REPLACED.keySet().stream().filter(key -> key.instance() == instance)
-            .forEach(key -> points.add(new Vec(key.x(), key.y(), key.z())));
-        close(instance, points);
-    }
-
-    private static void close(Instance instance, List<Point> floor) {
-        for (Point point : floor) {
-            Point above = point.add(0, 1, 0);
-            if (instance.getBlock(above).compare(Block.FIRE)) {
-                instance.setBlock(above, Block.AIR);
-            }
-            Block original = REPLACED.remove(new Key(instance, point.blockX(), point.blockY(), point.blockZ()));
-            if (original != null) {
-                instance.setBlock(point, original);
-            }
+    /** Opens a wave: one pit under {@code around}, the others close by. */
+    public static FirePits open(ArenaBlocks arena, Pos around) {
+        FirePits wave = new FirePits(arena);
+        wave.openPit(around);
+        for (int i = 1; i < PITS; i++) {
+            wave.openPit(around.add((Math.random() - 0.5) * 2 * SPREAD, 0, (Math.random() - 0.5) * 2 * SPREAD));
         }
+        arena.instance().playSound(Sound.sound(Key.key("block.fire.ambient"), Sound.Source.HOSTILE, 1f, 1f), around);
+        return wave;
     }
 
-    private static boolean standsOn(SkyBlockPlayer player, List<Point> floor) {
-        Pos position = player.getPosition();
+    /** Moves the wave on by a tick; false once it has burned out and the floor is back. */
+    public boolean tick() {
+        age++;
+        if (age == WARN_TICKS) {
+            floor.forEach(point -> arena.place(point.add(0, 1, 0), Block.FIRE));
+        }
+        if (age < WARN_TICKS + BURN_TICKS) {
+            return true;
+        }
         for (Point point : floor) {
-            if (position.blockX() == point.blockX() && position.blockZ() == point.blockZ()
-                && position.y() >= point.blockY() && position.y() <= point.blockY() + 2.5) {
-                return true;
-            }
+            arena.restore(point.add(0, 1, 0));
+            arena.restore(point);
         }
         return false;
     }
 
-    private static Point findFloor(Instance instance, Pos at) {
-        if (!instance.isChunkLoaded(at)) {
-            return null;
-        }
-        for (int dy = 1; dy >= -4; dy--) {
-            Point candidate = new Vec(at.blockX(), at.blockY() + dy - 1, at.blockZ());
-            Block block = instance.getBlock(candidate);
-            if (block.solid() && !block.compare(Block.ORANGE_TERRACOTTA)
-                && instance.getBlock(candidate.add(0, 1, 0)).air()) {
-                return candidate;
-            }
-        }
-        return null;
+    /** Whether this is a tick on which the fire hurts: once a second while it burns. */
+    public boolean burnsNow() {
+        return age >= WARN_TICKS && (age - WARN_TICKS) % 20 == 0;
     }
 
-    private record Key(Instance instance, int x, int y, int z) {
+    public boolean covers(Pos position) {
+        return floor.stream().anyMatch(point ->
+            position.blockX() == point.blockX() && position.blockZ() == point.blockZ()
+                && position.y() >= point.blockY() + 1 && position.y() < point.blockY() + 2);
+    }
+
+    public List<Point> floor() {
+        return List.copyOf(floor);
+    }
+
+    private void openPit(Pos centre) {
+        for (Vec offset : CROSS) {
+            Point block = arena.findFloor(centre.add(offset), 1);
+            if (block != null && arena.place(block, Block.ORANGE_TERRACOTTA)) {
+                floor.add(block);
+            }
+        }
     }
 }

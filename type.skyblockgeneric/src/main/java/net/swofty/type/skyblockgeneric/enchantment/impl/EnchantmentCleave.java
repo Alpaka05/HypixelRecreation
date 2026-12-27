@@ -13,6 +13,7 @@ import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
+import net.swofty.type.skyblockgeneric.utility.HitType;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 import org.jetbrains.annotations.NotNull;
 
@@ -101,7 +102,7 @@ public class EnchantmentCleave implements Ench, EnchFromTable, DamageEventEnchan
             if (entity.getEntityType() == EntityType.PLAYER) continue;
             if (entity.getEntityType() == EntityType.VILLAGER) continue;
 
-            nearbyEntity.damage(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) cleaveDamage));
+            nearbyEntity.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) cleaveDamage)));
 
             new DamageIndicator()
                     .damage((float) cleaveDamage)

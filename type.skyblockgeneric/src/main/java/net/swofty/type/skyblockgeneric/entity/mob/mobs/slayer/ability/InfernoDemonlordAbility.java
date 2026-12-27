@@ -1,53 +1,79 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
+import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.entity.Entity;
+import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.damage.Damage;
-import net.minestom.server.instance.Instance;
 import net.minestom.server.particle.Particle;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
-import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.InfernoDemonMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
-import net.swofty.type.skyblockgeneric.slayer.blaze.Attunement;
+import net.swofty.type.skyblockgeneric.slayer.blaze.ArenaBlocks;
 import net.swofty.type.skyblockgeneric.slayer.blaze.FirePillar;
 import net.swofty.type.skyblockgeneric.slayer.blaze.FirePits;
 import net.swofty.type.skyblockgeneric.slayer.blaze.HellionShield;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The Inferno Demonlord (Blaze slayer), after Hypixel's mechanics as of late 2026:
  * <ul>
- *   <li><b>Immolate</b>: true damage every second to everyone close by, rising as the boss loses health.</li>
+ *   <li><b>Immolate</b>: true damage every second to everyone fighting it, rising as the boss loses health.</li>
  *   <li><b>Hellion Shield</b> (II+): only a blaze dagger on the shield's attunement gets through;
  *       8 correct strikes move it on, Ashen → Spirit → Auric → Crystal.</li>
- *   <li><b>Demonsplit</b>: at 50 % (I/II) or at 2/3 and 1/3 (III/IV) the boss goes immune and
- *       Quazii and Typhoeus fight in its place, one of them immune at a time; when both are dead the
- *       boss comes back.</li>
- *   <li><b>Fire Pillars</b> (II from 50 %, III/IV from 2/3): every 20 s; 8 hits within 7 s or they explode.</li>
- *   <li><b>Fire pits</b>: around each split, and as DDR Apocalypse below 1/3 on III/IV.</li>
+ *   <li><b>Demonsplit</b>: at 50 % (I/II) or at 2/3 and 1/3 (III/IV) the boss leaves and {@link Demonsplit
+ *       Quazii and Typhoeus} fight in its place; when both are dead it comes back.</li>
+ *   <li><b>Fire Pillars</b> (II from 50 %, III/IV from 2/3): every 20 s the boss charges a fireball for
+ *       3.5 s and throws it; the pillar it leaves takes 8 hits within 7 s or explodes.</li>
+ *   <li><b>DDR Apocalypse</b> (III+): fire pits right before and after each split, and all the time below 1/3.</li>
  * </ul>
  */
 final class InfernoDemonlordAbility extends SlayerAbilitySupport {
     /** Immolate true damage per second at more than 2/3, 1/3 to 2/3, and less than 1/3 health. */
     private static final double[][] IMMOLATE = {{45, 65, 115}, {65, 130, 190}, {80, 160, 320}, {385, 575, 955}};
-    private static final double[] DEMON_HEALTH = {500_000, 1_750_000, 5_000_000, 10_000_000};
-    private static final double[] DEMON_DAMAGE = {2_500, 8_000, 12_000, 25_000};
-    private static final double IMMOLATE_RANGE = 12;
+    private static final double FIRE_PIT_DAMAGE_III = 950;
+    private static final double FIRE_PIT_DAMAGE_IV = 2_865;
+    private static final double AGGRO_RANGE = 12;
+    private static final double FIGHT_RANGE = 40;
 
-    private HellionShield shield;
-    private final List<Double> splitsAt = new ArrayList<>();
-    private final List<InfernoDemonMob> demons = new ArrayList<>();
+    static final int PILLAR_INTERVAL_TICKS = 400;
+    static final int PILLAR_CHARGE_TICKS = 70;
+    private static final int PILLAR_FLIGHT_TICKS = 10;
+    static final int REFORM_TICKS = 20;
+    /** A new wave of pits starts as the last one burns out, so there are never more than five. */
+    private static final int PIT_WAVE_TICKS = FirePits.WARN_TICKS + FirePits.BURN_TICKS;
+
+    private final Deque<Double> splitsAt = new ArrayDeque<>();
+    private final Set<UUID> attackers = ConcurrentHashMap.newKeySet();
+    private final List<FirePits> pits = new ArrayList<>();
     private final List<FirePillar> pillars = new ArrayList<>();
-    private boolean splitting;
-    private boolean pillarsStarted;
-    private boolean apocalypseStarted;
+    private int tier;
+    private ArenaBlocks arena;
+    private HellionShield shield;
+    private volatile boolean away;
+    private @Nullable Demonsplit split;
+    private int reformTicks;
+    private int ticks;
+    private int pillarTicks;
+    private int apocalypseTicks;
+    private @Nullable Entity fireball;
+    private Pos throwFrom;
+    private Point landing;
 
     @Override
     public void onSpawn(SlayerBossMob boss) {
-        int tier = tier(boss);
+        tier = boss.getProfile().tier().tier().number();
+        arena = new ArenaBlocks(boss.getInstance());
         if (tier >= 2) {
             shield = HellionShield.boss();
         }
@@ -58,204 +84,219 @@ final class InfernoDemonlordAbility extends SlayerAbilitySupport {
             splitsAt.add(0.5D);
         }
         refreshShieldLine(boss);
-
-        repeating(boss, 20, 20, () -> {
-            if (!splitting) {
-                double perSecond = IMMOLATE[tier - 1][stage(boss)];
-                nearbyPlayers(boss, IMMOLATE_RANGE).forEach(player -> burn(player, perSecond));
-                particles(boss, Particle.FLAME, 1.1f, 20);
-            }
-            checkPhases(boss, tier);
-        });
+        repeating(boss, 1, 1, () -> tick(boss));
     }
 
     @Override
     public float modifyIncomingDamage(SlayerBossMob boss, Damage damage, float amount) {
-        if (splitting) {
+        if (damage.getAttacker() instanceof SkyBlockPlayer player) {
+            attackers.add(player.getUuid());
+        }
+        // On the threshold the boss waits for the split to begin.
+        if (away || splitDue(boss)) {
             return 0F;
         }
-        float result = shield == null ? amount : shield.apply(damage, amount, () -> refreshShieldLine(boss));
+        float result = shield == null ? amount : shield.apply(boss, damage, amount, null);
         refreshShieldLine(boss);
         // Never skip past a split: a single huge hit stops at the threshold.
-        if (!splitsAt.isEmpty()) {
-            double floor = splitsAt.getFirst() * maxHealth(boss);
-            if (boss.getHealth() - result < floor) {
-                result = (float) Math.max(0, boss.getHealth() - floor);
-            }
-        }
-        return result;
+        return splitsAt.isEmpty() ? result : Math.min(result, boss.getHealth() - nextSplitHealth(boss));
     }
 
     @Override
     public void onDeath(SlayerBossMob boss) {
-        cleanUp(boss);
+        if (split != null) {
+            split.end();
+            split = null;
+        }
+        dropFireball();
+        pillars.forEach(FirePillar::remove);
+        pillars.clear();
+        pits.clear();
+        if (arena != null) {
+            arena.restoreAll();
+        }
     }
 
-    private void checkPhases(SlayerBossMob boss, int tier) {
+    @Nullable Demonsplit split() {
+        return split;
+    }
+
+    boolean charging() {
+        return fireball != null;
+    }
+
+    List<FirePillar> pillars() {
+        return pillars;
+    }
+
+    List<FirePits> pits() {
+        return pits;
+    }
+
+    private void tick(SlayerBossMob boss) {
+        ticks++;
+        tickPits(boss);
+        tickPillars(boss);
+        if (away) {
+            tickSplit(boss);
+            return;
+        }
         double ratio = healthRatio(boss);
-        if (!splitting && !splitsAt.isEmpty() && ratio <= splitsAt.getFirst() + 1e-6) {
+        if (splitDue(boss)) {
             splitsAt.removeFirst();
-            demonsplit(boss, tier);
+            beginSplit(boss);
+            return;
         }
-        double pillarStart = tier >= 3 ? 2D / 3D : 0.5D;
-        if (tier >= 2 && !pillarsStarted && ratio <= pillarStart + 1e-6) {
-            pillarsStarted = true;
-            repeating(boss, 100, 400, () -> raisePillar(boss));
+        if (ticks % 20 == 0) {
+            double damage = IMMOLATE[tier - 1][ratio > 2D / 3D ? 0 : ratio > 1D / 3D ? 1 : 2];
+            fighters(boss, AGGRO_RANGE).forEach(player -> burn(boss, player, damage));
+            particles(boss, Particle.FLAME, 1.1f, 20);
         }
-        if (tier >= 3 && !apocalypseStarted && !splitting && ratio <= 1D / 3D + 1e-6) {
-            apocalypseStarted = true;
-            repeating(boss, 20, 60, () -> {
-                SkyBlockPlayer owner = owner(boss);
-                if (owner != null && !splitting) {
-                    openPit(boss, owner.getPosition());
-                }
-            });
+        if (tier == 2 && ratio <= 0.5 || tier >= 3 && ratio <= 2D / 3D) {
+            prepareFireball(boss);
+        }
+        if (tier >= 3 && splitsAt.isEmpty() && apocalypseTicks++ % PIT_WAVE_TICKS == 0) {
+            openPits(boss);
         }
     }
 
-    private void demonsplit(SlayerBossMob boss, int tier) {
-        splitting = true;
-        boss.setFrozen(true);
-        boss.setInvisible(true);
+    private void beginSplit(SlayerBossMob boss) {
+        away = true;
+        dropFireball();
+        if (tier >= 3) {
+            openPits(boss);
+        }
+        boss.getInstance().playSound(Sound.sound(Key.key("entity.blaze.death"), Sound.Source.HOSTILE, 2f, 0.5f), boss.getPosition());
+        split = new Demonsplit(boss, tier, arena, () -> fighters(boss, FIGHT_RANGE));
+        boss.setHidden(true);
+    }
+
+    private void tickSplit(SlayerBossMob boss) {
+        if (split != null) {
+            if (split.tick()) {
+                return;
+            }
+            boss.teleport(split.lastDeath());
+            split.end();
+            split = null;
+            reformTicks = REFORM_TICKS;
+        }
+        if (--reformTicks > 0) {
+            return;
+        }
+        away = false;
+        boss.setHidden(false);
         refreshShieldLine(boss);
-        SkyBlockPlayer owner = owner(boss);
-        if (owner != null) {
-            openPit(boss, owner.getPosition());
+        // Below the last threshold DDR Apocalypse opens its own first wave.
+        if (tier >= 3 && !splitsAt.isEmpty()) {
+            openPits(boss);
         }
-        if (boss.getInstance() != null) {
-            boss.getInstance().playSound(Sound.sound(Key.key("entity.blaze.death"), Sound.Source.HOSTILE, 2f, 0.5f), boss.getPosition());
-        }
+    }
 
-        InfernoDemonMob quazii = spawnDemon(boss, InfernoDemonMob.Demon.QUAZII, tier, boss.getPosition().add(2, 0, 0));
-        InfernoDemonMob typhoeus = spawnDemon(boss, InfernoDemonMob.Demon.TYPHOEUS, tier, boss.getPosition().add(-2, 0, 0));
-        if (tier >= 2) {
-            quazii.setShield(new HellionShield(Attunement.SPIRIT, Attunement.CRYSTAL));
-            typhoeus.setShield(new HellionShield(Attunement.ASHEN, Attunement.AURIC));
-            // A switch hands the vulnerability to the other demon.
-            quazii.onShieldSwitch(demon -> passImmunity(demon, typhoeus));
-            typhoeus.onShieldSwitch(demon -> passImmunity(demon, quazii));
+    /** Every 20 s: a fireball grows above the boss's head for 3.5 s and is thrown. */
+    private void prepareFireball(SlayerBossMob boss) {
+        pillarTicks++;
+        int charge = pillarTicks - PILLAR_INTERVAL_TICKS;
+        if (charge < 0) {
+            return;
         }
-        typhoeus.setImmune(true);
-
-        // Typhoeus' Scorched Anger: half its damage as true damage to everyone close by, every second.
-        repeating(boss, 20, 20, () -> {
-            if (!typhoeus.isRemoved() && !typhoeus.isDead() && typhoeus.getInstance() != null) {
-                double perSecond = DEMON_DAMAGE[tier - 1] / 2D;
-                typhoeus.getInstance().getPlayers().stream()
-                    .filter(player -> player instanceof SkyBlockPlayer)
-                    .filter(player -> player.getPosition().distance(typhoeus.getPosition()) <= 6)
-                    .forEach(player -> burn((SkyBlockPlayer) player, perSecond));
+        Pos aboveHead = boss.getPosition().add(0, boss.getBoundingBox().height() + 1.2, 0);
+        if (charge == 0) {
+            fireball = new Entity(EntityType.FIREBALL);
+            fireball.setNoGravity(true);
+            fireball.setInstance(boss.getInstance(), aboveHead);
+            boss.getInstance().playSound(Sound.sound(Key.key("entity.ghast.warn"), Sound.Source.HOSTILE, 1.5f, 0.6f), aboveHead);
+        } else if (charge < PILLAR_CHARGE_TICKS) {
+            fireball.teleport(aboveHead);
+        } else if (charge == PILLAR_CHARGE_TICKS) {
+            throwFrom = aboveHead;
+            landing = FirePillar.findLanding(arena, boss.getPosition());
+            if (landing == null) {
+                dropFireball();
+                return;
             }
-        });
-
-        for (InfernoDemonMob demon : List.of(quazii, typhoeus)) {
-            demon.onDeath(dead -> {
-                demons.remove(dead);
-                InfernoDemonMob other = dead == quazii ? typhoeus : quazii;
-                if (!other.isDead() && !other.isRemoved()) {
-                    other.setImmune(false);
-                } else {
-                    reform(boss);
-                }
-            });
-        }
-    }
-
-    private void passImmunity(InfernoDemonMob from, InfernoDemonMob to) {
-        if (to.isDead() || to.isRemoved()) {
-            return;
-        }
-        from.setImmune(true);
-        to.setImmune(false);
-    }
-
-    private void reform(SlayerBossMob boss) {
-        delayed(boss, 20, () -> {
-            splitting = false;
-            boss.setInvisible(false);
-            boss.setFrozen(false);
-            refreshShieldLine(boss);
-            SkyBlockPlayer owner = owner(boss);
-            if (owner != null) {
-                openPit(boss, owner.getPosition());
+            boss.getInstance().playSound(Sound.sound(Key.key("entity.ghast.shoot"), Sound.Source.HOSTILE, 1.5f, 0.8f), aboveHead);
+        } else if (charge < PILLAR_CHARGE_TICKS + PILLAR_FLIGHT_TICKS) {
+            double flown = (charge - PILLAR_CHARGE_TICKS) / (double) PILLAR_FLIGHT_TICKS;
+            fireball.teleport(throwFrom.add(new Pos(landing).add(0.5, 0, 0.5).sub(throwFrom).mul(flown)));
+        } else {
+            dropFireball();
+            FirePillar pillar = FirePillar.raise(arena, landing);
+            if (pillar != null) {
+                pillars.add(pillar);
             }
-        });
+        }
     }
 
-    private InfernoDemonMob spawnDemon(SlayerBossMob boss, InfernoDemonMob.Demon demon, int tier, Pos at) {
-        InfernoDemonMob mob = InfernoDemonMob.create(boss.getOwnerUuid(), new InfernoDemonMob.Profile(
-            demon, boss.getOwnerName(), boss.getLevel(), DEMON_HEALTH[tier - 1], DEMON_DAMAGE[tier - 1]));
-        mob.setInstance(boss.getInstance(), at);
-        demons.add(mob);
-        return mob;
+    /** Takes the charging or flying fireball away and starts the next 20 s. */
+    private void dropFireball() {
+        if (fireball != null) {
+            fireball.remove();
+            fireball = null;
+            pillarTicks = 0;
+        }
     }
 
-    private void raisePillar(SlayerBossMob boss) {
-        Instance instance = boss.getInstance();
+    private void tickPillars(SlayerBossMob boss) {
+        for (FirePillar pillar : List.copyOf(pillars)) {
+            FirePillar.State state = pillar.tick();
+            if (state == FirePillar.State.STANDING) {
+                continue;
+            }
+            pillars.remove(pillar);
+            if (state == FirePillar.State.EXPLODED) {
+                fighters(boss, FIGHT_RANGE).forEach(player -> burn(boss, player, player.getMaxHealth() * 1000D));
+            }
+        }
+    }
+
+    private void openPits(SlayerBossMob boss) {
         SkyBlockPlayer owner = owner(boss);
-        if (instance == null || owner == null) {
-            return;
-        }
-        FirePillar pillar = FirePillar.spawn(instance, owner.getPosition(), () ->
-            nearbyPlayers(boss, 25).forEach(player -> burn(player, player.getMaxHealth() * 1000D)));
-        if (pillar != null) {
-            pillars.add(pillar);
-        }
+        pits.add(FirePits.open(arena, owner == null ? boss.getPosition() : owner.getPosition()));
     }
 
-    private void openPit(SlayerBossMob boss, Pos around) {
-        Instance instance = boss.getInstance();
-        if (instance == null) {
+    private void tickPits(SlayerBossMob boss) {
+        pits.removeIf(wave -> !wave.tick());
+        if (pits.stream().noneMatch(FirePits::burnsNow)) {
             return;
         }
-        int tier = tier(boss);
-        double perSecond = tier >= 3 ? (tier == 3 ? 950 : 2865) : 3 * IMMOLATE[tier - 1][2];
-        FirePits.open(instance, around, (player, ticks) -> burn(player, perSecond), boss::trackAbilityTask);
+        double damage = tier >= 4 ? FIRE_PIT_DAMAGE_IV : FIRE_PIT_DAMAGE_III;
+        for (SkyBlockPlayer player : fighters(boss, FIGHT_RANGE)) {
+            if (pits.stream().anyMatch(wave -> wave.burnsNow() && wave.covers(player.getPosition()))) {
+                burn(boss, player, damage);
+            }
+        }
     }
 
     private void refreshShieldLine(SlayerBossMob boss) {
-        if (splitting) {
-            boss.setShieldLine(Text.of("<c><l>IMMUNE"));
-        } else if (shield != null) {
-            boss.setShieldLine(shield.line());
-        } else {
-            boss.setShieldLine(Text.literal(""));
-        }
+        boss.setShieldLine(shield == null ? Text.literal("") : shield.line());
     }
 
-    private void cleanUp(SlayerBossMob boss) {
-        new ArrayList<>(demons).forEach(InfernoDemonMob::despawnQuietly);
-        demons.clear();
-        pillars.forEach(FirePillar::remove);
-        pillars.clear();
-        if (boss.getInstance() != null) {
-            FirePits.restoreAll(boss.getInstance());
-        }
+    /** The quest's owner and whoever has hit the boss or its demons, as far as they are in range. */
+    private List<SkyBlockPlayer> fighters(SlayerBossMob boss, double range) {
+        Demonsplit current = split;
+        Pos centre = current == null ? boss.getPosition() : current.lastDeath();
+        return boss.getInstance() == null ? List.of() : boss.getInstance().getPlayers().stream()
+            .filter(SkyBlockPlayer.class::isInstance)
+            .map(SkyBlockPlayer.class::cast)
+            .filter(player -> player.getUuid().equals(boss.getOwnerUuid()) || attackers.contains(player.getUuid())
+                || current != null && (current.quazii().wasDamagedBy(player.getUuid()) || current.typhoeus().wasDamagedBy(player.getUuid())))
+            .filter(player -> player.getPosition().distance(centre) <= range)
+            .toList();
     }
 
-    /** True damage that ignores defense; kills when it empties the health bar. */
-    private void burn(SkyBlockPlayer player, double damage) {
-        if (damage <= 0 || player.isRemoved() || player.isDead()) {
-            return;
-        }
-        float left = (float) (player.getHealth() - damage);
-        if (left <= 0) {
-            player.kill();
-            return;
-        }
-        player.setHealth(left);
+    /** True damage that True Defense softens, unlike the demons' beam and trail. */
+    private static void burn(SlayerBossMob boss, SkyBlockPlayer player, double damage) {
+        double trueDefense = player.getStatistics().allStatistics().getOverall(ItemStatistic.TRUE_DEFENSE);
+        trueDamage(boss, player, damage * 100 / (100 + Math.max(0, trueDefense)));
     }
 
-    private int stage(SlayerBossMob boss) {
-        double ratio = healthRatio(boss);
-        return ratio > 2D / 3D ? 0 : ratio > 1D / 3D ? 1 : 2;
+    private boolean splitDue(SlayerBossMob boss) {
+        return !splitsAt.isEmpty() && boss.getHealth() <= nextSplitHealth(boss);
     }
 
-    private static int tier(SlayerBossMob boss) {
-        return boss.getProfile().tier().tier().number();
-    }
-
-    private static double maxHealth(SlayerBossMob boss) {
-        return boss.getProfile().tier().bossHealth();
+    /** A float like the health it is compared with: 2/3 of 45M comes out just below 30M as a double. */
+    private float nextSplitHealth(SlayerBossMob boss) {
+        return (float) (splitsAt.getFirst() * boss.getProfile().tier().bossHealth());
     }
 }

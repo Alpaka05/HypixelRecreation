@@ -1,19 +1,13 @@
 package net.swofty.type.skyblockgeneric.slayer.blaze;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
-import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
-import net.minestom.server.coordinate.Vec;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
-import net.minestom.server.timer.Task;
-import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
 import org.jetbrains.annotations.Nullable;
@@ -28,53 +22,46 @@ import org.jetbrains.annotations.Nullable;
  * are left clicks on the pillar's blocks.
  */
 public final class FirePillar {
-    private static final int HEIGHT = 4;
-    private static final int HITS = 8;
-    private static final int SECONDS = 7;
-    private static final Map<Long, FirePillar> BY_BLOCK = new ConcurrentHashMap<>();
+    public static final int HEIGHT = 4;
+    public static final int HITS = 8;
+    public static final int SECONDS = 7;
+    private static final Map<BlockKey, FirePillar> BY_BLOCK = new ConcurrentHashMap<>();
 
-    private final Instance instance;
-    private final List<Point> blocks = new ArrayList<>();
-    private final List<Block> originals = new ArrayList<>();
+    private final ArenaBlocks arena;
+    private final Point base;
     private final NameTagStand tag;
-    private final Runnable onExplode;
-    private final Task countdown;
     private int hitsLeft = HITS;
-    private int secondsLeft = SECONDS;
-    private boolean done;
+    private int ticksLeft = SECONDS * 20;
+    private State state = State.STANDING;
 
-    private FirePillar(Instance instance, Point base, Runnable onExplode) {
-        this.instance = instance;
-        this.onExplode = onExplode;
+    private FirePillar(ArenaBlocks arena, Point base) {
+        this.arena = arena;
+        this.base = base;
         for (int i = 0; i < HEIGHT; i++) {
-            Point point = base.add(0, i, 0);
-            blocks.add(point);
-            originals.add(instance.getBlock(point));
-            instance.setBlock(point, Block.ORANGE_CONCRETE);
-            BY_BLOCK.put(key(instance, point), this);
+            arena.place(base.add(0, i, 0), Block.ORANGE_CONCRETE);
+            BY_BLOCK.put(key(arena.instance(), base.add(0, i, 0)), this);
         }
         tag = new NameTagStand(label());
-        tag.setInstance(instance, new Pos(base.blockX() + 0.5, base.blockY() + HEIGHT + 0.3, base.blockZ() + 0.5));
-        instance.playSound(Sound.sound(Key.key("entity.blaze.shoot"), Sound.Source.HOSTILE, 1.5f, 0.6f), base);
-        countdown = MinecraftServer.getSchedulerManager().buildTask(this::second)
-            .delay(TaskSchedule.seconds(1)).repeat(TaskSchedule.seconds(1)).schedule();
+        tag.setInstance(arena.instance(), new Pos(base.blockX() + 0.5, base.blockY() + HEIGHT + 0.3, base.blockZ() + 0.5));
+        sound("entity.blaze.shoot", 1.5f, 0.6f);
     }
 
-    /** Raises a pillar on the floor around {@code near}; null when there is no floor there. */
-    public static @Nullable FirePillar spawn(Instance instance, Pos near, Runnable onExplode) {
-        for (int attempt = 0; attempt < 6; attempt++) {
+    /** Where a fireball thrown from {@code from} in a random direction comes down; null without a floor. */
+    public static @Nullable Point findLanding(ArenaBlocks arena, Pos from) {
+        for (int attempt = 0; attempt < 12; attempt++) {
             double angle = Math.random() * Math.PI * 2;
             double distance = 3 + Math.random() * 4;
-            Pos at = near.add(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
-            for (int dy = 2; dy >= -4; dy--) {
-                Point base = new Vec(at.blockX(), at.blockY() + dy, at.blockZ());
-                if (instance.isChunkLoaded(base) && instance.getBlock(base.sub(0, 1, 0)).solid()
-                    && clear(instance, base)) {
-                    return new FirePillar(instance, base, onExplode);
-                }
+            Point floor = arena.findFloor(from.add(Math.cos(angle) * distance, 0, Math.sin(angle) * distance), HEIGHT);
+            if (floor != null) {
+                return floor.add(0, 1, 0);
             }
         }
         return null;
+    }
+
+    /** Raises a pillar standing on {@code base}; null if something took the spot in the meantime. */
+    public static @Nullable FirePillar raise(ArenaBlocks arena, Point base) {
+        return arena.isFloor(base.sub(0, 1, 0), HEIGHT) ? new FirePillar(arena, base) : null;
     }
 
     /** A left click on {@code block}; true if it was a pillar block. */
@@ -87,68 +74,72 @@ public final class FirePillar {
         return true;
     }
 
-    public void remove() {
-        if (done) {
+    /** Moves the countdown on by a tick. */
+    public synchronized State tick() {
+        if (state != State.STANDING) {
+            return state;
+        }
+        ticksLeft--;
+        if (ticksLeft <= 0) {
+            sound("entity.generic.explode", 2f, 1f);
+            remove();
+            state = State.EXPLODED;
+        } else if (ticksLeft % 20 == 0) {
+            tag.setText(label());
+        }
+        return state;
+    }
+
+    public synchronized void remove() {
+        if (state != State.STANDING) {
             return;
         }
-        done = true;
-        countdown.cancel();
+        state = State.DESTROYED;
         tag.remove();
-        for (int i = 0; i < blocks.size(); i++) {
-            BY_BLOCK.remove(key(instance, blocks.get(i)));
-            instance.setBlock(blocks.get(i), originals.get(i));
+        for (int i = 0; i < HEIGHT; i++) {
+            takeBlock(i);
         }
     }
 
-    private void hit() {
-        if (done) {
+    private synchronized void hit() {
+        if (state != State.STANDING) {
             return;
         }
         hitsLeft--;
-        instance.playSound(Sound.sound(Key.key("block.stone.hit"), Sound.Source.BLOCK, 1f, 1.2f), blocks.getFirst());
-        if (hitsLeft % 2 == 0) {
-            int top = HEIGHT - 1 - (HITS - hitsLeft) / 2 + 1;
-            if (top >= 0 && top < blocks.size()) {
-                instance.setBlock(blocks.get(top), originals.get(top));
-            }
-        }
+        sound("block.stone.hit", 1f, 1.2f);
         if (hitsLeft <= 0) {
-            instance.playSound(Sound.sound(Key.key("block.fire.extinguish"), Sound.Source.BLOCK, 1f, 1f), blocks.getFirst());
+            sound("block.fire.extinguish", 1f, 1f);
             remove();
-            return;
+        } else if (hitsLeft % 2 == 0) {
+            takeBlock(hitsLeft / 2);
         }
-        tag.setText(label());
     }
 
-    private void second() {
-        if (done) {
-            return;
+    private void takeBlock(int height) {
+        Point point = base.add(0, height, 0);
+        if (BY_BLOCK.remove(key(arena.instance(), point), this)) {
+            arena.restore(point);
         }
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-            instance.playSound(Sound.sound(Key.key("entity.generic.explode"), Sound.Source.HOSTILE, 2f, 1f), blocks.getFirst());
-            remove();
-            onExplode.run();
-            return;
-        }
-        tag.setText(label());
+    }
+
+    private void sound(String name, float volume, float pitch) {
+        arena.instance().playSound(Sound.sound(Key.key(name), Sound.Source.HOSTILE, volume, pitch), base);
     }
 
     private Text label() {
-        return Text.of("<6><l>{}s <c><l>{} hits", secondsLeft, HITS);
+        return Text.of("<6><l>{}s <c><l>{} hits", ticksLeft / 20, HITS);
     }
 
-    private static boolean clear(Instance instance, Point base) {
-        for (int i = 0; i < HEIGHT; i++) {
-            if (!instance.getBlock(base.add(0, i, 0)).air()) {
-                return false;
-            }
-        }
-        return true;
+    private static BlockKey key(Instance instance, Point point) {
+        return new BlockKey(instance, point.blockX(), point.blockY(), point.blockZ());
     }
 
-    private static long key(Instance instance, Point point) {
-        long hash = ((long) point.blockX() & 0x3FFFFFF) << 38 | ((long) point.blockZ() & 0x3FFFFFF) << 12 | (point.blockY() & 0xFFF);
-        return hash ^ ((long) System.identityHashCode(instance) << 20);
+    public enum State {
+        STANDING,
+        DESTROYED,
+        EXPLODED
+    }
+
+    private record BlockKey(Instance instance, int x, int y, int z) {
     }
 }

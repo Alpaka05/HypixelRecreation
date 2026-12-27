@@ -9,6 +9,7 @@ import net.minestom.server.timer.Task;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
 import net.swofty.type.skyblockgeneric.slayer.SlayerService;
+import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -80,7 +81,7 @@ public final class SlayerBossMob extends SkyBlockMob {
     protected List<Text> getExtraNameTagLines() {
         Text timer = Text.of("<c>{}", SlayerFormat.timer(live().tier().timeLimitSeconds() * 1000L));
         Text owner = Text.of("<8>{}'s <c><l>SLAYER BOSS", getOwnerName());
-        if (live().type() == net.swofty.type.skyblockgeneric.slayer.SlayerType.INFERNO_DEMONLORD) {
+        if (live().type() == SlayerType.INFERNO_DEMONLORD) {
             return List.of(timer, owner, Text.literal(""));
         }
         return List.of(timer, owner);
@@ -102,6 +103,17 @@ public final class SlayerBossMob extends SkyBlockMob {
             getVanillaNavigator().stop();
             setVelocity(net.minestom.server.coordinate.Vec.ZERO);
         }
+    }
+
+    /** Takes the boss out of the fight and out of sight, e.g. while its demons fight, or brings it back. */
+    public void setHidden(boolean hidden) {
+        setFrozen(hidden);
+        setVisibleToPlayers(!hidden);
+    }
+
+    @Override
+    public boolean hasCollision() {
+        return !frozen;
     }
 
     @Override
@@ -158,12 +170,14 @@ public final class SlayerBossMob extends SkyBlockMob {
 
     @Override
     public List<GoalSelector> getGoalSelectors() {
-        return SlayerBossBehaviour.goals(this);
+        return live().type() == SlayerType.INFERNO_DEMONLORD
+            ? InfernoDemonlordBehaviour.bossGoals(this) : SlayerBossBehaviour.goals(this);
     }
 
     @Override
     public List<TargetSelector> getTargetSelectors() {
-        return SlayerBossBehaviour.targets(this);
+        return live().type() == SlayerType.INFERNO_DEMONLORD
+            ? InfernoDemonlordBehaviour.ownerOnly(this, this::getOwnerUuid) : SlayerBossBehaviour.targets(this);
     }
 
     @Override
