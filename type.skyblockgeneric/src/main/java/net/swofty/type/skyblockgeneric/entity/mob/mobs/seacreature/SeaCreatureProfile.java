@@ -1,12 +1,17 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
 import java.util.List;
+import java.util.function.Supplier;
 import net.minestom.server.entity.EntityType;
+import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Immutable, declarative description of a sea creature. The concrete mob
@@ -27,7 +32,17 @@ public record SeaCreatureProfile(
         int xpOrbs,
         List<MobType> mobTypes,
         SeaCreatureBehaviour behaviour,
-        SkyBlockLootTable lootTable
+        SkyBlockLootTable lootTable,
+        double defense,
+        int coins,
+        Rarity rarity,
+        @Nullable String catchMessage,
+        @Nullable String headTexture,
+        boolean wearsHead,
+        @Nullable Material heldItem,
+        Supplier<SeaCreatureAbility> ability,
+        int bestiaryTiers,
+        int bestiaryBracket
 ) {
 
     public ItemStatistics asBaseStatistics() {
@@ -35,11 +50,12 @@ public record SeaCreatureProfile(
                 .withBase(ItemStatistic.HEALTH, health)
                 .withBase(ItemStatistic.DAMAGE, damage)
                 .withBase(ItemStatistic.SPEED, speed)
+                .withBase(ItemStatistic.DEFENSE, defense)
                 .build();
     }
 
     public OtherLoot asOtherLoot() {
-        return new OtherLoot(fishingXpReward, 0, xpOrbs);
+        return new OtherLoot(HypixelConst.isIslandServer() ? 0 : fishingXpReward, coins, xpOrbs);
     }
 
     public static Builder builder(String id) {
@@ -60,6 +76,16 @@ public record SeaCreatureProfile(
         private List<MobType> mobTypes = List.of(MobType.AQUATIC);
         private SeaCreatureBehaviour behaviour = SeaCreatureBehaviour.passive(8);
         private SkyBlockLootTable lootTable = null;
+        private double defense = 0D;
+        private int coins = 0;
+        private Rarity rarity = Rarity.COMMON;
+        private String catchMessage;
+        private String headTexture;
+        private boolean wearsHead;
+        private Material heldItem;
+        private Supplier<SeaCreatureAbility> ability = () -> SeaCreatureAbility.NONE;
+        private int bestiaryTiers = 15;
+        private int bestiaryBracket = 4;
 
         private Builder(String id) {
             this.id = id;
@@ -79,11 +105,23 @@ public record SeaCreatureProfile(
         public Builder behaviour(SeaCreatureBehaviour behaviour) { this.behaviour = behaviour; return this; }
         public Builder lootTable(SkyBlockLootTable lootTable) { this.lootTable = lootTable; return this; }
 
+        public Builder defense(double defense) { this.defense = defense; return this; }
+        public Builder coins(int coins) { this.coins = coins; return this; }
+        public Builder rarity(Rarity rarity) { this.rarity = rarity; return this; }
+        public Builder catchMessage(String catchMessage) { this.catchMessage = catchMessage; return this; }
+        public Builder headTexture(String headTexture) { this.headTexture = headTexture; return this; }
+        public Builder wearsHead() { this.wearsHead = true; return this; }
+        public Builder heldItem(Material heldItem) { this.heldItem = heldItem; return this; }
+        public Builder ability(Supplier<SeaCreatureAbility> ability) { this.ability = ability; return this; }
+        public Builder bestiary(int tiers, int bracket) { this.bestiaryTiers = tiers; this.bestiaryBracket = bracket; return this; }
+
         public SeaCreatureProfile build() {
             return new SeaCreatureProfile(
                     id, displayName, level, entityType,
                     health, damage, speed, damageCooldownMs,
-                    fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable
+                    fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable,
+                    defense, coins, rarity, catchMessage, headTexture, wearsHead, heldItem, ability,
+                    bestiaryTiers, bestiaryBracket
             );
         }
     }

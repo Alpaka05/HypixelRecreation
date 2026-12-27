@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.event.EventNodes;
@@ -9,6 +10,7 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
@@ -37,6 +39,9 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         if (arrow.getShooter() instanceof SkyBlockPlayer player)
             shooter = player;
         else return;
+
+        if (collidedWith instanceof SeaCreatureMob && new SkyBlockItem(shooter.getItemInMainHand())
+                .getAttributeHandler().getPotentialType() != ItemType.PRISMARINE_BOW) return;
 
         SkyBlockItem arrowItem = arrow.getArrowItem();
         ItemStatistics entityStats = mob.getStatistics();

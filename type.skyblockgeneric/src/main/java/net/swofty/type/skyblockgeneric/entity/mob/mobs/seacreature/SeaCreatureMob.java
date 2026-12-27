@@ -1,11 +1,23 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
 import java.util.List;
+import java.util.UUID;
+import lombok.Getter;
+import net.minestom.server.entity.Player;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
+import net.minestom.server.entity.damage.Damage;
+import net.minestom.server.instance.Instance;
+import net.minestom.server.item.ItemStack;
+import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.commons.text.Text;
+import net.swofty.type.generic.gui.inventory.ItemStacks;
+import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
+import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -20,21 +32,47 @@ import org.jetbrains.annotations.Nullable;
  * field. Once super() returns the field is set and future calls hit the
  * fast path.
  */
-public final class SeaCreatureMob extends SkyBlockMob {
+public final class SeaCreatureMob extends BestiaryMob {
+    public static final int DESPAWN_TICKS = 6 * 60 * 20;
+    private static final int OWNER_CHECK_TICKS = 20;
+    private static final int OWNER_PROTECTION_TICKS = 5 * 20;
+    private static final double PROTECTED_DAMAGE_MULTIPLIER = 0.01D;
 
     private static final ThreadLocal<SeaCreatureProfile> IN_CONSTRUCTION = new ThreadLocal<>();
 
     private final SeaCreatureProfile profile;
+    private final SeaCreatureAbility ability;
+    /** Whoever fished the creature up. */
+    @Getter
+    private final @Nullable UUID ownerUuid;
+    /** Split-off and summoned creatures do not take up a place in the sea creature cap. */
+    @Getter
+    private final boolean countingTowardsCap;
+    @Getter
+    private int ageTicks;
 
-    private SeaCreatureMob(SeaCreatureProfile profile) {
+    private SeaCreatureMob(SeaCreatureProfile profile, @Nullable UUID ownerUuid, boolean countingTowardsCap) {
         super(profile.entityType());
         this.profile = profile;
+        this.ability = profile.ability().get();
+        this.ownerUuid = ownerUuid;
+        this.countingTowardsCap = countingTowardsCap;
+        if (profile.wearsHead() && profile.headTexture() != null) {
+            setHelmet(ItemStacks.head(profile.headTexture(), Text.empty(), List.of()).build());
+        }
+        if (profile.heldItem() != null) {
+            setItemInMainHand(ItemStack.of(profile.heldItem()));
+        }
     }
 
     public static SeaCreatureMob create(SeaCreatureProfile profile) {
+        return create(profile, null, true);
+    }
+
+    public static SeaCreatureMob create(SeaCreatureProfile profile, @Nullable UUID ownerUuid, boolean countingTowardsCap) {
         IN_CONSTRUCTION.set(profile);
         try {
-            return new SeaCreatureMob(profile);
+            return new SeaCreatureMob(profile, ownerUuid, countingTowardsCap);
         } finally {
             IN_CONSTRUCTION.remove();
         }
@@ -56,6 +94,24 @@ public final class SeaCreatureMob extends SkyBlockMob {
     @Override public long damageCooldown() { return live().damageCooldownMs(); }
     @Override public @Nullable SkyBlockLootTable getLootTable() { return live().lootTable(); }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.FISHING; }
+    @Override public int getMaxBestiaryTier() { return live().bestiaryTiers(); }
+    @Override public int getBestiaryBracket() { return live().bestiaryBracket(); }
+    @Override public String getMobID() { return live().id(); }
+
+    @Override
+    public GUIMaterial getGuiMaterial() {
+        return live().headTexture() == null ? new GUIMaterial(Material.FISHING_ROD) : new GUIMaterial(live().headTexture());
+    }
+
+    @Override
+    public ItemStatistics getStatistics() {
+        ItemStatistics statistics = super.getStatistics();
+        double multiplier = ability.damageMultiplier(this);
+        if (multiplier == 1D) return statistics;
+        return ItemStatistics.add(statistics, ItemStatistics.builder()
+                .withBase(ItemStatistic.DAMAGE, live().damage() * (multiplier - 1D))
+                .build());
+    }
 
     @Override
     public List<GoalSelector> getGoalSelectors() {
@@ -65,6 +121,58 @@ public final class SeaCreatureMob extends SkyBlockMob {
     @Override
     public List<TargetSelector> getTargetSelectors() {
         return live().behaviour().targets(this);
+    }
+
+    /** What an attack on this creature really does, given who throws it and with what. */
+    public double modifyIncomingDamage(UUID attacker, boolean withFishingRod, double damage) {
+        if (getMobTypes().contains(MobType.SHIELDED)) return 1D;
+        if (withFishingRod) damage *= 2D;
+        if (live().rarity() == Rarity.LEGENDARY && ageTicks < OWNER_PROTECTION_TICKS
+                && ownerUuid != null && !ownerUuid.equals(attacker)) {
+            damage *= PROTECTED_DAMAGE_MULTIPLIER;
+        }
+        return damage;
+    }
+
+    @Override
+    public boolean damage(Damage damage) {
+        if (ability.blocksDamage(this, damage.getAttacker() instanceof Player player ? player : null)) return false;
+        if (getMobTypes().contains(MobType.SHIELDED)) damage.setAmount(Math.min(1F, damage.getAmount()));
+        boolean applied = super.damage(damage);
+        if (applied && !isDead()) ability.onDamaged(this);
+        return applied;
+    }
+
+    @Override
+    public void kill() {
+        ability.onKilled(this);
+        super.kill();
+    }
+
+    @Override
+    public void tick(long time) {
+        super.tick(time);
+        Instance instance = getInstance();
+        if (instance == null || isDead() || isRemoved()) return;
+
+        ageTicks++;
+        if (ageTicks >= DESPAWN_TICKS || (ageTicks % OWNER_CHECK_TICKS == 0 && !isOwnerPresent(instance))) {
+            despawnQuietly();
+            return;
+        }
+        ability.tick(this);
+    }
+
+    @Override
+    public void remove() {
+        SeaCreatureSpawner.forget(this);
+        super.remove();
+    }
+
+    private boolean isOwnerPresent(Instance instance) {
+        if (ownerUuid == null) return true;
+        Player owner = instance.getPlayerByUuid(ownerUuid);
+        return owner != null && owner.isOnline();
     }
 
     private SeaCreatureProfile live() {
