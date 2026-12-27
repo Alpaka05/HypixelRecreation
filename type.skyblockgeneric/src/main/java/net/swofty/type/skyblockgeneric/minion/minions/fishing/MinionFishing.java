@@ -3,6 +3,9 @@ package net.swofty.type.skyblockgeneric.minion.minions.fishing;
 import net.minestom.server.color.Color;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
 import net.swofty.type.skyblockgeneric.minion.actions.MinionFishingAction;
@@ -10,6 +13,15 @@ import net.swofty.type.skyblockgeneric.minion.actions.MinionFishingAction;
 import java.util.List;
 
 public class MinionFishing extends SkyBlockMinion {
+    private static final MobLootTable DROPS = MobLootTable.withPools("minion_fishing", MobLootTable.Pool.weighted("catch", 0,
+            new MobLootTable.Drop(ItemType.RAW_FISH, 1, 54, BestiaryDropRarity.COMMON),
+            new MobLootTable.Drop(ItemType.RAW_SALMON, 1, 22.5, BestiaryDropRarity.COMMON),
+            new MobLootTable.Drop(ItemType.PUFFERFISH, 1, 11.7, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.TROPICAL_FISH, 1, 3.6, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.PRISMARINE_CRYSTALS, 1, 2.73, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.PRISMARINE_SHARD, 1, 2.73, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.SPONGE, 1, 2.73, BestiaryDropRarity.UNCOMMON)));
+
     @Override
     public List<MinionTier> getTiers() {
         return List.of(
@@ -73,6 +85,6 @@ public class MinionFishing extends SkyBlockMinion {
 
     @Override
     public MinionAction getAction() {
-        return new MinionFishingAction();
+        return new MinionFishingAction(DROPS);
     }
 }

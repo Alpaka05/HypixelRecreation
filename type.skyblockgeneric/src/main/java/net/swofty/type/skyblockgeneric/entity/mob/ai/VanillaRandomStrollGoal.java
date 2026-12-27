@@ -8,7 +8,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Drop-in replacement for Minestom's {@code RandomStrollGoal} that wanders to a random nearby block,
@@ -18,6 +20,7 @@ import java.util.Random;
 public class VanillaRandomStrollGoal extends GoalSelector {
 
     private static final long DELAY = 2500;
+    private static final Map<Integer, List<Vec>> NEARBY_BLOCKS = new ConcurrentHashMap<>();
 
     private final int radius;
     private final List<Vec> closePositions;
@@ -28,7 +31,7 @@ public class VanillaRandomStrollGoal extends GoalSelector {
     public VanillaRandomStrollGoal(@NotNull EntityCreature entityCreature, int radius) {
         super(entityCreature);
         this.radius = radius;
-        this.closePositions = getNearbyBlocks(radius);
+        this.closePositions = NEARBY_BLOCKS.computeIfAbsent(radius, VanillaRandomStrollGoal::getNearbyBlocks);
     }
 
     @Override

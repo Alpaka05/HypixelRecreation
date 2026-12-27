@@ -11,7 +11,6 @@ import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
@@ -51,8 +50,9 @@ public class MinionKillMobAction extends MinionAction {
             mobs.addAll(SkyBlockMob.getMobFromFuzzyPosition(pos));
         }
 
+        Class<? extends SkyBlockMob> mobClass = mobSupplier.get().getClass();
         for (SkyBlockMob mob : mobs) {
-            if (mob.getClass() == mobSupplier.get().getClass()) {
+            if (mob.getInstance() == island && mob.getClass() == mobClass) {
                 event.setToLook(mob.getPosition());
 
                 event.setAction(() -> {
@@ -70,12 +70,7 @@ public class MinionKillMobAction extends MinionAction {
 
                 if (mob.getLootTable() == null) return new ArrayList<>();
 
-                List<SkyBlockLootTable.LootRecord> loot = mob.getLootTable().roll(null, mob);
-                List<SkyBlockItem> items = new ArrayList<>();
-                for (SkyBlockLootTable.LootRecord record : loot) {
-                    items.add(new SkyBlockItem(record.getItemType(), record.getAmount()));
-                }
-                return items;
+                return rollItems(mob.getLootTable(), mob);
             }
         }
 

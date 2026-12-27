@@ -2,12 +2,20 @@ package net.swofty.type.skyblockgeneric.minion.minions.farming;
 
 import net.minestom.server.color.Color;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
+import net.swofty.type.skyblockgeneric.minion.MinionFarm;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
+import net.swofty.type.skyblockgeneric.minion.actions.MinionFarmAction;
 
 import java.util.List;
 
 public class MinionNetherWart extends SkyBlockMinion {
+    private static final MinionFarm FARM = MinionFarm.netherWart(new MobLootTable("minion_nether_wart",
+            new MobLootTable.Drop(ItemType.NETHER_WART, 2, 3, 100, BestiaryDropRarity.COMMON)));
+
     @Override
     public List<MinionTier> getTiers() {
         return List.of(
@@ -67,11 +75,11 @@ public class MinionNetherWart extends SkyBlockMinion {
 
     @Override
     public List<MinionExpectation> getExpectations() {
-        throw new RuntimeException("Not implemented yet");
+        return List.of(FARM);
     }
 
     @Override
     public MinionAction getAction() {
-        throw new RuntimeException("Not implemented yet");
+        return new MinionFarmAction(FARM);
     }
 }

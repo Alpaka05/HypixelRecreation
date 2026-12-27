@@ -2,12 +2,21 @@ package net.swofty.type.skyblockgeneric.minion.minions.farming;
 
 import net.minestom.server.color.Color;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
+import net.swofty.type.skyblockgeneric.minion.MinionFarm;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
+import net.swofty.type.skyblockgeneric.minion.actions.MinionFarmAction;
 
 import java.util.List;
 
 public class MinionMushroom extends SkyBlockMinion {
+    private static final MinionFarm FARM = MinionFarm.mushroom(MobLootTable.withPools("minion_mushroom", MobLootTable.Pool.weighted("mushroom", 0,
+            new MobLootTable.Drop(ItemType.RED_MUSHROOM, 1, 50, BestiaryDropRarity.COMMON),
+            new MobLootTable.Drop(ItemType.BROWN_MUSHROOM, 1, 50, BestiaryDropRarity.COMMON))));
+
     @Override
     public List<MinionTier> getTiers() {
         return List.of(
@@ -67,11 +76,11 @@ public class MinionMushroom extends SkyBlockMinion {
 
     @Override
     public List<MinionExpectation> getExpectations() {
-        throw new RuntimeException("Not implemented yet");
+        return List.of(FARM);
     }
 
     @Override
     public MinionAction getAction() {
-       throw new RuntimeException("Not implemented yet");
+        return new MinionFarmAction(FARM);
     }
 }

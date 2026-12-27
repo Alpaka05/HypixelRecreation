@@ -2,8 +2,10 @@ package net.swofty.type.skyblockgeneric.minion.minions.combat;
 
 import net.minestom.server.color.Color;
 import net.minestom.server.item.Material;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.minionMobs.MobMinionMagmaCube;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
+import net.swofty.type.skyblockgeneric.minion.actions.MinionKillMobAction;
 
 import java.util.List;
 
@@ -74,6 +76,6 @@ public class MinionMagmaCube extends SkyBlockMinion {
 
     @Override
     public MinionAction getAction() {
-        throw new RuntimeException("Not implemented yet");
+        return new MinionKillMobAction(MobMinionMagmaCube::new);
     }
 }

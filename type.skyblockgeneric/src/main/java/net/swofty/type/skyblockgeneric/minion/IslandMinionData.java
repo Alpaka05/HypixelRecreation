@@ -73,6 +73,11 @@ public class IslandMinionData {
             minionEntity.remove();
         }
 
+        public boolean isStorageFull() {
+            int capacity = minion.asSkyBlockMinion().getTiers().get(getTier() - 1).getSlots() * 64;
+            return itemsInMinion.stream().mapToInt(ItemQuantifiable::getAmount).sum() >= capacity;
+        }
+
         public boolean addItem(SkyBlockItem item) {
             int slots = minion.asSkyBlockMinion().getTiers().get(getTier() - 1).getSlots();
             // Calculate the total number of items in minion as if they were in stacks of 64.

@@ -6,12 +6,15 @@ import net.minestom.server.entity.ai.TargetSelector;
 import net.minestom.server.entity.ai.target.ClosestEntityTarget;
 import net.minestom.server.entity.ai.target.LastEntityDamagerTarget;
 import net.minestom.server.utils.time.TimeUnit;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaMeleeAttackGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -21,6 +24,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class MobMinionZombie extends SkyBlockMob {
+    private static final MobLootTable LOOT_TABLE = new MobLootTable("minion_zombie",
+            new MobLootTable.Drop(ItemType.ROTTEN_FLESH, 1, 100, BestiaryDropRarity.COMMON),
+            new MobLootTable.Drop(ItemType.POISONOUS_POTATO, 1, 5, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.CARROT, 1, 2.5, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.POTATO, 1, 2.5, BestiaryDropRarity.UNCOMMON));
 
     public MobMinionZombie() {
         super(EntityType.ZOMBIE);
@@ -62,7 +70,7 @@ public class MobMinionZombie extends SkyBlockMob {
 
     @Override
     public @Nullable SkyBlockLootTable getLootTable() {
-        return null;
+        return LOOT_TABLE;
     }
 
     @Override

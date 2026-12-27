@@ -3,11 +3,14 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.minionMobs;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
-import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -17,6 +20,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MobMinionCow extends SkyBlockMob {
+    private static final MobLootTable LOOT_TABLE = new MobLootTable("minion_cow",
+            new MobLootTable.Drop(ItemType.RAW_BEEF, 1, 100, BestiaryDropRarity.COMMON),
+            new MobLootTable.Drop(ItemType.LEATHER, 1, 100, BestiaryDropRarity.COMMON));
 
     public MobMinionCow() {
         super(EntityType.COW);
@@ -54,7 +60,7 @@ public class MobMinionCow extends SkyBlockMob {
 
     @Override
     public @Nullable SkyBlockLootTable getLootTable() {
-        return null;
+        return LOOT_TABLE;
     }
 
     @Override

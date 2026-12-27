@@ -3,13 +3,20 @@ package net.swofty.type.skyblockgeneric.minion.minions.foraging;
 import net.minestom.server.color.Color;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
+import net.swofty.type.skyblockgeneric.minion.MinionFarm;
 import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
-import net.swofty.type.skyblockgeneric.minion.actions.MinionCutTreeAction;
+import net.swofty.type.skyblockgeneric.minion.actions.MinionFarmAction;
 
 import java.util.List;
 
 public class MinionAcacia extends SkyBlockMinion {
+    private static final MinionFarm FARM = MinionFarm.trees(Block.ACACIA_LOG, new MobLootTable("minion_acacia",
+            new MobLootTable.Drop(ItemType.ACACIA_LOG, 4, 100, BestiaryDropRarity.COMMON)));
+
     @Override
     public List<MinionTier> getTiers() {
         return List.of(
@@ -66,13 +73,11 @@ public class MinionAcacia extends SkyBlockMinion {
 
     @Override
     public List<MinionExpectation> getExpectations() {
-        return List.of(
-                new BlockExpectation(-1, Block.ACACIA_LOG, Block.AIR)
-        );
+        return List.of(FARM);
     }
 
     @Override
     public MinionAction getAction() {
-        return new MinionCutTreeAction(Block.ACACIA_LOG);
+        return new MinionFarmAction(FARM);
     }
 }

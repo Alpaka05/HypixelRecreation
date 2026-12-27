@@ -5,6 +5,7 @@ import lombok.NonNull;
 import lombok.Setter;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.instance.Instance;
 import net.swofty.commons.loot.LootEntry;
 import net.swofty.commons.loot.LootPool;
@@ -15,9 +16,11 @@ import net.swofty.type.skyblockgeneric.item.components.MinionFuelComponent;
 import net.swofty.type.skyblockgeneric.item.components.MinionShippingComponent;
 import net.swofty.type.skyblockgeneric.item.components.SellableComponent;
 import net.swofty.type.skyblockgeneric.item.crafting.FurnaceRecipeRegistry;
+import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensionData;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensions;
 import net.swofty.type.skyblockgeneric.minion.extension.extensions.MinionShippingExtension;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -31,6 +34,12 @@ public abstract class MinionAction {
     public static class MinionActionEvent {
         private Pos toLook;
         private Runnable action;
+    }
+
+    protected static List<SkyBlockItem> rollItems(SkyBlockLootTable table, @Nullable LivingEntity source) {
+        return table.roll(null, source).stream()
+                .map(record -> new SkyBlockItem(record.getItemType(), record.getAmount()))
+                .toList();
     }
 
     public static void onMinionIteration(IslandMinionData.IslandMinion islandMinion,
