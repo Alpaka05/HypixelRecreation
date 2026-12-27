@@ -7,6 +7,7 @@ import net.hollowcube.polar.PolarWorld;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.SharedInstance;
 import net.minestom.server.registry.RegistryKey;
@@ -21,6 +22,7 @@ import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.monogdb.CoopDatabase;
 import net.swofty.type.skyblockgeneric.data.monogdb.IslandDatabase;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.furniture.IslandFurnitureManager;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
 import net.swofty.type.skyblockgeneric.garden.WorldBuildLimits;
@@ -41,14 +43,18 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
     private static final WorldBuildLimits BUILD_LIMITS = new WorldBuildLimits(-80, 80, -80, 80);
     private static final Map<UUID, SkyBlockIsland> loadedIslands = new ConcurrentHashMap<>();
+    private static final long ARRIVAL_GRACE_MILLIS = 30_000;
     private static final AtomicBoolean shutdownHookRegistered = new AtomicBoolean();
 
     private final IslandDatabase database;
     private final CoopDatabase.Coop coop;
     private final UUID islandID;
     private final IslandFurnitureManager furnitureManager;
-    private Boolean created = false;
+    private volatile Boolean created = false;
     private volatile boolean discarded = false;
+    private CompletableFuture<SharedInstance> loading;
+    /** When someone last asked for the instance, 0 once a player has been seen on it. */
+    private volatile long awaitingVisitorSince;
     private SharedInstance islandInstance;
     private PolarWorld world;
 
@@ -77,49 +83,52 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
         loadedIslands.put(islandID, this);
     }
 
-    public CompletableFuture<SharedInstance> getSharedInstance() {
+    public synchronized CompletableFuture<SharedInstance> getSharedInstance() {
+        awaitingVisitorSince = System.currentTimeMillis();
+        if (loading != null) return loading;
+
+        loadedIslands.putIfAbsent(islandID, this);
         CompletableFuture<SharedInstance> future = new CompletableFuture<>();
-
-        Thread.startVirtualThread(() -> {
-            try {
-                if (created) {
-                    future.complete(islandInstance);
-                    return;
-                }
-
-                Logger.info("[{}] Starting island instance load", islandID);
-                loadedIslands.putIfAbsent(islandID, this);
-
-                InstanceContainer temporaryInstance = createInstanceContainer();
-                islandInstance = MinecraftServer.getInstanceManager().createSharedInstance(temporaryInstance);
-
-                IslandWorldStorage.LoadedIslandWorld loadedWorld = IslandWorldStorage.load(database);
-                world = loadedWorld.world();
-                islandVersion = loadedWorld.version();
-                lastSaved = loadedWorld.lastSaved();
-                IslandLifecycleContext context = lifecycleContext();
-
-                if (loadedWorld.firstCreated()) {
-                    IslandLifecycle.run(IslandLifecyclePhase.CREATE, context);
-                }
-
-                migrateIfNeeded();
-                temporaryInstance.setChunkLoader(new PolarLoader(world));
-
-                this.created = true;
-                IslandLifecycle.run(IslandLifecyclePhase.LOAD, context);
-                furnitureManager.restore(islandInstance);
-
-                future.complete(islandInstance);
-                context.onlineMembers().forEach(HypixelPlayer::setReadyForEvents);
-                Logger.info("[{}] Completed island instance load", islandID);
-            } catch (Throwable throwable) {
-                Logger.error(throwable, "[{}] Failed island instance load", islandID);
-                future.completeExceptionally(throwable);
-            }
-        });
-
+        loading = future;
+        Thread.startVirtualThread(() -> load(future));
         return future;
+    }
+
+    private void load(CompletableFuture<SharedInstance> future) {
+        try {
+            Logger.info("[{}] Starting island instance load", islandID);
+
+            InstanceContainer temporaryInstance = createInstanceContainer();
+            islandInstance = MinecraftServer.getInstanceManager().createSharedInstance(temporaryInstance);
+
+            IslandWorldStorage.LoadedIslandWorld loadedWorld = IslandWorldStorage.load(database);
+            world = loadedWorld.world();
+            islandVersion = loadedWorld.version();
+            lastSaved = loadedWorld.lastSaved();
+            IslandLifecycleContext context = lifecycleContext();
+
+            if (loadedWorld.firstCreated()) {
+                IslandLifecycle.run(IslandLifecyclePhase.CREATE, context);
+            }
+
+            migrateIfNeeded();
+            temporaryInstance.setChunkLoader(new PolarLoader(world));
+
+            IslandLifecycle.run(IslandLifecyclePhase.LOAD, context);
+            furnitureManager.restore(islandInstance);
+
+            awaitingVisitorSince = System.currentTimeMillis();
+            this.created = true;
+            future.complete(islandInstance);
+            context.onlineMembers().forEach(HypixelPlayer::setReadyForEvents);
+            Logger.info("[{}] Completed island instance load", islandID);
+        } catch (Throwable throwable) {
+            Logger.error(throwable, "[{}] Failed island instance load", islandID);
+            synchronized (this) {
+                loading = null;
+            }
+            future.completeExceptionally(throwable);
+        }
     }
 
     public synchronized void runVacantCheck() {
@@ -127,14 +136,20 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
             if (discarded) loadedIslands.remove(islandID, this);
             return;
         }
-        if (!islandInstance.getPlayers().isEmpty()) return;
+        if (!islandInstance.getPlayers().isEmpty()) {
+            awaitingVisitorSince = 0;
+            return;
+        }
+        if (!discarded && System.currentTimeMillis() - awaitingVisitorSince < ARRIVAL_GRACE_MILLIS) return;
 
         if (!discarded) {
             IslandLifecycle.run(IslandLifecyclePhase.SAVE, lifecycleContext());
             save();
         }
         furnitureManager.clearRuntime();
+        islandInstance.getEntities().stream().filter(SkyBlockMob.class::isInstance).toList().forEach(Entity::remove);
         this.created = false;
+        this.loading = null;
         islandInstance.getChunks().forEach(chunk -> {
             islandInstance.unloadChunk(chunk);
         });
