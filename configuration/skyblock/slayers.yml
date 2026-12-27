@@ -75,10 +75,10 @@ slayers:
       - { level: 8, requiredXp: 400000, title: Tall Purple Hater }
       - { level: 9, requiredXp: 1000000, title: Definition of End }
     tiers:
-      - { tier: I, cost: 2000, requiredCombatXp: 2750, slayerXp: 5, bossLevel: 1, bossHealth: 300000, bossDamage: 1200, bossSpeed: 140, tokenItem: NULL_SPHERE, tokenDrops: 1 }
-      - { tier: II, cost: 7500, requiredCombatXp: 6600, slayerXp: 25, bossLevel: 2, bossHealth: 15000000, bossDamage: 5000, bossSpeed: 145, tokenItem: NULL_SPHERE, tokenDrops: 2 }
-      - { tier: III, cost: 20000, requiredCombatXp: 11000, slayerXp: 100, bossLevel: 3, bossHealth: 66000000, bossDamage: 12000, bossSpeed: 150, tokenItem: NULL_SPHERE, tokenDrops: 3 }
-      - { tier: IV, cost: 50000, requiredCombatXp: 22000, slayerXp: 500, bossLevel: 4, bossHealth: 300000000, bossDamage: 21000, bossSpeed: 160, tokenItem: NULL_SPHERE, tokenDrops: 4 }
+      - { tier: I, cost: 2000, requiredCombatXp: 2750, slayerXp: 5, bossLevel: 185, bossHealth: 300000, bossDamage: 800, bossSpeed: 140, tokenItem: NULL_SPHERE, tokenDrops: 2, tokenDropsMax: 4, timeLimitSeconds: 240 }
+      - { tier: II, cost: 7500, requiredCombatXp: 6600, slayerXp: 25, bossLevel: 393, bossHealth: 12000000, bossDamage: 2720, bossSpeed: 145, tokenItem: NULL_SPHERE, tokenDrops: 8, tokenDropsMax: 16, timeLimitSeconds: 240 }
+      - { tier: III, cost: 20000, requiredCombatXp: 11000, slayerXp: 100, bossLevel: 534, bossHealth: 50000000, bossDamage: 7650, bossSpeed: 150, tokenItem: NULL_SPHERE, tokenDrops: 16, tokenDropsMax: 32, timeLimitSeconds: 240 }
+      - { tier: IV, cost: 50000, requiredCombatXp: 22000, slayerXp: 500, bossLevel: 655, bossHealth: 210000000, bossDamage: 11000, bossSpeed: 160, tokenItem: NULL_SPHERE, tokenDrops: 32, tokenDropsMax: 64, timeLimitSeconds: 240 }
 
   - id: RIFTSTALKER_BLOODFIEND
     enabled: false

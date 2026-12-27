@@ -9,6 +9,7 @@ import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Locale;
@@ -54,6 +55,7 @@ public final class AttackService {
     public static void scheduleExtraHits(SkyBlockPlayer attacker, SkyBlockMob target,
                                          float damage, boolean critical, double ferocity) {
         double effectiveFerocity = Math.max(0D, Math.min(MAX_FEROCITY, ferocity));
+        if (target instanceof SlayerBossMob boss) effectiveFerocity *= boss.getAbility().ferocityMultiplier();
         int extraHits = calculateExtraHits(effectiveFerocity, ThreadLocalRandom.current().nextDouble(100D));
 
         for (int hit = 0; hit < extraHits; hit++) {

@@ -14,6 +14,7 @@ import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
@@ -21,6 +22,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 
@@ -57,7 +59,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
 
-        if (COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
+        boolean absorbsHits = mob instanceof SlayerBossMob boss && boss.getAbility().absorbsHits();
+        if (!absorbsHits && COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
                 return;
         COOLDOWN.put(player.getUuid(), System.currentTimeMillis() +
                 MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
@@ -66,7 +69,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         if (!AttackService.applyHit(player, mob, damageAmount, critical)) return;
 
 
-        double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY);
+        double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY)
+                + EndermanKatana.soulcryFerocity(player, mob);
         if (player.getPosition().distance(mob.getPosition()) <= AttackService.MAX_MELEE_FEROCITY_DISTANCE)
             AttackService.scheduleExtraHits(player, mob, damageAmount, critical, ferocity);
 
