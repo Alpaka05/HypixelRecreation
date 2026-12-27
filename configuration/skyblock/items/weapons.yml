@@ -75,9 +75,19 @@ items:
     rarity: RARE
     default_statistics:
       damage: 40
+    lore:
+      - "<7>Shot Cooldown: <a>0.5s"
+      - ""
+      - "<9>Shortbow: Instantly shoots!"
     components:
+      - id: SELLABLE
+        value: 200
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: SHORT_BOW
+        handler_id: STANDARD_BOW_HANDLER
+        cooldown: 0.5
+        should-be-arrow: false
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -237,9 +247,36 @@ items:
       damage: 120
       strength: 100
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            requirements:
+              type: SLAYER
+              slayer: VOIDGLOOM_SERAPH
+              level: 6
+              fail-message: "<c>Requires Enderman Slayer 6!"
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: NULL_OVOID
+                amount: 8
+              B:
+                type: ASPECT_OF_THE_END
+                amount: 1
+            result:
+              type: ASPECT_OF_THE_VOID
+              amount: 1
       - id: ABILITY
         abilities:
-          - INSTANT_TRANSMISSION
+          - INSTANT_TRANSMISSION_VOID
           - ETHER_TRANSMISSION
       - id: SELLABLE
         value: 56000
@@ -439,6 +476,9 @@ items:
       damage: 180
       intelligence: 300
     components:
+      - id: ABILITY
+        abilities:
+          - GUIDED_BAT
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -490,6 +530,9 @@ items:
       damage: 270
       strength: 130
     components:
+      - id: ABILITY
+        abilities:
+          - SWING
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: DUNGEON_ITEM
@@ -507,6 +550,9 @@ items:
       damage: 160
       intelligence: 250
     components:
+      - id: ABILITY
+        abilities:
+          - SHOWTIME
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -555,14 +601,6 @@ items:
               - FINE_JASPER_GEM:20
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/dungeons/bouqet_of_lies
-  - id: BOW
-    material: BOW
-    rarity: COMMON
-    default_statistics:
-      damage: 30
-    components:
-      - id: STANDARD_ITEM
-        standard_item_type: BOW
   - id: BURSTFIRE_DAGGER
     material: STONE_SWORD
     name: "Kindlebane Dagger"
@@ -619,6 +657,9 @@ items:
     material: STICK
     rarity: UNCOMMON
     components:
+      - id: ABILITY
+        abilities:
+          - LIGHTNING_STRIKE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -657,9 +698,12 @@ items:
     material: GOLDEN_SWORD
     rarity: UNCOMMON
     default_statistics:
-      damage: 40
+      damage: 60
       strength: 10
     components:
+      - id: ABILITY
+        abilities:
+          - CLEAVE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -818,9 +862,20 @@ items:
       strength: 40
       critical_damage: 50
       critical_chance: 15
+    lore:
+      - "<7>Shot Cooldown: <a>0.5s"
+      - ""
+      - "<5>Shortbow: Instantly shoots!"
     components:
+      - id: ABILITY
+        abilities:
+          - DRAGON_STALKER
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: SHORT_BOW
+        handler_id: DRAGON_SHORTBOW_HANDLER
+        cooldown: 0.5
+        should-be-arrow: false
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/combat_3/dragon_shortbow
   - id: EARTH_SHARD
@@ -872,6 +927,9 @@ items:
       strength: 35
       intelligence: 50
     components:
+      - id: ABILITY
+        abilities:
+          - FIRE_BLAST
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -897,6 +955,31 @@ items:
     default_statistics:
       damage: 60
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_ENDER_PEARL
+                amount: 4
+              B:
+                type: STRING
+                amount: 1
+            result:
+              type: ENDER_BOW
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - ENDER_WARP
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: ITEM_MODEL
@@ -923,6 +1006,28 @@ items:
       damage: 120
       strength: 80
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ENCHANTED_END_STONE
+                amount: 64
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: END_STONE_SWORD
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - EXTREME_FOCUS
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -979,8 +1084,35 @@ items:
       damage: 100
       strength: 20
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_FIREWORK_ROCKET
+                amount: 1
+              B:
+                type: STRING
+                amount: 1
+            result:
+              type: EXPLOSIVE_BOW
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - EXPLOSIVE_SHOT
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: EXPLOSIVE_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/explosive_bow
   - id: FANCY_SWORD
@@ -1147,6 +1279,9 @@ items:
       strength: 80
       intelligence: 100
     components:
+      - id: ABILITY
+        abilities:
+          - INSTANT_HEAL_FLORID
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -1201,6 +1336,31 @@ items:
     default_statistics:
       damage: 80
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AA
+              - BO
+              - BO
+            ingredients:
+              A:
+                type: ENCHANTED_PACKED_ICE
+                amount: 32
+              B:
+                type: STICK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FROZEN_SCYTHE
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - ICE_BOLT
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1282,6 +1442,9 @@ items:
       damage: 120
       intelligence: 30
     components:
+      - id: ABILITY
+        abilities:
+          - ICE_BOLT_GLACIAL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: GEMSTONE
@@ -1301,10 +1464,31 @@ items:
     material: IRON_SWORD
     rarity: RARE
     default_statistics:
-      defense: 25
-      damage: 80
+      damage: 125
       strength: 125
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ENCHANTED_IRON_BLOCK
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: GOLEM_SWORD
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - HUNKER_DOWN
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1483,8 +1667,35 @@ items:
       damage: 120
       strength: 50
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_BONE
+                amount: 32
+              B:
+                type: STRING
+                amount: 32
+            result:
+              type: HURRICANE_BOW
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - TEMPEST
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: HURRICANE_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/hurricane_bow
   - id: HYPERION
@@ -1552,6 +1763,9 @@ items:
     material: STICK
     rarity: RARE
     components:
+      - id: ABILITY
+        abilities:
+          - ICE_SPRAY
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -1575,6 +1789,28 @@ items:
       damage: 130
       strength: 90
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ENCHANTED_INK_SAC
+                amount: 32
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: INK_WAND
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - INK_BOMB
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1611,6 +1847,9 @@ items:
       damage: 80
       intelligence: 200
     components:
+      - id: ABILITY
+        abilities:
+          - RAPID_FIRE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1624,9 +1863,53 @@ items:
       strength: 40
       critical_damage: 110
       critical_chance: 10
+    lore:
+      - "<7>Shot Cooldown: <a>0.5s"
+      - ""
+      - "<7>Hits <c>3 <7>mobs on impact."
+      - "<7>Can damage endermen."
+      - ""
+      - "<5>Shortbow: Instantly shoots!"
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            requirements:
+              type: SLAYER
+              slayer: VOIDGLOOM_SERAPH
+              level: 5
+              fail-message: "<c>Requires Enderman Slayer 5!"
+            pattern:
+              - OAB
+              - COB
+              - ODB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_EYE_OF_ENDER
+                amount: 32
+              B:
+                type: ENCHANTED_STRING
+                amount: 64
+              C:
+                type: NULL_OVOID
+                amount: 32
+              D:
+                type: ENCHANTED_QUARTZ_BLOCK
+                amount: 32
+            result:
+              type: JUJU_SHORTBOW
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: SHORT_BOW
+        handler_id: JUJU_SHORTBOW_HANDLER
+        cooldown: 0.5
+        should-be-arrow: false
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -1659,6 +1942,28 @@ items:
       strength: 100
       critical_damage: 25
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ENCHANTED_FERMENTED_SPIDER_EYE
+                amount: 12
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: LEAPING_SWORD
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - LEAP
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -1725,8 +2030,13 @@ items:
       damage: 100
       strength: 100
     components:
+      - id: ABILITY
+        abilities:
+          - ARROW_INFUSION_MAGMA
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: MAGMA_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/magma_bow
   - id: MAWDUST_DAGGER
@@ -1779,6 +2089,9 @@ items:
       strength: 150
       intelligence: 50
     components:
+      - id: ABILITY
+        abilities:
+          - MOLTEN_WAVE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1915,6 +2228,31 @@ items:
       strength: 60
       intelligence: 50
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - B
+              - C
+            ingredients:
+              A:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 1
+              B:
+                type: GOLDEN_POWDER
+                amount: 1
+              C:
+                type: ZOMBIE_SWORD
+                amount: 1
+            result:
+              type: ORNATE_ZOMBIE_SWORD
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - INSTANT_HEAL_ORNATE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -1941,6 +2279,28 @@ items:
       critical_chance: 5
       intelligence: 300
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ENCHANTED_GRILLED_PORK
+                amount: 24
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: PIGMAN_SWORD
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - BURNING_SOULS
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -2037,8 +2397,35 @@ items:
       damage: 50
       strength: 25
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: PRISMARINE_SHARD
+                amount: 16
+              B:
+                type: STRING
+                amount: 1
+            result:
+              type: PRISMARINE_BOW
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - ARROW_INFUSION_PRISMARINE
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: PRISMARINE_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/prismarine_bow
   - id: RABBIT_AXE
@@ -2181,8 +2568,35 @@ items:
       damage: 160
       strength: 50
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_BONE
+                amount: 64
+              B:
+                type: ENCHANTED_STRING
+                amount: 64
+            result:
+              type: RUNAANS_BOW
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - TRIPLE_SHOT
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: RUNAANS_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/runaans_bow
   - id: RUNIC_STAFF
@@ -2214,9 +2628,36 @@ items:
     rarity: UNCOMMON
     default_statistics:
       damage: 50
+    lore:
+      - "<7>All damage dealt with this bow is"
+      - "<a>doubled<7>."
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_ACACIA_LOG
+                amount: 1
+              B:
+                type: ENCHANTED_STRING
+                amount: 1
+            result:
+              type: SAVANA_BOW
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: SAVANNA_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/savanna_bow
   - id: SCORPION_BOW
@@ -2405,6 +2846,9 @@ items:
       strength: 125
       critical_damage: 25
     components:
+      - id: ABILITY
+        abilities:
+          - LEAP_SILK_EDGE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -2481,8 +2925,35 @@ items:
       damage: 100
       critical_damage: 50
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAB
+              - AOB
+              - OAB
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: ENCHANTED_SLIME_BLOCK
+                amount: 5
+              B:
+                type: ENCHANTED_STRING
+                amount: 1
+            result:
+              type: SLIME_BOW
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - ARROW_INFUSION_SLIME
       - id: STANDARD_ITEM
         standard_item_type: BOW
+      - id: BOW
+        handler_id: SLIME_BOW_HANDLER
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/slime_bow
   - id: SNIPER_BOW
@@ -2633,6 +3104,9 @@ items:
     material: STICK
     rarity: RARE
     components:
+      - id: ABILITY
+        abilities:
+          - STARFALL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -2649,6 +3123,9 @@ items:
       damage: 190
       intelligence: 330
     components:
+      - id: ABILITY
+        abilities:
+          - GUIDED_BAT_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -2672,6 +3149,9 @@ items:
       damage: 320
       strength: 150
     components:
+      - id: ABILITY
+        abilities:
+          - SWING
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: DUNGEON_ITEM
@@ -2689,6 +3169,9 @@ items:
       damage: 160
       intelligence: 300
     components:
+      - id: ABILITY
+        abilities:
+          - SHOWTIME_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -2731,6 +3214,9 @@ items:
       damage: 130
       intelligence: 40
     components:
+      - id: ABILITY
+        abilities:
+          - ICE_BOLT_GLACIAL_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: GEMSTONE
@@ -2742,6 +3228,9 @@ items:
     material: STICK
     rarity: RARE
     components:
+      - id: ABILITY
+        abilities:
+          - ICE_SPRAY_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -2801,6 +3290,9 @@ items:
       strength: 150
       intelligence: 50
     components:
+      - id: ABILITY
+        abilities:
+          - MOLTEN_WAVE_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -2913,6 +3405,9 @@ items:
       strength: 185
       intelligence: 50
     components:
+      - id: ABILITY
+        abilities:
+          - TERRAIN_TOSS_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: GEMSTONE
@@ -3378,6 +3873,39 @@ items:
     material: STICK
     rarity: LEGENDARY
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            requirements:
+              type: SLAYER
+              slayer: REVENANT_HORROR
+              level: 7
+              fail-message: "<c>Requires Zombie Slayer 7!"
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: REVENANT_VISCERA
+                amount: 64
+              B:
+                type: WAND_OF_RESTORATION
+                amount: 1
+              C:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 64
+            result:
+              type: WAND_OF_ATONEMENT
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - HUGE_HEAL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3390,6 +3918,36 @@ items:
     material: STICK
     rarity: UNCOMMON
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            requirements:
+              type: SLAYER
+              slayer: REVENANT_HORROR
+              level: 1
+              fail-message: "<c>Requires Zombie Slayer 1!"
+            pattern:
+              - OOA
+              - OBO
+              - AOO
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: REVENANT_FLESH
+                amount: 8
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: WAND_OF_HEALING
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - SMALL_HEAL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3402,6 +3960,39 @@ items:
     material: STICK
     rarity: RARE
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            requirements:
+              type: SLAYER
+              slayer: REVENANT_HORROR
+              level: 3
+              fail-message: "<c>Requires Zombie Slayer 3!"
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: REVENANT_VISCERA
+                amount: 1
+              B:
+                type: WAND_OF_HEALING
+                amount: 1
+              C:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 12
+            result:
+              type: WAND_OF_MENDING
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - MEDIUM_HEAL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3422,6 +4013,39 @@ items:
     material: STICK
     rarity: EPIC
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            requirements:
+              type: SLAYER
+              slayer: REVENANT_HORROR
+              level: 6
+              fail-message: "<c>Requires Zombie Slayer 6!"
+            pattern:
+              - OOA
+              - OBO
+              - COO
+            ingredients:
+              O:
+                type: AIR
+                amount: 1
+              A:
+                type: REVENANT_VISCERA
+                amount: 16
+              B:
+                type: WAND_OF_MENDING
+                amount: 1
+              C:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 64
+            result:
+              type: WAND_OF_RESTORATION
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - BIG_HEAL
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3453,6 +4077,8 @@ items:
     default_statistics:
       damage: 30
     components:
+      - id: SELLABLE
+        value: 1
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: ITEM_MODEL
@@ -3509,6 +4135,9 @@ items:
       strength: 170
       intelligence: 50
     components:
+      - id: ABILITY
+        abilities:
+          - TERRAIN_TOSS
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: GEMSTONE
@@ -3576,6 +4205,28 @@ items:
       strength: 50
       intelligence: 50
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ZOMBIE_HEART
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: ZOMBIE_SWORD
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - INSTANT_HEAL_ZOMBIE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS

@@ -165,6 +165,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: INK_WAND
 - itemType: LILY_PAD
   rewards:
   - amount: 10
@@ -353,6 +356,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PRISMARINE_BOW
   - amount: 400
     rewards:
     - type: XP

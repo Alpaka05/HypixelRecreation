@@ -86,6 +86,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_STRING
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GRAPPLING_HOOK
   - amount: 2500
     rewards:
     - type: XP
@@ -153,6 +156,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ENDER_BOW
   - amount: 10000
     rewards:
     - type: XP
@@ -225,6 +231,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HURRICANE_BOW
   - amount: 25000
     rewards:
     - type: XP
@@ -235,6 +244,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RUNAANS_BOW
   - amount: 150000
     rewards:
     - type: XP
@@ -404,6 +416,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EXPLOSIVE_BOW
 - itemType: MAGMA_CREAM
   rewards:
   - amount: 50
@@ -510,6 +525,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: MEDIUM_COMBAT_SACK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_SWORD
   - amount: 25000
     rewards:
     - type: XP
@@ -590,6 +608,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SLIME_BOW
 - itemType: SPIDER_EYE
   rewards:
   - amount: 50
@@ -652,3 +673,6 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LEAPING_SWORD

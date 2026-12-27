@@ -3,8 +3,8 @@ items:
     material: BOW
     rarity: COMMON
     components:
-      - id: BOW
-        handler_id: STANDARD_BOW_HANDLER
+      - id: STANDARD_ITEM
+        standard_item_type: BOW
       - id: DEFAULT_CRAFTABLE
         recipes:
           - type: SHAPED

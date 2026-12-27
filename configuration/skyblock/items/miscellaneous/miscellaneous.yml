@@ -189,3 +189,36 @@ items:
         value: 1.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/ascension_rope
+  - id: GRAPPLING_HOOK
+    rarity: UNCOMMON
+    material: FISHING_ROD
+    name: "Grappling Hook"
+    lore:
+      - "<7>Travel around in style using this"
+      - "<7>Grappling Hook."
+      - "<8>2 Second Cooldown"
+    components:
+      - id: INTERACTABLE
+        handler_id: GRAPPLING_HOOK_INTERACT
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAO
+              - ABO
+              - OOB
+            ingredients:
+              A:
+                type: ENCHANTED_STRING
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: GRAPPLING_HOOK
+              amount: 1
