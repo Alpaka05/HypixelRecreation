@@ -1,0 +1,40 @@
+items:
+  - id: MAGMA_CHUNK
+    material: PAPER
+    name: Magma Chunk
+    rarity: UNCOMMON
+    lore:
+      - <o>"If Magma Cream is the cement, Magma
+      - <o>Chunks are the bricks." - Magma
+      - <o>Cube local expert.
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magma_chunk
+  - id: BLAZE_ASHES
+    material: PAPER
+    name: Blaze Ashes
+    rarity: UNCOMMON
+    lore:
+      - Blazes are ephemeral creatures,
+      - constantly consuming themselves.
+      - Their ashes are said to bring good
+      - fortune.
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/blaze_ashes
+  - id: SPECTRE_DUST
+    material: PAPER
+    name: Spectre Dust
+    rarity: UNCOMMON
+    lore:
+      - A famous Wizard used a wand made
+      - out of these.
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/spectre_dust
