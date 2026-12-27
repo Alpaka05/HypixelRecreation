@@ -3,6 +3,7 @@ package net.swofty.type.generic.entity.npc.impl;
 import lombok.Getter;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.*;
+import net.minestom.server.entity.metadata.monster.BasePiglinMeta;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.item.ItemStack;
 import net.swofty.commons.text.Text;
@@ -38,6 +39,9 @@ public class NPCAnimalEntityImpl extends EntityCreature implements NPCViewable {
         this.setCustomNameVisible(false);
         setNoGravity(true);
         setAutoViewable(false);
+        if (getEntityMeta() instanceof BasePiglinMeta piglin) {
+            piglin.setImmuneToZombification(true);
+        }
 
         Instance instance = config.instance(viewer);
         PlayerHolograms.ExternalPlayerHologram holo = PlayerHolograms.ExternalPlayerHologram.builder()
