@@ -13,6 +13,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
+import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
@@ -40,9 +41,9 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         if (heldItem.hasComponent(ItemRequirementsComponent.class)
                 && !heldItem.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return;
 
-        Entity targetEntity = event.getTarget();
+        Entity targetEntity = MobPart.resolve(event.getTarget());
         SkyBlockMob mob;
-        if (event.getTarget() instanceof SkyBlockMob skyBlockMob)
+        if (targetEntity instanceof SkyBlockMob skyBlockMob)
             mob = skyBlockMob;
         else return;
         LivingEntity targetLivingEntity = (LivingEntity) targetEntity;

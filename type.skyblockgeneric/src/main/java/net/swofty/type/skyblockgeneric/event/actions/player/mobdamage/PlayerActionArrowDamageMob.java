@@ -8,6 +8,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
+import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -29,7 +30,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         else return;
 
         SkyBlockMob collidedWith;
-        if (event.getTarget() instanceof SkyBlockMob mob)
+        if (MobPart.resolve(event.getTarget()) instanceof SkyBlockMob mob)
             collidedWith = mob;
         else return;
 

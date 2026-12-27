@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 
 public record SlayerDefinition(
     SlayerType type,
@@ -15,6 +16,12 @@ public record SlayerDefinition(
 ) {
     public boolean accepts(List<MobType> mobTypes) {
         return mobTypes.stream().anyMatch(targetMobTypes::contains);
+    }
+
+    /** The Blaze quest only takes blazes; the other Infernal mobs of the Crimson Isle do not fill it. */
+    public boolean accepts(SkyBlockMob mob) {
+        return accepts(mob.getMobTypes())
+            && (type != SlayerType.INFERNO_DEMONLORD || mob.getEntityType() == type.entityType());
     }
 
     public int levelForXp(int xp) {

@@ -1,10 +1,9 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle;
 
-import net.swofty.type.skyblockgeneric.entity.mob.impl.ProfiledBestiaryMob;
-import net.swofty.type.skyblockgeneric.entity.mob.impl.StandardMobDefinitions;
+import net.swofty.type.skyblockgeneric.entity.mob.impl.CrimsonIsleMobDefinitions;
 
-public class MobMushroomBull extends ProfiledBestiaryMob {
+public class MobMushroomBull extends CrimsonIsleMob {
     public MobMushroomBull() {
-        super(StandardMobDefinitions.MUSHROOM_BULL);
+        super(CrimsonIsleMobDefinitions.MUSHROOM_BULL, 15);
     }
 }

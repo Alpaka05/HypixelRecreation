@@ -43,7 +43,7 @@ public class MobSmolderingBlaze extends CrimsonBlazeMob {
     public ItemStatistics getBaseStatistics() {
         return ItemStatistics.builder()
                 .withBase(ItemStatistic.HEALTH, 2000000D)
-                .withBase(ItemStatistic.DAMAGE, 2500D)
+                .withBase(ItemStatistic.DAMAGE, 4500D) // its fireballs; melee would be 2,500
                 .withBase(ItemStatistic.SPEED, 100D)
                 .build();
     }
@@ -55,7 +55,9 @@ public class MobSmolderingBlaze extends CrimsonBlazeMob {
             public @NonNull List<LootRecord> getLootTable() {
                 return List.of(
                         new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(8, 8), 100, BestiaryDropRarity.COMMON),
-                        new LootRecord(ItemType.ENCHANTED_BLAZE_POWDER, makeAmountBetween(1, 1), 5, BestiaryDropRarity.UNCOMMON)
+                        new LootRecord(ItemType.ENCHANTED_BLAZE_POWDER, makeAmountBetween(1, 1), 5, BestiaryDropRarity.UNCOMMON),
+                        new LootRecord(ItemType.BLAZE_ASHES, 1, 2.5, BestiaryDropRarity.RARE),
+                        new LootRecord(ItemType.CYCLAMEN_DYE, 1, 0.00008, BestiaryDropRarity.RNGESUS)
                 );
             }
 
@@ -89,5 +91,15 @@ public class MobSmolderingBlaze extends CrimsonBlazeMob {
     @Override
     public List<Populator> getPopulators() {
         return List.of(new Populator(RegionType.SMOLDERING_TOMB, 10));
+    }
+
+    @Override
+    public int getMaxBestiaryTier() {
+        return 20;
+    }
+
+    @Override
+    public int getBestiaryBracket() {
+        return 3;
     }
 }

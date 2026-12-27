@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * A blaze's attack: a burst of small fireballs at its target, then a pause, like the vanilla blaze.
+ * Ghasts and withers use it with their own projectile.
  *
  * <p>A fireball that reaches a player counts as the mob attacking them, so damage goes through the
  * normal mob-damage path (defense, pets, damage indicators).
@@ -25,6 +26,9 @@ public class FireballBurstGoal extends GoalSelector {
     private final int ticksBetweenShots;
     private final int ticksBetweenBursts;
     private final double speed;
+    private final EntityType projectile;
+    private final Key shootSound;
+    private final boolean facesTarget;
 
     private Entity target;
     private int shotsLeft;
@@ -32,12 +36,22 @@ public class FireballBurstGoal extends GoalSelector {
 
     public FireballBurstGoal(@NotNull EntityCreature entityCreature, double range, int shotsPerBurst,
                              int ticksBetweenShots, int ticksBetweenBursts, double speed) {
+        this(entityCreature, range, shotsPerBurst, ticksBetweenShots, ticksBetweenBursts, speed,
+                EntityType.SMALL_FIREBALL, Key.key("entity.blaze.shoot"), true);
+    }
+
+    public FireballBurstGoal(@NotNull EntityCreature entityCreature, double range, int shotsPerBurst,
+                             int ticksBetweenShots, int ticksBetweenBursts, double speed,
+                             EntityType projectile, Key shootSound, boolean facesTarget) {
         super(entityCreature);
         this.range = range;
         this.shotsPerBurst = shotsPerBurst;
         this.ticksBetweenShots = ticksBetweenShots;
         this.ticksBetweenBursts = ticksBetweenBursts;
         this.speed = speed;
+        this.projectile = projectile;
+        this.shootSound = shootSound;
+        this.facesTarget = facesTarget;
     }
 
     @Override
@@ -61,7 +75,9 @@ public class FireballBurstGoal extends GoalSelector {
         if (target == null) {
             return;
         }
-        entityCreature.lookAt(target);
+        if (facesTarget) {
+            entityCreature.lookAt(target);
+        }
         if (--cooldown > 0) {
             return;
         }
@@ -104,8 +120,8 @@ public class FireballBurstGoal extends GoalSelector {
         Vec aim = target.getPosition().add(0, 1.0, 0).sub(from).asVec();
         // A little spread, like the vanilla blaze.
         aim = aim.normalize().add((Math.random() - 0.5) * 0.08, (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.08).normalize();
-        new MobFireball(entityCreature, aim.mul(speed)).setInstance(instance, from.add(aim.mul(0.8)));
-        instance.playSound(Sound.sound(Key.key("entity.blaze.shoot"), Sound.Source.HOSTILE, 1f, 1f), from);
+        new MobFireball(projectile, entityCreature, aim.mul(speed)).setInstance(instance, from.add(aim.mul(0.8)));
+        instance.playSound(Sound.sound(shootSound, Sound.Source.HOSTILE, 1f, 1f), from);
     }
 
     /** The projectile. Moves in a straight line, hurts the first player it touches, dies on blocks. */
@@ -115,8 +131,8 @@ public class FireballBurstGoal extends GoalSelector {
         private final Vec perTick;
         private int age;
 
-        public MobFireball(EntityCreature shooter, Vec blocksPerTick) {
-            super(EntityType.SMALL_FIREBALL);
+        public MobFireball(EntityType type, EntityCreature shooter, Vec blocksPerTick) {
+            super(type);
             this.shooter = shooter;
             this.perTick = blocksPerTick;
             setNoGravity(true);

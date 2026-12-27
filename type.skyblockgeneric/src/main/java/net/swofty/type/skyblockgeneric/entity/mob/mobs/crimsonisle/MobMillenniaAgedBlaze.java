@@ -56,7 +56,11 @@ public class MobMillenniaAgedBlaze extends CrimsonBlazeMob {
                 return List.of(
                         new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(16, 16), 100, BestiaryDropRarity.COMMON),
                         new LootRecord(ItemType.ENCHANTED_BLAZE_POWDER, makeAmountBetween(1, 1), 20, BestiaryDropRarity.UNCOMMON),
-                        new LootRecord(ItemType.ENCHANTED_BLAZE_ROD, makeAmountBetween(1, 1), 0.1, BestiaryDropRarity.LEGENDARY)
+                        new LootRecord(ItemType.ENCHANTED_BLAZE_ROD, makeAmountBetween(1, 1), 0.1, BestiaryDropRarity.LEGENDARY),
+                        new LootRecord(ItemType.BLAZE_ASHES, 1, 10, BestiaryDropRarity.UNCOMMON),
+                        new LootRecord(ItemType.MILLENIA_OLD_BLAZE_ASHES, 1, 5, BestiaryDropRarity.UNCOMMON),
+                        new LootRecord(ItemType.NETHERRACK_LOOKING_SUNSHADE, 1, 1, BestiaryDropRarity.RARE),
+                        new LootRecord(ItemType.CYCLAMEN_DYE, 1, 0.00008, BestiaryDropRarity.RNGESUS)
                 );
             }
 

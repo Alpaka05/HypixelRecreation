@@ -84,20 +84,6 @@ public final class StandardMobDefinitions {
             drop(ItemType.ENCHANTED_END_STONE, 1, 100, UNCOMMON), drop(ItemType.MITE_GEL, 1, 100, UNCOMMON),
             drop(ItemType.PEARLESCENT_DYE, 1, 0.00002, RNGESUS));
 
-    public static final MobDefinition WITHER_SKELETON = hostile("WITHER_SKELETON", "Wither Skeleton",
-            EntityType.WITHER_SKELETON, 70, 600_000, 3_000, 120, 20, 100, RegionType.STRONGHOLD,
-            Material.WITHER_SKELETON_SKULL, 20, 4, new MobType[]{MobType.WITHER, MobType.SKELETAL},
-            drop(ItemType.BONE, 3, 100, COMMON), drop(ItemType.SWORD_OF_BAD_HEALTH, 1, 0.05, RNGESUS),
-            drop(ItemType.BONE_DYE, 1, 0.000033, RNGESUS),
-            drop(ItemType.CYCLAMEN_DYE, 1, 0.00001, RNGESUS));
-
-    public static final MobDefinition MUSHROOM_BULL = hostile("CHARGING_MUSHROOM_COW", "Mushroom Bull",
-            EntityType.MOOSHROOM, 80, 2_500_000, 5_000, 120, 20, 80, RegionType.MYSTIC_MARSH,
-            Material.RED_MUSHROOM, 20, 3, new MobType[]{MobType.ANIMAL},
-            drop(ItemType.RAW_BEEF, 1, 100, COMMON), drop(ItemType.RED_MUSHROOM, 4, 100, COMMON),
-            drop(ItemType.LEATHER, 1, 100, COMMON), drop(ItemType.DIGESTED_MUSHROOMS, 1, 20, UNCOMMON),
-            drop(ItemType.CYCLAMEN_DYE, 1, 0.00001, RNGESUS));
-
     public static final MobDefinition PACK_SPIRIT = hostile("PACK_SPIRIT", "Pack Spirit", EntityType.WOLF,
             30, 6_000, 300, 22, 11, 10, RegionType.HOWLING_CAVE, Material.BONE, 15, 2,
             new MobType[]{MobType.ANIMAL, MobType.SPOOKY}, drop(ItemType.BONE, 1, 50, COMMON),
@@ -107,12 +93,6 @@ public final class StandardMobDefinitions {
             EntityType.WOLF, 35, 7_000, 500, 22, 11, 10, RegionType.HOWLING_CAVE, Material.BONE, 15, 2,
             new MobType[]{MobType.ANIMAL, MobType.SPOOKY}, drop(ItemType.ACACIA_LOG, 1, 15, UNCOMMON),
             drop(ItemType.SPRUCE_LOG, 1, 15, UNCOMMON), drop(ItemType.DARK_OAK_LOG, 1, 15, UNCOMMON));
-
-    public static final MobDefinition BARBARIAN = MobDefinition.builder("BARBARIAN", "Barbarian", EntityType.PIGLIN)
-            .level(75).stats(2_000_000, 3_500, 100).rewards(120, 20, 100)
-            .types(MobType.HUMANOID, MobType.INFERNAL).gui(new GUIMaterial(Material.PIGLIN_SPAWN_EGG))
-            .loot(new MobLootTable("BARBARIAN", drop(ItemType.CYCLAMEN_DYE, 1, 0.00004, RNGESUS)))
-            .behaviour(RegionType.CRIMSON_ISLE, true, false).build();
 
     private StandardMobDefinitions() {
     }
