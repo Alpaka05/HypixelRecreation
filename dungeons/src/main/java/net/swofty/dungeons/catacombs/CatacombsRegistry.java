@@ -79,11 +79,25 @@ public record CatacombsRegistry(Map<CatacombsMode, Map<CatacombsFloor, Catacombs
                 floor,
                 mode,
                 boss,
-                new DungeonRunRules(speedScoreSeconds, 4200, 2, 5, 17, automaticGhostRevive, trapRooms > 0),
+                new DungeonRunRules(speedScoreSeconds, 3600, 2, 5, 17, automaticGhostRevive, trapRooms > 0,
+                        requiredSecretRatio(floor, mode), floor == CatacombsFloor.ENTRANCE ? 0.7 : 1),
                 puzzleRooms,
                 minibossRooms,
                 trapRooms,
                 puzzlesFor(floor));
+    }
+
+    private static double requiredSecretRatio(CatacombsFloor floor, CatacombsMode mode) {
+        if (mode == CatacombsMode.MASTER) return 1;
+        return switch (floor) {
+            case ENTRANCE, FLOOR_ONE -> 0.3;
+            case FLOOR_TWO -> 0.4;
+            case FLOOR_THREE -> 0.5;
+            case FLOOR_FOUR -> 0.6;
+            case FLOOR_FIVE -> 0.7;
+            case FLOOR_SIX -> 0.85;
+            case FLOOR_SEVEN -> 1;
+        };
     }
 
     private static Set<CatacombsPuzzle> puzzlesFor(CatacombsFloor floor) {

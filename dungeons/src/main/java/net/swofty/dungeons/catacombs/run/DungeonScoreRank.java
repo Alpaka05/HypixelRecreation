@@ -9,8 +9,7 @@ public enum DungeonScoreRank {
     A("A", 230),
     B("B", 160),
     C("C", 100),
-    D("D", 40),
-    NONE("", 0);
+    D("D", 0);
 
     private final String displayName;
     private final int minimumScore;
@@ -33,6 +32,6 @@ public enum DungeonScoreRank {
                 .sorted(Comparator.comparingInt(DungeonScoreRank::minimumScore).reversed())
                 .filter(rank -> score >= rank.minimumScore)
                 .findFirst()
-                .orElse(NONE);
+                .orElse(D);
     }
 }

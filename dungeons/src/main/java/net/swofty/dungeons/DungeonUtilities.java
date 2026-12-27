@@ -11,7 +11,7 @@ public final class DungeonUtilities {
 
     public static Stream<Map.Entry<Integer, Integer>> loopOverDungeonRooms(DungeonsData data) {
         return Stream.iterate(0, i -> i < data.getWidth() * data.getHeight(), i -> i + 1)
-                .map(i -> Map.entry(i % data.getWidth(), i / data.getHeight()));
+                .map(i -> Map.entry(i % data.getWidth(), i / data.getWidth()));
     }
 
     public static List<int[]> getFreeNeighbours(int x, int y, CatacombsDungeon dungeon, DungeonsData data) {

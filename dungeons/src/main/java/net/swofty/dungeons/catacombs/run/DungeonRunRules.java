@@ -7,7 +7,9 @@ public record DungeonRunRules(
         int maximumPartySize,
         int bonusScoreCap,
         boolean automaticGhostRevive,
-        boolean trapRoomsEnabled
+        boolean trapRoomsEnabled,
+        double requiredSecretRatio,
+        double scoreMultiplier
 ) {
     public boolean allowsPartySize(int size) {
         return size >= minimumPartySize && size <= maximumPartySize;
