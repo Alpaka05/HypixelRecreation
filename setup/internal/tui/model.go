@@ -105,7 +105,11 @@ type statusMsg struct {
 
 type eventMsg installer.Event
 type depsMsg error
-type logsMsg string
+type logsMsg struct {
+	stream *logStream
+	line   string
+	ended  bool
+}
 
 type depsReportMsg struct {
 	report installer.DependencyReport
@@ -192,11 +196,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m.updateDeps(msg)
 		case screenLogs:
 			if msg.String() == "esc" || msg.String() == "q" {
-				if activeLogs != nil {
-					_ = activeLogs.Close()
-					activeLogs = nil
-					activeLogScan = nil
-				}
+				closeActiveLog()
 				m.screen = screenDashboard
 				return m, refreshStatus()
 			}
@@ -272,12 +272,18 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nextEvent()
 	case logsMsg:
-		m.logs.SetContent(appendLine(m.logs.View(), string(msg)))
-		m.logs.GotoBottom()
-		if string(msg) == "logs ended" {
+		if msg.stream != activeLog {
 			return m, nil
 		}
-		return m, nextLog()
+		if msg.ended {
+			activeLog = nil
+			m.logs.SetContent(appendLine(m.logs.View(), "logs ended"))
+			m.logs.GotoBottom()
+			return m, nil
+		}
+		m.logs.SetContent(appendLine(m.logs.View(), msg.line))
+		m.logs.GotoBottom()
+		return m, nextLog(activeLog)
 	case spinner.TickMsg:
 		var cmd tea.Cmd
 		m.spinner, cmd = m.spinner.Update(msg)
@@ -380,6 +386,8 @@ func (m Model) updateHome(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.cfg.Reinstall = true
 		m.cfg.OnlineMode = true
 		m.startBasics()
+	case "Diagnose startup":
+		return m.startDoctor()
 	case "Check dependencies":
 		return m.enterDeps(installer.CheckDependenciesReport(context.Background()), screenHome)
 	case "Quit":
@@ -416,6 +424,8 @@ func (m Model) updateDashboard(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m, cmd
 	}
 	switch selectedTitle(m.menu) {
+	case "Diagnose startup":
+		return m.startDoctor()
 	case "Refresh status":
 		return m, refreshStatus()
 	case "Start all":
@@ -425,7 +435,9 @@ func (m Model) updateDashboard(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "Stop all":
 		return m.startComposeRun("Stopping containers", "stop")
 	case "Rebuild and update":
-		return m.startComposeRun("Rebuilding images", "build", "--no-cache")
+		return m.startRun("Rebuilding and checking startup", func(r *installer.Runner) error {
+			return r.Reconfigure(context.Background(), m.cfg)
+		})
 	case "Configure servers/services":
 		m.cfg.Reinstall = false
 		m.configureMulti("Select servers", allServerOptions(), m.cfg.Servers, true)
@@ -735,6 +747,17 @@ func (m Model) startMakeStaff(username string) (tea.Model, tea.Cmd) {
 	}
 }
 
+func (m Model) startDoctor() (tea.Model, tea.Cmd) {
+	return m.startRun("Collecting read-only startup diagnostics", func(r *installer.Runner) error {
+		var report strings.Builder
+		err := installer.RunDoctor(context.Background(), m.cfg.InstallDir, &report)
+		for _, line := range strings.Split(strings.TrimSpace(report.String()), "\n") {
+			r.Events <- installer.Event{Line: line}
+		}
+		return err
+	})
+}
+
 func (m Model) startComposeRun(title string, args ...string) (tea.Model, tea.Cmd) {
 	m.screen = screenRun
 	m.runTitle = title
@@ -805,18 +828,16 @@ func (m Model) startLogs() (tea.Model, tea.Cmd) {
 }
 
 func (m Model) openLogs(name string) (tea.Model, tea.Cmd) {
-	activeLogs = nil
-	activeLogScan = nil
+	closeActiveLog()
 	rc, err := installer.ContainerLogs(context.Background(), name, "80")
 	if err != nil {
 		m.err = err
 		return m, nil
 	}
-	activeLogs = rc
-	activeLogScan = bufio.NewScanner(rc)
+	activeLog = &logStream{rc: rc, scan: bufio.NewScanner(rc)}
 	m.screen = screenLogs
 	m.logs.SetContent("Logs for " + name)
-	return m, nextLog()
+	return m, nextLog(activeLog)
 }
 
 func (m *Model) refreshInstallState() {
@@ -866,14 +887,15 @@ func (m *Model) resizeActiveList() {
 
 func homeItems(hasInstall bool) []list.Item {
 	if hasInstall {
-		return []list.Item{item("Manage existing installation"), item("Fresh reinstall"), item("Check dependencies"), item("Quit")}
+		return []list.Item{item("Manage existing installation"), item("Fresh reinstall"), item("Check dependencies"), item("Diagnose startup"), item("Quit")}
 	}
-	return []list.Item{item("Install"), item("Check dependencies"), item("Quit")}
+	return []list.Item{item("Install"), item("Check dependencies"), item("Diagnose startup"), item("Quit")}
 }
 
 func dashboardItems() []list.Item {
 	return []list.Item{
 		item("Refresh status"),
+		item("Diagnose startup"),
 		item("Start all"),
 		item("Stop all"),
 		item("Rebuild and update"),
@@ -923,34 +945,43 @@ func checkDepsReport(back screen) tea.Cmd {
 var activeEvents <-chan installer.Event
 
 func nextEvent() tea.Cmd {
+	events := activeEvents
+	if events == nil {
+		return nil
+	}
 	return func() tea.Msg {
-		if activeEvents == nil {
-			return nil
-		}
-		ev, ok := <-activeEvents
+		ev, ok := <-events
 		if !ok {
-			activeEvents = nil
 			return eventMsg{Done: true}
 		}
 		return eventMsg(ev)
 	}
 }
 
-var activeLogs io.ReadCloser
-var activeLogScan *bufio.Scanner
+type logStream struct {
+	rc   io.ReadCloser
+	scan *bufio.Scanner
+}
 
-func nextLog() tea.Cmd {
+var activeLog *logStream
+
+func closeActiveLog() {
+	if activeLog != nil {
+		_ = activeLog.rc.Close()
+		activeLog = nil
+	}
+}
+
+func nextLog(stream *logStream) tea.Cmd {
+	if stream == nil {
+		return nil
+	}
 	return func() tea.Msg {
-		if activeLogs == nil || activeLogScan == nil {
-			return nil
+		if !stream.scan.Scan() {
+			_ = stream.rc.Close()
+			return logsMsg{stream: stream, ended: true}
 		}
-		if !activeLogScan.Scan() {
-			_ = activeLogs.Close()
-			activeLogs = nil
-			activeLogScan = nil
-			return logsMsg("logs ended")
-		}
-		return logsMsg(activeLogScan.Text())
+		return logsMsg{stream: stream, line: stream.scan.Text()}
 	}
 }
 

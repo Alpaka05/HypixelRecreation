@@ -29,8 +29,8 @@ public class NPCEntityImpl extends EntityCreature implements NPCViewable {
     private List<HypixelPlayer> inRangeOf = Collections.synchronizedList(new ArrayList<>());
     private final String username;
 
-    private final String skinTexture;
-    private final String skinSignature;
+    private String skinTexture;
+    private String skinSignature;
     private String[] holograms;
     private Pos lastHologramPosition;
 
@@ -53,11 +53,12 @@ public class NPCEntityImpl extends EntityCreature implements NPCViewable {
         setNoGravity(true);
         setAutoViewable(false);
 
+        Instance instance = config.instance(viewer);
         PlayerHolograms.ExternalPlayerHologram holo = PlayerHolograms.ExternalPlayerHologram.builder()
             .pos(pos.add(0, getBoundingBox().height() - 0.1f, 0))
             .text(holograms)
             .player(viewer)
-            .instance(config.instance())
+            .instance(instance)
             .build();
 
         this.holo = holo;
@@ -65,7 +66,7 @@ public class NPCEntityImpl extends EntityCreature implements NPCViewable {
             PlayerHolograms.addExternalPlayerHologram(holo);
         }
 
-        setInstance(config.instance(), pos);
+        setInstance(instance, pos);
         addViewer(viewer);
         setCustomNameVisible(false);
 
@@ -127,19 +128,25 @@ public class NPCEntityImpl extends EntityCreature implements NPCViewable {
 
     @Override
     public void updateNPC() {
+        Pos configuredPosition = config.position(viewer);
+        if (!getPosition().asVec().equals(configuredPosition.asVec())) {
+            teleport(configuredPosition);
+        }
+
         Pos npcPosition = getPosition();
         if (!npcPosition.asVec().equals(lastHologramPosition.asVec()) && config.shouldDisplayHolograms(viewer)) {
             PlayerHolograms.relocateExternalPlayerHologram(holo, npcPosition.add(0, getBoundingBox().height() - 0.1f, 0));
             lastHologramPosition = npcPosition;
         }
 
-        if (!getPose().equals(config.pose(viewer))) {
-            setPose(config.pose(viewer));
+        EntityPose pose = config.pose(viewer);
+        if (!getPose().equals(pose)) {
+            setPose(pose);
             viewer.sendPacket(new EntityMetaDataPacket(
                 getEntityId(),
                 Map.of(
                     MetadataDef.POSE.index(),
-                    Metadata.Pose(config.pose(viewer))
+                    Metadata.Pose(pose)
                 )
             ));
         }
@@ -169,6 +176,8 @@ public class NPCEntityImpl extends EntityCreature implements NPCViewable {
                     )
                 );
             });
+            this.skinTexture = actualSkinTexture;
+            this.skinSignature = actualSkinSignature;
         }
     }
 }

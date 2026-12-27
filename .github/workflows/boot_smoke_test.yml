@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  WORLD_ASSETS_URL: https://files.catbox.moe/flri48.zip
+  WORLD_ASSETS_URL: https://github.com/Swofty-Developments/HypixelRecreation/releases/download/world-assets/world-assets.zip
   INSTALL_DIR: /home/runner/hypixel-skyblock
   LOG_DIR: ${{ github.workspace }}/smoke-logs
   COMPOSE_PROJECT_NAME: hypixel-skyblock
@@ -29,8 +29,43 @@ env:
   LOG_TAIL: '80'
 
 jobs:
+  startup-checks:
+    name: Startup diagnostics and installer regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GOMAXPROCS: '2'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: setup/go.mod
+          cache-dependency-path: setup/go.sum
+      - name: Race and static checks
+        working-directory: setup
+        run: |
+          go test -race ./...
+          go vet ./...
+      - name: Verify checked startup and read-only doctor with one container
+        working-directory: setup
+        env:
+          HYPIXEL_STARTUP_DOCKER_TEST: '1'
+        run: go test ./internal/installer -run '^TestCheckedStartupWithDocker$' -v -count=1
+      - name: Build documentation
+        run: |
+          npm ci --prefix website --no-audit --no-fund
+          npm run build --prefix website
+      - name: Check supported installer builds
+        working-directory: setup
+        run: |
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
+            GOOS="${target%/*}" GOARCH="${target#*/}" CGO_ENABLED=0 \
+              go build -o "$RUNNER_TEMP/installer-${target%/*}-${target#*/}" ./cmd/skyblock-installer
+          done
+
   boot:
     name: Install through the installer and boot every server type
+    needs: startup-checks
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -92,7 +127,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/world-assets
-          key: world-assets-flri48
+          key: world-assets-v2
 
       - name: Download world assets
         if: steps.world-assets.outputs.cache-hit != 'true'
@@ -123,7 +158,7 @@ jobs:
           missing=0
           for type in $declared; do
             lower=$(printf '%s' "$type" | tr '[:upper:]' '[:lower:]')
-            if ! printf '%s\n' "$generated" | grep -qx "hypixelcore_$lower"; then
+            if ! printf '%s\n' "$generated" | grep -x "hypixelcore_$lower" >/dev/null; then
               echo "::error::the generated Compose file has no container for $type"
               missing=1
             fi
@@ -141,7 +176,7 @@ jobs:
           SERVICE_READY='initialized!'
           PROXY_PLUGIN_READY='Loaded plugin skyblock'
           FATAL_PATTERN='Exception in thread|ExceptionInInitializerError|NoClassDefFoundError|NoSuchMethodError|OutOfMemoryError|Couldn.t connect to proxy|No TypeLoader found|Error occurred during initialization of VM|Could not create the Java Virtual Machine|A fatal error has been detected by the Java Runtime Environment|Unable to load plugin|Failed to load plugin'
-          IGNORED_PATTERN='is not online!'
+          IGNORED_PATTERN='is not online!|^NOTE: Picked up JDK_JAVA_OPTIONS:|^Picked up JAVA_TOOL_OPTIONS:'
 
           FAILURES=0
           BOOTED=0
@@ -212,7 +247,7 @@ jobs:
                 fail "$name hit a fatal error while booting: $excerpt" "$id"
                 return 1
               fi
-              if printf '%s\n' "$logs" | grep -qF "$needle"; then
+              if printf '%s\n' "$logs" | grep -F "$needle" >/dev/null; then
                 return 0
               fi
               status=$(docker inspect -f '{{.State.Status}}' "$id")
@@ -265,7 +300,7 @@ jobs:
           echo "::group::Starting the proxy"
           docker compose up -d proxy
           wait_healthy proxy "$PROXY_TIMEOUT" || exit 1
-          if ! docker logs "$(container proxy)" 2>&1 | grep -qF "$PROXY_PLUGIN_READY"; then
+          if ! docker logs "$(container proxy)" 2>&1 | grep -F "$PROXY_PLUGIN_READY" >/dev/null; then
             fail "the proxy came up without loading the SkyBlock plugin" "$(container proxy)"
             exit 1
           fi
@@ -369,6 +404,15 @@ jobs:
               docker logs "$id" > "$LOG_DIR/$name.log" 2>&1 || true
             fi
           done
+
+      - name: Collect redacted startup diagnosis
+        if: always()
+        run: |
+          mkdir -p "$LOG_DIR"
+          if [ -x "$RUNNER_TEMP/skyblock-installer" ] && [ -d "$INSTALL_DIR" ]; then
+            "$RUNNER_TEMP/skyblock-installer" --doctor --dir "$INSTALL_DIR" \
+              --report "$LOG_DIR/startup-report.txt" || true
+          fi
 
       - name: Upload container logs
         if: always()

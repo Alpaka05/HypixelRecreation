@@ -88,23 +88,18 @@ public class SkillLoader {
                     return config.description;
                 }
 
-                // Parsed once and reused. getRewards() is hit from hot paths: the action bar loop runs every
-                // 4 ticks and goes getDefense -> SkyBlock level -> getTotalXP -> getReward(level) for every
-                // completed skill level, which re-parsed the whole config each time and dropped TPS to ~1.
-                private volatile SkillReward[] cachedRewards;
+                private SkillReward[] cachedRewards = null;
 
                 @Override
                 public SkillReward[] getRewards() {
-                    SkillReward[] cached = cachedRewards;
-                    if (cached == null) {
+                    if (cachedRewards == null) {
                         List<SkillReward> rewards = new ArrayList<>();
                         for (SkillRewardEntry entry : config.rewards) {
                             rewards.add(parseReward(entry));
                         }
-                        cached = rewards.toArray(new SkillReward[0]);
-                        cachedRewards = cached;
+                        cachedRewards = rewards.toArray(new SkillReward[0]);
                     }
-                    return cached;
+                    return cachedRewards;
                 }
             };
         } catch (Exception e) {

@@ -31,15 +31,11 @@ import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import com.velocitypowered.api.proxy.server.ServerInfo;
 import com.velocitypowered.api.proxy.server.ServerPing;
-import com.velocitypowered.proxy.connection.client.ConnectedPlayer;
-import com.velocitypowered.proxy.network.Connections;
 import com.viaversion.viabackwards.ViaBackwardsPlatformImpl;
 import com.viaversion.viarewind.ViaRewindPlatformImpl;
 import com.viaversion.viaversion.ViaManagerImpl;
 import com.viaversion.viaversion.commands.ViaCommandHandler;
 import io.github.retrooper.packetevents.velocity.factory.VelocityPacketEventsBuilder;
-import io.netty.channel.Channel;
-import io.netty.channel.ChannelPipeline;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import net.swofty.commons.LobbyDestination;
@@ -49,7 +45,13 @@ import net.swofty.commons.config.ConfigProvider;
 import net.swofty.commons.config.Settings;
 import net.swofty.commons.data.SwoftyData;
 import net.swofty.commons.protocol.RedisProtocol;
-import net.swofty.commons.protocol.objects.proxy.from.*;
+import net.swofty.commons.protocol.objects.proxy.from.BroadcastStaffChatProtocol;
+import net.swofty.commons.protocol.objects.proxy.from.DoesServerHaveIslandProtocol;
+import net.swofty.commons.protocol.objects.proxy.from.GivePlayersOriginTypeProtocol;
+import net.swofty.commons.protocol.objects.proxy.from.PingServerProtocol;
+import net.swofty.commons.protocol.objects.proxy.from.PlayerSwitchedProtocol;
+import net.swofty.commons.protocol.objects.proxy.from.RunEventProtocol;
+import net.swofty.commons.protocol.objects.proxy.from.TeleportProtocol;
 import net.swofty.commons.protocol.objects.punishment.GetActivePunishmentProtocol;
 import net.swofty.commons.punishment.ActivePunishment;
 import net.swofty.commons.punishment.PunishmentMessages;
@@ -63,7 +65,12 @@ import net.swofty.commons.redis.RedisMessageHandler;
 import net.swofty.commons.text.Text;
 import net.swofty.proxyapi.ProxyService;
 import net.swofty.redisapi.api.RedisAPI;
-import net.swofty.velocity.command.*;
+import net.swofty.velocity.command.LimboCommand;
+import net.swofty.velocity.command.LobbyCommand;
+import net.swofty.velocity.command.LoginCommand;
+import net.swofty.velocity.command.ProtocolVersionCommand;
+import net.swofty.velocity.command.RegisterCommand;
+import net.swofty.velocity.command.ServerStatusCommand;
 import net.swofty.velocity.data.AuthenticationDatabase;
 import net.swofty.velocity.data.CoopDatabase;
 import net.swofty.velocity.data.ProfilesDatabase;
@@ -73,7 +80,6 @@ import net.swofty.velocity.gamemanager.BalanceConfiguration;
 import net.swofty.velocity.gamemanager.BalanceConfigurations;
 import net.swofty.velocity.gamemanager.GameManager;
 import net.swofty.velocity.gamemanager.TransferHandler;
-import net.swofty.velocity.packet.PlayerChannelHandler;
 import net.swofty.velocity.packet.listener.PlayerMovementListener;
 import net.swofty.velocity.presence.PresencePublisher;
 import net.swofty.velocity.redis.RedisHandlerRegistry;
@@ -171,7 +177,6 @@ public class SkyBlockVelocity {
         // Register packets
         server.getEventManager().register(this, PostLoginEvent.class,
             (AwaitingEventExecutor<PostLoginEvent>) postLoginEvent -> EventTask.withContinuation(continuation -> {
-                injectPlayer(postLoginEvent.getPlayer());
                 TestFlowManager.handlePlayerJoin(postLoginEvent.getPlayer().getUsername());
                 PresencePublisher.publish(postLoginEvent.getPlayer(), true, (String) null, null);
 
@@ -196,7 +201,6 @@ public class SkyBlockVelocity {
                     // Handle test flow player leave
                     TestFlowManager.handlePlayerLeave(disconnectEvent.getPlayer().getUsername());
                     PresencePublisher.publish(disconnectEvent.getPlayer(), false, (String) null, null);
-                    removePlayer(disconnectEvent.getPlayer());
                 })
         );
 
@@ -431,69 +435,103 @@ public class SkyBlockVelocity {
 
     @Subscribe
     public void onServerCrash(KickedFromServerEvent event) {
-        if (checkPunished(event.getPlayer())) {
+        Player player = event.getPlayer();
+        if (checkPunished(player)) {
             return;
         }
 
-        // Send the player to the limbo
         RegisteredServer originalServer = event.getServer();
         Component reason = event.getServerKickReason().orElseGet(() ->
             ProxyText.render("<c>Your connection to the server was lost. Please try again later."));
         ServerType serverType = GameManager.getTypeFromRegisteredServer(originalServer);
+
+        if (originalServer.equals(limboServer)) {
+            onLimboUnavailable(event, reason);
+            return;
+        }
 
         event.setResult(KickedFromServerEvent.RedirectPlayer.create(
             limboServer,
             null
         ));
 
-        TransferHandler transferHandler = new TransferHandler(event.getPlayer());
+        TransferHandler transferHandler = new TransferHandler(player);
 
         CompletableFuture.delayedExecutor(GameManager.SLEEP_TIME + 300, TimeUnit.MILLISECONDS)
             .execute(() -> {
-                // Determine if the registeredServer disconnect was due to a crash —
-                // if it was, send the player to another server of that type;
-                // otherwise disconnect them with the original reason.
+                if (!player.isActive()) {
+                    transferHandler.forceRemoveFromLimbo();
+                    return;
+                }
+                boolean leftLimbo = player.getCurrentServer()
+                    .map(connection -> !connection.getServer().equals(limboServer))
+                    .orElse(false);
+                if (leftLimbo) {
+                    return;
+                }
                 try {
-                    LinkedHashSet<ServerType> candidates = new LinkedHashSet<>();
-                    if (serverType != null && !LobbyDestination.isSessionType(serverType)) {
-                        candidates.add(serverType);
-                    }
-                    candidates.add(LobbyDestination.resolveDefaultDestination(serverType));
-                    candidates.add(ServerType.PROTOTYPE_LOBBY);
-
-                    ServerType serverTypeToTry = null;
-                    GameManager.GameServer server = null;
-                    for (ServerType candidate : candidates) {
-                        if (!GameManager.hasType(candidate) || !GameManager.isAnyEmpty(candidate)) {
-                            continue;
-                        }
-                        GameManager.GameServer candidateServer = BalanceConfigurations.getServerFor(event.getPlayer(), candidate);
-                        if (candidateServer == null || candidateServer.registeredServer().equals(originalServer)) {
-                            continue;
-                        }
-                        serverTypeToTry = candidate;
-                        server = candidateServer;
-                        break;
-                    }
+                    GameManager.GameServer server = fallbackServer(player, serverType, originalServer);
                     if (server == null) {
                         transferHandler.forceRemoveFromLimbo();
-                        event.getPlayer().disconnect(reason);
+                        player.disconnect(reason);
                         return;
                     }
                     transferHandler.transferTo(server.registeredServer());
 
-                    if (serverTypeToTry == serverType) {
-                        event.getPlayer().sendMessage(Text.of("<c>An exception occurred in your connection, so you were put into another server of the same type."));
+                    if (serverType != null && serverType == GameManager.getTypeFromRegisteredServer(server.registeredServer())) {
+                        player.sendMessage(Text.of("<c>An exception occurred in your connection, so you were put into another server of the same type."));
                     } else {
-                        event.getPlayer().sendMessage(Text.of("<c>An exception occurred in your connection, so you were put into a lobby."));
+                        player.sendMessage(Text.of("<c>An exception occurred in your connection, so you were put into a lobby."));
                     }
-                    event.getPlayer().sendMessage(Text.of("<7>Sending to server {}...", server.displayName()));
+                    player.sendMessage(Text.of("<7>Sending to server {}...", server.displayName()));
                 } catch (Exception e) {
-                    Logger.getAnonymousLogger().log(Level.SEVERE, "An exception occurred while trying to transfer " + event.getPlayer().getUsername() + " to " + serverType, e);
+                    Logger.getAnonymousLogger().log(Level.SEVERE, "An exception occurred while trying to transfer " + player.getUsername() + " to " + serverType, e);
                     transferHandler.forceRemoveFromLimbo();
-                    event.getPlayer().disconnect(reason);
+                    player.disconnect(reason);
                 }
             });
+    }
+
+    private void onLimboUnavailable(KickedFromServerEvent event, Component reason) {
+        Player player = event.getPlayer();
+        new TransferHandler(player).forceRemoveFromLimbo();
+        if (event.kickedDuringServerConnect()) {
+            return;
+        }
+        if (unauthenticated.contains(player.getUniqueId())) {
+            event.setResult(KickedFromServerEvent.DisconnectPlayer.create(reason));
+            return;
+        }
+        GameManager.GameServer lobby = fallbackServer(player, null, limboServer);
+        if (lobby == null) {
+            event.setResult(KickedFromServerEvent.DisconnectPlayer.create(reason));
+            return;
+        }
+        event.setResult(KickedFromServerEvent.RedirectPlayer.create(
+            lobby.registeredServer(),
+            ProxyText.render("<c>An exception occurred in your connection, so you were put into a lobby.")
+        ));
+    }
+
+    private static GameManager.GameServer fallbackServer(Player player, ServerType serverType, RegisteredServer excluded) {
+        LinkedHashSet<ServerType> candidates = new LinkedHashSet<>();
+        if (serverType != null && !LobbyDestination.isSessionType(serverType)) {
+            candidates.add(serverType);
+        }
+        candidates.add(LobbyDestination.resolveDefaultDestination(serverType));
+        candidates.add(ServerType.PROTOTYPE_LOBBY);
+
+        for (ServerType candidate : candidates) {
+            if (!GameManager.hasType(candidate) || !GameManager.isAnyEmpty(candidate)) {
+                continue;
+            }
+            GameManager.GameServer candidateServer = BalanceConfigurations.getServerFor(player, candidate);
+            if (candidateServer == null || candidateServer.registeredServer().equals(excluded)) {
+                continue;
+            }
+            return candidateServer;
+        }
+        return null;
     }
 
     @Subscribe
@@ -501,7 +539,7 @@ public class SkyBlockVelocity {
         event.setPing(new ServerPing(
             event.getPing().getVersion(),
             new ServerPing.Players(server.getPlayerCount(), 200000, List.of()),
-            Text.legacy("§f                 §aHypixel Network §c[1.8/26.2]\n§f   §6§lSB 0.27 TORRHUS & SAFARI §7| §e§lSUMMER EVENT").asComponent(),
+            Text.legacy("§f                 §aHypixel Network §c[1.8/26.3]\n§f   §6§lSB 0.27 TORRHUS & SAFARI §7| §e§lSUMMER EVENT").asComponent(),
             event.getPing().getFavicon().orElse(null)
         ));
     }
@@ -546,19 +584,4 @@ public class SkyBlockVelocity {
             .filter(Objects::nonNull);
     }
 
-    private void injectPlayer(final Player player) {
-        final ConnectedPlayer connectedPlayer = (ConnectedPlayer) player;
-        Channel channel = connectedPlayer.getConnection().getChannel();
-        ChannelPipeline pipeline = channel.pipeline();
-        pipeline.addBefore(Connections.HANDLER, "PACKET", new PlayerChannelHandler(player));
-    }
-
-    private void removePlayer(final Player player) {
-        final ConnectedPlayer connectedPlayer = (ConnectedPlayer) player;
-        final Channel channel = connectedPlayer.getConnection().getChannel();
-
-        channel.eventLoop().submit(() -> {
-            channel.pipeline().remove("PACKET");
-        });
-    }
 }
