@@ -208,6 +208,17 @@ public abstract class SkyBlockMob extends EntityCreature {
         return statistics.sub(toSubtract);
     }
 
+    /**
+     * Minecraft caps the max health attribute at 1024 and Minestom clamps health to it, which would leave
+     * every stronger mob with 1024 health. The base value keeps the real figure.
+     */
+    @Override
+    public double getAttributeValue(@NotNull Attribute attribute) {
+        return attribute == Attribute.MAX_HEALTH
+                ? getAttribute(attribute).getBaseValue()
+                : super.getAttributeValue(attribute);
+    }
+
     @Override
     public boolean damage(@NotNull Damage damage) {
         float healthBefore = getHealth();
