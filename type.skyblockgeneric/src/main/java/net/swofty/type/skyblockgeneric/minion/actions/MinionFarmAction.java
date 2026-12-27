@@ -40,9 +40,4 @@ public class MinionFarmAction extends MinionAction {
         });
         return rollItems(farm.drops(), null);
     }
-
-    @Override
-    public boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island) {
-        return minion.isStorageFull();
-    }
 }

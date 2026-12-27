@@ -27,7 +27,6 @@ import java.util.List;
 public abstract class MinionAction {
 
     public abstract @NonNull List<SkyBlockItem> onAction(MinionActionEvent event, IslandMinionData.IslandMinion minion, Instance island);
-    public abstract boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island);
 
     @Getter
     @Setter
@@ -57,11 +56,11 @@ public abstract class MinionAction {
             if (outputMultiplier > 1.0) {
                 item.setAmount((int) Math.floor(item.getAmount() * outputMultiplier));
             }
-            boolean hasAdded = islandMinion.addItem(item);
+            int overflow = islandMinion.addItem(item);
             double sellAmount = !item.hasComponent(SellableComponent.class) ? 0 :
                     item.getComponent(SellableComponent.class).getSellValue();
 
-            if (!hasAdded && sellAmount > 0) {
+            if (overflow > 0 && sellAmount > 0) {
                 MinionShippingExtension shippingExtension = (MinionShippingExtension)
                         extensionData.getOfType(MinionShippingExtension.class);
                 if (shippingExtension.getItemTypePassedIn() == null)
@@ -69,8 +68,8 @@ public abstract class MinionAction {
 
                 SkyBlockItem shippingItem = new SkyBlockItem(shippingExtension.getItemTypePassedIn());
                 double percentage = shippingItem.getComponent(MinionShippingComponent.class).getPercentageOfOriginalPrice();
-                double sellValue = sellAmount * item.getAmount() * (percentage / 100);
-                shippingExtension.addCoins(sellValue, item.getAmount());
+                double sellValue = sellAmount * overflow * (percentage / 100);
+                shippingExtension.addCoins(sellValue, overflow);
 
                 extensionData.setData(MinionExtensions.SHIPPING_SLOT.getSlots()[0], shippingExtension);
             }

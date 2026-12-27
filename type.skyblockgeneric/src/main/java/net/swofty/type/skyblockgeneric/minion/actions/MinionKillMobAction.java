@@ -6,10 +6,8 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
-import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
@@ -94,31 +92,5 @@ public class MinionKillMobAction extends MinionAction {
         });
 
         return new ArrayList<>();
-    }
-
-    @Override
-    public boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island) {
-        SkyBlockMob toKill = this.mobSupplier.get();
-        if (toKill.getLootTable() == null) throw new RuntimeException("Mob has no loot table");
-        List<ItemType> lootTableItems = toKill.getLootTable().getLootTableItems();
-        List<ItemQuantifiable> itemsInMinion = minion.getItemsInMinion();
-
-        if (itemsInMinion.stream().noneMatch(item -> {
-            return lootTableItems.contains(item.getItem().getAttributeHandler().getPotentialType());
-        })) {
-            return true; // No items in minion that are in the loot table
-        }
-
-        boolean shouldAllow = false;
-        for (ItemQuantifiable item : itemsInMinion) {
-            ItemType itemType = item.getItem().getAttributeHandler().getPotentialType();
-            if (lootTableItems.contains(itemType)) {
-                if (item.getAmount() != 64) {
-                    shouldAllow = true;
-                }
-            }
-        }
-
-        return !shouldAllow;
     }
 }

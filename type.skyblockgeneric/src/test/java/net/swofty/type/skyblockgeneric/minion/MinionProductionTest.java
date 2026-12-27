@@ -4,13 +4,20 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.item.Material;
+import net.minestom.server.timer.Scheduler;
 import net.minestom.server.utils.Direction;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.skyblockgeneric.entity.MinionEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.ConfigurableSkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.MinionShippingComponent;
+import net.swofty.type.skyblockgeneric.item.components.SellableComponent;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensionData;
+import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensions;
+import net.swofty.type.skyblockgeneric.minion.extension.extensions.MinionShippingExtension;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,12 +26,14 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -50,6 +59,7 @@ class MinionProductionTest {
     @AfterEach
     void cleanup() {
         List.copyOf(SkyBlockMob.getMobs()).forEach(SkyBlockMob::remove);
+        List.copyOf(MinionEntityImpl.getActiveMinions()).forEach(MinionEntityImpl::remove);
     }
 
     @ParameterizedTest
@@ -99,7 +109,75 @@ class MinionProductionTest {
 
         assertEquals(IntStream.rangeClosed(minimum, maximum).boxed().collect(Collectors.toSet()), amounts);
         assertEquals(1, minion.getItemsInMinion().size());
-        assertTrue(minion.getItemsInMinion().getFirst().getAmount() > 64 - maximum);
+        assertEquals(minion.getMinion().asSkyBlockMinion().getTiers().getFirst().storage(),
+                minion.getItemsInMinion().getFirst().getAmount());
+        assertTrue(minion.isStorageFull());
+    }
+
+    @Test
+    void hopperSellsOnlyWhatDoesNotFit() {
+        ConfigurableSkyBlockItem hopper = new ConfigurableSkyBlockItem("BUDGET_HOPPER", Material.HOPPER, List.of(), Map.of());
+        hopper.addComponent(new MinionShippingComponent(50), true);
+        hopper.register();
+        ConfigurableSkyBlockItem clay = new ConfigurableSkyBlockItem("CLAY_BALL", Material.CLAY_BALL, List.of(), Map.of());
+        clay.addComponent(new SellableComponent(3), true);
+        clay.register();
+
+        try {
+            IslandMinionData.IslandMinion minion = place(MinionRegistry.CLAY);
+            minion.addItem(new SkyBlockItem(ItemType.CLAY_BALL, 62));
+            MinionShippingExtension shipping = new MinionShippingExtension(ItemType.BUDGET_HOPPER, null);
+            minion.getExtensionData().setData(MinionExtensions.SHIPPING_SLOT.getSlots()[0], shipping);
+
+            MinionAction.onMinionIteration(minion, minion.getMinion().asSkyBlockMinion(),
+                    List.of(new SkyBlockItem(ItemType.CLAY_BALL, 4)));
+
+            assertEquals(64, minion.getItemsInMinion().getFirst().getAmount());
+            assertEquals("BUDGET_HOPPER:2.0:3.0", shipping.toString());
+        } finally {
+            new ConfigurableSkyBlockItem("BUDGET_HOPPER", Material.HOPPER, List.of(), Map.of()).register();
+            new ConfigurableSkyBlockItem("CLAY_BALL", Material.CLAY_BALL, List.of(), Map.of()).register();
+        }
+    }
+
+    @Test
+    void fullMinionWithSeveralSlotsStopsUntilItIsEmptied() {
+        IslandMinionData.IslandMinion minion = place(MinionRegistry.COBBLESTONE, 2);
+        minion.getMinionEntity().setInstance(island, MINION.add(0.5, 0, 0.5)).join();
+        minion.addItem(new SkyBlockItem(ItemType.COBBLESTONE, 191));
+        MinionHandler.InternalMinionTags tags = minion.getInternalMinionTags();
+
+        tickHandler();
+        assertEquals(MinionHandler.InternalMinionTags.State.IDLE, tags.getState());
+
+        minion.addItem(new SkyBlockItem(ItemType.COBBLESTONE, 1));
+        tickHandler();
+        assertEquals(MinionHandler.InternalMinionTags.State.BAD_FULL, tags.getState());
+
+        minion.setItemsInMinion(new ArrayList<>());
+        tickHandler();
+        assertEquals(MinionHandler.InternalMinionTags.State.IDLE, tags.getState());
+    }
+
+    @Test
+    void fullMinionFinishesItsLastHarvest() {
+        IslandMinionData.IslandMinion minion = place(MinionRegistry.COBBLESTONE);
+        minion.getMinionEntity().setInstance(island, MINION.add(0.5, 0, 0.5)).join();
+        minion.addItem(new SkyBlockItem(ItemType.COBBLESTONE, 64));
+        MinionHandler.InternalMinionTags tags = minion.getInternalMinionTags();
+        AtomicInteger harvests = new AtomicInteger();
+        tags.setPoints(Collections.nCopies(7, MINION.add(2, -1, 0)));
+        tags.setAction(harvests::incrementAndGet);
+        tags.setState(MinionHandler.InternalMinionTags.State.ROTATING);
+
+        for (int i = 0; i < 10; i++) tickHandler();
+
+        assertEquals(1, harvests.get());
+        assertEquals(MinionHandler.InternalMinionTags.State.BAD_FULL, tags.getState());
+    }
+
+    private static void tickHandler() {
+        new MinionHandler(Scheduler.newScheduler()).start();
     }
 
     @Test
@@ -181,8 +259,12 @@ class MinionProductionTest {
     }
 
     private static IslandMinionData.IslandMinion place(MinionRegistry type) {
+        return place(type, 1);
+    }
+
+    private static IslandMinionData.IslandMinion place(MinionRegistry type, int tier) {
         IslandMinionData.IslandMinion minion = new IslandMinionData.IslandMinion(
-                UUID.randomUUID(), MINION, type, 1, new ArrayList<>(), 0,
+                UUID.randomUUID(), MINION, type, tier, new ArrayList<>(), 0,
                 System.currentTimeMillis(), null, new MinionHandler.InternalMinionTags(),
                 new MinionExtensionData(), false);
         minion.setMinionEntity(new MinionEntityImpl(minion, type.asSkyBlockMinion()));

@@ -74,40 +74,36 @@ public class IslandMinionData {
         }
 
         public boolean isStorageFull() {
-            int capacity = minion.asSkyBlockMinion().getTiers().get(getTier() - 1).getSlots() * 64;
-            return itemsInMinion.stream().mapToInt(ItemQuantifiable::getAmount).sum() >= capacity;
+            return getFreeStorage() <= 0;
         }
 
-        public boolean addItem(SkyBlockItem item) {
-            int slots = minion.asSkyBlockMinion().getTiers().get(getTier() - 1).getSlots();
-            // Calculate the total number of items in minion as if they were in stacks of 64.
-            int totalItemsInStacks = itemsInMinion.stream().mapToInt(ItemQuantifiable::getAmount).sum();
+        private int getFreeStorage() {
+            int capacity = minion.asSkyBlockMinion().getTiers().get(getTier() - 1).getSlots() * 64;
+            return capacity - itemsInMinion.stream().mapToInt(ItemQuantifiable::getAmount).sum();
+        }
 
-            // Check if adding the new item would exceed the total slot capacity (slots * 64).
-            if ((totalItemsInStacks + item.getAmount()) > (slots * 64)) {
-                return false; // Do not add the item if it exceeds capacity.
-            }
+        /** Stores as much of the item as fits and returns the amount that did not. */
+        public int addItem(SkyBlockItem item) {
+            int stored = Math.min(item.getAmount(), Math.max(0, getFreeStorage()));
+            int overflow = item.getAmount() - stored;
+            if (stored == 0) return overflow;
 
-            // Increment the generatedItems counter by the amount of the new item.
-            setGeneratedItems(getGeneratedItems() + item.getAmount());
+            setGeneratedItems(getGeneratedItems() + stored);
 
-            // Check if the item already exists in the inventory.
             Optional<ItemQuantifiable> existingItem = itemsInMinion.stream()
                     .filter(materialQuantifiable -> materialQuantifiable.matchesType(item))
                     .findFirst();
 
             if (existingItem.isPresent()) {
-                // If the item exists, increase its amount.
-                existingItem.get().setAmount(existingItem.get().getAmount() + item.getAmount());
+                existingItem.get().setAmount(existingItem.get().getAmount() + stored);
             } else {
-                // If the item does not exist, add it as a new entry.
                 if (item.getAttributeHandler().getPotentialType() == null) {
                     throw new NullPointerException(
                             "Item type is null for " + item.getAttributeHandler().getTypeAsString());
                 }
-                itemsInMinion.add(new ItemQuantifiable(item.getAttributeHandler().getPotentialType(), item.getAmount()));
+                itemsInMinion.add(new ItemQuantifiable(item.getAttributeHandler().getPotentialType(), stored));
             }
-            return true;
+            return overflow;
         }
 
         public SkyBlockItem asSkyBlockItem() {

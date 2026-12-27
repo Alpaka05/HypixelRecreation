@@ -68,11 +68,6 @@ public class MinionMineCocoaBeansAction extends MinionAction {
         return List.of(new SkyBlockItem(ItemType.COCOA_BEANS, 3));
     }
 
-    @Override
-    public boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island) {
-        return minion.isStorageFull();
-    }
-
     private List<Pos> getLogPositions(IslandMinionData.IslandMinion minion, Instance island) {
         Pos minionPos = minion.getPosition();
 

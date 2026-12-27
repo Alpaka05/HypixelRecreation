@@ -63,9 +63,4 @@ public class MinionMineAction extends MinionAction {
                 new ArrayList<>() :
                 List.of(new SkyBlockItem(drop, ThreadLocalRandom.current().nextInt(minimumAmount, maximumAmount + 1)));
     }
-
-    @Override
-    public boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island) {
-        return minion.isStorageFull();
-    }
 }

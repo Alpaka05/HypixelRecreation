@@ -11,7 +11,6 @@ import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.commands.MinionGenerationCommand;
 import net.swofty.type.skyblockgeneric.entity.MinionEntityImpl;
-import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensionData;
 import net.swofty.type.skyblockgeneric.minion.extension.extensions.MinionShippingExtension;
@@ -119,14 +118,10 @@ public record MinionHandler(Scheduler scheduler) {
         }
 
         // Check if the minion is full
-        List<ItemQuantifiable> itemsInMinion = islandMinion.getItemsInMinion();
-        if (itemsInMinion.size() == tier.getSlots() && action.checkMaterials(
-                islandMinion,
-                instance
-        ) && extensionData.getOfType(MinionShippingExtension.class).getItemTypePassedIn() == null) {
+        if (tags.getState() != InternalMinionTags.State.ROTATING && islandMinion.isStorageFull()
+                && extensionData.getOfType(MinionShippingExtension.class).getItemTypePassedIn() == null) {
             // To not overload with replacing holograms if not needed
             if (tags.getState() == InternalMinionTags.State.BAD_FULL) return;
-            if (tags.getState() == InternalMinionTags.State.BAD_LOCATION) return;
 
             if (tags.getAssociatedHologram() != null) {
                 ServerHolograms.removeExternalHologram(tags.getAssociatedHologram());

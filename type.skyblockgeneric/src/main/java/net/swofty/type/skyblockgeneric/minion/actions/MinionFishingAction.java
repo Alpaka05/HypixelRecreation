@@ -40,9 +40,4 @@ public class MinionFishingAction extends MinionAction {
         event.setAction(() -> minion.getMinionEntity().swingAnimation());
         return rollItems(drops, null);
     }
-
-    @Override
-    public boolean checkMaterials(IslandMinionData.IslandMinion minion, Instance island) {
-        return minion.isStorageFull();
-    }
 }
