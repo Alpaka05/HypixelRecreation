@@ -21,6 +21,14 @@ public final class MiningHandlers {
     }
 
     /**
+     * Create a handler for soft blocks that break by vanilla hardness, fastest with a shovel.
+     * @param hardness Vanilla block hardness
+     */
+    public static SkyBlockMiningHandler shovel(double hardness) {
+        return new ShovelMiningHandler(hardness);
+    }
+
+    /**
      * Create an axe mining handler.
      * Uses FORAGING_SPEED stat for axes, fixed time for bare hands.
      * @param strength Block hardness for foraging speed calculation

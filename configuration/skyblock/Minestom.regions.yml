@@ -1025,3 +1025,120 @@ regions:
     y2: 180
     z2: -852
     serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_dragontail_bank
+    type: DRAGONTAIL_BANK
+    x1: -618
+    y1: 99
+    z1: -794
+    x2: -606
+    y2: 108
+    z2: -781
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_dragontail_bazaar
+    type: DRAGONTAIL_BAZAAR
+    x1: -630
+    y1: 100
+    z1: -801
+    x2: -619
+    y2: 108
+    z2: -789
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_dragontail_blacksmith
+    type: DRAGONTAIL_BLACKSMITH
+    x1: -556
+    y1: 97
+    z1: -714
+    x2: -543
+    y2: 106
+    z2: -701
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_dragontail_townsquare
+    type: DRAGONTAIL_TOWNSQUARE
+    x1: -645
+    y1: 98
+    z1: -816
+    x2: -605
+    y2: 112
+    z2: -778
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_dragontail_minion_shop
+    type: MINION_SHOP
+    x1: -652
+    y1: 100
+    z1: -833
+    x2: -636
+    y2: 110
+    z2: -817
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_scarleton_ah
+    type: SCARLETON_AUCTION_HOUSE
+    x1: -67
+    y1: 106
+    z1: -751
+    x2: -55
+    y2: 116
+    z2: -740
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_scarleton_bank
+    type: SCARLETON_BANK
+    x1: -95
+    y1: 106
+    z1: -782
+    x2: -79
+    y2: 116
+    z2: -771
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_scarleton_bazaar
+    type: SCARLETON_BAZAAR
+    x1: -76
+    y1: 106
+    z1: -761
+    x2: -67
+    y2: 113
+    z2: -753
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_scarleton_blacksmith
+    type: SCARLETON_BLACKSMITH
+    x1: -92
+    y1: 91
+    z1: -745
+    x2: -79
+    y2: 99
+    z2: -730
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_scarleton_minion_shop
+    type: SCARLETON_MINION_SHOP
+    x1: -53
+    y1: 106
+    z1: -785
+    x2: -41
+    y2: 114
+    z2: -773
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_mage_council
+    type: MAGE_COUNCIL
+    x1: -128
+    y1: 78
+    z1: -766
+    x2: -112
+    y2: 87
+    z2: -749
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_igrupans_house
+    type: IGRUPANS_HOUSE
+    x1: -40
+    y1: 91
+    z1: -832
+    x2: -21
+    y2: 101
+    z2: -812
+    serverType: SKYBLOCK_CRIMSON_ISLE
+  - id: crimson_the_dukedom
+    type: THE_DUKEDOM
+    x1: -550
+    y1: 114
+    z1: -922
+    x2: -516
+    y2: 130
+    z2: -888
+    serverType: SKYBLOCK_CRIMSON_ISLE

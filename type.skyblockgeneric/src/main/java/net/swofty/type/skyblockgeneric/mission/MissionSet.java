@@ -2,6 +2,12 @@ package net.swofty.type.skyblockgeneric.mission;
 
 import lombok.Getter;
 import lombok.SneakyThrows;
+import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionBringElleItems;
+import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionExploreCrimsonIsle;
+import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionReturnToElle;
+import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionSaveElle;
+import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionTalkToElle;
+import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionTalkToVillagers;
 import net.swofty.type.skyblockgeneric.mission.missions.*;
 import net.swofty.type.skyblockgeneric.mission.missions.barn.MissionCraftWheatMinion;
 import net.swofty.type.skyblockgeneric.mission.missions.barn.MissionTalkToFarmHand;
@@ -44,7 +50,8 @@ public enum MissionSet {
     THE_CAMPFIRE_CULT(MissionTravelToTheDarkThicket.class, MissionFindTheCampfire.class, MissionSneakUpOnRyan.class, MissionCompleteTrialOfFireOne.class, MissionTalkToRyan.class, MissionCollectDarkOakLogs.class, MissionGiveRyanDarkOakLogs.class),
     THE_REBUILD(MissionTravelToTheSavannaWoodland.class, MissionCheckOnMelody.class, MissionCollectAcaciaLogs.class, MissionGiveMelodyAcaciaLogs.class),
     MOLE_PROBLEMS(MissionTalkToMolbert.class, MissionCollectJungleLogs.class, MissionGiveMolbertJungleLogs.class, MissionLeaveTheArea.class, MissionTalkToMolbertAgain.class, MissionPlaceTraps.class, MissionTalkToMolbertAgainAgain.class,
-            MissionLeaveTheAreaAgain.class, MissionTalkToMolbertAgainAgainAgain.class)
+            MissionLeaveTheAreaAgain.class, MissionTalkToMolbertAgainAgainAgain.class),
+    SELECT_A_FACTION(MissionSaveElle.class, MissionTalkToElle.class, MissionBringElleItems.class, MissionExploreCrimsonIsle.class, MissionTalkToVillagers.class, MissionReturnToElle.class)
     ;
 
     private final Class<? extends SkyBlockMission>[] missions;

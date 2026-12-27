@@ -37,7 +37,7 @@ public class WarpCommand extends HypixelCommand {
 
             // Hypixel's /warp smoldering (Travel Scroll to the Smoldering Tomb, Blaze Slayer 4).
             // Open to everyone here: this is a test server and the walk is 600 blocks.
-            if (warp.equalsIgnoreCase("smoldering")) {
+            if (List.of("smoldering", "smold", "smoldering_tomb").contains(warp.toLowerCase())) {
                 net.minestom.server.coordinate.Pos tomb = new net.minestom.server.coordinate.Pos(-291.5, 124, -998.5, 180, 0);
                 if (HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_CRIMSON_ISLE) {
                     player.teleport(tomb);
@@ -58,7 +58,7 @@ public class WarpCommand extends HypixelCommand {
                         .getValue();
                 // Staff may warp anywhere, to test islands on a fresh profile.
                 boolean staff = player.getRank().isEqualOrHigherThan(Rank.STAFF);
-                if (unlockedIslands.contains(warp) || staff) {
+                if (unlockedIslands.contains(island.getInternalName()) || staff) {
                     player.asProxyPlayer().transferToWithIndication(island.getServerType()).thenRun(() -> {
                         player.asProxyPlayer().sendMessage("<7>You have been warped to {}<7>!", island.getDescriptiveName());
                     });

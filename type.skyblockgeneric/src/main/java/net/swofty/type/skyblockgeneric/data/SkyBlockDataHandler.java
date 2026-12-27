@@ -491,6 +491,9 @@ public class SkyBlockDataHandler extends DataHandler {
         VISITED_REGIONS("visited_regions", false, false, false,
                 DatapointStringList.class, new DatapointStringList("visited_regions")),
 
+        SPOKEN_NPCS("spoken_npcs", false, false, false,
+                DatapointStringList.class, new DatapointStringList("spoken_npcs")),
+
         AUCTION_STATISTICS("auction_statistics", false, false, false,
                 DatapointAuctionStatistics.class, new DatapointAuctionStatistics("auction_statistics")),
 

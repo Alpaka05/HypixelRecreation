@@ -6,6 +6,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.swofty.commons.Songs;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.*;
+import net.swofty.type.skyblockgeneric.region.mining.configurations.crimsonisle.*;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.deepmines.*;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.thepark.*;
 
@@ -189,16 +190,16 @@ public enum RegionType {
     LOST_PRECURSOR_CITY("Lost Precursor City"),
 
     // Crimson Isle
-    CRIMSON_ISLE("Crimson Isle", NamedTextColor.RED),
+    CRIMSON_ISLE("Crimson Isle", NamedTextColor.RED, CrimsonIsleConfiguration.class),
     AURAS_LAB("Aura's Lab"),
-    BARBARIAN_OUTPOST("Barbarian Outpost"),
+    BARBARIAN_OUTPOST("Barbarian Outpost", RedSandConfiguration.class),
     BELLY_OF_THE_BEAST("Belly of the Beast"),
-    BLAZING_VOLCANO("Blazing Volcano", NamedTextColor.DARK_RED),
-    BURNING_DESERT("Burning Desert", NamedTextColor.GOLD),
+    BLAZING_VOLCANO("Blazing Volcano", NamedTextColor.DARK_RED, CrimsonIsleConfiguration.class),
+    BURNING_DESERT("Burning Desert", NamedTextColor.GOLD, RedSandConfiguration.class),
     COURTYARD("Courtyard"),
-    CRIMSON_FIELDS("Crimson Fields"),
+    CRIMSON_FIELDS("Crimson Fields", CrimsonIsleConfiguration.class),
     DOJO("Dojo", NamedTextColor.GOLD),
-    DRAGONTAIL("Dragontail", NamedTextColor.DARK_RED),
+    DRAGONTAIL("Dragontail", NamedTextColor.DARK_RED, RedSandConfiguration.class),
     DRAGONTAIL_AUCTION_HOUSE("Dragontail Auction House"),
     DRAGONTAIL_BANK("Dragontail Bank"),
     DRAGONTAIL_BAZAAR("Dragontail Bazaar"),
@@ -206,15 +207,15 @@ public enum RegionType {
     DRAGONTAIL_TOWNSQUARE("Dragontail Townsquare"),
     CHIEFS_HUT("Chief's Hut"),
     MINION_SHOP("Minion Shop"),
-    FORGOTTEN_SKULL("Forgotten Skull"),
-    MAGE_OUTPOST("Mage Outpost"),
-    MAGMA_CHAMBER("Magma Chamber"),
+    FORGOTTEN_SKULL("Forgotten Skull", CrimsonIsleConfiguration.class),
+    MAGE_OUTPOST("Mage Outpost", MyceliumConfiguration.class),
+    MAGMA_CHAMBER("Magma Chamber", CrimsonIsleConfiguration.class),
     MATRIARCHS_LAIR("Matriarch's Lair"),
-    MYSTIC_MARSH("Mystic Marsh", NamedTextColor.DARK_GREEN),
+    MYSTIC_MARSH("Mystic Marsh", NamedTextColor.DARK_GREEN, MyceliumConfiguration.class),
     ODGERS_HUT("Odger's Hut"),
-    PLHLEGBLAST_POOL("Plhlegblast Pool"),
+    PLHLEGBLAST_POOL("Plhlegblast Pool", CrimsonIsleConfiguration.class),
     RUINS_OF_ASHFANG("Ruins of Ashfang"),
-    SCARLETON("Scarleton", NamedTextColor.RED),
+    SCARLETON("Scarleton", NamedTextColor.RED, MyceliumConfiguration.class),
     SCARLETON_AUCTION_HOUSE("Scarleton Auction House"),
     SCARLETON_BANK("Scarleton Bank"),
     SCARLETON_BAZAAR("Scarleton Bazaar"),
@@ -227,11 +228,11 @@ public enum RegionType {
     MAGE_COUNCIL("Mage Council"),
     IGRUPANS_HOUSE("Igrupan's House"),
     IGRUPANS_CHICKEN_COOP("Igrupan's Chicken Coop"),
-    SMOLDERING_TOMB("Smoldering Tomb"),
-    STRONGHOLD("Stronghold", NamedTextColor.DARK_RED),
-    THE_BASTION("The Bastion"),
+    SMOLDERING_TOMB("Smoldering Tomb", CrimsonIsleConfiguration.class),
+    STRONGHOLD("Stronghold", NamedTextColor.DARK_RED, CrimsonIsleConfiguration.class),
+    THE_BASTION("The Bastion", RedSandConfiguration.class),
     THE_DUKEDOM("The Dukedom"),
-    THE_WASTELAND("The Wasteland"),
+    THE_WASTELAND("The Wasteland", CrimsonIsleConfiguration.class),
 
     // Galatea
     ANCIENT_RUINS("Ancient Ruins"),

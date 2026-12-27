@@ -5,6 +5,7 @@ import lombok.Setter;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
 import net.swofty.commons.ServerType;
+import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointFairySouls;
 import net.swofty.type.skyblockgeneric.data.fairysouls.FairySoulCatalog;
@@ -19,6 +20,7 @@ import java.util.Map;
 @Getter
 public class FairySoul {
     private static final Map<Integer, FairySoul> SOULS_CACHE = new LinkedHashMap<>();
+    private static final int BRUUH_SOUL_ID = 168;
 
     @Getter
     private int id;
@@ -50,6 +52,11 @@ public class FairySoul {
     public void collect(SkyBlockPlayer player) {
         DatapointFairySouls.PlayerFairySouls fairySouls = player.getFairySouls();
         if (!fairySouls.getAllFairySouls().contains(id)) {
+            if (id == BRUUH_SOUL_ID && !player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_PAID_BRUUH)) {
+                player.sendMessage("<e>[NPC] <d>Bruuh<f>: Nice try, bruh! Pay the toll to get the soul!");
+                return;
+            }
+
             fairySouls.addCollectedFairySouls(id);
 
             player.sendMessage("<d><l>SOUL! </l><f>You found a <d>Fairy Soul<f>!");

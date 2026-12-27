@@ -18,6 +18,8 @@ items:
     components:
       - id: SELLABLE
         value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/blaze_ashes
   - id: BURNING_EYE
     rarity: UNCOMMON
     material: SPIDER_EYE
@@ -57,6 +59,8 @@ items:
     components:
       - id: SELLABLE
         value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magma_chunk
   - id: MAGMAG
     rarity: UNCOMMON
     material: MAGMA_CREAM
@@ -114,6 +118,8 @@ items:
     components:
       - id: SELLABLE
         value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/spectre_dust
   - id: TENTACLE_MEAT
     rarity: RARE
     material: MUTTON

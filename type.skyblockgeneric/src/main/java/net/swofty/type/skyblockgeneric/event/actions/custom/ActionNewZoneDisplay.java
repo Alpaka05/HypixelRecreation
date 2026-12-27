@@ -198,6 +198,146 @@ public class ActionNewZoneDisplay implements HypixelEventClass {
 
             case ARCHERY_RANGE -> onNewZone(player, RegionType.ARCHERY_RANGE,
                 Text.of("Talk to Jax to forge special arrows!"));
+
+            case AURAS_LAB -> onNewZone(player, RegionType.AURAS_LAB,
+                Text.of("Speak to Aura."));
+
+            case BARBARIAN_OUTPOST -> onNewZone(player, RegionType.BARBARIAN_OUTPOST,
+                Text.of("Kill Barbarians to neutralize your Reputation with the Mage Faction."));
+
+            case BELLY_OF_THE_BEAST -> onNewZone(player, RegionType.BELLY_OF_THE_BEAST,
+                Text.of("Collect Heavy Pearls!"),
+                Text.of("Find a way to escape!"),
+                Text.of("Don't get digested!"));
+
+            case BLAZING_VOLCANO -> onNewZone(player, RegionType.BLAZING_VOLCANO,
+                Text.of("Fish for rare loot and find epic secrets."),
+                Text.of("Watch out for the lava."));
+
+            case BURNING_DESERT -> onNewZone(player, RegionType.BURNING_DESERT,
+                Text.of("Visit <2>Dragontail<f>."),
+                Text.of("Collect Red Sand."),
+                Text.of("Survive the wildlife."));
+
+            case CATHEDRAL -> onNewZone(player, RegionType.CATHEDRAL,
+                Text.of("Find the Dean's office."),
+                Text.of("Pray."));
+
+            case CHIEFS_HUT -> onNewZone(player, RegionType.CHIEFS_HUT,
+                Text.of("Meet <4><l>Chief Scorn<f>."));
+
+            case SCARLETON_COMMUNITY_CENTER -> onNewZone(player, RegionType.SCARLETON_COMMUNITY_CENTER,
+                Text.of("Fill the <a>Town Board <f>requests."));
+
+            case COURTYARD -> onNewZone(player, RegionType.COURTYARD,
+                Text.of("Fight the <5><l>Mage Outlaw<f>."));
+
+            case CRIMSON_FIELDS -> onNewZone(player, RegionType.CRIMSON_FIELDS,
+                Text.of("Slay Magma Cubes."),
+                Text.of("Collect Netherrack."));
+
+            case CRIMSON_ISLE -> onNewZone(player, RegionType.CRIMSON_ISLE,
+                Text.of("Battle against brutal mobs!"),
+                Text.of("Collect exotic resources like Spores, Thornleaf, Nether Wart, and more!"),
+                Text.of("Visit the <e>Dojo<f>."),
+                Text.of("Defeat <c>Kuudra<f>."));
+
+            case DOJO -> onNewZone(player, RegionType.DOJO,
+                Text.of("Master the trainings."),
+                Text.of("Compare your skills with other players."),
+                Text.of("Earn your <6>Black Belt<f>."));
+
+            case DRAGONTAIL -> onNewZone(player, RegionType.DRAGONTAIL,
+                Text.of("Meet the Piglins, members of the Barbarian Faction."),
+                Text.of("Talk to <4><l>Chief Scorn<f>."),
+                Text.of("Earn <a>Reputation <f>through the daily <a>Town Board <f>missions."));
+
+            case DRAGONTAIL_AUCTION_HOUSE -> onNewZone(player, RegionType.DRAGONTAIL_AUCTION_HOUSE,
+                Text.of("Access the <6>Auction House<f>."));
+
+            case DRAGONTAIL_BANK -> onNewZone(player, RegionType.DRAGONTAIL_BANK,
+                Text.of("Deposit and withdraw your coins."));
+
+            case DRAGONTAIL_TOWNSQUARE -> onNewZone(player, RegionType.DRAGONTAIL_TOWNSQUARE,
+                Text.of("Spend your coins wisely."));
+
+            case FORGOTTEN_SKULL -> onNewZone(player, RegionType.FORGOTTEN_SKULL,
+                Text.of("An unknown skull structure."));
+
+            case IGRUPANS_HOUSE -> onNewZone(player, RegionType.IGRUPANS_HOUSE,
+                Text.of("A surprisingly lavish home for a humble chicken farmer..."));
+
+            case MAGE_COUNCIL -> onNewZone(player, RegionType.MAGE_COUNCIL,
+                Text.of("Where decisions are made."));
+
+            case MAGE_OUTPOST -> onNewZone(player, RegionType.MAGE_OUTPOST,
+                Text.of("Kill Mages to neutralize your Reputation with the Barbarian Faction."));
+
+            case MAGMA_CHAMBER -> onNewZone(player, RegionType.MAGMA_CHAMBER,
+                Text.of("Watch out for fireballs!"),
+                Text.of("Fight the Magma Cube Boss."),
+                Text.of("Beware of lava."));
+
+            case MATRIARCHS_LAIR -> onNewZone(player, RegionType.MATRIARCHS_LAIR,
+                Text.of("Beware of the monster!"));
+
+            case MINION_SHOP -> onNewZone(player, RegionType.MINION_SHOP,
+                Text.of("Buy Tier XII minions!"));
+
+            case MYSTIC_MARSH -> onNewZone(player, RegionType.MYSTIC_MARSH,
+                Text.of("Visit <5>Scarleton<f>."),
+                Text.of("Collect Mycelium."),
+                Text.of("Don't let the bulls catch up."));
+
+            case ODGERS_HUT -> onNewZone(player, RegionType.ODGERS_HUT,
+                Text.of("Try to communicate with Odger."));
+
+            case PLHLEGBLAST_POOL -> onNewZone(player, RegionType.PLHLEGBLAST_POOL,
+                Text.of("Lava fish."));
+
+            case RUINS_OF_ASHFANG -> onNewZone(player, RegionType.RUINS_OF_ASHFANG,
+                Text.of("Defeat <8><l>Ashfang<f>."));
+
+            case SCARLETON -> onNewZone(player, RegionType.SCARLETON,
+                Text.of("Meet the Taika, members of the Mage Faction."),
+                Text.of("Talk to <d><l>Queen Nyx<f>."),
+                Text.of("Earn <a>Reputation <f>through the daily <a>Town Board <f>missions."));
+
+            case SCARLETON_AUCTION_HOUSE -> onNewZone(player, RegionType.SCARLETON_AUCTION_HOUSE,
+                Text.of("Access the <6>Auction House<f>."));
+
+            case SCARLETON_BANK -> onNewZone(player, RegionType.SCARLETON_BANK,
+                Text.of("Deposit and withdraw your coins."));
+
+            case SCARLETON_BLACKSMITH -> onNewZone(player, RegionType.SCARLETON_BLACKSMITH,
+                Text.of("Talk to Alwin."),
+                Text.of("Upgrade and salvage your gear."));
+
+            case SCARLETON_MINION_SHOP -> onNewZone(player, RegionType.SCARLETON_MINION_SHOP,
+                Text.of("Buy Tier XII minions!"));
+
+            case SCARLETON_PLAZA -> onNewZone(player, RegionType.SCARLETON_PLAZA,
+                Text.of("Heart of the City of Magic."));
+
+            case SMOLDERING_TOMB -> onNewZone(player, RegionType.SMOLDERING_TOMB,
+                Text.of("<e>Slay really mean blazes."));
+
+            case STRONGHOLD -> onNewZone(player, RegionType.STRONGHOLD,
+                Text.of("Collect Nether Wart."),
+                Text.of("Talk to Elle."),
+                Text.of("Defeat Bladesoul."));
+
+            case THE_BASTION -> onNewZone(player, RegionType.THE_BASTION,
+                Text.of("Don't anger the guards."));
+
+            case THE_DUKEDOM -> onNewZone(player, RegionType.THE_DUKEDOM,
+                Text.of("Duel the <8><l>Barbarian Duke X<f>."));
+
+            case THE_WASTELAND -> onNewZone(player, RegionType.THE_WASTELAND,
+                Text.of("Look up."));
+
+            case THRONE_ROOM -> onNewZone(player, RegionType.THRONE_ROOM,
+                Text.of("Meet <d><l>Queen Nyx<f>."));
         }
     }
 
