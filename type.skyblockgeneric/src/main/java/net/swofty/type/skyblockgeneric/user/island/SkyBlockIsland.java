@@ -35,19 +35,28 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.locks.LockSupport;
 
 @Getter
 public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
     private static final WorldBuildLimits BUILD_LIMITS = new WorldBuildLimits(-80, 80, -80, 80);
     private static final Map<UUID, SkyBlockIsland> loadedIslands = new ConcurrentHashMap<>();
+    private static final long ENTRY_GRACE_MILLIS = 30_000L;
+    private static final long SAVE_RETRY_MILLIS = 60_000L;
+    private static final int WRITE_ATTEMPTS = 5;
+    private static final long WRITE_RETRY_MILLIS = 5_000L;
     private static final AtomicBoolean shutdownHookRegistered = new AtomicBoolean();
 
     private final IslandDatabase database;
     private final CoopDatabase.Coop coop;
     private final UUID islandID;
     private final IslandFurnitureManager furnitureManager;
-    private Boolean created = false;
+    private volatile boolean created = false;
+    private volatile long keepLoadedUntil;
+    private volatile CompletableFuture<SharedInstance> loading;
+    private volatile CompletableFuture<Void> pendingWrite = CompletableFuture.completedFuture(null);
     private volatile boolean discarded = false;
     private SharedInstance islandInstance;
     private PolarWorld world;
@@ -77,49 +86,67 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
         loadedIslands.put(islandID, this);
     }
 
-    public CompletableFuture<SharedInstance> getSharedInstance() {
+    public synchronized CompletableFuture<SharedInstance> getSharedInstance() {
+        keepLoadedUntil = System.currentTimeMillis() + ENTRY_GRACE_MILLIS;
+
+        if (created) {
+            SharedInstance loaded = islandInstance;
+            return CompletableFuture.supplyAsync(() -> {
+                lifecycleContext().onlineMembers().forEach(HypixelPlayer::setReadyForEvents);
+                return loaded;
+            }, Thread::startVirtualThread);
+        }
+        if (loading != null) return loading;
+
         CompletableFuture<SharedInstance> future = new CompletableFuture<>();
-
-        Thread.startVirtualThread(() -> {
-            try {
-                if (created) {
-                    future.complete(islandInstance);
-                    return;
-                }
-
-                Logger.info("[{}] Starting island instance load", islandID);
-                loadedIslands.putIfAbsent(islandID, this);
-
-                InstanceContainer temporaryInstance = createInstanceContainer();
-                islandInstance = MinecraftServer.getInstanceManager().createSharedInstance(temporaryInstance);
-
-                IslandWorldStorage.LoadedIslandWorld loadedWorld = IslandWorldStorage.load(database);
-                world = loadedWorld.world();
-                islandVersion = loadedWorld.version();
-                lastSaved = loadedWorld.lastSaved();
-                IslandLifecycleContext context = lifecycleContext();
-
-                if (loadedWorld.firstCreated()) {
-                    IslandLifecycle.run(IslandLifecyclePhase.CREATE, context);
-                }
-
-                migrateIfNeeded();
-                temporaryInstance.setChunkLoader(new PolarLoader(world));
-
-                this.created = true;
-                IslandLifecycle.run(IslandLifecyclePhase.LOAD, context);
-                furnitureManager.restore(islandInstance);
-
-                future.complete(islandInstance);
-                context.onlineMembers().forEach(HypixelPlayer::setReadyForEvents);
-                Logger.info("[{}] Completed island instance load", islandID);
-            } catch (Throwable throwable) {
-                Logger.error(throwable, "[{}] Failed island instance load", islandID);
-                future.completeExceptionally(throwable);
-            }
-        });
-
+        loading = future;
+        loadedIslands.putIfAbsent(islandID, this);
+        Thread.startVirtualThread(() -> load(future));
         return future;
+    }
+
+    private void load(CompletableFuture<SharedInstance> future) {
+        try {
+            pendingWrite.join();
+
+            Logger.info("[{}] Starting island instance load", islandID);
+            InstanceContainer temporaryInstance = createInstanceContainer();
+            islandInstance = MinecraftServer.getInstanceManager().createSharedInstance(temporaryInstance);
+
+            IslandWorldStorage.LoadedIslandWorld loadedWorld = IslandWorldStorage.load(database);
+            world = loadedWorld.world();
+            islandVersion = loadedWorld.version();
+            lastSaved = loadedWorld.lastSaved();
+            IslandLifecycleContext context = lifecycleContext();
+
+            if (loadedWorld.firstCreated()) {
+                IslandLifecycle.run(IslandLifecyclePhase.CREATE, context);
+            }
+
+            migrateIfNeeded();
+            temporaryInstance.setChunkLoader(new PolarLoader(world));
+
+            keepLoadedUntil = System.currentTimeMillis() + ENTRY_GRACE_MILLIS;
+            this.created = true;
+            IslandLifecycle.run(IslandLifecyclePhase.LOAD, context);
+            furnitureManager.restore(islandInstance);
+
+            keepLoadedUntil = System.currentTimeMillis() + ENTRY_GRACE_MILLIS;
+            loading = null;
+            future.complete(islandInstance);
+            context.onlineMembers().forEach(HypixelPlayer::setReadyForEvents);
+            Logger.info("[{}] Completed island instance load", islandID);
+        } catch (Throwable throwable) {
+            Logger.error(throwable, "[{}] Failed island instance load", islandID);
+            // A partly loaded island must never be saved over the stored one.
+            this.created = false;
+            SharedInstance failedInstance = islandInstance;
+            islandInstance = null;
+            loading = null;
+            loadedIslands.remove(islandID, this);
+            if (failedInstance != null) unregister(failedInstance);
+            future.completeExceptionally(throwable);
+        }
     }
 
     public synchronized void runVacantCheck() {
@@ -128,31 +155,62 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
             return;
         }
         if (!islandInstance.getPlayers().isEmpty()) return;
+        if (!discarded && System.currentTimeMillis() < keepLoadedUntil) return;
 
         if (!discarded) {
             IslandLifecycle.run(IslandLifecyclePhase.SAVE, lifecycleContext());
-            save();
+            new PolarLoader(world).saveInstance(islandInstance);
         }
         furnitureManager.clearRuntime();
+
+        SharedInstance vacatedInstance = islandInstance;
+        PolarWorld vacatedWorld = world;
         this.created = false;
-        islandInstance.getChunks().forEach(chunk -> {
-            islandInstance.unloadChunk(chunk);
-        });
         this.islandInstance = null;
         this.world = null;
-        loadedIslands.remove(islandID, this);
+        unregister(vacatedInstance);
+
+        if (discarded) {
+            loadedIslands.remove(islandID, this);
+            return;
+        }
+
+        // The island stays registered as hosted here until its world is stored, so nobody loads the old one.
+        int version = islandVersion;
+        pendingWrite = CompletableFuture.runAsync(() -> writeWorld(vacatedWorld, version), Thread::startVirtualThread);
     }
 
-    private synchronized void flush() {
-        if (discarded || !created || islandInstance == null || world == null) return;
-
-        IslandLifecycle.run(IslandLifecyclePhase.SAVE, lifecycleContext());
-        save();
+    private void writeWorld(PolarWorld vacatedWorld, int version) {
+        for (int attempt = 1; attempt <= WRITE_ATTEMPTS; attempt++) {
+            try {
+                IslandWorldStorage.save(database, vacatedWorld, version);
+                break;
+            } catch (Exception exception) {
+                Logger.error(exception, "[{}] Failed to store island world (attempt {}/{})", islandID, attempt, WRITE_ATTEMPTS);
+                LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(WRITE_RETRY_MILLIS));
+            }
+        }
+        synchronized (this) {
+            if (!created && loading == null) loadedIslands.remove(islandID, this);
+        }
     }
 
-    private void save() {
-        new PolarLoader(world).saveInstance(islandInstance);
-        IslandWorldStorage.save(database, world, islandVersion);
+    private static void unregister(SharedInstance instance) {
+        InstanceContainer container = instance.getInstanceContainer();
+        instance.getChunks().forEach(instance::unloadChunk);
+        MinecraftServer.getInstanceManager().unregisterInstance(instance);
+        MinecraftServer.getInstanceManager().unregisterInstance(container);
+    }
+
+    private void flush() {
+        pendingWrite.join();
+        synchronized (this) {
+            if (discarded || !created || islandInstance == null || world == null) return;
+
+            IslandLifecycle.run(IslandLifecyclePhase.SAVE, lifecycleContext());
+            new PolarLoader(world).saveInstance(islandInstance);
+            IslandWorldStorage.save(database, world, islandVersion);
+        }
     }
 
     private InstanceContainer createInstanceContainer() {
@@ -207,9 +265,18 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
         registerShutdownHook();
 
         scheduler.submitTask(() -> {
-            loadedIslands.values().forEach(SkyBlockIsland::runVacantCheck);
+            loadedIslands.values().forEach(SkyBlockIsland::runVacantCheckSafely);
             return TaskSchedule.tick(4);
         }, ExecutionType.TICK_END);
+    }
+
+    private void runVacantCheckSafely() {
+        try {
+            runVacantCheck();
+        } catch (Exception exception) {
+            keepLoadedUntil = System.currentTimeMillis() + SAVE_RETRY_MILLIS;
+            Logger.error(exception, "[{}] Failed to save the vacant island, retrying later", islandID);
+        }
     }
 
     private static void registerShutdownHook() {
