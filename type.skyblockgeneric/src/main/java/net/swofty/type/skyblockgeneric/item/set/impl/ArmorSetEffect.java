@@ -4,6 +4,7 @@ import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -52,6 +53,25 @@ public abstract class ArmorSetEffect {
     }
 
     public void onMobKill(ArmorSetContext context, SkyBlockMob mob) {
+    }
+
+    public void onMobHit(ArmorSetContext context, SkyBlockMob mob, float damage, HitType hitType) {
+    }
+
+    public void onSneak(ArmorSetContext context) {
+    }
+
+    public double getArrowSpeedMultiplier(ArmorSetContext context) {
+        return 1;
+    }
+
+    /** The damage multiplier of the two extra arrows fired with each shot, 0 for none. */
+    public double getExtraArrowDamage(ArmorSetContext context) {
+        return 0;
+    }
+
+    public Text getActionBarDisplay(ArmorSetContext context) {
+        return Text.empty();
     }
 
     public void onEquip(SkyBlockPlayer player) {

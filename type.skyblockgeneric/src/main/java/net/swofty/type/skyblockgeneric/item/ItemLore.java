@@ -27,6 +27,7 @@ import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemUpgrades;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
@@ -100,7 +101,7 @@ public class ItemLore {
 
 		this.stack = ItemStacks.lines(stack.builder(), lore.render())
 				.amount(item.getAmount())
-				.set(DataComponents.CUSTOM_NAME, reforgedName(item, displayName).asComponent()
+				.set(DataComponents.CUSTOM_NAME, starredName(item, reforgedName(item, displayName)).asComponent()
 						.color(rarity.getColor()).decoration(TextDecoration.ITALIC, false))
 				.build();
 	}
@@ -422,7 +423,7 @@ public class ItemLore {
 		boolean first = true;
 		for (ArmorSetRegistry registry : ArmorSetRegistry.getArmorSets(itemType)) {
 			ArmorSet armorSet = registry.create();
-			ArmorSetContext context = new ArmorSetContext(registry, viewer, wornItems, registry.getWornPieceCount(wornItems));
+			ArmorSetContext context = ArmorSetContext.forLore(registry, viewer, wornItems, itemType);
 			for (ArmorSetEffect effect : armorSet.getEffects()) {
 				if (!effect.isRelevantTo(itemType)) continue;
 				int requiredPieces = effect.getRequiredItems().isEmpty()
@@ -517,6 +518,11 @@ public class ItemLore {
 		if (!item.hasComponent(ReforgableComponent.class) || reforge == null) return displayName;
 
 		return Text.of("{} ", Text.parseLenient(reforge.getPrefix())).append(displayName);
+	}
+
+	private static Text starredName(SkyBlockItem item, Text displayName) {
+		int upgradeLevel = item.getAttributeHandler().getUpgradeLevel();
+		return upgradeLevel == 0 ? displayName : displayName.append(" {}", ItemUpgrades.stars(upgradeLevel));
 	}
 
 	private static Text displayRarity(SkyBlockItem item, Rarity rarity) {

@@ -7,6 +7,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class PlayerActionMobProjectileDamage implements HypixelEventClass {
@@ -18,6 +19,7 @@ public class PlayerActionMobProjectileDamage implements HypixelEventClass {
             return;
         }
 
+        if (CrimsonEquipment.reflectsFireball(player, projectile.getEntityType())) return;
         PlayerActionDamagedAttacked.damagePlayer(mob, player, false);
     }
 }

@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.entity;
 
 import lombok.Getter;
+import lombok.Setter;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.collision.CollisionUtils;
 import net.minestom.server.collision.EntityCollisionResult;
@@ -29,6 +30,9 @@ public class ArrowEntityImpl extends LivingEntity {
     @Getter
     private final SkyBlockItem arrowItem;
     private boolean hasHit = false;
+    @Getter
+    @Setter
+    private double damageMultiplier = 1;
 
     public ArrowEntityImpl(Entity player, SkyBlockItem arrowItem) {
         super(EntityType.ARROW);
