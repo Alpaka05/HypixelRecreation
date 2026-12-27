@@ -26,7 +26,7 @@ public class ItemShopPrice implements ShopPrice {
 
     @Override
     public String getNamePlural() {
-        return "configuration/items";
+        return type.getDisplayName();
     }
 
     @Override

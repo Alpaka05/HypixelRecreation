@@ -11,8 +11,9 @@ public class FishingShipPartComponent extends net.swofty.type.skyblockgeneric.it
     private final String displayName;
     private final FishingShipPartSlot slot;
     private final String texture;
+    private final double fishingWisdom;
 
-    public FishingShipPartComponent(String itemId, String displayName, FishingShipPartSlot slot, String texture) {
+    public FishingShipPartComponent(String itemId, String displayName, FishingShipPartSlot slot, String texture, double fishingWisdom) {
         this.itemId = itemId;
         ItemType type = ItemType.get(itemId);
         this.displayName = displayName == null || displayName.isBlank()
@@ -20,6 +21,7 @@ public class FishingShipPartComponent extends net.swofty.type.skyblockgeneric.it
             : displayName;
         this.slot = slot;
         this.texture = texture;
+        this.fishingWisdom = fishingWisdom;
 
         addInheritedComponent(new CustomDisplayNameComponent(ignored -> Text.parseLenient(this.displayName)));
         if (texture != null && !texture.isBlank()) {

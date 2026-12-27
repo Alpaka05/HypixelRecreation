@@ -5,10 +5,12 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapter;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.levels.causes.*;
+import net.swofty.type.skyblockgeneric.levels.causes.BayouChapterLevelCause;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.museum.MuseumRewards;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -45,6 +47,10 @@ public class SkyBlockLevelCause {
 
         for (int dose = 1; dose <= 3; dose++) {
             CAUSES.put("metaphysical-serum-" + dose, new MetaphysicalSerumLevelCause(dose));
+        }
+
+        for (BayouChapter chapter : BayouChapter.values()) {
+            CAUSES.put("bayou-chapter-" + chapter.name(), new BayouChapterLevelCause(chapter));
         }
 
         // Register all collection causes
@@ -159,6 +165,10 @@ public class SkyBlockLevelCause {
             }
         }
         return null;
+    }
+
+    public static SkyBlockLevelCauseAbstr getBayouChapterCause(BayouChapter chapter) {
+        return CAUSES.get("bayou-chapter-" + chapter.name());
     }
 
     public static NewAccessoryLevelCause getAccessoryCause(ItemType itemTypeLinker) {

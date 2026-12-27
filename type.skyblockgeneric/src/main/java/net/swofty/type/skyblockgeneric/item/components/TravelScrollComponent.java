@@ -8,6 +8,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.generic.user.categories.Rank;
+import net.swofty.type.skyblockgeneric.warps.TravelScrollIslands;
 import net.swofty.type.skyblockgeneric.warps.TravelScrollType;
 
 import java.util.ArrayList;
@@ -49,6 +50,15 @@ public class TravelScrollComponent extends SkyBlockItemComponent {
 
         scrolls.add(getTravelScrollType().getInternalName());
         player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.USED_SCROLLS, DatapointStringList.class).setValue(scrolls);
+
+        TravelScrollIslands island = TravelScrollIslands.getFromInternalName(getTravelScrollType().getInternalName());
+        if (island != null && island.isUnlockedByScroll()) {
+            DatapointStringList visitedIslands = player.getSkyblockDataHandler()
+                    .get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.VISITED_ISLANDS, DatapointStringList.class);
+            List<String> unlocked = visitedIslands.getValue();
+            unlocked.add(island.getInternalName());
+            visitedIslands.setValue(unlocked);
+        }
         player.sendMessage("<a>You have unlocked the {} <a>travel scroll!", getTravelScrollType().getDisplayName());
 
     }

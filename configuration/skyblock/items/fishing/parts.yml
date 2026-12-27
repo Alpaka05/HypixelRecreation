@@ -212,9 +212,19 @@ items:
     material: PLAYER_HEAD
     name: "Bronze Ship Engine"
     rarity: UNCOMMON
+    lore:
+      - '<8>Ship Part'
+      - ''
+      - '<7>Bring this item to <6>Captain Baha<7>.'
+      - ''
+      - '<7>Grants <3>+0.5☯ Fishing Wisdom <7>when'
+      - '<7>attached to your <6>Ship<7>.'
     components:
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
       - id: FISHING_SHIP_PART
         slot: ENGINE
+        fishing_wisdom: 0.5
         texture: 9172c1e729e0ca00193ab5d43e893fabedf5a80fc647258176e8502432885925
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/ship/bronze_ship_engine
@@ -222,19 +232,74 @@ items:
     material: PLAYER_HEAD
     name: "Bronze Ship Helm"
     rarity: UNCOMMON
+    lore:
+      - '<8>Ship Part'
+      - ''
+      - '<7>Bring this item to <6>Captain Baha<7>.'
+      - ''
+      - '<7>Grants <3>+0.5☯ Fishing Wisdom <7>when'
+      - '<7>attached to your <6>Ship<7>.'
     components:
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
       - id: FISHING_SHIP_PART
         slot: HELM
+        fishing_wisdom: 0.5
         texture: 646c5393c3c57742c992c56a7b7a8b98d267538de947c1096fe76341431008f2
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/ship/bronze_ship_helm
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ' A '
+              - ABA
+              - ' A '
+            ingredients:
+              A:
+                type: BRONZE_BOWL
+                amount: 1
+              B:
+                type: SPRUCE_LOG
+                amount: 64
+            result:
+              type: BRONZE_SHIP_HELM
+              amount: 1
   - id: BRONZE_SHIP_HULL
     material: PLAYER_HEAD
     name: "Bronze Ship Hull"
     rarity: UNCOMMON
+    lore:
+      - '<8>Ship Part'
+      - ''
+      - '<7>Bring this item to <6>Captain Baha<7>.'
+      - ''
+      - '<7>Grants <3>+0.5☯ Fishing Wisdom <7>when'
+      - '<7>attached to your <6>Ship<7>.'
     components:
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
       - id: FISHING_SHIP_PART
         slot: HULL
+        fishing_wisdom: 0.5
         texture: a4a7254f1ad8448097d83ddfc790c9f02bc889acbd304b414cee5a13ceadc1e
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/ship/bronze_ship_hull
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - BBB
+            ingredients:
+              A:
+                type: TORN_CLOTH
+                amount: 1
+              B:
+                type: BRONZE_BOWL
+                amount: 1
+            result:
+              type: BRONZE_SHIP_HULL
+              amount: 1

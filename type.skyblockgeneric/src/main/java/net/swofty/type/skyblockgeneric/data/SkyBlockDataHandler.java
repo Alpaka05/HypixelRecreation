@@ -526,6 +526,9 @@ public class SkyBlockDataHandler extends DataHandler {
         SHIP_STATE("ship_state", false, false, false,
                 DatapointShipState.class, new DatapointShipState("ship_state")),
 
+        BAYOU_CHAPTERS("bayou_chapters", false, false, false,
+                DatapointStringList.class, new DatapointStringList("bayou_chapters")),
+
         TROPHY_FISH("trophy_fish", false, false, false,
                 DatapointTrophyFish.class, new DatapointTrophyFish("trophy_fish")),
 
