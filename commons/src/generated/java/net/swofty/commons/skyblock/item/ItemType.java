@@ -370,6 +370,8 @@ public enum ItemType {
 
   BERSERKER_LEGGINGS(Material.LEATHER_LEGGINGS, Rarity.EPIC),
 
+  BEZOS(Material.GOLD_NUGGET, Rarity.RARE),
+
   BIGFOOT_LASSO(Material.LEAD, Rarity.EPIC),
 
   BIG_TEETH(Material.GHAST_TEAR, Rarity.COMMON),
@@ -473,6 +475,8 @@ public enum ItemType {
   BLADE_OF_THE_VOLCANO(Material.IRON_SWORD, Rarity.RARE),
 
   BLAST_O_LANTERN(Material.PLAYER_HEAD, Rarity.UNCOMMON),
+
+  BLAZE_ASHES(Material.GUNPOWDER, Rarity.UNCOMMON),
 
   BLAZE_BOOTS(Material.LEATHER_BOOTS, Rarity.EPIC),
 
@@ -677,6 +681,8 @@ public enum ItemType {
   BUILDERS_WAND(Material.BLAZE_ROD, Rarity.LEGENDARY),
 
   BUNDLE_OF_MAGMA_ARROWS(Material.PLAYER_HEAD, Rarity.EPIC),
+
+  BURNING_EYE(Material.SPIDER_EYE, Rarity.UNCOMMON),
 
   BURNING_KUUDRA_CORE(Material.PLAYER_HEAD, Rarity.RARE),
 
@@ -997,6 +1003,8 @@ public enum ItemType {
   CORNFLOWER(Material.CORNFLOWER, Rarity.COMMON),
 
   CORRUPTED_BAIT(Material.PLAYER_HEAD, Rarity.COMMON),
+
+  CORRUPTED_NETHER_STAR(Material.NETHER_STAR, Rarity.LEGENDARY),
 
   COW_AXE(Material.STONE_AXE, Rarity.UNCOMMON),
 
@@ -2130,6 +2138,8 @@ public enum ItemType {
 
   GATEWAY_WAND(Material.PAPER, Rarity.RARE),
 
+  GAZING_PEARL(Material.ENDER_PEARL, Rarity.RARE),
+
   GEMSTONE_GAUNTLET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   GEMSTONE_MIXTURE(Material.PLAYER_HEAD, Rarity.RARE),
@@ -2764,6 +2774,8 @@ public enum ItemType {
 
   JUNK_TALISMAN(Material.PLAYER_HEAD, Rarity.COMMON),
 
+  KADA_LEAD(Material.LEAD, Rarity.UNCOMMON),
+
   KAT_BOUQUET(Material.ROSE_BUSH, Rarity.SPECIAL),
 
   KAT_FLOWER(Material.POPPY, Rarity.SPECIAL),
@@ -2984,9 +2996,13 @@ public enum ItemType {
 
   MAGMAFISH(Material.PLAYER_HEAD, Rarity.COMMON),
 
+  MAGMAG(Material.MAGMA_CREAM, Rarity.UNCOMMON),
+
   MAGMA_BOW(Material.BOW, Rarity.EPIC),
 
   MAGMA_BUCKET(Material.LAVA_BUCKET, Rarity.LEGENDARY),
+
+  MAGMA_CHUNK(Material.MAGMA_BLOCK, Rarity.UNCOMMON),
 
   MAGMA_CORE(Material.MAGMA_CREAM, Rarity.RARE),
 
@@ -3074,6 +3090,8 @@ public enum ItemType {
 
   MASTIFF_LEGGINGS(Material.DIAMOND_LEGGINGS, Rarity.EPIC),
 
+  MATCH_STICKS(Material.STICK, Rarity.RARE),
+
   MATRIARCHS_PERFUME(Material.RABBIT_STEW, Rarity.COMMON),
 
   MAWDUST_DAGGER(Material.IRON_SWORD, Rarity.RARE),
@@ -3129,6 +3147,8 @@ public enum ItemType {
   MIDAS_SWORD(Material.GOLDEN_SWORD, Rarity.LEGENDARY),
 
   MILK_BUCKET(Material.MILK_BUCKET, Rarity.COMMON),
+
+  MILLENIA_OLD_BLAZE_ASHES(Material.GUNPOWDER, Rarity.RARE),
 
   MINECART(Material.MINECART, Rarity.COMMON),
 
@@ -3256,6 +3276,8 @@ public enum ItemType {
 
   MUTANT_NETHER_WART(Material.PLAYER_HEAD, Rarity.COMMON),
 
+  MUTATED_BLAZE_ASHES(Material.GUNPOWDER, Rarity.RARE),
+
   MUTTON(Material.MUTTON, Rarity.COMMON),
 
   MYCELIUM(Material.MYCELIUM, Rarity.COMMON),
@@ -3279,6 +3301,8 @@ public enum ItemType {
   NECRON_BLADE(Material.IRON_SWORD, Rarity.LEGENDARY),
 
   NETHERRACK(Material.NETHERRACK, Rarity.COMMON),
+
+  NETHERRACK_LOOKING_SUNSHADE(Material.NETHERRACK, Rarity.COMMON),
 
   NETHER_BRICK(Material.NETHER_BRICK, Rarity.COMMON),
 
@@ -4836,6 +4860,8 @@ public enum ItemType {
 
   SPACE_HELMET(Material.PLAYER_HEAD, Rarity.SPECIAL),
 
+  SPECTRE_DUST(Material.GLOWSTONE_DUST, Rarity.UNCOMMON),
+
   SPEEDSTER_BOOTS(Material.LEATHER_BOOTS, Rarity.UNCOMMON),
 
   SPEEDSTER_CHESTPLATE(Material.LEATHER_CHESTPLATE, Rarity.UNCOMMON),
@@ -5266,6 +5292,8 @@ public enum ItemType {
 
   TENDER_WOOD(Material.PLAYER_HEAD, Rarity.UNCOMMON),
 
+  TENTACLE_MEAT(Material.MUTTON, Rarity.RARE),
+
   TEPID_GREEN_TEA(Material.PLAYER_HEAD, Rarity.COMMON),
 
   TERMINATOR(Material.BOW, Rarity.LEGENDARY),
@@ -5581,6 +5609,8 @@ public enum ItemType {
   WITHER_ROSE(Material.WITHER_ROSE, Rarity.COMMON),
 
   WITHER_SKELETON_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
+  WITHER_SOUL(Material.SOUL_SAND, Rarity.UNCOMMON),
 
   WIZARD_WAND(Material.BLAZE_ROD, Rarity.EPIC),
 
