@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossProfile;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
+import net.swofty.type.skyblockgeneric.slayer.enderman.VoidlingMiniBosses;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -156,7 +157,7 @@ public final class SlayerService {
                 progressedQuest = progressedQuest.markBossSpawned(boss.getUuid());
             }
         } else if (!(mob instanceof SlayerMiniBossMob)) {
-            maybeSpawnMiniBoss(player, quest, mob.getPosition());
+            maybeSpawnMiniBoss(player, progressedQuest, tierDefinition, mob.getPosition());
         }
 
         data.setActiveQuest(progressedQuest);
@@ -167,8 +168,19 @@ public final class SlayerService {
      * Inferno III+ grinding now and then brings a mini-boss: Flare Demon from III, Kindleheart and
      * Burningsoul Demon on IV. Hypixel's odds are not published; these are rough.
      */
-    private static void maybeSpawnMiniBoss(SkyBlockPlayer player, SlayerQuest quest, Pos at) {
-        if (quest.type() != SlayerType.INFERNO_DEMONLORD || player.getInstance() == null) {
+    private static void maybeSpawnMiniBoss(SkyBlockPlayer player, SlayerQuest quest, SlayerTierDefinition tier, Pos at) {
+        if (player.getInstance() == null) {
+            return;
+        }
+        if (quest.type() == SlayerType.VOIDGLOOM_SERAPH) {
+            SlayerDefinition wolf = SlayerRegistry.get(SlayerType.SVEN_PACKMASTER);
+            boolean wolfPerk = wolf != null
+                && wolf.levelForXp(data(player).progress(SlayerType.SVEN_PACKMASTER).getXp()) >= 8;
+            spawnMiniBoss(player, VoidlingMiniBosses.roll(player.getUuid(), quest, tier.requiredCombatXp(), wolfPerk,
+                System.currentTimeMillis(), Math::random), at);
+            return;
+        }
+        if (quest.type() != SlayerType.INFERNO_DEMONLORD) {
             return;
         }
         double roll = Math.random();
@@ -180,6 +192,10 @@ public final class SlayerService {
         } else if (quest.tier().number() >= 3 && roll < 0.08) {
             kind = SlayerMiniBossMob.Kind.FLARE_DEMON;
         }
+        spawnMiniBoss(player, kind, at);
+    }
+
+    private static void spawnMiniBoss(SkyBlockPlayer player, @Nullable SlayerMiniBossMob.Kind kind, Pos at) {
         if (kind == null) {
             return;
         }
