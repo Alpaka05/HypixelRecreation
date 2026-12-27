@@ -149,7 +149,8 @@ final class AtonedHorrorAbility extends ZombieSlayerAbility {
         boss.setStatusLine(Text.of("<c><l>Boom!"));
         GroundCircle circle = new GroundCircle(boss.getInstance(), boss.getPosition());
         circles.add(circle);
-        for (int radius = 1; radius <= THERMONUCLEAR_RADIUS; radius++) {
+        circle.show(1, _ -> Block.BEDROCK);
+        for (int radius = 2; radius <= THERMONUCLEAR_RADIUS; radius++) {
             int ring = radius;
             delayed(boss, (radius - 1) * THERMONUCLEAR_CHARGE_TICKS / (int) THERMONUCLEAR_RADIUS,
                 () -> circle.show(ring, _ -> Block.BEDROCK));
