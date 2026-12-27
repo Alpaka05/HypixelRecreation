@@ -4,9 +4,7 @@ import lombok.Getter;
 import net.minestom.server.item.Material;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
-import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.MobBarbarian;
-import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.MobMushroomBull;
-import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.MobWitherSkeleton;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.deepcaverns.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.hub.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.island.*;
@@ -138,9 +136,20 @@ public enum BestiaryCategory {
 
     @Getter
     public enum CRIMSON_ISLE implements BestiaryEntry {
-        WITHER_SKELETON("<a>Wither Skeleton", "A skeleton touched by the Wither.", new GUIMaterial(Material.WITHER_SKELETON_SKULL), List.of(new MobWitherSkeleton())),
-        MUSHROOM_BULL("<a>Mushroom Bull", "A hostile mushroom cow.", new GUIMaterial(Material.RED_MUSHROOM), List.of(new MobMushroomBull())),
-        BARBARIAN("<a>Barbarian", "An aggressive inhabitant of the Crimson Isle.", new GUIMaterial(Material.PIGLIN_SPAWN_EGG), List.of(new MobBarbarian()));
+        BLAZE("<a>Blaze", "They started the fire.", new GUIMaterial(Material.BLAZE_ROD), List.of(new MobCrimsonBlaze(), new MobMutatedBlaze(), new MobBezal())),
+        FLAMING_SPIDER("<a>Flaming Spider", "Can't stop burning.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobFlamingSpider())),
+        FLARE("<a>Flare", "Oh baby, a triple!", new GUIMaterial(Material.BLAZE_POWDER), List.of(new MobFlare())),
+        GHAST("<a>Ghast", "Their screams can be heard from miles away.", new GUIMaterial(Material.GHAST_TEAR), List.of(new MobGhast(), new MobDiveGhast())),
+        KADA_KNIGHT("<a>Kada Knight", "A short walk for you is a long walk for them.", new GUIMaterial(Material.LEAD), List.of(new MobKadaKnight())),
+        MAGMA_CUBE("<a>Magma Cube", "Like Slime, but hotter.", new GUIMaterial(Material.MAGMA_CREAM), List.of(new MobMagmaCube(), new MobPackMagmaCube())),
+        MAGMA_CUBE_RIDER("<a>Magma Cube Rider", "Relatively docile...until you push them.", new GUIMaterial(Material.MAGMA_CREAM), List.of(new MobMagmaCubeRider())),
+        MATCHO("<a>Matcho", "Has quite an explosive temper.", new GUIMaterial(Material.COAL_BLOCK), List.of(new MobMatcho())),
+        MILLENNIA_AGED_BLAZE("<a>Millennia-Aged Blaze", "Blazes rarely live past the age of 900.", new GUIMaterial(Material.FIRE_CHARGE), List.of(new MobMillenniaAgedBlaze())),
+        MUSHROOM_BULL("<a>Mushroom Bull", "Born with digestive problems.", new GUIMaterial(Material.RED_MUSHROOM), List.of(new MobMushroomBull())),
+        SMOLDERING_BLAZE("<a>Smoldering Blaze", "It's on fire. But more than usual.", new GUIMaterial(Material.MAGMA_CREAM), List.of(new MobSmolderingBlaze())),
+        VANQUISHER("<a>Vanquisher", "The embodiment of vengeful souls that come for revenge.", new GUIMaterial(Material.NETHER_STAR), List.of(new MobVanquisher())),
+        WITHER_SKELETON("<a>Wither Skeleton", "Keepers of the Crimson Isle.", new GUIMaterial(Material.WITHER_SKELETON_SKULL), List.of(new MobWitherSkeleton())),
+        WITHER_SPECTRE("<a>Wither Spectre", "Hasn't seen light in ages.", new GUIMaterial(Material.GUNPOWDER), List.of(new MobWitherSpectre()));
 
         private final String name, description;
         private final GUIMaterial guiMaterial;

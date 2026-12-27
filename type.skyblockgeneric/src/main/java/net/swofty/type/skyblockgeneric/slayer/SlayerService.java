@@ -137,7 +137,7 @@ public final class SlayerService {
         }
 
         SlayerDefinition definition = SlayerRegistry.get(quest.type());
-        if (definition == null || !definition.accepts(mob.getMobTypes())) {
+        if (definition == null || !definition.accepts(mob)) {
             return;
         }
 

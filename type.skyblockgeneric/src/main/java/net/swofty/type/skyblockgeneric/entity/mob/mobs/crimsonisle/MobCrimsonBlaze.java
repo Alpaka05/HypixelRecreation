@@ -4,11 +4,13 @@ import net.kyori.adventure.key.Key;
 import java.util.List;
 import lombok.NonNull;
 import net.minestom.server.entity.EntityType;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
+import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
@@ -54,7 +56,10 @@ public class MobCrimsonBlaze extends CrimsonBlazeMob {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
                 return List.of(
-                        new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(1, 1), 100, BestiaryDropRarity.COMMON)
+                        new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(1, 1), 100, BestiaryDropRarity.COMMON),
+                        new LootRecord(ItemType.BLAZE_ASHES, 1, 20, BestiaryDropRarity.UNCOMMON),
+                        new LootRecord(ItemType.RAMPART_BOOTS, 1, 2.5, BestiaryDropRarity.RARE),
+                        new LootRecord(ItemType.CYCLAMEN_DYE, 1, 0.00002, BestiaryDropRarity.RNGESUS)
                 );
             }
 
@@ -88,5 +93,12 @@ public class MobCrimsonBlaze extends CrimsonBlazeMob {
     @Override
     public List<Populator> getPopulators() {
         return List.of(new Populator(RegionType.STRONGHOLD, 12));
+    }
+
+    /** Out from 5 PM to 9 AM SkyBlock time. */
+    @Override
+    public boolean canPopulate(Instance instance) {
+        int hour = SkyBlockCalendar.getHour();
+        return hour >= 17 || hour < 9;
     }
 }

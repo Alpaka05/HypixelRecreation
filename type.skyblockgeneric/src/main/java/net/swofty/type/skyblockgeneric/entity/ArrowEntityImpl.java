@@ -9,6 +9,7 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
+import net.minestom.server.entity.Player;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.metadata.projectile.ArrowMeta;
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
@@ -83,7 +84,7 @@ public class ArrowEntityImpl extends LivingEntity {
             if (collisionResult != null && collisionResult.entity() != shooter) {
                 Entity entity = collisionResult.entity();
                 EntityType entityType = entity.getEntityType();
-                if (entityType == EntityType.PLAYER ||
+                if (entity instanceof Player ||
                         entityType == EntityType.ARMOR_STAND) {
                     return;
                 }

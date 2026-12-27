@@ -8,6 +8,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -20,11 +21,7 @@ public interface RegionPopulator {
 
     static void populateRegion(MobRegistry registry, Populator populator) {
         if (HypixelConst.getInstanceContainer() == null) return;
-        SkyBlockRegion region = SkyBlockRegion.getRandomRegionOfType(populator.regionType());
-
-        if (region == null) return;
-
-        Pos randomPosition = region.getRandomPositionForEntity(HypixelConst.getInstanceContainer());
+        Pos randomPosition = findSpawnPosition(populator.regionType(), HypixelConst.getInstanceContainer());
 
         if (randomPosition == null) return;
 
@@ -33,6 +30,24 @@ public interface RegionPopulator {
 
         SkyBlockMob mob = registry.asMob();
         mob.setInstance(HypixelConst.getInstanceContainer(), randomPosition);
+    }
+
+    /**
+     * Regions overlap and a mob belongs to the smallest one around it. A spot inside a smaller region of
+     * another type is refused: the mob would never count towards this population and be spawned again forever.
+     */
+    static @Nullable Pos findSpawnPosition(RegionType type, Instance instance) {
+        for (int attempt = 0; attempt < 4; attempt++) {
+            SkyBlockRegion region = SkyBlockRegion.getRandomRegionOfType(type);
+            if (region == null) return null;
+
+            Pos position = region.getRandomPositionForEntity(instance);
+            if (position == null) continue;
+
+            SkyBlockRegion owner = SkyBlockRegion.getRegionOfPosition(position);
+            if (owner != null && owner.getType() == type) return position;
+        }
+        return null;
     }
 
     @Builder

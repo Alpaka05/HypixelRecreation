@@ -41,7 +41,7 @@ public abstract class CrimsonBlazeMob extends BestiaryMob implements RegionPopul
     public List<GoalSelector> getGoalSelectors() {
         if (shootsFireballs()) {
             return List.of(
-                new FireballBurstGoal(this, 16, 3, 6, 60, 0.9),
+                new FireballBurstGoal(this, 16, 5, 4, 40, 0.9),
                 new RandomRegionStrollGoal(this, 12, homeRegion())
             );
         }
@@ -71,7 +71,7 @@ public abstract class CrimsonBlazeMob extends BestiaryMob implements RegionPopul
 
     @Override
     public int getMaxBestiaryTier() {
-        return 5;
+        return 15;
     }
 
     @Override

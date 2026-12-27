@@ -54,7 +54,10 @@ public class MobMutatedBlaze extends CrimsonBlazeMob {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
                 return List.of(
-                        new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(4, 4), 100, BestiaryDropRarity.COMMON)
+                        new LootRecord(ItemType.BLAZE_ROD, makeAmountBetween(4, 4), 100, BestiaryDropRarity.COMMON),
+                        new LootRecord(ItemType.MUTATED_BLAZE_ASHES, 1, 20, BestiaryDropRarity.UNCOMMON),
+                        new LootRecord(ItemType.RAMPART_BOOTS, 1, 2.5, BestiaryDropRarity.RARE),
+                        new LootRecord(ItemType.CYCLAMEN_DYE, 1, 0.00002, BestiaryDropRarity.RNGESUS)
                 );
             }
 
