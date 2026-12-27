@@ -17,10 +17,13 @@ import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.Task;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.commons.ServerType;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.fishing.FishingService;
 import net.swofty.type.skyblockgeneric.fishing.FishingSession;
+import net.swofty.type.skyblockgeneric.fishing.lava.GoldenFishService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -232,6 +235,9 @@ public class FishingHook {
 	}
 
 	public void tryRetrieve(SkyBlockItem rodInHand) {
+		if (requiredMedium == FishingMedium.LAVA && GoldenFishService.tryHook(owner, rodInHand, getSpawnPosition())) {
+			return;
+		}
 		FishingSession session = FishingService.getSession(owner.getUuid());
 		if (session == null || !session.biteReady() || System.currentTimeMillis() > session.biteWindowEndsAt()) {
 			return;
@@ -268,6 +274,9 @@ public class FishingHook {
 
 		FishingSession session = FishingService.beginCast(owner, rod, requiredMedium);
 		sessionStarted = true;
+		if (requiredMedium == FishingMedium.LAVA && HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_CRIMSON_ISLE) {
+			GoldenFishService.onCast(owner, controller.getPosition());
+		}
         FishingBaitComponent bait = FishingItemSupport.getBait(session.baitItemId());
 		long waitTicks = FishingService.computeWaitTicks(owner, rod, bait);
 		scheduleNextBite(waitTicks);
