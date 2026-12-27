@@ -1,26 +1,27 @@
 package net.swofty.type.skyblockgeneric.entity.mob.ai;
 
 import net.minestom.server.coordinate.Pos;
-import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.EntityCreature;
 import net.minestom.server.entity.ai.GoalSelector;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.swofty.type.generic.utility.BlockProps;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class RandomRegionStrollGoal extends GoalSelector {
 
     private static final long DELAY = 2500;
+    private static final int MAX_ATTEMPTS = 8;
+    /** Like vanilla, mobs nobody is near do not wander; each stroll costs a path search. */
+    private static final double PLAYER_RANGE = 32;
 
-    private final List<Vec> closePositions;
-    private final Random random = new Random();
+    private final int radius;
     private final RegionType type;
     private final boolean avoidWater;
 
@@ -32,9 +33,9 @@ public class RandomRegionStrollGoal extends GoalSelector {
 
     public RandomRegionStrollGoal(@NotNull EntityCreature entityCreature, int radius, RegionType type, boolean avoidWater) {
         super(entityCreature);
+        this.radius = radius;
         this.type = type;
         this.avoidWater = avoidWater;
-        this.closePositions = getNearbyBlocks(radius);
     }
 
     @Override
@@ -44,23 +45,30 @@ public class RandomRegionStrollGoal extends GoalSelector {
 
     @Override
     public void start() {
-        int remainingAttempt = closePositions.size();
+        Instance instance = entityCreature.getInstance();
+        if (instance == null || instance.getPlayers().stream().noneMatch(player ->
+                player.getDistanceSquared(entityCreature) <= PLAYER_RANGE * PLAYER_RANGE)) return;
 
-        if (remainingAttempt == 0) {
-            end();
-            return;
+        Pos target = pickTarget(instance);
+        if (target != null) {
+            ((SkyBlockMob) entityCreature).getVanillaNavigator().pathTo(target);
         }
+    }
 
-        while (remainingAttempt-- > 0) {
-            final int index = random.nextInt(closePositions.size());
-            final Vec position = closePositions.get(index);
+    @Nullable Pos pickTarget(Instance instance) {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+            Pos target = entityCreature.getPosition().add(
+                    random.nextInt(-radius, radius + 1), 0, random.nextInt(-radius, radius + 1));
+            if (!instance.isChunkLoaded(target)) continue;
 
-            final var target = entityCreature.getPosition().add(position);
-            final boolean result = ((SkyBlockMob) entityCreature).getVanillaNavigator().pathTo(target);
-            if (result) {
-                break;
-            }
+            Block block = instance.getBlock(target);
+            if (!block.air() || (avoidWater && BlockProps.isWater(block))) continue;
+
+            SkyBlockRegion region = SkyBlockRegion.getRegionOfPosition(target);
+            if (region != null && region.getType() == type) return target;
         }
+        return null;
     }
 
     @Override
@@ -74,37 +82,5 @@ public class RandomRegionStrollGoal extends GoalSelector {
     @Override
     public void end() {
         this.lastStroll = System.currentTimeMillis();
-    }
-
-    private @NotNull List<Vec> getNearbyBlocks(int radius) {
-        List<Vec> blocks = new ArrayList<>();
-
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                int entityX = getEntityCreature().getPosition().blockX() + x;
-                int y = getEntityCreature().getPosition().blockY();
-                int entityZ = getEntityCreature().getPosition().blockZ()  + z;
-
-                if (entityCreature.getInstance() != null) {
-                    if (!entityCreature.getInstance().isChunkLoaded(new Pos(entityX, y, entityZ)))
-                        entityCreature.getInstance().loadChunk(new Pos(entityX, y, entityZ)).join();
-                    Block block = entityCreature.getInstance().getBlock(entityX, y, entityZ);
-
-                    if (avoidWater && BlockProps.isWater(block)) continue;
-
-                    if (!block.air()) continue;
-                }
-
-                SkyBlockRegion region = SkyBlockRegion.getRegionOfPosition(new Pos(entityX, y, entityZ));
-
-                if (region == null)
-                    continue;
-
-                if (region.getType() == type)
-                    blocks.add(new Vec(x, y, z));
-            }
-        }
-
-        return blocks;
     }
 }
