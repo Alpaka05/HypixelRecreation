@@ -17,7 +17,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b841a49b199a59c431bf3fc3783f6b6545ce78c38042617f66ebd87cdd548e8c
-      - id: NOT_FINISHED_YET
 
   - id: BAT_PERSON_RING
     material: PLAYER_HEAD
@@ -59,7 +58,6 @@ items:
             result:
               type: BAT_PERSON_RING
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: BAT_PERSON_ARTIFACT
     material: PLAYER_HEAD
@@ -101,4 +99,3 @@ items:
             result:
               type: BAT_PERSON_ARTIFACT
               amount: 1
-      - id: NOT_FINISHED_YET

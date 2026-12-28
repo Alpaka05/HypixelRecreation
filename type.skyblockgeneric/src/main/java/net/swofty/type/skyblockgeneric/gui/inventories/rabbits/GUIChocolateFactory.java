@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.rabbits;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.minestom.server.inventory.InventoryType;
@@ -119,7 +120,7 @@ public class GUIChocolateFactory implements StatefulView<GUIChocolateFactory.Sta
 
                     <e>Click to uncover the meaning of life!""",
                     ChocolateFactoryHelper.formatChocolate(d.getChocolate()),
-                    String.format("%.2f", d.getChocolatePerSecond()),
+                    String.format("%.2f", d.getChocolatePerSecond(AccessoryEffects.chocolatePerSecond((SkyBlockPlayer) c.player()))),
                     ChocolateFactoryHelper.formatChocolate(d.getChocolateAllTime()));
         }, (click, c) -> {
             SkyBlockPlayer p = (SkyBlockPlayer) c.player();
@@ -701,7 +702,7 @@ public class GUIChocolateFactory implements StatefulView<GUIChocolateFactory.Sta
         double totalMultiplier = data.getShrineMultiplier() * data.getTimeTowerMultiplier() * data.getCoachMultiplier() + rabbitMultiplierBonus;
 
         List<Text> lore = new ArrayList<>(List.of(
-                Text.of("<6>{} Chocolate <8>per second", String.format("%.2f", data.getChocolatePerSecond())),
+                Text.of("<6>{} Chocolate <8>per second", String.format("%.2f", data.getChocolatePerSecond(AccessoryEffects.chocolatePerSecond(player)))),
                 Text.empty(),
                 Text.of("<7>Base Chocolate: <6>{} <8>per second", String.format("%.0f", baseProduction)),
                 Text.of("  <6>+{} <8>(Rabbit Employees<8>)", String.format("%.0f", employeeProduction))));

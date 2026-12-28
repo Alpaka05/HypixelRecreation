@@ -17,7 +17,8 @@ items:
       - "\xA78\xA7oprogress!"
     default_statistics: { }
     components:
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: BAT_FIREWORK_INTERACT
   - id: BLAST_O_LANTERN
     material: player_head
     name: "Blast O Lantern"
@@ -89,7 +90,8 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 746f7469b7d9cc34c8990a0add635841917af89ca52cafdde575007d1a8c398e
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: HORSEMAN_CANDLE_INTERACT
   - id: PUMPKIN_GUTS
     material: pumpkin_seeds
     name: "Pumpkin Guts"

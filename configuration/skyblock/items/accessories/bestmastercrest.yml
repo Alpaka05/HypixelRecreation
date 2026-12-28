@@ -39,7 +39,6 @@ items:
             result:
               type: BEASTMASTER_CREST_COMMON
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_UNCOMMON
     material: PLAYER_HEAD
@@ -83,7 +82,6 @@ items:
             result:
               type: BEASTMASTER_CREST_UNCOMMON
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_RARE
     material: PLAYER_HEAD
@@ -127,7 +125,6 @@ items:
             result:
               type: BEASTMASTER_CREST_RARE
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_EPIC
     material: PLAYER_HEAD
@@ -172,7 +169,6 @@ items:
             result:
               type: BEASTMASTER_CREST_EPIC
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_LEGENDARY
     material: PLAYER_HEAD
@@ -217,4 +213,3 @@ items:
             result:
               type: BEASTMASTER_CREST_LEGENDARY
               amount: 1
-      - id: NOT_FINISHED_YET

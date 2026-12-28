@@ -1,0 +1,148 @@
+recipes:
+  - item: DIAMONITE
+    hotm: 2
+    seconds: 21600
+    ingredients: { REFINED_DIAMOND: 3 }
+  - item: GOLDEN_PLATE
+    hotm: 2
+    seconds: 21600
+    ingredients: { ENCHANTED_GOLD_BLOCK: 2, REFINED_DIAMOND: 1, GLACITE_JEWEL: 5 }
+  - item: POCKET_ICEBERG
+    hotm: 2
+    seconds: 21600
+    ingredients: { GLACITE_JEWEL: 5 }
+  - item: POWDER_OF_ONE
+    hotm: 2
+    seconds: 3600
+    ingredients: { REFINED_MITHRIL: 1, REFINED_TITANIUM: 1 }
+  - item: REFINED_DIAMOND
+    hotm: 2
+    seconds: 28800
+    ingredients: { ENCHANTED_DIAMOND_BLOCK: 2 }
+  - item: REFINED_MITHRIL
+    hotm: 2
+    seconds: 21600
+    ingredients: { ENCHANTED_MITHRIL: 160 }
+  - item: REFINED_TITANIUM
+    hotm: 2
+    seconds: 43200
+    ingredients: { ENCHANTED_TITANIUM: 16 }
+  - item: TITANIUM_TALISMAN
+    hotm: 2
+    seconds: 50400
+    ingredients: { REFINED_TITANIUM: 2 }
+  - item: MITHRIL_PLATE
+    hotm: 3
+    seconds: 64800
+    ingredients: { GOLDEN_PLATE: 1, REFINED_TITANIUM: 1, REFINED_MITHRIL: 5, ENCHANTED_IRON_BLOCK: 1 }
+  - item: PETRIFIED_STARFALL
+    hotm: 3
+    seconds: 21600
+    ingredients: { STARFALL: 512 }
+  - item: PURE_MITHRIL
+    hotm: 3
+    seconds: 21600
+    ingredients: { REFINED_MITHRIL: 2 }
+  - item: ROCK_GEMSTONE
+    hotm: 3
+    seconds: 21600
+    ingredients: { TREASURITE: 64, ENCHANTED_COBBLESTONE: 128 }
+  - item: TITANIUM_RING
+    hotm: 3
+    seconds: 72000
+    ingredients: { TITANIUM_TALISMAN: 1, REFINED_TITANIUM: 6 }
+  - item: TITANIUM_TESSERACT
+    hotm: 3
+    seconds: 21600
+    ingredients: { ENCHANTED_LAPIS_LAZULI: 16, REFINED_TITANIUM: 1 }
+  - item: AMMONITE_PET
+    rarity: LEGENDARY
+    hotm: 4
+    seconds: 259200
+    coins: 300000
+    ingredients: { HELIX: 1 }
+  - item: GEMSTONE_MIXTURE
+    hotm: 4
+    seconds: 14400
+    ingredients: { FINE_JADE_GEM: 4, SLUDGE_JUICE: 320, FINE_AMBER_GEM: 4, FINE_SAPPHIRE_GEM: 4, FINE_AMETHYST_GEM: 4 }
+  - item: GLEAMING_CRYSTAL
+    hotm: 4
+    seconds: 21600
+    ingredients: { GLOSSY_GEMSTONE: 32, REFINED_MITHRIL: 1, REFINED_DIAMOND: 2 }
+  - item: HOT_STUFF
+    hotm: 4
+    collection: { item: HARD_STONE, tier: 4 }
+    seconds: 21600
+    ingredients: { FLAWLESS_TOPAZ_GEM: 1, ENCHANTED_HARD_STONE: 128 }
+  - item: TITANIUM_ARTIFACT
+    hotm: 4
+    seconds: 129600
+    ingredients: { REFINED_TITANIUM: 12, TITANIUM_RING: 1 }
+  - item: POWDER_OF_THE_FEW
+    hotm: 5
+    seconds: 3600
+    ingredients: { POWDER_OF_ONE: 1, GEMSTONE_MIXTURE: 4, REFINED_MINERAL: 32 }
+  - item: TITANIUM_RELIC
+    hotm: 5
+    seconds: 259200
+    ingredients: { TITANIUM_ARTIFACT: 1, REFINED_TITANIUM: 20 }
+  - item: AMBER_MATERIAL
+    hotm: 6
+    seconds: 21600
+    ingredients: { GOLDEN_PLATE: 1, FINE_AMBER_GEM: 12 }
+  - item: DIVAN_BOOTS
+    hotm: 6
+    seconds: 86400
+    ingredients: { GEMSTONE_MIXTURE: 10, FLAWLESS_RUBY_GEM: 1, DIVAN_FRAGMENT: 4 }
+  - item: DIVAN_CHESTPLATE
+    hotm: 6
+    seconds: 86400
+    ingredients: { GEMSTONE_MIXTURE: 10, FLAWLESS_RUBY_GEM: 1, DIVAN_FRAGMENT: 8 }
+  - item: DIVAN_HELMET
+    hotm: 6
+    seconds: 86400
+    ingredients: { FLAWLESS_RUBY_GEM: 1, GEMSTONE_MIXTURE: 10, DIVAN_FRAGMENT: 5 }
+  - item: DIVAN_LEGGINGS
+    hotm: 6
+    seconds: 86400
+    ingredients: { DIVAN_FRAGMENT: 7, FLAWLESS_RUBY_GEM: 1, GEMSTONE_MIXTURE: 10 }
+  - item: FRIGID_HUSK
+    hotm: 7
+    seconds: 21600
+    ingredients: { FLAWLESS_ONYX_GEM: 1, GLACITE_AMALGAMATION: 4 }
+  - item: GLACITE_AMALGAMATION
+    hotm: 7
+    seconds: 14400
+    ingredients: { ENCHANTED_GLACITE: 256, FINE_PERIDOT_GEM: 4, FINE_AQUAMARINE_GEM: 4, FINE_CITRINE_GEM: 4, FINE_ONYX_GEM: 4 }
+  - item: REFINED_TUNGSTEN
+    hotm: 7
+    seconds: 3600
+    ingredients: { ENCHANTED_TUNGSTEN: 160 }
+  - item: REFINED_UMBER
+    hotm: 7
+    seconds: 3600
+    ingredients: { ENCHANTED_UMBER: 160 }
+  - item: TUNGSTEN_PLATE
+    hotm: 7
+    seconds: 10800
+    ingredients: { GLACITE_AMALGAMATION: 1, REFINED_TUNGSTEN: 4 }
+  - item: UMBER_PLATE
+    hotm: 7
+    seconds: 10800
+    ingredients: { REFINED_UMBER: 4, GLACITE_AMALGAMATION: 1 }
+  - item: DWARVEN_METAL
+    hotm: 8
+    seconds: 86400
+    ingredients: { REFINED_TUNGSTEN: 4, REFINED_UMBER: 4, GLACITE_AMALGAMATION: 4 }
+  - item: POWDER_OF_THE_MANY
+    hotm: 8
+    seconds: 21600
+    ingredients: { POWDER_OF_THE_FEW: 1, GLACITE_AMALGAMATION: 4, GLOSSY_GEMSTONE: 32 }
+  - item: PERFECT_PLATE
+    hotm: 10
+    seconds: 1800
+    ingredients: { UMBER_PLATE: 1, TUNGSTEN_PLATE: 1, MITHRIL_PLATE: 1 }
+  - item: POWER_RELIC
+    hotm: 10
+    seconds: 28800
+    ingredients: { POWER_ARTIFACT: 1, PERFECT_PLATE: 1, GLACITE_AMALGAMATION: 32 }

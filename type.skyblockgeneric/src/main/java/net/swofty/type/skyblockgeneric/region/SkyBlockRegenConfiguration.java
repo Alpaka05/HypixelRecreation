@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.region;
 
+import java.util.Set;
+import java.util.Comparator;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -21,6 +23,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class SkyBlockRegenConfiguration {
+    private static final double CROP_REGROW_RADIUS = 16;
+    private static final Set<String> CROPS = Set.of("minecraft:wheat", "minecraft:carrots", "minecraft:potatoes",
+            "minecraft:nether_wart", "minecraft:melon", "minecraft:pumpkin", "minecraft:carved_pumpkin", "minecraft:cocoa",
+            "minecraft:sugar_cane", "minecraft:cactus", "minecraft:red_mushroom", "minecraft:brown_mushroom");
 
     private static final long GEMSTONE_REGENERATION_TIME = 180_000;
 
@@ -95,6 +101,17 @@ public abstract class SkyBlockRegenConfiguration {
 
     public void removeExistingTask(Pos block) {
         activeMiningTasks.remove(block.asBlockVec());
+    }
+
+    /** Brings back the closest harvested crop around a player early. */
+    public static void regrowCropNear(SkyBlockPlayer player) {
+        Arrays.stream(RegionType.values()).map(RegionType::getMiningHandler).filter(Objects::nonNull).distinct()
+                .flatMap(mining -> mining.activeMiningTasks.values().stream())
+                .filter(task -> task.getInitialMinedBlock() != null && CROPS.contains(task.getInitialMinedBlock().name()))
+                .filter(task -> task.getInstance() == player.getInstance() && task.getRegenerationTime() > System.currentTimeMillis()
+                        && task.getPosition().distance(player.getPosition()) <= CROP_REGROW_RADIUS)
+                .min(Comparator.comparingDouble(task -> task.getPosition().distance(player.getPosition())))
+                .ifPresent(task -> task.setRegenerationTime(System.currentTimeMillis()));
     }
 
     public static void startRepeater(Scheduler scheduler) {

@@ -15,7 +15,6 @@ items:
         texture: 97528b815fa12da44fd1c0f3f3a2a9034bff2d997bf9324bc1bfadcad3ae1ec4
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET
 
   - id: KUUDRA_FOLLOWER_RELIC
     material: PLAYER_HEAD
@@ -33,4 +32,3 @@ items:
         texture: 97528b815fa12da44fd1c0f3f3a2a9034bff2d997bf9324bc1bfadcad3ae1ec4
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET

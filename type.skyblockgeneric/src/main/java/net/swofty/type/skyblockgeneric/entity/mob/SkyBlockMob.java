@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.entity.mob;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.minestom.server.entity.attribute.AttributeOperation;
 import net.minestom.server.entity.attribute.AttributeModifier;
 import net.minestom.server.entity.attribute.AttributeInstance;
@@ -62,6 +65,7 @@ import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import net.swofty.type.skyblockgeneric.seasonal.spooky.CandyDrops;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers;
@@ -360,6 +364,7 @@ public abstract class SkyBlockMob extends EntityCreature {
     /** What the kill itself is worth, apart from the drops of {@link #lootRecipient}. */
     protected void rewardKill(SkyBlockPlayer player) {
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
+        AccessoryGrowth.count(player, AccessoryGrowth.KILL_COUNTERS);
 
         awardSkillExperience(player);
         player.playSound(Sound.sound(Key.key("entity." + getEntityType().name().toLowerCase().replace("minecraft:", "") + ".death"), Sound.Source.PLAYER, 1f, 1f), Sound.Emitter.self());
@@ -431,6 +436,7 @@ public abstract class SkyBlockMob extends EntityCreature {
             SkyBlockItem item = new SkyBlockItem(record.getItemType());
             List<LootAffector> affectors = new ArrayList<>();
             affectors.add(LootAffector.MAGIC_FIND);
+            if (CandyDrops.isCandy(record.getItemType())) affectors.add(LootAffector.CANDY);
             if (item.hasComponent(PetComponent.class)) {
                 affectors.add(LootAffector.PET_LUCK);
             } else if (!shared && item.hasComponent(ArmorComponent.class)) {
@@ -448,6 +454,8 @@ public abstract class SkyBlockMob extends EntityCreature {
                     player, null, this, record.getItemType(), record.getAmount())).amount();
             SkyBlockItem loot = createLoot(record);
             loot.setAmount(amount);
+            AccessoryEffects.recombobulateDrop(player, loot);
+            if (player.isInsideDungeon() && DungeonAccessories.gobble(player, loot)) continue;
             player.giveLoot(loot, amount, getPosition());
             record.getRarity().announcement().announce(player, record.getDisplayName());
         }

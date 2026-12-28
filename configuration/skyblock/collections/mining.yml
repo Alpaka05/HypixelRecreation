@@ -1522,6 +1522,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_REDSTONE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_MINING_4000
   - amount: 750
     rewards:
     - type: XP

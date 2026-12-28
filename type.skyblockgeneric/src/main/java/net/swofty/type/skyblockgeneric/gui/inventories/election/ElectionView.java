@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.election;
 
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.minestom.server.entity.PlayerSkin;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
@@ -75,7 +76,7 @@ public class ElectionView extends StatelessView {
                     lore
                 );
             }, (_, c) -> {
-                ElectionManager.castVote(c.player().getUuid(), candidateName);
+                ElectionManager.castVote((SkyBlockPlayer) c.player(), candidateName);
                 c.player().sendMessage(Text.key("gui_election.view.vote_divider"));
                 c.player().sendMessage(Text.key("gui_election.view.vote_cast", candidate.getColoredName(), data.getElectionYear()));
                 c.player().sendMessage(Text.literal("  ").append(Text.key("gui_election.view.vote_fame")));

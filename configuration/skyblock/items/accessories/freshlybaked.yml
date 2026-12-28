@@ -15,7 +15,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 4aaebfd586cec00e36a4a2e72d8a4eba586ec9ed58e9c8eeee6725fe90eeb584
-      - id: NOT_FINISHED_YET
 
   - id: FRESHLY_BAKED_RING
     material: PLAYER_HEAD
@@ -33,7 +32,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 6b94d27ab760315e64dc73b881458be8643d7b73cfa5bc8c23d35628ccd513ac
-      - id: NOT_FINISHED_YET
 
   - id: FRESHLY_BAKED_ARTIFACT
     material: PLAYER_HEAD
@@ -51,7 +49,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: d4e330e41bad63f7c65c8664efb6ec72b071e94831a01f1bb50fc10a22cd623e
-      - id: NOT_FINISHED_YET
 
   - id: FRESHLY_BAKED_RELIC
     material: PLAYER_HEAD
@@ -69,7 +66,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: dd0b79b73bb9ca033f30aaca3dca296580ec6e98504e75b3d5f722af1dfc676c
-      - id: NOT_FINISHED_YET
 
   - id: FRESHLY_BAKED_HEIRLOOM
     material: PLAYER_HEAD
@@ -87,4 +83,3 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 4522ee39ce8989b4c3777a23514e0e97b31441717c779e9c2eed364206d2b56e
-      - id: NOT_FINISHED_YET

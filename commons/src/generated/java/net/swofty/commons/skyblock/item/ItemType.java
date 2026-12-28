@@ -2370,6 +2370,8 @@ public enum ItemType {
 
   FERVOR_LEGGINGS,
 
+  FESTERING_FLY,
+
   FESTERING_MAGGOT,
 
   FESTIVE_SINKER,
@@ -2650,6 +2652,8 @@ public enum ItemType {
 
   FROG_DYE,
 
+  FROG_LEGS,
+
   FROG_PET,
 
   FROZEN_BAIT,
@@ -2708,6 +2712,8 @@ public enum ItemType {
 
   GAZING_PEARL,
 
+  GELATINOUS_GLOOP,
+
   GEMSTONE_GAUNTLET,
 
   GEMSTONE_MIXTURE,
@@ -2759,6 +2765,8 @@ public enum ItemType {
   GLACIAL_TALISMAN,
 
   GLACITE,
+
+  GLACITE_AMALGAMATION,
 
   GLACITE_BOOTS,
 
@@ -2854,6 +2862,8 @@ public enum ItemType {
 
   GOLDEN_PICKAXE,
 
+  GOLDEN_PLATE,
+
   GOLDEN_POWDER,
 
   GOLDEN_SHOVEL,
@@ -2873,6 +2883,8 @@ public enum ItemType {
   GOLD_ESSENCE,
 
   GOLD_FLYFISH,
+
+  GOLD_GIFT,
 
   GOLD_GIFT_TALISMAN,
 
@@ -4178,6 +4190,8 @@ public enum ItemType {
 
   MITHRIL_NECKLACE,
 
+  MITHRIL_PLATE,
+
   MOBY_DUCK,
 
   MOIL_LOG,
@@ -4677,6 +4691,8 @@ public enum ItemType {
   PERFECT_OPAL_GEM,
 
   PERFECT_PERIDOT_GEM,
+
+  PERFECT_PLATE,
 
   PERFECT_RUBY_GEM,
 
@@ -5192,11 +5208,17 @@ public enum ItemType {
 
   REFINED_AMBER,
 
+  REFINED_DIAMOND,
+
   REFINED_MINERAL,
 
   REFINED_MITHRIL,
 
   REFINED_TITANIUM,
+
+  REFINED_TUNGSTEN,
+
+  REFINED_UMBER,
 
   REGENERATION_POTION_1,
 
@@ -5926,7 +5948,11 @@ public enum ItemType {
 
   SHIMMERING_LIGHT_TUNIC,
 
+  SHINY_ORB,
+
   SHINY_PRISM,
+
+  SHINY_SHARD,
 
   SHORT_GRASS,
 
@@ -6107,6 +6133,8 @@ public enum ItemType {
   SMALL_MINING_SACK,
 
   SMELTING_TALISMAN,
+
+  SMOLDERING_EMBERS,
 
   SMOOTH_CHOCOLATE_BAR,
 
@@ -6297,6 +6325,8 @@ public enum ItemType {
   SPEED_WITHER_LEGGINGS,
 
   SPELL_POWDER,
+
+  SPELL_SOOT,
 
   SPELUNKER_POTION_1,
 
@@ -6914,6 +6944,8 @@ public enum ItemType {
 
   TUNGSTEN,
 
+  TUNGSTEN_PLATE,
+
   TURTLE_PET,
 
   TUTTI_FRUTTI_POISON,
@@ -6927,6 +6959,8 @@ public enum ItemType {
   ULTIMATE_CARROT_CANDY_UPGRADE,
 
   UMBER,
+
+  UMBER_PLATE,
 
   UNCOMMON_BAIT,
 
@@ -7003,6 +7037,8 @@ public enum ItemType {
   VOIDGLOOM_FRAGMENT,
 
   VOIDWALKER_KATANA,
+
+  VOID_OOZE,
 
   VOID_SWORD,
 

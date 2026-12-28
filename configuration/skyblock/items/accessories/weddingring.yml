@@ -20,7 +20,6 @@ items:
         texture: 8690c18e2b8780c927fd121d5a36196a53a72c670a89d785deedee3155024b2a
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET
 
   - id: WEDDING_RING_4
     material: PLAYER_HEAD
@@ -43,7 +42,6 @@ items:
         texture: 8690c18e2b8780c927fd121d5a36196a53a72c670a89d785deedee3155024b2a
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET
 
   - id: WEDDING_RING_6
     material: PLAYER_HEAD
@@ -66,7 +64,6 @@ items:
         texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET
 
   - id: WEDDING_RING_7
     material: PLAYER_HEAD
@@ -89,7 +86,6 @@ items:
         texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET
 
   - id: WEDDING_RING_8
     material: PLAYER_HEAD
@@ -112,7 +108,6 @@ items:
         texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET
 
   - id: WEDDING_RING_9
     material: PLAYER_HEAD
@@ -133,4 +128,3 @@ items:
         texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET

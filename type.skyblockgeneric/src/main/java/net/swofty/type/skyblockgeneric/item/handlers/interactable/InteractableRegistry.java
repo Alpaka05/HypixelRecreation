@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIDungeonAccessory;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
 import net.minestom.server.coordinate.Point;
@@ -21,6 +22,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUINewYearCakeBag;
 import net.swofty.type.skyblockgeneric.potion.Consumables;
+import net.swofty.type.skyblockgeneric.seasonal.spooky.SpookyItems;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.utility.JerryInformation;
 
@@ -55,6 +57,8 @@ public class InteractableRegistry {
         ).build());
         register("ACCESSORY_TOGGLE_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(AccessoryToggle::toggle).build());
+        register("DUNGEON_ACCESSORY_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler(GUIDungeonAccessory::open).build());
         register("PERSONAL_AUTOMATION_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(GUIPersonalAutomation::open).build());
         registerBaitBox("COMMON", ItemType.COMMON_BAIT);
@@ -72,6 +76,10 @@ public class InteractableRegistry {
                 (player, _) -> MagmaArrowBundle.open(player)).build());
         register("REAPER_PEPPER_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, _) -> ReaperPepper.eat(player)).build());
+        register("HORSEMAN_CANDLE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> SpookyItems.lightHorsemanCandle(player)).build());
+        register("BAT_FIREWORK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> SpookyItems.launchBatFirework(player)).build());
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());

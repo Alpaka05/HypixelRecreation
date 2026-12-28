@@ -5,8 +5,14 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.jerrysworkshop.gui.GUIShopEinary;
+
+import java.time.LocalDate;
+import java.time.Month;
+import java.time.ZoneId;
 
 public class NPCEinary extends HypixelNPC {
+	private static final ZoneId HYPIXEL_TIME = ZoneId.of("America/New_York");
 
 	public NPCEinary() {
 		super(new HumanConfiguration() {
@@ -37,11 +43,16 @@ public class NPCEinary extends HypixelNPC {
 			public boolean looking(HypixelPlayer player) {
 				return true;
 			}
+
+			@Override
+			public boolean visible(HypixelPlayer player) {
+				return LocalDate.now(HYPIXEL_TIME).getMonth() == Month.DECEMBER;
+			}
 		});
 	}
 
 	@Override
 	public void onClick(NPCInteractEvent event) {
-
+		event.player().openView(new GUIShopEinary());
 	}
 }
