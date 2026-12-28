@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
@@ -60,6 +61,7 @@ public class MobMillenniaAgedBlaze extends CrimsonBlazeMob {
                         new LootRecord(ItemType.BLAZE_ASHES, 1, 10, BestiaryDropRarity.UNCOMMON),
                         new LootRecord(ItemType.MILLENIA_OLD_BLAZE_ASHES, 1, 5, BestiaryDropRarity.UNCOMMON),
                         new LootRecord(ItemType.NETHERRACK_LOOKING_SUNSHADE, 1, 1, BestiaryDropRarity.RARE),
+                        LootRecord.enchantedBook(EnchantmentType.FIRE_ASPECT, 3, 0.1, BestiaryDropRarity.LEGENDARY),
                         new LootRecord(ItemType.CYCLAMEN_DYE, 1, 0.00008, BestiaryDropRarity.RNGESUS)
                 );
             }

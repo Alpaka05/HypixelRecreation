@@ -2,6 +2,8 @@ package net.swofty.type.skyblockgeneric.enchantment;
 
 import lombok.Builder;
 import net.swofty.commons.skyblock.item.UnderstandableSkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,12 @@ public record SkyBlockEnchantment(EnchantmentType type, int level) {
             enchantments.forEach((enchantment) -> itemEnchantments.addEnchantment(enchantment.toUnderstandable()));
             return itemEnchantments;
         }
+    }
+
+    /** Enchantments above the player's Enchanting level stay on the item but do nothing. */
+    public boolean isUsableBy(SkyBlockPlayer player) {
+        int required = type.getEnch().getRequiredEnchantingLevel();
+        return required == 0 || player.getSkills().getCurrentLevel(SkillCategories.ENCHANTING) >= required;
     }
 
     public UnderstandableSkyBlockEnchantment toUnderstandable() {

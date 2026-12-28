@@ -7,6 +7,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.item.ItemLore;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.DefaultSoulboundComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodMetadataComponent;
@@ -53,6 +54,8 @@ public final class FishingRodLoreBuilder {
         if (item.hasComponent(GemstoneComponent.class)) {
             lore.add(renderGemSlots(item.getComponent(GemstoneComponent.class)));
         }
+
+        ItemLore.enchantmentLines(item, player).forEach(line -> lore.add(line.serialize()));
 
         lore.add(partLine("ථ Hook ", item.getAttributeHandler().getFishingHook()));
         lore.add(partLine("ꨃ Line ", item.getAttributeHandler().getFishingLine()));

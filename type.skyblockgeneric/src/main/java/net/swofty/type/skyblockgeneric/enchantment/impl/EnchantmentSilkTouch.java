@@ -52,4 +52,9 @@ public class EnchantmentSilkTouch implements Ench, EnchFromTable, ConflictingEnc
     public List<EnchantmentType> getConflictingEnchantments() {
         return List.of(EnchantmentType.SMELTING_TOUCH, EnchantmentType.FORTUNE);
     }
+
+    @Override
+    public int getMaximumCombinedLevel() {
+        return 1;
+    }
 }

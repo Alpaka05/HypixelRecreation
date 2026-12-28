@@ -179,7 +179,7 @@ public class DarkAuctionScheduler {
                 auction.getAuctionId().toString(),
                 auction.getPhase().name(),
                 auction.getCurrentRound(),
-                auction.getCurrentItem() != null ? auction.getCurrentItem().name() : null,
+                auction.getCurrentItem(),
                 auction.getCurrentBid(),
                 auction.getHighestBidderId() != null ? auction.getHighestBidderId().toString() : null,
                 auction.getHighestBidderName(),

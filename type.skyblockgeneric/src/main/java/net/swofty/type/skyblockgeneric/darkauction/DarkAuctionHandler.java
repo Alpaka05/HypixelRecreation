@@ -16,6 +16,8 @@ import net.swofty.commons.text.Text;
 import net.swofty.proxyapi.ProxyService;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.json.JSONArray;
@@ -321,14 +323,13 @@ public class DarkAuctionHandler {
 
             if (winner != null && playersInAuction.contains(winnerId)) {
                 try {
-                    ItemType itemType = ItemType.valueOf(itemTypeName);
-                    SkyBlockItem skyBlockItem = new SkyBlockItem(itemType);
+                    SkyBlockItem skyBlockItem = createItem(itemTypeName);
 
                     // Set dark auction price on ALL items won at auction
                     skyBlockItem.getAttributeHandler().setDarkAuctionPrice(bid);
 
                     // Apply Greed bonus for Midas' Sword using extra dynamic statistics
-                    if (itemType == ItemType.MIDAS_SWORD) {
+                    if (skyBlockItem.getAttributeHandler().getPotentialType() == ItemType.MIDAS_SWORD) {
                         int greedBonus = calculateGreedBonus(bid);
                         ItemStatistics greedStats = ItemStatistics.builder()
                                 .withBase(ItemStatistic.DAMAGE, (double) greedBonus)
@@ -393,12 +394,24 @@ public class DarkAuctionHandler {
         }).delay(TaskSchedule.seconds(10)).schedule();
     }
 
+    /** Books are named like {@code ENCHANTED_BOOK:EXECUTE:6}, everything else by its item type. */
+    public static SkyBlockItem createItem(String auctionItem) {
+        String[] parts = auctionItem.split(":");
+        SkyBlockItem item = new SkyBlockItem(ItemType.valueOf(parts[0]));
+        if (parts.length == 3) {
+            item.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(
+                    EnchantmentType.valueOf(parts[1]), Integer.parseInt(parts[2])));
+        }
+        return item;
+    }
+
     private static Text getFormattedItemName(String itemTypeName) {
         if (itemTypeName == null) return Text.of("<f>Unknown Item");
         try {
-            ItemType itemType = ItemType.valueOf(itemTypeName);
-            SkyBlockItem item = new SkyBlockItem(itemType);
-            return Text.literal(item.getDisplayName());
+            SkyBlockItem item = createItem(itemTypeName);
+            return item.getAttributeHandler().getEnchantments().findFirst()
+                    .map(book -> Text.of("{} {:roman}", book.type().getName(), book.level()))
+                    .orElseGet(() -> Text.literal(item.getDisplayName()));
         } catch (Exception e) {
             // Fallback formatting
             String formatted = itemTypeName.replace("_", " ");

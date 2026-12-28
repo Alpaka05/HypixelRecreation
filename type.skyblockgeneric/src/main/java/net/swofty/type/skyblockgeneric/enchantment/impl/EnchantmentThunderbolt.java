@@ -1,75 +1,61 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import lombok.NonNull;
 import net.minestom.server.entity.LivingEntity;
+import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.debuff.ThunderboltTracker;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class EnchantmentThunderbolt implements Ench, EnchFromTable, DamageEventEnchant, ConflictingEnch {
-
     @Override
     public String getDescription(int level) {
-        double damagePercent = ThunderboltTracker.THUNDERBOLT_DAMAGE_PERCENTAGES[level - 1] * 100;
-        return "Strike lightning on a monster after hitting it <a>3 times<7>, dealing <a>" + damagePercent + "%<7> of the hit's damage.";
+        return "Every <a>3 <7>hits on a monster, strike lightning, dealing <a>"
+                + Ench.format(ThunderboltTracker.THUNDERBOLT_PERCENTAGES[level - 1]) + "% <7>of the hit's damage to up to <a>10 <7>monsters within <a>2 <7>blocks.";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 20,
-                2, 25,
-                3, 30,
-                4, 40,
-                5, 50,
-                6, 200,
-                7, 250
-        ));
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.of(10, 15, 20, 25, 30, 100, 200)
+                .discounted(player, CustomCollectionAward.THUNDERBOLT_DISCOUNT);
+    }
 
-        return new ApplyLevels(levels);
+    @Override
+    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
+        return getLevelsToApply(player).upTo(5);
+    }
+
+    @Override
+    public int getRequiredEnchantingLevel() {
+        return 20;
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON,
-                EnchantItemGroups.GAUNTLET, EnchantItemGroups.LONG_SWORD);
+        return EnchantItemGroups.MELEE_WEAPONS;
     }
 
     @Override
-    public TableLevels getLevelsFromTableToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 20,
-                2, 25,
-                3, 30,
-                4, 40,
-                5, 50
-        ));
-
-        return new TableLevels(levels);
-    }
-
-    @Override
-    public int getRequiredBookshelfPower() {
-        return 14;
-    }
-
-    @Override
-    public void onDamageDealt(SkyBlockPlayer player, LivingEntity target, double damageDealt, int level) {
-        ThunderboltTracker.registerHit(player, target, damageDealt, level, ThunderboltTracker.LightningType.THUNDERBOLT);
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Experiments", 6, 7),
+                new EnchantmentSource("Bazaar", 6, 7));
     }
 
     @Override
     public List<EnchantmentType> getConflictingEnchantments() {
         return List.of(EnchantmentType.THUNDERLORD);
     }
-}
 
+    @Override
+    public void onDamageDealt(SkyBlockPlayer player, LivingEntity target, double damageDealt, int level) {
+        ThunderboltTracker.registerHit(player, target, damageDealt, level, ThunderboltTracker.LightningType.THUNDERBOLT);
+    }
+}

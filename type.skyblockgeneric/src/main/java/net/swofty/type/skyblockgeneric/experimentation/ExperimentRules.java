@@ -12,21 +12,21 @@ public final class ExperimentRules {
     private static final List<SuperPairItem> GRAND_BOOKS = List.of(
             SuperPairItem.SCAVENGER_V, SuperPairItem.SHARPNESS_VI, SuperPairItem.LIFE_STEAL_IV,
             SuperPairItem.POWER_VI, SuperPairItem.ENDER_SLAYER_VI, SuperPairItem.THUNDERBOLT_VI,
-            SuperPairItem.GROWTH_VI, SuperPairItem.CHANCE_IV, SuperPairItem.BLAST_PROTECTION_VI,
+            SuperPairItem.GROWTH_VI, SuperPairItem.BLAST_PROTECTION_VI,
             SuperPairItem.RESPITE_III, SuperPairItem.VENOMOUS_VI, SuperPairItem.PROJECTILE_PROTECTION_VI,
             SuperPairItem.FIRE_PROTECTION_VI, SuperPairItem.WOODSPLITTER_VI, SuperPairItem.GIANT_KILLER_VI,
             SuperPairItem.DRAIN_IV, SuperPairItem.PROTECTION_VI, SuperPairItem.TITAN_KILLER_VI);
     private static final List<SuperPairItem> ULTRA_RARE_REWARDS = List.of(
             SuperPairItem.A_BEGINNERS_GUIDE_TO_PESTHUNTING, SuperPairItem.SEVERED_PINCER,
-            SuperPairItem.CHANCE_V, SuperPairItem.THUNDERLORD_VII, SuperPairItem.ENSNARED_SNAIL,
+            SuperPairItem.THUNDERLORD_VII, SuperPairItem.ENSNARED_SNAIL,
             SuperPairItem.GIANT_KILLER_VII, SuperPairItem.GRAVITY_VI, SuperPairItem.GOLDEN_BOUNTY,
             SuperPairItem.SEVERED_HAND, SuperPairItem.CRITICAL_VII, SuperPairItem.VIBRANT_CORAL,
             SuperPairItem.SNIPE_IV, SuperPairItem.LIFE_STEAL_V, SuperPairItem.GOLD_BOTTLE_CAP,
-            SuperPairItem.LOOTING_V, SuperPairItem.FIRST_STRIKE_V, SuperPairItem.FIRE_PROTECTION_VII,
+            SuperPairItem.FIRST_STRIKE_V, SuperPairItem.FIRE_PROTECTION_VII,
             SuperPairItem.THUNDERBOLT_VII, SuperPairItem.CUBISM_VI, SuperPairItem.TRIPLE_STRIKE_V,
             SuperPairItem.CHAIN_OF_THE_END_TIMES, SuperPairItem.DRAIN_V, SuperPairItem.FATEFUL_STINGER,
             SuperPairItem.BLAST_PROTECTION_VII, SuperPairItem.CLEAVE_VI, SuperPairItem.OCTOPUS_TENDRIL,
-            SuperPairItem.TITAN_KILLER_VII, SuperPairItem.LUCK_VII, SuperPairItem.END_STONE_IDOL,
+            SuperPairItem.TITAN_KILLER_VII, SuperPairItem.END_STONE_IDOL,
             SuperPairItem.EXECUTE_VI, SuperPairItem.POWER_VII, SuperPairItem.TROUBLED_BUBBLE,
             SuperPairItem.PROJECTILE_PROTECTION_VII, SuperPairItem.GROWTH_VII, SuperPairItem.SHARPNESS_VII,
             SuperPairItem.PROTECTION_VII, SuperPairItem.PROSECUTE_VI);

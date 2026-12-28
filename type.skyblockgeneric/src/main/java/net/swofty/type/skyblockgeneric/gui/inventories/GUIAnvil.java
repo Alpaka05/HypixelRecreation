@@ -419,7 +419,7 @@ public class GUIAnvil extends HypixelInventoryGUI {
             return null;
         }
 
-        player.removeLevels(requiredLevels);
+        player.getEnchantmentHandler().spendLevels(requiredLevels);
 
         SkyBlockItem result = new SkyBlockItem(upgradeItem.getItemStack());
         component.apply(result, sacrificeItem);

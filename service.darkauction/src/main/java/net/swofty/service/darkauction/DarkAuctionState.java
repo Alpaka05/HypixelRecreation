@@ -22,7 +22,8 @@ public class DarkAuctionState {
     public static final long STARTING_BID = 50_000;
 
     private final UUID auctionId = UUID.randomUUID();
-    private final List<ItemType> roundItems;
+    /** Item type names, books also carry their enchantment, see {@link DarkAuctionBookPool}. */
+    private final List<String> roundItems;
     private int currentRound = 0;
     private long currentBid = STARTING_BID;
     private UUID highestBidderId = null;
@@ -42,18 +43,18 @@ public class DarkAuctionState {
     public DarkAuctionState() {
         // Pre-select all items at auction creation
         DarkAuctionItemPool pool = new DarkAuctionItemPool();
-        List<ItemType> items = new ArrayList<>();
+        List<String> items = new ArrayList<>();
 
-        items.add(pool.selectAndRemove());           // Round 1: Item Pool
+        items.add(pool.selectAndRemove().name());           // Round 1: Item Pool
         items.add(DarkAuctionBookPool.selectRandom()); // Round 2: Book Pool
-        items.add(pool.selectAndRemove());           // Round 3: Item Pool
-        items.add(pool.selectAndRemove());           // Round 4: Item Pool
-        items.add(ItemType.FLOWER_MINION);           // Round 5: Always Flower Minion
+        items.add(pool.selectAndRemove().name());           // Round 3: Item Pool
+        items.add(pool.selectAndRemove().name());           // Round 4: Item Pool
+        items.add(ItemType.FLOWER_MINION.name());           // Round 5: Always Flower Minion
 
         this.roundItems = Collections.unmodifiableList(items);
     }
 
-    public ItemType getCurrentItem() {
+    public String getCurrentItem() {
         if (currentRound < 0 || currentRound >= roundItems.size()) {
             return null;
         }
@@ -137,6 +138,6 @@ public class DarkAuctionState {
     }
 
     public List<String> getRoundItemNames() {
-        return roundItems.stream().map(ItemType::name).toList();
+        return roundItems;
     }
 }

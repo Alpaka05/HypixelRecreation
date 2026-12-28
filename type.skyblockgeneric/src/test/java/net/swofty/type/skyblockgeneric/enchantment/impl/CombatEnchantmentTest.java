@@ -17,6 +17,7 @@ import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.debuff.FireAspectDebuff;
 import net.swofty.type.skyblockgeneric.enchantment.debuff.VenomousDebuff;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMinionMob;
@@ -123,8 +124,9 @@ class CombatEnchantmentTest {
         double speed = mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue();
 
         VenomousDebuff.applyVenomous(player, mob, 1, 1);
-        assertEquals(speed * 0.95, mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue(), 0.0001);
-        VenomousDebuff.applyVenomous(player, mob, 1, 6);
+        assertEquals(speed * 0.98, mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue(), 0.0001);
+        VenomousDebuff.applyVenomous(player, mob, 1, 7);
+        assertEquals(speed * 0.8, mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue(), 0.0001);
         VenomousDebuff.resetMobSpeed(mob);
 
         assertEquals(speed, mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue(), 0.0001);
@@ -134,10 +136,68 @@ class CombatEnchantmentTest {
     void lowScavengerLevelsStillPay() {
         assertEquals(30, EnchantmentScavenger.coinsFor(1, 100));
         assertEquals(150, EnchantmentScavenger.coinsFor(5, 100));
+        assertEquals(180, EnchantmentScavenger.coinsFor(6, 100));
+    }
+
+    @Test
+    void sharpnessSevenIsWorthSixtyFivePercent() {
+        ItemStatistics weapon = ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, 1000D).build();
+
+        assertEquals(1650, ItemStatistics.add(weapon, new EnchantmentSharpness().getStatistics(7))
+                .getOverall(ItemStatistic.DAMAGE), 0.001);
+    }
+
+    @Test
+    void smolderingAndPyroclasmOnlyHitTheirMobType() {
+        assertEquals(0, percent(new EnchantmentSmoldering(), 6), 0.01);
+        SlayerMinionMob blaze = SlayerMinionMob.create(UUID.randomUUID(), new SlayerMinionMob.SlayerMinionProfile(
+                "Test Blaze", 100, EntityType.BLAZE, 1_000, 100, 100, List.of(MobType.INFERNAL, MobType.MAGMATIC)));
+
+        assertEquals(40, additivePercent(new EnchantmentSmoldering().getStatisticsOnDamage(player, blaze, 6)), 0.01);
+        assertEquals(80, additivePercent(new EnchantmentPyroclasm().getStatisticsOnDamage(player, blaze, 6)), 0.01);
+        blaze.remove();
+    }
+
+    @Test
+    void drainRestoresVitalityAtMostOncePerSecond() {
+        player.spendVitality(50);
+        float before = player.getVitality();
+
+        new EnchantmentDrain().onDamageDealt(player, mob, 100, 5);
+        new EnchantmentDrain().onDamageDealt(player, mob, 100, 5);
+
+        assertEquals(before + 2.5F, player.getVitality(), 0.001);
+    }
+
+    @Test
+    void championPaysOnTheSecondHitOnly() {
+        double coins = player.getCoins();
+        EnchantmentChampion champion = new EnchantmentChampion();
+        for (int hit = 0; hit < 3; hit++) {
+            mob.recordHit(player.getUuid());
+            champion.onDamageDealt(player, mob, 100, 1);
+        }
+
+        assertEquals(coins + 1.4, player.getCoins(), 0.001);
+        assertEquals(7, player.getExperience());
+    }
+
+    @Test
+    void hittingABurningMobAgainDoesNotStopTheFire() {
+        for (int tick = 0; tick < 60; tick++) {
+            if (tick % 10 == 0) FireAspectDebuff.ignite(player, mob, 100, 4);
+            mob.scheduler().processTick();
+        }
+
+        assertEquals(MOB_HEALTH - 300, mob.getHealth(), 1);
     }
 
     private double percent(EventBasedEnchant enchantment, int level) {
-        return (enchantment.getStatisticsOnDamage(player, mob, level).getAdditive(ItemStatistic.DAMAGE) - 1) * 100;
+        return additivePercent(enchantment.getStatisticsOnDamage(player, mob, level));
+    }
+
+    private static double additivePercent(ItemStatistics statistics) {
+        return (statistics.getAdditive(ItemStatistic.DAMAGE) - 1) * 100;
     }
 
     private static final class TestPlayer extends SkyBlockPlayer {

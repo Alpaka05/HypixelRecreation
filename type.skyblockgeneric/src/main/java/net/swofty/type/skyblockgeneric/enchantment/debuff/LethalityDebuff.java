@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class LethalityDebuff {
 
-    public static final double[] DEFENSE_REDUCTION_PERCENTAGES = new double[]{0.012, 0.024, 0.036, 0.048, 0.06, 0.09};
+    public static final double[] DEFENSE_REDUCTIONS = new double[]{1.2, 2.4, 3.6, 4.8, 6, 9};
 
     private static final int MAX_STACKS = 4;
 
@@ -23,7 +23,7 @@ public class LethalityDebuff {
         if (level < 1 || level > 6) return;
 
         UUID mobId = mob.getUuid();
-        double defenseReduction = DEFENSE_REDUCTION_PERCENTAGES[level - 1];
+        double defenseReduction = DEFENSE_REDUCTIONS[level - 1] / 100;
 
         LethalityStacks stacks = activeDebuffs.computeIfAbsent(mobId, k -> new LethalityStacks());
 

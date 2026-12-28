@@ -26,10 +26,15 @@ public class EnchantCommand extends HypixelCommand {
 
         command.addSyntax((sender, context) -> {
             if (!permissionCheck(sender)) return;
+            if (!context.get(typeArgument).getEnch().getLevelsToApply((SkyBlockPlayer) sender)
+                    .levelsFromTableToApply().containsKey(context.get(level))) {
+                sender.sendMessage("<c>This enchantment does not have that level!");
+                return;
+            }
 
             ((SkyBlockPlayer) sender).updateItem(PlayerItemOrigin.MAIN_HAND, (item) -> {
                 ItemAttributeHandler itemAttributeHandler = item.getAttributeHandler();
-                itemAttributeHandler.addEnchantment(
+                itemAttributeHandler.applyEnchantment(
                         SkyBlockEnchantment.builder()
                                 .level(context.get(level))
                                 .type(context.get(typeArgument))

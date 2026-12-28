@@ -21,6 +21,7 @@ import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.hub.gui.elizabeth.subguis.GUIBitsAbiphone;
 import net.swofty.type.hub.gui.elizabeth.subguis.GUIBitsConfirmBuy;
 import net.swofty.type.hub.gui.elizabeth.subguis.GUIBitsSubCategorys;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -135,10 +136,10 @@ public class GUIBitsShop extends HypixelInventoryGUI {
                 <7>stronger as you use the gear it's
                 <7>on.""",
                 List.of(
-                        new CommunityShopItem(ItemType.EXPERTISE, 4000, 1),
+                        CommunityShopItem.stackingEnchantment(EnchantmentType.EXPERTISE, 4000),
                         new CommunityShopItem(ItemType.COMPACT, 4000, 1),
                         new CommunityShopItem(ItemType.CULTIVATING, 4000, 1),
-                        new CommunityShopItem(ItemType.CHAMPION, 4000, 1),
+                        CommunityShopItem.stackingEnchantment(EnchantmentType.CHAMPION, 4000),
                         new CommunityShopItem(ItemType.HECATOMB, 6000, 1)
                 )),
         ENRICHMENTS("Enrichments", new GUIBitsShop(),

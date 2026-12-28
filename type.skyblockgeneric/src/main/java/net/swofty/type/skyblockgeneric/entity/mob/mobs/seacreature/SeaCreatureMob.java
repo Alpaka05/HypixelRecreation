@@ -1,10 +1,14 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentExpertise;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.minestom.server.coordinate.Vec;
 import java.util.List;
 import java.util.UUID;
 import lombok.Getter;
+import lombok.Setter;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
@@ -20,9 +24,11 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -54,6 +60,9 @@ public final class SeaCreatureMob extends BestiaryMob {
     private final boolean countingTowardsCap;
     @Getter
     private int ageTicks;
+    /** The owner's inventory slot with the rod that caught this creature, -1 if no rod did. */
+    @Setter
+    private int rodSlot = -1;
 
     private SeaCreatureMob(SeaCreatureProfile profile, @Nullable UUID ownerUuid, boolean countingTowardsCap) {
         super(profile.entityType());
@@ -151,7 +160,30 @@ public final class SeaCreatureMob extends BestiaryMob {
     @Override
     public void kill() {
         ability.onKilled(this);
+        boolean firstKill = !isDead();
+        SkyBlockPlayer owner = getOwner();
         super.kill();
+        if (firstKill && owner != null && getExpertiseLevel(owner) > 0) {
+            owner.updateItemInSlot(rodSlot, rod -> rod.getAttributeHandler().addStackingProgress(EnchantmentType.EXPERTISE, 1));
+        }
+    }
+
+    @Override
+    protected double bonusWisdom(SkyBlockPlayer player) {
+        int expertise = player.getUuid().equals(ownerUuid) ? getExpertiseLevel(player) : 0;
+        return super.bonusWisdom(player) + EnchantmentExpertise.fishingWisdom(expertise);
+    }
+
+    private @Nullable SkyBlockPlayer getOwner() {
+        return ownerUuid != null && getInstance() != null
+                && getInstance().getPlayerByUuid(ownerUuid) instanceof SkyBlockPlayer owner ? owner : null;
+    }
+
+    private int getExpertiseLevel(SkyBlockPlayer owner) {
+        if (rodSlot < 0) return 0;
+        SkyBlockEnchantment expertise = new SkyBlockItem(owner.getInventory().getItemStack(rodSlot))
+                .getAttributeHandler().getEnchantment(EnchantmentType.EXPERTISE);
+        return expertise == null ? 0 : expertise.level();
     }
 
     @Override

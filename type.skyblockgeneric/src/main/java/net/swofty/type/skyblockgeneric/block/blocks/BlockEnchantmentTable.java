@@ -28,7 +28,6 @@ public final class BlockEnchantmentTable implements CustomSkyBlockBlock, BlockIn
     @Override
     public void onInteract(PlayerBlockInteractEvent event, SkyBlockBlock block) {
         event.setBlockingItemUse(true);
-        new GUIEnchantmentTable(event.getInstance(), event.getBlockPosition().asPos())
-                .open((SkyBlockPlayer) event.getPlayer());
+        new GUIEnchantmentTable().open((SkyBlockPlayer) event.getPlayer());
     }
 }

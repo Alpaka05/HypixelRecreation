@@ -9,7 +9,10 @@ public interface EnchFromTable {
 
     TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player);
 
-    int getRequiredBookshelfPower();
+    /** Hypixel removed bookshelf power in SkyBlock 0.26.1, nothing reads this any more. */
+    default int getRequiredBookshelfPower() {
+        return 0;
+    }
 
     record TableLevels(Map<Integer, Integer> levelsFromTableToApply) {
         public int get(int level) {
