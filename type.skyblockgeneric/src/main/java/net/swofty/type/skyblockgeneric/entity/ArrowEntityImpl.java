@@ -83,7 +83,8 @@ public class ArrowEntityImpl extends LivingEntity {
             cooldown = System.currentTimeMillis();
         }
 
-        @NotNull Collection<EntityCollisionResult> collided = CollisionUtils.checkEntityCollisions(instance, this.getBoundingBox(), posBefore, diff, 3, (e) -> e != this, result);
+        @NotNull Collection<EntityCollisionResult> collided = CollisionUtils.checkEntityCollisions(instance, this.getBoundingBox(), posBefore, diff, 3,
+                (e) -> e != this && e.getEntityType() != EntityType.ARMOR_STAND, result);
         for (EntityCollisionResult collisionResult : collided) {
             if (collisionResult != null && collisionResult.entity() != shooter) {
                 Entity entity = collisionResult.entity();

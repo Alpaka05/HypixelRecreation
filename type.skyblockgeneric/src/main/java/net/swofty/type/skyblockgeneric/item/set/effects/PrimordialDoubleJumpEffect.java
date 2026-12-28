@@ -17,7 +17,7 @@ public final class PrimordialDoubleJumpEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Sneak in mid-air to double jump, consuming 20 Mana.");
+        return List.of("Jump in mid-air to double jump, consuming 20 Mana.");
     }
 
     @Override

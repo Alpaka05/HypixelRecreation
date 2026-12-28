@@ -14,10 +14,10 @@ items:
         default-craftable: false
         recipes:
           - type: SHAPED
-            recipe-type: COMBAT
+            recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - BCB
+              - DCD
               - ABA
             ingredients:
               A:
@@ -25,10 +25,13 @@ items:
                 amount: 1
               B:
                 type: ENCHANTED_GOLD_INGOT
-                amount: 16
+                amount: 32
               C:
-                type: GROWTH_HELMET
+                type: HELMET_OF_THE_PACK
                 amount: 1
+              D:
+                type: ENCHANTED_FIG_LOG
+                amount: 32
             result:
               type: MASTIFF_HELMET
               amount: 1
@@ -48,10 +51,10 @@ items:
         default-craftable: false
         recipes:
           - type: SHAPED
-            recipe-type: COMBAT
+            recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - BCB
+              - DCD
               - ABA
             ingredients:
               A:
@@ -59,10 +62,13 @@ items:
                 amount: 1
               B:
                 type: ENCHANTED_GOLD_INGOT
-                amount: 16
+                amount: 32
               C:
-                type: GROWTH_CHESTPLATE
+                type: CHESTPLATE_OF_THE_PACK
                 amount: 1
+              D:
+                type: ENCHANTED_FIG_LOG
+                amount: 32
             result:
               type: MASTIFF_CHESTPLATE
               amount: 1
@@ -80,10 +86,10 @@ items:
         default-craftable: false
         recipes:
           - type: SHAPED
-            recipe-type: COMBAT
+            recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - BCB
+              - DCD
               - ABA
             ingredients:
               A:
@@ -91,10 +97,13 @@ items:
                 amount: 1
               B:
                 type: ENCHANTED_DIAMOND
-                amount: 16
+                amount: 32
               C:
-                type: GROWTH_LEGGINGS
+                type: LEGGINGS_OF_THE_PACK
                 amount: 1
+              D:
+                type: ENCHANTED_FIG_LOG
+                amount: 32
             result:
               type: MASTIFF_LEGGINGS
               amount: 1
@@ -113,10 +122,10 @@ items:
         default-craftable: false
         recipes:
           - type: SHAPED
-            recipe-type: COMBAT
+            recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - BCB
+              - DCD
               - ABA
             ingredients:
               A:
@@ -124,10 +133,13 @@ items:
                 amount: 1
               B:
                 type: ENCHANTED_DIAMOND
-                amount: 16
+                amount: 32
               C:
-                type: GROWTH_BOOTS
+                type: BOOTS_OF_THE_PACK
                 amount: 1
+              D:
+                type: ENCHANTED_FIG_LOG
+                amount: 32
             result:
               type: MASTIFF_BOOTS
               amount: 1

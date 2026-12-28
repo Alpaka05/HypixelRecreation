@@ -11,6 +11,7 @@ import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
@@ -35,9 +36,10 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         else return;
 
         SkyBlockMob collidedWith;
-        if (MobPart.resolve(event.getTarget()) instanceof SkyBlockMob mob)
-            collidedWith = mob;
+        if (SlayerBossRider.resolve(MobPart.resolve(event.getTarget())) instanceof SkyBlockMob target)
+            collidedWith = target;
         else return;
+        if (collidedWith instanceof SlayerBossMob boss && boss.getAbility().isImmuneToRanged()) return;
 
         SkyBlockPlayer shooter;
         if (arrow.getShooter() instanceof SkyBlockPlayer player)
@@ -45,7 +47,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         else return;
 
         SkyBlockItem arrowItem = arrow.getArrowItem();
-        ItemStatistics entityStats = mob.getStatistics();
+        ItemStatistics entityStats = collidedWith.getStatistics();
         ItemStatistics playerStats = shooter.getStatistics().allStatistics(shooter, collidedWith);
 
         // Add the arrow's statistics to the player's statistics
@@ -69,6 +71,6 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
 
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(shooter.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
         SkyBlockItem pet = shooter.getPetData().getEnabledPet();
-        shooter.getPetData().dispatch(new PetEvent.RangedDamageDealt(shooter, pet, mob, mainHandItem, damageAmount));
+        shooter.getPetData().dispatch(new PetEvent.RangedDamageDealt(shooter, pet, collidedWith, mainHandItem, damageAmount));
     }
 }

@@ -16,8 +16,12 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class SlayerBossBehaviour {
     public static List<GoalSelector> goals(SkyBlockMob self) {
+        return goals(self, 16);
+    }
+
+    public static List<GoalSelector> goals(SkyBlockMob self, int attackDelayTicks) {
         return List.of(
-            new VanillaMeleeAttackGoal(self, 1.8, 16, TimeUnit.SERVER_TICK),
+            new VanillaMeleeAttackGoal(self, 1.8, attackDelayTicks, TimeUnit.SERVER_TICK),
             new VanillaRandomStrollGoal(self, 12)
         );
     }

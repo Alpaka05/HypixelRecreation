@@ -504,6 +504,14 @@ public class ItemAttributeHandler {
         return ((ItemAttributeStoredPotential) item.getAttribute("stored_potential")).getValue();
     }
 
+    public void setSpiderKills(int kills) {
+        ((ItemAttributeSpiderKills) item.getAttribute("spider_kills")).setValue(kills);
+    }
+
+    public int getSpiderKills() {
+        return ((ItemAttributeSpiderKills) item.getAttribute("spider_kills")).getValue();
+    }
+
     public SkyBlockItem asSkyBlockItem() {
         return item;
     }

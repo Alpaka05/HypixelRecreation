@@ -7,6 +7,7 @@ import net.minestom.server.instance.block.BlockFace;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability.WebOfLies;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -15,12 +16,15 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Set;
 import java.util.function.BiFunction;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
 @Getter
 public class RegisteredAbility {
+    private static final Set<String> TELEPORTS = Set.of("INSTANT_TRANSMISSION", "ETHER_TRANSMISSION", "WITHER_IMPACT");
+
     private final String id;
     private final String name;
     private final BiFunction<SkyBlockPlayer, SkyBlockItem, String> description;
@@ -46,6 +50,7 @@ public class RegisteredAbility {
     }
 
     public boolean execute(SkyBlockPlayer player, SkyBlockItem item, Point targetedBlock, BlockFace blockFace) {
+        if (TELEPORTS.contains(id) && WebOfLies.blocksTeleport(player)) return false;
         if (!cost.canUse(player)) {
             cost.onFail(player);
             return false;

@@ -17,6 +17,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CellsAlig
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.GravityStormAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.SoulcryAbility;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
+import net.swofty.type.skyblockgeneric.slayer.gear.SlayerAbilities;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -190,6 +191,7 @@ public class AbilityRegistry {
         register(new SoulcryAbility(EndermanKatana.ATOMSPLIT));
         register(new GravityStormAbility());
         register(new CellsAlignmentAbility());
+        SlayerAbilities.all().forEach(AbilityRegistry::register);
     }
 
     public static void register(RegisteredAbility ability) {

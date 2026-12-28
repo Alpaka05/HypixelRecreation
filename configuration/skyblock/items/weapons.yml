@@ -954,17 +954,46 @@ items:
     name: "Edible Mace"
     rarity: RARE
     default_statistics:
-      damage: 125
-      strength: 25
+      damage: 60
+      strength: 10
+    lore:
+      - Deal <c>+50% <7>damage to Wolves.
+      - <7>Take <a>-20% <7>damage from <a>☮ Animal
+      - <7>mobs.
+      - <7>Grants <3>+15 <7>Combat Wisdom towards
+      - <a>☮ Animal <7>mobs.
     components:
+      - id: ABILITY
+        abilities:
+          - ME_SMASH_HEAD_EDIBLE
+          - PACK_MENTALITY_EDIBLE
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
-            description: slayer_boss_type=wolf level=5
+            description: slayer_boss_type=wolf level=2
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/weapons/edible_mace
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - A
+              - A
+              - B
+            ingredients:
+              A:
+                type: ENCHANTED_MUTTON
+                amount: 9
+              B:
+                type: WOLF_TOOTH
+                amount: 32
+            result:
+              type: EDIBLE_MACE
+              amount: 1
   - id: ELECTRIC_WAND_ITEM
     material: STICK
     rarity: RARE
@@ -2481,10 +2510,20 @@ items:
     rarity: LEGENDARY
     default_statistics:
       speed: 10
-      damage: 160
+      damage: 180
       strength: 80
       bonus_attack_speed: 5
+    lore:
+      - Deal <c>+150% <7>damage to Wolves.
+      - <7>Take <a>-20% <7>damage from <a>☮ Animal
+      - <7>mobs.
+      - <7>Grants <3>+45 <7>Combat Wisdom towards
+      - <a>☮ Animal <7>mobs.
     components:
+      - id: ABILITY
+        abilities:
+          - ME_SMASH_HEAD_POOCH
+          - PACK_MENTALITY_POOCH
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -2499,6 +2538,34 @@ items:
               - FINE_JASPER_GEM:20
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/weapons/pooch_sword
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - OAO
+              - OBO
+              - CDC
+            ingredients:
+              A:
+                type: GOLDEN_TOOTH
+                amount: 64
+              B:
+                type: FIGSTONE
+                amount: 32
+              C:
+                type: GRIZZLY_SALMON
+                amount: 1
+              D:
+                type: SHAMAN_SWORD
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: POOCH_SWORD
+              amount: 1
   - id: PRISMARINE_BLADE
     material: PRISMARINE_SHARD
     name: "Prismarine Blade"
@@ -2682,7 +2749,13 @@ items:
       damage: 60
       strength: 30
       critical_damage: 10
+    lore:
+      - Deal <c>+150% <7>damage to <4>Ж Arthropod
+      - <7>mobs.
     components:
+      - id: ABILITY
+        abilities:
+          - WEBCUTTER
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -2691,6 +2764,28 @@ items:
             description: slayer_boss_type=spider level=2
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/weapons/recluse_fang
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: TARANTULA_BROODFATHER
+            pattern:
+              - A
+              - B
+              - C
+            ingredients:
+              A:
+                type: TARANTULA_WEB
+                amount: 16
+              B:
+                type: SPIDER_CATALYST
+                amount: 1
+              C:
+                type: SPIDER_SWORD
+                amount: 1
+            result:
+              type: RECLUSE_FANG
+              amount: 1
   - id: REVENANT_SWORD
     material: DIAMOND_SWORD
     rarity: RARE
@@ -2794,7 +2889,14 @@ items:
       damage: 120
       strength: 60
       critical_damage: 30
+    lore:
+      - Deal <c>+250% <7>damage to <4>Ж Arthropod
+      - <7>mobs and gain <3>+30 <7>Combat
+      - <7>Wisdom against them.
     components:
+      - id: ABILITY
+        abilities:
+          - WEBCUTTER
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -2806,6 +2908,28 @@ items:
           - gemstone: COMBAT
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/weapons/scorpion_foil
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: TARANTULA_BROODFATHER
+            pattern:
+              - A
+              - B
+              - C
+            ingredients:
+              A:
+                type: TARANTULA_SILK
+                amount: 32
+              B:
+                type: TARANTULA_CATALYST
+                amount: 8
+              C:
+                type: TARANTULA_FANG
+                amount: 1
+            result:
+              type: SCORPION_FOIL
+              amount: 1
   - id: SCYLLA
     material: IRON_SWORD
     rarity: LEGENDARY
@@ -2897,15 +3021,47 @@ items:
       speed: 5
       damage: 100
       strength: 20
+    lore:
+      - Deal <c>+100% <7>damage to Wolves.
+      - <7>Take <a>-20% <7>damage from <a>☮ Animal
+      - <7>mobs.
+      - <7>Grants <3>+30 <7>Combat Wisdom towards
+      - <a>☮ Animal <7>mobs.
     components:
+      - id: ABILITY
+        abilities:
+          - ME_SMASH_HEAD_SHAMAN
+          - PACK_MENTALITY_SHAMAN
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
-            description: slayer_boss_type=wolf level=3
+            description: slayer_boss_type=wolf level=4
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/weapons/shaman_sword
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - A
+              - B
+              - C
+            ingredients:
+              A:
+                type: GOLDEN_TOOTH
+                amount: 2
+              B:
+                type: ENCHANTED_IRON_INGOT
+                amount: 64
+              C:
+                type: EDIBLE_MACE
+                amount: 1
+            result:
+              type: SHAMAN_SWORD
+              amount: 1
   - id: SHARP_STEAK_STAKE
     material: COOKED_MUTTON
     rarity: EPIC
@@ -3524,7 +3680,14 @@ items:
       damage: 150
       strength: 75
       critical_damage: 40
+    lore:
+      - Deal <c>+300% <7>damage to <4>Ж Arthropod
+      - <7>mobs and gain <3>+45 <7>Combat
+      - <7>Wisdom against them.
     components:
+      - id: ABILITY
+        abilities:
+          - WEBCUTTER
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3784,7 +3947,14 @@ items:
       damage: 90
       strength: 45
       critical_damage: 20
+    lore:
+      - Deal <c>+200% <7>damage to <4>Ж Arthropod
+      - <7>mobs and gain <3>+15 <7>Combat
+      - <7>Wisdom against them.
     components:
+      - id: ABILITY
+        abilities:
+          - WEBCUTTER
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3796,6 +3966,28 @@ items:
           - gemstone: COMBAT
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/weapons/tarantula_fang
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: TARANTULA_BROODFATHER
+            pattern:
+              - A
+              - B
+              - C
+            ingredients:
+              A:
+                type: TARANTULA_SILK
+                amount: 16
+              B:
+                type: TARANTULA_CATALYST
+                amount: 1
+              C:
+                type: RECLUSE_FANG
+                amount: 1
+            result:
+              type: TARANTULA_FANG
+              amount: 1
   - id: TERMINATOR
     material: BOW
     name: "Terminator"

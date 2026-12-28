@@ -52,6 +52,15 @@ public abstract class ArmorSetEffect {
         return manaCost;
     }
 
+    /** Called for every melee hit that landed, unlike {@link #modifyOutgoingDamage}, which also sees swings on cooldown. */
+    public void onMeleeHit(ArmorSetContext context, SkyBlockMob mob) {
+    }
+
+    /** Bonuses computed from the wearer's finished statistics, e.g. one stat turned into another. */
+    public ItemStatistics convertStatistics(ItemStatistics total) {
+        return total;
+    }
+
     public void onMobKill(ArmorSetContext context, SkyBlockMob mob) {
     }
 

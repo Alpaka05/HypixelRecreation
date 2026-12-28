@@ -40,6 +40,11 @@ public interface SlayerBossAbility {
         return null;
     }
 
+    /** Whether arrows do nothing to the boss. */
+    default boolean isImmuneToRanged() {
+        return false;
+    }
+
     static SlayerBossAbility none() {
         return NoopSlayerBossAbility.INSTANCE;
     }

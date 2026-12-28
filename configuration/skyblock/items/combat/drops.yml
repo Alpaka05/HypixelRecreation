@@ -145,6 +145,15 @@ items:
         value: 2000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/spider_catalyst
+  - id: TARANTULA_CATALYST
+    rarity: EPIC
+    material: PLAYER_HEAD
+    name: "Tarantula Catalyst"
+    components:
+      - id: SELLABLE
+        value: 10000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/spider/tarantula_catalyst
   - id: TARANTULA_SILK
     rarity: RARE
     material: COBWEB

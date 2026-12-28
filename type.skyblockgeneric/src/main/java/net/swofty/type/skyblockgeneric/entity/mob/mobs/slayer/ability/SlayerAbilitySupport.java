@@ -15,6 +15,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMinionMob;
+import net.swofty.type.skyblockgeneric.slayer.gear.Venom;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
 
@@ -96,7 +97,7 @@ abstract class SlayerAbilitySupport implements SlayerBossAbility {
 
     protected void heal(SlayerBossMob boss, double amount) {
         float max = (float) boss.getBaseStatistics().getOverall(net.swofty.commons.skyblock.statistics.ItemStatistic.HEALTH).doubleValue();
-        boss.setHealth(Math.min(max, boss.getHealth() + (float) amount));
+        boss.setHealth(Math.min(max, boss.getHealth() + (float) (amount * Venom.healingMultiplier(boss))));
     }
 
     protected double healthRatio(SlayerBossMob boss) {
