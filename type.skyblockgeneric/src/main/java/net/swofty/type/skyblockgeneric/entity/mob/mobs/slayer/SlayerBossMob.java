@@ -12,6 +12,7 @@ import net.swofty.type.skyblockgeneric.slayer.SlayerLoot;
 import net.swofty.type.skyblockgeneric.slayer.SlayerService;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -66,10 +67,15 @@ public final class SlayerBossMob extends SkyBlockMob {
     @Override
     public Text buildNameTag() {
         SlayerBossProfile live = live();
-        return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} " + live.tier().tier().colourTag() + "{} <a>{}<f>/<a>{}<c>❤",
+        Text name = Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} " + live.tier().tier().colourTag() + "{} ",
             live.tier().bossLevel(),
             live.type().displayName(),
-            live.tier().tier().numeral(),
+            live.tier().tier().numeral());
+        Text healthTag = ability == null ? null : ability.healthTag();
+        if (healthTag != null) {
+            return name.append(healthTag);
+        }
+        return name.append("<a>{}<f>/<a>{}<c>❤",
             SlayerFormat.health(getHealth()),
             SlayerFormat.health(live.tier().bossHealth()));
     }
@@ -165,6 +171,13 @@ public final class SlayerBossMob extends SkyBlockMob {
     @Override public Integer getLevel() { return live().tier().bossLevel(); }
     @Override public List<MobType> getMobTypes() { return live().mobTypes(); }
     @Override public ItemStatistics getBaseStatistics() { return live().asBaseStatistics(); }
+
+    @Override
+    public ItemStatistics getStatistics() {
+        double bossDamage = live().tier().bossDamage();
+        return super.getStatistics().addBase(ItemStatistic.DAMAGE, ability.meleeDamage(bossDamage) - bossDamage);
+    }
+
     @Override public OtherLoot getOtherLoot() { return live().asOtherLoot(); }
     @Override public long damageCooldown() { return 500L; }
     @Override public @Nullable SkyBlockLootTable getLootTable() { return live().asLootTable(); }
@@ -194,9 +207,10 @@ public final class SlayerBossMob extends SkyBlockMob {
             return false;
         }
         float amount = damage.getAmount();
+        boolean absorbed = ability.absorbsHits();
         float modified = ability.modifyIncomingDamage(this, damage, amount);
         if (modified <= 0F) {
-            return false;
+            return absorbed;
         }
 
         Damage applied = modified == amount

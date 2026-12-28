@@ -13,6 +13,10 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.BuildersWandAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CrimsonWeapons;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CellsAlignmentAbility;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.GravityStormAbility;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.SoulcryAbility;
+import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -181,6 +185,11 @@ public class AbilityRegistry {
 
         register(new BuildersWandAbility());
         CrimsonWeapons.registerAll();
+        register(new SoulcryAbility(EndermanKatana.VOIDEDGE));
+        register(new SoulcryAbility(EndermanKatana.VORPAL));
+        register(new SoulcryAbility(EndermanKatana.ATOMSPLIT));
+        register(new GravityStormAbility());
+        register(new CellsAlignmentAbility());
     }
 
     public static void register(RegisteredAbility ability) {

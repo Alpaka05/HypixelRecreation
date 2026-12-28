@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.user;
 
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 
 import java.util.HashMap;
@@ -14,18 +15,16 @@ public class PlayerAbilityHandler {
         this.player = player;
     }
 
-    public boolean canUseAbility(SkyBlockItem item, int coolDownDurationTicks) {
-        String itemType = item.getAttributeHandler().getTypeAsString();
-        Long lastUsedTime = abilityCooldowns.get(itemType);
+    public boolean canUseAbility(SkyBlockItem item, RegisteredAbility ability) {
+        Long lastUsedTime = abilityCooldowns.get(cooldownKey(item, ability));
 
-        long cooldownDurationMillis = (long) effectiveCooldown(item, coolDownDurationTicks);
+        long cooldownDurationMillis = (long) effectiveCooldown(item, ability.getCooldownTicks());
         return lastUsedTime == null || (System.currentTimeMillis() - lastUsedTime) >= cooldownDurationMillis;
     }
 
-    public long getRemainingCooldown(SkyBlockItem item, int coolDownDurationTicks) {
-        String itemType = item.getAttributeHandler().getTypeAsString();
-        Long lastUsedTime = abilityCooldowns.get(itemType);
-        long cooldownDurationMillis = (long) effectiveCooldown(item, coolDownDurationTicks);
+    public long getRemainingCooldown(SkyBlockItem item, RegisteredAbility ability) {
+        Long lastUsedTime = abilityCooldowns.get(cooldownKey(item, ability));
+        long cooldownDurationMillis = (long) effectiveCooldown(item, ability.getCooldownTicks());
         if (lastUsedTime == null) {
             return 0;
         }
@@ -33,8 +32,12 @@ public class PlayerAbilityHandler {
         return timePassed < cooldownDurationMillis ? cooldownDurationMillis - timePassed : 0;
     }
 
-    public void startAbilityCooldown(SkyBlockItem item) {
-        abilityCooldowns.put(item.getAttributeHandler().getTypeAsString(), System.currentTimeMillis());
+    public void startAbilityCooldown(SkyBlockItem item, RegisteredAbility ability) {
+        abilityCooldowns.put(cooldownKey(item, ability), System.currentTimeMillis());
+    }
+
+    private static String cooldownKey(SkyBlockItem item, RegisteredAbility ability) {
+        return item.getAttributeHandler().getTypeAsString() + ":" + ability.getId();
     }
 
     private double effectiveCooldown(SkyBlockItem item, int coolDownDurationTicks) {
