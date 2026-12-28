@@ -7,6 +7,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.event.custom.CollectionUpdateEvent;
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomation;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /**
@@ -24,7 +25,7 @@ public record CatchAwardContext(SkyBlockPlayer player, SkyBlockItem rod, Pos hoo
         } else {
             int maxStackSize = type.material.maxStackSize();
             for (int remaining = amount; remaining > 0; remaining -= maxStackSize) {
-                player.addAndUpdateItem(new SkyBlockItem(type, Math.min(remaining, maxStackSize)));
+                PersonalAutomation.receive(player, new SkyBlockItem(type, Math.min(remaining, maxStackSize)));
             }
         }
 

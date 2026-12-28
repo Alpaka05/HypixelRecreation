@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomation;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class ActionPlayerItemPickup implements HypixelEventClass {
@@ -33,7 +34,7 @@ public class ActionPlayerItemPickup implements HypixelEventClass {
                 if (player.canInsertItemIntoSacks(type, amount)) {
                     player.getSackItems().increase(type, amount);
                 } else {
-                    player.addAndUpdateItem(dropped);
+                    PersonalAutomation.receive(player, dropped);
                 }
                 item.remove();
             });

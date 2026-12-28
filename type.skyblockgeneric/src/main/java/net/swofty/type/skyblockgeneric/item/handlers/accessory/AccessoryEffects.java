@@ -1,0 +1,230 @@
+package net.swofty.type.skyblockgeneric.item.handlers.accessory;
+
+import java.util.List;
+import java.util.Set;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import net.minestom.server.entity.LivingEntity;
+import net.minestom.server.item.Material;
+import net.minestom.server.potion.Potion;
+import net.minestom.server.potion.PotionEffect;
+import net.minestom.server.potion.TimedPotion;
+import net.swofty.commons.ServerType;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
+import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.AxeComponent;
+import net.swofty.type.skyblockgeneric.region.RegionType;
+import net.swofty.type.skyblockgeneric.skilltree.TreePowder;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
+
+import static net.swofty.commons.skyblock.item.ItemType.*;
+
+/** What the active accessories of a player do beyond their flat statistics. */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class AccessoryEffects {
+    private static final int TARANTULA_HITS = 10;
+    private static final int CHARM_AMPLIFIER = 1;
+
+    private static final List<Protection> PROTECTIONS = List.of(
+            new Protection(MobType.UNDEAD, new Line(5, ZOMBIE_TALISMAN), new Line(10, ZOMBIE_RING), new Line(15, ZOMBIE_ARTIFACT)),
+            new Protection(MobType.ARTHROPOD, new Line(5, SPIDER_TALISMAN), new Line(10, SPIDER_RING), new Line(15, SPIDER_ARTIFACT)),
+            new Protection(MobType.ANIMAL, new Line(5, WOLF_TALISMAN), new Line(10, WOLF_RING), new Line(15, WOLF_ARTIFACT)),
+            new Protection(MobType.WITHER, new Line(20, WITHER_ARTIFACT), new Line(25, WITHER_RELIC)));
+    private static final Line[] SEA_CREATURE_PROTECTION = {
+            new Line(5, SEA_CREATURE_TALISMAN), new Line(10, SEA_CREATURE_RING), new Line(15, SEA_CREATURE_ARTIFACT)};
+    private static final Line[] FISHING_ROD_DAMAGE = {
+            new Line(5, SPIKED_TALISMAN), new Line(10, SPIKED_RING), new Line(15, SPIKED_ATROCITY)};
+    private static final Line[] AXE_DAMAGE = {
+            new Line(5, RUNEBLADE_TALISMAN), new Line(10, RUNEBLADE_RING), new Line(15, RUNEBLADE_ARTIFACT)};
+    private static final Line[] TENTH_HIT_DAMAGE = {new Line(10, TARANTULA_TALISMAN), new Line(15, TARANTULA_RING)};
+    private static final Line[] POTION_DURATION = {
+            new Line(10, POTION_AFFINITY_TALISMAN), new Line(25, RING_POTION_AFFINITY), new Line(50, ARTIFACT_POTION_AFFINITY)};
+    private static final Line[] POISON_PROTECTION = {
+            new Line(10, VACCINE_TALISMAN), new Line(25, VACCINE_RING), new Line(50, VACCINE_ARTIFACT)};
+    private static final Line[] SHOP_DISCOUNT = {
+            new Line(1, SHADY_RING), new Line(2, CROOKED_ARTIFACT), new Line(3, SEAL_OF_THE_FAMILY)};
+    private static final Line[] COINS_PER_MOB_LEVEL = {
+            new Line(0.5, SCAVENGER_TALISMAN), new Line(0.6, SCAVENGER_RING), new Line(0.75, SCAVENGER_ARTIFACT)};
+    private static final Line[] CLASS_EXPERIENCE = {
+            new Line(2, SCARFS_STUDIES), new Line(4, SCARFS_THESIS), new Line(6, SCARFS_GRIMOIRE)};
+    private static final Line[] POTATO_MINION_SPEED = {new Line(5, POTATO_TALISMAN), new Line(10, POTATO_RING)};
+    private static final Line[] MAGMATIC_MAGIC_FIND = {
+            new Line(1, ODGERS_BRONZE_TOOTH), new Line(2, ODGERS_SILVER_TOOTH),
+            new Line(3, ODGERS_GOLD_TOOTH), new Line(4, ODGERS_DIAMOND_TOOTH)};
+    private static final Line[] SHARK_MAGIC_FIND = {
+            new Line(1, RAGGEDY_SHARK_TOOTH_NECKLACE), new Line(2, DULL_SHARK_TOOTH_NECKLACE),
+            new Line(3, HONED_SHARK_TOOTH_NECKLACE), new Line(4, SHARP_SHARK_TOOTH_NECKLACE),
+            new Line(5, RAZOR_SHARP_SHARK_TOOTH_NECKLACE)};
+    private static final Set<RegionType> WOOD_AFFINITY_REGIONS = Set.of(
+            RegionType.FOREST, RegionType.FORAGING_CAMP, RegionType.GRAVEYARD, RegionType.MOONGLADE_MARSH);
+
+    public static double incomingDamageMultiplier(SkyBlockPlayer player, SkyBlockMob mob) {
+        Set<ItemType> active = active(player);
+        double multiplier = 1;
+        for (Protection protection : PROTECTIONS) {
+            if (mob.getMobTypes().contains(protection.type())) multiplier *= 1 - best(active, protection.lines()) / 100;
+        }
+        if (mob instanceof SeaCreatureMob) multiplier *= 1 - best(active, SEA_CREATURE_PROTECTION) / 100;
+        if (active.contains(NETHER_ARTIFACT)
+                && (mob.getMobTypes().contains(MobType.INFERNAL) || isOn(ServerType.SKYBLOCK_CRIMSON_ISLE))) {
+            multiplier *= 0.95;
+        }
+        return multiplier;
+    }
+
+    public static double outgoingDamageMultiplier(SkyBlockPlayer player, SkyBlockMob mob) {
+        Set<ItemType> active = active(player);
+        double percent = 0;
+        if (mob instanceof SeaCreatureMob && player.getItemInMainHand().material() == Material.FISHING_ROD) {
+            percent += best(active, FISHING_ROD_DAMAGE);
+        }
+        if (mob.getMobTypes().contains(MobType.WOODLAND) && best(active, AXE_DAMAGE) > 0
+                && new SkyBlockItem(player.getItemInMainHand()).hasComponent(AxeComponent.class)) {
+            percent += best(active, AXE_DAMAGE);
+        }
+        return 1 + percent / 100;
+    }
+
+    /** The Tarantula line strengthens every tenth hit on the same mob. */
+    public static double meleeDamageMultiplier(SkyBlockPlayer player, SkyBlockMob mob) {
+        return mob.getHitsBy(player.getUuid()) % TARANTULA_HITS == TARANTULA_HITS - 1
+                ? 1 + best(active(player), TENTH_HIT_DAMAGE) / 100 : 1;
+    }
+
+    public static double potionDurationMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), POTION_DURATION) / 100;
+    }
+
+    public static double poisonDamageMultiplier(SkyBlockPlayer player) {
+        return 1 - best(active(player), POISON_PROTECTION) / 100;
+    }
+
+    public static double shopPriceMultiplier(SkyBlockPlayer player) {
+        return 1 - best(active(player), SHOP_DISCOUNT) / 100;
+    }
+
+    public static double classExperienceMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), CLASS_EXPERIENCE) / 100;
+    }
+
+    public static boolean smeltsOres(SkyBlockPlayer player) {
+        return player != null && player.getStatistics().getActiveAccessoryItems().stream()
+                .filter(item -> item.getAttributeHandler().getPotentialType() == SMELTING_TALISMAN)
+                .anyMatch(AccessoryToggle::isEnabled);
+    }
+
+    public static double scavengedCoins(SkyBlockPlayer player, SkyBlockMob mob) {
+        return best(active(player), COINS_PER_MOB_LEVEL) * mob.getLevel();
+    }
+
+    public static double minionSpeedPercentage(SkyBlockPlayer player, ItemType minion) {
+        return minion == POTATO_MINION ? best(active(player), POTATO_MINION_SPEED) : 0;
+    }
+
+    public static double powderMultiplier(SkyBlockPlayer player, TreePowder powder) {
+        Set<ItemType> active = active(player);
+        double percent = switch (powder) {
+            case MITHRIL -> best(active, new Line(2.5, POWDER_OF_ONE), new Line(5, POWDER_OF_THE_FEW),
+                    new Line(7.5, POWDER_OF_THE_MANY), new Line(10, POWDER_OF_THE_PEOPLE));
+            case GEMSTONE -> best(active, new Line(5, POWDER_OF_THE_FEW),
+                    new Line(7.5, POWDER_OF_THE_MANY), new Line(10, POWDER_OF_THE_PEOPLE));
+            case GLACITE -> best(active, new Line(7.5, POWDER_OF_THE_MANY), new Line(10, POWDER_OF_THE_PEOPLE));
+        };
+        return 1 + percent / 100;
+    }
+
+    /** The charm grants level II, which tells its effect apart from that of potions and the Mushroom Armor. */
+    public static void updateNightVision(SkyBlockPlayer player) {
+        TimedPotion current = player.getEffect(PotionEffect.NIGHT_VISION);
+        boolean charmed = current != null && current.potion().amplifier() == CHARM_AMPLIFIER;
+        if (active(player).contains(NIGHT_VISION_CHARM)) {
+            if (current == null) player.addEffect(new Potion(
+                    PotionEffect.NIGHT_VISION, CHARM_AMPLIFIER, Potion.INFINITE_DURATION));
+        } else if (charmed) {
+            player.removeEffect(PotionEffect.NIGHT_VISION);
+        }
+    }
+
+    /** Statistics that depend on where the player is, what time it is or which mob they are fighting. */
+    public static ItemStatistics statistics(SkyBlockPlayer player, @Nullable LivingEntity enemy) {
+        Set<ItemType> active = active(player);
+        if (active.isEmpty()) return ItemStatistics.empty();
+
+        ItemStatistics statistics = timeOfDay(active, SkyBlockCalendar.getHour());
+        if (active.contains(WOOD_TALISMAN) && (isOn(ServerType.SKYBLOCK_THE_PARK) || isIn(player, WOOD_AFFINITY_REGIONS))) {
+            statistics = statistics.addBase(ItemStatistic.SPEED, 10D);
+        }
+        if (player.isOnFire()) statistics = statistics.addBase(ItemStatistic.DEFENSE, burningDefense(active));
+        if (active.contains(POCKET_ESPRESSO_MACHINE) && SoulflowAccessories.isRunning(player, POCKET_ESPRESSO_MACHINE)) {
+            statistics = statistics.addBase(ItemStatistic.INTELLIGENCE, 100D);
+        }
+        if (active.contains(HANDY_BLOOD_CHALICE) && SoulflowAccessories.isRunning(player, HANDY_BLOOD_CHALICE)) {
+            statistics = statistics.addBase(ItemStatistic.FEROCITY, 20D);
+        }
+        if (enemy instanceof SkyBlockMob mob) {
+            statistics = statistics.addBase(ItemStatistic.MAGIC_FIND, magicFindAgainst(active, mob));
+        }
+        return statistics;
+    }
+
+    static ItemStatistics timeOfDay(Set<ItemType> active, int hour) {
+        boolean day = hour >= 6 && hour < 20;
+        double bonus = day ? best(active, new Line(10, SUNSHINE_CRYSTAL)) : best(active, new Line(5, NIGHT_CRYSTAL));
+        return ItemStatistics.builder()
+                .withBase(ItemStatistic.STRENGTH, bonus)
+                .withBase(ItemStatistic.DEFENSE, bonus)
+                .build();
+    }
+
+    static double magicFindAgainst(Set<ItemType> active, SkyBlockMob mob) {
+        double magicFind = 0;
+        if (mob.getMobTypes().contains(MobType.MAGMATIC)) magicFind += best(active, MAGMATIC_MAGIC_FIND);
+        if (mob instanceof SeaCreatureMob creature && creature.getMobID().endsWith("_SHARK")) {
+            magicFind += best(active, SHARK_MAGIC_FIND);
+        }
+        return magicFind;
+    }
+
+    /** The first Soul Campfire Badge gives 2 Defense while burning and every tier after it one more. */
+    static double burningDefense(Set<ItemType> active) {
+        return active.stream()
+                .map(ItemType::name)
+                .filter(name -> name.startsWith("SOUL_CAMPFIRE_TALISMAN_"))
+                .mapToInt(name -> Integer.parseInt(name.substring("SOUL_CAMPFIRE_TALISMAN_".length())) + 1)
+                .max().orElse(0);
+    }
+
+    private static double best(Set<ItemType> active, Line... lines) {
+        double best = 0;
+        for (Line line : lines) {
+            if (active.contains(line.accessory())) best = Math.max(best, line.value());
+        }
+        return best;
+    }
+
+    private static Set<ItemType> active(SkyBlockPlayer player) {
+        return player.getStatistics().getActiveAccessories();
+    }
+
+    private static boolean isIn(SkyBlockPlayer player, Set<RegionType> regions) {
+        return player.getRegion() != null && regions.contains(player.getRegion().getType());
+    }
+
+    private static boolean isOn(ServerType type) {
+        return HypixelConst.getTypeLoader() != null && HypixelConst.getTypeLoader().getType() == type;
+    }
+
+    private record Line(double value, ItemType accessory) {
+    }
+
+    private record Protection(MobType type, Line... lines) {
+    }
+}

@@ -20,6 +20,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -71,6 +72,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
 
         double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false);
         damage = player.getPetData().dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, damage)).damage();
+        damage *= AccessoryEffects.meleeDamageMultiplier(player, mob);
         boolean critical = hit.getValue();
 
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(

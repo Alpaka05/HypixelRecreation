@@ -43,4 +43,12 @@ public interface ShopPrice {
      */
     ShopPrice divide(double amount);
 
+    /**
+     * @param player the player whose accessories may lower the coin price
+     * @return the price this player pays
+     */
+    default ShopPrice discountFor(SkyBlockPlayer player) {
+        return this;
+    }
+
 }

@@ -6,5 +6,6 @@ public class AccessoryComponent extends SkyBlockItemComponent {
     public AccessoryComponent() {
         addInheritedComponent(new ExtraRarityComponent("ACCESSORY"));
         addInheritedComponent(new TrackedUniqueComponent());
+        addInheritedComponent(new ConstantStatisticsComponent());
     }
 }

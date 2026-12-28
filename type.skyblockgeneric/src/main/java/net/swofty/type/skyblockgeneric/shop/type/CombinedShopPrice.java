@@ -55,4 +55,11 @@ public class CombinedShopPrice implements ShopPrice {
                         .toList());
     }
 
+    @Override
+    public ShopPrice discountFor(SkyBlockPlayer player) {
+        return new CombinedShopPrice(priceElements.stream()
+                        .map(price -> price.discountFor(player))
+                        .toList());
+    }
+
 }

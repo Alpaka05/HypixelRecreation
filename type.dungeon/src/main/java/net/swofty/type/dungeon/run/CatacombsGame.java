@@ -51,6 +51,7 @@ import net.swofty.type.dungeon.npcs.NPCDungeonMort;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.dungeon.CatacombsQueue;
@@ -681,10 +682,12 @@ public class CatacombsGame {
         int levelBefore = data.catacombsLevel();
         int classBefore = data.classLevel(dungeonClass);
         double earned = data.complete(floor.floor(), dungeonClass, base, LocalDate.now(ZoneOffset.UTC).toEpochDay());
+        double classExperience = base * AccessoryEffects.classExperienceMultiplier(player);
+        data.addClassXp(dungeonClass, classExperience - base);
         player.setDungeonData(data);
 
         player.sendMessage("                <3>+{} Catacombs Experience", StringUtility.commaify(earned));
-        player.sendMessage("                <3>+{} {} Experience", StringUtility.commaify(base), dungeonClass.displayName());
+        player.sendMessage("                <3>+{} {} Experience", StringUtility.commaify(classExperience), dungeonClass.displayName());
         if (data.catacombsLevel() > levelBefore) {
             player.sendMessage("                <a><l>LEVEL UP!</l> <e>Catacombs {}", data.catacombsLevel());
         }

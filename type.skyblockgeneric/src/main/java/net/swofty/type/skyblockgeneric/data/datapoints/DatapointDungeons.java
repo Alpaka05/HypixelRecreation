@@ -85,6 +85,10 @@ public class DatapointDungeons extends SkyBlockDatapoint<DatapointDungeons.Dunge
             return completions.getOrDefault(floor, 0);
         }
 
+        public void addClassXp(DungeonClassType type, double amount) {
+            classXp.merge(type, amount, Double::sum);
+        }
+
         /** Books a finished run and returns the Catacombs experience it was worth. */
         public double complete(CatacombsFloor floor, DungeonClassType type, double baseXp, long epochDay) {
             if (dailyDay != epochDay) {

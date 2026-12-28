@@ -62,7 +62,14 @@ public enum Gemstone {
                     .getFromRarity(item.getAttributeHandler().getRarity());
         }
 
-        return toReturn;
+        return halvesGemstones(item) ? toReturn / 2 : toReturn;
+    }
+
+    private static boolean halvesGemstones(SkyBlockItem item) {
+        return switch (item.getAttributeHandler().getPotentialType()) {
+            case POWER_TALISMAN, POWER_RING, POWER_ARTIFACT, POWER_RELIC -> true;
+            case null, default -> false;
+        };
     }
 
     public static Gemstone getFromItemType(ItemType item) {

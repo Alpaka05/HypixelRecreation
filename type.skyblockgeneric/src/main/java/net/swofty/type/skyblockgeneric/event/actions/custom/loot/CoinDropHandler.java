@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class CoinDropHandler implements HypixelEventClass {
@@ -38,7 +39,7 @@ public class CoinDropHandler implements HypixelEventClass {
             bestiaryBoost += (float) bestiaryData.getTotalExtraCoinPercentage(tier) / 100;
         }
 
-        coinsDropped = Math.round((baseCoins + scavengedCoins) * bestiaryBoost);
+        coinsDropped = (int) Math.round((baseCoins + scavengedCoins + AccessoryEffects.scavengedCoins(player, mob)) * bestiaryBoost);
 
         player.addCoins(coinsDropped);
     }

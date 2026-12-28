@@ -241,4 +241,16 @@ class SlayerRulesTest {
     private static SlayerDrop drop(SlayerDefinition definition, String id) {
         return definition.drops().stream().filter(drop -> drop.id().equals(id)).findFirst().orElseThrow();
     }
+
+    @Test
+    void quickBossOfTheSlayentRingIsStoredAndOptional() {
+        DatapointSlayer stored = new DatapointSlayer("slayer");
+        stored.getValue().setQuickBoss("SVEN_PACKMASTER:IV");
+        DatapointSlayer restored = new DatapointSlayer("slayer");
+        restored.deserializeValue(stored.getSerializedValue());
+        assertEquals("SVEN_PACKMASTER:IV", restored.getValue().getQuickBoss());
+
+        restored.deserializeValue("{\"progress\":{},\"autoSlayer\":false}");
+        assertNull(restored.getValue().getQuickBoss());
+    }
 }

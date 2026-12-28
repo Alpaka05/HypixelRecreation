@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomation;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.PiggyBank;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -101,6 +103,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     public boolean isBankDelayed = false;
     @Setter
     private float mana = 100;
+    private float overflowMana;
     private float vitality = 100;
     private boolean vitalityDiscovered = false;
     @Setter
@@ -587,7 +590,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             return;
         }
         if (getSkyBlockExperience().getLevel().asInt() >= 6) {
-            addAndUpdateItem(item);
+            PersonalAutomation.receive(this, item);
             return;
         }
 
@@ -889,6 +892,18 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return (float) (100 + getStatistics().allStatistics().getOverall(ItemStatistic.INTELLIGENCE));
     }
 
+    /** Mana on top of the maximum, which does not regenerate. */
+    public void addOverflowMana(float amount) {
+        mana = Math.max(mana, getMaxMana()) + amount;
+        overflowMana += amount;
+    }
+
+    public void trimMana() {
+        float maxMana = getMaxMana();
+        overflowMana = Math.clamp(mana - maxMana, 0, overflowMana);
+        mana = Math.min(mana, maxMana + overflowMana);
+    }
+
     public boolean hasCustomCollectionAward(CustomCollectionAward award) {
         Map.Entry<ItemType, Integer> entry = CustomCollectionAward.AWARD_CACHE.get(award);
         if (entry == null) return false;
@@ -1139,8 +1154,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
         if (HypixelConst.isIslandServer()) return;
 
         if (!isBoosterCookieActive() && !getPetData().hasActiveAbility(EternalCoinsAbility.class)) {
-            sendMessage("<c>You died and lost {:.1} coins!", getCoins() / 2);
-            setCoins(getCoins() / 2);
+            double loss = getCoins() / 2;
+            double remainingLoss = PiggyBank.absorbDeath(this, loss);
+            if (remainingLoss == loss) sendMessage("<c>You died and lost {:.1} coins!", loss);
+            setCoins(getCoins() - remainingLoss);
         }
 
         if (!HypixelConst.getTypeLoader().getLoaderValues().announceDeathMessages()) return;

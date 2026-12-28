@@ -7,6 +7,7 @@ import net.minestom.server.potion.Potion;
 import net.minestom.server.potion.PotionEffect;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -79,7 +80,9 @@ public class DebuffHandler implements PotionEffectHandler {
         AtomicLong secondsLeft = new AtomicLong(durationMs / 1000);
         victim.scheduler().scheduleTask(() -> {
             if (victim.isDead() || secondsLeft.getAndDecrement() <= 0) return TaskSchedule.stop();
-            victim.damage(new Damage(DamageType.MAGIC, null, null, null, damage));
+            float dealt = victim instanceof SkyBlockPlayer player
+                    ? (float) (damage * AccessoryEffects.poisonDamageMultiplier(player)) : damage;
+            victim.damage(new Damage(DamageType.MAGIC, null, null, null, dealt));
             return TaskSchedule.seconds(1);
         }, TaskSchedule.seconds(1));
     }

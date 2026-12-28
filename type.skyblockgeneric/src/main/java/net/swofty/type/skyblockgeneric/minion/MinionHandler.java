@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -73,7 +74,8 @@ public record MinionHandler(Scheduler scheduler) {
                 .filter(SkyBlockPlayer.class::isInstance)
                 .map(SkyBlockPlayer.class::cast)
                 .mapToDouble(player -> player.getPetData().dispatch(new PetEvent.MinionSpeed(
-                        player, null, islandMinion.getMinion().getItemType(), 0)).percentage())
+                        player, null, islandMinion.getMinion().getItemType(), 0)).percentage()
+                        + AccessoryEffects.minionSpeedPercentage(player, islandMinion.getMinion().getItemType()))
                 .max().orElse(0);
         long timeBetweenActions = islandMinion.getMillisBetweenActions(islandMinion.getSpeedPercentage() + petSpeedPercentage);
 

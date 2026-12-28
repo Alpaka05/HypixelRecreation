@@ -15,6 +15,7 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.user.categories.Rank;
 import net.swofty.type.generic.utility.ScheduleUtility;
@@ -63,6 +64,9 @@ public final class SlayerService {
     private static final Map<UUID, Long> LAST_MINI_BOSS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> SEEN_SINCE = new ConcurrentHashMap<>();
 
+    private static final double SLAYENT_CHANCE = 0.25;
+    private static final double SLAYENT_PROGRESS = 0.99;
+
     private static boolean started;
 
     public static synchronized void start() {
@@ -105,6 +109,11 @@ public final class SlayerService {
             player.removeCoins(cost);
 
             SlayerQuest quest = SlayerQuest.start(type, tier);
+            if (quickBoss(type, tier).equals(data.getQuickBoss())) {
+                int required = tierDefinition.requiredCombatXp();
+                quest = quest.addCombatXp((int) (required * SLAYENT_PROGRESS), required).markMiniBossSpawned();
+                data.setQuickBoss(null);
+            }
             data.setActiveQuest(quest);
             save(player, data);
 
@@ -447,17 +456,29 @@ public final class SlayerService {
         return 6 + Math.min(level, 9) / 2;
     }
 
+    private static String quickBoss(SlayerType type, SlayerTier tier) {
+        return type.name() + ":" + tier.name();
+    }
+
     private static void failQuest(SkyBlockPlayer player, String reason) {
         synchronized (player) {
             DatapointSlayer.SlayerData data = player.getSlayerData();
             if (data.getActiveQuest() == null || !data.getActiveQuest().fightingBoss()) {
                 return;
             }
+            SlayerQuest failed = data.getActiveQuest();
+            boolean quickBoss = player.getStatistics().getActiveAccessories().contains(ItemType.SLAYENT_RING)
+                && Math.random() < SLAYENT_CHANCE;
+            if (quickBoss) data.setQuickBoss(quickBoss(failed.type(), failed.tier()));
             despawnBoss(player.getUuid());
             data.setActiveQuest(null);
             save(player, data);
             player.sendMessage("  <c><l>SLAYER QUEST FAILED!");
             player.sendMessage("   <5><l>»</l> <7>{}", reason);
+            if (quickBoss) {
+                player.sendMessage("<5><l>SLAYEN'T! </l><7>Start your next <c>{} {} <7>Slayer Quest at <a>99% Completion!",
+                    failed.type().displayName(), failed.tier().numeral());
+            }
         }
     }
 
