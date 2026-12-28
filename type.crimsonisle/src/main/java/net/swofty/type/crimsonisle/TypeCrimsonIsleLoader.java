@@ -6,6 +6,11 @@ import net.swofty.commons.CustomWorlds;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.redis.RedisMessageHandler;
+import net.swofty.type.crimsonisle.dojo.DojoManager;
+import net.swofty.type.crimsonisle.faction.RescueMission;
+import net.swofty.type.crimsonisle.faction.TownBoard;
+import net.swofty.type.crimsonisle.npcs.faction.RescueGuard;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.SkyBlockTypeLoader;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
@@ -35,7 +40,9 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
 
     @Override
     public void afterInitialize(MinecraftServer server) {
-
+        TownBoard.spawnAll(HypixelConst.getInstanceContainer());
+        RescueMission.initialize();
+        DojoManager.initialize();
     }
 
     @Override
@@ -75,10 +82,12 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
 
     @Override
     public List<HypixelNPC> getNPCs() {
-        return new ArrayList<>(SkyBlockGenericLoader.loopThroughPackage(
+        List<HypixelNPC> npcs = new ArrayList<>(SkyBlockGenericLoader.loopThroughPackage(
                 "net.swofty.type.crimsonisle.npcs",
                 HypixelNPC.class
         ).toList());
+        npcs.addAll(RescueGuard.createAll());
+        return npcs;
     }
 
 
