@@ -1,12 +1,18 @@
 package net.swofty.type.skyblockgeneric.item.set;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.set.effects.HollowSpiritEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
+import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+import java.util.function.BiConsumer;
 
 public final class ArmorSetEffectDispatcher {
     private ArmorSetEffectDispatcher() {
@@ -55,6 +61,50 @@ public final class ArmorSetEffectDispatcher {
             if (context.wornPieces() == 0) continue;
             for (ArmorSetEffect effect : registry.getEffects()) {
                 if (effect.isActive(context)) effect.onMobKill(context, mob);
+            }
+        }
+    }
+
+    public static void onMobHit(SkyBlockPlayer player, SkyBlockMob mob, float damage, SetHitType hitType) {
+        forEachActive(player, (context, effect) -> effect.onMobHit(context, mob, damage, hitType));
+        HollowSpiritEffect.supportNearbyWearers(player);
+    }
+
+    public static void onSneak(SkyBlockPlayer player) {
+        forEachActive(player, (context, effect) -> effect.onSneak(context));
+    }
+
+    public static double getArrowSpeedMultiplier(SkyBlockPlayer player) {
+        double[] multiplier = {1};
+        forEachActive(player, (context, effect) -> multiplier[0] *= effect.getArrowSpeedMultiplier(context));
+        return multiplier[0];
+    }
+
+    public static double getExtraArrowDamage(SkyBlockPlayer player) {
+        double[] damage = {0};
+        forEachActive(player, (context, effect) -> damage[0] = Math.max(damage[0], effect.getExtraArrowDamage(context)));
+        return damage[0];
+    }
+
+    /** The stacks behind the health in the action bar, as in {@code 6,171/4,422❤  10ᝐ}. */
+    public static Text getActionBarDisplay(SkyBlockPlayer player) {
+        List<Text> displays = new ArrayList<>();
+        forEachActive(player, (context, effect) -> {
+            Text display = effect.getActionBarDisplay(context);
+            if (!display.isEmpty()) displays.add(display);
+        });
+        return Text.join(Text.literal("  "), displays);
+    }
+
+    private static void forEachActive(SkyBlockPlayer player, BiConsumer<ArmorSetContext, ArmorSetEffect> action) {
+        Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
+        if (wornItems.isEmpty()) return;
+        for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {
+            if (registry.getEffects().isEmpty()) continue;
+            ArmorSetContext context = context(registry, player, wornItems);
+            if (context.wornPieces() == 0) continue;
+            for (ArmorSetEffect effect : registry.getEffects()) {
+                if (effect.isActive(context)) action.accept(context, effect);
             }
         }
     }

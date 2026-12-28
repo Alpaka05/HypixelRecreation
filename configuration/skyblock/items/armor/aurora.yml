@@ -13,6 +13,57 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 763d2fe93881b4f26cbe1dd3b09da7cc48dbcdc568d19852ad635d5d16859611
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+          - type: PENDING
+            description: kuudra_tier=NONE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 45}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 55}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: HEAVY_PEARL, amount: 2}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+        prestige:
+          item: HOT_AURORA_HELMET
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 150}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 10}
+            - {type: COINS, amount: 2000000}
   - id: AURORA_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Aurora Chestplate
@@ -24,6 +75,61 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '40'
+        g: '65'
+        b: '241'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+          - type: PENDING
+            description: kuudra_tier=NONE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 45}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 55}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: HEAVY_PEARL, amount: 2}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+        prestige:
+          item: HOT_AURORA_CHESTPLATE
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 150}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 10}
+            - {type: COINS, amount: 2000000}
   - id: AURORA_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Aurora Leggings
@@ -35,6 +141,61 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '63'
+        g: '86'
+        b: '251'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+          - type: PENDING
+            description: kuudra_tier=NONE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 45}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 55}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: HEAVY_PEARL, amount: 2}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+        prestige:
+          item: HOT_AURORA_LEGGINGS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 150}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 10}
+            - {type: COINS, amount: 2000000}
   - id: AURORA_BOOTS
     material: LEATHER_BOOTS
     name: Aurora Boots
@@ -46,3 +207,1126 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '97'
+        g: '132'
+        b: '252'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+          - type: PENDING
+            description: kuudra_tier=NONE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 45}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 55}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: HEAVY_PEARL, amount: 2}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+        prestige:
+          item: HOT_AURORA_BOOTS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 150}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 10}
+            - {type: COINS, amount: 2000000}
+  - id: HOT_AURORA_HELMET
+    material: PLAYER_HEAD
+    name: "Hot Aurora Helmet"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 63
+      health: 202
+      intelligence: 347
+      ability_damage: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 30b6e2d43ee24c9a246a83515f9b7414846f315ad954400c38ca65cdf08e919e
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 27
+          - type: PENDING
+            description: kuudra_tier=HOT
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 170}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 190}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 215}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 270}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 340}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 390}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 440}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: BURNING_AURORA_HELMET
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 800}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 20}
+            - {type: COINS, amount: 5000000}
+  - id: HOT_AURORA_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: "Hot Aurora Chestplate"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 82
+      health: 290
+      intelligence: 221
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '40'
+        g: '65'
+        b: '241'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 27
+          - type: PENDING
+            description: kuudra_tier=HOT
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 170}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 190}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 215}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 270}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 340}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 390}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 440}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: BURNING_AURORA_CHESTPLATE
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 800}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 20}
+            - {type: COINS, amount: 5000000}
+  - id: HOT_AURORA_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: "Hot Aurora Leggings"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 69
+      health: 258
+      intelligence: 221
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '63'
+        g: '86'
+        b: '251'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 27
+          - type: PENDING
+            description: kuudra_tier=HOT
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 170}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 190}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 215}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 270}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 340}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 390}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 440}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: BURNING_AURORA_LEGGINGS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 800}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 20}
+            - {type: COINS, amount: 5000000}
+  - id: HOT_AURORA_BOOTS
+    material: LEATHER_BOOTS
+    name: "Hot Aurora Boots"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 50
+      health: 164
+      intelligence: 221
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '97'
+        g: '132'
+        b: '252'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 27
+          - type: PENDING
+            description: kuudra_tier=HOT
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 170}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 190}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 215}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 270}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 340}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 390}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 440}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: BURNING_AURORA_BOOTS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 800}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 20}
+            - {type: COINS, amount: 5000000}
+  - id: BURNING_AURORA_HELMET
+    material: PLAYER_HEAD
+    name: "Burning Aurora Helmet"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 79
+      health: 254
+      intelligence: 437
+      ability_damage: 25
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: f886b484b750c367107892586930a5e50cd57e9be843bd3db7eb217cb782f0a1
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 32
+          - type: PENDING
+            description: kuudra_tier=BURNING
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 900}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1270}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1450}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1650}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1850}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2100}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2350}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2650}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: FIERY_AURORA_HELMET
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 4500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 50}
+            - {type: COINS, amount: 10000000}
+  - id: BURNING_AURORA_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: "Burning Aurora Chestplate"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 103
+      health: 365
+      intelligence: 278
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '40'
+        g: '65'
+        b: '241'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 32
+          - type: PENDING
+            description: kuudra_tier=BURNING
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 900}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1270}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1450}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1650}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1850}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2100}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2350}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2650}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: FIERY_AURORA_CHESTPLATE
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 4500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 50}
+            - {type: COINS, amount: 10000000}
+  - id: BURNING_AURORA_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: "Burning Aurora Leggings"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 87
+      health: 325
+      intelligence: 278
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '63'
+        g: '86'
+        b: '251'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 32
+          - type: PENDING
+            description: kuudra_tier=BURNING
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 900}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1270}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1450}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1650}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1850}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2100}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2350}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2650}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: FIERY_AURORA_LEGGINGS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 4500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 50}
+            - {type: COINS, amount: 10000000}
+  - id: BURNING_AURORA_BOOTS
+    material: LEATHER_BOOTS
+    name: "Burning Aurora Boots"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 64
+      health: 206
+      intelligence: 278
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '97'
+        g: '132'
+        b: '252'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 32
+          - type: PENDING
+            description: kuudra_tier=BURNING
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 900}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1270}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1450}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1650}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 1850}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2100}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2350}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2650}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: FIERY_AURORA_BOOTS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 4500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 50}
+            - {type: COINS, amount: 10000000}
+  - id: FIERY_AURORA_HELMET
+    material: PLAYER_HEAD
+    name: "Fiery Aurora Helmet"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 100
+      health: 320
+      intelligence: 550
+      ability_damage: 32
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 1855aabafa461d35b864291d494ca36a2f46307ceadad3a28774054f86788e8
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 37
+          - type: PENDING
+            description: kuudra_tier=FIERY
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5600}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 6300}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 7000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 9000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10200}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 11500}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 13000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 14500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: INFERNAL_AURORA_HELMET
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 25500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 80}
+            - {type: COINS, amount: 20000000}
+  - id: FIERY_AURORA_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: "Fiery Aurora Chestplate"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 130
+      health: 460
+      intelligence: 350
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '40'
+        g: '65'
+        b: '241'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 37
+          - type: PENDING
+            description: kuudra_tier=FIERY
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5600}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 6300}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 7000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 9000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10200}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 11500}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 13000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 14500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: INFERNAL_AURORA_CHESTPLATE
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 25500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 80}
+            - {type: COINS, amount: 20000000}
+  - id: FIERY_AURORA_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: "Fiery Aurora Leggings"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 110
+      health: 410
+      intelligence: 350
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '63'
+        g: '86'
+        b: '251'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 37
+          - type: PENDING
+            description: kuudra_tier=FIERY
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5600}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 6300}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 7000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 9000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10200}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 11500}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 13000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 14500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: INFERNAL_AURORA_LEGGINGS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 25500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 80}
+            - {type: COINS, amount: 20000000}
+  - id: FIERY_AURORA_BOOTS
+    material: LEATHER_BOOTS
+    name: "Fiery Aurora Boots"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 80
+      health: 260
+      intelligence: 350
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '97'
+        g: '132'
+        b: '252'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 37
+          - type: PENDING
+            description: kuudra_tier=FIERY
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5600}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 6300}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 7000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 9000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10200}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 11500}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 13000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 14500}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+        prestige:
+          item: INFERNAL_AURORA_BOOTS
+          requirements:
+            - {type: ESSENCE, essence: CRIMSON, amount: 25500}
+            - {type: ITEM, item: KUUDRA_TEETH, amount: 80}
+            - {type: COINS, amount: 20000000}
+  - id: INFERNAL_AURORA_HELMET
+    material: PLAYER_HEAD
+    name: "Infernal Aurora Helmet"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 126
+      health: 403
+      intelligence: 693
+      ability_damage: 40
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 2cc3ea5345c288c24f1aa7dd8fc63295597d3fb374e314f605640b8dea06fe3f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 42
+          - type: PENDING
+            description: kuudra_tier=INFERNAL
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 41000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 48000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 56000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 65500}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 76000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 89000}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 105000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 120000}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+          - level: 11
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 140000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}, {type: ITEM, item: KUUDRA_TEETH, amount: 20}]
+          - level: 12
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 165000}, {type: ITEM, item: HEAVY_PEARL, amount: 7}, {type: ITEM, item: KUUDRA_TEETH, amount: 40}]
+          - level: 13
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 192000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}, {type: ITEM, item: KUUDRA_TEETH, amount: 60}]
+          - level: 14
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 225000}, {type: ITEM, item: HEAVY_PEARL, amount: 9}, {type: ITEM, item: KUUDRA_TEETH, amount: 80}]
+          - level: 15
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 265000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}, {type: ITEM, item: KUUDRA_TEETH, amount: 100}]
+  - id: INFERNAL_AURORA_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: "Infernal Aurora Chestplate"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 164
+      health: 580
+      intelligence: 441
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '40'
+        g: '65'
+        b: '241'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 42
+          - type: PENDING
+            description: kuudra_tier=INFERNAL
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 41000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 48000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 56000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 65500}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 76000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 89000}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 105000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 120000}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+          - level: 11
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 140000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}, {type: ITEM, item: KUUDRA_TEETH, amount: 20}]
+          - level: 12
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 165000}, {type: ITEM, item: HEAVY_PEARL, amount: 7}, {type: ITEM, item: KUUDRA_TEETH, amount: 40}]
+          - level: 13
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 192000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}, {type: ITEM, item: KUUDRA_TEETH, amount: 60}]
+          - level: 14
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 225000}, {type: ITEM, item: HEAVY_PEARL, amount: 9}, {type: ITEM, item: KUUDRA_TEETH, amount: 80}]
+          - level: 15
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 265000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}, {type: ITEM, item: KUUDRA_TEETH, amount: 100}]
+  - id: INFERNAL_AURORA_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: "Infernal Aurora Leggings"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 139
+      health: 517
+      intelligence: 441
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '63'
+        g: '86'
+        b: '251'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 42
+          - type: PENDING
+            description: kuudra_tier=INFERNAL
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 41000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 48000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 56000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 65500}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 76000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 89000}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 105000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 120000}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+          - level: 11
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 140000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}, {type: ITEM, item: KUUDRA_TEETH, amount: 20}]
+          - level: 12
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 165000}, {type: ITEM, item: HEAVY_PEARL, amount: 7}, {type: ITEM, item: KUUDRA_TEETH, amount: 40}]
+          - level: 13
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 192000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}, {type: ITEM, item: KUUDRA_TEETH, amount: 60}]
+          - level: 14
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 225000}, {type: ITEM, item: HEAVY_PEARL, amount: 9}, {type: ITEM, item: KUUDRA_TEETH, amount: 80}]
+          - level: 15
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 265000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}, {type: ITEM, item: KUUDRA_TEETH, amount: 100}]
+  - id: INFERNAL_AURORA_BOOTS
+    material: LEATHER_BOOTS
+    name: "Infernal Aurora Boots"
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 101
+      health: 328
+      intelligence: 441
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '97'
+        g: '132'
+        b: '252'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 42
+          - type: PENDING
+            description: kuudra_tier=INFERNAL
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 35000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 41000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 48000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 56000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 65500}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 76000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 89000}, {type: ITEM, item: HEAVY_PEARL, amount: 3}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 105000}, {type: ITEM, item: HEAVY_PEARL, amount: 4}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 120000}, {type: ITEM, item: HEAVY_PEARL, amount: 5}]
+          - level: 11
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 140000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}, {type: ITEM, item: KUUDRA_TEETH, amount: 20}]
+          - level: 12
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 165000}, {type: ITEM, item: HEAVY_PEARL, amount: 7}, {type: ITEM, item: KUUDRA_TEETH, amount: 40}]
+          - level: 13
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 192000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}, {type: ITEM, item: KUUDRA_TEETH, amount: 60}]
+          - level: 14
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 225000}, {type: ITEM, item: HEAVY_PEARL, amount: 9}, {type: ITEM, item: KUUDRA_TEETH, amount: 80}]
+          - level: 15
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 265000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}, {type: ITEM, item: KUUDRA_TEETH, amount: 100}]

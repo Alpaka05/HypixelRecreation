@@ -3,41 +3,60 @@ package net.swofty.type.skyblockgeneric.item.handlers.bow;
 import net.minestom.server.property.ServerProperties;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.DoubleSupplier;
 
 public class BowRegistry {
+    private static final float EXTRA_ARROW_ANGLE = 5;
     private static final Map<String, BowHandler> REGISTERED_HANDLERS = new HashMap<>();
 
     static {
-        register("STANDARD_BOW_HANDLER", (player, item, power) -> {
-            SkyBlockItem arrow = player.getAndConsumeArrow();
-            if (arrow == null) {
-                return;
-            }
+        register("STANDARD_BOW_HANDLER", (player, _, power) -> shoot(player, power, () -> 1));
+        register("SULPHUR_BOW_HANDLER", (player, _, power) ->
+                shoot(player, power, () -> player.takeItem(ItemType.SULPHUR, 1) == null ? 1 : 2));
+    }
 
-            ArrowEntityImpl arrowEntity = new ArrowEntityImpl(player, arrow);
-            Vec arrowVelocity = calculateArrowVelocity(
-                    player.getPosition().pitch(),
-                    player.getPosition().yaw(),
-                    power
-            );
+    private static void shoot(SkyBlockPlayer player, double power, DoubleSupplier damageMultiplier) {
+        SkyBlockItem arrow = player.getAndConsumeArrow();
+        if (arrow == null) return;
 
-            // Add player's velocity to arrow (like vanilla)
-            Vec playerVel = player.getVelocity();
-            arrowVelocity = arrowVelocity.add(
-                    playerVel.x(),
-                    player.isOnGround() ? 0.0 : playerVel.y(),
-                    playerVel.z()
-            );
+        double multiplier = damageMultiplier.getAsDouble();
+        shootArrow(player, arrow, power, 0, multiplier);
 
-            arrowEntity.setVelocity(arrowVelocity);
-            arrowEntity.setInstance(player.getInstance(), calculateArrowSpawnPosition(player));
-        });
+        double extraArrowDamage = ArmorSetEffectDispatcher.getExtraArrowDamage(player);
+        if (extraArrowDamage > 0) {
+            shootArrow(player, arrow, power, -EXTRA_ARROW_ANGLE, multiplier * extraArrowDamage);
+            shootArrow(player, arrow, power, EXTRA_ARROW_ANGLE, multiplier * extraArrowDamage);
+        }
+    }
+
+    private static void shootArrow(SkyBlockPlayer player, SkyBlockItem arrow, double power, float yawOffset,
+                                   double damageMultiplier) {
+        ArrowEntityImpl arrowEntity = new ArrowEntityImpl(player, arrow);
+        arrowEntity.setDamageMultiplier(damageMultiplier);
+        Vec arrowVelocity = calculateArrowVelocity(
+                player.getPosition().pitch(),
+                player.getPosition().yaw() + yawOffset,
+                power
+        ).mul(ArmorSetEffectDispatcher.getArrowSpeedMultiplier(player));
+
+        // Add player's velocity to arrow (like vanilla)
+        Vec playerVel = player.getVelocity();
+        arrowVelocity = arrowVelocity.add(
+                playerVel.x(),
+                player.isOnGround() ? 0.0 : playerVel.y(),
+                playerVel.z()
+        );
+
+        arrowEntity.setVelocity(arrowVelocity);
+        arrowEntity.setInstance(player.getInstance(), calculateArrowSpawnPosition(player));
     }
 
     public static void register(String id, BowHandler handler) {

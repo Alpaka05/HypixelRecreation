@@ -193,6 +193,7 @@ public enum ArmorSetRegistry {
 
 	public static @Nullable ArmorSetRegistry getArmorSet(@Nullable ItemType item) {
 		if (item == null) return null;
+		item = KuudraTier.basicPiece(item);
 		for (ArmorSetRegistry armorSetRegistry : values()) {
 			if (armorSetRegistry.getBoots() == item
 					|| armorSetRegistry.getLeggings() == item
@@ -218,6 +219,10 @@ public enum ArmorSetRegistry {
 	}
 
 	public static ArmorSetRegistry getArmorSet(ItemType boots, ItemType leggings, ItemType chestplate, ItemType helmet) {
+		boots = KuudraTier.basicPiece(boots);
+		leggings = KuudraTier.basicPiece(leggings);
+		chestplate = KuudraTier.basicPiece(chestplate);
+		helmet = KuudraTier.basicPiece(helmet);
 		for (ArmorSetRegistry armorSetRegistry : values()) {
 			if ((armorSetRegistry.getBoots() == null || armorSetRegistry.getBoots() == boots)
 					&& (armorSetRegistry.getLeggings() == null || armorSetRegistry.getLeggings() == leggings)
@@ -241,6 +246,7 @@ public enum ArmorSetRegistry {
 
 	public static List<ArmorSetRegistry> getArmorSets(@Nullable ItemType item) {
 		if (item == null) return List.of();
+		item = KuudraTier.basicPiece(item);
 		List<ArmorSetRegistry> armorSets = new ArrayList<>();
 		for (ArmorSetRegistry armorSetRegistry : values()) {
 			if (armorSetRegistry.getItemTypes().contains(item)) armorSets.add(armorSetRegistry);
@@ -253,6 +259,10 @@ public enum ArmorSetRegistry {
     }
 
     public int getWornPieceCount(ItemType boots, ItemType leggings, ItemType chestplate, ItemType helmet) {
+        boots = KuudraTier.basicPiece(boots);
+        leggings = KuudraTier.basicPiece(leggings);
+        chestplate = KuudraTier.basicPiece(chestplate);
+        helmet = KuudraTier.basicPiece(helmet);
         int count = 0;
         if (this.boots != null && this.boots == boots) count++;
         if (this.leggings != null && this.leggings == leggings) count++;
@@ -262,11 +272,11 @@ public enum ArmorSetRegistry {
     }
 
     public int getWornPieceCount(java.util.Set<ItemType> wornItems) {
-        int count = 0;
-        if (boots != null && wornItems.contains(boots)) count++;
-        if (leggings != null && wornItems.contains(leggings)) count++;
-        if (chestplate != null && wornItems.contains(chestplate)) count++;
-        if (helmet != null && wornItems.contains(helmet)) count++;
-        return count;
+        List<ItemType> pieces = getItemTypes();
+        return (int) wornItems.stream()
+                .map(KuudraTier::basicPiece)
+                .distinct()
+                .filter(pieces::contains)
+                .count();
     }
 }

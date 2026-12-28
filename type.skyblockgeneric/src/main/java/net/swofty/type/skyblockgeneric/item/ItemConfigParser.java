@@ -85,6 +85,7 @@ import net.swofty.type.skyblockgeneric.item.components.RightClickRecipeComponent
 import net.swofty.type.skyblockgeneric.item.components.RuneComponent;
 import net.swofty.type.skyblockgeneric.item.components.RuneableComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
+import net.swofty.type.skyblockgeneric.item.components.SalvageableComponent;
 import net.swofty.type.skyblockgeneric.item.components.SellableComponent;
 import net.swofty.type.skyblockgeneric.item.components.ServerOrbComponent;
 import net.swofty.type.skyblockgeneric.item.components.ShortBowComponent;
@@ -794,41 +795,22 @@ public class ItemConfigParser {
 						SafeConfig levelSafeConfig = SafeConfig.of(levelConfig);
 
 						int level = levelSafeConfig.getInt("level");
-						List<Map<String, Object>> requirementsConfig = levelSafeConfig.getMapList("requirements");
-						List<UpgradesComponent.UpgradeRequirement> requirements = new ArrayList<>();
-
-						for (Map<String, Object> reqConfig : requirementsConfig) {
-							SafeConfig reqSafeConfig = SafeConfig.of(reqConfig);
-
-							String typeStr = reqSafeConfig.getString("type");
-							UpgradesComponent.UpgradeRequirement.RequirementType type =
-									UpgradesComponent.UpgradeRequirement.RequirementType.valueOf(typeStr.toUpperCase());
-
-							Object requirementData;
-
-							switch (type) {
-								case ESSENCE -> {
-									String essence = reqSafeConfig.getString("essence");
-									int amount = reqSafeConfig.getInt("amount");
-									requirementData = new UpgradesComponent.UpgradeRequirement.EssenceRequirement(essence, amount);
-								}
-								case ITEM -> {
-									String itemName = reqSafeConfig.getString("item");
-									ItemType itemType = ItemType.valueOf(itemName);
-									int amount = reqSafeConfig.getInt("amount");
-									requirementData = new UpgradesComponent.UpgradeRequirement.ItemRequirement(itemType, amount);
-								}
-								default -> throw new IllegalArgumentException("Unknown requirement type: " + type);
-							}
-
-							requirements.add(new UpgradesComponent.UpgradeRequirement(type, requirementData));
-						}
+						List<UpgradesComponent.UpgradeRequirement> requirements =
+								parseUpgradeRequirements(levelSafeConfig.getMapList("requirements"));
 
 						levels.add(new UpgradesComponent.UpgradeLevel(level, requirements));
 					}
 
-					yield new UpgradesComponent(levels);
+					UpgradesComponent.Prestige prestige = null;
+					if (safeConfig.containsKey("prestige")) {
+						SafeConfig prestigeConfig = safeConfig.getNested("prestige");
+						prestige = new UpgradesComponent.Prestige(ItemType.valueOf(prestigeConfig.getString("item")),
+								parseUpgradeRequirements(prestigeConfig.getMapList("requirements")));
+					}
+
+					yield new UpgradesComponent(levels, prestige);
 				}
+				case "SALVAGEABLE" -> new SalvageableComponent(parseUpgradeRequirements(safeConfig.getMapList("rewards")));
 				default -> throw new IllegalArgumentException("Unknown component type: " + id);
 			};
 		} catch (SafeConfig.ConfigParseException e) {
@@ -838,6 +820,24 @@ public class ItemConfigParser {
 			Logger.error(e, "Unexpected error parsing component {} for item {}", id, itemId);
 			return null;
 		}
+	}
+
+	private static List<UpgradesComponent.UpgradeRequirement> parseUpgradeRequirements(List<Map<String, Object>> configs) {
+		List<UpgradesComponent.UpgradeRequirement> requirements = new ArrayList<>();
+		for (Map<String, Object> config : configs) {
+			SafeConfig requirement = SafeConfig.of(config);
+			UpgradesComponent.UpgradeRequirement.RequirementType type =
+					UpgradesComponent.UpgradeRequirement.RequirementType.valueOf(requirement.getString("type").toUpperCase());
+			int amount = requirement.getInt("amount");
+			Object data = switch (type) {
+				case ESSENCE -> new UpgradesComponent.UpgradeRequirement.EssenceRequirement(requirement.getString("essence"), amount);
+				case ITEM -> new UpgradesComponent.UpgradeRequirement.ItemRequirement(
+						ItemType.valueOf(requirement.getString("item")), amount);
+				case COINS -> amount;
+			};
+			requirements.add(new UpgradesComponent.UpgradeRequirement(type, data));
+		}
+		return requirements;
 	}
 
 	private static ItemStatistics parsePerLevelStatistics(SafeConfig config) {

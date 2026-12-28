@@ -27,6 +27,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 public class ItemAttributeHandler {
+    private static final double STATISTICS_PER_UPGRADE_LEVEL = 0.02;
+
     SkyBlockItem item;
 
     public ItemAttributeHandler(SkyBlockItem item) {
@@ -361,7 +363,26 @@ public class ItemAttributeHandler {
      * This does NOT include extra dynamic statistics like Greed bonus.
      */
     public ItemStatistics getBaseStatistics() {
-        return ((ItemAttributeStatistics) item.getAttribute("statistics")).getValue().clone();
+        ItemStatistics statistics = ((ItemAttributeStatistics) item.getAttribute("statistics")).getValue().clone();
+        int upgradeLevel = getUpgradeLevel();
+        return upgradeLevel == 0 ? statistics
+                : ItemStatistics.multiply(statistics, 1 + upgradeLevel * STATISTICS_PER_UPGRADE_LEVEL);
+    }
+
+    public int getUpgradeLevel() {
+        return ((ItemAttributeUpgradeLevel) item.getAttribute("upgrade_level")).getValue();
+    }
+
+    public void setUpgradeLevel(int upgradeLevel) {
+        ((ItemAttributeUpgradeLevel) item.getAttribute("upgrade_level")).setValue(upgradeLevel);
+    }
+
+    public int getPieceBonusProgress() {
+        return ((ItemAttributePieceBonusProgress) item.getAttribute("piece_bonus_progress")).getValue();
+    }
+
+    public void setPieceBonusProgress(int progress) {
+        ((ItemAttributePieceBonusProgress) item.getAttribute("piece_bonus_progress")).setValue(progress);
     }
 
     /**

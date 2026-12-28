@@ -468,6 +468,13 @@ items:
         item_model: hypixel_skyblock:item/bingo/bingo_blaster
   - id: BLADE_OF_THE_VOLCANO
     material: IRON_SWORD
+    name: "Blade of the Volcano"
+    lore:
+      - "<7>A powerful blade forged in the"
+      - "<7>depths of the <6>Blazing Volcano<7>."
+      - ""
+      - "<7>Gain <c>+100❁ Strength <7>against enemies"
+      - "<7>who are in lava."
     rarity: RARE
     default_statistics:
       damage: 220
@@ -483,6 +490,30 @@ items:
             level: 22
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/blade_of_the_volcano
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 5}, {type: ITEM, item: CUP_OF_BLOOD, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 10}, {type: ITEM, item: CUP_OF_BLOOD, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 15}, {type: ITEM, item: CUP_OF_BLOOD, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 20}, {type: ITEM, item: CUP_OF_BLOOD, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 25}, {type: ITEM, item: CUP_OF_BLOOD, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 30}, {type: ITEM, item: CUP_OF_BLOOD, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 35}, {type: ITEM, item: CUP_OF_BLOOD, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 40}, {type: ITEM, item: CUP_OF_BLOOD, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 45}, {type: ITEM, item: CUP_OF_BLOOD, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 50}, {type: ITEM, item: CUP_OF_BLOOD, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 10}]
   - id: BONE_BOOMERANG
     material: BONE
     rarity: LEGENDARY
@@ -999,6 +1030,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/combat_3/weapons/end_sword
   - id: ENRAGER
     material: IRON_SWORD
+    name: "Enrager"
     rarity: EPIC
     default_statistics:
       damage: 270
@@ -1016,6 +1048,31 @@ items:
           - gemstone: SAPPHIRE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/enrager
+      - id: ABILITY
+        abilities:
+          - ENRAGE
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 80}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 160}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 320}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: BLAZE_ASHES, amount: 640}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 160}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 320}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 640}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
   - id: EON_PICKAXE
     material: GOLDEN_PICKAXE
     rarity: EPIC
@@ -1127,6 +1184,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/blaze/swords/firedust_dagger
   - id: FIRE_FREEZE_STAFF
     material: DANDELION
+    name: "Fire Freeze Staff"
     rarity: EPIC
     default_statistics:
       damage: 50
@@ -1144,8 +1202,59 @@ items:
           - gemstone: SAPPHIRE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/fire_freeze_staff
+      - id: ABILITY
+        abilities:
+          - FIRE_FREEZE
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "OOA"
+              - "OBO"
+              - "SOO"
+            ingredients:
+              A:
+                type: SPELL_POWDER
+                amount: 5
+              B:
+                type: WITHER_SOUL
+                amount: 20
+              S:
+                type: STICK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FIRE_FREEZE_STAFF
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 10}, {type: ITEM, item: SPELL_POWDER, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 20}, {type: ITEM, item: SPELL_POWDER, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 30}, {type: ITEM, item: SPELL_POWDER, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 40}, {type: ITEM, item: SPELL_POWDER, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 50}, {type: ITEM, item: SPELL_POWDER, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 75}, {type: ITEM, item: SPELL_POWDER, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 100}, {type: ITEM, item: SPELL_POWDER, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 150}, {type: ITEM, item: SPELL_POWDER, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 200}, {type: ITEM, item: SPELL_POWDER, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: MAGMA_CHUNK, amount: 250}, {type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: FIRE_FURY_STAFF
     material: BLAZE_ROD
+    name: "Fire Fury Staff"
     rarity: EPIC
     default_statistics:
       damage: 100
@@ -1163,8 +1272,59 @@ items:
           - gemstone: SAPPHIRE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/fire_fury_staff
+      - id: ABILITY
+        abilities:
+          - FIRESTORM
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "OOA"
+              - "OBO"
+              - "SOO"
+            ingredients:
+              A:
+                type: COMPACT_OOZE
+                amount: 20
+              B:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 20
+              S:
+                type: STICK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FIRE_FURY_STAFF
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 2}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 4}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 6}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 8}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 12}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 14}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 14}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 16}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 18}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 18}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 20}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: FIRE_VEIL_WAND
     material: BLAZE_ROD
+    name: "Fire Veil Wand"
     rarity: EPIC
     default_statistics:
       damage: 50
@@ -1179,6 +1339,56 @@ items:
             level: 22
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/fire_veil_wand
+      - id: ABILITY
+        abilities:
+          - FIRE_VEIL
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "OOA"
+              - "OBO"
+              - "SOO"
+            ingredients:
+              A:
+                type: LUMINO_FIBER
+                amount: 10
+              B:
+                type: SPELL_POWDER
+                amount: 10
+              S:
+                type: STICK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FIRE_VEIL_WAND
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 2}, {type: ITEM, item: SPELL_POWDER, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 4}, {type: ITEM, item: SPELL_POWDER, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 6}, {type: ITEM, item: SPELL_POWDER, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 8}, {type: ITEM, item: SPELL_POWDER, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 10}, {type: ITEM, item: SPELL_POWDER, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 12}, {type: ITEM, item: SPELL_POWDER, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 14}, {type: ITEM, item: SPELL_POWDER, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 16}, {type: ITEM, item: SPELL_POWDER, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 18}, {type: ITEM, item: SPELL_POWDER, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 20}, {type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: FLAMING_FLAY
     material: FISHING_ROD
     rarity: LEGENDARY
@@ -1548,6 +1758,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/blaze/swords/deathripper_dagger
   - id: HELLSTORM_STAFF
     material: REDSTONE_TORCH
+    name: "Hellstorm Wand"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -1566,8 +1777,34 @@ items:
           - gemstone: SAPPHIRE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/hellstorm_wand
+      - id: ABILITY
+        abilities:
+          - HELLSTORM
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 2}, {type: ITEM, item: LEATHER_CLOTH, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 4}, {type: ITEM, item: LEATHER_CLOTH, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 6}, {type: ITEM, item: LEATHER_CLOTH, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1200}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 8}, {type: ITEM, item: LEATHER_CLOTH, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2400}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: LEATHER_CLOTH, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3600}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 12}, {type: ITEM, item: LEATHER_CLOTH, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 4800}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 14}, {type: ITEM, item: LEATHER_CLOTH, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 7200}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 16}, {type: ITEM, item: LEATHER_CLOTH, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 9000}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 18}, {type: ITEM, item: LEATHER_CLOTH, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 11000}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPELL_POWDER, amount: 20}, {type: ITEM, item: LEATHER_CLOTH, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 13000}]
   - id: HOLLOW_WAND
     material: FEATHER
+    name: "Hollow Wand"
     rarity: LEGENDARY
     default_statistics:
       damage: 150
@@ -1585,6 +1822,12 @@ items:
             description: kuudra_tier=NONE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/crimson_isle/armors/hollow/hollow_wand
+      - id: ABILITY
+        abilities:
+          - HOLLOW_SPIRIT_LEFT
+          - HOLLOW_SPIRIT_RIGHT
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
   - id: HOPE_OF_THE_RESISTANCE
     material: SUNFLOWER
     rarity: EPIC
@@ -2226,6 +2469,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/rabbit_axe
   - id: RAGNAROCK_AXE
     material: GOLDEN_SWORD
+    name: "Ragnarock"
     rarity: RARE
     default_statistics:
       damage: 200
@@ -2243,6 +2487,53 @@ items:
           - gemstone: COMBAT
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/events/april_fools/ragnarock
+      - id: ABILITY
+        abilities:
+          - RAGNAROCK
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "OAO"
+              - "OAO"
+              - "OSO"
+            ingredients:
+              A:
+                type: HALLOWED_SKULL
+                amount: 10
+              S:
+                type: STICK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: RAGNAROCK_AXE
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 2}, {type: ITEM, item: SPELL_POWDER, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 4}, {type: ITEM, item: SPELL_POWDER, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 6}, {type: ITEM, item: SPELL_POWDER, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 8}, {type: ITEM, item: SPELL_POWDER, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 10}, {type: ITEM, item: SPELL_POWDER, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 12}, {type: ITEM, item: SPELL_POWDER, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 14}, {type: ITEM, item: SPELL_POWDER, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 16}, {type: ITEM, item: SPELL_POWDER, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 18}, {type: ITEM, item: SPELL_POWDER, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 20}, {type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
   - id: RAIDER_AXE
     material: IRON_SWORD
     rarity: RARE
@@ -2783,6 +3074,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/wands/staff_of_the_rising_moon
   - id: STAFF_OF_THE_VOLCANO
     material: WHEAT
+    name: "Staff of the Volcano"
     rarity: RARE
     default_statistics:
       damage: 60
@@ -2797,6 +3089,33 @@ items:
             level: 22
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/staff_of_the_volcano
+      - id: ABILITY
+        abilities:
+          - EXPLODE
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 35}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 50}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: PYROCLASTIC_SCALE, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 10}]
   - id: STARLIGHT_WAND
     material: STICK
     rarity: RARE
@@ -3185,6 +3504,12 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/foraging_2/stretching_sticks
   - id: SULPHUR_BOW
     material: BOW
+    name: "Sulphur Bow"
+    lore:
+      - "<6>Ability: Arrow Infusion <e><l>ON SHOOT"
+      - "<7>Consumes 1 <6>Sulphur <7>from the"
+      - "<7>Inventory or Quiver to <a>double <7>the"
+      - "<7>damage per shot."
     rarity: EPIC
     default_statistics:
       damage: 200
@@ -3202,6 +3527,55 @@ items:
           - gemstone: COMBAT
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/sulphur_bow
+      - id: BOW
+        handler_id: SULPHUR_BOW_HANDLER
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABO"
+              - "AOC"
+              - "ABO"
+            ingredients:
+              A:
+                type: ENCHANTED_STRING
+                amount: 50
+              B:
+                type: ENCHANTED_SULPHUR
+                amount: 50
+              C:
+                type: BEZOS
+                amount: 50
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SULPHUR_BOW
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 10}, {type: ITEM, item: ENCHANTED_SULPHUR, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 20}, {type: ITEM, item: ENCHANTED_SULPHUR, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 30}, {type: ITEM, item: ENCHANTED_SULPHUR, amount: 60}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 40}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 50}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 60}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 70}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 80}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 90}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 32}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 100}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 64}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: SUPER_CLEAVER
     material: GOLDEN_SWORD
     rarity: RARE
@@ -3233,6 +3607,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/super_undead_bow
   - id: SWORD_OF_BAD_HEALTH
     material: WOODEN_SWORD
+    name: "Sword of Bad Health"
     rarity: UNCOMMON
     default_statistics:
       damage: 200
@@ -3248,6 +3623,33 @@ items:
             level: 22
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/sword_of_bad_health
+      - id: ABILITY
+        abilities:
+          - BAD_HEALTH
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 60}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 70}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 5}]
   - id: SWORD_OF_REVELATIONS
     material: WOODEN_SWORD
     name: "Sword Of Revelations"
@@ -3600,6 +4002,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/zombie/wands/wand_of_restoration
   - id: WAND_OF_STRENGTH
     material: STICK
+    name: "Wand of Strength"
     rarity: EPIC
     default_statistics:
       damage: 50
@@ -3614,6 +4017,56 @@ items:
             level: 22
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/wand_of_strength
+      - id: ABILITY
+        abilities:
+          - LIFE_BLOOD
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "OOA"
+              - "OBO"
+              - "SOO"
+            ingredients:
+              A:
+                type: SPELL_POWDER
+                amount: 20
+              B:
+                type: HALLOWED_SKULL
+                amount: 20
+              S:
+                type: STICK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: WAND_OF_STRENGTH
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 2}, {type: ITEM, item: SPELL_POWDER, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 4}, {type: ITEM, item: SPELL_POWDER, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 6}, {type: ITEM, item: SPELL_POWDER, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 8}, {type: ITEM, item: SPELL_POWDER, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 10}, {type: ITEM, item: SPELL_POWDER, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 12}, {type: ITEM, item: SPELL_POWDER, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 14}, {type: ITEM, item: SPELL_POWDER, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 16}, {type: ITEM, item: SPELL_POWDER, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 18}, {type: ITEM, item: SPELL_POWDER, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 20}, {type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
   - id: WITHER_BOW
     material: BOW
     name: "Wither Bow"

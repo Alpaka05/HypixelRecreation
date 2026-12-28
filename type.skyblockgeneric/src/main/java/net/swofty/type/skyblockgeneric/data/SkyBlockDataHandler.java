@@ -467,6 +467,9 @@ public class SkyBlockDataHandler extends DataHandler {
         FOREST_ESSENCE("forest_essence", false, false, false,
                 DatapointLong.class, new DatapointLong("forest_essence", 0L)),
 
+        CRIMSON_ESSENCE("crimson_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("crimson_essence", 0L)),
+
         FOREST_WHISPERS("forest_whispers", false, false, false,
                 DatapointLong.class, new DatapointLong("forest_whispers", 0L)),
 

@@ -45,6 +45,9 @@ import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CrimsonWeapons;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
@@ -188,12 +191,13 @@ public class PlayerStatistics {
                 return ItemStatistics.empty();
         }
 
-        return ItemStatistics.add(item.getAttributeHandler().getStatistics(),
+        return ItemStatistics.add(CrimsonWeapons.getStatistics(item, enemy), ItemStatistics.add(
+                item.getAttributeHandler().getStatistics(),
                 calculateExtraItemStatisticsToAdd(
                         item,
                         causer,
                         enemy
-                ));
+                )));
     }
 
     public ItemStatistics petStatistics(@Nullable LivingEntity entity) {
@@ -497,6 +501,7 @@ public class PlayerStatistics {
                 calculateExtraItemStatisticsToAdd(item, causer, enemy)
             ));
         }
+        total = ItemStatistics.add(total, CrimsonEquipment.getStatistics(player));
         return total;
     }
 
@@ -760,9 +765,11 @@ public class PlayerStatistics {
                 float absorption = player.getAdditionalHearts();
                 int hearts = Math.round(player.getHealth() + absorption);
                 int maxHearts = Math.round(maxHealth);
-                actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.HEALTH, absorption > 0.0f
+                Text armorStacks = ArmorSetEffectDispatcher.getActionBarDisplay(player);
+                actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.HEALTH, (absorption > 0.0f
                         ? Text.of("<6>{}/{}❤", hearts, maxHearts)
-                        : Text.of("<c>{}/{}❤", hearts, maxHearts));
+                        : Text.of("<c>{}/{}❤", hearts, maxHearts))
+                        .appendIf(!armorStacks.isEmpty(), "  {}", armorStacks));
                 actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.DEFENSE,
                         defense == 0 ? Text.empty()
                                 : Text.of("<a>{}❈ Defense", Math.round(defense)));
@@ -770,6 +777,8 @@ public class PlayerStatistics {
                         Text.of("<b>{}/{}✎ Mana", Math.round(player.getMana()), Math.round(maxMana)));
 
                 updateMovementSpeed(player, statistics);
+                player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE)
+                        .setBaseValue(statistics.getOverall(ItemStatistic.SWING_RANGE));
 
                 player.sendActionBar(actionBar.render());
             });

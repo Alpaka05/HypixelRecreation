@@ -13,6 +13,7 @@ import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
 import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
+import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.network.packet.server.play.EntityHeadLookPacket;
 import net.minestom.server.network.packet.server.play.EntityMetaDataPacket;
@@ -36,6 +37,8 @@ import net.swofty.type.skyblockgeneric.entity.mob.impl.MobPlayerSkin;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.RegionPopulator;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
+import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.components.ArmorComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.loottable.LootAffector;
@@ -64,6 +67,7 @@ public abstract class SkyBlockMob extends EntityCreature {
     private long lastAttack = System.currentTimeMillis();
     @Getter
     private boolean hasBeenDamaged = false;
+    private volatile long frozenUntil;
     private final Map<UUID, Double> damageContributions = new LinkedHashMap<>();
 
     private Text customName;
@@ -228,6 +232,9 @@ public abstract class SkyBlockMob extends EntityCreature {
         if (toReturn && damage.getAttacker() instanceof SkyBlockPlayer player) {
             double dealt = Math.max(0, healthBefore - getHealth());
             if (dealt > 0) damageContributions.merge(player.getUuid(), dealt, Double::sum);
+            if (damage.getType().equals(DamageType.MAGIC)) {
+                ArmorSetEffectDispatcher.onMobHit(player, this, damage.getAmount(), SetHitType.MAGIC);
+            }
         }
 
         setHasBeenDamaged(true);
@@ -430,6 +437,12 @@ public abstract class SkyBlockMob extends EntityCreature {
         });
     }
 
+    /** Stops the mob from moving and attacking. */
+    public void freeze(long durationMs) {
+        setVelocity(Vec.ZERO);
+        frozenUntil = System.currentTimeMillis() + durationMs;
+    }
+
     @Override
     public void tick(long time) {
         Instance instance = getInstance();
@@ -442,6 +455,8 @@ public abstract class SkyBlockMob extends EntityCreature {
         if (!instance.isChunkLoaded(position)) {
             instance.loadChunk(position).join();
         }
+
+        if (frozenUntil > System.currentTimeMillis()) return;
 
         // Entity collision handling
         if (hasCollision()) {

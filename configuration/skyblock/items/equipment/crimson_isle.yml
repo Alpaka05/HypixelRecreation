@@ -1,0 +1,1162 @@
+items:
+  - id: MAGMA_NECKLACE
+    material: PAPER
+    name: "Magma Necklace"
+    rarity: RARE
+    default_statistics:
+      health: 15
+    lore:
+      - "<6>Ability: Cube Fanatic"
+      - "<7>Gain <a>10% <7>more <c>Magma Cream <7>when"
+      - "<7>killing Magma Cubes."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 8180
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magma_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "AOA"
+              - "OBO"
+            ingredients:
+              A:
+                type: ENCHANTED_MAGMA_CREAM
+                amount: 3
+              B:
+                type: MAGMA_CHUNK
+                amount: 20
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MAGMA_NECKLACE
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: MAGMA_CHUNK, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: MAGMA_CHUNK, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: MAGMA_CHUNK, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: MAGMA_CHUNK, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: MAGMA_CHUNK, amount: 180}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: MAGMA_CHUNK, amount: 260}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: MAGMA_CHUNK, amount: 360}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ITEM, item: MAGMA_CHUNK, amount: 480}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ITEM, item: MAGMA_CHUNK, amount: 620}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: MAGMA_CHUNK, amount: 780}]
+  - id: GHAST_CLOAK
+    material: PAPER
+    name: "Ghast Cloak"
+    rarity: RARE
+    default_statistics:
+      health: 7
+      defense: 7
+    lore:
+      - "<6>Ability: Blazing Restoration"
+      - "<7>Restores <c>+5❤ Health <7>every second"
+      - "<7>while worn."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 8680
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/ghast_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "AOA"
+              - "AOA"
+            ingredients:
+              A:
+                type: ENCHANTED_GHAST_TEAR
+                amount: 32
+              B:
+                type: TENTACLE_MEAT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: GHAST_CLOAK
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: TENTACLE_MEAT, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: TENTACLE_MEAT, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: TENTACLE_MEAT, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: TENTACLE_MEAT, amount: 60}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: TENTACLE_MEAT, amount: 90}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: TENTACLE_MEAT, amount: 130}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: TENTACLE_MEAT, amount: 180}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ITEM, item: TENTACLE_MEAT, amount: 240}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ITEM, item: TENTACLE_MEAT, amount: 310}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: TENTACLE_MEAT, amount: 390}]
+  - id: BLAZE_BELT
+    material: PAPER
+    name: "Blaze Belt"
+    rarity: RARE
+    default_statistics:
+      defense: 7
+      strength: 7
+    lore:
+      - "<6>Ability: Blazing Palisade"
+      - "<7>Gain a <a>10% <7>chance to reflect"
+      - "<7>Fireballs."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 9265
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/blaze_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_BLAZE_POWDER
+                amount: 3
+              B:
+                type: BLAZE_ASHES
+                amount: 25
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BLAZE_BELT
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 5}, {type: ITEM, item: BEZOS, amount: 2}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 10}, {type: ITEM, item: BEZOS, amount: 4}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: BLAZE_ASHES, amount: 80}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 20}, {type: ITEM, item: BEZOS, amount: 6}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: BLAZE_ASHES, amount: 120}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 30}, {type: ITEM, item: BEZOS, amount: 8}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: BLAZE_ASHES, amount: 180}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 40}, {type: ITEM, item: BEZOS, amount: 10}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: BLAZE_ASHES, amount: 260}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 50}, {type: ITEM, item: BEZOS, amount: 12}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: BLAZE_ASHES, amount: 360}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 60}, {type: ITEM, item: BEZOS, amount: 15}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ITEM, item: BLAZE_ASHES, amount: 480}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 70}, {type: ITEM, item: BEZOS, amount: 20}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ITEM, item: BLAZE_ASHES, amount: 620}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 80}, {type: ITEM, item: BEZOS, amount: 25}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 780}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 90}, {type: ITEM, item: BEZOS, amount: 30}]
+  - id: GLOWSTONE_GAUNTLET
+    material: PAPER
+    name: "Glowstone Gauntlet"
+    rarity: RARE
+    default_statistics:
+      intelligence: 10
+      mining_fortune: 5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SELLABLE
+        value: 8160
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/glowstone_gauntlet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "BBB"
+              - "BBB"
+            ingredients:
+              A:
+                type: ENCHANTED_LEATHER
+                amount: 3
+              B:
+                type: ENCHANTED_GLOWSTONE_DUST
+                amount: 2
+            result:
+              type: GLOWSTONE_GAUNTLET
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 1}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 2}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 4}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 8}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 16}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 32}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 64}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 1}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 2}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 4}]
+  - id: VANQUISHED_MAGMA_NECKLACE
+    material: PAPER
+    name: "Vanquished Magma Necklace"
+    rarity: EPIC
+    default_statistics:
+      health: 20
+    lore:
+      - "<6>Ability: Cube Fanatic"
+      - "<7>Gain <a>20% <7>more <c>Magma Cream <7>when"
+      - "<7>killing Magma Cubes."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 243965
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/vanquished_magma_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "ABA"
+              - "OCO"
+            ingredients:
+              A:
+                type: ENCHANTED_MAGMA_CREAM
+                amount: 64
+              B:
+                type: MAGMA_NECKLACE
+                amount: 1
+              C:
+                type: CORRUPTED_NETHER_STAR
+                amount: 3
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: VANQUISHED_MAGMA_NECKLACE
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: MAGMA_CHUNK, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: MAGMA_CHUNK, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: MAGMA_CHUNK, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: MAGMA_CHUNK, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: MAGMA_CHUNK, amount: 180}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: MAGMA_CHUNK, amount: 260}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: MAGMA_CHUNK, amount: 360}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ITEM, item: MAGMA_CHUNK, amount: 480}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ITEM, item: MAGMA_CHUNK, amount: 620}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: MAGMA_CHUNK, amount: 780}]
+  - id: VANQUISHED_GHAST_CLOAK
+    material: PAPER
+    name: "Vanquished Ghast Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 10
+      defense: 10
+    lore:
+      - "<6>Ability: Blazing Restoration"
+      - "<7>Restores <c>+15❤ Health <7>every second"
+      - "<7>while worn."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 275340
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/vanquished_ghast_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "CCC"
+              - "ABA"
+              - "AOA"
+            ingredients:
+              A:
+                type: SILVER_FANG
+                amount: 64
+              B:
+                type: GHAST_CLOAK
+                amount: 1
+              C:
+                type: CORRUPTED_NETHER_STAR
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: VANQUISHED_GHAST_CLOAK
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: TENTACLE_MEAT, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: TENTACLE_MEAT, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: TENTACLE_MEAT, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: TENTACLE_MEAT, amount: 60}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: TENTACLE_MEAT, amount: 90}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: TENTACLE_MEAT, amount: 130}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: TENTACLE_MEAT, amount: 180}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ITEM, item: TENTACLE_MEAT, amount: 240}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ITEM, item: TENTACLE_MEAT, amount: 310}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: TENTACLE_MEAT, amount: 390}]
+  - id: VANQUISHED_BLAZE_BELT
+    material: PAPER
+    name: "Vanquished Blaze Belt"
+    rarity: EPIC
+    default_statistics:
+      defense: 20
+      strength: 5
+    lore:
+      - "<6>Ability: Blazing Palisade"
+      - "<7>Gain a <a>20% <7>chance to reflect"
+      - "<7>Fireballs."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 250000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/vanquished_blaze_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CCC"
+            ingredients:
+              A:
+                type: ENCHANTED_BLAZE_ROD
+                amount: 1
+              B:
+                type: BLAZE_BELT
+                amount: 1
+              C:
+                type: CORRUPTED_NETHER_STAR
+                amount: 1
+            result:
+              type: VANQUISHED_BLAZE_BELT
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 5}, {type: ITEM, item: BEZOS, amount: 2}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 10}, {type: ITEM, item: BEZOS, amount: 4}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: BLAZE_ASHES, amount: 80}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 20}, {type: ITEM, item: BEZOS, amount: 6}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: BLAZE_ASHES, amount: 120}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 30}, {type: ITEM, item: BEZOS, amount: 8}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: BLAZE_ASHES, amount: 180}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 40}, {type: ITEM, item: BEZOS, amount: 10}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: BLAZE_ASHES, amount: 260}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 50}, {type: ITEM, item: BEZOS, amount: 12}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: BLAZE_ASHES, amount: 360}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 60}, {type: ITEM, item: BEZOS, amount: 15}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ITEM, item: BLAZE_ASHES, amount: 480}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 70}, {type: ITEM, item: BEZOS, amount: 20}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ITEM, item: BLAZE_ASHES, amount: 620}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 80}, {type: ITEM, item: BEZOS, amount: 25}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 780}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 90}, {type: ITEM, item: BEZOS, amount: 30}]
+  - id: VANQUISHED_GLOWSTONE_GAUNTLET
+    material: PAPER
+    name: "Vanquished Glowstone Gauntlet"
+    rarity: EPIC
+    default_statistics:
+      intelligence: 15
+      mining_fortune: 7
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SELLABLE
+        value: 118720
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/vanquished_glowstone_gauntlet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "CCC"
+              - "ABA"
+              - "AOA"
+            ingredients:
+              A:
+                type: ENCHANTED_GLOWSTONE
+                amount: 1
+              B:
+                type: GLOWSTONE_GAUNTLET
+                amount: 1
+              C:
+                type: CORRUPTED_NETHER_STAR
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: VANQUISHED_GLOWSTONE_GAUNTLET
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 1}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 2}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 4}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 8}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 16}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 32}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70}, {type: ITEM, item: ENCHANTED_GLOWSTONE_DUST, amount: 64}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 80}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 1}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 90}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 2}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 4}]
+  - id: SCOURGE_CLOAK
+    material: PAPER
+    name: "Scourge Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 25
+      critical_damage: 20
+    lore:
+      - "<7>Fire damage taken is increased by"
+      - "<c>10,000%<7>. Increases your next hit by"
+      - "<c>20% <7>of the last fire damage you took."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 57000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/scourge_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: MUTATED_BLAZE_ASHES
+                amount: 5
+              B:
+                type: COMPACT_OOZE
+                amount: 5
+              C:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 5
+            result:
+              type: SCOURGE_CLOAK
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 20}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 40}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 60}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 80}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 120}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 150}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 180}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 14}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 220}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 300}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 18}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: WITHER_SOUL, amount: 400}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+  - id: LAVA_SHELL_NECKLACE
+    material: PAPER
+    name: "Lava Shell Necklace"
+    rarity: EPIC
+    default_statistics:
+      health: 100
+      intelligence: 50
+      defense: 30
+    lore:
+      - "<7>Sets your <c>❣ Health Regen <7>and"
+      - "<a>☄ Mending <7>to <c>0<7>, and you can no longer"
+      - "<7>receive healing!"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 12500
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/lava_shell_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: LAVA_SHELL
+                amount: 1
+              B:
+                type: GAZING_PEARL
+                amount: 5
+            result:
+              type: LAVA_SHELL_NECKLACE
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 3}, {type: ITEM, item: LAVA_SHELL, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 2
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 6}, {type: ITEM, item: LAVA_SHELL, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 3
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 9}, {type: ITEM, item: LAVA_SHELL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 120}]
+          - level: 4
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 12}, {type: ITEM, item: LAVA_SHELL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 5
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 15}, {type: ITEM, item: LAVA_SHELL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 6
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 18}, {type: ITEM, item: LAVA_SHELL, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 21}, {type: ITEM, item: LAVA_SHELL, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 8
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 24}, {type: ITEM, item: LAVA_SHELL, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 9
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 27}, {type: ITEM, item: LAVA_SHELL, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 10
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 30}, {type: ITEM, item: LAVA_SHELL, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+  - id: SCOVILLE_BELT
+    material: PAPER
+    name: "Scoville Belt"
+    rarity: RARE
+    default_statistics:
+      defense: 30
+      strength: 15
+    lore:
+      - "<7>Gain <a>+50❈ Defense <7>per ignited"
+      - "<7>enemy within a <a>10 <7>block radius up to"
+      - "<7>a maximum of <a>+1,000❈ Defense<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 55000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/scoville_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "ABA"
+            ingredients:
+              A:
+                type: COMPACT_OOZE
+                amount: 5
+              B:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 5
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SCOVILLE_BELT
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 20}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 40}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 60}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 80}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 120}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 150}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 180}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 14}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 220}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 300}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 18}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 400}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+  - id: FLAMING_FIST
+    material: PAPER
+    name: "Flaming Fist"
+    rarity: EPIC
+    default_statistics:
+      strength: 10
+      health: 30
+      defense: 20
+      critical_damage: 10
+      ferocity: 1
+    lore:
+      - "<7>When equipped, melee attacks fire"
+      - "<7>three <6>flaming fists <7>dealing <c>10,000"
+      - "<7>fire damage over time."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SELLABLE
+        value: 12750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/flaming_fist
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: BEZOS, amount: 5}, {type: ITEM, item: LEATHER_CLOTH, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: BEZOS, amount: 10}, {type: ITEM, item: LEATHER_CLOTH, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: BEZOS, amount: 15}, {type: ITEM, item: LEATHER_CLOTH, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: BEZOS, amount: 20}, {type: ITEM, item: LEATHER_CLOTH, amount: 16}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: BEZOS, amount: 30}, {type: ITEM, item: LEATHER_CLOTH, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: BEZOS, amount: 40}, {type: ITEM, item: LEATHER_CLOTH, amount: 24}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: BEZOS, amount: 50}, {type: ITEM, item: LEATHER_CLOTH, amount: 28}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: BEZOS, amount: 60}, {type: ITEM, item: LEATHER_CLOTH, amount: 32}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: BEZOS, amount: 70}, {type: ITEM, item: LEATHER_CLOTH, amount: 36}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: BEZOS, amount: 80}, {type: ITEM, item: LEATHER_CLOTH, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: LEATHER_CLOTH, amount: 3}]
+  - id: DELIRIUM_NECKLACE
+    material: PAPER
+    name: "Delirium Necklace"
+    rarity: EPIC
+    default_statistics:
+      health: 1
+      defense: 1
+      strength: 1
+      intelligence: 1
+      critical_damage: 1
+      speed: 1
+      ferocity: 1
+      sea_creature_chance: 1
+    lore:
+      - "<7>Increase the fire damage you"
+      - "<7>receive by <c>8% <7>per <c>+1❁ Strength<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 52000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/delirium_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "AOA"
+              - "OBO"
+            ingredients:
+              A:
+                type: GAZING_PEARL
+                amount: 5
+              B:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 5
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: DELIRIUM_NECKLACE
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 5}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 10}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 15}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 20}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 25}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 30}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 40}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 14}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 50}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 60}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 18}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 80}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+  - id: IMPLOSION_BELT
+    material: PAPER
+    name: "Implosion Belt"
+    rarity: EPIC
+    default_statistics:
+      defense: 70
+    lore:
+      - "<6>Ability: Consolidated"
+      - "<7>Increases all explosion damage dealt"
+      - "<7>by <a>25%<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 512640
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/implosion_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "BOB"
+              - "ABA"
+            ingredients:
+              A:
+                type: MATCH_STICKS
+                amount: 32
+              B:
+                type: ENCHANTED_SULPHUR_CUBE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: IMPLOSION_BELT
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 10}, {type: ITEM, item: ENCHANTED_SULPHUR, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 20}, {type: ITEM, item: ENCHANTED_SULPHUR, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 40}, {type: ITEM, item: ENCHANTED_SULPHUR, amount: 60}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 80}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 160}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 320}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 640}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 1280}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 2560}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 32}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: KADA_LEAD, amount: 5120}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 64}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
+  - id: GAUNTLET_OF_CONTAGION
+    material: PAPER
+    name: "Gauntlet of Contagion"
+    rarity: EPIC
+    default_statistics:
+      health: 20
+      defense: 10
+      strength: 15
+    lore:
+      - "<6>Ability: Contaminate"
+      - "<7>Killing an enemy causes an explosion"
+      - "<7>dealing <a>10% <7>of their total <c>❤ Health"
+      - "<7>as damage to all enemies within <a>2"
+      - "<7>blocks. Enemies in the blast radius"
+      - "<7>will also be <6>contaminated <7>causing"
+      - "<7>them to explode on death."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SELLABLE
+        value: 201000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/gauntlet_of_contagion
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "BBB"
+              - "BBB"
+            ingredients:
+              A:
+                type: ENCHANTED_MYCELIUM_CUBE
+                amount: 1
+              B:
+                type: LEATHER_CLOTH
+                amount: 6
+            result:
+              type: GAUNTLET_OF_CONTAGION
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: BEZOS, amount: 5}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 2
+            requirements: [{type: ITEM, item: BEZOS, amount: 10}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 3
+            requirements: [{type: ITEM, item: BEZOS, amount: 15}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 80}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 4
+            requirements: [{type: ITEM, item: BEZOS, amount: 20}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 5
+            requirements: [{type: ITEM, item: BEZOS, amount: 30}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 6
+            requirements: [{type: ITEM, item: BEZOS, amount: 40}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 7
+            requirements: [{type: ITEM, item: BEZOS, amount: 50}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+          - level: 8
+            requirements: [{type: ITEM, item: BEZOS, amount: 60}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 16}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 8000}]
+          - level: 9
+            requirements: [{type: ITEM, item: BEZOS, amount: 70}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 32}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 10
+            requirements: [{type: ITEM, item: BEZOS, amount: 80}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 64}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
+  - id: MOLTEN_NECKLACE
+    material: PAPER
+    name: "Molten Necklace"
+    rarity: EPIC
+    default_statistics:
+      health: 30
+      defense: 20
+      strength: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 93750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/molten_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 15000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
+  - id: MOLTEN_CLOAK
+    material: PAPER
+    name: "Molten Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 30
+      defense: 20
+      strength: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 93750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/molten_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 15000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
+  - id: MOLTEN_BELT
+    material: PAPER
+    name: "Molten Belt"
+    rarity: EPIC
+    default_statistics:
+      health: 30
+      defense: 20
+      strength: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 93750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/molten_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 15000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
+  - id: MOLTEN_BRACELET
+    material: PAPER
+    name: "Molten Bracelet"
+    rarity: EPIC
+    default_statistics:
+      health: 30
+      defense: 20
+      strength: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BRACELET
+      - id: SELLABLE
+        value: 93750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/molten_bracelet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 10000}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 15000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 20000}]
+          - level: 6
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 30000}]
+          - level: 7
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 40000}]
+          - level: 8
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 50000}, {type: ITEM, item: HEAVY_PEARL, amount: 6}]
+          - level: 9
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 60000}, {type: ITEM, item: HEAVY_PEARL, amount: 8}]
+          - level: 10
+            requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
