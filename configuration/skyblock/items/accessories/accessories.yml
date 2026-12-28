@@ -447,23 +447,6 @@ items:
       - id: SKULL_HEAD
         texture: 9b688545e326e4f1fd1c405873d9c5b8bbe69dd26889ce3dea10b4d9e3d7b4db
 
-  - id: CROOKED_ARTIFACT
-    material: PLAYER_HEAD
-    name: "Crooked Artifact"
-    rarity: RARE
-    lore:
-      - "<7>Get 2% off on most shops."
-    components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: "Crooked Artifact"
-      - id: ACCESSORY
-      - id: CONSTANT_STATISTICS
-      - id: SKULL_HEAD
-        texture: 5b7ff88d154d04a8a26995c99f64e53b574c7b82ec21a12a9e448bca1e70f461
-      - id: DEFAULT_SOULBOUND
-        coop_allowed: false
-      - id: NOT_FINISHED_YET
-
   - id: DEVOUR_RING
     material: PLAYER_HEAD
     name: "Devour Ring"
