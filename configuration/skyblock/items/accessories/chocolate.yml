@@ -21,7 +21,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 888188d62908af6e114f73a109e15ac7f1faded39abd6a2054034ec5cc70c727
-      - id: NOT_FINISHED_YET
 
   - id: SMOOTH_CHOCOLATE_BAR
     material: PLAYER_HEAD
@@ -45,7 +44,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: a9372efd2ca1a6c6dfc066f1ec83f9456575c3850a0e7d01109c4f1af300ba8
-      - id: NOT_FINISHED_YET
 
   - id: RICH_CHOCOLATE_CHUNK
     material: PLAYER_HEAD
@@ -69,7 +67,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 6f942717364c0fecf7ad11bac8cd98dd7ad4dbd72e3d3ce2b57eb48713824ff
-      - id: NOT_FINISHED_YET
 
   - id: GANACHE_CHOCOLATE_SLAB
     material: PLAYER_HEAD
@@ -93,7 +90,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: f89512331edfdc27cb7d4e80f3e0db460d05caf66c7c1c42e0e712130a9b690
-      - id: NOT_FINISHED_YET
 
   - id: PRESTIGE_CHOCOLATE_REALM
     material: PLAYER_HEAD
@@ -117,4 +113,3 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: af19ceeabf2ecb020610b8aabc9299264fa670048c010c9699ce687fc9bf351e
-      - id: NOT_FINISHED_YET

@@ -118,7 +118,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b2128f48d997186563fbc5b47a88c0d0aac92fa2c285cd1fae420c34fa8f2010
-      - id: NOT_FINISHED_YET
 
   - id: SUMSUNG_G3_ABICASE
     material: PLAYER_HEAD
@@ -139,7 +138,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 70ce32b90e16419319daf35e6ad01bb715d898548b9ef66dd799a00107e87376
-      - id: NOT_FINISHED_YET
 
   - id: SUMSUNG_GG_ABICASE
     material: PLAYER_HEAD
@@ -160,4 +158,3 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 36a10ee2155fc0134d9392000a9eb9ebcba8526eff3893e54434e825e558fb55
-      - id: NOT_FINISHED_YET

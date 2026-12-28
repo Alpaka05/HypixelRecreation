@@ -1,5 +1,6 @@
 package net.swofty.type.garden.events.custom;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -92,7 +93,8 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
         if (eligible.isEmpty()) {
             return;
         }
-        if (ThreadLocalRandom.current().nextDouble() > GardenServices.pests().getBaseSpawnChance()) {
+        if (ThreadLocalRandom.current().nextDouble() > GardenServices.pests().getBaseSpawnChance()
+            * SeasonalAccessories.pestChanceMultiplier(player.getStatistics().getActiveAccessories())) {
             return;
         }
 

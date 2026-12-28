@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.minestom.server.MinecraftServer;
@@ -37,10 +39,24 @@ public final class AccessoryPassives {
                 SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                     int coins = coinsPerMinute(player.getStatistics().getActiveAccessories());
                     if (coins > 0) player.addCoins(coins);
+                    CoinTalismans.spawn(player);
                 }), TaskSchedule.minutes(1), TaskSchedule.minutes(1));
+        MinecraftServer.getSchedulerManager().scheduleTask(() -> ScheduleUtility.forEachIsolated("growing accessories",
+                SkyBlockGenericLoader.getLoadedPlayers(), AccessoryGrowth::updateRarities),
+                TaskSchedule.seconds(10), TaskSchedule.seconds(10));
+        MinecraftServer.getSchedulerManager().scheduleTask(() -> ScheduleUtility.forEachIsolated("farmer orb",
+                SkyBlockGenericLoader.getLoadedPlayers(), player -> {
+                    if (player.getStatistics().getActiveAccessories().contains(ItemType.FARMER_ORB)) {
+                        SkyBlockRegenConfiguration.regrowCropNear(player);
+                    }
+                }), TaskSchedule.seconds(3), TaskSchedule.seconds(3));
     }
 
-    public static ItemStatistics statistics(SkyBlockPlayer player, @Nullable ItemType type) {
+    public static ItemStatistics statistics(SkyBlockPlayer player, SkyBlockItem item) {
+        return ItemStatistics.add(statistics(player, item.getAttributeHandler().getPotentialType()), AccessoryGrowth.statistics(item));
+    }
+
+    static ItemStatistics statistics(SkyBlockPlayer player, @Nullable ItemType type) {
         return switch (type) {
             case HASTE_TALISMAN -> PotionEffectType.HASTE.getStatistics(1);
             case HASTE_RING -> PotionEffectType.HASTE.getStatistics(2);

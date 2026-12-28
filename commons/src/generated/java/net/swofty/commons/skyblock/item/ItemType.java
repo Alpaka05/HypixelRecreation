@@ -6496,6 +6496,8 @@ public enum ItemType {
 
   STINGY_SINKER,
 
+  STOCK_OF_STONKS,
+
   STONE,
 
   STONE_AXE,

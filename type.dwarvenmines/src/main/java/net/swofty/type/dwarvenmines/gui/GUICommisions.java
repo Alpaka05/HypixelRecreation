@@ -1,5 +1,6 @@
 package net.swofty.type.dwarvenmines.gui;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
@@ -74,7 +75,7 @@ public class GUICommisions extends HypixelInventoryGUI {
 						CommissionReward reward = CommissionReward.calculate(hotmTier, isHotmMaxed, isDailyBonus);
 
 						if (reward.hotmXp() > 0) {
-							HotmService.addExperience(player, reward.hotmXp());
+							HotmService.addExperience(player, reward.hotmXp() + AccessoryEffects.commissionExperience(player));
 						}
 
 						if (reward.mithrilPowder() > 0) {

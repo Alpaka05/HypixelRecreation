@@ -268,8 +268,9 @@ public class DatapointChocolateFactory extends SkyBlockDatapoint<DatapointChocol
             return BASE_MULTIPLIER + (coachJackrabbitLevel * COACH_MULTIPLIER_PER_LEVEL);
         }
 
-        public double getChocolatePerSecond() {
-            double baseProduction = 0;
+        /** @param accessoryProduction chocolate per second from the owner's accessories */
+        public double getChocolatePerSecond(double accessoryProduction) {
+            double baseProduction = accessoryProduction;
 
             // Sum production from all employees
             for (EmployeeData employee : employees.values()) {
@@ -284,13 +285,13 @@ public class DatapointChocolateFactory extends SkyBlockDatapoint<DatapointChocol
             return baseProduction;
         }
 
-        public void updateChocolateFromProduction() {
+        public void updateChocolateFromProduction(double accessoryProduction) {
             long now = System.currentTimeMillis();
             double secondsPassed = (now - lastUpdated) / MILLIS_PER_SECOND;
 
             if (secondsPassed > 0) {
                 // Accumulate fractional production
-                partialChocolate += getChocolatePerSecond() * secondsPassed;
+                partialChocolate += getChocolatePerSecond(accessoryProduction) * secondsPassed;
 
                 // Only add whole chocolate
                 long wholeChocolate = (long) partialChocolate;

@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.elections;
 
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import com.google.gson.Gson;
 import lombok.Getter;
 import net.minestom.server.MinecraftServer;
@@ -139,7 +142,8 @@ public class ElectionManager {
         playerVoteCache.clear();
     }
 
-    public static CompletableFuture<Void> castVote(UUID accountId, String candidateName) {
+    public static CompletableFuture<Void> castVote(SkyBlockPlayer player, String candidateName) {
+        UUID accountId = player.getUuid();
         if (!electionData.isElectionOpen()) return CompletableFuture.completedFuture(null);
 
         boolean validCandidate = electionData.getCandidates().stream()
@@ -148,7 +152,8 @@ public class ElectionManager {
 
         return SERVICE.<CastVoteProtocol.CastVoteMessage,
             CastVoteProtocol.CastVoteResponse>handleRequest(
-            new CastVoteProtocol.CastVoteMessage(accountId, candidateName)
+            new CastVoteProtocol.CastVoteMessage(accountId, candidateName,
+                AccessoryEffects.votes(player, CommunityShop.getRank(player).getElectionVotes()))
         ).thenAccept(response -> {
             if (response.success()) {
                 playerVoteCache.put(accountId, candidateName);

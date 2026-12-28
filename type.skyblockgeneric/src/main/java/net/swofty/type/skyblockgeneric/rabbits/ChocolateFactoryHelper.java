@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.rabbits;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
@@ -35,7 +36,7 @@ public class ChocolateFactoryHelper {
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#,##0.0");
 
     public static void updateProduction(SkyBlockPlayer player) {
-        mutateData(player, DatapointChocolateFactory.ChocolateFactoryData::updateChocolateFromProduction);
+        mutateData(player, data -> data.updateChocolateFromProduction(AccessoryEffects.chocolatePerSecond(player)));
     }
 
     public static DatapointChocolateFactory.ChocolateFactoryData getData(SkyBlockPlayer player) {

@@ -52,7 +52,8 @@ public class CastVoteEndpoint implements RedisMessageHandler
             ElectionDatabase.castVote(
                     messageObject.accountId().toString(),
                     messageObject.candidateName(),
-                    electionYear
+                    electionYear,
+                    messageObject.votes()
             );
 
             Map<String, Long> tallies = ElectionDatabase.getTallies(electionYear);

@@ -90,7 +90,7 @@ public record ElectionDatabase(String key) implements MongoDB {
         );
     }
 
-    public static void castVote(String playerId, String candidateName, int electionYear) {
+    public static void castVote(String playerId, String candidateName, int electionYear, int votes) {
         String talliesDocId = "tallies_" + electionYear;
 
         Document existingVote = votesCollection.find(
@@ -99,30 +99,29 @@ public record ElectionDatabase(String key) implements MongoDB {
 
         if (existingVote != null) {
             String oldCandidate = existingVote.getString("candidate");
-            if (oldCandidate != null && !oldCandidate.equals(candidateName)) {
+            if (oldCandidate != null) {
                 talliesCollection.updateOne(
                         Filters.eq("_id", talliesDocId),
-                        Updates.inc(oldCandidate, -1L)
+                        Updates.inc(oldCandidate, -(long) existingVote.getInteger("votes", 1))
                 );
             }
         }
 
         Document voteDoc = new Document("_id", playerId)
                 .append("candidate", candidateName)
-                .append("electionYear", electionYear);
+                .append("electionYear", electionYear)
+                .append("votes", votes);
         votesCollection.replaceOne(
                 Filters.eq("_id", playerId),
                 voteDoc,
                 new ReplaceOptions().upsert(true)
         );
 
-        if (existingVote == null || !candidateName.equals(existingVote.getString("candidate"))) {
-            talliesCollection.updateOne(
-                    Filters.eq("_id", talliesDocId),
-                    Updates.inc(candidateName, 1L),
-                    new com.mongodb.client.model.UpdateOptions().upsert(true)
-            );
-        }
+        talliesCollection.updateOne(
+                Filters.eq("_id", talliesDocId),
+                Updates.inc(candidateName, (long) votes),
+                new com.mongodb.client.model.UpdateOptions().upsert(true)
+        );
     }
 
     public static String getPlayerVote(String playerId, int electionYear) {

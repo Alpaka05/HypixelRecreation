@@ -9,18 +9,17 @@ items:
       - ""
       - "<7>Grants <c>+1 Strength <7>per digit on"
       - "<7>the counter. <8>(Max: +7)"
-      - ""
-      - "<7>Counter: <c>None yet!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Blood God Crest"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_COUNTER
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 5b8b51eaefe0e3a10ad7fa1627801d2ce4412b4e432685906192f83283708233
       - id: SELLABLE
         value: 500000
-      - id: NOT_FINISHED_YET
 
   - id: BLOOD_GOD_SIGIL
     material: PLAYER_HEAD
@@ -32,12 +31,12 @@ items:
       - ""
       - "<7>Grants <c>+2 Strength <7>per digit on"
       - "<7>the counter. <8>(Max: +14)"
-      - ""
-      - "<7>Counter: <c>None yet!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Blood God Sigil"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_COUNTER
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: fb3f340828cdcaf4502e79d0f4fc6da438be966ac2fd6bc7b972bb71be5b93b1
@@ -63,4 +62,3 @@ items:
             result:
               type: BLOOD_GOD_SIGIL
               amount: 1
-      - id: NOT_FINISHED_YET

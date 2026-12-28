@@ -196,7 +196,7 @@ public class ItemLore {
 
 		if (AccessoryPower.isAccessory(item)) {
 			int multiplier = AccessoryRegistry.powerMultiplier(handler.getPotentialType());
-			section.line(Text.of("<7>Accessory Power: <6>+{}{}", AccessoryPower.of(item),
+			if (multiplier > 0) section.line(Text.of("<7>Accessory Power: <6>+{}{}", AccessoryPower.of(item),
 					multiplier > 1 ? " (" + multiplier + "x)" : ""));
 		}
 

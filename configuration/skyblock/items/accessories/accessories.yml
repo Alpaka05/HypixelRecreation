@@ -83,7 +83,6 @@ items:
             result:
               type: FIRE_TALISMAN
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: LAVA_TALISMAN
     material: PLAYER_HEAD
@@ -120,7 +119,6 @@ items:
             result:
               type: LAVA_TALISMAN
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MINE_AFFINITY_TALISMAN
     material: PLAYER_HEAD
@@ -177,7 +175,6 @@ items:
         texture: 318476e3cf0d5fc8ab1761065cf0e372b11004ed4c97156396e17c869b4aa389
       - id: SELLABLE
         value: 1000000
-      - id: NOT_FINISHED_YET
 
   - id: VILLAGE_AFFINITY_TALISMAN
     material: PLAYER_HEAD
@@ -291,7 +288,6 @@ items:
         texture: d3cf5cd92c1ba0a7d7bb1f872ccdb951ca897d340040457a324271606c5bbc56
       - id: SELLABLE
         value: 100000
-      - id: NOT_FINISHED_YET
 
   - id: AUTOSTEP_TALISMAN
     material: PAPER
@@ -301,17 +297,17 @@ items:
       - "<7>Allows you to automatically walk up"
       - "<7>the side of a single full block."
       - "<8>Disabled while sneaking!"
-      - ""
-      - "<7>Enabled: <a>On"
-      - "<e>Right-click to toggle!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Autostep Talisman"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/autostep_talisman
-      - id: NOT_FINISHED_YET
 
   - id: BEASTSLAYERS_CODEX
     material: PAPER
@@ -335,7 +331,6 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/beastslayers_codex_1
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET
 
   - id: BLAZE_TALISMAN
     material: PLAYER_HEAD
@@ -388,7 +383,6 @@ items:
         display_name: "Book of Progression"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: NOT_FINISHED_YET
 
   - id: BUCKET_OF_DYE
     material: PLAYER_HEAD
@@ -594,7 +588,6 @@ items:
             result:
               type: FARMER_ORB
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: FOUR_LEAF_CLOVER
     material: PAPER
@@ -616,7 +609,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/four_leaf_clover
-      - id: NOT_FINISHED_YET
 
   - id: GRAVITY_TALISMAN
     material: PLAYER_HEAD
@@ -626,13 +618,14 @@ items:
       - "<7>When enabled, substantially"
       - "<7>increases the effects of gravity on"
       - "<7>you."
-      - ""
-      - "<7>Enabled: <c>Off"
-      - "<e>Right-click to toggle!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Gravity Talisman"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 616f4ac8a0698ab07bb0a5ef69dc08daedd8f5972e7a1237c8c56361e3f204ca
@@ -654,7 +647,6 @@ items:
             result:
               type: GRAVITY_TALISMAN
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: HEGEMONY_ARTIFACT
     material: PLAYER_HEAD
@@ -708,7 +700,6 @@ items:
         texture: adece28fa6dec14386791d6fc1ec1f5cad87ad198a6ac754967f961d123288fc
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET
 
   - id: JUNGLE_AMULET
     material: PLAYER_HEAD
@@ -741,7 +732,6 @@ items:
         value: 2000
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET
 
   - id: MAGIC_8_BALL
     material: PLAYER_HEAD
@@ -751,33 +741,15 @@ items:
       - "<7>Every <a>SkyBlock Season<7>, the <5>Magic 8"
       - "<5>Ball <7>will grant one of the following"
       - "<7>bonuses:"
-      - ""
-      - "<a>✦ It is certain."
-      - "<7>    <6>+25 Farming Fortune"
-      - "<7>    <3>+1☯ Farming Wisdom"
-      - "<7>✧ Reply hazy, try again."
-      - "<7>    <6>+25 Foraging Fortune"
-      - "<7>    <3>+1☯ Foraging Wisdom"
-      - "<7>✧ Don't count on it."
-      - "<7>    <6>+25 Mining Fortune"
-      - "<7>    <3>+1☯ Mining Wisdom"
-      - "<7>✧ As I see it, yes."
-      - "<7>    <b>+25 Fishing Speed"
-      - "<7>    <3>+1☯ Fishing Wisdom"
-      - "<7>✧ My sources say no."
-      - "<7>    <c>+25 Strength"
-      - "<7>    <3>+1☯ Combat Wisdom"
-    default_statistics:
-      farming_fortune: 50
-      farming_wisdom: 1
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Magic 8 Ball"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: MAGIC_8_BALL
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: df2412d63dd2e0e232230abd04a8f726e51c93a72686c7dae1722c4677f9f548
-      - id: NOT_FINISHED_YET
 
   - id: MAGNETIC_TALISMAN
     material: PLAYER_HEAD
@@ -834,7 +806,6 @@ items:
       - id: ENCHANTED
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET
 
   - id: ARTIFACT_OF_CONTROL
     material: PLAYER_HEAD
@@ -849,7 +820,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 31f748a43f3b3ada04f44d5d290a8b9bf583d93e1c83ab93c60c4dec1fde1c5c
-      - id: NOT_FINISHED_YET
 
   - id: VOTER_BADGE_ELITE
     material: PLAYER_HEAD
@@ -868,4 +838,3 @@ items:
         value: 3000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: NOT_FINISHED_YET

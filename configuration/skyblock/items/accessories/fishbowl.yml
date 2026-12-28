@@ -37,7 +37,6 @@ items:
             result:
               type: SMALL_FISH_BOWL
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MEDIUM_FISH_BOWL
     material: PLAYER_HEAD
@@ -77,7 +76,6 @@ items:
             result:
               type: MEDIUM_FISH_BOWL
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: LARGE_FISH_BOWL
     material: PLAYER_HEAD
@@ -117,4 +115,3 @@ items:
             result:
               type: LARGE_FISH_BOWL
               amount: 1
-      - id: NOT_FINISHED_YET

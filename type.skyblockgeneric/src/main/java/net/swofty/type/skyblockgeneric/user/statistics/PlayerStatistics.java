@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryMovement;
 import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import net.swofty.type.skyblockgeneric.item.handlers.interactable.ReaperPepper;
 import java.util.function.Predicate;
@@ -512,7 +514,7 @@ public class PlayerStatistics {
                 sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
         }
         addModifier(modifiers, parent + " Effect",
-            AccessoryPassives.statistics(player, item.getAttributeHandler().getPotentialType()),
+            AccessoryPassives.statistics(player, item),
             sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
     }
 
@@ -632,7 +634,8 @@ public class PlayerStatistics {
         ItemStatistics statistics = ItemStatistics.add(item.getAttributeHandler().getStatistics(),
                 calculateExtraItemStatisticsToAdd(item, causer, enemy));
         return DungeonStatistics.isInDungeon()
-                ? DungeonStatistics.boost(item, statistics, player.getDungeonData().catacombsLevel()) : statistics;
+                ? DungeonStatistics.boost(item, statistics, player.getDungeonData().catacombsLevel(),
+                        AccessoryGrowth.dungeonBasePercent(player)) : statistics;
     }
 
     private ItemStatistics calculateExtraItemStatisticsToAdd(SkyBlockItem item, SkyBlockPlayer causer, LivingEntity enemy) {
@@ -648,7 +651,7 @@ public class PlayerStatistics {
         }
 
         return ItemStatistics.add(statistics,
-                AccessoryPassives.statistics(player, item.getAttributeHandler().getPotentialType()));
+                AccessoryPassives.statistics(player, item));
     }
 
     private ItemStatistics getReforgeStatistics(SkyBlockItem item, ItemStatistics statistics) {
@@ -775,6 +778,18 @@ public class PlayerStatistics {
         }
 
         return enemyDefense > 0 ? 100 / (100 + enemyDefense) : 1;
+    }
+
+    /** One tick of the natural regeneration. */
+    public void regenerate() {
+        ItemStatistics statistics = allStatistics();
+        float maxHealth = player.getMaxHealth(statistics);
+        if (player.getHealth() >= maxHealth) return;
+        RegenerationValueUpdateEvent event = new RegenerationValueUpdateEvent(player, (float) naturalRegeneration(maxHealth,
+                statistics.getOverall(ItemStatistic.HEALTH_REGENERATION), getHealthRegenerationPercentBonus()));
+        SkyBlockValueEvent.callValueUpdateEvent(event);
+        player.setHealth(Math.min(maxHealth, player.getHealth()
+                + (float) event.getValue() * (float) ActiveEffectService.healingMultiplier(player)));
     }
 
     static double naturalRegeneration(double maxHealth, double healthRegeneration, double bonus) {
@@ -930,6 +945,7 @@ public class PlayerStatistics {
 
                 updateMovementSpeed(player, statistics);
                 ArmorEnchantments.updateWaterAttributes(player);
+                AccessoryMovement.update(player);
                 player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE)
                         .setBaseValue(statistics.getOverall(ItemStatistic.SWING_RANGE));
 
@@ -977,17 +993,7 @@ public class PlayerStatistics {
                 if (player.getHealth() > maxHealth)
                     player.setHealth(maxHealth);
 
-                if (player.getHealth() < maxHealth) {
-                    float healthToIncreaseBy = (float) naturalRegeneration(maxHealth,
-                            statistics.getOverall(ItemStatistic.HEALTH_REGENERATION),
-                            player.getStatistics().getHealthRegenerationPercentBonus());
-
-                    RegenerationValueUpdateEvent event = new RegenerationValueUpdateEvent(player, healthToIncreaseBy);
-                    SkyBlockValueEvent.callValueUpdateEvent(event);
-                    healthToIncreaseBy = (float) event.getValue() * (float) ActiveEffectService.healingMultiplier(player);
-
-                    player.setHealth(Math.min(maxHealth, player.getHealth() + healthToIncreaseBy));
-                }
+                player.getStatistics().regenerate();
             });
             return TaskSchedule.seconds(1);
         }, ExecutionType.TICK_END);
