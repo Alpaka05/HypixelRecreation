@@ -2,10 +2,8 @@ package net.swofty.type.skyblockgeneric.gui.inventories;
 
 import lombok.SneakyThrows;
 import net.minestom.server.component.DataComponents;
-import net.minestom.server.coordinate.Pos;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
-import net.minestom.server.instance.Instance;
 import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
@@ -18,10 +16,10 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.EnchantableComponent;
@@ -32,6 +30,7 @@ import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.TreeSet;
 
 public class GUIEnchantmentTable extends HypixelInventoryGUI {
     private static final int[] PAGINATED_SLOTS_LIST_ENCHANTS = new int[]{
@@ -44,26 +43,19 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
             30, 31, 32, 33, 34,
     };
 
-    private final int bookshelfPower;
+    private static final int PREVIOUS_PAGE_SLOT = 17;
+    private static final int NEXT_PAGE_SLOT = 35;
 
-    public GUIEnchantmentTable(Instance instance, Pos enchantmentTable) {
+    private int page = 0;
+
+    public GUIEnchantmentTable() {
         super(Text.key("gui_enchantment.title"), InventoryType.CHEST_6_ROW);
-
-        this.bookshelfPower = getBookshelfPower(instance, enchantmentTable);
     }
 
     @Override
     public void onOpen(InventoryGUIOpenEvent e) {
         fill(Material.BLACK_STAINED_GLASS_PANE, "");
         set(GUIClickableItem.getCloseItem(49));
-
-        set(new GUIItem(48) {
-            @Override
-            public ItemStack.Builder getItem(HypixelPlayer p) {
-                return ItemStacks.item(Material.BOOKSHELF, 1, Text.key("gui_enchantment.bookshelf_power"),
-                    Text.keyLines("gui_enchantment.bookshelf_power.lore", bookshelfPower));
-            }
-        });
 
         set(new GUIItem(50) {
             @Override
@@ -88,12 +80,14 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
     public void updateFromItem(SkyBlockItem item, EnchantmentType selected) {
         setTitle(selected == null
             ? Text.key("gui_enchantment.title")
-            : Text.key("gui_enchantment.title_selected", StringUtility.toNormalCase(selected.name())));
+            : Text.key("gui_enchantment.title_selected", selected.getName()));
 
         Arrays.stream(PAGINATED_SLOTS_LIST_ENCHANTS).forEach(slot -> set(slot, ItemStacks.named(
                 Material.BLACK_STAINED_GLASS_PANE, "<7> "
         )));
-        set(45, ItemStacks.named(Material.BLACK_STAINED_GLASS_PANE, "<7> "));
+        for (int slot : new int[]{PREVIOUS_PAGE_SLOT, NEXT_PAGE_SLOT, 45}) {
+            set(slot, ItemStacks.named(Material.BLACK_STAINED_GLASS_PANE, "<7> "));
+        }
 
         if (item == null) {
             set(new GUIItem(23) {
@@ -115,6 +109,7 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
                     e.setCancelled(true);
                     SkyBlockItem item = new SkyBlockItem(stack);
                     player.getInventory().setCursorItem(ItemStack.AIR);
+                    page = 0;
                     updateFromItem(item, null);
                 }
 
@@ -175,7 +170,8 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
         List<EnchantItemGroups> enchantItemGroups = item.getComponent(EnchantableComponent.class).getEnchantItemGroups();
         List<EnchantmentType> enchantments = Arrays.stream(EnchantmentType.values())
                 .filter(enchantmentType -> enchantmentType.getEnch().getGroups().stream().anyMatch(enchantItemGroups::contains))
-                .filter(enchantmentType -> enchantmentType.getEnchFromTable() != null)
+                .filter(enchantmentType -> enchantmentType.getEnchFromTable() != null
+                        || item.getAttributeHandler().hasEnchantment(enchantmentType))
                 .toList();
 
         if (enchantments.isEmpty()) {
@@ -191,17 +187,22 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
         }
 
         if (selected == null) {
-            enchantments = enchantments.stream().limit(15).toList();
+            int pageSize = PAGINATED_SLOTS_LIST_ENCHANTS.length;
+            if (page > 0) setPageButton(PREVIOUS_PAGE_SLOT, "gui_common.previous_page", item, page - 1);
+            if ((page + 1) * pageSize < enchantments.size()) {
+                setPageButton(NEXT_PAGE_SLOT, "gui_common.next_page", item, page + 1);
+            }
+
             int i = 0;
-            for (EnchantmentType enchantmentType : enchantments) {
-                assert enchantmentType.getEnchFromTable() != null;
+            for (EnchantmentType enchantmentType : enchantments.stream().skip((long) page * pageSize).limit(pageSize).toList()) {
+                int requiredLevel = enchantmentType.getEnch().getRequiredEnchantingLevel();
                 int finalI = i;
                 set(new GUIClickableItem(PAGINATED_SLOTS_LIST_ENCHANTS[finalI]) {
                     @Override
                     public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                         SkyBlockPlayer player = (SkyBlockPlayer) p;
-                        if (bookshelfPower < enchantmentType.getEnchFromTable().getRequiredBookshelfPower()) {
-                            player.sendMessage(Text.key("gui_enchantment.requires_bookshelf_message", enchantmentType.getEnchFromTable().getRequiredBookshelfPower()));
+                        if (!canUse(player, enchantmentType)) {
+                            player.sendMessage(Text.key("gui_enchantment.requires_enchanting_level", requiredLevel));
                             return;
                         }
 
@@ -214,27 +215,28 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
                         ItemAttributeHandler itemAttributeHandler = item.getAttributeHandler();
 
                         List<Text> lore = new ArrayList<>(Text.of("<7><wrap:30>{}</wrap>",
-                                Text.parseLenient(enchantmentType.getDescription(1, player))).lines());
+                                Text.parseLenient(enchantmentType.getDescription(
+                                        enchantmentType.getEnch().getLevelsToApply(player).minimumLevel(), player))).lines());
                         lore.add(Text.of("<a> "));
 
                         if (itemAttributeHandler.hasEnchantment(enchantmentType)) {
                             lore.add(Text.of("<a>  {} {:roman} <l>✓",
-                                    StringUtility.toNormalCase(enchantmentType.name()),
+                                    enchantmentType.getName(),
                                     itemAttributeHandler.getEnchantment(enchantmentType).level()));
                         } else {
-                            lore.add(Text.of("<c>  {} <l>✖", StringUtility.toNormalCase(enchantmentType.name())));
+                            lore.add(Text.of("<c>  {} <l>✖", enchantmentType.getName()));
                         }
 
                         lore.add(Text.of("<a> "));
 
-                        if (bookshelfPower < enchantmentType.getEnchFromTable().getRequiredBookshelfPower()) {
-                            lore.add(Text.key("gui_enchantment.requires_bookshelf", enchantmentType.getEnchFromTable().getRequiredBookshelfPower()));
+                        if (!canUse(player, enchantmentType)) {
+                            lore.add(Text.key("gui_enchantment.requires_enchanting_level", requiredLevel));
                         } else {
                             lore.add(Text.key("gui_enchantment.click_to_view"));
                         }
 
                         return ItemStacks.item(Material.ENCHANTED_BOOK, 1,
-                                Text.of("<a>{}", StringUtility.toNormalCase(enchantmentType.name())),
+                                Text.of("<a>{}", enchantmentType.getName()),
                                 lore
                         );
                     }
@@ -245,27 +247,25 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
             return;
         }
 
-        int minLevel = selected.getEnch().getSources((SkyBlockPlayer) getPlayer()).stream().filter(source ->
-                        source.getSource().equals(EnchantmentSource.SourceType.ENCHANTMENT_TABLE.toString()))
-                .mapToInt(value -> value.minLevel).findAny().orElse(0);
-        int maxLevel = selected.getEnch().getSources((SkyBlockPlayer) getPlayer()).stream().filter(source ->
-                        source.getSource().equals(EnchantmentSource.SourceType.ENCHANTMENT_TABLE.toString()))
-                .mapToInt(value -> value.maxLevel).findAny().orElse(0);
-
-        int hasLevel = 0;
-        if (item.getAttributeHandler().hasEnchantment(selected)) {
-            hasLevel = item.getAttributeHandler().getEnchantment(selected).level();
+        Ench.ApplyLevels costs = selected.getEnch().getLevelsToApply((SkyBlockPlayer) getPlayer());
+        int hasLevel = item.getAttributeHandler().hasEnchantment(selected)
+                ? item.getAttributeHandler().getEnchantment(selected).level() : 0;
+        TreeSet<Integer> levels = new TreeSet<>();
+        if (selected.getEnchFromTable() != null) {
+            levels.addAll(selected.getEnchFromTable().getLevelsFromTableToApply((SkyBlockPlayer) getPlayer())
+                    .levelsFromTableToApply().keySet());
         }
+        if (costs.levelsFromTableToApply().containsKey(hasLevel)) levels.add(hasLevel);
 
-        for (int level = minLevel; level <= maxLevel; level++) {
+        for (int level : levels) {
             int finalLevel = level;
             int finalHasLevel = hasLevel;
+            int levelCost = costs.get(level);
             set(new GUIClickableItem(PAGINATED_SLOTS_LIST_LEVELS[finalLevel - 1]) {
 
                 @Override
                 public ItemStack.Builder getItem(HypixelPlayer p) {
                     SkyBlockPlayer player = (SkyBlockPlayer) p;
-                    int levelCost = selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel);
                     List<Text> lore = new ArrayList<>(Text.of("<7><wrap:30>{}</wrap>",
                             Text.parseLenient(selected.getDescription(finalLevel, player))).lines());
 
@@ -274,7 +274,7 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
                     if (selected.getEnch() instanceof ConflictingEnch conflictingEnch) {
                         for (EnchantmentType enchantmentType : conflictingEnch.getConflictingEnchantments()) {
                             if (item.getAttributeHandler().hasEnchantment(enchantmentType)) {
-                                lore.add(Text.key("gui_enchantment.warning_remove_conflicting", StringUtility.toNormalCase(enchantmentType.name())));
+                                lore.add(Text.key("gui_enchantment.warning_remove_conflicting", enchantmentType.getName()));
                                 break;
                             }
                         }
@@ -329,38 +329,19 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
 
                     String itemName = StringUtility.toNormalCase(type.name());
 
-                    if (player.getLevel() < selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel)) {
+                    if (player.getLevel() < levelCost) {
                         player.sendMessage(Text.key("gui_enchantment.insufficient_levels_message"));
                         return;
                     }
 
-                    item.getAttributeHandler().removeEnchantment(selected);
                     if (finalHasLevel < finalLevel) {
-                        item.getAttributeHandler().addEnchantment(
-                                new SkyBlockEnchantment(selected, finalLevel)
-                        );
-
-                        if (selected.getEnch() instanceof ConflictingEnch conflictingEnch) {
-                            for (EnchantmentType enchant : conflictingEnch.getConflictingEnchantments()) {
-                                System.out.printf("conflicting enchant: " + enchant.name());
-                                if (item.getAttributeHandler().hasEnchantment(enchant)) item.getAttributeHandler().removeEnchantment(enchant);
-                            }
-                        }
-
-                        player.setLevel(player.getLevel() - selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel));
-                        player.sendMessage(Text.key("gui_enchantment.enchanted_message", itemName, StringUtility.toNormalCase(selected.name()), StringUtility.getAsRomanNumeral(finalLevel)));
+                        item.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(selected, finalLevel));
+                        player.sendMessage(Text.key("gui_enchantment.enchanted_message", itemName, selected.getName(), StringUtility.getAsRomanNumeral(finalLevel)));
                     } else {
-                        int difference = finalHasLevel - finalLevel;
-
-                        if (difference > 0) {
-                            item.getAttributeHandler().addEnchantment(
-                                    new SkyBlockEnchantment(selected, difference)
-                            );
-                        }
-
-                        player.setLevel(player.getLevel() - selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel));
-                        player.sendMessage(Text.key("gui_enchantment.removed_message", StringUtility.toNormalCase(selected.name()), itemName));
+                        item.getAttributeHandler().removeEnchantment(selected);
+                        player.sendMessage(Text.key("gui_enchantment.removed_message", selected.getName(), itemName));
                     }
+                    player.getEnchantmentHandler().spendLevels(levelCost);
 
                     updateFromItem(item, selected);
                 }
@@ -402,21 +383,22 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
     public void onBottomClick(InventoryPreClickEvent e) {
     }
 
-    public static Integer getBookshelfPower(Instance instance, Pos pos) {
-        int power = 0;
-
-        for (int x = -2; x <= 2; x++) {
-            for (int y = 0; y <= 1; y++) {
-                for (int z = -2; z <= 2; z++) {
-                    if (StringUtility.getMaterialFromBlock(instance.getBlock(
-                            pos.blockX() + x,
-                            pos.blockY() + y,
-                            pos.blockZ() + z)) == Material.BOOKSHELF) {
-                        power++;
-                    }
-                }
+    private void setPageButton(int slot, String nameKey, SkyBlockItem item, int targetPage) {
+        set(new GUIClickableItem(slot) {
+            @Override
+            public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                page = targetPage;
+                updateFromItem(item, null);
             }
-        }
-        return Math.min(power, 60);
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                return ItemStacks.item(Material.ARROW, 1, Text.key(nameKey), List.of());
+            }
+        });
+    }
+
+    private static boolean canUse(SkyBlockPlayer player, EnchantmentType type) {
+        return new SkyBlockEnchantment(type, 1).isUsableBy(player);
     }
 }

@@ -389,7 +389,7 @@ public class GUIAnvil extends HypixelInventoryGUI {
             return; // onCraft returned false, cancel the craft
         }
 
-        player.setLevel(player.getLevel() - requiredLevels);
+        player.getEnchantmentHandler().spendLevels(requiredLevels);
 
         SkyBlockItem result = new SkyBlockItem(upgradeItem.getItemStack());
         component.apply(result, sacrificeItem);
