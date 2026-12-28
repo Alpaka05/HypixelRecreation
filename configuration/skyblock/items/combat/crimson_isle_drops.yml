@@ -20,6 +20,22 @@ items:
     components:
       - id: SELLABLE
         value: 10.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            pattern:
+              - A
+              - B
+            ingredients:
+              A:
+                type: SULPHUR
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: MATCH_STICKS
+              amount: 1
   - id: MILLENIA_OLD_BLAZE_ASHES
     rarity: RARE
     material: GUNPOWDER
