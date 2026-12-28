@@ -4,11 +4,15 @@ items:
     name: "Speed Talisman"
     rarity: COMMON
     default_statistics:
-      speed: 1.0
+      speed: 1
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Speed Talisman"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 8624bacb5f1986e6477abce4ae7dca1820a5260b6233b55ba1d9ba936c84b
+      - id: SELLABLE
+        value: 110
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -25,18 +29,21 @@ items:
             result:
               type: SPEED_TALISMAN
               amount: 1
-      - id: SELLABLE
-        value: 110.0
+
   - id: SPEED_RING
     material: PLAYER_HEAD
     name: "Speed Ring"
     rarity: UNCOMMON
     default_statistics:
-      speed: 3.0
+      speed: 3
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Speed Ring"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: c2da40a91f8fa7e1cbdd934da92a7668dc95d75b57c9c80a381c5e178cee6ba7
+      - id: SELLABLE
+        value: 18000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -56,18 +63,21 @@ items:
             result:
               type: SPEED_RING
               amount: 1
-      - id: SELLABLE
-        value: 18000.0
+
   - id: SPEED_ARTIFACT
     material: PLAYER_HEAD
     name: "Speed Artifact"
     rarity: RARE
     default_statistics:
-      speed: 5.0
+      speed: 5
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Speed Artifact"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: f06706eecb2d558ace27abda0b0b7b801d36d17dd7a890a9520dbe522374f8a6
+      - id: SELLABLE
+        value: 1400000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -87,5 +97,21 @@ items:
             result:
               type: SPEED_ARTIFACT
               amount: 1
+
+  - id: SPEED_RELIC
+    material: PLAYER_HEAD
+    name: "Speed Relic"
+    rarity: EPIC
+    default_statistics:
+      speed: 7
+      bonus_attack_speed: 1
+      mining_speed: 1
+      fishing_speed: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Speed Relic"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 2a2c87ae5fa03345df42c12dfc957177c67c69e1400ebef7005eb13b58be6759
       - id: SELLABLE
-        value: 1400000.0
+        value: 1400000

@@ -1,0 +1,19 @@
+items:
+  - id: NETHER_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Nether Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Take <c>5% <7>less <c>\ue050 Damage <7>from <4>\ue07c"
+      - "<4>Infernal <7>mobs."
+      - ""
+      - "<7>While on the \ue067 <c>Crimson Isle<7>, take <c>5%"
+      - "<7>less <c>\ue050 Damage <7>from all mobs instead."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Nether Artifact"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 4e6529fbf790301043e48eb43f7a740bdcb0e23854d7204a109ea0ff56436aed
+      - id: SELLABLE
+        value: 2000

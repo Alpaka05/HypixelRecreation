@@ -1,0 +1,102 @@
+items:
+  - id: REAPER_ORB
+    material: PLAYER_HEAD
+    name: "Reaper Orb"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Gain a stack of <c>2\ue00d Strength <7>that"
+      - "<7>lasts <a>5s <7>each time you kill a mob."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Reaper Orb"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 3a7cda9004fc197d66afbc2b003a5b9ef13cf4600b1fc7490067590f047181e
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=zombie level=8
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: SCYTHE_BLADE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: REAPER_ORB
+              amount: 1
+
+  - id: SURVIVOR_CUBE
+    material: PLAYER_HEAD
+    name: "Survivor Cube"
+    rarity: RARE
+    default_statistics:
+      vitality: 3
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Survivor Cube"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 215b1c76966a29f499219d4c62a85327a8cb64a66e80f79bd66dfb70a109ba5e
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=spider level=7
+
+  - id: TARANTULA_RING
+    material: PLAYER_HEAD
+    name: "Tarantula Ring"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Every <a>10th melee hit <7>on the same"
+      - "<7>mob deals <c>+15% \ue050 Damage<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Tarantula Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 5b522024a992d60a5a8e8911941d143082a304e05107321b09b0b5704b85e8cc
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=spider level=7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - ABA
+              - CDC
+              - AEA
+            ingredients:
+              A:
+                type: TARANTULA_SILK
+                amount: 16
+              B:
+                type: TARANTULA_CATALYST
+                amount: 1
+              C:
+                type: SOUL_STRING
+                amount: 32
+              D:
+                type: TARANTULA_TALISMAN
+                amount: 1
+              E:
+                type: DIGESTED_MOSQUITO
+                amount: 1
+            result:
+              type: TARANTULA_RING
+              amount: 1

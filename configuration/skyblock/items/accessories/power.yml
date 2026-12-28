@@ -1,105 +1,176 @@
 items:
   - id: POWER_TALISMAN
     material: PLAYER_HEAD
-    name: "Power Talisman"
+    name: "Talisman of Power"
+    rarity: COMMON
+    lore:
+      - "<d>Gemstone Slots <7>on this item only give"
+      - "<7>half the stats!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Talisman of Power
+        display_name: "Talisman of Power"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: c6736fd95d3a6a4aaac46709a07aec7f1c38f0a3aae573e6f483388819412b65
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: RUBY
-            coins: 50000
+            coins: 0
           - gemstone: AMBER
-            coins: 50000
-      - id: NOT_FINISHED_YET
+            coins: 0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: FLAWED_RUBY_GEM
+                amount: 5
+            result:
+              type: POWER_TALISMAN
+              amount: 1
 
   - id: POWER_RING
     material: PLAYER_HEAD
-    name: "Power Ring"
+    name: "Ring of Power"
     rarity: UNCOMMON
+    lore:
+      - "<d>Gemstone Slots <7>on this item only give"
+      - "<7>half the stats!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Ring of Power
+        display_name: "Ring of Power"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 4528fe5dbe02e1d8d12186e2af98be1334ca7d596b7021ef7f978c7088b235fc
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: RUBY
-            coins: 50000
+            coins: 0
           - gemstone: AMETHYST
-            coins: 50000
+            coins: 0
           - gemstone: JADE
-            coins: 50000
+            coins: 0
           - gemstone: AMBER
-            coins: 50000
-      - id: NOT_FINISHED_YET
+            coins: 0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - ABA
+              - ACA
+              - AAA
+            ingredients:
+              A:
+                type: FINE_RUBY_GEM
+                amount: 1
+              B:
+                type: GEMSTONE_MIXTURE
+                amount: 1
+              C:
+                type: POWER_TALISMAN
+                amount: 1
+            result:
+              type: POWER_RING
+              amount: 1
 
   - id: POWER_ARTIFACT
     material: PLAYER_HEAD
-    name: "Power Artifact"
+    name: "Artifact of Power"
     rarity: RARE
+    lore:
+      - "<d>Gemstone Slots <7>on this item only give"
+      - "<7>half the stats!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Artifact of Power
+        display_name: "Artifact of Power"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 2b15c8645bbabc42352350b1c9d84af71966c4c56a86d03acd079ed57f3ead3f
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: JADE
-            coins: 50000
+            coins: 0
           - gemstone: AMBER
-            coins: 50000
+            coins: 0
           - gemstone: TOPAZ
-            coins: 50000
+            coins: 0
           - gemstone: SAPPHIRE
-            coins: 50000
+            coins: 0
           - gemstone: AMETHYST
-            coins: 50000
+            coins: 0
           - gemstone: JASPER
-            coins: 50000
+            coins: 0
           - gemstone: RUBY
-            coins: 50000
-      - id: NOT_FINISHED_YET
+            coins: 0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GEMSTONE_MIXTURE
+                amount: 4
+              B:
+                type: POWER_RING
+                amount: 1
+            result:
+              type: POWER_ARTIFACT
+              amount: 1
 
   - id: POWER_RELIC
     material: PLAYER_HEAD
-    name: "Power Relic"
+    name: "Relic of Power"
     rarity: EPIC
+    lore:
+      - "<7>Allows you to harness the power of"
+      - "<a>12<7> Gemstones, although only half of"
+      - "<7>the normal power can be harnessed!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Relic of Power
+        display_name: "Relic of Power"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: d8fdc87023cff26356477f2e097a2de83b550d88a6f1a877da4f95c4db11567f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 10
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: JADE
-            coins: 50000
+            coins: 0
           - gemstone: AMBER
-            coins: 50000
+            coins: 0
           - gemstone: TOPAZ
-            coins: 50000
+            coins: 0
           - gemstone: SAPPHIRE
-            coins: 50000
+            coins: 0
           - gemstone: AMETHYST
-            coins: 50000
+            coins: 0
           - gemstone: JASPER
-            coins: 50000
+            coins: 0
           - gemstone: RUBY
-            coins: 50000
+            coins: 0
           - gemstone: OPAL
-            coins: 50000
+            coins: 0
           - gemstone: ONYX
-            coins: 50000
+            coins: 0
           - gemstone: PERIDOT
-            coins: 50000
+            coins: 0
           - gemstone: CITRINE
-            coins: 50000
+            coins: 0
           - gemstone: AQUAMARINE
-            coins: 50000
-      - id: NOT_FINISHED_YET
+            coins: 0

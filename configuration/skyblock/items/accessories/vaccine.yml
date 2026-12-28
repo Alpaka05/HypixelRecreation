@@ -2,40 +2,79 @@ items:
   - id: VACCINE_TALISMAN
     material: PLAYER_HEAD
     name: "Vaccine Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Take <c>10% <7>less <c>\ue050 Damage <7>from <2>Poison<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Vaccine Talisman
+        display_name: "Vaccine Talisman"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 71408ede8b4f444015c59abd5cd32b8769de51881edabcc15abb6519f5b49
       - id: SELLABLE
         value: 22
-      - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - AAA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: POISONOUS_POTATO
+                amount: 1
+            result:
+              type: VACCINE_TALISMAN
+              amount: 1
 
   - id: VACCINE_RING
     material: PLAYER_HEAD
     name: "Vaccine Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>Take <c>25% <7>less <c>\ue050 Damage <7>from <2>Poison<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Vaccine Ring
+        display_name: "Vaccine Ring"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: e48ee92b9ef1dd9f6083dab113fe1708fde4f4039ad2f85f06f317cefe49f3ad
       - id: SELLABLE
         value: 100
-      - id: NOT_FINISHED_YET
 
   - id: VACCINE_ARTIFACT
     material: PLAYER_HEAD
     name: "Vaccine Artifact"
     rarity: RARE
+    lore:
+      - "<7>Take <c>50% <7>less <c>\ue050 Damage <7>from <2>Poison<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Vaccine Artifact
+        display_name: "Vaccine Artifact"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: c4332067f9fa1695c3d577c3ef264355bee161b5e3a301906a4f443b002b92fa
       - id: SELLABLE
         value: 500
-      - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: POISON_SAMPLE
+                amount: 1
+              B:
+                type: VACCINE_RING
+                amount: 1
+            result:
+              type: VACCINE_ARTIFACT
+              amount: 1

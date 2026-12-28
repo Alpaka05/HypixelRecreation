@@ -1,0 +1,37 @@
+items:
+  - id: NIGHT_VISION_CHARM
+    material: PLAYER_HEAD
+    name: "Night Vision Charm"
+    rarity: COMMON
+    lore:
+      - "<7>Grants permanent <9>Night Vision I<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Night Vision Charm"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 7c3289afd2a5e97dc29ddc01baab9ee3489348cebb9f15d4df48c3d46861fd75
+      - id: SELLABLE
+        value: 2500
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - ABA
+              - BOB
+              - ABA
+            ingredients:
+              A:
+                type: ENCHANTED_RED_MUSHROOM
+                amount: 1
+              B:
+                type: ENCHANTED_BROWN_MUSHROOM
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: NIGHT_VISION_CHARM
+              amount: 1

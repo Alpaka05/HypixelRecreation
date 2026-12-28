@@ -3,36 +3,134 @@ items:
     material: PLAYER_HEAD
     name: "Soulflow Pile"
     rarity: UNCOMMON
+    lore:
+      - "<8>Soulflow costs from abilities are"
+      - "<8>drained from your internalized \u2e0e."
+      - ""
+      - "<7>When leaving combat, convert up to"
+      - "<3>5\u2e0e Soulflow <7>into <3>200\ue017 Overflow"
+      - "<3>Mana<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Soulflow Pile
+        display_name: "Soulflow Pile"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 468c1fa4a21ba4f27dcb30ab3bfab0dc22a1e4fcf9ed12c1d7a70feb07f8d7ae
-      - id: SELLABLE
-        value: 160
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=enderman level=2
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: NULL_SPHERE
+                amount: 10
+            result:
+              type: SOULFLOW_PILE
+              amount: 1
 
   - id: SOULFLOW_BATTERY
     material: PLAYER_HEAD
     name: "Soulflow Battery"
     rarity: RARE
+    lore:
+      - "<8>Soulflow costs from abilities are"
+      - "<8>drained from your internalized \u2e0e."
+      - ""
+      - "<7>When leaving combat, convert up to"
+      - "<3>4\u2e0e Soulflow <7>into <3>400\ue017 Overflow"
+      - "<3>Mana<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Soulflow Battery
+        display_name: "Soulflow Battery"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 468c1fa4a21ba4f27dcb30ab3bfab0dc22a1e4fcf9ed12c1d7a70feb07f8d7ae
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=enderman level=5
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: NULL_OVOID
+                amount: 1
+              B:
+                type: SOULFLOW_PILE
+                amount: 1
+            result:
+              type: SOULFLOW_BATTERY
+              amount: 1
 
   - id: SOULFLOW_SUPERCELL
     material: PLAYER_HEAD
     name: "Soulflow Supercell"
     rarity: EPIC
+    lore:
+      - "<6>Ability: Overflow Mana"
+      - "<7>When leaving combat, convert up to"
+      - "<3>4\u2e0e Soulflow <7>into <3>600\ue017 Overflow"
+      - "<3>Mana<7>."
+      - ""
+      - "<8>Soulflow from abilities is drained from"
+      - "<8>your internalized \u2e0e."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Soulflow Supercell
+        display_name: "Soulflow Supercell"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 468c1fa4a21ba4f27dcb30ab3bfab0dc22a1e4fcf9ed12c1d7a70feb07f8d7ae
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=enderman level=7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - BCB
+              - AAA
+            ingredients:
+              A:
+                type: NULL_OVOID
+                amount: 32
+              B:
+                type: NULL_ATOM
+                amount: 1
+              C:
+                type: SOULFLOW_BATTERY
+                amount: 1
+            result:
+              type: SOULFLOW_SUPERCELL
+              amount: 1

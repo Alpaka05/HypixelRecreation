@@ -62,6 +62,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: WOOD_TALISMAN
   - amount: 10000
     rewards:
     - type: XP
@@ -636,6 +639,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: PRESSURE_TALISMAN
     - amount: 750
       rewards:
         - type: XP
@@ -646,6 +652,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: PRESSURE_RING
     - amount: 2500
       rewards:
         - type: XP
@@ -656,3 +665,6 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: PRESSURE_ARTIFACT

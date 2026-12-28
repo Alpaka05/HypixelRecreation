@@ -3,11 +3,15 @@ items:
     material: PLAYER_HEAD
     name: "Respiration Talisman"
     rarity: COMMON
+    lore:
+      - "<7>You hold your breath as you enter"
+      - "<7>the <d>Rift Dimension<7>, allowing you to"
+      - "<7>delay the loss of <a>\ue020 Rift Time <7>by <a>10s<7>."
     default_statistics:
-      respiration: 10
+      respiration: 5
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Respiration Talisman
+        display_name: "Respiration Talisman"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 76c62727dabd55df897c74094be1c51bb5d2d4ab6c4286df22f40830df5017f4
@@ -19,11 +23,15 @@ items:
     material: PLAYER_HEAD
     name: "Respiration Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>You hold your breath as you enter"
+      - "<7>the <d>Rift Dimension<7>, allowing you to"
+      - "<7>delay the loss of <a>\ue020 Rift Time <7>by <a>20s<7>."
     default_statistics:
-      respiration: 20
+      respiration: 10
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Respiration Ring
+        display_name: "Respiration Ring"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 1c28bdf6165b597a1b765692ab8cd02335254eb258bc5e91ce61836b56fecb90
@@ -35,11 +43,15 @@ items:
     material: PLAYER_HEAD
     name: "Respiration Artifact"
     rarity: RARE
+    lore:
+      - "<7>You hold your breath as you enter"
+      - "<7>the <d>Rift Dimension<7>, allowing you to"
+      - "<7>delay the loss of <a>\ue020 Rift Time <7>by <a>30s<7>."
     default_statistics:
-      respiration: 30
+      respiration: 15
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Respiration Artifact
+        display_name: "Respiration Artifact"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 1af839c1bfaa88aefe65a0a799f4f32cf36667d9fe0e7f9fc200b33069726f78

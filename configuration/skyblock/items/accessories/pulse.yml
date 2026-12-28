@@ -1,0 +1,42 @@
+items:
+  - id: PULSE_RING
+    material: PLAYER_HEAD
+    name: "Pulse Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Apply <5>Filled Thunder in a Bottle <7>to"
+      - "<7>this item in an anvil to charge it!"
+      - ""
+      - "<b>Reach 150k Charge total for the"
+      - "<b>next rarity upgrade!"
+      - ""
+      - "<7>Charge: <e>0 Thunder"
+    default_statistics:
+      magic_find: 0.5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Pulse Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: e5ebf6f14301d3ebd14533587d2a2d48234433b17c9d2f13934b7cab458ee267
+      - id: SELLABLE
+        value: 8000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: ORB_OF_ENERGY
+                amount: 32
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PULSE_RING
+              amount: 1

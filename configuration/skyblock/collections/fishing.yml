@@ -424,6 +424,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIKED_TALISMAN
   - amount: 400
     rewards:
     - type: XP
@@ -437,6 +440,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIKED_RING
   - amount: 2400
     rewards:
     - type: XP
@@ -458,6 +464,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: LARGE_FISHING_SACK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIKED_ATROCITY
   - amount: 18000
     rewards:
     - type: XP
@@ -635,9 +644,6 @@ collections:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: SEA_CREATURE_TALISMAN
   - amount: 250
     rewards:
     - type: XP
@@ -646,6 +652,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_SPONGE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SEA_CREATURE_TALISMAN
   - amount: 500
     rewards:
     - type: XP

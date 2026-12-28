@@ -2,38 +2,66 @@ items:
   - id: SCAVENGER_TALISMAN
     material: PLAYER_HEAD
     name: "Scavenger Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Grants <6>+0.5 Coins <7>per level of the"
+      - "<7>mob you killed."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Scavenger Talisman
+        display_name: "Scavenger Talisman"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 211ab3a1132c9d1ef835ea81d972ed9b5cd8ddff0a07c55a749bcfcf8df5
       - id: SELLABLE
         value: 200
-      - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_GOLD_INGOT
+                amount: 2
+              B:
+                type: GOLDEN_SWORD
+                amount: 1
+            result:
+              type: SCAVENGER_TALISMAN
+              amount: 1
+
   - id: SCAVENGER_RING
     material: PLAYER_HEAD
     name: "Scavenger Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>Grants <6>+0.6 Coins <7>per level of the"
+      - "<7>mob you killed."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Scavenger Ring
+        display_name: "Scavenger Ring"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 4c52a30ee53cf2b33a474625ffb5ccde4ec38871a42999db4e72b63089acf072
-      - id: NOT_FINISHED_YET
       - id: SELLABLE
-        value: 0.0
+        value: 0
+
   - id: SCAVENGER_ARTIFACT
     material: PLAYER_HEAD
     name: "Scavenger Artifact"
     rarity: RARE
+    lore:
+      - "<7>Grants <6>+0.75 Coins <7>per level of the"
+      - "<7>mob you killed."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Scavenger Artifact
+        display_name: "Scavenger Artifact"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 2e011f648de37e49171e267252472b2130007e632db7358220ca546712f79a81
-      - id: NOT_FINISHED_YET
       - id: SELLABLE
-        value: 0.0
+        value: 0

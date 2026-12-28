@@ -1,0 +1,51 @@
+items:
+  - id: WITCH_TALISMAN
+    material: PLAYER_HEAD
+    name: "Witch's Talisman"
+    rarity: COMMON
+    lore:
+      - "<8><o>Stinks up your entire accessory bag"
+      - "<8><o>- somebody clearly didn't wash their"
+      - "<8><o>hands after making a stew."
+    default_statistics:
+      alchemy_wisdom: 0.5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Witch's Talisman"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 1f9df6cb9736e2370f4574023b2b6f565514d78e9c4a971d438bebbc1f05ef74
+
+  - id: WITCH_RING
+    material: PLAYER_HEAD
+    name: "Witch's Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<8><o>Stinks up your entire accessory bag"
+      - "<8><o>- somebody clearly didn't wash their"
+      - "<8><o>hands after making a stew."
+    default_statistics:
+      alchemy_wisdom: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Witch's Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 9ad3db24bb1e48590e55a6c07d0f4d2d4d83c190d3b7a96a3f560ac5501ed963
+
+  - id: WITCH_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Witch's Artifact"
+    rarity: RARE
+    lore:
+      - "<8><o>Stinks up your entire accessory bag"
+      - "<8><o>- somebody clearly didn't wash their"
+      - "<8><o>hands after making a stew."
+    default_statistics:
+      alchemy_wisdom: 1.5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Witch's Artifact"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 90aa9834b3369533018414a13235d55c49b56451dcbc591b409fcfe2d602ee3b

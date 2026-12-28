@@ -3,12 +3,21 @@ items:
     material: DROPPER
     name: "Personal Compactor 4000"
     rarity: UNCOMMON
+    lore:
+      - "<7>Automatically turns certain materials"
+      - "<7>in your inventory into their"
+      - "<7>enchanted form."
+      - ""
+      - "<e>Right-click to configure!"
+      - ""
+      - "<8>Does not grant Carpentry XP!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Compactor 4000
+        display_name: "Personal Compactor 4000"
       - id: ACCESSORY
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -21,7 +30,7 @@ items:
             ingredients:
               A:
                 type: ENCHANTED_REDSTONE
-                amount: 64
+                amount: 4
               B:
                 type: SUPER_COMPACTOR_3000
                 amount: 1
@@ -36,12 +45,21 @@ items:
     material: DROPPER
     name: "Personal Compactor 5000"
     rarity: RARE
+    lore:
+      - "<7>Automatically turns certain materials"
+      - "<7>in your inventory into their"
+      - "<7>enchanted form."
+      - ""
+      - "<e>Right-click to configure!"
+      - ""
+      - "<8>Does not grant Carpentry XP!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Compactor 5000
+        display_name: "Personal Compactor 5000"
       - id: ACCESSORY
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -53,8 +71,8 @@ items:
               - ABA
             ingredients:
               A:
-                type: ENCHANTED_REDSTONE_BLOCK
-                amount: 2
+                type: ENCHANTED_REDSTONE
+                amount: 12
               B:
                 type: PERSONAL_COMPACTOR_4000
                 amount: 1
@@ -69,12 +87,21 @@ items:
     material: DROPPER
     name: "Personal Compactor 6000"
     rarity: EPIC
+    lore:
+      - "<7>Automatically turns certain materials"
+      - "<7>in your inventory into their"
+      - "<7>enchanted form."
+      - ""
+      - "<e>Right-click to configure!"
+      - ""
+      - "<8>Does not grant Carpentry XP!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Compactor 6000
+        display_name: "Personal Compactor 6000"
       - id: ACCESSORY
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -87,7 +114,7 @@ items:
             ingredients:
               A:
                 type: ENCHANTED_REDSTONE_BLOCK
-                amount: 4
+                amount: 1
               B:
                 type: PERSONAL_COMPACTOR_5000
                 amount: 1
@@ -102,12 +129,21 @@ items:
     material: DROPPER
     name: "Personal Compactor 7000"
     rarity: LEGENDARY
+    lore:
+      - "<7>Automatically turns certain materials"
+      - "<7>in your inventory into their"
+      - "<7>enchanted form."
+      - ""
+      - "<e>Right-click to configure!"
+      - ""
+      - "<8>Does not grant Carpentry XP!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Compactor 7000
+        display_name: "Personal Compactor 7000"
       - id: ACCESSORY
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -120,7 +156,7 @@ items:
             ingredients:
               A:
                 type: ENCHANTED_REDSTONE_BLOCK
-                amount: 8
+                amount: 3
               B:
                 type: PERSONAL_COMPACTOR_6000
                 amount: 1

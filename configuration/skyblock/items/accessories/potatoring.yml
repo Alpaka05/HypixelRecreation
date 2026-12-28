@@ -1,0 +1,38 @@
+items:
+  - id: POTATO_RING
+    material: PLAYER_HEAD
+    name: "Potato Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<7>While on your \ue067 <b>Private Island<7>,"
+      - "<a>Potato Minions <7>work <a>10% <7>faster."
+      - ""
+      - "<8><o>Forged by the Potato King after"
+      - "<8><o>winning the Great Potato War."
+    default_statistics:
+      speed: 2
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Potato Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 262da1758391f34a3b822e38fec7ce53988ff2f391657072208c8de4b9065701
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_BAKED_POTATO
+                amount: 8
+              B:
+                type: POTATO_TALISMAN
+                amount: 1
+            result:
+              type: POTATO_RING
+              amount: 1

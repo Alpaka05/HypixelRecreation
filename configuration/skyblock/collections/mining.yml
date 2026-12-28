@@ -87,6 +87,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: COAL_MINION
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SMELTING_TALISMAN
   - amount: 100
     rewards:
     - type: XP
@@ -192,6 +195,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_GOLD_INGOT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SCAVENGER_TALISMAN
   - amount: 2500
     rewards:
     - type: XP
@@ -592,6 +598,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: POWER_TALISMAN
   - amount: 5000
     rewards:
     - type: XP
@@ -638,6 +647,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: POWER_RING
   - amount: 100000
     rewards:
     - type: XP
@@ -694,6 +706,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: POWER_ARTIFACT
   - amount: 2000000
     rewards:
     - type: XP
@@ -901,6 +916,9 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: PROTECTION_DISCOUNT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_DELETOR_4000
   - amount: 1000
     rewards:
     - type: XP
@@ -917,6 +935,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: BUDGET_HOPPER
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_DELETOR_5000
   - amount: 5000
     rewards:
     - type: XP
@@ -938,6 +959,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_DELETOR_6000
   - amount: 50000
     rewards:
     - type: XP
@@ -948,31 +972,22 @@ collections:
         unlockedItemType: ENCHANTED_HOPPER
     - type: RECIPE_UNLOCK
       data:
-        unlockedItemType: PERSONAL_DELETOR_4000
+        unlockedItemType: PERSONAL_DELETOR_7000
   - amount: 100000
     rewards:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_DELETOR_5000
   - amount: 200000
     rewards:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_DELETOR_6000
   - amount: 400000
     rewards:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_DELETOR_7000
 - itemType: MITHRIL
   rewards:
   - amount: 50
@@ -1133,6 +1148,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: NIGHT_CRYSTAL
   - amount: 25000
     rewards:
     - type: XP
@@ -1332,11 +1350,17 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_1
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_4000
   - amount: 10000
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_5000
   - amount: 25000
     rewards:
     - type: XP
@@ -1345,6 +1369,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_REDSTONE_BLOCK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_6000
   - amount: 50000
     rewards:
     - type: XP
@@ -1355,7 +1382,7 @@ collections:
         customAward: ACCESSORY_BAG_UPGRADE_2
     - type: RECIPE_UNLOCK
       data:
-        unlockedItemType: PERSONAL_COMPACTOR_4000
+        unlockedItemType: PERSONAL_COMPACTOR_7000
   - amount: 200000
     rewards:
     - type: XP
@@ -1372,9 +1399,6 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_5000
   - amount: 600000
     rewards:
     - type: XP
@@ -1391,9 +1415,6 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_6
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_6000
   - amount: 1000000
     rewards:
     - type: XP
@@ -1402,9 +1423,6 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_7
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_7000
   - amount: 1200000
     rewards:
     - type: XP

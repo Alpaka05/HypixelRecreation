@@ -1,16 +1,20 @@
 items:
   - id: ODGERS_BRONZE_TOOTH
     material: PLAYER_HEAD
-    name: "Odgers Bronze Tooth"
+    name: "Odger's Bronze Tooth"
     rarity: COMMON
     lore:
-      - '%%dark_gray%%%%italic%%A perfectly fine tooth, besides some wear and tear...'
+      - "<7>Grants <b>+1\ue01a Magic Find <7>on <c>\ue07d"
+      - "<c>Magmatic <7>mobs."
+      - ""
+      - "<8><o>A perfectly fine tooth, besides some"
+      - "<8><o>wear and tear..."
     default_statistics:
       sea_creature_chance: 0.5
       trophy_fish_chance: 1
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Odger's Bronze Tooth
+        display_name: "Odger's Bronze Tooth"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: accc4432efe08c88530ac084fea6526641a207d78e637e41f7a4e5dcfdaaa162
@@ -19,16 +23,20 @@ items:
 
   - id: ODGERS_SILVER_TOOTH
     material: PLAYER_HEAD
-    name: "Odgers Silver Tooth"
+    name: "Odger's Silver Tooth"
     rarity: UNCOMMON
     lore:
-      - '%%dark_gray%%%%italic%%A perfectly fine tooth, besides a broken chunk...'
+      - "<7>Grants <b>+2\ue01a Magic Find <7>on <c>\ue07d"
+      - "<c>Magmatic <7>mobs."
+      - ""
+      - "<8><o>A perfectly fine tooth, besides a"
+      - "<8><o>broken chunk..."
     default_statistics:
       sea_creature_chance: 1
       trophy_fish_chance: 2
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Odger's Silver Tooth
+        display_name: "Odger's Silver Tooth"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: c2d41b2279abce5fd626923b61e3ab98dce4972417289ee2b73214c0aaba841e
@@ -37,16 +45,20 @@ items:
 
   - id: ODGERS_GOLD_TOOTH
     material: PLAYER_HEAD
-    name: "Odgers Gold Tooth"
+    name: "Odger's Gold Tooth"
     rarity: RARE
     lore:
-      - '%%dark_gray%%%%italic%%A perfectly fine tooth, besides its weight...'
+      - "<7>Grants <b>+3\ue01a Magic Find <7>on <c>\ue07d"
+      - "<c>Magmatic <7>mobs."
+      - ""
+      - "<8><o>A perfectly fine tooth, besides its"
+      - "<8><o>weight..."
     default_statistics:
       sea_creature_chance: 1.5
       trophy_fish_chance: 3
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Odger's Gold Tooth
+        display_name: "Odger's Gold Tooth"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 42024901024636f1c074e6562285f4cc9fd3da2885d4010cee52cc0696d2f96a
@@ -55,16 +67,20 @@ items:
 
   - id: ODGERS_DIAMOND_TOOTH
     material: PLAYER_HEAD
-    name: "Odgers Diamond Tooth"
+    name: "Odger's Diamond Tooth"
     rarity: EPIC
     lore:
-      - '%%dark_gray%%%%italic%%A perfectly fine tooth, besides its radiant brightness...'
+      - "<7>Grants <b>+4\ue01a Magic Find <7>on <c>\ue07d"
+      - "<c>Magmatic <7>mobs."
+      - ""
+      - "<8><o>A perfectly fine tooth, besides its"
+      - "<8><o>radiant brightness..."
     default_statistics:
       sea_creature_chance: 2
       trophy_fish_chance: 4
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Odger's Diamond Tooth
+        display_name: "Odger's Diamond Tooth"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: a2680a28962e9ad2d4872d06fba2cc60824fbb2d0824e42d958575b7563884aa

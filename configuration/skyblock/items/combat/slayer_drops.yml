@@ -12,6 +12,9 @@ items:
     material: PLAYER_HEAD
     name: "Tarantula Talisman"
     rarity: EPIC
+    lore:
+      - "<7>Every <a>10th melee hit <7>on the same"
+      - "<7>mob deals <c>+10% \ue050 Damage<7>."
     components:
       - id: SKULL_HEAD
         texture: 2f0f123f10c9a19665d5561792d2c9aea067418a0f92dc20490dade70ed38cb1
@@ -58,6 +61,11 @@ items:
     material: PAPER
     name: "Slayen't Ring"
     rarity: EPIC
+    lore:
+      - "<7>When you fail against a <4>Slayer Boss<7>,"
+      - "<7>you have a <a>25% <7>chance to start"
+      - "<7>your next Slayer Quest of the same"
+      - "<7>boss and tier at <a>99% Completion<7>."
     components:
       - id: ACCESSORY
       - id: ITEM_REQUIREMENTS
@@ -128,7 +136,14 @@ items:
     material: PLAYER_HEAD
     name: "Pocket Espresso Machine"
     rarity: COMMON
+    lore:
+      - "<7>Costs <3>1\u2e0e Soulflow <7>per 5s in combat:"
+      - "<3>\u204d <7>Gain <b>+100\ue003 Intelligence"
     components:
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
       - id: SKULL_HEAD
         texture: 666070ce03a545ee4d263bcf27f36338d249d7cb7a2376f92c1673ae134e04b6
       - id: ACCESSORY
@@ -142,7 +157,14 @@ items:
     material: PLAYER_HEAD
     name: "Handy Blood Chalice"
     rarity: COMMON
+    lore:
+      - "<7>Costs <3>1\u2e0e Soulflow <7>per 5s in combat:"
+      - "<3>\u204d <7>Gain <c>+20\ue00b Ferocity"
     components:
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
       - id: SKULL_HEAD
         texture: 431cd7ed4e4bf07c3dfd9ba498708e730e69d807335affabc12d87ff542f6a88
       - id: ACCESSORY

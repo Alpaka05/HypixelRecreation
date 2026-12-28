@@ -1178,6 +1178,8 @@ public enum ItemType {
 
   CROCHET_TIGER_PLUSHIE,
 
+  CROOKED_ARTIFACT,
+
   CROPIE,
 
   CROPIE_BOOTS,
@@ -1303,6 +1305,8 @@ public enum ItemType {
   DAYLIGHT_DETECTOR,
 
   DAYSWITCH,
+
+  DAY_CRYSTAL,
 
   DEAD_BUSH,
 
@@ -3618,6 +3622,8 @@ public enum ItemType {
 
   MOONGLADE_TALISMAN,
 
+  MOONLIGHT_CRYSTAL,
+
   MOOSHROOM_COW_PET,
 
   MOSQUITO_BOW,
@@ -3696,6 +3702,8 @@ public enum ItemType {
 
   NETHERRACK_LOOKING_SUNSHADE,
 
+  NETHER_ARTIFACT,
+
   NETHER_BRICK,
 
   NETHER_BRICKS,
@@ -3725,6 +3733,10 @@ public enum ItemType {
   NIBBLE_CHOCOLATE_STICK,
 
   NIGHTSWITCH,
+
+  NIGHT_CRYSTAL,
+
+  NIGHT_VISION_CHARM,
 
   NIGHT_VISION_POTION,
 
@@ -4090,9 +4102,19 @@ public enum ItemType {
 
   POTATO_MINION,
 
+  POTATO_RING,
+
   POTATO_TALISMAN,
 
   POTION_AFFINITY_TALISMAN,
+
+  POWDER_OF_ONE,
+
+  POWDER_OF_THE_FEW,
+
+  POWDER_OF_THE_MANY,
+
+  POWDER_OF_THE_PEOPLE,
 
   POWERED_RAIL,
 
@@ -4169,6 +4191,8 @@ public enum ItemType {
   PUFFERFISH,
 
   PULPOUS_ORANGE_JUICE,
+
+  PULSE_RING,
 
   PUMPKIN,
 
@@ -4313,6 +4337,8 @@ public enum ItemType {
   REAPER_LEGGINGS,
 
   REAPER_MASK,
+
+  REAPER_ORB,
 
   REAPER_SCYTHE,
 
@@ -4596,6 +4622,8 @@ public enum ItemType {
 
   SCYTHE_BLADE,
 
+  SEAL_OF_THE_FAMILY,
+
   SEAL_PET,
 
   SEAL_RING,
@@ -4627,6 +4655,8 @@ public enum ItemType {
   SEVERED_PINCER,
 
   SHADOW_FURY,
+
+  SHADY_RING,
 
   SHAMAN_SWORD,
 
@@ -5168,6 +5198,8 @@ public enum ItemType {
 
   SMALL_MINING_SACK,
 
+  SMELTING_TALISMAN,
+
   SMOOTH_CHOCOLATE_BAR,
 
   SMOOTH_QUARTZ,
@@ -5336,6 +5368,8 @@ public enum ItemType {
 
   SPEED_POTION_5,
 
+  SPEED_RELIC,
+
   SPEED_RING,
 
   SPEED_TALISMAN,
@@ -5374,7 +5408,13 @@ public enum ItemType {
 
   SPIDER_TALISMAN,
 
+  SPIKED_ATROCITY,
+
   SPIKED_BAIT,
+
+  SPIKED_RING,
+
+  SPIKED_TALISMAN,
 
   SPINOSAURUS_PET,
 
@@ -5684,6 +5724,8 @@ public enum ItemType {
 
   SUNSET_DYE,
 
+  SUNSHINE_CRYSTAL,
+
   SUPERBOOM_TNT,
 
   SUPERIOR_DRAGON_BOOTS,
@@ -5705,6 +5747,8 @@ public enum ItemType {
   SUPER_ENCHANTED_EGG,
 
   SUPER_UNDEAD_BOW,
+
+  SURVIVOR_CUBE,
 
   SWEEP_BOOSTER,
 
@@ -5745,6 +5789,8 @@ public enum ItemType {
   TARANTULA_LEGGINGS,
 
   TARANTULA_PET,
+
+  TARANTULA_RING,
 
   TARANTULA_SILK,
 
@@ -6090,7 +6136,13 @@ public enum ItemType {
 
   WISHING_COMPASS,
 
+  WITCH_ARTIFACT,
+
   WITCH_PET,
+
+  WITCH_RING,
+
+  WITCH_TALISMAN,
 
   WITHER_ARTIFACT,
 
@@ -6116,7 +6168,11 @@ public enum ItemType {
 
   WIZARD_WAND,
 
+  WOLF_ARTIFACT,
+
   WOLF_FUR_MIXIN,
+
+  WOLF_PAW,
 
   WOLF_PET,
 
@@ -6139,6 +6195,8 @@ public enum ItemType {
   WOODEN_SWORD,
 
   WOOD_SWORD,
+
+  WOOD_TALISMAN,
 
   WORM_BAIT,
 
