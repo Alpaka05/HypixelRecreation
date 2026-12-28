@@ -5,6 +5,8 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.hub.gui.GUIShopLucius;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCLucius extends HypixelNPC {
 
@@ -38,8 +40,36 @@ public class NPCLucius extends HypixelNPC {
     }
 
     @Override
-    public void onClick(NPCInteractEvent e) {
-        e.player().notImplemented();
+    public void onClick(NPCInteractEvent event) {
+        SkyBlockPlayer player = (SkyBlockPlayer) event.player();
+        if (isInDialogue(player)) return;
+
+        int purchases = GUIShopLucius.purchases(player);
+        if (purchases == 0) {
+            setDialogue(player, "hello");
+            return;
+        }
+        sendNPCMessage(player, "You've purchased <6>" + purchases + " <f>items from the <5>Dark Auction<f>.");
+        if (purchases >= 7) {
+            sendNPCMessage(player, "You're basically family at this point.");
+        } else {
+            sendNPCMessage(player, "Come back when you've purchased <c>" + (purchases < 3 ? 3 : 7)
+                    + "<f>. I'll have something for you then.");
+        }
+        player.openView(new GUIShopLucius());
     }
 
+    @Override
+    protected DialogueSet[] dialogues(HypixelPlayer player) {
+        return new DialogueSet[]{
+                DialogueSet.builder().key("hello").lines(
+                        "Psst! Listen here!",
+                        "<o>Not too loud!",
+                        "My cousin <e>Sirius<f> leads an... organization.",
+                        "It's a... business, auctioning <d>sweet items<f>.",
+                        "He <o>regularly</o> runs events at a nearby house, but only under the cover of night.",
+                        "Buy <d>a few items<f> from <e>Sirius<f> and come back!"
+                ).build()
+        };
+    }
 }

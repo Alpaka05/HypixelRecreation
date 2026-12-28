@@ -67,6 +67,12 @@ public final class StandardMobDefinitions {
             new MobType[]{MobType.CUBIC}, drop(ItemType.SLIME_BALL, 3, 100, COMMON),
             drop(ItemType.SLIME_BALL, 1, 50, COMMON), drop(ItemType.SLIME_BALL, 1, 50, COMMON));
 
+    public static final MobDefinition BROODMOTHER = hostile("BROOD_MOTHER_SPIDER_12", "Broodmother", EntityType.SPIDER,
+            41, 3_000, 125, 307, 102, 123, RegionType.SPIDERS_DEN, 1, Material.SPIDER_EYE, 15, 7,
+            new MobType[]{MobType.ARTHROPOD}, drop(ItemType.ENCHANTED_STRING, 1, 100, COMMON),
+            drop(ItemType.ENCHANTED_SPIDER_EYE, 1, 100, COMMON), drop(ItemType.SPIDER_TALISMAN, 1, 100, COMMON),
+            drop(ItemType.LUXURIOUS_SPOOL, 1, 10, UNCOMMON));
+
     public static final MobDefinition ENDERMAN_42 = enderman(42, 15, 4_500, 500, 40, 10, 12);
     public static final MobDefinition ENDERMAN_45 = enderman(45, 10, 6_000, 600, 42, 12, 12);
     public static final MobDefinition ENDERMAN_50 = enderman(50, 10, 9_000, 700, 44, 15, 12);

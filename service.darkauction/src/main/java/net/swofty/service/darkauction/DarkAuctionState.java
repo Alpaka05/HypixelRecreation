@@ -24,7 +24,7 @@ public class DarkAuctionState {
     private final UUID auctionId = UUID.randomUUID();
     private final List<ItemType> roundItems;
     private int currentRound = 0;
-    private long currentBid = STARTING_BID;
+    private long currentBid;
     private UUID highestBidderId = null;
     private String highestBidderName = null;
     private DarkAuctionPhase phase = DarkAuctionPhase.QUEUE;
@@ -51,6 +51,7 @@ public class DarkAuctionState {
         items.add(ItemType.FLOWER_MINION);           // Round 5: Always Flower Minion
 
         this.roundItems = Collections.unmodifiableList(items);
+        this.currentBid = DarkAuctionItemPool.getStartingBid(getCurrentItem());
     }
 
     public ItemType getCurrentItem() {
@@ -85,7 +86,7 @@ public class DarkAuctionState {
     }
 
     public void resetForNextRound() {
-        currentBid = STARTING_BID;
+        currentBid = DarkAuctionItemPool.getStartingBid(getCurrentItem());
         highestBidderId = null;
         highestBidderName = null;
         clearEscrowForRound();

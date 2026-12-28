@@ -81,7 +81,8 @@ public class MobRuinsOldWolf extends BestiaryMob implements RegionPopulator {
             @Override
             public @NonNull List<LootRecord> getLootTable() {
                 return List.of(
-                        new LootRecord(ItemType.BONE, makeAmountBetween(1, 3), 20, BestiaryDropRarity.UNCOMMON)
+                        new LootRecord(ItemType.BONE, makeAmountBetween(1, 3), 20, BestiaryDropRarity.UNCOMMON),
+                        new LootRecord(ItemType.WOLF_TALISMAN, 1, 0.5, BestiaryDropRarity.RARE)
                 );
             }
 

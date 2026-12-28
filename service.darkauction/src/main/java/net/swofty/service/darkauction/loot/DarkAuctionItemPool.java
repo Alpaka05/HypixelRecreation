@@ -1,6 +1,7 @@
 package net.swofty.service.darkauction.loot;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.service.darkauction.DarkAuctionState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,10 @@ public class DarkAuctionItemPool {
     private static final Random random = new Random();
 
     public DarkAuctionItemPool() {
+        // Accessories (weight 24)
+        items.add(new WeightedItem(ItemType.WITHER_ARTIFACT, 24));
+        items.add(new WeightedItem(ItemType.NETHER_ARTIFACT, 24));
+
         // Special Items (weight 16)
         items.add(new WeightedItem(ItemType.HYPERION, 16));
         items.add(new WeightedItem(ItemType.MIDAS_SWORD, 16));
@@ -44,6 +49,13 @@ public class DarkAuctionItemPool {
 
         // If pool is exhausted, return Midas Sword
         return ItemType.MIDAS_SWORD;
+    }
+
+    public static long getStartingBid(ItemType item) {
+        return switch (item) {
+            case WITHER_ARTIFACT, NETHER_ARTIFACT -> 10_000_000;
+            case null, default -> DarkAuctionState.STARTING_BID;
+        };
     }
 
     /**
