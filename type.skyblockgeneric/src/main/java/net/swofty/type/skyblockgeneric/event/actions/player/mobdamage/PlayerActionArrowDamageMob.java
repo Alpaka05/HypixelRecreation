@@ -17,7 +17,6 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
-import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -65,12 +64,11 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
 
     /** Deals the damage of a shot, also for weapons that throw something else than an arrow. */
     public static void hit(SkyBlockPlayer shooter, SkyBlockMob mob, @Nullable ItemStatistics ammunition, double multiplier) {
-        ItemStatistics playerStats = shooter.getStatistics().allStatistics(shooter, mob);
+        ItemStatistics playerStats = shooter.getStatistics().attackStatistics(mob, true);
         if (ammunition != null) playerStats = ItemStatistics.add(playerStats, ammunition);
 
         Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics(), mob);
-        double damage = hit.getKey() * multiplier
-                * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), mob, true);
+        double damage = hit.getKey() * multiplier;
         if (mob instanceof SlayerBossMob boss) {
             damage *= boss.getAbility().arrowDamageMultiplier(new SkyBlockItem(shooter.getItemInMainHand()));
         }

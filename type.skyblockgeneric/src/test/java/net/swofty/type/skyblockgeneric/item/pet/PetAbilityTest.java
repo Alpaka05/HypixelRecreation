@@ -133,8 +133,8 @@ class PetAbilityTest {
     void skeletonOnlyBuffsArrows() {
         summon(ItemType.SKELETON_PET, Rarity.LEGENDARY, 100);
         SkyBlockMob mob = new MobEnderman_42();
-        assertEquals(175, pets.dispatch(new PetEvent.OutgoingDamage(player, null, mob, true, 100)).damage(), 0.0001);
-        assertEquals(100, pets.dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, 100)).damage(), 0.0001);
+        assertEquals(75, pets.dispatch(new PetEvent.AdditiveDamage(player, null, mob, true)).percent(), 0.0001);
+        assertEquals(0, pets.dispatch(new PetEvent.AdditiveDamage(player, null, mob, false)).percent(), 0.0001);
     }
 
     @Test

@@ -25,8 +25,8 @@ public abstract class OctodexterityEffect extends ArmorSetEffect {
     protected abstract double healingReduction(int wornPieces);
 
     @Override
-    public float modifyOutgoingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        return isCharged(context) ? (float) (damage * (1 + damageBonus(context.wornPieces()))) : damage;
+    public double additiveDamage(ArmorSetContext context, SkyBlockMob mob) {
+        return isCharged(context) ? damageBonus(context.wornPieces()) * 100 : 0;
     }
 
     @Override

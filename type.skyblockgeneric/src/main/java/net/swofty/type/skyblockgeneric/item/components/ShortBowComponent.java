@@ -28,9 +28,6 @@ public class ShortBowComponent extends BowComponent {
     }
 
     static int ticksPerShot(double bonusAttackSpeed) {
-        if (bonusAttackSpeed >= 67) return 4;
-        if (bonusAttackSpeed >= 41) return 5;
-        if (bonusAttackSpeed >= 12) return 7;
-        return 9;
+        return (int) Math.ceil(10 / (1 + bonusAttackSpeed / 100));
     }
 }

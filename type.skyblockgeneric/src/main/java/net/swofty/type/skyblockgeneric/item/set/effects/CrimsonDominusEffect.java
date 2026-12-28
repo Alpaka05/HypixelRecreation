@@ -97,7 +97,7 @@ public final class CrimsonDominusEffect extends StackingArmorSetEffect {
 
         Pos center = target.getPosition();
         Vec direction = new Vec(1, 0, 0).rotateAroundY(ThreadLocalRandom.current().nextDouble(Math.PI * 2));
-        double additive = player.getStatistics().allStatistics(player, target).getAdditive(ItemStatistic.DAMAGE);
+        double additive = player.getStatistics().attackStatistics(target, false).getAdditive(ItemStatistic.DAMAGE);
         double damage = swipeDamage(meleeDamage, additive, swipeMultiplier(context));
 
         for (double offset = -SWIPE_REACH; offset <= SWIPE_REACH; offset += 0.5) {

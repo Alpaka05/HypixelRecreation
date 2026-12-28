@@ -121,6 +121,10 @@ final class InfernoDemonlordAbility extends SlayerAbilitySupport {
         return split;
     }
 
+    @Nullable HellionShield shield() {
+        return shield;
+    }
+
     boolean charging() {
         return fireball != null;
     }

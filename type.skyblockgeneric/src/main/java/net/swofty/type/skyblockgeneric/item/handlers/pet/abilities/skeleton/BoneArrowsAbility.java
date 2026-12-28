@@ -33,7 +33,7 @@ public final class BoneArrowsAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onOutgoingDamage(PetEvent.OutgoingDamage event) {
-        if (event.ranged()) event.damage(event.damage() * (1 + PER_LEVEL.getForRarity(event.rarity()) * event.level() / 100));
+    public void onAdditiveDamage(PetEvent.AdditiveDamage event) {
+        if (event.ranged()) event.add(PER_LEVEL.getForRarity(event.rarity()) * event.level());
     }
 }

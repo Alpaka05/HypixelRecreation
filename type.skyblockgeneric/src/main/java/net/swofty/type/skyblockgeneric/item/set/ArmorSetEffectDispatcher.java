@@ -43,6 +43,12 @@ public final class ArmorSetEffectDispatcher {
         return damage;
     }
 
+    public static double additiveDamage(SkyBlockPlayer player, SkyBlockMob mob) {
+        double[] percent = {0};
+        forEachActive(player, (context, effect) -> percent[0] += effect.additiveDamage(context, mob));
+        return percent[0];
+    }
+
     public static int modifyManaCost(SkyBlockPlayer player, int manaCost) {
         Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
         for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {
