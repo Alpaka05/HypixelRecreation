@@ -49,6 +49,28 @@ items:
         texture: 4c52a30ee53cf2b33a474625ffb5ccde4ec38871a42999db4e72b63089acf072
       - id: SELLABLE
         value: 0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "CAC"
+              - "ABA"
+              - "CAC"
+            ingredients:
+              A:
+                type: FRESHLY_MINTED_COINS
+                amount: 2
+              B:
+                type: SCAVENGER_TALISMAN
+                amount: 1
+              C:
+                type: BLOOD_STAINED_COINS
+                amount: 1
+            result:
+              type: SCAVENGER_RING
+              amount: 1
 
   - id: SCAVENGER_ARTIFACT
     material: PLAYER_HEAD
@@ -65,3 +87,25 @@ items:
         texture: 2e011f648de37e49171e267252472b2130007e632db7358220ca546712f79a81
       - id: SELLABLE
         value: 0
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "CAC"
+              - "ABA"
+              - "CAC"
+            ingredients:
+              A:
+                type: FRESHLY_MINTED_COINS
+                amount: 4
+              B:
+                type: SCAVENGER_RING
+                amount: 1
+              C:
+                type: BLOOD_SOAKED_COINS
+                amount: 1
+            result:
+              type: SCAVENGER_ARTIFACT
+              amount: 1

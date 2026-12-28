@@ -2,41 +2,29 @@ package net.swofty.type.thepark.npcs;
 
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.coordinate.Pos;
-import net.minestom.server.item.ItemStack;
-import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.commons.skyblock.item.Rarity;
-import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.NPCOption;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.campfire.CampfireTrialNPC;
 import net.swofty.type.skyblockgeneric.gui.inventories.ClaimRewardView;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.missions.thepark.darkthicket.*;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.thepark.TrialOfFire;
 
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class NPCRyan extends HypixelNPC {
-
-	private static final Map<Rarity, Map.Entry<ItemType, Integer>> RARITY_UPGRADES = Map.of(
-			Rarity.UNCOMMON, Map.entry(ItemType.DARK_OAK_LOG, 512),
-			Rarity.RARE, Map.entry(ItemType.SPRUCE_LOG, 1_064),
-			Rarity.EPIC, Map.entry(ItemType.ENCHANTED_ACACIA_LOG, 100),
-			Rarity.LEGENDARY, Map.entry(ItemType.ENCHANTED_JUNGLE_LOG, 1_500)
-	);
+public class NPCRyan extends CampfireTrialNPC {
 
 	public static final Map<UUID, Boolean> hasInteractedMap = new HashMap<>();
 
 	public NPCRyan() {
-		super(new HumanConfiguration() {
+		super(TrialOfFire.TRIAL, new HumanConfiguration() {
 			@Override
 			public String[] holograms(HypixelPlayer player) {
 				return new String[]{"<c>Ryan", "<e><l>CLICK"};
@@ -149,76 +137,6 @@ public class NPCRyan extends HypixelNPC {
 		}
 
 		if (data.hasCompleted(MissionGiveRyanDarkOakLogs.class)) upgradeBadge(player);
-	}
-
-	private void upgradeBadge(SkyBlockPlayer player) {
-		int completedTrials = TrialOfFire.completedTrials(player);
-		ItemType earned = TrialOfFire.badgeFor(completedTrials);
-		SkyBlockItem held = new SkyBlockItem(player.getItemInMainHand());
-		ItemType badge = held.getAttributeHandler().getPotentialType();
-
-		if (badge == null || !badge.name().startsWith("CAMPFIRE_TALISMAN_")) {
-			ItemType carried = player.getTalismans().stream()
-					.filter(type -> type.name().startsWith("CAMPFIRE_TALISMAN_"))
-					.max(Comparator.comparingInt(NPCRyan::badgeNumber)).orElse(null);
-			if (carried != null && badgeNumber(carried) < badgeNumber(earned)) {
-				sendNPCMessage(player, "<c>I need you to hold your <7>{} <c>so I can upgrade it!", carried.getDisplayName());
-				return;
-			}
-			sendNextTrial(player, completedTrials);
-			return;
-		}
-		if (badgeNumber(badge) >= badgeNumber(earned)) {
-			sendNextTrial(player, completedTrials);
-			return;
-		}
-
-		ItemType upgraded = earned;
-		if (badge.rarity != earned.rarity) {
-			upgraded = ItemType.valueOf("CAMPFIRE_TALISMAN_" + firstBadgeOf(badge.rarity.upgrade()));
-			Map.Entry<ItemType, Integer> logs = RARITY_UPGRADES.get(upgraded.rarity);
-			if (!player.removeItemFromPlayer(logs.getKey(), logs.getValue())) {
-				sendNPCMessage(player, "<a>Congrats on completing tier <6>{}<a>!",
-						StringUtility.getAsRomanNumeral(badgeNumber(upgraded) + 1));
-				sendNPCMessage(player, "You are ready for the next badge rarity!");
-				sendNPCMessage(player, "To receive it, we require <a>{} <8>x{:,}<f>!",
-						logs.getKey().getDisplayName(), logs.getValue());
-				return;
-			}
-		}
-
-		player.setItemInMainHand(ItemStack.AIR);
-		player.addAndUpdateItem(upgraded);
-		sendNPCMessage(player, "<a>Congrats! <f>Your <7>{} <f>was upgraded to a <7>{}<f>!",
-				badge.getDisplayName(), upgraded.getDisplayName());
-		if (completedTrials < TrialOfFire.TRIALS) {
-			sendNPCMessage(player, "Try the <6>Trial of Fire {} <f>for a greater challenge!",
-					StringUtility.getAsRomanNumeral(completedTrials + 1));
-		}
-	}
-
-	private void sendNextTrial(SkyBlockPlayer player, int completedTrials) {
-		if (completedTrials >= TrialOfFire.TRIALS) {
-			sendNPCMessage(player, "<a>You've completed each <6>Trial of Fire<f>! <a>Congratulations!");
-			return;
-		}
-		sendNPCMessage(player, "Next step is the <6>Trial of Fire {}<f>! <7>({:,} damage)",
-				StringUtility.getAsRomanNumeral(completedTrials + 1), TrialOfFire.damagePerSecond(completedTrials + 1));
-		sendNPCMessage(player, "Step into the campfire to start the trial and survive for <6>10s<f>!");
-	}
-
-	private static int badgeNumber(ItemType badge) {
-		return Integer.parseInt(badge.name().substring("CAMPFIRE_TALISMAN_".length()));
-	}
-
-	private static int firstBadgeOf(Rarity rarity) {
-		return switch (rarity) {
-			case UNCOMMON -> 4;
-			case RARE -> 8;
-			case EPIC -> 13;
-			case LEGENDARY -> 21;
-			default -> 1;
-		};
 	}
 
 	@Override

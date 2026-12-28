@@ -6,6 +6,7 @@ import net.minestom.server.coordinate.Point;
 import net.minestom.server.instance.block.BlockFace;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
+import net.swofty.type.skyblockgeneric.race.RaceManager;
 import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
@@ -57,7 +58,7 @@ public class RegisteredAbility {
 
     public boolean execute(SkyBlockPlayer player, SkyBlockItem item, Point targetedBlock, BlockFace blockFace) {
         if (TELEPORTS.contains(id) && WebOfLies.blocksTeleport(player)) return false;
-        if (player.getAbilityHandler().areAbilitiesDisabled()) return false;
+        if (player.getAbilityHandler().areAbilitiesDisabled() || RaceManager.forbidsAbility(player, id)) return false;
         if (!cost.canUse(player)) {
             cost.onFail(player);
             return false;

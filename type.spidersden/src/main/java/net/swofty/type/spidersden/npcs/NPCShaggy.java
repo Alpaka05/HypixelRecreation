@@ -5,6 +5,7 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.spidersden.gui.GUIShopShaggy;
 
 public class NPCShaggy extends HypixelNPC {
     public NPCShaggy() {
@@ -40,6 +41,6 @@ public class NPCShaggy extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
-
+        event.player().openView(new GUIShopShaggy());
     }
 }

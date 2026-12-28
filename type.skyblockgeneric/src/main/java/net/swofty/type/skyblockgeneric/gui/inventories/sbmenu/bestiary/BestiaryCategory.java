@@ -20,7 +20,14 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobVoidlingExtremist;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobVoidlingFanatic;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobZealot;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobZealotBruiser;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.galatea.MobPoochtergeist;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden.arachne.MobArachne;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden.arachne.MobArachneCrystal;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden.arachne.MobArachnesBrood;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden.arachne.MobArachnesBroodCrystal;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden.arachne.MobArachnesKeeper;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.thepark.MobHowlingSpirit;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.thepark.MobSoulOfTheAlpha;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.thepark.MobPackSpirit;
 
 import java.util.List;
@@ -84,7 +91,10 @@ public enum BestiaryCategory {
         BROODMOTHER("<a>Broodmother", "The Broodmother to end all Broodmothers.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobBroodmother())),
         GRAVEL_SKELETON("<a>Gravel Skeleton", "These Skeletons just never stay dead.", new GUIMaterial(Material.SKELETON_SKULL), List.of(new MobGravelSkeleton())),
         SILVERFISH("<a>Silverfish", "Small but vicious.", new GUIMaterial(Material.STRING), List.of(new MobSilverfish())),
-        RAIN_SLIME("<a>Rain Slime", "Only comes out in the rain.", new GUIMaterial(Material.SLIME_BALL), List.of(new MobRainSlime()));
+        RAIN_SLIME("<a>Rain Slime", "Only comes out in the rain.", new GUIMaterial(Material.SLIME_BALL), List.of(new MobRainSlime())),
+        ARACHNE("<a>Arachne", "The strongest spider in the den.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobArachne(), new MobArachneCrystal())),
+        ARACHNES_BROOD("<a>Arachne's Brood", "Brood of Arachne.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobArachnesBrood(), new MobArachnesBroodCrystal())),
+        ARACHNES_KEEPER("<a>Arachne's Keeper", "Keeper of Arachne.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobArachnesKeeper()));
 
         private final String name, description;
         private final GUIMaterial guiMaterial;
@@ -125,13 +135,30 @@ public enum BestiaryCategory {
     @Getter
     public enum THE_PARK implements BestiaryEntry {
         PACK_SPIRIT("<a>Pack Spirit", "A spirit of the pack.", new GUIMaterial(Material.BONE), List.of(new MobPackSpirit())),
-        HOWLING_SPIRIT("<a>Howling Spirit", "A howling spirit.", new GUIMaterial(Material.BONE), List.of(new MobHowlingSpirit()));
+        HOWLING_SPIRIT("<a>Howling Spirit", "A howling spirit.", new GUIMaterial(Material.BONE), List.of(new MobHowlingSpirit())),
+        SOUL_OF_THE_ALPHA("<a>Soul of the Alpha", "Ghastly leader of the pack.", new GUIMaterial(Material.BONE), List.of(new MobSoulOfTheAlpha()));
 
         private final String name, description;
         private final GUIMaterial guiMaterial;
         private final List<BestiaryMob> mobs;
 
         THE_PARK(String name, String description, GUIMaterial guiMaterial, List<BestiaryMob> mobs) {
+            this.name = name;
+            this.description = description;
+            this.guiMaterial = guiMaterial;
+            this.mobs = mobs;
+        }
+    }
+
+    @Getter
+    public enum GALATEA implements BestiaryEntry {
+        POOCHTERGEIST("<a>Poochtergeist", "The strongest wolf, surpassed only by the Packmaster and its Alpha Chiefs.", new GUIMaterial(Material.BONE), List.of(new MobPoochtergeist()));
+
+        private final String name, description;
+        private final GUIMaterial guiMaterial;
+        private final List<BestiaryMob> mobs;
+
+        GALATEA(String name, String description, GUIMaterial guiMaterial, List<BestiaryMob> mobs) {
             this.name = name;
             this.description = description;
             this.guiMaterial = guiMaterial;

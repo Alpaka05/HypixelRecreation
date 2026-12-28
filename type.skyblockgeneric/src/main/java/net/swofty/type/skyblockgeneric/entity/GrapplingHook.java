@@ -11,6 +11,7 @@ import net.minestom.server.instance.Instance;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
+import net.swofty.type.skyblockgeneric.race.RaceManager;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Map;
@@ -44,6 +45,7 @@ public class GrapplingHook extends Entity {
     }
 
     public static void use(SkyBlockPlayer player) {
+        if (RaceManager.forbidsGrapplingHook(player)) return;
         boolean batPerson = player.getArmorSet() == ArmorSetRegistry.BAT_PERSON;
         double power = batPerson ? BAT_PERSON_MULTIPLIER : 1;
         GrapplingHook active = ACTIVE.get(player.getUuid());

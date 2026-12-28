@@ -5,6 +5,9 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.hub.gui.GUIShopLiz;
+import net.swofty.type.skyblockgeneric.elections.ElectionManager;
+import net.swofty.type.skyblockgeneric.elections.SkyBlockMayor;
 
 public class NPCLiz extends HypixelNPC {
 
@@ -12,7 +15,12 @@ public class NPCLiz extends HypixelNPC {
         super(new HumanConfiguration() {
             @Override
             public String[] holograms(HypixelPlayer player) {
-                return new String[]{"Zog", "<e><l>CLICK"};
+                return new String[]{"Liz", "<e><l>CLICK"};
+            }
+
+            @Override
+            public boolean visible(HypixelPlayer player) {
+                return ElectionManager.isPerkActive(SkyBlockMayor.Perk.STOCK_EXCHANGE);
             }
 
             @Override
@@ -27,7 +35,7 @@ public class NPCLiz extends HypixelNPC {
 
             @Override
             public Pos position(HypixelPlayer player) {
-                return new Pos(10, 69, -71, 90, 0);
+                return new Pos(-35.5, 70, -77.5, 0, 0);
             }
 
             @Override
@@ -39,6 +47,6 @@ public class NPCLiz extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
-
+        event.player().openView(new GUIShopLiz());
     }
 }

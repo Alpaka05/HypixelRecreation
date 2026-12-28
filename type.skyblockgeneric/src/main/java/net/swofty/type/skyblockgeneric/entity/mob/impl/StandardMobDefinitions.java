@@ -10,10 +10,16 @@ import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 
 import static net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity.COMMON;
+import static net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity.LEGENDARY;
+import static net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity.RARE;
 import static net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity.RNGESUS;
 import static net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity.UNCOMMON;
 
 public final class StandardMobDefinitions {
+    /** "x0-2" and "x0-6" drops, written as the chance to get any with the amount from one up. */
+    private static final double NOT_ZERO_OF_TWO = 200D / 3;
+    private static final double NOT_ZERO_OF_SIX = 600D / 7;
+
     public static final MobDefinition ZOMBIE_VILLAGER = hostile("ZOMBIE_VILLAGER", "Zombie Villager",
             EntityType.ZOMBIE_VILLAGER, 1, 120, 24, 7, 1, 2, RegionType.GRAVEYARD, 1,
             Material.ZOMBIE_VILLAGER_SPAWN_EGG, 15, 4, new MobType[]{MobType.UNDEAD},
@@ -100,7 +106,59 @@ public final class StandardMobDefinitions {
             new MobType[]{MobType.ANIMAL, MobType.SPOOKY}, drop(ItemType.ACACIA_LOG, 1, 15, UNCOMMON),
             drop(ItemType.SPRUCE_LOG, 1, 15, UNCOMMON), drop(ItemType.DARK_OAK_LOG, 1, 15, UNCOMMON));
 
+    public static final MobDefinition SOUL_OF_THE_ALPHA = hostile("SOUL_OF_THE_ALPHA", "Soul of the Alpha",
+            EntityType.WOLF, 55, 31_150, 1_425, 135, 30, 99, RegionType.HOWLING_CAVE, 4, Material.BONE, 15, 5,
+            new MobType[]{MobType.ANIMAL, MobType.ARCANE}, drop(ItemType.ACACIA_LOG, 32, 100, COMMON),
+            drop(ItemType.DARK_OAK_LOG, 32, 100, COMMON), drop(ItemType.JUNGLE_LOG, 32, 100, COMMON),
+            drop(ItemType.ENCHANTED_ACACIA_LOG, 1, 25, UNCOMMON), drop(ItemType.ENCHANTED_DARK_OAK_LOG, 1, 25, UNCOMMON),
+            drop(ItemType.ENCHANTED_JUNGLE_LOG, 1, 25, UNCOMMON), drop(ItemType.WEAK_WOLF_CATALYST, 1, 0.5, LEGENDARY),
+            drop(ItemType.HOUND_PET, 1, 0.05, RNGESUS));
+
+    public static final MobDefinition POOCHTERGEIST = hostile("POOCHTERGEIST", "Poochtergeist",
+            EntityType.WOLF, 120, 31_150, 1_425, 240, 53, 176, RegionType.RESTLESS_CAVE, 4, Material.BONE, 15, 5,
+            new MobType[]{MobType.ANIMAL, MobType.ARCANE}, drop(ItemType.FIG_LOG, 8, 100, COMMON),
+            drop(ItemType.MANGROVE_LOG, 4, 100, COMMON), drop(ItemType.ENCHANTED_FIG_LOG, 1, 25, UNCOMMON),
+            drop(ItemType.ENCHANTED_MANGROVE_LOG, 1, 15, UNCOMMON), drop(ItemType.STRONG_WOLF_CATALYST, 1, 0.5, LEGENDARY),
+            drop(ItemType.HOUND_PET, 1, 0.1, RNGESUS));
+
+    public static final MobDefinition ARACHNES_KEEPER = hostile("ARACHNE_KEEPER", "Arachne's Keeper",
+            EntityType.SPIDER, 100, 3_000, 200, 46, 10, 34, RegionType.ARACHNES_SANCTUARY, 1, Material.SPIDER_EYE, 15, 6,
+            new MobType[]{MobType.ARTHROPOD}, drop(ItemType.STRING, 8, 100, COMMON),
+            drop(ItemType.SPIDER_EYE, 8, 100, COMMON), drop(ItemType.ARACHNE_KEEPER_FRAGMENT, 1, 100, UNCOMMON),
+            drop(ItemType.ARACHNE_GLOVES, 1, 5, RARE), drop(ItemType.ARACHNE_BELT, 1, 5, RARE),
+            drop(ItemType.ARACHNE_NECKLACE, 1, 5, RARE), drop(ItemType.ARACHNE_CLOAK, 1, 5, RARE),
+            drop(ItemType.ENCHANTED_SPIDER_EYE, 1, 5, UNCOMMON), drop(ItemType.ENCHANTED_STRING, 1, 5, UNCOMMON));
+
+    public static final MobDefinition ARACHNES_BROOD = brood(100, 4_000, 51, 11, 37);
+    public static final MobDefinition ARACHNES_BROOD_CRYSTAL = brood(200, 20_000, 93, 20, 68);
+
+    public static final MobDefinition ARACHNE = hostile("ARACHNE_300", "Arachne", EntityType.SPIDER,
+            300, 20_000, 300, 652, 217, 261, RegionType.ARACHNES_SANCTUARY, 1, Material.SPIDER_EYE, 15, 7,
+            new MobType[]{MobType.ARTHROPOD, MobType.ARCANE}, drop(ItemType.STRING, 10, 20, 100, COMMON),
+            drop(ItemType.ENCHANTED_STRING, 1, 2, NOT_ZERO_OF_TWO, UNCOMMON), drop(ItemType.SPIDER_EYE, 1, 2, NOT_ZERO_OF_TWO, COMMON),
+            drop(ItemType.ENCHANTED_SPIDER_EYE, 1, 2, NOT_ZERO_OF_TWO, UNCOMMON), drop(ItemType.ARACHNE_FRAGMENT, 1, 100, RARE),
+            drop(ItemType.SOUL_STRING, 5, 6, 100, RARE), drop(ItemType.LUXURIOUS_SPOOL, 1, 100, UNCOMMON),
+            drop(ItemType.ARACHNE_FANG, 1, 10, RARE), drop(ItemType.ARACHNE_HELMET, 1, 10, RARE),
+            drop(ItemType.ARACHNE_CHESTPLATE, 1, 10, RARE), drop(ItemType.ARACHNE_LEGGINGS, 1, 10, RARE),
+            drop(ItemType.ARACHNE_BOOTS, 1, 10, RARE), drop(ItemType.TARANTULA_PET, 1, 2.5, LEGENDARY));
+
+    public static final MobDefinition ARACHNE_CRYSTAL = hostile("ARACHNE_500", "Arachne", EntityType.SPIDER,
+            500, 100_000, 600, 1_072, 357, 429, RegionType.ARACHNES_SANCTUARY, 1, Material.SPIDER_EYE, 15, 7,
+            new MobType[]{MobType.ARTHROPOD, MobType.ARCANE}, drop(ItemType.STRING, 10, 60, 100, COMMON),
+            drop(ItemType.ENCHANTED_STRING, 1, 6, NOT_ZERO_OF_SIX, UNCOMMON), drop(ItemType.SPIDER_EYE, 10, 60, 100, COMMON),
+            drop(ItemType.ENCHANTED_SPIDER_EYE, 1, 6, NOT_ZERO_OF_SIX, UNCOMMON), drop(ItemType.SOUL_STRING, 30, 32, 100, RARE),
+            drop(ItemType.DARK_QUEENS_SOUL_DROP, 1, 100, RARE), drop(ItemType.ARACK, 1, 25, RARE),
+            drop(ItemType.ARACHNE_HELMET, 1, 25, RARE), drop(ItemType.ARACHNE_CHESTPLATE, 1, 25, RARE),
+            drop(ItemType.ARACHNE_LEGGINGS, 1, 25, RARE), drop(ItemType.ARACHNE_BOOTS, 1, 25, RARE),
+            drop(ItemType.TARANTULA_PET, 1, 5, LEGENDARY));
+
     private StandardMobDefinitions() {
+    }
+
+    private static MobDefinition brood(int level, double health, long xp, int coins, int orbs) {
+        return hostile("ARACHNE_BROOD_" + level, "Arachne's Brood", EntityType.CAVE_SPIDER, level, health, 200, xp, coins, orbs,
+                RegionType.ARACHNES_SANCTUARY, 1, Material.SPIDER_EYE, 15, 4, new MobType[]{MobType.ARTHROPOD},
+                drop(ItemType.SPIDER_EYE, 8, 100, COMMON), drop(ItemType.STRING, 8, 100, COMMON));
     }
 
     private static MobDefinition enderman(int level, int population, double health, double damage, long xp, int coins, int orbs) {

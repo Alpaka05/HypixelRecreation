@@ -44,6 +44,25 @@ items:
         texture: e48ee92b9ef1dd9f6083dab113fe1708fde4f4039ad2f85f06f317cefe49f3ad
       - id: SELLABLE
         value: 100
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ARACHNE_FANG
+                amount: 1
+              B:
+                type: VACCINE_TALISMAN
+                amount: 1
+            result:
+              type: VACCINE_RING
+              amount: 1
 
   - id: VACCINE_ARTIFACT
     material: PLAYER_HEAD

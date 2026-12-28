@@ -36,7 +36,7 @@ public class TypeGalateaLoader implements SkyBlockTypeLoader {
 
     @Override
     public void afterInitialize(MinecraftServer server) {
-
+        TrialOfBlueFlames.TRIAL.init();
     }
 
     @Override

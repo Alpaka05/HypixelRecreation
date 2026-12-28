@@ -5,6 +5,8 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.romero.RomeroQuest;
+import net.swofty.type.skyblockgeneric.romero.RomeroStep;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -45,11 +47,32 @@ public class NPCJuliette extends HypixelNPC {
 		SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
 		if (isInDialogue(player)) return;
 
-		setDialogue(player, "q1-start");
+		RomeroStep step = RomeroQuest.step(player);
+		if (step == null) {
+			setDialogue(player, "q10-after-suit");
+			return;
+		}
+		String start = "q" + step.number() + (step == RomeroStep.WEDDING ? "-before-suit" : "-start");
+		switch (RomeroQuest.phase(player)) {
+			case TALK_TO_JULIETTE -> {
+				RomeroQuest.advance(player);
+				setDialogue(player, start);
+			}
+			case FIND_ROMERO -> setDialogue(player, start);
+			case BRING_GIFT -> {
+				RomeroQuest.advance(player);
+				if (step != RomeroStep.SAVANNA_WOODLAND) {
+					player.removeItemFromPlayer(RomeroStep.values()[step.ordinal() - 1].ring(), 1);
+				}
+				player.addAndUpdateItem(step.ring());
+				setDialogue(player, "q" + step.number() + (step == RomeroStep.WEDDING ? "-after-suit" : "-complete"));
+			}
+		}
 	}
 
 	@Override
 	protected DialogueSet[] dialogues(HypixelPlayer player) {
+		String playerName = player == null ? "" : player.getUsername();
 		return List.of(
 
 				DialogueSet.builder().key("completing-step-not-holding").lines(
@@ -199,7 +222,7 @@ public class NPCJuliette extends HypixelNPC {
 
 				DialogueSet.builder().key("q10-after-suit").lines(
 						"We can't thank you enough for bringing us together!",
-						"You're the best, <player>!"
+						"You're the best, " + playerName + "!"
 				).build()
 
 		).toArray(DialogueSet[]::new);

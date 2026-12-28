@@ -184,7 +184,7 @@ public class TypeTheParkLoader implements SkyBlockTypeLoader, RaceInstance {
 			return TaskSchedule.millis(800);
 		}, ExecutionType.TICK_START);
 
-		TrialOfFire.init();
+		TrialOfFire.TRIAL.init();
 		RyanScene.init();
 	}
 
@@ -217,7 +217,7 @@ public class TypeTheParkLoader implements SkyBlockTypeLoader, RaceInstance {
 	}
 
 	@Override
-	public RaceManager getRace() {
+	public RaceManager getRace(SkyBlockPlayer player) {
 		return raceManager;
 	}
 

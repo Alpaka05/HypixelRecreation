@@ -559,6 +559,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: MANGCORE
     - amount: 50000
       rewards:
         - type: XP
