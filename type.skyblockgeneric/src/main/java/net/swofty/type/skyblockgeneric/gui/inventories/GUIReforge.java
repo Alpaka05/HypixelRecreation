@@ -41,6 +41,7 @@ public class GUIReforge extends HypixelInventoryGUI {
         COST_MAP.put(Rarity.EPIC, 2500);
         COST_MAP.put(Rarity.LEGENDARY, 5000);
         COST_MAP.put(Rarity.MYTHIC, 10000);
+        COST_MAP.put(Rarity.DIVINE, 10000);
     }
 
     public GUIReforge() {
@@ -159,7 +160,7 @@ public class GUIReforge extends HypixelInventoryGUI {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                int cost = COST_MAP.get(item.getAttributeHandler().getRarity());
+                int cost = COST_MAP.get(item.getAttributeHandler().getEffectiveRarity());
 
                 if (player.getCoins() - cost < 0) {
                     player.sendMessage(Text.key("gui_reforge.not_enough_coins"));
@@ -192,9 +193,9 @@ public class GUIReforge extends HypixelInventoryGUI {
                 String itemName = StringUtility.toNormalCase(item.getAttributeHandler().getTypeAsString());
 
                 player.sendMessage(Text.key("gui_reforge.success_message",
-                        Text.of("<color:{}>{}", item.getAttributeHandler().getRarity().getColor(), oldPrefix),
+                        Text.of("<color:{}>{}", item.getAttributeHandler().getEffectiveRarity().getColor(), oldPrefix),
                         itemName,
-                        Text.of("<color:{}> {}", item.getAttributeHandler().getRarity().getColor(), selectedReforge.getPrefix())));
+                        Text.of("<color:{}> {}", item.getAttributeHandler().getEffectiveRarity().getColor(), selectedReforge.getPrefix())));
 
                 updateFromItem(item);
             }
@@ -203,7 +204,7 @@ public class GUIReforge extends HypixelInventoryGUI {
             public ItemStack.Builder getItem(HypixelPlayer p) {
                 return ItemStacks.item(Material.ANVIL, 1, Text.key("gui_reforge.reforge_button"),
                     Text.keyLines("gui_reforge.reforge_button.lore",
-                        COST_MAP.get(item.getAttributeHandler().getRarity())));
+                        COST_MAP.get(item.getAttributeHandler().getEffectiveRarity())));
             }
         });
         updateItemStacks(getInventory(), getPlayer());

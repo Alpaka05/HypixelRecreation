@@ -7,11 +7,15 @@ import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
 
@@ -60,6 +64,35 @@ public abstract class SkyBlockRecipe<T> {
     public abstract T setResult(SkyBlockItem result);
 
     public abstract void init();
+
+    /**
+     * The crafted item. A weapon, armor piece or equipment that is upgraded into another one of its kind keeps its
+     * modifiers, and an Etherwarp Merger puts the Etherwarp Conduit onto the item it is crafted with.
+     */
+    public SkyBlockItem getResultOf(ItemStack[] grid) {
+        List<SkyBlockItem> ingredients = Arrays.stream(grid)
+                .filter(stack -> stack != null && !stack.isAir())
+                .map(SkyBlockItem::new)
+                .toList();
+        SkyBlockItem crafted = new SkyBlockItem(result.getItemStack());
+        List<SkyBlockItem> upgraded = ingredients.stream().filter(ingredient -> isSameKind(ingredient, crafted)).toList();
+        if (upgraded.size() == 1) crafted.copyModifiersFrom(upgraded.getFirst());
+
+        if (ingredients.stream().anyMatch(ingredient -> ingredient.getItemType() == ItemType.ETHERWARP_MERGER)) {
+            Map<ItemType, Integer> upgrades = new EnumMap<>(ItemType.class);
+            upgrades.putAll(crafted.getAttributeHandler().getAppliedUpgrades());
+            upgrades.put(ItemType.ETHERWARP_CONDUIT, 1);
+            crafted.getAttributeHandler().setAppliedUpgrades(upgrades);
+        }
+        return crafted;
+    }
+
+    private static boolean isSameKind(SkyBlockItem ingredient, SkyBlockItem crafted) {
+        return ingredient.getAmount() == 1
+                && ingredient.hasComponent(StandardItemComponent.class) && crafted.hasComponent(StandardItemComponent.class)
+                && ingredient.getComponent(StandardItemComponent.class).getType()
+                == crafted.getComponent(StandardItemComponent.class).getType();
+    }
 
     public abstract SkyBlockItem[] consume(SkyBlockItem[] stacks);
 

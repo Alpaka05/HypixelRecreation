@@ -24,6 +24,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -459,6 +460,7 @@ public final class EndDragonManager {
         SkyBlockPlayer killer = lastDamager == null ? null : SkyBlockGenericLoader.getFromUUID(lastDamager);
         if (killer != null) {
             killer.addAndUpdateItem(dragon.getVariant().fragment(), 2);
+            Essence.DRAGON.add(killer, dragon.getVariant() == EndDragonVariant.SUPERIOR ? 10 : 5);
             killer.addAndUpdateItem(ItemType.DRAGON_SCALE);
             if (ThreadLocalRandom.current().nextDouble() < 0.1) killer.addAndUpdateItem(ItemType.DRAGON_CLAW);
         }

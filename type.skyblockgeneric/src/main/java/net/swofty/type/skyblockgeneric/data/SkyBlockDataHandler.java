@@ -572,6 +572,24 @@ public class SkyBlockDataHandler extends DataHandler {
         UNDEAD_ESSENCE("undead_essence", false, false, false,
                 DatapointLong.class, new DatapointLong("undead_essence", 0L)),
 
+        SPIDER_ESSENCE("spider_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("spider_essence", 0L)),
+
+        DRAGON_ESSENCE("dragon_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("dragon_essence", 0L)),
+
+        GOLD_ESSENCE("gold_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("gold_essence", 0L)),
+
+        DIAMOND_ESSENCE("diamond_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("diamond_essence", 0L)),
+
+        ICE_ESSENCE("ice_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("ice_essence", 0L)),
+
+        FOSSIL_ESSENCE("fossil_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("fossil_essence", 0L)),
+
         RACE_BEST_TIME("race_best_time", false, false, false, DatapointMapStringLong.class,
                 new DatapointMapStringLong("race_best_time")),
 

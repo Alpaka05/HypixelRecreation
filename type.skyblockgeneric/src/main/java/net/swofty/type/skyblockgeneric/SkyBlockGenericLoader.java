@@ -70,6 +70,7 @@ import net.swofty.type.skyblockgeneric.fishing.registry.TreasureRegistry;
 import net.swofty.type.skyblockgeneric.furniture.Furniture;
 import net.swofty.type.skyblockgeneric.hunting.HuntrapService;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemUpgradeCosts;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CraftableComponent;
 import net.swofty.type.skyblockgeneric.item.components.MuseumComponent;
@@ -190,6 +191,11 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
             }
         } catch (IOException e) {
             Logger.error("Failed to scan for YAML files", e);
+        }
+        try {
+            ItemUpgradeCosts.load(new File(configDir, "item_upgrades.yml"));
+        } catch (IOException e) {
+            Logger.error("Failed to load item upgrade costs", e);
         }
         FishingRegistry.loadAll();
         TreasureRegistry.loadAll();

@@ -16,6 +16,15 @@ public final class CatacombsLevels {
             15_000_000, 19_000_000, 24_000_000, 30_000_000, 38_000_000, 48_000_000, 60_000_000, 75_000_000, 93_000_000, 116_250_000
     };
 
+    private static final int[] STAT_BOOSTS = {10, 15, 20, 25, 31, 38, 46, 55};
+    private static final int LATER_STAT_BOOST = 10;
+
+    /** By how many percent a Catacombs level raises the statistics of Dungeon items inside The Catacombs. */
+    public static int statBoost(int level) {
+        int last = STAT_BOOSTS.length - 1;
+        return level <= last ? STAT_BOOSTS[level] : STAT_BOOSTS[last] + (level - last) * LATER_STAT_BOOST;
+    }
+
     public static int level(double experience) {
         double remaining = experience;
         int level = 0;

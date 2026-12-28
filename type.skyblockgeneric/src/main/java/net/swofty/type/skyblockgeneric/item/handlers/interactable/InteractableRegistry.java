@@ -9,6 +9,7 @@ import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BoxOfJunk;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIEnrichmentSwapper;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.GUISkyBlockMenu;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.utility.JerryInformation;
@@ -35,6 +36,9 @@ public class InteractableRegistry {
         // how slayer quests are started away from the Hub, the Crimson Isle above all.
         register("MADDOX_BATPHONE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> net.swofty.type.skyblockgeneric.slayer.MaddoxPhone.call(player))
+        ).build());
+        register("ACCESSORY_ENRICHMENT_SWAPPER", InteractableItemConfig.builder().rightClickHandler(
+                (player, skyBlockItem) -> player.openView(new GUIEnrichmentSwapper())
         ).build());
         registerBaitBox("COMMON", ItemType.COMMON_BAIT);
         registerBaitBox("UNCOMMON", ItemType.UNCOMMON_BAIT);

@@ -26,11 +26,12 @@ public class GUIDungeonBlacksmith extends StatelessView {
                 <7>materials.
 
                 <e>Click to view!"""), (_, viewCtx) -> viewCtx.push(new GUISalvageItem()));
-        layout.slot(24, ItemStacks.item(Material.DIAMOND_SWORD, """
-                <a>Upgrade Items
-                <7>Upgrade items using materials and
-                <d>Essence <7>to improve their stats!
+        layout.slot(22, ItemStacks.item(Material.WITHER_SKELETON_SKULL, """
+                <a>Essence Crafting
+                <7>Upgrade items or convert regular
+                <7>items into Dungeon items using
+                <d>Essence<7>!
 
-                <e>Click to view!"""), (_, viewCtx) -> viewCtx.push(new GUIUpgradeItem()));
+                <e>Click to view!"""), (_, viewCtx) -> viewCtx.push(new GUIEssenceCrafting()));
     }
 }

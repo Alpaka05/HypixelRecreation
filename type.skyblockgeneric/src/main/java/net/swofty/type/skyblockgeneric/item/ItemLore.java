@@ -27,6 +27,8 @@ import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
+import net.swofty.type.skyblockgeneric.item.upgrade.DungeonStatistics;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemUpgrades;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
@@ -61,7 +63,7 @@ public class ItemLore {
 	public void updateLore(@Nullable SkyBlockPlayer player) {
 		SkyBlockItem item = new SkyBlockItem(stack);
 		ItemAttributeHandler handler = item.getAttributeHandler();
-		Rarity rarity = handler.isRecombobulated() ? handler.getRarity().upgrade() : handler.getRarity();
+		Rarity rarity = handler.getEffectiveRarity();
 
 		Text displayName = displayName(item, stack.material());
 
@@ -92,6 +94,7 @@ public class ItemLore {
 		fillCustomLore(lore);
 		fillConfigLore(lore);
 		fillAbilities(lore);
+		fillStatsBook(lore);
 		fillPickaxeAbility(lore);
 		fillBlazeDagger(lore);
 		fillFullSetBonus(lore);
@@ -172,7 +175,8 @@ public class ItemLore {
 		TextBody.Section section = lore.section(LoreText.Sections.STATS);
 
 		for (ItemStatistic statistic : RENDERED_STATISTICS) {
-			Text line = statisticLine(item, statistic, statistics.getOverall(statistic), handler.getReforge(), rarity);
+			Text line = statisticLine(item, statistic, statistics.getOverall(statistic), handler.getReforge(), rarity,
+					lore.viewer());
 			if (line != null) section.line(line);
 		}
 
@@ -183,7 +187,7 @@ public class ItemLore {
 	}
 
 	private static @Nullable Text statisticLine(SkyBlockItem item, ItemStatistic statistic, double overallValue,
-												Reforge reforge, Rarity rarity) {
+												Reforge reforge, Rarity rarity, @Nullable SkyBlockPlayer viewer) {
 		if (!statistic.isRendered()) return null;
 
 		double reforgeValue = 0;
@@ -202,23 +206,50 @@ public class ItemLore {
 			}
 		}
 		overallValue += hpbValue;
+		overallValue += ItemModifier.statisticsOf(item).getOverall(statistic);
 
 		if (overallValue == 0) return null;
 
 		String name = StringUtility.toNormalCase(statistic.getDisplayName());
 		TextColor colour = statistic.getLoreColor();
 		Text line = statistic.getIsPercentage()
-				? Text.of("<7>{}: <color:{}>{}%", name, colour, Math.round(overallValue))
-				: Text.of("<7>{}: <color:{}>+{}", name, colour, Math.round(overallValue));
+				? Text.of("<7>{}: <color:{}>{}%", name, colour, amount(overallValue))
+				: Text.of("<7>{}: <color:{}>+{}", name, colour, amount(overallValue));
 
 		long hotPotato = Math.round(hpbValue);
 		long reforged = Math.round(reforgeValue);
 		long gems = Math.round(gemstoneValue);
 		line = line.appendIf(hpbValue != 0, "<e> ({}{})", hotPotato >= 1 ? "+" : "", hotPotato);
+		line = appendModifiers(line, item, statistic);
 		line = line.appendIf(reforgeValue != 0, "<9> ({}{})", reforged > 0 ? "+" : "", reforged);
 		line = line.appendIf(gemstoneValue != 0, "<d> ({}{})", gems >= 1 ? "+" : "", gems);
 
+		if (item.getAttributeHandler().isDungeonItem()) {
+			int catacombsLevel = viewer == null ? 0 : viewer.getDungeonData().catacombsLevel();
+			double dungeonValue = DungeonStatistics.boost(item, ItemStatistics.empty().addBase(statistic, overallValue), catacombsLevel)
+					.getBase(statistic);
+			line = line.append(statistic.getIsPercentage() ? "<8> (+{}%)" : "<8> (+{})", amount(dungeonValue));
+		}
 		return line;
+	}
+
+	private static Text appendModifiers(Text line, SkyBlockItem item, ItemStatistic statistic) {
+		for (Map.Entry<ItemType, Integer> applied : item.getAttributeHandler().getAppliedUpgrades().entrySet()) {
+			ItemModifier modifier = ItemModifier.of(applied.getKey());
+			if (modifier == null || !modifier.getStatistics().containsKey(statistic)) continue;
+			String value = amount(modifier.getStatistics().get(statistic) * applied.getValue());
+			line = line.append(switch (modifier) {
+				case THE_ART_OF_WAR, THE_ART_OF_PEACE -> "<6> [+{}]";
+				case FARMING_FOR_DUMMIES -> "<2> (+{})";
+				default -> "<9> [+{}]";
+			}, value);
+		}
+		return line;
+	}
+
+	private static String amount(double value) {
+		double rounded = Math.round(value * 10) / 10D;
+		return String.format(Locale.US, rounded == Math.rint(rounded) ? "%,.0f" : "%,.1f", rounded);
 	}
 
 	private static void fillGemstones(LoreText lore) {
@@ -389,21 +420,23 @@ public class ItemLore {
 
 	private static void fillAbilities(LoreText lore) {
 		SkyBlockItem item = lore.item();
-		if (!item.hasComponent(AbilityComponent.class)) return;
+		List<RegisteredAbility> itemAbilities = AbilityComponent.of(item);
+		ItemModifier scroll = ItemModifier.appliedOf(item, ItemModifier.Group.POWER_SCROLL);
 
 		TextBody.Section abilities = lore.section(LoreText.Sections.ABILITIES);
 		int index = 0;
-		for (RegisteredAbility ability : item.getComponent(AbilityComponent.class).getAbilities()) {
+		for (RegisteredAbility ability : itemAbilities) {
 			TextBody.Section section = abilities.child("ability_" + index++).separated();
 
-			section.line(Text.key("items.lore.ability_label",
+			Text label = Text.key("items.lore.ability_label",
 					Text.parseLenient(ability.getName()),
-					ability.getActivation().getDisplay()));
+					ability.getActivation().getDisplay());
+			section.line(scroll == null ? label : Text.of(scrollColour(scroll) + "⦾ {}", label));
 			Text.of("<7><wrap:40>{}</wrap>",
 							Text.parseLenient(ability.getDescription().apply(lore.viewer(), item)))
 					.lines().forEach(section::line);
 
-			String costDisplay = ability.getCost().getLoreDisplay();
+			String costDisplay = ability.getCost().getLoreDisplay(item);
 			if (costDisplay != null) section.line(Text.parseLenient(costDisplay));
 
 			if (ability.getCooldownTicks() >= 20) {
@@ -411,6 +444,24 @@ public class ItemLore {
 						StringUtility.decimalify(ability.getCooldownTicks() / 20D, 1));
 			}
 		}
+	}
+
+	private static String scrollColour(ItemModifier scroll) {
+		return switch (scroll) {
+			case RUBY_POWER_SCROLL -> "<c>";
+			case SAPPHIRE_POWER_SCROLL -> "<b>";
+			case JASPER_POWER_SCROLL -> "<d>";
+			case AMETHYST_POWER_SCROLL -> "<5>";
+			case AMBER_POWER_SCROLL -> "<6>";
+			default -> "<f>";
+		};
+	}
+
+	private static void fillStatsBook(LoreText lore) {
+		SkyBlockItem item = lore.item();
+		if (ItemModifier.BOOK_OF_STATS.countOn(item) == 0) return;
+		lore.section(LoreText.Sections.CUSTOM_AFTER_ABILITY).line(Text.of(item.hasComponent(HotPotatoableComponent.class)
+				? "<f>Kills: <6>{}" : "<f>Crops: <6>{}", StringUtility.commaify(item.getAttributeHandler().getStatsBookCount())));
 	}
 
 	private static void fillFullSetBonus(LoreText lore) {
@@ -535,11 +586,15 @@ public class ItemLore {
 
 	private static Text starredName(SkyBlockItem item, Text displayName) {
 		int upgradeLevel = item.getAttributeHandler().getUpgradeLevel();
-		return upgradeLevel == 0 ? displayName : displayName.append(" {}", ItemUpgrades.stars(upgradeLevel));
+		return upgradeLevel == 0 ? displayName : displayName.append(" {}", ItemUpgrades.stars(item));
 	}
 
 	private static Text displayRarity(SkyBlockItem item, Rarity rarity) {
 		Component display = rarity.getDisplay();
+		if (item.getAttributeHandler().isDungeonItem()) {
+			display = display.appendSpace().append(Component.text(
+					item.hasComponent(ExtraRarityComponent.class) ? "DUNGEON" : "DUNGEON ITEM"));
+		}
 
 		if (item.hasComponent(ExtraRarityComponent.class)) {
 			display = display.appendSpace().append(Text.parseLenient(

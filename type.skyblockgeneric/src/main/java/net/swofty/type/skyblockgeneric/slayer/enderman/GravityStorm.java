@@ -41,7 +41,7 @@ public final class GravityStorm {
         });
     }
 
-    private static void pull(SkyBlockMob mob, Pos centre) {
+    public static void pull(SkyBlockMob mob, Pos centre) {
         Vec path = centre.sub(mob.getPosition()).asVec();
         double distance = path.length();
         mob.getVanillaNavigator().stop();

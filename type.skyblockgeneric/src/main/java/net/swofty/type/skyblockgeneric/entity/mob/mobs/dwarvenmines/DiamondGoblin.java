@@ -90,7 +90,8 @@ public class DiamondGoblin extends OwnedGoblin {
 			@Override
 			public @NonNull List<LootRecord> getLootTable() {
 				return List.of(
-                        new LootRecord(ItemType.MITHRIL, 32, 100, BestiaryDropRarity.COMMON)
+                        new LootRecord(ItemType.MITHRIL, 32, 100, BestiaryDropRarity.COMMON),
+                        new LootRecord(ItemType.DIAMOND_ESSENCE, 8, 100, BestiaryDropRarity.COMMON)
 				);
 			}
 

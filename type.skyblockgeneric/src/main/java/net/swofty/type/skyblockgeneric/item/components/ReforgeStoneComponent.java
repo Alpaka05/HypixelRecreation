@@ -28,7 +28,7 @@ public class ReforgeStoneComponent extends SkyBlockItemComponent {
                 (upgradeItem, sacrificeItem, player) -> 0,
                 (player, upgradeItem, sacrificeItem) -> {
                     int cost = applicationCosts.getOrDefault(
-                            upgradeItem.getAttributeHandler().getRarity(), 0);
+                            upgradeItem.getAttributeHandler().getEffectiveRarity(), 0);
                     if (player.getCoins() < cost) {
                         player.sendMessage("<c>You don't have enough coins to apply this reforge!");
                         return false;

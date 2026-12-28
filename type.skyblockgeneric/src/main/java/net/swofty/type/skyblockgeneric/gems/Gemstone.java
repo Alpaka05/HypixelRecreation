@@ -59,7 +59,7 @@ public enum Gemstone {
 
             if (correspondingStatistic != statistic) continue;
             toReturn += GemStats.getFromGemstoneAndRarity(gemstone, gemRarity)
-                    .getFromRarity(item.getAttributeHandler().getRarity());
+                    .getFromRarity(item.getAttributeHandler().getEffectiveRarity());
         }
 
         return toReturn;

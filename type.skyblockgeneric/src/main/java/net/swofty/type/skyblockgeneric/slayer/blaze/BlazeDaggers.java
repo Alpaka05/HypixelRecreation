@@ -17,6 +17,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
+import net.swofty.type.skyblockgeneric.item.upgrade.PowerScrolls;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.HitType;
@@ -91,6 +92,7 @@ public final class BlazeDaggers {
         player.showTitle(Title.title(Text.of(next.formatted()).asComponent(), Component.empty(),
             Title.Times.times(Duration.ZERO, Duration.ofMillis(800), Duration.ofMillis(200))));
         player.playSound(Sound.sound(Key.key("entity.blaze.shoot"), Sound.Source.PLAYER, 0.6f, 1.6f));
+        PowerScrolls.trigger(player, item);
     }
 
     /** How much more a hit with this item does to a mob of these types; 1 for anything but a blaze dagger. */

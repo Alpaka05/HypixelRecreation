@@ -9,6 +9,9 @@ import java.util.Map;
 
 @Getter
 public class HotPotatoableComponent extends SkyBlockItemComponent {
+    private static final int HOT_POTATO_BOOKS = 10;
+    private static final int FUMING_POTATO_BOOKS = 5;
+
     private final PotatoType potatoType;
 
     private final Map<ItemType, Integer> applicableItems;
@@ -16,7 +19,7 @@ public class HotPotatoableComponent extends SkyBlockItemComponent {
     public HotPotatoableComponent(PotatoType type) {
         this.potatoType = type;
 
-        applicableItems = Map.of(ItemType.HOT_POTATO_BOOK, 10, ItemType.FUMING_POTATO_BOOK, 5);// new ApplicableItem[]{new ApplicableItem(ItemType.HOT_POTATO_BOOK, 10), new ApplicableItem(ItemType.FUMING_POTATO_BOOK, 5)};
+        applicableItems = Map.of(ItemType.HOT_POTATO_BOOK, HOT_POTATO_BOOKS, ItemType.FUMING_POTATO_BOOK, FUMING_POTATO_BOOKS);
     }
 
     public HotPotatoableComponent(PotatoType type, Map<ItemType, Integer> applicableItems) {
@@ -34,7 +37,8 @@ public class HotPotatoableComponent extends SkyBlockItemComponent {
 
     public boolean canApply(ItemType type, int appliedBooks) {
         if (!canApply(type)) return false;
-        int maximum = type == ItemType.FUMING_POTATO_BOOK ? 15 : 10;
-        return appliedBooks < maximum;
+        return type == ItemType.FUMING_POTATO_BOOK
+                ? appliedBooks >= HOT_POTATO_BOOKS && appliedBooks < HOT_POTATO_BOOKS + FUMING_POTATO_BOOKS
+                : appliedBooks < HOT_POTATO_BOOKS;
     }
 }

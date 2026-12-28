@@ -3,13 +3,22 @@ package net.swofty.type.skyblockgeneric.item.handlers.anvilcombine;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeHotPotatoBookData;
+import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.AnvilCombinableComponent;
 import net.swofty.type.skyblockgeneric.item.components.EnchantableComponent;
+import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
 import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
+import net.swofty.type.skyblockgeneric.item.components.PetComponent;
+import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
+import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
+import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -45,6 +54,30 @@ public class AnvilCombineRegistry {
                     return false;
                 },
                 (SkyBlockItem upgradeItem, SkyBlockItem sacrificeItem, SkyBlockPlayer player) -> 0
+        ));
+        register("ITEM_MODIFIER", new AnvilCombineHandler(
+                (upgradeItem, sacrificeItem) -> modifier(sacrificeItem).applyTo(upgradeItem),
+                (player, upgradeItem, sacrificeItem) -> modifier(sacrificeItem).canApplyTo(upgradeItem),
+                (upgradeItem, sacrificeItem, player) -> modifier(sacrificeItem).getLevelCost()
+        ));
+        register("RECOMBOBULATOR", new AnvilCombineHandler(
+                (upgradeItem, sacrificeItem) -> upgradeItem.getAttributeHandler().setRecombobulated(true),
+                (player, upgradeItem, sacrificeItem) -> canRecombobulate(upgradeItem),
+                (upgradeItem, sacrificeItem, player) -> 0
+        ));
+        register("SIL_EX", new AnvilCombineHandler(
+                (upgradeItem, sacrificeItem) -> {
+                    int level = upgradeItem.getAttributeHandler().getEnchantment(EnchantmentType.EFFICIENCY).level();
+                    upgradeItem.getAttributeHandler().removeEnchantment(EnchantmentType.EFFICIENCY);
+                    upgradeItem.getAttributeHandler().addEnchantment(
+                            new SkyBlockEnchantment(EnchantmentType.EFFICIENCY, level + 1));
+                },
+                (player, upgradeItem, sacrificeItem) -> {
+                    SkyBlockEnchantment efficiency = upgradeItem.getAttributeHandler().getEnchantment(EnchantmentType.EFFICIENCY);
+                    return HotmAbilityService.isPickaxe(upgradeItem) && upgradeItem.getItemType() != ItemType.STONK
+                            && efficiency != null && efficiency.level() >= 5 && efficiency.level() < 10;
+                },
+                (upgradeItem, sacrificeItem, player) -> 0
         ));
         register("GOLDEN_BOUNTY", new AnvilCombineHandler(
                 (upgradeItem, sacrificeItem) -> {
@@ -144,6 +177,41 @@ public class AnvilCombineRegistry {
     private static Set<EnchantItemGroups> weaponGroups() {
         return Set.of(EnchantItemGroups.SWORD, EnchantItemGroups.LONG_SWORD,
                 EnchantItemGroups.FISHING_WEAPON, EnchantItemGroups.GAUNTLET);
+    }
+
+    private static ItemModifier modifier(SkyBlockItem sacrificeItem) {
+        return ItemModifier.of(sacrificeItem.getAttributeHandler().getPotentialType());
+    }
+
+    /** Pets, pet items, rod parts and reforge stones are the only items that cannot be recombobulated. */
+    public static boolean canRecombobulate(SkyBlockItem item) {
+        return item.getAmount() == 1 && !item.getAttributeHandler().isRecombobulated()
+                && !item.hasComponent(PetComponent.class) && !item.hasComponent(PetItemComponent.class)
+                && !item.hasComponent(FishingRodPartComponent.class) && !item.hasComponent(ReforgeStoneComponent.class);
+    }
+
+    /**
+     * Pays for and applies one {@code sacrificeItem}, shared by the Anvil and The Hex. The caller takes the sacrificed
+     * item away.
+     *
+     * @return the upgraded copy, or null if it cannot be applied or paid
+     */
+    public static @Nullable SkyBlockItem combine(SkyBlockPlayer player, SkyBlockItem upgradeItem, SkyBlockItem sacrificeItem) {
+        if (!sacrificeItem.hasComponent(AnvilCombinableComponent.class)) return null;
+        AnvilCombinableComponent component = sacrificeItem.getComponent(AnvilCombinableComponent.class);
+        if (!component.canApply(player, upgradeItem, sacrificeItem)) return null;
+
+        int requiredLevels = component.applyCostLevels(upgradeItem, sacrificeItem, player);
+        if (player.getLevel() < requiredLevels) {
+            player.sendMessage(Text.key("gui_anvil.not_enough_levels"));
+            return null;
+        }
+        if (!component.onCraft(player, upgradeItem, sacrificeItem)) return null;
+        player.setLevel(player.getLevel() - requiredLevels);
+
+        SkyBlockItem result = new SkyBlockItem(upgradeItem.getItemStack());
+        component.apply(result, sacrificeItem);
+        return result;
     }
 
     public static void register(String id, AnvilCombineHandler handler) {

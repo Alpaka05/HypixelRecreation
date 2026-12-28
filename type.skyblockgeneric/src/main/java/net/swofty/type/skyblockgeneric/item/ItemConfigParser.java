@@ -42,6 +42,7 @@ import net.swofty.type.skyblockgeneric.item.components.DecorationHeadComponent;
 import net.swofty.type.skyblockgeneric.item.components.DefaultSoulboundComponent;
 import net.swofty.type.skyblockgeneric.item.components.DisableAnimationComponent;
 import net.swofty.type.skyblockgeneric.item.components.DrillComponent;
+import net.swofty.type.skyblockgeneric.item.components.DungeonItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.EnchantableComponent;
 import net.swofty.type.skyblockgeneric.item.components.EnchantedComponent;
 import net.swofty.type.skyblockgeneric.item.components.ExperienceBottleComponent;
@@ -389,7 +390,7 @@ public class ItemConfigParser {
 					String display = safeConfig.getString("display");
 					yield new ExtraRarityComponent(display);
 				}
-				case "DUNGEON_ITEM" -> new ExtraRarityComponent("DUNGEON ITEM");
+				case "DUNGEON_ITEM" -> new DungeonItemComponent();
 				case "EXTRA_UNDER_NAME" -> {
 					if (safeConfig.containsKey("displays")) {
 						List<String> displays = safeConfig.getList("displays", String.class);
@@ -845,7 +846,7 @@ public class ItemConfigParser {
 		}
 	}
 
-	private static List<UpgradesComponent.UpgradeRequirement> parseUpgradeRequirements(List<Map<String, Object>> configs) {
+	public static List<UpgradesComponent.UpgradeRequirement> parseUpgradeRequirements(List<Map<String, Object>> configs) {
 		List<UpgradesComponent.UpgradeRequirement> requirements = new ArrayList<>();
 		for (Map<String, Object> config : configs) {
 			SafeConfig requirement = SafeConfig.of(config);

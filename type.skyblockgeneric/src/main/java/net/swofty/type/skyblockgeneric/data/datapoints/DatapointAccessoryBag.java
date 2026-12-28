@@ -126,7 +126,7 @@ public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryB
         public List<SkyBlockItem> getUniqueAccessories(Rarity rarity) {
             List<SkyBlockItem> talismans = new ArrayList<>(List.of());
             for (SkyBlockItem item : getUniqueAccessories()) {
-                if (rarity == item.getAttributeHandler().getRarity()) {
+                if (rarity == item.getAttributeHandler().getEffectiveRarity()) {
                     talismans.add(item);
                 }
             }
