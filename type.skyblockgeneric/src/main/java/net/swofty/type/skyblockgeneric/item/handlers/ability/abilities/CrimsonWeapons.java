@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility.AbilityActivation;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
+import net.swofty.type.skyblockgeneric.item.set.effects.BerserkerBerserkEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import net.swofty.type.skyblockgeneric.utility.AbilityDamage;
@@ -237,7 +238,7 @@ public final class CrimsonWeapons {
         private HealthManaCost(int mana, ToDoubleFunction<SkyBlockPlayer> health, String healthDisplay) {
             super(mana);
             this.mana = mana;
-            this.health = health;
+            this.health = player -> health.applyAsDouble(player) * BerserkerBerserkEffect.healthCostMultiplier(player);
             this.healthDisplay = healthDisplay;
         }
 

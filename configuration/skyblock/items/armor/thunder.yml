@@ -3,6 +3,10 @@ items:
     material: PLAYER_HEAD
     name: Thunder Helmet
     rarity: EPIC
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>10% <7>and"
+      - "<7>damage dealt is increased by <c>1.2x<7>."
     default_statistics:
       health: 200
       defense: 175
@@ -13,10 +17,75 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 4a93d2bf999a7fe052bf6795e0a0bc7555cc1e014c667fa86dc421cb186d5b67
+      - id: SELLABLE
+        value: 125000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 36
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 2
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 3
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 120}]
+          - level: 4
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 5
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 6
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 8
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 25}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 9
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 30}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 10
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MMM"
+              - "MOM"
+            ingredients:
+              M:
+                type: THUNDER_SHARDS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: THUNDER_HELMET
+              amount: 1
   - id: THUNDER_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Thunder Chestplate
     rarity: EPIC
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>10% <7>and"
+      - "<7>damage dealt is increased by <c>1.2x<7>."
     default_statistics:
       health: 250
       defense: 225
@@ -25,10 +94,80 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '36'
+        g: '221'
+        b: '229'
+      - id: SELLABLE
+        value: 200000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 36
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 2
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 3
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 120}]
+          - level: 4
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 5
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 6
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 8
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 25}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 9
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 30}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 10
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MOM"
+              - "MMM"
+              - "MMM"
+            ingredients:
+              M:
+                type: THUNDER_SHARDS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: THUNDER_CHESTPLATE
+              amount: 1
   - id: THUNDER_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Thunder Leggings
     rarity: EPIC
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>10% <7>and"
+      - "<7>damage dealt is increased by <c>1.2x<7>."
     default_statistics:
       health: 225
       defense: 200
@@ -37,10 +176,80 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '36'
+        g: '221'
+        b: '229'
+      - id: SELLABLE
+        value: 175000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 36
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 2
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 3
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 120}]
+          - level: 4
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 5
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 6
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 8
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 25}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 9
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 30}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 10
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MMM"
+              - "MOM"
+              - "MOM"
+            ingredients:
+              M:
+                type: THUNDER_SHARDS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: THUNDER_LEGGINGS
+              amount: 1
   - id: THUNDER_BOOTS
     material: LEATHER_BOOTS
     name: Thunder Boots
     rarity: EPIC
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>10% <7>and"
+      - "<7>damage dealt is increased by <c>1.2x<7>."
     default_statistics:
       health: 175
       defense: 150
@@ -49,3 +258,68 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '36'
+        g: '221'
+        b: '229'
+      - id: SELLABLE
+        value: 100000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 36
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 2
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 3
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 120}]
+          - level: 4
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 8}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 5
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 6
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 8
+            requirements: [{type: ITEM, item: THUNDER_SHARDS, amount: 25}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 9
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 30}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 10
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MOM"
+              - "MOM"
+            ingredients:
+              M:
+                type: THUNDER_SHARDS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: THUNDER_BOOTS
+              amount: 1

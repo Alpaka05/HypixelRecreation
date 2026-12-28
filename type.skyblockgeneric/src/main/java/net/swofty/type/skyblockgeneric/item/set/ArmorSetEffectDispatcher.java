@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.set;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.set.effects.HollowSpiritEffect;
@@ -28,7 +29,7 @@ public final class ArmorSetEffectDispatcher {
                 if (effect.isActive(context)) damage = effect.modifyIncomingDamage(context, mob, damage);
             }
         }
-        return damage;
+        return (float) (damage * MagmaticArmor.damageTakenMultiplier(player, mob));
     }
 
     public static float modifyOutgoingDamage(SkyBlockPlayer player, SkyBlockMob mob, float damage) {
@@ -40,7 +41,7 @@ public final class ArmorSetEffectDispatcher {
                 if (effect.isActive(context)) damage = effect.modifyOutgoingDamage(context, mob, damage);
             }
         }
-        return damage;
+        return (float) (damage * MagmaticArmor.damageDealtMultiplier(player, mob));
     }
 
     public static int modifyManaCost(SkyBlockPlayer player, int manaCost) {
@@ -80,6 +81,13 @@ public final class ArmorSetEffectDispatcher {
     public static void onMobHit(SkyBlockPlayer player, SkyBlockMob mob, float damage, SetHitType hitType) {
         forEachActive(player, (context, effect) -> effect.onMobHit(context, mob, damage, hitType));
         HollowSpiritEffect.supportNearbyWearers(player);
+    }
+
+    public static ItemStatistics statisticsAgainst(SkyBlockPlayer player, SkyBlockMob mob) {
+        ItemStatistics[] total = {ItemStatistics.empty()};
+        forEachActive(player, (context, effect) ->
+                total[0] = ItemStatistics.add(total[0], effect.getStatisticsAgainst(context, mob)));
+        return total[0];
     }
 
     public static void onSneak(SkyBlockPlayer player) {

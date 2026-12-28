@@ -21,7 +21,7 @@ import java.util.Objects;
  *
  * Sections that Hypixel renders flush against each other are declared as one parent holding children:
  * {@link Sections#GEMSTONES} hangs off {@link Sections#STATS}, and the whole footer run of
- * {@link Sections#REFORGEABLE}, {@link Sections#SOULBOUND}, {@link Sections#STATS_WHEN_SHOT},
+ * {@link Sections#REFORGEABLE}, {@link Sections#SOULBOUND}, {@link Sections#REQUIREMENTS}, {@link Sections#STATS_WHEN_SHOT},
  * {@link Sections#UNFINISHED} and {@link Sections#RARITY_FOOTER} hangs off a single separated group, so the
  * group takes one leading blank between it and the body while its members stay glued together.
  * {@link Sections#ABSOLUTE} sits ahead of the whole layout for items that replace the document wholesale.
@@ -47,6 +47,7 @@ public final class LoreText {
         public static final String RECIPES = "recipes";
         public static final String REFORGEABLE = "reforgeable";
         public static final String SOULBOUND = "soulbound";
+        public static final String REQUIREMENTS = "requirements";
         public static final String STATS_WHEN_SHOT = "stats_when_shot";
         public static final String UNFINISHED = "unfinished";
         public static final String DYE_COLOR = "dye_color";
@@ -77,6 +78,7 @@ public final class LoreText {
             Sections.GEMSTONES, Sections.STATS,
             Sections.REFORGEABLE, FOOTER_GROUP,
             Sections.SOULBOUND, FOOTER_GROUP,
+            Sections.REQUIREMENTS, FOOTER_GROUP,
             Sections.STATS_WHEN_SHOT, FOOTER_GROUP,
             Sections.UNFINISHED, FOOTER_GROUP,
             Sections.DYE_COLOR, FOOTER_GROUP,
@@ -147,6 +149,7 @@ public final class LoreText {
         TextBody.Section footer = body.section(FOOTER_GROUP, FOOTER_ORDER).separated();
         footer.child(Sections.REFORGEABLE);
         footer.child(Sections.SOULBOUND);
+        footer.child(Sections.REQUIREMENTS);
         footer.child(Sections.STATS_WHEN_SHOT);
         footer.child(Sections.UNFINISHED);
         footer.child(Sections.DYE_COLOR);

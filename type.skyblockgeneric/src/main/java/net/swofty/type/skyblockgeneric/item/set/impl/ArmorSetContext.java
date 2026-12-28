@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.item.set.impl;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -46,7 +47,9 @@ public record ArmorSetContext(
         for (SkyBlockItem item : player.getArmor()) {
             if (item == null) continue;
             ItemType itemType = item.getAttributeHandler().getPotentialType();
-            if (itemType != null) wornItems.add(itemType);
+            if (itemType == null) continue;
+            if (KuudraTier.isKuudraArmor(itemType) && !ItemRequirementsComponent.canUse(item, player)) continue;
+            wornItems.add(itemType);
         }
         return wornItems;
     }

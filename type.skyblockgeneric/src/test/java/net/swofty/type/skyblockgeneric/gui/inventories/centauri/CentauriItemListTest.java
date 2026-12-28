@@ -34,6 +34,7 @@ import net.swofty.type.skyblockgeneric.gui.inventories.GUICreative;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
@@ -257,8 +258,10 @@ class CentauriItemListTest {
                 ItemStack stack = session.inventory().getItemStack(slot);
                 int index = page * PAGE_SIZE + slot / 9 * 7 + slot % 9 - 8;
                 if (!String.valueOf(stack.get(DataComponents.LORE)).contains("Failed to load lore")) continue;
-                // Pets name their skill, which is only found from the server directory
-                if (IN_SERVER_DIRECTORY || items.get(index).category() != PETS) failed.add(items.get(index).name());
+                // Pets and requirements name a skill, which is only found from the server directory
+                boolean namesSkill = items.get(index).category() == PETS
+                        || items.get(index).create().hasComponent(ItemRequirementsComponent.class);
+                if (IN_SERVER_DIRECTORY || !namesSkill) failed.add(items.get(index).name());
             }
         }
         assertEquals(List.of(), failed);

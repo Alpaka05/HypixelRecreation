@@ -35,6 +35,29 @@ public class CrimsonIsleService {
         return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.CRIMSON_ISLE, DatapointCrimsonIsle.class);
     }
 
+    public static int getAvailablePearls(SkyBlockPlayer player) {
+        return getData(player).getAvailablePearls(LocalDate.now(ZoneOffset.UTC).toEpochDay());
+    }
+
+    /** Matriarch's Perfume makes the Matriarch produce another batch of Heavy Pearls. */
+    public static boolean applyPerfume(SkyBlockPlayer player) {
+        if (getAvailablePearls(player) > 0) {
+            player.sendMessage("<c>There are pearls left in the matriarch!");
+            player.sendMessage("<c>Applying the perfume like this could confuse the beast and cause her to implode.");
+            return false;
+        }
+        CrimsonIsleData data = getData(player);
+        if (data.getPerfumesUsed() >= CrimsonIsleData.DAILY_PERFUMES) {
+            player.sendMessage("<c>You've already used perfume 4 times in the last 24 hours!");
+            player.sendMessage("<c>You have to wait, otherwise the smell might stick to you forever!");
+            return false;
+        }
+        data.applyPerfume();
+        save(player, data);
+        player.playSuccessSound();
+        return true;
+    }
+
     public static void joinFaction(SkyBlockPlayer player, CrimsonFaction faction) {
         CrimsonIsleData data = getData(player);
         data.join(faction);

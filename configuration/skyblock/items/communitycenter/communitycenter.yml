@@ -95,12 +95,24 @@ items:
   - id: MATRIARCHS_PERFUME
     material: rabbit_stew
     name: "Matriarchs Perfume"
-    rarity: COMMON
+    rarity: SPECIAL
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<7>Consume to apply a pungent smell"
+      - "<7>upon yourself, confusing <6><l>The"
+      - "<6><l>Matriarch <7>in the <c>Crimson Isle <7>into"
+      - "<7>releasing new pearls."
+      - ""
+      - "<8>Can be used up to 4 times a day!"
+      - ""
+      - "<e>Right-click to consume!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Matriarch's Perfume
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: MATRIARCHS_PERFUME
   - id: PORTALIZER
     material: player_head
     name: "Portalizer"

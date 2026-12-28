@@ -492,6 +492,12 @@ public class SkyBlockDataHandler extends DataHandler {
         CRIMSON_ESSENCE("crimson_essence", false, false, false,
                 DatapointLong.class, new DatapointLong("crimson_essence", 0L)),
 
+        CRIMSON_ESSENCE_PERKS("crimson_essence_perks", false, false, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("crimson_essence_perks")),
+
+        KUUDRA_COMPLETIONS("kuudra_completions", false, false, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("kuudra_completions")),
+
         FOREST_WHISPERS("forest_whispers", false, false, false,
                 DatapointLong.class, new DatapointLong("forest_whispers", 0L)),
 

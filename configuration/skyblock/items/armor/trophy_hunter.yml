@@ -3,6 +3,10 @@ items:
     material: PLAYER_HEAD
     name: Taurus Helmet
     rarity: RARE
+    lore:
+      - "<7>Damage taken from <c>Magmatic<7> mobs"
+      - "<7>is reduced by <a>5% <7>and damage dealt"
+      - "<7>is increased by <c>1.1x<7>."
     default_statistics:
       health: 175
       defense: 150
@@ -13,10 +17,55 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 1642a06cd75ef307c1913ba7a224fb2082d8a2c5254fd1bf006125a087a9a868
+      - id: SELLABLE
+        value: 50000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 35
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 35}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 45}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: HORN_OF_TAURUS, amount: 50}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 30}]
   - id: FLAMING_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Flaming Chestplate
     rarity: RARE
+    lore:
+      - "<7>Damage taken from <c>Magmatic<7> mobs"
+      - "<7>is reduced by <a>5% <7>and damage dealt"
+      - "<7>is increased by <c>1.1x<7>."
     default_statistics:
       health: 225
       defense: 200
@@ -25,10 +74,59 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '237'
+        g: '102'
+        b: '18'
+      - id: SELLABLE
+        value: 25000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 33
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 35}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 40}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 45}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: FLAMING_HEART, amount: 50}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 25}]
   - id: MOOGMA_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Moogma Leggings
     rarity: RARE
+    lore:
+      - "<7>Damage taken from <c>Magmatic<7> mobs"
+      - "<7>is reduced by <a>5% <7>and damage dealt"
+      - "<7>is increased by <c>1.1x<7>."
     default_statistics:
       health: 200
       defense: 175
@@ -37,6 +135,51 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '206'
+        g: '44'
+        b: '44'
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 28
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 60}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 70}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: MOOGMA_PELT, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 20}]
   - id: SLUG_BOOTS
     material: LEATHER_BOOTS
     name: Slug Boots
@@ -49,3 +192,48 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '39'
+        g: '97'
+        b: '20'
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 27
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 20}]
+          - level: 2
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 3
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 60}]
+          - level: 4
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 5
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 6
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 60}, {type: ESSENCE, essence: CRIMSON, amount: 150}]
+          - level: 7
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 70}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 8
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 80}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 9
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 90}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 10
+            requirements: [{type: ITEM, item: LUMP_OF_MAGMA, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 350}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 15}]

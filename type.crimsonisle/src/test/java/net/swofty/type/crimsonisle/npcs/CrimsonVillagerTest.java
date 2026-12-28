@@ -29,7 +29,7 @@ class CrimsonVillagerTest {
 
     @Test
     void everyVillagerClassCanBeCreated() {
-        assertEquals(48, villagers.size());
+        assertEquals(49, villagers.size());
     }
 
     @Test

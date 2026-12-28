@@ -14,6 +14,57 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 7b2991911f452ac341a8933b710e139900b3ef0f0307141a30260c623f029714
+      - id: SELLABLE
+        value: 50000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 1}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 2}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 3}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 4}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 5}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 6}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 7}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 8}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 9}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 10}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MMM"
+              - "MOM"
+            ingredients:
+              M:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_HELMET
+              amount: 1
   - id: REKINDLED_EMBER_CHESTPLATE
     material: CHAINMAIL_CHESTPLATE
     name: Rekindled Ember Chestplate
@@ -27,6 +78,58 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: SELLABLE
+        value: 80000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 1}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 2}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 3}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 4}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 5}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 6}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 7}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 8}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 9}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 10}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MOM"
+              - "MMM"
+              - "MMM"
+            ingredients:
+              M:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_CHESTPLATE
+              amount: 1
   - id: REKINDLED_EMBER_LEGGINGS
     material: CHAINMAIL_LEGGINGS
     name: Rekindled Ember Leggings
@@ -40,6 +143,58 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: SELLABLE
+        value: 70000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 1}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 2}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 3}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 4}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 5}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 6}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 7}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 8}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 9}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 10}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MMM"
+              - "MOM"
+              - "MOM"
+            ingredients:
+              M:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_LEGGINGS
+              amount: 1
   - id: REKINDLED_EMBER_BOOTS
     material: CHAINMAIL_BOOTS
     name: Rekindled Ember Boots
@@ -53,3 +208,54 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: SELLABLE
+        value: 40000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 1}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 100}]
+          - level: 2
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 2}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 3
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 3}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 4
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 4}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 5
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 5}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 6
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 6}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 6}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 7
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 7}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+          - level: 8
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 8}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 4000}]
+          - level: 9
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 9}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 9}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 5000}]
+          - level: 10
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 10}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MOM"
+              - "MOM"
+            ingredients:
+              M:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_BOOTS
+              amount: 1
