@@ -1,8 +1,14 @@
 items:
   - id: ANCIENT_ROSE
-    material: poppy
+    material: paper
     name: "Ancient Rose"
-    rarity: COMMON
+    rarity: RARE
+    lore:
+      - "<8><italic>An ancient plant imbued with the"
+      - "<8><italic>unyielding power of truth."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/ancient_rose
   - id: ARCHITECTS_FIRST_DRAFT
     material: paper
     name: "Architects First Draft"
@@ -17,8 +23,8 @@ items:
         item_model: hypixel_skyblock:item/community_center/bits_shop/kismet_feather
   - id: NECRONS_HANDLE
     material: stick
-    name: "Necrons Handle"
-    rarity: COMMON
+    name: "Necron's Handle"
+    rarity: LEGENDARY
     components:
       - id: ENCHANTED
       - id: RIGHT_CLICK_RECIPE
@@ -127,3 +133,136 @@ items:
         display_name: Necromancer's Brooch
       - id: SELLABLE
         value: 1.0
+  - id: FEL_PEARL
+    material: PAPER
+    name: "Fel Pearl"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: DUNGEON_ITEM
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/fel_pearl
+  - id: FEL_ROSE
+    material: BLUE_ORCHID
+    name: "Fel Rose"
+    rarity: EPIC
+    components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: FEL_PEARL
+                amount: 4
+              B:
+                type: ANCIENT_ROSE
+                amount: 3
+            result:
+              type: FEL_ROSE
+              amount: 1
+      - id: DUNGEON_ITEM
+  - id: LIVID_FRAGMENT
+    material: NETHER_BRICK
+    name: "Livid Fragment"
+    rarity: RARE
+    components:
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 10000
+      - id: DUNGEON_ITEM
+  - id: GOLDEN_FRAGMENT
+    material: PLAYER_HEAD
+    name: "Golden Fragment"
+    rarity: EPIC
+    lore:
+      - "<6>Gold<7>, but broken into fragments. This"
+      - "<7>makes it important somehow."
+    components:
+      - id: SKULL_HEAD
+        texture: 804c5ce12545a7ccdf0a35b9df0ef9bac15826c3a0786e1ce10f3ec7d0656f61
+  - id: WINTER_FRAGMENT
+    material: PLAYER_HEAD
+    name: "Winter Fragment"
+    rarity: EPIC
+    lore:
+      - "<7>A magical shard capturing the"
+      - "<7>warmth and joy of winter festivities."
+    components:
+      - id: SELLABLE
+        value: 500
+      - id: SKULL_HEAD
+        texture: ef74c2e4c0b222e42e8cddf3ba8f6b546c5103ada2c9c15461abc3fa3f42509
+  - id: WITHER_CATALYST
+    material: PAPER
+    name: "Wither Catalyst"
+    rarity: RARE
+    components:
+      - id: ENCHANTED
+      - id: DUNGEON_ITEM
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/wither_catalyst
+  - id: GIANT_FRAGMENT_LASER
+    material: PAPER
+    name: "L.A.S.R.'s Eye"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>The eye is mightier than the sword."
+    components:
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/lasr_eye
+  - id: GIANT_FRAGMENT_DIAMOND
+    material: PAPER
+    name: "Diamante's Handle"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>The hilt of the largest sword known"
+      - "<7>to humankind."
+    components:
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/diamantes_handle
+  - id: GIANT_FRAGMENT_BIGFOOT
+    material: LEAD
+    name: "Bigfoot's Bola"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>Hard to throw, even harder to catch."
+    components:
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/bigfoots_bola
+  - id: GIANT_FRAGMENT_BOULDER
+    material: PAPER
+    name: "Jolly Pink Rock"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>The hottest shade of pink ever worn"
+      - "<7>by a Giant."
+    components:
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/jolly_pink_rock

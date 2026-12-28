@@ -1,9 +1,4 @@
 items:
-  - id: SILVER_FANG
-    material: IRON_SWORD
-    rarity: RARE
-    name: "Silver Fang"
-
   - id: AIMING_BOW
     material: BOW
     rarity: EPIC
@@ -76,8 +71,6 @@ items:
     default_statistics:
       damage: 40
     lore:
-      - "<7>Shot Cooldown: <a>0.5s"
-      - ""
       - "<9>Shortbow: Instantly shoots!"
     components:
       - id: SELLABLE
@@ -97,7 +90,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/artisanal_shortbow
   - id: ASPECT_OF_THE_DRAGON
     material: DIAMOND_SWORD
-    name: "Aspect Of The Dragon"
+    name: "Aspect of the Dragons"
     rarity: LEGENDARY
     default_statistics:
       damage: 225
@@ -131,7 +124,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/aspect_of_the_dragon
   - id: ASPECT_OF_THE_END
     material: DIAMOND_SWORD
-    name: "Aspect Of The End"
+    name: "Aspect of the End"
     rarity: RARE
     default_statistics:
       damage: 100
@@ -241,7 +234,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/wands/aspect_of_the_leech_3
   - id: ASPECT_OF_THE_VOID
     material: DIAMOND_SHOVEL
-    name: "Aspect Of The Void"
+    name: "Aspect of the Void"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -295,14 +288,38 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/aspect_of_the_void
   - id: ASTRAEA
     material: IRON_SWORD
+    name: "Astraea"
     rarity: LEGENDARY
     default_statistics:
       defense: 250
+      true_defense: 20
       damage: 270
       strength: 150
       ferocity: 30
       intelligence: 50
+    lore:
+      - "<7>Deals <c>+50% <7>damage to <8>☠ Wither <7>mobs."
+      - "<7>Grants <c>+1 ❁ Damage <7>and <a>+2 ❈"
+      - "<a>Defense <7>per <c>Catacombs <7>level."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BOULDER
+                amount: 1
+              B:
+                type: NECRON_BLADE
+                amount: 1
+            result:
+              type: ASTRAEA
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -647,12 +664,36 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/spirit_shortbow
   - id: BOUQUET_OF_LIES
     material: SUNFLOWER
+    name: "Bouquet of Lies"
     rarity: LEGENDARY
     default_statistics:
       damage: 220
       strength: 300
       critical_damage: 50
     components:
+      - id: ABILITY
+        abilities:
+          - PETAL_BARRAGE
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: FEL_ROSE
+                amount: 3
+              B:
+                type: FLOWER_OF_TRUTH
+                amount: 1
+            result:
+              type: BOUQUET_OF_LIES
+              amount: 1
+      - id: SELLABLE
+        value: 100000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -923,11 +964,85 @@ items:
       - id: DUNGEON_ITEM
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/broken/broken_sword
+  - id: DARK_CLAYMORE
+    material: STONE_SWORD
+    name: "Dark Claymore"
+    rarity: LEGENDARY
+    default_statistics:
+      damage: 500
+      strength: 100
+      critical_damage: 100
+      swing_range: 2
+    lore:
+      - "<8><italic>That thing was too big to be called a"
+      - "<8><italic>sword, it was more like a large hunk"
+      - "<8><italic>of stone."
+    components:
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: MASTER
+        donation_xp: 30
+      - id: STANDARD_ITEM
+        standard_item_type: LONGSWORD
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: MASTER_CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:40
+              - FINE_SAPPHIRE_GEM:40
+              - FINE_RUBY_GEM:40
+              - FINE_AMETHYST_GEM:40
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:40
+              - FINE_SAPPHIRE_GEM:40
+              - FINE_RUBY_GEM:40
+              - FINE_AMETHYST_GEM:40
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/dark_claymore
   - id: DAEDALUS_AXE
     material: GOLDEN_SWORD
-    name: "Daedalus Axe"
+    name: "Daedalus Blade"
     rarity: LEGENDARY
+    lore:
+      - "<7>Gains <c>+4 ❁ Damage <7>per Taming level"
+      - "<7>and copies the base <c>Combat <7>stats of"
+      - "<7>your active pet."
+      - ""
+      - "<7>Grants <c>+1% ❁ Damage <7>and <b>+0.1 ✯"
+      - "<b>Magic Find <7>on <2>✿ Mythological <7>mobs"
+      - "<7>per <3>Bestiary <7>tier you have across"
+      - "<7>all of them."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 8
+              B:
+                type: DAEDALUS_STICK
+                amount: 1
+              C:
+                type: SWORD_OF_REVELATIONS
+                amount: 1
+            result:
+              type: DAEDALUS_AXE
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: GEMSTONE
@@ -968,14 +1083,6 @@ items:
         standard_item_type: BOW
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/decent_bow
-  - id: DIAMOND_SWORD
-    material: DIAMOND_SWORD
-    rarity: UNCOMMON
-    default_statistics:
-      damage: 35
-    components:
-      - id: STANDARD_ITEM
-        standard_item_type: SWORD
   - id: DRAGON_SHORTBOW
     material: BOW
     rarity: EPIC
@@ -985,8 +1092,6 @@ items:
       critical_damage: 50
       critical_chance: 15
     lore:
-      - "<7>Shot Cooldown: <a>0.5s"
-      - ""
       - "<5>Shortbow: Instantly shoots!"
     components:
       - id: ABILITY
@@ -1092,10 +1197,36 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/ember_rod
   - id: EMERALD_BLADE
     material: EMERALD
+    name: "Emerald Blade"
     rarity: EPIC
     default_statistics:
       damage: 130
     components:
+      - id: ABILITY
+        abilities:
+          - BANK_BRUISER
+          - BEJEWELED_BLADE
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A"
+              - "A"
+              - "B"
+            ingredients:
+              A:
+                type: ENCHANTED_EMERALD_BLOCK
+                amount: 1
+              B:
+                type: FANCY_SWORD
+                amount: 1
+            result:
+              type: EMERALD_BLADE
+              amount: 1
+      - id: SELLABLE
+        value: 153000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
@@ -1458,6 +1589,8 @@ items:
       damage: 100
       intelligence: 300
     components:
+      - id: SELLABLE
+        value: 250000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -1528,8 +1661,10 @@ items:
       damage: 50
       intelligence: 200
     components:
+      - id: SELLABLE
+        value: 5000
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1657,11 +1792,32 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/florid_zombie_sword
   - id: FLOWER_OF_TRUTH
     material: PAPER
+    name: "Flower of Truth"
     rarity: LEGENDARY
     default_statistics:
       damage: 160
       strength: 300
     components:
+      - id: ABILITY
+        abilities:
+          - HEAT_SEEKING_ROSE
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A"
+              - "A"
+              - "A"
+            ingredients:
+              A:
+                type: ANCIENT_ROSE
+                amount: 3
+            result:
+              type: FLOWER_OF_TRUTH
+              amount: 1
+      - id: SELLABLE
+        value: 100000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -1774,6 +1930,43 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/great_spook/ghoul_buster
+  - id: GIANTS_SWORD
+    material: IRON_SWORD
+    name: "Giant's Sword"
+    rarity: LEGENDARY
+    default_statistics:
+      damage: 500
+      swing_range: 1
+    components:
+      - id: ABILITY
+        abilities:
+          - GIANTS_SLAM
+      - id: SELLABLE
+        value: 1000
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: EXPERT
+        donation_xp: 10
+      - id: STANDARD_ITEM
+        standard_item_type: LONGSWORD
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+          - gemstone: JASPER
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:40
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/giants_sword
   - id: GIANT_CLEAVER
     material: GOLDEN_SWORD
     rarity: LEGENDARY
@@ -1891,7 +2084,7 @@ items:
           - GRAVITY_STORM
           - CELLS_ALIGNMENT
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -2183,10 +2376,28 @@ items:
       ferocity: 30
       intelligence: 350
     lore:
-      - Deals <c>+50% <7>damage to <8>☠ Wither <7>mobs.
-      - Grants <c>+1 ❁ Damage <7>and <a>+2 <b>✎
-      - <b>Intelligence <7>per <c>Catacombs <7>level.
+      - "<7>Deals <c>+50% <7>damage to <8>☠ Wither <7>mobs."
+      - "<7>Grants <c>+1 ❁ Damage <7>and <a>+2 <b>✎"
+      - "<b>Intelligence <7>per <c>Catacombs <7>level."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_LASER
+                amount: 1
+              B:
+                type: NECRON_BLADE
+                amount: 1
+            result:
+              type: HYPERION
+              amount: 1
       - id: ABILITY
         abilities:
           - WITHER_IMPACT
@@ -2236,8 +2447,14 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/hyper_cleaver
   - id: ICE_SPRAY_WAND
     material: STICK
-    rarity: RARE
+    name: "Ice Spray Wand"
+    rarity: LEGENDARY
+    default_statistics:
+      damage: 52
+      intelligence: 118
     components:
+      - id: SELLABLE
+        value: 10000
       - id: ABILITY
         abilities:
           - ICE_SPRAY
@@ -2290,16 +2507,9 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/ink_wand
-  - id: IRON_SWORD
-    material: IRON_SWORD
-    rarity: COMMON
-    default_statistics:
-      damage: 30
-    components:
-      - id: STANDARD_ITEM
-        standard_item_type: SWORD
   - id: ITEM_SPIRIT_BOW
     material: BOW
+    name: "Spirit Shortbow"
     rarity: LEGENDARY
     default_statistics:
       damage: 210
@@ -2339,8 +2549,6 @@ items:
       critical_damage: 110
       critical_chance: 10
     lore:
-      - "<7>Shot Cooldown: <a>0.5s"
-      - ""
       - "<7>Hits <c>3 <7>mobs on impact."
       - "<7>Can damage endermen."
       - ""
@@ -2393,12 +2601,19 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/juju_shortbow
   - id: LAST_BREATH
     material: BOW
+    name: "Last Breath"
     rarity: LEGENDARY
     default_statistics:
       damage: 200
       strength: 180
       critical_damage: 50
+    lore:
+      - "<7>Reduces the defense of your target"
+      - "<7>by <a>10% <7>of their max <a>❈ Defense <7>on"
+      - "<7>hit, stacking up to <a>5 <7>times."
     components:
+      - id: BOW
+        handler_id: LAST_BREATH_HANDLER
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: DUNGEON_ITEM
@@ -2460,6 +2675,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/weapons/leech_sword
   - id: LIVID_DAGGER
     material: IRON_SWORD
+    name: "Livid Dagger"
     rarity: LEGENDARY
     default_statistics:
       damage: 210
@@ -2467,7 +2683,16 @@ items:
       bonus_attack_speed: 50
       critical_damage: 50
       critical_chance: 100
+    lore:
+      - "<7>Your Critical Hits deal <9>100% <7>more"
+      - "<7>damage if you are behind your"
+      - "<7>target."
     components:
+      - id: ABILITY
+        abilities:
+          - LIVID_DAGGER_THROW
+      - id: SELLABLE
+        value: 500000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -2585,6 +2810,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/mercenary_sword
   - id: MIDAS_STAFF
     material: GOLDEN_SHOVEL
+    name: "Midas Staff"
     rarity: LEGENDARY
     default_statistics:
       damage: 130
@@ -2594,39 +2820,11 @@ items:
       - id: ABILITY
         abilities:
           - MOLTEN_WAVE
+          - GREED_STAFF
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/community_center/mayor/scorpius/midas_staff
-  - id: MIDAS_SWORD
-    material: GOLDEN_SWORD
-    name: "Midas Sword"
-    rarity: LEGENDARY
-    default_statistics:
-      damage: 170
-    components:
-      - id: STANDARD_ITEM
-        standard_item_type: SWORD
-      - id: ITEM_REQUIREMENTS
-        requirements:
-          - type: SKILL
-            skill: COMBAT
-            level: 20
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: JASPER
-            coins: 50000
-            items:
-              - FINE_JASPER_GEM:20
-          - gemstone: COMBAT
-            coins: 100000
-            items:
-              - FINE_JASPER_GEM:40
-              - FINE_SAPPHIRE_GEM:40
-              - FINE_RUBY_GEM:40
-              - FINE_AMETHYST_GEM:40
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/midas_sword
   - id: MIRRORED_BOW
     material: BOW
     rarity: COMMON
@@ -2687,13 +2885,34 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/necromancers_sword
   - id: NECRON_BLADE
     material: IRON_SWORD
+    name: "Necron's Blade (Unrefined)"
     rarity: LEGENDARY
     default_statistics:
       damage: 260
       strength: 110
       ferocity: 30
       intelligence: 50
+    lore:
+      - "<7>Deals <c>+50% <7>damage to <8>☠ Wither <7>mobs."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A"
+              - "A"
+              - "B"
+            ingredients:
+              A:
+                type: WITHER_CATALYST
+                amount: 12
+              B:
+                type: NECRONS_HANDLE
+                amount: 1
+            result:
+              type: NECRON_BLADE
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -3030,6 +3249,8 @@ items:
       damage: 200
       strength: 100
     components:
+      - id: SELLABLE
+        value: 5000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -3100,24 +3321,9 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/raider_sword
-  - id: REAPER_SCYTHE
-    material: DIAMOND_HOE
-    name: "Reaper Scythe"
-    rarity: LEGENDARY
-    default_statistics:
-      speed: 10
-      damage: 333
-    components:
-      - id: STANDARD_ITEM
-        standard_item_type: SWORD
-      - id: ITEM_REQUIREMENTS
-        requirements:
-          - type: PENDING
-            description: slayer_boss_type=zombie level=7
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/zombie/weapons/reaper_scythe
   - id: REAPER_SWORD
     material: DIAMOND_SWORD
+    name: "Reaper Falchion"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -3390,6 +3596,7 @@ items:
               amount: 1
   - id: SCYLLA
     material: IRON_SWORD
+    name: "Scylla"
     rarity: LEGENDARY
     default_statistics:
       damage: 270
@@ -3398,7 +3605,29 @@ items:
       critical_chance: 12
       ferocity: 30
       intelligence: 50
+    lore:
+      - "<7>Deals <c>+50% <7>damage to <8>☠ Wither <7>mobs."
+      - "<7>Grants <c>+1 ❁ Damage <7>and <a>+1 <9>☠ Crit"
+      - "<9>Damage <7>per <c>Catacombs <7>level."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BIGFOOT
+                amount: 1
+              B:
+                type: NECRON_BLADE
+                amount: 1
+            result:
+              type: SCYLLA
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -3448,6 +3677,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/cave/self_recursive_pickaxe
   - id: SHADOW_FURY
     material: DIAMOND_SWORD
+    name: "Shadow Fury"
     rarity: LEGENDARY
     default_statistics:
       speed: 30
@@ -3455,6 +3685,11 @@ items:
       strength: 130
       critical_damage: 30
     components:
+      - id: ABILITY
+        abilities:
+          - SHADOW_FURY
+      - id: SELLABLE
+        value: 500000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -3583,15 +3818,23 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/silk_edge_sword
   - id: SILVER_FANG
     material: GHAST_TEAR
-    rarity: UNCOMMON
+    name: "Silver Fang"
+    rarity: RARE
     components:
+      - id: SELLABLE
+        value: 2000
       - id: DEFAULT_CRAFTABLE
         recipes:
-          - type: SHAPELESS
+          - type: SHAPED
             recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
             ingredients:
-              - type: ENCHANTED_GHAST_TEAR
-                amount: 25
+              A:
+                type: ENCHANTED_GHAST_TEAR
+                amount: 5
             result:
               type: SILVER_FANG
               amount: 1
@@ -3712,18 +3955,39 @@ items:
         standard_item_type: SWORD
   - id: SOUL_WHIP
     material: FISHING_ROD
+    name: "Soul Whip"
     rarity: EPIC
     default_statistics:
       damage: 145
       strength: 175
+    lore:
+      - "<7>Deals <a>2x <7>damage to <3>Sea Creatures<7>."
     components:
+      - id: ABILITY
+        abilities:
+          - FLAY
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "  A"
+              - " AB"
+              - "A B"
+            ingredients:
+              A:
+                type: ECTOPLASM
+                amount: 4
+              B:
+                type: SOUL_FRAGMENT
+                amount: 4
+            result:
+              type: SOUL_WHIP
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
         requirements:
-          - type: DUNGEON_SKILL
-            dungeon: CATACOMBS
-            level: 23
           - type: SKILL
             skill: FISHING
             level: 26
@@ -3942,8 +4206,36 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/bonzos_staff_fragged
   - id: STARRED_DAEDALUS_AXE
     material: GOLDEN_SWORD
+    name: "⚚ Daedalus Blade"
     rarity: LEGENDARY
+    lore:
+      - "<7>Gains <c>+5 ❁ Damage <7>per Taming level"
+      - "<7>and copies the base <c>Combat <7>stats of"
+      - "<7>your active pet."
+      - ""
+      - "<7>Grants <c>+1.5% ❁ Damage <7>and <b>+0.2 ✯"
+      - "<b>Magic Find <7>on <2>✿ Mythological <7>mobs"
+      - "<7>per <3>Bestiary <7>tier you have across"
+      - "<7>all of them."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GOLDEN_FRAGMENT
+                amount: 1
+              B:
+                type: DAEDALUS_AXE
+                amount: 1
+            result:
+              type: STARRED_DAEDALUS_AXE
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: GEMSTONE
@@ -3977,8 +4269,32 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/glacial_scythe
   - id: STARRED_ICE_SPRAY_WAND
     material: STICK
-    rarity: RARE
+    name: "⚚ Ice Spray Wand"
+    rarity: LEGENDARY
+    default_statistics:
+      damage: 60
+      intelligence: 135
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: WINTER_FRAGMENT
+                amount: 1
+              B:
+                type: ICE_SPRAY_WAND
+                amount: 1
+            result:
+              type: STARRED_ICE_SPRAY_WAND
+              amount: 1
+      - id: SELLABLE
+        value: 10000
       - id: ABILITY
         abilities:
           - ICE_SPRAY_STARRED
@@ -4017,12 +4333,37 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/spirit_shortbow
   - id: STARRED_LAST_BREATH
     material: BOW
+    name: "⚚ Last Breath"
     rarity: LEGENDARY
     default_statistics:
       damage: 210
       strength: 190
       critical_damage: 50
+    lore:
+      - "<7>Reduces the defense of your target"
+      - "<7>by <a>10% <7>of their max <a>❈ Defense <7>on"
+      - "<7>hit, stacking up to <a>5 <7>times."
     components:
+      - id: BOW
+        handler_id: LAST_BREATH_HANDLER
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: LIVID_FRAGMENT
+                amount: 1
+              B:
+                type: LAST_BREATH
+                amount: 1
+            result:
+              type: STARRED_LAST_BREATH
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: DUNGEON_ITEM
@@ -4035,25 +4376,70 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/last_breath
   - id: STARRED_MIDAS_STAFF
     material: GOLDEN_SHOVEL
+    name: "⚚ Midas Staff"
     rarity: LEGENDARY
     default_statistics:
       damage: 130
       strength: 150
       intelligence: 50
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GOLDEN_FRAGMENT
+                amount: 1
+              B:
+                type: MIDAS_STAFF
+                amount: 1
+            result:
+              type: STARRED_MIDAS_STAFF
+              amount: 1
       - id: ABILITY
         abilities:
           - MOLTEN_WAVE_STARRED
+          - GREED_STAFF_STARRED
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/community_center/mayor/scorpius/midas_staff_fragged
   - id: STARRED_MIDAS_SWORD
     material: GOLDEN_SWORD
+    name: "⚚ Midas' Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 170
     components:
+      - id: ABILITY
+        abilities:
+          - GREED_STARRED
+      - id: LORE_UPDATE
+        handler_id: MIDAS_SWORD
+        is_absolute: false
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GOLDEN_FRAGMENT
+                amount: 1
+              B:
+                type: MIDAS_SWORD
+                amount: 1
+            result:
+              type: STARRED_MIDAS_SWORD
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -4078,6 +4464,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/midas_sword_fragged
   - id: STARRED_SHADOW_FURY
     material: DIAMOND_SWORD
+    name: "⚚ Shadow Fury"
     rarity: LEGENDARY
     default_statistics:
       speed: 40
@@ -4085,6 +4472,29 @@ items:
       strength: 160
       critical_damage: 60
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: LIVID_FRAGMENT
+                amount: 1
+              B:
+                type: SHADOW_FURY
+                amount: 1
+            result:
+              type: STARRED_SHADOW_FURY
+              amount: 1
+      - id: ABILITY
+        abilities:
+          - SHADOW_FURY
+      - id: SELLABLE
+        value: 500000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -4251,14 +4661,6 @@ items:
           - gemstone: DEFENSIVE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/adaptive_blade
-  - id: STONE_SWORD
-    material: STONE_SWORD
-    rarity: COMMON
-    default_statistics:
-      damage: 25
-    components:
-      - id: STANDARD_ITEM
-        standard_item_type: SWORD
   - id: STRETCHING_STICKS
     material: STICK
     name: "Stretching Sticks"
@@ -4380,6 +4782,8 @@ items:
       strength: 50
       critical_damage: 50
     components:
+      - id: SELLABLE
+        value: 5000
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: ITEM_REQUIREMENTS
@@ -4509,7 +4913,54 @@ items:
       strength: 50
       bonus_attack_speed: 40
       critical_damage: 250
+    lore:
+      - "<7>Shoots <b>3 <7>arrows at once."
+      - "<7>Can damage endermen."
+      - ""
+      - "<c>Divides your <9>☣ Crit Chance <c>by 4!"
+      - ""
+      - "<6>Shortbow: Instantly shoots!"
     components:
+      - id: ABILITY
+        abilities:
+          - SALVATION
+      - id: SHORT_BOW
+        handler_id: TERMINATOR_HANDLER
+        cooldown: 0.5
+        should-be-arrow: false
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            requirements:
+              type: SLAYER
+              slayer: VOIDGLOOM_SERAPH
+              level: 7
+              fail-message: "<c>Requires Enderman Slayer 7!"
+            pattern:
+              - "ABC"
+              - "BDE"
+              - "ABC"
+            ingredients:
+              A:
+                type: TESSELLATED_ENDER_PEARL
+                amount: 4
+              B:
+                type: NULL_BLADE
+                amount: 1
+              C:
+                type: TARANTULA_SILK
+                amount: 64
+              D:
+                type: JUDGEMENT_CORE
+                amount: 1
+              E:
+                type: BRAIDED_GRIFFIN_FEATHER
+                amount: 4
+            result:
+              type: TERMINATOR
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: BOW
       - id: ITEM_REQUIREMENTS
@@ -4607,13 +5058,36 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/undead_sword
   - id: VALKYRIE
     material: IRON_SWORD
+    name: "Valkyrie"
     rarity: LEGENDARY
     default_statistics:
       damage: 270
       strength: 145
       ferocity: 60
       intelligence: 60
+    lore:
+      - "<7>Deals <c>+50% <7>damage to <8>☠ Wither <7>mobs."
+      - "<7>Grants <c>+1 ❁ Damage <7>and <a>+1 <c>❁"
+      - "<c>Strength <7>per <c>Catacombs <7>level."
     components:
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_DIAMOND
+                amount: 1
+              B:
+                type: NECRON_BLADE
+                amount: 1
+            result:
+              type: VALKYRIE
+              amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
       - id: DUNGEON_ITEM
@@ -4827,6 +5301,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/katanas/vorpal_katana
   - id: WAND_OF_ATONEMENT
     material: STICK
+    name: "Wand of Atonement"
     rarity: LEGENDARY
     components:
       - id: DEFAULT_CRAFTABLE
@@ -4863,7 +5338,7 @@ items:
         abilities:
           - HUGE_HEAL
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -4872,6 +5347,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/zombie/wands/wand_of_atonement
   - id: WAND_OF_HEALING
     material: STICK
+    name: "Wand of Healing"
     rarity: UNCOMMON
     components:
       - id: DEFAULT_CRAFTABLE
@@ -4905,7 +5381,7 @@ items:
         abilities:
           - SMALL_HEAL
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -4914,6 +5390,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/zombie/wands/wand_of_healing
   - id: WAND_OF_MENDING
     material: STICK
+    name: "Wand of Mending"
     rarity: RARE
     components:
       - id: DEFAULT_CRAFTABLE
@@ -4950,7 +5427,7 @@ items:
         abilities:
           - MEDIUM_HEAL
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -4967,6 +5444,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_wand
   - id: WAND_OF_RESTORATION
     material: STICK
+    name: "Wand of Restoration"
     rarity: EPIC
     components:
       - id: DEFAULT_CRAFTABLE
@@ -5003,7 +5481,7 @@ items:
         abilities:
           - BIG_HEAL
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -5018,8 +5496,10 @@ items:
       damage: 50
       strength: 20
     components:
+      - id: SELLABLE
+        value: 10000
       - id: STANDARD_ITEM
-        standard_item_type: SWORD
+        standard_item_type: WAND
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL

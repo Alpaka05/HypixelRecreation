@@ -72,6 +72,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false);
         damage = player.getPetData().dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, damage)).damage();
         boolean critical = hit.getValue();
+        damage *= WeaponPassives.criticalMultiplier(heldItem, player, mob, critical);
 
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);

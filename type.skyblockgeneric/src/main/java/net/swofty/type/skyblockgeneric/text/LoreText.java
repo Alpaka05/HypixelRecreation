@@ -46,6 +46,7 @@ public final class LoreText {
         public static final String FULL_SET_BONUS = "full_set_bonus";
         public static final String RECIPES = "recipes";
         public static final String REFORGEABLE = "reforgeable";
+        public static final String REQUIREMENTS = "requirements";
         public static final String SOULBOUND = "soulbound";
         public static final String STATS_WHEN_SHOT = "stats_when_shot";
         public static final String UNFINISHED = "unfinished";
@@ -76,6 +77,7 @@ public final class LoreText {
     private static final Map<String, String> NESTED = Map.of(
             Sections.GEMSTONES, Sections.STATS,
             Sections.REFORGEABLE, FOOTER_GROUP,
+            Sections.REQUIREMENTS, FOOTER_GROUP,
             Sections.SOULBOUND, FOOTER_GROUP,
             Sections.STATS_WHEN_SHOT, FOOTER_GROUP,
             Sections.UNFINISHED, FOOTER_GROUP,
@@ -146,6 +148,7 @@ public final class LoreText {
 
         TextBody.Section footer = body.section(FOOTER_GROUP, FOOTER_ORDER).separated();
         footer.child(Sections.REFORGEABLE);
+        footer.child(Sections.REQUIREMENTS);
         footer.child(Sections.SOULBOUND);
         footer.child(Sections.STATS_WHEN_SHOT);
         footer.child(Sections.UNFINISHED);

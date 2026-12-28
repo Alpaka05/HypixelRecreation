@@ -187,11 +187,11 @@ slayers:
     targetEntityTypes: [BLAZE]
     levels:
       - { level: 1, requiredXp: 10, title: Noob, skyblockXp: 15, stats: { HEALTH: 3 }, recipes: [WISP_PET] }
-      - { level: 2, requiredXp: 30, title: Novice, skyblockXp: 25, stats: { STRENGTH: 1 }, recipes: [MOLTEN_POWDER, FIREDUST_DAGGER, TWILIGHT_DAGGER] }
+      - { level: 2, requiredXp: 30, title: Novice, skyblockXp: 25, stats: { STRENGTH: 1 }, recipes: [MOLTEN_POWDER, FIREDUST_DAGGER, MAWDUST_DAGGER] }
       - { level: 3, requiredXp: 250, title: Skilled, skyblockXp: 35, stats: { HEALTH: 4 }, recipes: [BURSTSTOPPER_TALISMAN, WARNING_FLARE, INFERNO_MINION] }
-      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { TRUE_DEFENSE: 1 }, recipes: [KINDLEBANE_DAGGER, MAWDREDGE_DAGGER, DEMONSLAYER_GAUNTLET, TELEPORTER_PILL] }
+      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { TRUE_DEFENSE: 1 }, recipes: [BURSTFIRE_DAGGER, BURSTMAW_DAGGER, DEMONSLAYER_GAUNTLET, TELEPORTER_PILL] }
       - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { HEALTH: 5 }, recipes: [DESTRUCTION_CLOAK, TACTICAL_INSERTION] }
-      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { STRENGTH: 2 }, recipes: [PYROCHAOS_DAGGER, DEATHRIPPER_DAGGER, ALERT_FLARE] }
+      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { STRENGTH: 2 }, recipes: [HEARTFIRE_DAGGER, HEARTMAW_DAGGER, ALERT_FLARE] }
       - { level: 7, requiredXp: 100000, title: Hellsplitter, skyblockXp: 125, stats: { HEALTH: 6 }, recipes: [BURSTSTOPPER_ARTIFACT, ANNIHILATION_CLOAK, SOS_FLARE] }
       - { level: 8, requiredXp: 400000, title: Demon Eater, skyblockXp: 150, stats: { TRUE_DEFENSE: 2 } }
       - { level: 9, requiredXp: 1000000, title: Gabagool King, skyblockXp: 150, stats: { HEALTH: 7 } }

@@ -13,6 +13,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionArrowDamageMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.SalvationAbility;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -31,6 +32,7 @@ public class BowRegistry {
     private static final double IMPACT_RADIUS = 3;
     private static final float ARMOR_ARROW_ANGLE = 5;
     private static final int JUJU_TARGETS = 3;
+    private static final float TERMINATOR_ANGLE = 5;
     private static final float RUNAAN_ANGLE = 12.5F;
     private static final double RUNAAN_DAMAGE = 0.4;
     private static final double RUNAAN_HOMING_RANGE = 10;
@@ -49,6 +51,14 @@ public class BowRegistry {
                 shoot(player, power, arrow -> arrow.setOnImpact((position, direct) -> {
                     if (direct == null) return;
                     hitAround(player, arrow, position, direct, JUJU_TARGETS - 1);
+                }), 0));
+        register("TERMINATOR_HANDLER", (player, _, power) ->
+                shoot(player, power, arrow -> arrow.setOnImpact((_, direct) -> {
+                    if (direct != null) SalvationAbility.onArrowHit(player);
+                }), 0, -TERMINATOR_ANGLE, TERMINATOR_ANGLE));
+        register("LAST_BREATH_HANDLER", (player, _, power) ->
+                shoot(player, power, arrow -> arrow.setOnImpact((_, direct) -> {
+                    if (direct != null) direct.breakDefense();
                 }), 0));
         register("EXPLOSIVE_BOW_HANDLER", (player, _, power) ->
                 shoot(player, power, arrow -> arrow.setOnImpact((position, direct) -> {

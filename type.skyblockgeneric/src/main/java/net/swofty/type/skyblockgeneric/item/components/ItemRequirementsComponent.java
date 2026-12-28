@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
+import net.swofty.commons.text.Text;
 import lombok.Getter;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -68,6 +69,17 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             } catch (IllegalArgumentException ignored) {
                 return true;
             }
+        }
+
+        /** The line Hypixel shows on the item as long as the requirement is not met. */
+        public Text lore() {
+            return switch (type) {
+                case SKILL -> Text.of("<4>❣ <c>Requires <a>{} Skill {}<c>.",
+                        category.substring(0, 1) + category.substring(1).toLowerCase(), level);
+                case SLAYER -> Text.of("<4>☠ <c>Requires <5>{} Slayer {}<c>.", SlayerType.valueOf(category).categoryName(), level);
+                case HEART_OF_THE_MOUNTAIN -> Text.of("<4>❣ <c>Requires <5>Heart of the Mountain Tier {}<c>.", level);
+                case DUNGEON_SKILL, DUNGEON_TIER, PENDING -> Text.of("<4>❣ <c>Requires {}.", display());
+            };
         }
 
         public String display() {

@@ -1,8 +1,10 @@
 package net.swofty.type.skyblockgeneric.item.handlers.lore;
 
 import net.swofty.commons.StringUtility;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.darkauction.Greed;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodLoreBuilder;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
@@ -68,7 +70,8 @@ public class LoreRegistry {
         register("MIDAS_SWORD", new LoreConfig((item, player) -> {
             List<String> lore = new ArrayList<>();
             long pricePaid = item.getAttributeHandler().getDarkAuctionPrice();
-            int greedBonus = calculateGreedBonus(pricePaid);
+            int greedBonus = Greed.bonus(pricePaid,
+                    item.getAttributeHandler().getPotentialType() == ItemType.STARRED_MIDAS_SWORD);
 
             lore.add(Text.of("<7>Price paid: <6>{:,} Coins", pricePaid).serialize());
             lore.add("<c>❁ Strength <7>bonus: <c>+" + greedBonus);
@@ -76,27 +79,6 @@ public class LoreRegistry {
 
             return lore;
         }, null, LoreConfig.LoreConfigLocation.AFTER_ABILITY));
-    }
-
-    private static int calculateGreedBonus(long price) {
-        if (price >= 50_000_000L) return 120;
-        if (price >= 25_000_000L) {
-            int bonus = 95 + (int)((price - 25_000_000L) / 1_000_000L);
-            return Math.min(120, bonus);
-        }
-        if (price >= 7_500_000L) {
-            int bonus = 60 + (int)((price - 7_500_000L) / 500_000L);
-            return Math.min(95, bonus);
-        }
-        if (price >= 2_500_000L) {
-            int bonus = 35 + (int)((price - 2_500_000L) / 200_000L);
-            return Math.min(60, bonus);
-        }
-        if (price >= 1_000_000L) {
-            int bonus = 20 + (int)((price - 1_000_000L) / 100_000L);
-            return Math.min(35, bonus);
-        }
-        return (int) Math.min(20, price / 50_000L);
     }
 
     public static void register(String id, LoreConfig handler) {

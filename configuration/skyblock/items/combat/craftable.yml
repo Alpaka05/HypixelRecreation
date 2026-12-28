@@ -169,6 +169,11 @@ items:
               amount: 1
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 7
       - id: NOT_FINISHED_YET
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/reaper_scythe
@@ -286,3 +291,194 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: NOT_FINISHED_YET
+  - id: VOODOO_DOLL
+    material: PUFFERFISH
+    name: "Voodoo Doll"
+    rarity: RARE
+    lore:
+      - "<8>Who do you voodoo?"
+    components:
+      - id: ABILITY
+        abilities:
+          - ACUPUNCTURE
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: SKILLED
+        donation_xp: 5
+        parent:
+          VOODOO_DOLL: VOODOO_DOLL_WILTED
+      - id: TRACKED_UNIQUE
+      - id: DISABLE_ANIMATION
+        disabled_animations: [EAT]
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 5
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "AEA"
+            ingredients:
+              A:
+                type: FLINT_ARROW
+                amount: 64
+              B:
+                type: ENCHANTED_GHAST_TEAR
+                amount: 32
+              C:
+                type: ENCHANTED_PUFFERFISH
+                amount: 1
+              D:
+                type: PUMPKIN_MINION
+                amount: 1
+                minion-tier: 9
+              E:
+                type: CRYSTALLIZED_HEART
+                amount: 1
+            result:
+              type: VOODOO_DOLL
+              amount: 1
+  - id: VOODOO_DOLL_WILTED
+    material: PUFFERFISH
+    name: "Jinxed Voodoo Doll"
+    rarity: EPIC
+    lore:
+      - "<8>Who do you voodoo?"
+    components:
+      - id: ABILITY
+        abilities:
+          - ACUPUNCTURE_JINXED
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: SKILLED
+        donation_xp: 6
+      - id: TRACKED_UNIQUE
+      - id: DISABLE_ANIMATION
+        disabled_animations: [EAT]
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 5
+  - id: WEIRD_TUBA
+    material: PAPER
+    name: "Weird Tuba"
+    rarity: RARE
+    components:
+      - id: ABILITY
+        abilities:
+          - HOWL
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: SKILLED
+        donation_xp: 4
+        parent:
+          WEIRD_TUBA: WEIRDER_TUBA
+      - id: TRACKED_UNIQUE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 5
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - "A A"
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_IRON_INGOT
+                amount: 20
+              B:
+                type: GOLDEN_TOOTH
+                amount: 20
+            result:
+              type: WEIRD_TUBA
+              amount: 1
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/weird_tuba
+  - id: WEIRDER_TUBA
+    material: PAPER
+    name: "Weirder Tuba"
+    rarity: EPIC
+    components:
+      - id: ABILITY
+        abilities:
+          - HOWL_WEIRDER
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: SKILLED
+        donation_xp: 5
+      - id: TRACKED_UNIQUE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 5
+          - type: SLAYER
+            slayer: RIFTSTALKER_BLOODFIEND
+            level: 4
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/weirder_tuba
+  - id: HOLY_ICE
+    material: DIAMOND
+    name: "Holy Ice"
+    rarity: RARE
+    components:
+      - id: ABILITY
+        abilities:
+          - SPLASH_YO_FACE
+      - id: TRACKED_UNIQUE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: RIFTSTALKER_BLOODFIEND
+            level: 1
+  - id: TACTICAL_INSERTION
+    material: BLAZE_ROD
+    name: "Tactical Insertion"
+    rarity: EPIC
+    components:
+      - id: ABILITY
+        abilities:
+          - GORILLA_TACTICS
+      - id: ENCHANTED
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: PROFESSIONAL
+        donation_xp: 14
+      - id: TRACKED_UNIQUE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 5
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "  A"
+              - " B "
+              - "C  "
+            ingredients:
+              A:
+                type: TESSELLATED_ENDER_PEARL
+                amount: 4
+              B:
+                type: INFERNO_VERTEX
+                amount: 8
+              C:
+                type: MOLTEN_POWDER
+                amount: 48
+            result:
+              type: TACTICAL_INSERTION
+              amount: 1

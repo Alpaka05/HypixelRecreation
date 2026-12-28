@@ -468,6 +468,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_BLADE
   - amount: 100000
     rewards:
     - type: XP

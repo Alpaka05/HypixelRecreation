@@ -13,7 +13,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 
 public class IceSprayAbility extends RegisteredAbility {
     private static final double SCALING = 0.1;
-    private static final double LENGTH = 7;
+    private static final double LENGTH = 7.5;
     private static final double ANGLE = 60;
     private static final long FREEZE_MS = 5000;
     private static final double FROZEN_DAMAGE_MULTIPLIER = 1.1;
