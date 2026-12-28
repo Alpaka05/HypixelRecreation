@@ -17,7 +17,7 @@ public final class EnchantmentPunch extends TableEnchantment implements DamageEv
 
     @Override
     public String getDescription(int level) {
-        return "Increases arrow knockback by <a>" + EnchantmentKnockback.KNOCKBACK_BLOCKS[level - 1] + " blocks<7>.";
+        return "Increases arrow knockback by <a>" + level * 3 + " blocks<7>.";
     }
 
     @Override

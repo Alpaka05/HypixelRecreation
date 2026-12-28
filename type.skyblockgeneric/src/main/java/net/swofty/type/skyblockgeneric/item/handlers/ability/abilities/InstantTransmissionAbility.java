@@ -7,9 +7,11 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.RelativeFlags;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.TeleportPath;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -25,11 +27,11 @@ public class InstantTransmissionAbility extends RegisteredAbility {
      */
     public InstantTransmissionAbility(String id, int manaCost, boolean stacks) {
         super(id, "Instant Transmission",
-                (_, _) -> "<7>Teleport <a>8 blocks <7>ahead of you and gain <a>+50 <f>Speed <7>for <a>3 seconds<7>.",
+                (_, item) -> "<7>Teleport <a>%d blocks <7>ahead of you and gain <a>+50 <f>Speed <7>for <a>3 seconds<7>.".formatted(distance(item)),
                 AbilityActivation.RIGHT_CLICK, 0, new AbilityManaCost(manaCost),
-                (player, _, _, _) -> {
+                (player, item, _, _) -> {
                     boolean strongBlood = player.getArmorSet() == ArmorSetRegistry.STRONG_DRAGON;
-                    if (!teleport(player, DISTANCE + (strongBlood ? STRONG_BLOOD_DISTANCE : 0))) {
+                    if (!teleport(player, distance(item) + (strongBlood ? STRONG_BLOOD_DISTANCE : 0))) {
                         player.sendMessage("<c>There are blocks in the way!");
                         return false;
                     }
@@ -45,6 +47,10 @@ public class InstantTransmissionAbility extends RegisteredAbility {
                     else player.getStatistics().refreshStatistic(boost);
                     return true;
                 });
+    }
+
+    private static int distance(SkyBlockItem item) {
+        return DISTANCE + ItemModifier.TRANSMISSION_TUNER.countOn(item);
     }
 
     static boolean teleport(SkyBlockPlayer player, double distance) {

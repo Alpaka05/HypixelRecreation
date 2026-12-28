@@ -12,6 +12,8 @@ import net.swofty.type.skyblockgeneric.item.components.AbilityComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.List;
+
 public class ActionItemAbilityRightUse implements HypixelEventClass {
 
     @SneakyThrows
@@ -21,20 +23,11 @@ public class ActionItemAbilityRightUse implements HypixelEventClass {
         SkyBlockItem item = new SkyBlockItem(itemStack);
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
 
-        if (item.hasComponent(AbilityComponent.class)) {
-            AbilityComponent abilityComponent = item.getComponent(AbilityComponent.class);
-
-            RegisteredAbility ability = null;
-            if (player.isSneaking()) {
-                ability = abilityComponent.getAbility(RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK);
-            }
-            if (ability == null) {
-                ability = abilityComponent.getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK);
-            }
-
-            if (ability != null) {
-                player.getAbilityHandler().cast(item, ability, null, null);
-            }
+        List<RegisteredAbility> abilities = player.isSneaking()
+                ? AbilityComponent.castBy(item, RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK) : List.of();
+        if (abilities.isEmpty()) {
+            abilities = AbilityComponent.castBy(item, RegisteredAbility.AbilityActivation.RIGHT_CLICK);
         }
+        abilities.forEach(ability -> player.getAbilityHandler().cast(item, ability, null, null));
     }
 }

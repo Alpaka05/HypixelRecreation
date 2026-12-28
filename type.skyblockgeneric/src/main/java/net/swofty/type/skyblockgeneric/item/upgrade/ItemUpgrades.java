@@ -5,6 +5,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.DungeonConvertibleComponent;
 import net.swofty.type.skyblockgeneric.item.components.SalvageableComponent;
 import net.swofty.type.skyblockgeneric.item.components.UpgradesComponent;
 import net.swofty.type.skyblockgeneric.item.components.UpgradesComponent.UpgradeRequirement;
@@ -23,6 +24,8 @@ import java.util.Set;
 /** Star upgrades, prestiging and salvaging of items that carry an {@link UpgradesComponent}. */
 public final class ItemUpgrades {
     private static final Set<String> TYPE_BOUND_ATTRIBUTES = Set.of("item_type", "statistics", "rarity", "upgrade_level");
+
+    private static final int DUNGEON_SALVAGE_PER_STAR = 2;
 
     private ItemUpgrades() {
     }
@@ -45,6 +48,13 @@ public final class ItemUpgrades {
 
         UpgradesComponent.Prestige prestige = upgrades.getPrestige();
         return prestige == null ? null : new NextUpgrade(prestige.requirements(), prestiged(item, prestige.item()), true);
+    }
+
+    /** What converting an item into a Dungeon item costs, or null if that is not possible or already done. */
+    public static @Nullable UpgradeRequirement dungeonConversion(SkyBlockItem item) {
+        return item.getAmount() == 1 && item.hasComponent(DungeonConvertibleComponent.class)
+                && !item.getAttributeHandler().isDungeonItem()
+                ? item.getComponent(DungeonConvertibleComponent.class).getCost() : null;
     }
 
     private static SkyBlockItem prestiged(SkyBlockItem item, ItemType type) {
@@ -104,6 +114,10 @@ public final class ItemUpgrades {
             spentItems.forEach((type, amount) -> items.merge(type, amount / 2, Integer::sum));
         }
 
+        if (item.getAttributeHandler().isDungeonItem()) {
+            essences.replaceAll((_, amount) -> amount + upgradeLevel * DUNGEON_SALVAGE_PER_STAR);
+        }
+
         List<UpgradeRequirement> rewards = new ArrayList<>();
         essences.forEach((essence, amount) -> {
             if (amount > 0) rewards.add(new UpgradeRequirement(RequirementType.ESSENCE, new EssenceRequirement(essence, amount)));
@@ -148,6 +162,14 @@ public final class ItemUpgrades {
             case Integer coins -> Text.of("<6>{} Coins", StringUtility.commaify(coins));
             default -> Text.empty();
         };
+    }
+
+    private static final String[] MASTER_STARS = {"➊", "➋", "➌", "➍", "➎"};
+
+    public static Text stars(SkyBlockItem item) {
+        int masterStars = ItemModifier.masterStars(item);
+        Text stars = stars(item.getAttributeHandler().getUpgradeLevel());
+        return masterStars == 0 ? stars : stars.append("<c>{}", MASTER_STARS[masterStars - 1]);
     }
 
     /** Five stars at most; gold for the first five levels, recoloured pink and then aqua beyond that. */

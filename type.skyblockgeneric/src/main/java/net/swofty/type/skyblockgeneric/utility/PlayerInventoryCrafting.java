@@ -84,7 +84,7 @@ public final class PlayerInventoryCrafting {
         }
 
         int amount = recipe.getAmount();
-        ItemStack craftedItem = PlayerItemUpdater.playerUpdate(player, recipe.getResult().getItemStack())
+        ItemStack craftedItem = PlayerItemUpdater.playerUpdate(player, recipe.getResultOf(getCurrentRecipeStacks(player.getInventory())).getItemStack())
             .amount(amount)
             .build();
 
@@ -113,7 +113,7 @@ public final class PlayerInventoryCrafting {
             return ItemStacks.item(Material.BEDROCK, 1, name, lore).build();
         }
 
-        ItemStack.Builder builder = PlayerItemUpdater.playerUpdate(player, recipe.getResult().getItemStack())
+        ItemStack.Builder builder = PlayerItemUpdater.playerUpdate(player, recipe.getResultOf(getCurrentRecipeStacks(player.getInventory())).getItemStack())
             .amount(recipe.getAmount());
 
         ArrayList<Text> lore = new ArrayList<>();

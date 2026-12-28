@@ -65,6 +65,7 @@ import net.swofty.type.skyblockgeneric.item.components.SackComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
+import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
 import net.swofty.type.skyblockgeneric.levels.CustomLevelAward;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockEmblems;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
@@ -371,7 +372,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
         int magicalPower = 0;
 
         for (SkyBlockItem accessory : getAccessoryBag().getUniqueAccessories()) {
-            Rarity taliRarity = accessory.getAttributeHandler().getRarity();
+            Rarity taliRarity = accessory.getAttributeHandler().getEffectiveRarity();
             switch (taliRarity) {
                 case COMMON -> magicalPower += 3;
                 case UNCOMMON -> magicalPower += 5;
@@ -379,6 +380,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
                 case EPIC -> magicalPower += 12;
                 case LEGENDARY -> magicalPower += 16;
                 case MYTHIC -> magicalPower += 22;
+                case DIVINE -> magicalPower += 28;
             }
         }
         return magicalPower;
@@ -567,6 +569,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
     public void addAndUpdateItem(@Nullable SkyBlockItem item) {
         if (item == null) return;
         if (item.isNA()) return;
+        Essence essence = Essence.byItem(item.getAttributeHandler().getPotentialType());
+        if (essence != null) {
+            essence.add(this, item.getAmount());
+            return;
+        }
 
         ItemStack toAdd = PlayerItemUpdater.playerUpdate(
                 this,

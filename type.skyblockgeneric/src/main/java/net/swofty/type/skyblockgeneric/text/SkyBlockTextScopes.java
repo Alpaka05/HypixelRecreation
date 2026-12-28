@@ -20,7 +20,7 @@ public final class SkyBlockTextScopes {
     public static void init() {
         RenderContext.registerScope(SkyBlockItem.class, item -> tag -> switch (tag) {
             case "item" -> displayName(item);
-            case "rarity" -> item.getAttributeHandler().getRarity().getDisplay();
+            case "rarity" -> item.getAttributeHandler().getEffectiveRarity().getDisplay();
             default -> null;
         });
         TextArgRenderers.register(SkyBlockItem.class, SkyBlockTextScopes::describe);

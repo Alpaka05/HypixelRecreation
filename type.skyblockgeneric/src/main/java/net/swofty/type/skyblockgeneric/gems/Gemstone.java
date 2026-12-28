@@ -54,12 +54,11 @@ public enum Gemstone {
         if (!item.hasComponent(GemstoneComponent.class)) return statistics;
 
         ItemAttributeHandler handler = item.getAttributeHandler();
-        Rarity rarity = handler.isRecombobulated() ? handler.getRarity().upgrade() : handler.getRarity();
         for (ItemAttributeGemData.GemData.GemSlots slot : handler.getGemData().slots) {
             Gemstone gemstone = getFromItemType(slot.filledWith);
             if (gemstone == null) continue;
             double amount = GemStats.getFromGemstoneAndRarity(gemstone, gemstone.getQuality(slot.filledWith))
-                    .getFromRarity(rarity);
+                    .getFromRarity(handler.getEffectiveRarity());
             statistics = statistics.addBase(gemstone.getCorrespondingStatistic(), amount);
         }
         return statistics;

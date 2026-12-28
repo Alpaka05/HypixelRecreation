@@ -15,7 +15,7 @@ import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 import java.util.List;
 
 public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEnchant {
-    private static final int[] DURATION_SECONDS = {3, 4, 4};
+    static final int[] DURATION_SECONDS = {3, 4, 4};
     private static final double[] DAMAGE_PERCENTAGES = {3, 6, 9};
 
     @Override

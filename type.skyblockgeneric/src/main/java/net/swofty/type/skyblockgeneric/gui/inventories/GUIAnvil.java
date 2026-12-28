@@ -15,6 +15,7 @@ import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AnvilCombinableComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.anvilcombine.AnvilCombineRegistry;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -371,28 +372,15 @@ public class GUIAnvil extends HypixelInventoryGUI {
 
     private void performCraft(SkyBlockPlayer player) {
         if (upgradeItem == null || sacrificeItem == null) return;
-        if (!sacrificeItem.hasComponent(AnvilCombinableComponent.class)) return;
 
-        AnvilCombinableComponent component = sacrificeItem.getComponent(AnvilCombinableComponent.class);
+        SkyBlockItem result = AnvilCombineRegistry.combine(player, upgradeItem, sacrificeItem);
+        if (result == null) return;
 
-        if (!component.canApply(player, upgradeItem, sacrificeItem)) return;
-
-        int requiredLevels = component.applyCostLevels(upgradeItem, sacrificeItem, player);
-
-        if (player.getLevel() < requiredLevels) {
-            player.sendMessage(Text.key("gui_anvil.not_enough_levels"));
-            return;
+        int leftover = sacrificeItem.getAmount() - 1;
+        if (leftover > 0) {
+            sacrificeItem.setAmount(leftover);
+            player.addAndUpdateItem(sacrificeItem);
         }
-
-        // Check onCraft (e.g., Bits cost) before deducting anything
-        if (!component.onCraft(player, upgradeItem, sacrificeItem)) {
-            return; // onCraft returned false, cancel the craft
-        }
-
-        player.getEnchantmentHandler().spendLevels(requiredLevels);
-
-        SkyBlockItem result = new SkyBlockItem(upgradeItem.getItemStack());
-        component.apply(result, sacrificeItem);
 
         upgradeItem = null;
         sacrificeItem = null;

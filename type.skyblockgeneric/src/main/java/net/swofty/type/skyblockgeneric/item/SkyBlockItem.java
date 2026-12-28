@@ -36,7 +36,7 @@ import java.util.Set;
 
 public class SkyBlockItem {
 	private static final Set<String> UPGRADE_SPECIFIC_ATTRIBUTES =
-			Set.of("item_type", "rarity", "statistics", "unique-tracked-id");
+			Set.of("item_type", "rarity", "statistics", "unique-tracked-id", "breaking-power");
 
 	public List<ItemAttribute> attributes = new ArrayList<>();
 	@Getter

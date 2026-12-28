@@ -63,6 +63,8 @@ import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.item.upgrade.DungeonStatistics;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.levels.unlocks.SkyBlockLevelStatisticUnlock;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.SkyBlockProgressMission;
@@ -143,11 +145,7 @@ public class PlayerStatistics {
             if (item.hasComponent(ConstantStatisticsComponent.class) || !ItemRequirementsComponent.canUse(item, player))
                 continue;
 
-            total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(), calculateExtraItemStatisticsToAdd(
-                    item,
-                    causer,
-                    enemy
-            )));
+            total = ItemStatistics.add(total, itemStatistics(item, causer, enemy));
         }
 		List<ArmorSetRegistry> wornSets = getWornArmorSets();
 		if (player.getArmorSet() == ArmorSetRegistry.ENDER
@@ -177,8 +175,7 @@ public class PlayerStatistics {
             if (item == null || item.getAttributeHandler().getPotentialType() == null) continue;
             if (!filter.test(item.getAttributeHandler().getPotentialType())) continue;
             if (!ItemRequirementsComponent.canUse(item, player)) continue;
-            total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
-                    calculateExtraItemStatisticsToAdd(item, null, null)));
+            total = ItemStatistics.add(total, itemStatistics(item, null, null));
         }
         return total;
     }
@@ -234,13 +231,7 @@ public class PlayerStatistics {
                 return ItemStatistics.empty();
         }
 
-        return ItemStatistics.add(CrimsonWeapons.getStatistics(item, enemy), ItemStatistics.add(
-                item.getAttributeHandler().getStatistics(),
-                calculateExtraItemStatisticsToAdd(
-                        item,
-                        causer,
-                        enemy
-                )));
+        return ItemStatistics.add(CrimsonWeapons.getStatistics(item, enemy), itemStatistics(item, causer, enemy));
     }
 
     public ItemStatistics petStatistics(@Nullable LivingEntity entity) {
@@ -493,6 +484,8 @@ public class PlayerStatistics {
         }
         addModifier(modifiers, "Hot Potato Books", getHotPotatoBookStatistics(item, ItemStatistics.empty()),
             sourceType, StatisticModifierType.HOT_POTATO_BOOK, parent, material, texture);
+        addModifier(modifiers, "Item Upgrades", ItemModifier.statisticsOf(item),
+            sourceType, StatisticModifierType.OTHER, parent, material, texture);
         if (item.hasComponent(IslandStatisticsComponent.class)) {
             addModifier(modifiers, parent + " Island Bonus",
                 item.getComponent(IslandStatisticsComponent.class).getActiveStatistics(),
@@ -582,10 +575,7 @@ public class PlayerStatistics {
         for (net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem serialized : equipment) {
             SkyBlockItem item = new SkyBlockItem(serialized);
             if (item.isAir()) continue;
-            total = ItemStatistics.add(total, ItemStatistics.add(
-                item.getAttributeHandler().getStatistics(),
-                calculateExtraItemStatisticsToAdd(item, causer, enemy)
-            ));
+            total = ItemStatistics.add(total, itemStatistics(item, causer, enemy));
         }
         total = ItemStatistics.add(total, CrimsonEquipment.getStatistics(player));
         return total;
@@ -601,12 +591,7 @@ public class PlayerStatistics {
                 if (usedAccessories.contains(item.getAttributeHandler().getPotentialType())) continue;
 
                 usedAccessories.add(item.getAttributeHandler().getPotentialType());
-                total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
-                        calculateExtraItemStatisticsToAdd(
-                            item,
-                            null,
-                            null
-                        )));
+                total = ItemStatistics.add(total, itemStatistics(item, null, null));
             }
         }
         for (SkyBlockItem item : player.getAccessoryBag().getAllAccessories()) {
@@ -615,14 +600,17 @@ public class PlayerStatistics {
             if (usedAccessories.contains(item.getAttributeHandler().getPotentialType())) continue;
 
             usedAccessories.add(item.getAttributeHandler().getPotentialType());
-            total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
-                    calculateExtraItemStatisticsToAdd(
-                        item,
-                        null,
-                        null
-            )));
+            total = ItemStatistics.add(total, itemStatistics(item, null, null));
         }
         accessoryStatistics = total;
+    }
+
+    /** Everything an item grants, including the boost of Dungeon items while inside The Catacombs. */
+    private ItemStatistics itemStatistics(SkyBlockItem item, SkyBlockPlayer causer, LivingEntity enemy) {
+        ItemStatistics statistics = ItemStatistics.add(item.getAttributeHandler().getStatistics(),
+                calculateExtraItemStatisticsToAdd(item, causer, enemy));
+        return DungeonStatistics.isInDungeon()
+                ? DungeonStatistics.boost(item, statistics, player.getDungeonData().catacombsLevel()) : statistics;
     }
 
     private ItemStatistics calculateExtraItemStatisticsToAdd(SkyBlockItem item, SkyBlockPlayer causer, LivingEntity enemy) {
@@ -631,6 +619,7 @@ public class PlayerStatistics {
         statistics = getGemstoneStatistics(item, statistics);
         statistics = getEnchantStatistics(item, statistics, causer, enemy);
         statistics = getHotPotatoBookStatistics(item, statistics);
+        statistics = ItemStatistics.add(statistics, ItemModifier.statisticsOf(item));
         if (item.hasComponent(IslandStatisticsComponent.class)) {
             statistics = ItemStatistics.add(statistics,
                     item.getComponent(IslandStatisticsComponent.class).getActiveStatistics());
@@ -642,7 +631,7 @@ public class PlayerStatistics {
     private ItemStatistics getReforgeStatistics(SkyBlockItem item, ItemStatistics statistics) {
         if (item.getAttributeHandler().getReforge() != null) {
             statistics = item.getAttributeHandler().getReforge().getAfterCalculation(statistics,
-                    item.getAttributeHandler().getRarity().ordinal() + 1);
+                    item.getAttributeHandler().getEffectiveRarity().ordinal() + 1);
         }
         return statistics;
     }

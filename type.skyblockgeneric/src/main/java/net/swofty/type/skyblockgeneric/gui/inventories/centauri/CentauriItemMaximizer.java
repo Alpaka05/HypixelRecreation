@@ -21,6 +21,7 @@ import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.ReforgableComponent;
 import net.swofty.type.skyblockgeneric.item.components.UpgradesComponent;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Arrays;
@@ -42,6 +43,18 @@ public final class CentauriItemMaximizer {
         if (handler.getRarity().isCanReforge() && !handler.isRecombobulated()) {
             handler.setRecombobulated(true);
             applied++;
+        }
+        return applied + maximizeModifiers(item);
+    }
+
+    private static int maximizeModifiers(SkyBlockItem item) {
+        int applied = 0;
+        for (ItemModifier modifier : ItemModifier.values()) {
+            if (modifier.getGroup() == ItemModifier.Group.ENRICHMENT || modifier.getGroup() == ItemModifier.Group.POWER_SCROLL) continue;
+            while (modifier.canApplyTo(item)) {
+                modifier.applyTo(item);
+                applied++;
+            }
         }
         return applied;
     }

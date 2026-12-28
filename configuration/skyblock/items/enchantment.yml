@@ -111,3 +111,333 @@ items:
       - id: DUNGEON_ITEM
       - id: ITEM_MODEL
         item_model: minecraft:written_book
+  - id: THE_ART_OF_WAR
+    material: book
+    name: "The Art of War"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Grants <c>+5 Strength <7>when applied"
+      - "<7>to a weapon. Can only be applied to"
+      - "<7>an item once."
+      - " "
+      - "<8>In the midst of chaos, there is also"
+      - "<8>opportunity."
+      - "<8> - Sun Tzu"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+  - id: THE_ART_OF_PEACE
+    material: book
+    name: "The Art of Peace"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Grants <c>+40 Health <7>when applied to"
+      - "<7>an armor piece. Can only be applied"
+      - "<7>to an item once."
+      - " "
+      - "<8>Stop quoting my cousin."
+      - "<8> - Moon Tzu"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+  - id: BOOK_OF_STATS
+    material: book
+    name: "Book of Stats"
+    rarity: EPIC
+    lore:
+      - "<7>Tracks the amount of kills and crops"
+      - "<7>harvested when applied to its"
+      - "<7>respective tool."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: EXTRA_RARITY
+        display: COSMETIC
+  - id: FARMING_FOR_DUMMIES
+    material: book
+    name: "Farming for Dummies"
+    rarity: EPIC
+    lore:
+      - "<7>Grants <6>+1 Farming Fortune <7>when"
+      - "<7>applied to a Farming Tool or Vacuum."
+      - "<7>Can be applied to an item up to <a>5"
+      - "<7>times."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: SELLABLE
+        value: 100000
+  - id: JALAPENO_BOOK
+    material: book
+    name: "Jalapeno Book"
+    rarity: EPIC
+    lore:
+      - "<7>When applied to deployables, grants"
+      - "<9>+5 Crit Damage <7>and <9>+1 Crit"
+      - "<9>Chance<7>."
+    components:
+      - id: NOT_FINISHED_YET
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 56000
+      - id: ITEM_MODEL
+        item_model: minecraft:knowledge_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 1
+              B:
+                type: STUFFED_CHILI_PEPPER
+                amount: 1
+            result:
+              type: JALAPENO_BOOK
+              amount: 1
+  - id: WET_BOOK
+    material: book
+    name: "Wet Book"
+    rarity: EPIC
+    lore:
+      - "<7>When applied to Fishing Rods, grants"
+      - "<b>+1 Fishing Speed<7>."
+      - " "
+      - "<7>This can be applied to an item up to"
+      - "<a>5 <7>times!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 38400
+  - id: POLARVOID_BOOK
+    material: book
+    name: "Polarvoid Book"
+    rarity: RARE
+    lore:
+      - "<7>When applied to a drill, grants <6>+10"
+      - "<6>Mining Speed<7>."
+      - " "
+      - "<7>This can be applied to an item up to"
+      - "<a>5 <7>times!"
+      - " "
+      - "<7>If at least 1 book is applied, grants"
+      - "<6>+5 Mining Fortune<7>."
+    components:
+      - id: NOT_FINISHED_YET
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+  - id: RUBY_POWER_SCROLL
+    material: paper
+    name: "Ruby Power Scroll"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <c>+10 Health Regen <7>for <a>5s <7>when"
+      - "<7>using your <e><l>RIGHT CLICK <6>Item"
+      - "<6>Ability<7>. Has a <c>5s <7>cooldown."
+      - " "
+      - "<7>Can be combined with any <b>item <7>with a <e><l>RIGHT"
+      - "<e><l>CLICK <6>Item Ability <7>at an anvil."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 16
+              B:
+                type: FINE_RUBY_GEM
+                amount: 16
+            result:
+              type: RUBY_POWER_SCROLL
+              amount: 1
+  - id: SAPPHIRE_POWER_SCROLL
+    material: paper
+    name: "Sapphire Power Scroll"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <b>+5 Mana <7>when using your"
+      - "<e><l>RIGHT CLICK <6>Item Ability<7>. Has a <c>5s"
+      - "<7>cooldown."
+      - " "
+      - "<7>Can be combined with any <b>item <7>with a <e><l>RIGHT"
+      - "<e><l>CLICK <6>Item Ability <7>at an anvil."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 16
+              B:
+                type: FINE_SAPPHIRE_GEM
+                amount: 16
+            result:
+              type: SAPPHIRE_POWER_SCROLL
+              amount: 1
+  - id: JASPER_POWER_SCROLL
+    material: paper
+    name: "Jasper Power Scroll"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <c>+10 Strength <7>for <a>5s <7>when using your"
+      - "<e><l>RIGHT CLICK <6>Item Ability<7>."
+      - " "
+      - "<7>Can be combined with any <b>item <7>with a <e><l>RIGHT"
+      - "<e><l>CLICK <6>Item Ability <7>at an anvil."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 16
+              B:
+                type: FINE_JASPER_GEM
+                amount: 16
+            result:
+              type: JASPER_POWER_SCROLL
+              amount: 1
+  - id: AMETHYST_POWER_SCROLL
+    material: paper
+    name: "Amethyst Power Scroll"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <a>+10 Defense <7>for <a>5s <7>when using your"
+      - "<e><l>RIGHT CLICK <6>Item Ability<7>."
+      - " "
+      - "<7>Can be combined with any <b>item <7>with a <e><l>RIGHT"
+      - "<e><l>CLICK <6>Item Ability <7>at an anvil."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 16
+              B:
+                type: FINE_AMETHYST_GEM
+                amount: 16
+            result:
+              type: AMETHYST_POWER_SCROLL
+              amount: 1
+  - id: AMBER_POWER_SCROLL
+    material: paper
+    name: "Amber Power Scroll"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <6>+30 Mining Speed <7>for <a>5s <7>when using"
+      - "<7>your <e><l>RIGHT CLICK <6>Item Ability<7>."
+      - " "
+      - "<7>Can be combined with any <b>item <7>with a <e><l>RIGHT"
+      - "<e><l>CLICK <6>Item Ability <7>at an anvil."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 16
+              B:
+                type: FINE_AMBER_GEM
+                amount: 16
+            result:
+              type: AMBER_POWER_SCROLL
+              amount: 1
+  - id: OPAL_POWER_SCROLL
+    material: paper
+    name: "Opal Power Scroll"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <f>+10 True Defense <7>for <a>5s <7>when using"
+      - "<7>your <e><l>RIGHT CLICK <6>Item Ability<7>."
+      - " "
+      - "<7>Can be combined with any <b>item <7>with a <e><l>RIGHT"
+      - "<e><l>CLICK <6>Item Ability <7>at an anvil."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AA
+              - AB
+            ingredients:
+              A:
+                type: ENCHANTED_PAPER
+                amount: 16
+              B:
+                type: FINE_OPAL_GEM
+                amount: 16
+            result:
+              type: OPAL_POWER_SCROLL
+              amount: 1

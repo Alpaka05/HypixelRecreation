@@ -11,6 +11,7 @@ import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.item.ItemLore;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.item.components.DefaultSoulboundComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodMetadataComponent;
 import net.swofty.type.skyblockgeneric.item.components.GemstoneComponent;
@@ -47,7 +48,8 @@ public final class FishingRodLoreBuilder {
         for (ItemStatistic statistic : STAT_ORDER) {
             double amount = item.getAttributeHandler().getStatistics().getOverall(statistic)
                 + FishingRodPartService.getStatistics(item).getOverall(statistic)
-                + Gemstone.getStatistics(item).getOverall(statistic);
+                + Gemstone.getStatistics(item).getOverall(statistic)
+                + ItemModifier.statisticsOf(item).getOverall(statistic);
             if (amount == 0.0D) {
                 continue;
             }
@@ -85,7 +87,7 @@ public final class FishingRodLoreBuilder {
             lore.add("* Co-op Soulbound *");
         }
 
-        lore.add(rarityLine(item.getAttributeHandler().getRarity()));
+        lore.add(rarityLine(item.getAttributeHandler().getEffectiveRarity()));
         return new FishingRodLore(lore);
     }
 

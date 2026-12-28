@@ -50,7 +50,7 @@ public final class SkyBlockCraftingBench implements CraftingResolver {
             resolution = Resolution.NONE;
         } else {
             SkyBlockRecipe.CraftingResult permission = recipe.getCanCraft().apply(player);
-            ItemStack output = PlayerItemUpdater.playerUpdate(player, recipe.getResult().getItemStack())
+            ItemStack output = PlayerItemUpdater.playerUpdate(player, recipe.getResultOf(stacks).getItemStack())
                     .amount(recipe.getAmount())
                     .build();
             resolution = new Resolution(recipe, permission, output);

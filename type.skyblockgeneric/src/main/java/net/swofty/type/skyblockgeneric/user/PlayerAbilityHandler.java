@@ -1,11 +1,13 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import lombok.Getter;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.instance.block.BlockFace;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.upgrade.PowerScrolls;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -19,6 +21,9 @@ public class PlayerAbilityHandler {
     private final Map<String, Long> abilityCooldowns = new HashMap<>();
     private final Map<String, Buff> buffs = new ConcurrentHashMap<>();
     private volatile long disabledUntil;
+    /** The item whose ability is being cast right now. */
+    @Getter
+    private @Nullable SkyBlockItem castItem;
 
     public PlayerAbilityHandler(SkyBlockPlayer player) {
         this.player = player;
@@ -33,8 +38,18 @@ public class PlayerAbilityHandler {
     }
 
     public void cast(SkyBlockItem item, RegisteredAbility ability, @Nullable Point targetedBlock, @Nullable BlockFace blockFace) {
+        castItem = item;
+        try {
+            castHeld(item, ability, targetedBlock, blockFace);
+        } finally {
+            castItem = null;
+        }
+    }
+
+    private void castHeld(SkyBlockItem item, RegisteredAbility ability, @Nullable Point targetedBlock, @Nullable BlockFace blockFace) {
         if (item.hasComponent(ItemRequirementsComponent.class)
                 && !item.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return;
+        if (ability.recast(player)) return;
         if (!ability.getCost().canUse(player)) {
             ability.getCost().onFail(player);
             return;
@@ -50,6 +65,7 @@ public class PlayerAbilityHandler {
 
         if (ability.execute(player, item, targetedBlock, blockFace)) {
             abilityCooldowns.put(cooldownKey(item, ability), System.currentTimeMillis());
+            if (ability.getActivation() == RegisteredAbility.AbilityActivation.RIGHT_CLICK) PowerScrolls.trigger(player, item);
         }
     }
 

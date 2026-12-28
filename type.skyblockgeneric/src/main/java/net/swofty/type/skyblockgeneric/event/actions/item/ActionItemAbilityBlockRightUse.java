@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.item.components.AbilityComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.List;
 import java.util.Set;
 
 public class ActionItemAbilityBlockRightUse implements HypixelEventClass {
@@ -34,12 +35,12 @@ public class ActionItemAbilityBlockRightUse implements HypixelEventClass {
             RegisteredAbility ability;
             ability = abilityComponent.getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK_BLOCK);
             if (ability == null && consumesUseOnBlock(itemStack.material(), event)) {
-                ability = abilityComponent.getAbility(player.isSneaking()
-                        ? RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK
-                        : RegisteredAbility.AbilityActivation.RIGHT_CLICK);
-                if (ability == null) {
-                    ability = abilityComponent.getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK);
+                List<RegisteredAbility> abilities = player.isSneaking()
+                        ? AbilityComponent.castBy(item, RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK) : List.of();
+                if (abilities.isEmpty()) {
+                    abilities = AbilityComponent.castBy(item, RegisteredAbility.AbilityActivation.RIGHT_CLICK);
                 }
+                ability = abilities.isEmpty() ? null : abilities.getFirst();
             }
             if (ability != null) {
                 player.getAbilityHandler().cast(item, ability, event.getBlockPosition(), event.getBlockFace());

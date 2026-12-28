@@ -144,9 +144,7 @@ public class PlayerItemUpdater {
             toReturn.set(DataComponents.ITEM_MODEL, net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers.secondModeModel(item));
         }
 
-        Rarity rarity = handler.isRecombobulated()
-                ? handler.getRarity().upgrade()
-                : handler.getRarity();
+        Rarity rarity = handler.getEffectiveRarity();
         toReturn.set(DataComponents.TOOLTIP_STYLE, rarity.getTooltipStyle());
 
         GemstoneSlots.initialize(item);

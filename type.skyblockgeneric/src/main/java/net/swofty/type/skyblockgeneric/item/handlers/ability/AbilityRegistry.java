@@ -38,10 +38,14 @@ public class AbilityRegistry {
                 }
         ));
 
+        register(new ImplosionAbility());
+        register(new WitherShieldAbility());
+        register(new ShadowWarpAbility());
         register(new WitherImpactAbility());
         register(new InstantTransmissionAbility("INSTANT_TRANSMISSION", 50, true));
         register(new InstantTransmissionAbility("INSTANT_TRANSMISSION_VOID", 45, false));
-        register(new EtherTransmissionAbility());
+        register(new EtherTransmissionAbility("ETHER_TRANSMISSION", RegisteredAbility.AbilityActivation.SNEAK_RIGHT_CLICK));
+        register(new EtherTransmissionAbility("ETHER_TRANSMISSION_CONDUIT", RegisteredAbility.AbilityActivation.RIGHT_CLICK));
 
         register(new RegisteredAbility(
             "TRUE_DWARTH",

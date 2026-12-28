@@ -15,6 +15,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability.WebOfLies;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockActionBar;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -27,7 +28,7 @@ import static net.swofty.commons.StringUtility.decimalify;
 
 @Getter
 public class RegisteredAbility {
-    private static final Set<String> TELEPORTS = Set.of("INSTANT_TRANSMISSION", "ETHER_TRANSMISSION", "WITHER_IMPACT");
+    private static final Set<String> TELEPORTS = Set.of("INSTANT_TRANSMISSION", "ETHER_TRANSMISSION", "ETHER_TRANSMISSION_CONDUIT", "WITHER_IMPACT");
 
     private final String id;
     private final String name;
@@ -68,6 +69,11 @@ public class RegisteredAbility {
         return true;
     }
 
+    /** Called before cost and cooldown are checked; true if this click finished an earlier cast instead of starting one. */
+    public boolean recast(SkyBlockPlayer player) {
+        return false;
+    }
+
     @FunctionalInterface
     public interface Description {
         void execute(SkyBlockPlayer player, SkyBlockItem item, Point targetedBlock, BlockFace blockFace);
@@ -103,9 +109,19 @@ public class RegisteredAbility {
         public abstract void onFail(@NonNull SkyBlockPlayer player);
         public abstract @Nullable String getLoreDisplay();
 
-        /** What the ability costs with this very item. */
         public @Nullable String getLoreDisplay(SkyBlockItem item) {
             return getLoreDisplay();
+        }
+
+        /** The mana cost after the upgrades of the item that is being cast and the worn armor. */
+        protected static int effectiveManaCost(SkyBlockPlayer player, int cost) {
+            SkyBlockItem castItem = player.getAbilityHandler().getCastItem();
+            return ArmorSetEffectDispatcher.modifyManaCost(player, castItem == null ? cost : manaCostWith(castItem, cost));
+        }
+
+        /** Mana Disintegrators and Ultimate Wise lower the mana cost of the item they are on. */
+        protected static int manaCostWith(SkyBlockItem item, int cost) {
+            return EnchantmentUltimateWise.reduceManaCost(item, ItemModifier.reducedManaCost(item, cost));
         }
     }
 
@@ -149,8 +165,8 @@ public class RegisteredAbility {
 
         @Override
         public String getLoreDisplay(SkyBlockItem item) {
-            return UltimateEnchantments.levelOn(item, EnchantmentType.ULTIMATE_WISE) == 0 ? getLoreDisplay()
-                    : "<8>Mana Cost: <3>" + EnchantmentUltimateWise.reduceManaCost(item, cost);
+            int reduced = manaCostWith(item, cost);
+            return reduced == cost ? getLoreDisplay() : "<8>Mana Cost: <3>" + reduced;
         }
 
         protected int baseCost(SkyBlockPlayer player) {
@@ -167,8 +183,7 @@ public class RegisteredAbility {
         }
 
         private int effectiveCost(SkyBlockPlayer player) {
-            return EnchantmentUltimateWise.reduceManaCost(new SkyBlockItem(player.getItemInMainHand()),
-                    ArmorSetEffectDispatcher.modifyManaCost(player, baseCost(player)));
+            return effectiveManaCost(player, baseCost(player));
         }
     }
 
@@ -232,8 +247,7 @@ public class RegisteredAbility {
         }
 
         private int effectiveCost(SkyBlockPlayer player) {
-            return EnchantmentUltimateWise.reduceManaCost(new SkyBlockItem(player.getItemInMainHand()),
-                    ArmorSetEffectDispatcher.modifyManaCost(player, cost));
+            return effectiveManaCost(player, cost);
         }
     }
 

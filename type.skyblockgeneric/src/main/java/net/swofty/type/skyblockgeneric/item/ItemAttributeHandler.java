@@ -24,13 +24,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 public class ItemAttributeHandler {
-    private static final double STATISTICS_PER_UPGRADE_LEVEL = 0.02;
+    public static final double STATISTICS_PER_UPGRADE_LEVEL = 0.02;
 
     SkyBlockItem item;
 
@@ -333,7 +334,7 @@ public class ItemAttributeHandler {
     }
 
     public void setReforge(Reforge reforge) throws IllegalArgumentException {
-        if (!item.getAttributeHandler().getRarity().isCanReforge())
+        if (!getEffectiveRarity().isCanReforge())
             throw new IllegalArgumentException("The rarity " + item.getAttributeHandler().getRarity().name() + " is not reforgable.");
 
         String reforgeName = (reforge != null) ? reforge.getId() : null;
@@ -341,7 +342,7 @@ public class ItemAttributeHandler {
     }
 
     public void setReforge(String reforgeName) throws IllegalArgumentException {
-        if (!item.getAttributeHandler().getRarity().isCanReforge())
+        if (!getEffectiveRarity().isCanReforge())
             throw new IllegalArgumentException("The rarity " + item.getAttributeHandler().getRarity().name() + " is not reforgable.");
 
         // Validate the reforge exists
@@ -463,6 +464,37 @@ public class ItemAttributeHandler {
 
     public boolean isRecombobulated() {
         return ((ItemAttributeRecombobulated) item.getAttribute("recombobulated")).getValue();
+    }
+
+    /** The rarity including a Recombobulator 3000, which is what reforges, gemstones and Magical Power scale with. */
+    public Rarity getEffectiveRarity() {
+        return isRecombobulated() ? getRarity().upgrade() : getRarity();
+    }
+
+    public Map<ItemType, Integer> getAppliedUpgrades() {
+        return ((ItemAttributeAppliedUpgrades) item.getAttribute("applied_upgrades")).getValue();
+    }
+
+    public void setAppliedUpgrades(Map<ItemType, Integer> appliedUpgrades) {
+        ((ItemAttributeAppliedUpgrades) item.getAttribute("applied_upgrades")).setValue(appliedUpgrades);
+    }
+
+    public boolean isDungeonItem() {
+        return item.hasComponent(DungeonItemComponent.class)
+                || ((ItemAttributeDungeonized) item.getAttribute("dungeonized")).getValue();
+    }
+
+    public void setDungeonized(boolean value) {
+        ((ItemAttributeDungeonized) item.getAttribute("dungeonized")).setValue(value);
+    }
+
+    /** What the Book of Stats counted: kills of a weapon or crops of a farming tool. */
+    public long getStatsBookCount() {
+        return ((ItemAttributeStatsBook) item.getAttribute("stats_book")).getValue();
+    }
+
+    public void setStatsBookCount(long count) {
+        ((ItemAttributeStatsBook) item.getAttribute("stats_book")).setValue(count);
     }
 
     public boolean isMithrilInfused() {

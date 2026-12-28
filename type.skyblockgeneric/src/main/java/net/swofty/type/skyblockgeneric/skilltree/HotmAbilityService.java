@@ -5,6 +5,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.upgrade.PowerScrolls;
 import net.swofty.type.skyblockgeneric.item.components.DrillComponent;
 import net.swofty.type.skyblockgeneric.item.components.PickaxeComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -64,6 +65,7 @@ public final class HotmAbilityService {
         if (HotmPerks.hasSkyMallBuff(player, SkyMallBuff.ABILITY_COOLDOWN)) cooldown = cooldown * 80 / 100;
         data.setAbilityReadyAt(now + cooldown);
         HotmService.save(player, data);
+        PowerScrolls.trigger(player, tool);
 
         player.sendMessage("<a>You used your <6>{} <a>Pickaxe Ability!", ability.name());
         player.scheduler().buildTask(() -> player.sendMessage("<6>{} <a>is now available!", ability.name()))

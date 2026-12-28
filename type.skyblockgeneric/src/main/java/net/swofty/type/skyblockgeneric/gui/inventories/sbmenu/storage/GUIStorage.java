@@ -115,7 +115,7 @@ public class GUIStorage extends StatelessView {
 
             layout.slot(backpackSlot, (s, c) -> {
                 Text itemName = Text.of("<color:{}>{}",
-                        item.getAttributeHandler().getRarity().getColor(),
+                        item.getAttributeHandler().getEffectiveRarity().getColor(),
                         item.getAttributeHandler().getPotentialType().getDisplayName());
                 int slots = item.getComponent(BackpackComponent.class).getRows() * 9;
                 return ItemStacks.head(item.getComponent(SkullHeadComponent.class).getSkullTexture(item), slot,
