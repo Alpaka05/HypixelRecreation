@@ -1,6 +1,5 @@
 package net.swofty.type.generic.world;
 
-import net.hollowcube.polar.PolarLoader;
 import net.hollowcube.polar.PolarReader;
 import net.hollowcube.polar.PolarWorld;
 import net.hollowcube.polar.PolarWorldAccess;
@@ -8,6 +7,7 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.*;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.codec.Transcoder;
+import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
@@ -78,7 +78,7 @@ public final class HypixelWorldLoader {
 
         CompoundBinaryTag userData = readUserData(polarWorld.userData());
         registerCustomBiomes(userData);
-        source.setChunkLoader(new PolarLoader(path, polarWorld).setWorldAccess(new PolarWorldAccess() {
+        source.setChunkLoader(new PreparedPolarLoader(path, polarWorld).setParallel(true).setWorldAccess(new PolarWorldAccess() {
             @Override
             public int getBiomeId(@NotNull String name) {
                 int id = MinecraftServer.getBiomeRegistry().getId(RegistryKey.of(name));
@@ -93,6 +93,17 @@ public final class HypixelWorldLoader {
         SharedInstance instance = instanceManager.createSharedInstance(source);
         loadDisplays(userData, instance);
         return instance;
+    }
+
+    /**
+     * Decodes the world and builds its chunk packets in the background, closest to {@code center} first.
+     * Has to run after all biomes are registered, the packets depend on their number.
+     */
+    public static void prepare(SharedInstance instance, Point center) {
+        InstanceContainer source = instance.getInstanceContainer();
+        if (source.getChunkLoader() instanceof PreparedPolarLoader loader) {
+            Thread.ofPlatform().daemon().name("world-preparation").start(() -> loader.prepare(source, center));
+        }
     }
 
     private static CompoundBinaryTag readUserData(byte[] userData) throws IOException {
