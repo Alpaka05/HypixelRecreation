@@ -59,9 +59,10 @@ public sealed interface CatchPayload {
             if (tier == null) return;
 
             SkyBlockItem item = new SkyBlockItem(type);
-            Text name = Text.of("<color:{0}>{1}", item.getAttributeHandler().getRarity().getColor(),
-                    StringUtility.stripColor(item.getDisplayName()));
-            sendTreasureMessage(ctx, tier, amount == 1 ? Text.of("a {}<f>", name) : Text.of("{} <f>x{}", name, amount));
+            String displayName = StringUtility.stripColor(item.getDisplayName());
+            String article = "AEIOU".indexOf(displayName.charAt(0)) >= 0 ? "an" : "a";
+            Text name = Text.of("<color:{0}>{1}", item.getAttributeHandler().getRarity().getColor(), displayName);
+            sendTreasureMessage(ctx, tier, amount == 1 ? Text.of("{} {}<f>", article, name) : Text.of("{} <f>x{}", name, amount));
         }
     }
 
