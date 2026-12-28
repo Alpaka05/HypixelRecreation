@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import org.tinylog.Logger;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -36,9 +37,7 @@ public abstract class DataHandler {
 
     public void loadBackedData() {
         for (Datapoint<?> datapoint : datapoints.values()) {
-            String stored = datapoint.getData() instanceof BackedField field
-                    ? field.readData(this)
-                    : SwoftyData.account().get(getUuid(), gameField(datapoint.getKey()));
+            String stored = readBackedValue(datapoint);
             if (stored != null) datapoint.deserializeValue(stored);
         }
     }
@@ -53,12 +52,20 @@ public abstract class DataHandler {
             if (!filter.test(datapoint)) continue;
             try {
                 String serialized = datapoint.getSerializedValue();
-                writeBackedValue(datapoint.getData(), datapoint.getKey(), serialized);
+                if (!Objects.equals(serialized, readBackedValue(datapoint))) {
+                    writeBackedValue(datapoint.getData(), datapoint.getKey(), serialized);
+                }
                 datapoint.markPersisted(serialized);
             } catch (Exception e) {
                 Logger.error(e, "Failed to save datapoint {} for user {}", datapoint.getKey(), getUuid());
             }
         }
+    }
+
+    private String readBackedValue(Datapoint<?> datapoint) {
+        return datapoint.getData() instanceof BackedField field
+                ? field.readData(this)
+                : SwoftyData.account().get(getUuid(), gameField(datapoint.getKey()));
     }
 
     public void writeBackedValue(Enum<?> data, String key, String serialized) {

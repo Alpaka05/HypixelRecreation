@@ -4,7 +4,6 @@ import net.swofty.DataAPI;
 import net.swofty.api.DataAPIImpl;
 import net.swofty.commons.config.ConfigProvider;
 import net.swofty.commons.redis.RedisConnectionPool;
-import net.swofty.data.format.JsonFormat;
 import net.swofty.event.RedisPubSubHandler;
 import net.swofty.lock.RedisDistributedLock;
 import net.swofty.storage.RedisDataStorage;
@@ -27,9 +26,9 @@ public final class SwoftyData {
         if (account != null) return;
         pool = RedisConnectionPool.connect(redisUri, RedisConnectionPool.Settings.standard());
         lock = new RedisDistributedLock(pool);
-        account = new DataAPIImpl(new RedisDataStorage(pool, "hsb:acct"), new JsonFormat(),
+        account = new DataAPIImpl(new RedisDataStorage(pool, "hsb:acct"), new SharedReaderJsonFormat(),
                 new RedisPubSubHandler(pool, "hsb-acct"), true, lock, StorageOwnership.BORROWED, LOCK_TIMEOUT);
-        profile = new DataAPIImpl(new RedisDataStorage(pool, "hsb:prof"), new JsonFormat(),
+        profile = new DataAPIImpl(new RedisDataStorage(pool, "hsb:prof"), new SharedReaderJsonFormat(),
                 new RedisPubSubHandler(pool, "hsb-prof"), true, lock, StorageOwnership.BORROWED, LOCK_TIMEOUT);
     }
 

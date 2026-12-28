@@ -139,6 +139,8 @@ public final class SkyBlockDomain implements PlayerDataDomain<SkyBlockDataHandle
         if (handler == null) throw new IllegalStateException("SkyBlock profile data is not loaded");
 
         SwoftyData.profile().flush(handler.getCurrentProfileId());
+        UUID coopId = linkedCoops.get(player.getUuid());
+        if (coopId != null) SwoftyData.profile().flushLink(CoopLinks.COOP, coopId);
 
         UUID selectedProfileId = player.getProfiles().getCurrentlySelected();
         if (!handler.getCurrentProfileId().equals(selectedProfileId)) {
