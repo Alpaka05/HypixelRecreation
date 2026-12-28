@@ -56,6 +56,7 @@ import net.swofty.type.skyblockgeneric.item.components.GemstoneImplComponent;
 import net.swofty.type.skyblockgeneric.item.components.HoeComponent;
 import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
 import net.swofty.type.skyblockgeneric.item.components.InteractableComponent;
+import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemModelComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.KatComponent;
@@ -240,6 +241,14 @@ public class ItemConfigParser {
 					yield new BowComponent(handlerId, shouldBeArrow);
 				}
 				case "CONSTANT_STATISTICS" -> new ConstantStatisticsComponent();
+				case "ISLAND_STATISTICS" -> {
+					SafeConfig statisticsConfig = safeConfig.getNested("statistics");
+					ItemStatistics.Builder statistics = ItemStatistics.builder();
+					for (String key : statisticsConfig.getKeys()) {
+						statistics.withBase(ItemStatistic.valueOf(key.toUpperCase()), statisticsConfig.getDouble(key, 0.0));
+					}
+					yield new IslandStatisticsComponent(safeConfig.getEnum("server_type", ServerType.class), statistics.build());
+				}
 				case "CRAFTABLE", "DEFAULT_CRAFTABLE" -> {
 					List<Map<String, Object>> recipes = safeConfig.getMapList("recipes");
 					boolean defaultCraftable = safeConfig.getBoolean("default-craftable", true);
@@ -351,7 +360,8 @@ public class ItemConfigParser {
                 case "FISHING_SHIP_PART" -> {
                     String displayName = safeConfig.getString("display_name");
                     FishingShipPartSlot slot = safeConfig.getEnum("slot", FishingShipPartSlot.class);
-                    yield new FishingShipPartComponent(itemId, displayName, slot, safeConfig.getString("texture", null));
+                    yield new FishingShipPartComponent(itemId, displayName, slot, safeConfig.getString("texture", null),
+                        safeConfig.getDouble("fishing_wisdom", 0.0));
                 }
 				case "ENCHANTED" -> {
 					if (safeConfig.containsKey("recipes")) {

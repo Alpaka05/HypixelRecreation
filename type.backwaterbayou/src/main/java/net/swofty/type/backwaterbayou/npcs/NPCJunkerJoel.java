@@ -1,13 +1,18 @@
 package net.swofty.type.backwaterbayou.npcs;
 
 import net.minestom.server.coordinate.Pos;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.backwaterbayou.gui.GUIJunkerJoel;
+import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 
 import java.util.stream.Stream;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouTask;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCJunkerJoel extends HypixelNPC {
 
@@ -45,22 +50,35 @@ public class NPCJunkerJoel extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
-        HypixelPlayer player = event.player();
+        SkyBlockPlayer player = (SkyBlockPlayer) event.player();
         if (isInDialogue(player)) {
             return;
         }
 
-        setDialogue(player, "intro").thenRun(() -> player.openView(new GUIJunkerJoel()));
+        if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_JUNKER_JOEL)) {
+            setDialogue(player, "first-interaction").thenRun(() -> {
+                player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_JUNKER_JOEL, true);
+                player.addAndUpdateItem(ItemType.JUNK_SINKER);
+                BayouChapterService.complete(player, BayouTask.LEARN_ABOUT_JUNK);
+            });
+            return;
+        }
+
+        player.openView(new GUIJunkerJoel());
     }
 
     @Override
     protected DialogueSet[] dialogues(HypixelPlayer player) {
         return Stream.of(
             DialogueSet.builder()
-                .key("intro").lines(
-                    "People dump all sorts of junk in these waters, and I make sure none of it goes to waste.",
-                    "Bring me your scraps and I'll trade you something useful.",
-                    "If you're planning to fish up a mountain of junk, you'll want a <9>Junk Sinker<f>."
+                .key("first-interaction").lines(
+                    "You alright there, my friend?",
+                    "I don't see many people 'round these parts. Probably the smell of the place that drives them away, I'd think.",
+                    "Some nasty spill happened a while ago, and ever since people 'ave been dumping their trash in the river.",
+                    "Anyways, if you want to help with the cleaning effort, take this <9>Junk Sinker <f>and get fishin'!",
+                    "Bring it over to <2>Roddy <f>and he'll help you attach it to your Fishing Rod!",
+                    "I'll let ya trade any <2>Junk <f>that you bring me for something more worth your time!",
+                    "Like they always say, one man's <2>trash <f>is another man's <6>treasure<f>!"
                 ).build()
         ).toArray(DialogueSet[]::new);
     }

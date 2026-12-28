@@ -209,7 +209,7 @@ public final class SkyBlockDomain implements PlayerDataDomain<SkyBlockDataHandle
             }, 20);
 
             TravelScrollIslands island = TravelScrollIslands.getFromType(HypixelConst.getTypeLoader().getType());
-            if (island != null) {
+            if (island != null && !island.isUnlockedByScroll()) {
                 List<String> visitedIslands = player.getSkyblockDataHandler()
                         .get(SkyBlockDataHandler.Data.VISITED_ISLANDS, DatapointStringList.class).getValue();
                 if (!visitedIslands.contains(island.getInternalName())) {

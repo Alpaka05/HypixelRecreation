@@ -3,9 +3,11 @@ package net.swofty.type.skyblockgeneric.fishing.rod;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.FishingRodMetadataComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,6 +24,34 @@ public final class FishingRodPartService {
 
     public static @Nullable FishingRodPartComponent getSinker(SkyBlockItem rod) {
         return FishingItemSupport.getRodPart(rod.getAttributeHandler().getFishingSinker());
+    }
+
+    public static @Nullable FishingRodPartComponent getPart(SkyBlockItem rod, FishingPartCategory category) {
+        return switch (category) {
+            case HOOK -> getHook(rod);
+            case LINE -> getLine(rod);
+            case SINKER -> getSinker(rod);
+        };
+    }
+
+    public static boolean supportsParts(SkyBlockItem item) {
+        if (!item.hasComponent(FishingRodMetadataComponent.class)) {
+            return false;
+        }
+        FishingRodMetadataComponent metadata = item.getComponent(FishingRodMetadataComponent.class);
+        return metadata.isRodPartsEnabled() && metadata.getLegacyConversionTarget() == null;
+    }
+
+    public static int getRemovalCost(Rarity rarity) {
+        return switch (rarity) {
+            case COMMON -> 10_000;
+            case UNCOMMON -> 25_000;
+            case RARE -> 50_000;
+            case EPIC -> 100_000;
+            case LEGENDARY -> 250_000;
+            case MYTHIC -> 500_000;
+            default -> 1_000_000;
+        };
     }
 
     public static ItemStatistics getStatistics(SkyBlockItem rod) {

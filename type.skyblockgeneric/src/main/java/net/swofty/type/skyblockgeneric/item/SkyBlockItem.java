@@ -30,8 +30,12 @@ import org.tinylog.Logger;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
 
 public class SkyBlockItem {
+	private static final Set<String> UPGRADE_SPECIFIC_ATTRIBUTES =
+			Set.of("item_type", "rarity", "statistics", "unique-tracked-id");
+
 	public List<ItemAttribute> attributes = new ArrayList<>();
 	@Getter
 	@Setter
@@ -224,6 +228,19 @@ public class SkyBlockItem {
 
 		if (hasComponent(EnchantedComponent.class)) return ItemStacks.enchanted(builder);
 		else return builder;
+	}
+
+	/**
+	 * Takes over reforge, enchantments and every other modifier of an item that is traded for this one.
+	 */
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	public void copyModifiersFrom(SkyBlockItem source) {
+		for (ItemAttribute attribute : ItemAttribute.getPossibleAttributes()) {
+			String key = attribute.getKey();
+			if (UPGRADE_SPECIFIC_ATTRIBUTES.contains(key)) continue;
+			Object value = source.getAttribute(key).getValue();
+			if (value != null) getAttribute(key).setValue(value);
+		}
 	}
 
 	public ItemAttribute getAttribute(String key) {

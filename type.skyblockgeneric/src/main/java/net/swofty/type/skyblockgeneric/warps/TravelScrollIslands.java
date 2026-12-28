@@ -33,7 +33,10 @@ public enum TravelScrollIslands {
 			(unused) -> "An island that gets progressively deeper and contains 6 layers of dangerous mobs and new resources.", ServerType.SKYBLOCK_DWARVEN_MINES, SkillCategories.MINING, 2),
 	CRIMSON_ISLE("crimson", "<c>Crimson Isle <7>- <b>Spawn",
 			"c3687e25c632bce8aa61e0d64c24e694c3eea629ea944f4cf30dcfb4fbce071",
-			(unused) -> "A volcanic island ruled by Barbarians and Mages, home of the Inferno Demonlord.", ServerType.SKYBLOCK_CRIMSON_ISLE)
+			(unused) -> "A volcanic island ruled by Barbarians and Mages, home of the Inferno Demonlord.", ServerType.SKYBLOCK_CRIMSON_ISLE),
+	BACKWATER_BAYOU("bayou", "<2>Backwater Bayou <7>- <b>Spawn",
+			"1c0cd33590f64d346d98cdd01606938742e715dda6737353306a44f81c8ba426",
+			(unused) -> "A small, marshy outlet in the middle of nowhere. Due to its isolated nature, people frequently come here to dump their trash.", ServerType.SKYBLOCK_BACKWATER_BAYOU)
 	;
 
     private final String internalName;
@@ -76,6 +79,11 @@ public enum TravelScrollIslands {
 		this.associatedScrolls.addAll(associatedScrolls);
 		this.associatedSkill = null;
 		this.islandTier = null;
+	}
+
+	/** Islands whose fast travel is unlocked by consuming a travel scroll instead of by visiting them. */
+	public boolean isUnlockedByScroll() {
+		return this == BACKWATER_BAYOU;
 	}
 
 	public Text getDescriptiveName() {

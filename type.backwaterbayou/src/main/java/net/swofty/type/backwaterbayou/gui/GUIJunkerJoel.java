@@ -1,443 +1,130 @@
 package net.swofty.type.backwaterbayou.gui;
 
-import net.minestom.server.inventory.InventoryType;
-import net.minestom.server.item.Material;
-import net.swofty.type.generic.gui.inventory.ItemStacks;
-import net.swofty.type.generic.gui.v2.DefaultState;
-import net.swofty.type.generic.gui.v2.StatelessView;
-import net.swofty.type.generic.gui.v2.ViewConfiguration;
-import net.swofty.type.generic.gui.v2.ViewLayout;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.sound.Sound;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
+import net.swofty.type.skyblockgeneric.gui.ShopView;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.shop.ShopPrice;
+import net.swofty.type.skyblockgeneric.shop.type.CoinShopPrice;
+import net.swofty.type.skyblockgeneric.shop.type.CombinedShopPrice;
+import net.swofty.type.skyblockgeneric.shop.type.ItemShopPrice;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-// TODO: use ShopView
-public class GUIJunkerJoel extends StatelessView {
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-    @Override
-    public ViewConfiguration<DefaultState> configuration() {
-        return new ViewConfiguration<>("Junker Joel", InventoryType.CHEST_6_ROW);
+public class GUIJunkerJoel extends ShopView {
+    private static final int TREASURE_HOOK_FISHING_LEVEL = 25;
+
+    /** Trades that upgrade an item: its reforge, enchantments and other modifiers carry over. */
+    private final Map<ShopItem, Upgrade> upgrades = new HashMap<>();
+
+    private record Upgrade(ItemType base, ShopPrice remainingPrice) {
+    }
+
+    public GUIJunkerJoel() {
+        super("Junker Joel", DEFAULT);
     }
 
     @Override
-    public void layout(ViewLayout<DefaultState> layout, DefaultState state, ViewContext ctx) {
-        layout.slot(10, ItemStacks.head(
-            "d24892a3142d2e130e5feb88b805b83de905489d2ccd1d031b9d7a2922b96500",
-            """
-                    <9>Junk Sinker
-                    <7>Grants <6>+10⛃ Treasure Chance</6> while
-                    <7>in the <2>Backwater Bayou</2> but replaces
-                    <7>all <6>Treasure</6> catches with <2>Junk</2>!
-
-                    <7>Talk to <2>Roddy</2> in the <2>Backwater
-                    <2>Bayou <7>to apply this <9>Sinker</9> to a
-                    <7>Fishing Rod.
-
-                    <9><l>RARE ROD PART</l>
-
-                    <7>Cost
-                    <6>10,000 Coins
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(11, ItemStacks.head(
-            "c1695c80854447b5db5a0ee6d57ef0a7d91d815bd7e6318c516a39d12fe0639e",
-            """
-                    <9>Treasure Bait <8>x16
-                    <8>Fishing Bait
-                    <8>Consumes on Cast
-
-                    <7>Grants <b>+10☂ Fishing Speed</b> and <6>+2⛃
-                    <6>Treasure Chance<7>.
-
-                    <9><l>RARE BAIT</l>
-
-                    <7>Cost
-                    <a>Rusty Coin
-
-                    <e>Click to trade!
-                    <e>Right-click for more trading options!"""
-        ).amount(16));
-        layout.slot(12, ItemStacks.item(Material.FISHING_ROD, """
-                <a>Challenging Rod
-                <7>Damage: <c>+75
-                <7>Strength: <c>+75
-                <7>Fishing Speed: <b>+35
-                <7>Sea Creature Chance: <3>+2%
-
-                <9>ථ Hook <8><l>NONE</l>
-                <9>ꨃ Line <8><l>NONE</l>
-                <9>࿉ Sinker <8><l>NONE</l>
-
-                <7>Talk to <2>Roddy</2> in the <2>Backwater
-                <2>Bayou <7>to apply parts to this rod.
-
-                <8>This item can be reforged!
-                <a><l>UNCOMMON FISHING ROD</l>
-
-                <7>Cost
-                <f>Fishing Rod
-                <a>Rusty Coin <8>x16
-
-                <e>Click to trade!"""));
-        layout.slot(13, ItemStacks.head(
-            "f6f6c3ebab908a184d49a0f8c85edd3ed48a65d69213bc0367db67a7a1c0c3a7",
-            """
-                    <a>Backwater Helmet
-                    <7>Health: <c>+30
-                    <7>Defense: <a>+15
-                    <7>Sea Creature Chance: <3>+1%
-                    <7>Treasure Chance: <6>+0.1%
-
-                    <8>Tiered Bonus: Swamp Soldier (0/8)
-                    <7>Increases damage dealt to <3>Sea
-                    <3>Creatures <7>by <a>5%</a>.
-
-                    <8>This item can be reforged!
-                    <a><l>UNCOMMON HELMET</l>
-
-                    <7>Cost
-                    <f>Angler Helmet
-                    <a>Rusty Coin <8>x4
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(14, ItemStacks.item(Material.LEATHER_CHESTPLATE, """
-                <a>Backwater Chestplate
-                <7>Health: <c>+50
-                <7>Defense: <a>+25
-                <7>Sea Creature Chance: <3>+1%
-                <7>Treasure Chance: <6>+0.1%
-
-                <8>Tiered Bonus: Swamp Soldier (0/8)
-                <7>Increases damage dealt to <3>Sea
-                <3>Creatures <7>by <a>5%</a>.
-
-                <8>This item can be reforged!
-                <a><l>UNCOMMON CHESTPLATE</l>
-
-                <7>Cost
-                <f>Angler Chestplate
-                <a>Rusty Coin <8>x4
-
-                <e>Click to trade!"""));
-        layout.slot(15, ItemStacks.item(Material.LEATHER_LEGGINGS, """
-                <a>Backwater Leggings
-                <7>Health: <c>+40
-                <7>Defense: <a>+20
-                <7>Sea Creature Chance: <3>+1%
-                <7>Treasure Chance: <6>+0.1%
-
-                <8>Tiered Bonus: Swamp Soldier (0/8)
-                <7>Increases damage dealt to <3>Sea
-                <3>Creatures <7>by <a>5%</a>.
-
-                <8>This item can be reforged!
-                <a><l>UNCOMMON LEGGINGS</l>
-
-                <7>Cost
-                <f>Angler Leggings
-                <a>Rusty Coin <8>x4
-
-                <e>Click to trade!"""));
-        layout.slot(16, ItemStacks.item(Material.LEATHER_BOOTS, """
-                <a>Backwater Boots
-                <7>Health: <c>+20
-                <7>Defense: <a>+10
-                <7>Sea Creature Chance: <3>+1%
-                <7>Treasure Chance: <6>+0.1%
-
-                <8>Tiered Bonus: Swamp Soldier (0/8)
-                <7>Increases damage dealt to <3>Sea
-                <3>Creatures <7>by <a>5%</a>.
-
-                <8>This item can be reforged!
-                <a><l>UNCOMMON BOOTS</l>
-
-                <7>Cost
-                <f>Angler Boots
-                <a>Rusty Coin <8>x4
-
-                <e>Click to trade!"""));
-        layout.slot(19, ItemStacks.head(
-            "d24c6d00c53b51685a6be7453d236228f9837f1c1e27a9175813983ca49c792f",
-            """
-                    <f>Junk Talisman
-                    <7>Grants <6>+2.5⛃ Treasure Chance</6> while
-                    <7>on the <2>Backwater Bayou</2>.
-
-                    <8><o>One man's trash is another man's</o>
-                    <8><o>treasure.</o>
-
-                    <8>Works while in Accessory Bag!
-                    <f><l>COMMON ACCESSORY</l>
-
-                    <7>Cost
-                    <a>Rusty Coin <8>x32
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(20, ItemStacks.head(
-            "4c920d3593ed4936defc894b88c43a2bb0b50c3a1e9a6dd8e859cb27bd3cabd",
-            """
-                    <a>Junk Ring
-                    <7>Grants <6>+5⛃ Treasure Chance</6> while
-                    <7>on the <2>Backwater Bayou</2>.
-
-                    <8><o>One man's trash is another man's</o>
-                    <8><o>treasure.</o>
-
-                    <8>Works while in Accessory Bag!
-                    <a><l>UNCOMMON ACCESSORY</l>
-
-                    <7>Cost
-                    <f>Junk Talisman
-                    <9>Busted Belt Buckle <8>x4
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(21, ItemStacks.head(
-            "9727812f708dee1826bceecdadb9c7719e3d0f385a3b2515d00b5f665d8ba83e",
-            """
-                    <9>Junk Artifact
-                    <7>Grants <6>+7.5⛃ Treasure Chance</6> while
-                    <7>on the <2>Backwater Bayou</2>.
-
-                    <8><o>One man's trash is another man's</o>
-                    <8><o>treasure.</o>
-
-                    <8>Works while in Accessory Bag!
-                    <9><l>RARE ACCESSORY</l>
-
-                    <7>Cost
-                    <a>Junk Ring
-                    <5>Old Leather Boot
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(22, ItemStacks.head(
-            "ab6f8eea74ca22c2ab64592bab2699df39c3e7c1db7d2c9fc687be0dc8c7f1ed",
-            """
-                    <a>Backwater Necklace
-                    <7>Fishing Speed: <b>+2
-                    <7>Sea Creature Chance: <3>+1%
-                    <7>Treasure Chance: <6>+0.1%
-
-                    <8>Tiered Bonus: Swamp Soldier (0/8)
-                    <7>Increases damage dealt to <3>Sea
-                    <3>Creatures <7>by <a>5%</a>.
-
-                    <8>This item can be reforged!
-                    <a><l>UNCOMMON NECKLACE</l>
-
-                    <7>Cost
-                    <f>Angler Necklace
-                    <a>Rusty Coin <8>x4
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(23, ItemStacks.head(
-            "f2adeecbf20b58fd4cad8aaa3b4653d7165e07aa167be48a321b096d56a9fe35",
-            """
-                    <a>Backwater Cloak
-                    <7>Fishing Speed: <b>+2
-                    <7>Sea Creature Chance: <3>+1%
-                    <7>Treasure Chance: <6>+0.1%
-
-                    <8>Tiered Bonus: Swamp Soldier (0/8)
-                    <7>Increases damage dealt to <3>Sea
-                    <3>Creatures <7>by <a>5%</a>.
-
-                    <8>This item can be reforged!
-                    <a><l>UNCOMMON CLOAK</l>
-
-                    <7>Cost
-                    <f>Angler Cloak
-                    <a>Rusty Coin <8>x4
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(24, ItemStacks.head(
-            "3c150be849a39208a38a83c5605e79aef93a12b37072b931693990192cb77a19",
-            """
-                    <a>Backwater Belt
-                    <7>Fishing Speed: <b>+2
-                    <7>Sea Creature Chance: <3>+1%
-                    <7>Treasure Chance: <6>+0.1%
-
-                    <8>Tiered Bonus: Swamp Soldier (0/8)
-                    <7>Increases damage dealt to <3>Sea
-                    <3>Creatures <7>by <a>5%</a>.
-
-                    <8>This item can be reforged!
-                    <a><l>UNCOMMON BELT</l>
-
-                    <7>Cost
-                    <f>Angler Belt
-                    <a>Rusty Coin <8>x4
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(25, ItemStacks.head(
-            "9a6c887b86b2a59fdea5052413eab74d434c07f52231ce7ac33af5b395beded0",
-            """
-                    <a>Backwater Gloves
-                    <7>Fishing Speed: <b>+2
-                    <7>Sea Creature Chance: <3>+1%
-                    <7>Treasure Chance: <6>+0.1%
-
-                    <8>Tiered Bonus: Swamp Soldier (0/8)
-                    <7>Increases damage dealt to <3>Sea
-                    <3>Creatures <7>by <a>5%</a>.
-
-                    <8>This item can be reforged!
-                    <a><l>UNCOMMON GLOVES</l>
-
-                    <7>Cost
-                    <f>Angler Bracelet
-                    <a>Rusty Coin <8>x4
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(28, ItemStacks.head(
-            "26629dfa3fdfef04054024e0156d5e19da5401b1911f59b4bd3982685fe54c2c",
-            """
-                    <7>[Lvl 100] <f>Hermit Crab
-                    <8>Fishing Pet
-
-                    <7>Defense: <a>+20
-                    <7>Fishing Speed: <b>+20
-                    <7>Sea Creature Chance: <3>+2%
-
-                    <6>Comfort Zone
-                    <7>Grants <b>+20☂ Fishing Speed</b> for <a>30s
-                    <7>upon catching <6>Treasure</6>.
-
-                    <c>This is a preview of Lvl 100.
-                    <c>New pets are lowest level!
-
-                    <7>Cost
-                    <a>Rusty Coin <8>x32
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(29, ItemStacks.head(
-            "e886d5cac32bd32fc07938908c552b7b27965d92065b3157dfc7ef849281ee9d",
-            """
-                    <9>Stingy Sinker
-                    <7>Grants a <a>10%</a> chance to not consume
-                    <7>Bait.
-
-                    <7>Talk to <2>Roddy</2> in the <2>Backwater
-                    <2>Bayou <7>to apply this <9>Sinker</9> to a
-                    <7>Fishing Rod.
-
-                    <9><l>RARE ROD PART</l>
-
-                    <7>Cost
-                    <a>Rusty Coin <8>x64
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(30, ItemStacks.head(
-            "5cbac3c84e21e65ec88007604c4eba1da391e185544b90252fc16ca695c59b4b",
-            """
-                    <9>Speedy Line
-                    <7>Grants <b>+10☂ Fishing Speed</b>.
-
-                    <7>Talk to <2>Roddy</2> in the <2>Backwater
-                    <2>Bayou <7>to apply this <9>Line</9> to a Fishing
-                    <7>Rod.
-
-                    <9><l>RARE ROD PART</l>
-
-                    <7>Cost
-                    <9>Busted Belt Buckle <8>x8
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(31, ItemStacks.head(
-            "9172c1e729e0ca00193ab5d43e893fabedf5a80fc647258176e8502432885925",
-            """
-                    <9>Bronze Ship Engine
-                    <8>Ship Part
-
-                    <7>Bring this item to <6>Captain Baha</6>.
-
-                    <7>Grants <3>+0.5☯ Fishing Wisdom</3> when
-                    <7>attached to your <6>Ship</6>.
-
-                    <8><l>* Soulbound *</l>
-                    <9><l>RARE</l>
-
-                    <7>Cost
-                    <a>Rusty Coin <8>x64
-                    <9>Busted Belt Buckle <8>x8
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(32, ItemStacks.head(
-            "269698fd92fb14827af97e54a3f28f5e2685d7e94bd128c0c27f259df996717c",
-            """
-                    <6>Gold Bottle Cap
-                    <8>Combinable in Anvil
-
-                    <7>When applied to a fishing rod,
-                    <7>increases its <9>Luck of the Sea</9> level
-                    <7>by <a>1</a>!
-                    <8>Can be applied once.
-                    <8>Requires Luck of the Sea VI!
-
-                    <8><o>One man's trash is, indeed, another</o>
-                    <8><o>man's treasure.</o>
-
-                    <6><l>LEGENDARY</l>
-
-                    <7>Cost
-                    <a>Rusty Coin <8>x512
-                    <9>Busted Belt Buckle <8>x64
-                    <5>Old Leather Boot <8>x8
-
-                    <e>Click to trade!"""
-        ));
-        layout.slot(33, ItemStacks.head(
-            "9809753cbab0380c7a1c18925faf9b51e44caadd1e5748542b0f23835f4ef64e",
-            """
-                    <9>Treasure Hook
-                    <7>Only allows you to catch items and
-                    <6>Treasure<7>.
-
-                    <7>Talk to <2>Roddy</2> in the <2>Backwater
-                    <2>Bayou <7>to apply this <9>Hook</9> to a Fishing
-                    <7>Rod.
-
-                    <4>❣ <c>Requires <a>Fishing Skill 25</a>.
-                    <9><l>RARE ROD PART</l>
-
-                    <7>Cost
-                    <6>Bayou Water Orb
-                    <5>Old Leather Boot <8>x4
-                    <9>Busted Belt Buckle <8>x32
-                    <a>Rusty Coin <8>x256
-
-                    <c>Not unlocked!"""
-        ));
-        layout.slot(34, ItemStacks.item(Material.MAP, """
-                <9>Travel Scroll to the Bayou
-                <7>Consume this item to add its
-                <7>destination to your Fast Travel
-                <7>options.
-
-                <7>Island: <a>Backwater Bayou
-                <7>Teleport: <e>Spawn
-
-                <9><l>RARE TRAVEL SCROLL</l>
-
-                <7>Cost
-                <9>Busted Belt Buckle <8>x8
-
-                <e>Click to trade!"""));
-        layout.slot(49, ItemStacks.item(Material.HOPPER, """
-                <a>Sell Item
-                <7>Click items in your inventory to sell
-                <7>them to this Shop!"""));
+    public void initializeShopItems() {
+        attach(new SkyBlockItem(ItemType.JUNK_SINKER), 1, new CoinShopPrice(10_000));
+        attach(new SkyBlockItem(ItemType.TREASURE_BAIT), 16, coins(1));
+        attach(new SkyBlockItem(ItemType.CHALLENGE_ROD), 1,
+            new CombinedShopPrice(List.of(new ItemShopPrice(ItemType.FISHING_ROD, 1), coins(8))));
+        attachUpgrade(ItemType.BACKWATER_HELMET, ItemType.ANGLER_HELMET, coins(4));
+        attachUpgrade(ItemType.BACKWATER_CHESTPLATE, ItemType.ANGLER_CHESTPLATE, coins(4));
+        attachUpgrade(ItemType.BACKWATER_LEGGINGS, ItemType.ANGLER_LEGGINGS, coins(4));
+        attachUpgrade(ItemType.BACKWATER_BOOTS, ItemType.ANGLER_BOOTS, coins(4));
+
+        attach(new SkyBlockItem(ItemType.JUNK_TALISMAN), 1, coins(32));
+        attachUpgrade(ItemType.JUNK_RING, ItemType.JUNK_TALISMAN, buckles(4));
+        attachUpgrade(ItemType.JUNK_ARTIFACT, ItemType.JUNK_RING, boots(1));
+        attachUpgrade(ItemType.BACKWATER_NECKLACE, ItemType.ANGLER_NECKLACE, coins(4));
+        attachUpgrade(ItemType.BACKWATER_CLOAK, ItemType.ANGLER_CLOAK, coins(4));
+        attachUpgrade(ItemType.BACKWATER_BELT, ItemType.ANGLER_BELT, coins(4));
+        attachUpgrade(ItemType.BACKWATER_GLOVES, ItemType.ANGLER_BRACELET, coins(4));
+
+        SkyBlockItem luckOfTheSea = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
+        luckOfTheSea.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(EnchantmentType.LUCK_OF_THE_SEA, 6));
+        attach(luckOfTheSea, 1, coins(16));
+        SkyBlockItem hermitCrab = new SkyBlockItem(ItemType.HERMIT_CRAB_PET);
+        hermitCrab.getAttributeHandler().setRarity(Rarity.COMMON);
+        attach(hermitCrab, 1, coins(32));
+        attach(new SkyBlockItem(ItemType.STINGY_SINKER), 1, coins(64));
+        attach(new SkyBlockItem(ItemType.SPEEDY_LINE), 1, buckles(8));
+        attach(new SkyBlockItem(ItemType.BRONZE_SHIP_ENGINE), 1, new CombinedShopPrice(List.of(coins(64), buckles(8))));
+        attach(new SkyBlockItem(ItemType.GOLD_BOTTLE_CAP), 1,
+            new CombinedShopPrice(List.of(coins(512), buckles(64), boots(8))));
+        attach(new SkyBlockItem(ItemType.TREASURE_HOOK), 1, new CombinedShopPrice(List.of(
+            new ItemShopPrice(ItemType.BAYOU_WATER_ORB, 1), boots(4), buckles(32), coins(256))));
+    }
+
+    @Override
+    protected void onItemClick(ClickContext<State> click, ViewContext ctx, ShopItem item, int index) {
+        SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
+        ItemType type = item.getItem().getAttributeHandler().getPotentialType();
+
+        if (type == ItemType.TREASURE_HOOK
+            && player.getSkills().getCurrentLevel(SkillCategories.FISHING) < TREASURE_HOOK_FISHING_LEVEL) {
+            player.sendMessage("<c>You need Fishing Skill {} to buy this!", TREASURE_HOOK_FISHING_LEVEL);
+            return;
+        }
+        if (!item.getPrice().canAfford(player)) {
+            player.sendMessage(type == ItemType.JUNK_SINKER
+                ? "<c>You don't have enough coins!" : "<c>You don't have the required items!");
+            return;
+        }
+
+        SkyBlockItem bought = new SkyBlockItem(item.getItem().getItemStack());
+        bought.setAmount(item.getAmount());
+        Upgrade upgrade = upgrades.get(item);
+        if (upgrade == null) {
+            item.getPrice().processPurchase(player);
+        } else {
+            List<SkyBlockItem> taken = player.takeItem(upgrade.base(), 1);
+            if (taken == null || taken.isEmpty()) {
+                return;
+            }
+            upgrade.remainingPrice().processPurchase(player);
+            bought.copyModifiersFrom(taken.getFirst());
+        }
+
+        player.addAndUpdateItem(bought);
+        player.playSound(Sound.sound(Key.key("block.note_block.pling"), Sound.Source.PLAYER, 1.0f, 2.0f));
+        BayouChapterService.onPurchase(player, type);
+        ctx.session(Object.class).refresh();
+    }
+
+    private void attach(SkyBlockItem item, int amount, ShopPrice price) {
+        attachItem(new ShopItem(item, amount, price, false, false));
+    }
+
+    private void attachUpgrade(ItemType result, ItemType base, ShopPrice remainingPrice) {
+        ShopItem item = new ShopItem(new SkyBlockItem(result), 1,
+            new CombinedShopPrice(List.of(new ItemShopPrice(base, 1), remainingPrice)), false, false);
+        upgrades.put(item, new Upgrade(base, remainingPrice));
+        attachItem(item);
+    }
+
+    private static ShopPrice coins(int amount) {
+        return new ItemShopPrice(ItemType.RUSTY_COIN, amount);
+    }
+
+    private static ShopPrice buckles(int amount) {
+        return new ItemShopPrice(ItemType.BUSTED_BELT_BUCKLE, amount);
+    }
+
+    private static ShopPrice boots(int amount) {
+        return new ItemShopPrice(ItemType.OLD_LEATHER_BOOT, amount);
     }
 }

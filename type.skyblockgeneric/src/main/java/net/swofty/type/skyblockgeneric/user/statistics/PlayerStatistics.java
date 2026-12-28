@@ -37,10 +37,13 @@ import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.RegenerationValueUpdateEvent;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
+import net.swofty.type.skyblockgeneric.fishing.ship.FishingShipService;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
+import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
@@ -238,6 +241,9 @@ public class PlayerStatistics {
         int fairySouls = player.getFairySouls().getExchangedFairySouls().size();
         spare = ItemStatistics.add(spare, ItemStatistics.builder().withBase(ItemStatistic.HEALTH, (double) (fairySouls * 2)).build());
 
+        spare = ItemStatistics.add(spare, FishingShipService.getStatistics(player.getShipState()));
+        spare = ItemStatistics.add(spare, BayouChapterService.getStatistics(player));
+
         DatapointSkills.PlayerSkills skills = player.getSkills();
         spare = ItemStatistics.add(spare, skills.getSkillStatistics());
         spare = ItemStatistics.add(spare, SlayerRewards.statistics(player.getSlayerData()));
@@ -425,6 +431,11 @@ public class PlayerStatistics {
         }
         addModifier(modifiers, "Hot Potato Books", getHotPotatoBookStatistics(item, ItemStatistics.empty()),
             sourceType, StatisticModifierType.HOT_POTATO_BOOK, parent, material, texture);
+        if (item.hasComponent(IslandStatisticsComponent.class)) {
+            addModifier(modifiers, parent + " Island Bonus",
+                item.getComponent(IslandStatisticsComponent.class).getActiveStatistics(),
+                sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
+        }
     }
 
     private void addProgressionModifiers(List<StatisticModifier> modifiers) {
@@ -449,6 +460,11 @@ public class PlayerStatistics {
         }
         addModifier(modifiers, "Skill Progression", skills.getSkillStatistics().sub(reconstructedSkills),
             StatisticSourceType.SKILL, StatisticModifierType.SKILL, null, Material.CRAFTING_TABLE, null);
+
+        addModifier(modifiers, "Ship", FishingShipService.getStatistics(player.getShipState()),
+            StatisticSourceType.SKILL, StatisticModifierType.ABILITY_PASSIVE, null, Material.OAK_BOAT, null);
+        addModifier(modifiers, "Pearl of the Swamp", BayouChapterService.getStatistics(player),
+            StatisticSourceType.SKILL, StatisticModifierType.ABILITY_PASSIVE, null, Material.ENDER_PEARL, null);
 
         ItemStatistics levelStatistics = ItemStatistics.empty();
         DatapointSkyBlockExperience.PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
@@ -566,6 +582,10 @@ public class PlayerStatistics {
         statistics = getGemstoneStatistics(item, statistics);
         statistics = getEnchantStatistics(item, statistics, causer, enemy);
         statistics = getHotPotatoBookStatistics(item, statistics);
+        if (item.hasComponent(IslandStatisticsComponent.class)) {
+            statistics = ItemStatistics.add(statistics,
+                    item.getComponent(IslandStatisticsComponent.class).getActiveStatistics());
+        }
 
         return statistics;
     }

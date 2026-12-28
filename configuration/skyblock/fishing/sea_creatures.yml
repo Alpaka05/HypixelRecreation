@@ -199,6 +199,32 @@ seaCreatures:
     skillXp: 7300
     tags: [WATER, MYTHIC]
 
+  # ---------- Backwater Bayou ----------
+  - id: TRASH_GOBBLER
+    requiredFishingLevel: 5
+    skillXp: 45
+    tags: [WATER, BAYOU, COMMON]
+  - id: DUMPSTER_DIVER
+    requiredFishingLevel: 5
+    skillXp: 80
+    tags: [WATER, BAYOU, UNCOMMON]
+  - id: BANSHEE
+    requiredFishingLevel: 5
+    skillXp: 125
+    tags: [WATER, BAYOU, RARE]
+  - id: BAYOU_SLUDGE
+    requiredFishingLevel: 5
+    skillXp: 180
+    tags: [WATER, BAYOU, EPIC]
+  - id: ALLIGATOR
+    requiredFishingLevel: 5
+    skillXp: 262
+    tags: [WATER, BAYOU, LEGENDARY]
+  - id: TITANOBOA
+    requiredFishingLevel: 5
+    skillXp: 4400
+    tags: [WATER, BAYOU, MYTHIC]
+
   # ---------- lava (Crimson Isle) ----------
   - id: MAGMA_SLUG
     requiredFishingLevel: 27

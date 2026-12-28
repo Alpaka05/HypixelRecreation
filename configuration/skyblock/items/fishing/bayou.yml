@@ -1,0 +1,325 @@
+items:
+  - id: BACKWATER_NECKLACE
+    material: PLAYER_HEAD
+    name: "Backwater Necklace"
+    rarity: UNCOMMON
+    default_statistics:
+      fishing_speed: 2
+      sea_creature_chance: 1
+      treasure_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SKULL_HEAD
+        texture: ab6f8eea74ca22c2ab64592bab2699df39c3e7c1db7d2c9fc687be0dc8c7f1ed
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 5
+  - id: BACKWATER_CLOAK
+    material: PLAYER_HEAD
+    name: "Backwater Cloak"
+    rarity: UNCOMMON
+    default_statistics:
+      fishing_speed: 2
+      sea_creature_chance: 1
+      treasure_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SKULL_HEAD
+        texture: f2adeecbf20b58fd4cad8aaa3b4653d7165e07aa167be48a321b096d56a9fe35
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 5
+  - id: BACKWATER_BELT
+    material: PLAYER_HEAD
+    name: "Backwater Belt"
+    rarity: UNCOMMON
+    default_statistics:
+      fishing_speed: 2
+      sea_creature_chance: 1
+      treasure_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SKULL_HEAD
+        texture: 3c150be849a39208a38a83c5605e79aef93a12b37072b931693990192cb77a19
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 5
+  - id: BACKWATER_GLOVES
+    material: PLAYER_HEAD
+    name: "Backwater Gloves"
+    rarity: UNCOMMON
+    default_statistics:
+      fishing_speed: 2
+      sea_creature_chance: 1
+      treasure_chance: 0.5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SKULL_HEAD
+        texture: 9a6c887b86b2a59fdea5052413eab74d434c07f52231ce7ac33af5b395beded0
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 5
+  - id: MOBY_DUCK
+    material: BOOK
+    name: "Moby-Duck"
+    rarity: RARE
+    lore:
+      - '<8><o>A series of tales following a fellow'
+      - '<8><o>named Moby and his waterfowl best'
+      - '<8><o>friend. Who would be so egregious as'
+      - '<8><o>to thrust such a literary'
+      - '<8><o>masterpiece into the sea?'
+    components:
+      - id: NOT_FINISHED_YET
+  - id: BOX_OF_JUNK
+    material: PLAYER_HEAD
+    name: "Box of Junk"
+    rarity: RARE
+    lore:
+      - '<8>Consumable'
+      - ''
+      - '<7>Consume this item to unwrap it and'
+      - '<7>find some <2>Junk<7>. Contains a random'
+      - '<7>selection of <a>5 <7>of the following:'
+      - '<7>• <a>Rusty Coin'
+      - '<7>• <9>Busted Belt Buckle'
+      - '<7>• <5>Old Leather Boot'
+      - ''
+      - '<e>Right-click to consume!'
+    components:
+      - id: SKULL_HEAD
+        texture: dc88bf05a9a87f2f2f43cbfb780147a4a44cf4d55ce011f77c81e008e2c07ef0
+      - id: INTERACTABLE
+        handler_id: BOX_OF_JUNK_INTERACT
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: OVERFLOWING_TRASH_CAN
+    material: PLAYER_HEAD
+    name: "Overflowing Trash Can"
+    rarity: UNCOMMON
+    components:
+      - id: SKULL_HEAD
+        texture: 81873119ae884b89c086b0cc6eb44cff951a4193509d904062113b5785680c08
+      - id: NOT_FINISHED_YET
+  - id: CALCIFIED_HEART
+    material: PLAYER_HEAD
+    name: "Calcified Heart"
+    rarity: RARE
+    lore:
+      - '<8><o>A cold and hardened heart that was'
+      - '<8><o>once brimming with eager love.'
+    components:
+      - id: SKULL_HEAD
+        texture: 1a3338663effdc3fe139b93174fcfbf4fa36c5b482eab957afdf99abb1e2f416
+      - id: NOT_FINISHED_YET
+  - id: POISON_SAMPLE
+    material: PLAYER_HEAD
+    name: "Poison Sample"
+    rarity: UNCOMMON
+    lore:
+      - '<7>Dropped from <a>Slimes<7>, but only the'
+      - '<7>especially toxic ones!'
+    components:
+      - id: SKULL_HEAD
+        texture: a80899e46350cf0134c67569e2d762181a04f3078f64acdd2feadd9712515406
+  - id: TITANOBOA_SHED
+    material: PLAYER_HEAD
+    name: "Titanoboa Shed"
+    rarity: LEGENDARY
+    lore:
+      - '<7>A massive set of discarded snake'
+      - '<7>skin. There''s so much of it that it''s'
+      - '<7>hard to lift.'
+    components:
+      - id: SKULL_HEAD
+        texture: f7d337913d301ce352d37a28fe13a7c6fae40830f203fa25fb51bd931b337b1f
+  - id: SNAKE_EYES
+    material: PLAYER_HEAD
+    name: "Snake Eyes"
+    rarity: LEGENDARY
+    lore:
+      - '<7>Grants <6>+1.1 Treasure Chance<7>.'
+    components:
+      - id: SKULL_HEAD
+        texture: 87f65850c37bdff7802a7dd1cd4dc6798308318e53d1588df0fba108c9e4d6fe
+      - id: PET_ITEM
+      - id: NOT_FINISHED_YET
+  - id: CONDENSED_LILY_PAD
+    material: LILY_PAD
+    name: "Condensed Lily Pad"
+    rarity: RARE
+    lore:
+      - '<7>A truly massive amount of Lily Pads'
+      - '<7>mashed into a large ball.'
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_LILY_PAD
+                amount: 32
+            result:
+              type: CONDENSED_LILY_PAD
+              amount: 1
+  - id: ENCHANTED_COOKED_PUFFERFISH
+    material: PUFFERFISH
+    name: "Enchanted Cooked Pufferfish"
+    rarity: RARE
+    lore:
+      - '<7>Due to the poisonous nature of the'
+      - '<7>pufferfish, this is best used in'
+      - '<7>crafting rather than for consumption.'
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_PUFFERFISH
+                amount: 32
+            result:
+              type: ENCHANTED_COOKED_PUFFERFISH
+              amount: 1
+  - id: WATER_ORB
+    material: PLAYER_HEAD
+    name: "Water Orb"
+    rarity: EPIC
+    lore:
+      - '<7>A perfectly smooth, highly'
+      - '<7>condensed orb of pure fish matter.'
+      - ''
+      - '<7>Used as a core ingredient in high'
+      - '<7>level fishing crafts.'
+      - ''
+      - '<8>Smells like fish...'
+    components:
+      - id: SKULL_HEAD
+        texture: 24c22b8df0a853a49cb82e90a618d65012122361c8398062fcbaf74d5696c2a9
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABC
+              - DEF
+              - GHI
+            ingredients:
+              A:
+                type: ENCHANTED_COOKED_FISH
+                amount: 1
+              B:
+                type: ENCHANTED_SPONGE
+                amount: 16
+              C:
+                type: ENCHANTED_RAW_SALMON
+                amount: 16
+              D:
+                type: ENCHANTED_PRISMARINE_SHARD
+                amount: 16
+              E:
+                type: ENCHANTED_LILY_PAD
+                amount: 16
+              F:
+                type: ENCHANTED_PRISMARINE_CRYSTALS
+                amount: 16
+              G:
+                type: ENCHANTED_CLAY_BALL
+                amount: 16
+              H:
+                type: ENCHANTED_PUFFERFISH
+                amount: 16
+              I:
+                type: ENCHANTED_TROPICAL_FISH
+                amount: 16
+            result:
+              type: WATER_ORB
+              amount: 1
+  - id: BAYOU_WATER_ORB
+    material: PLAYER_HEAD
+    name: "Bayou Water Orb"
+    rarity: LEGENDARY
+    lore:
+      - '<7>A green mass of coagulated swamp.'
+    components:
+      - id: SKULL_HEAD
+        texture: b48630d3a816f084b9900399813e2b736bbd4a021926c6ce50d44e67dfb6d79a
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABC
+              - DEF
+              - GHI
+            ingredients:
+              A:
+                type: BUSTED_BELT_BUCKLE
+                amount: 8
+              B:
+                type: OLD_LEATHER_BOOT
+                amount: 1
+              C:
+                type: ALLIGATOR_SKIN
+                amount: 8
+              D:
+                type: BRONZE_BOWL
+                amount: 32
+              E:
+                type: WATER_ORB
+                amount: 1
+              F:
+                type: TORN_CLOTH
+                amount: 32
+              G:
+                type: CONDENSED_LILY_PAD
+                amount: 1
+              H:
+                type: RUSTY_COIN
+                amount: 64
+              I:
+                type: POISON_SAMPLE
+                amount: 1
+            result:
+              type: BAYOU_WATER_ORB
+              amount: 1
+  - id: BAYOU_TRAVEL_SCROLL
+    material: MAP
+    name: "Travel Scroll to the Bayou"
+    rarity: RARE
+    lore:
+      - ''
+      - '<7>Island: <a>Backwater Bayou'
+      - '<7>Teleport: <e>Spawn'
+    components:
+      - id: TRAVEL_SCROLL
+        scroll_type: BAYOU
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 5

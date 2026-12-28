@@ -7,6 +7,7 @@ import net.swofty.commons.loot.LootTable;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.entity.FishingHook;
 import net.swofty.type.skyblockgeneric.fishing.bait.FishingBaitService;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchAwardContext;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchPayload;
 import net.swofty.type.skyblockgeneric.fishing.hotspot.FishingHotspotService;
@@ -104,6 +105,9 @@ public final class FishingService {
             return null;
         }
 
+        if (hotspotActive) {
+            player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_FISHED_IN_HOTSPOT, true);
+        }
         consumeBait(player, rod, session);
         awardCatch(player, rod, hook, payload);
         updateSession(session.withResolved(true));
@@ -136,6 +140,7 @@ public final class FishingService {
         rollSinkerMaterialize(player, rod);
 
         payload.apply(new CatchAwardContext(player, rod, hook.getSpawnPosition()));
+        BayouChapterService.onCatch(player, payload);
 
         if (!(payload instanceof CatchPayload.SeaCreature) && payload.skillXp() > 0) {
             player.getSkills().increase(player, net.swofty.type.skyblockgeneric.skill.SkillCategories.FISHING, payload.skillXp());

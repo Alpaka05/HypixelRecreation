@@ -196,6 +196,12 @@ public class ActionNewZoneDisplay implements HypixelEventClass {
                 Text.of("Kill Endermen."),
                 Text.of("Fight Dragons!"));
 
+            case BACKWATER_BAYOU -> onNewZone(player, RegionType.BACKWATER_BAYOU,
+                Text.of("Talk to <2>Junker Joel <f>about <2>Junk<f>, and how to trade it for valuable items!"),
+                Text.of("Add and remove <9>Rod Parts <f>at <2>Roddy<f>."),
+                Text.of("Fish <2>Bayou Sea Creatures<f>."),
+                Text.of("Learn about <d>Fishing Hotspots <f>from <d>Hattie<f>."));
+
             case ARCHERY_RANGE -> onNewZone(player, RegionType.ARCHERY_RANGE,
                 Text.of("Talk to Jax to forge special arrows!"));
 

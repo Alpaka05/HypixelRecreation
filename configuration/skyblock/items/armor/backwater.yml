@@ -7,7 +7,7 @@ items:
       health: 30
       defense: 15
       sea_creature_chance: 2
-      treasure_chance: 0.1
+      treasure_chance: 0.5
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
@@ -21,7 +21,7 @@ items:
       health: 50
       defense: 25
       sea_creature_chance: 2
-      treasure_chance: 0.1
+      treasure_chance: 0.5
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
@@ -33,7 +33,7 @@ items:
       health: 40
       defense: 20
       sea_creature_chance: 2
-      treasure_chance: 0.1
+      treasure_chance: 0.5
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
@@ -45,7 +45,7 @@ items:
       health: 20
       defense: 10
       sea_creature_chance: 2
-      treasure_chance: 0.1
+      treasure_chance: 0.5
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

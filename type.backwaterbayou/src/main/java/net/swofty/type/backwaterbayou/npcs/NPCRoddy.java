@@ -53,25 +53,44 @@ public class NPCRoddy extends HypixelNPC {
             return;
         }
 
-        if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_RODDY)) {
+        var toggles = player.getToggles();
+        if (!toggles.get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_RODDY)) {
+            if (!toggles.get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_JUNKER_JOEL)) {
+                setDialogue(player, "before-junker-joel");
+                return;
+            }
             setDialogue(player, "first-interaction").thenRun(() -> {
-                player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_RODDY, true);
-                player.openView(new GUIFishingRodParts());
+                toggles.set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_RODDY, true);
+                player.openView(new GUIFishingRodParts(this));
             });
             return;
         }
 
-        player.openView(new GUIFishingRodParts());
+        player.openView(new GUIFishingRodParts(this));
     }
 
     @Override
     protected DialogueSet[] dialogues(HypixelPlayer player) {
         return Stream.of(
             DialogueSet.builder()
+                .key("before-junker-joel").lines(
+                    "<2>Junker Joel <f>wants to talk to you about <2>Junk<f>!",
+                    "I can help you apply <9>Rod Parts <f>after!"
+                ).build(),
+            DialogueSet.builder()
                 .key("first-interaction").lines(
-                    "If your rod's missing some punch, you've come to the right mechanic.",
-                    "Hooks, lines, and sinkers can change what your rod is best at catching.",
-                    "Put a <a>Fishing Rod <f>in the slot and I'll show you what parts fit."
+                    "How's it going, champ?",
+                    "If you ever want to apply <9>Rod Parts <f>to your fishing rods, I'm your guy!",
+                    "<9>Hooks <f>make you more likely to catch certain things.",
+                    "<9>Lines <f>grant bonus stats, no matter where you are!",
+                    "<9>Sinkers <f>also grant bonuses, but only in certain areas!",
+                    "If you ever want to apply a <9>Rod Part <f>or have any questions about them, come see me!"
+                ).build(),
+            DialogueSet.builder()
+                .key("junk-sinker-applied").lines(
+                    "There ya go, your rod is now equipped with a <9>Junk Sinker<f>!",
+                    "I can apply <9>Hooks<f>, <9>Lines<f>, and <9>Sinkers <f>to your fishing rods at any time!",
+                    "You can also remove them, but that'll cost you some <6>Coins<f>!"
                 ).build()
         ).toArray(DialogueSet[]::new);
     }

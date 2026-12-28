@@ -1,5 +1,9 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
+import net.minestom.server.item.ItemStack;
+import net.minestom.server.entity.PlayerSkin;
+import net.minestom.server.entity.EquipmentSlot;
+import java.util.Map;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minestom.server.entity.EntityType;
@@ -42,7 +46,8 @@ public record SeaCreatureProfile(
         @Nullable Material heldItem,
         Supplier<SeaCreatureAbility> ability,
         int bestiaryTiers,
-        int bestiaryBracket
+        int bestiaryBracket,
+        SeaCreatureAppearance appearance
 ) {
 
     public ItemStatistics asBaseStatistics() {
@@ -86,6 +91,10 @@ public record SeaCreatureProfile(
         private Supplier<SeaCreatureAbility> ability = () -> SeaCreatureAbility.NONE;
         private int bestiaryTiers = 15;
         private int bestiaryBracket = 4;
+        private PlayerSkin skin = null;
+        private Map<EquipmentSlot, ItemStack> equipment = Map.of();
+        private int slimeSize = 0;
+        private boolean invisible = false;
 
         private Builder(String id) {
             this.id = id;
@@ -115,13 +124,19 @@ public record SeaCreatureProfile(
         public Builder ability(Supplier<SeaCreatureAbility> ability) { this.ability = ability; return this; }
         public Builder bestiary(int tiers, int bracket) { this.bestiaryTiers = tiers; this.bestiaryBracket = bracket; return this; }
 
+        public Builder skin(PlayerSkin skin) { this.skin = skin; return this; }
+        public Builder equipment(Map<EquipmentSlot, ItemStack> equipment) { this.equipment = equipment; return this; }
+        public Builder slimeSize(int slimeSize) { this.slimeSize = slimeSize; return this; }
+        public Builder invisible(boolean invisible) { this.invisible = invisible; return this; }
+
         public SeaCreatureProfile build() {
             return new SeaCreatureProfile(
                     id, displayName, level, entityType,
                     health, damage, speed, damageCooldownMs,
                     fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable,
                     defense, coins, rarity, catchMessage, headTexture, wearsHead, heldItem, ability,
-                    bestiaryTiers, bestiaryBracket
+                    bestiaryTiers, bestiaryBracket,
+                    new SeaCreatureAppearance(skin, equipment, slimeSize, invisible)
             );
         }
     }

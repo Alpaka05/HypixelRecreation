@@ -42,6 +42,12 @@ public enum TravelScrollType {
             "a221f813dacee0fef8c59f76894dbb26415478d9ddfc44c2e708a6d3b7549b",
             new ScrollUnlockCustomRecipe("Unlock this scroll's recipe through Foraging Skill Rewards."),
             new Pos(200, 70, 200, 0, 0),
+            Rank.DEFAULT),
+    BAYOU("bayou", "<2>Backwater Bayou <7>- <b>Spawn",
+            "Spawn at the <6>Ship <7>in the <2>Backwater Bayou<7>.",
+            "1c0cd33590f64d346d98cdd01606938742e715dda6737353306a44f81c8ba426",
+            new ScrollUnlockCustomRecipe("Complete Chapter II of the Backwater Bayou."),
+            new Pos(-12.5, 74, -10.5, -55, 0),
             Rank.DEFAULT)
     ;
 

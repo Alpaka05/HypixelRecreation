@@ -6,6 +6,7 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.gui.inventories.fishing.GUIFishingShip;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.stream.Stream;
@@ -57,7 +58,7 @@ public class NPCCaptainBaha extends HypixelNPC {
             return;
         }
 
-        setDialogue(player, "idle");
+        new GUIFishingShip().open(player);
     }
 
     @Override
@@ -67,11 +68,6 @@ public class NPCCaptainBaha extends HypixelNPC {
                 .key("arrived").lines(
                     "Land ho! We have arrived at the <2>Backwater Bayou<f>!",
                     "You go on and explore! Come back to the <6>Ship <f>and set sail when you're done!"
-                ).build(),
-            DialogueSet.builder()
-                .key("idle").lines(
-                    "The <6>Ship Navigator <f>is yours whenever you're ready to head back.",
-                    "Don't keep the marsh waiting too long, though."
                 ).build()
         ).toArray(DialogueSet[]::new);
     }

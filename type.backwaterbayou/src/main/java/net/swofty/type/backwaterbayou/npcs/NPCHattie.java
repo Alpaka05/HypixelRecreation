@@ -1,12 +1,20 @@
 package net.swofty.type.backwaterbayou.npcs;
 
+import java.util.List;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.coordinate.Pos;
+import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
+import net.swofty.type.generic.entity.npc.NPCOption;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 
 import java.util.stream.Stream;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouTask;
+import net.swofty.type.skyblockgeneric.fishing.hotspot.FishingHotspotService;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCHattie extends HypixelNPC {
 
@@ -44,28 +52,92 @@ public class NPCHattie extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
-        HypixelPlayer player = event.player();
+        SkyBlockPlayer player = (SkyBlockPlayer) event.player();
         if (isInDialogue(player)) {
             return;
         }
 
-        setDialogue(player, "hotspots-" + (1 + (int) (Math.random() * 2)));
+        var toggles = player.getToggles();
+        if (!toggles.get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_HATTIE)) {
+            setDialogue(player, "first-interaction").thenRun(() ->
+                NPCOption.sendOption(player, "hattie", true, List.of(NPCOption.Option.builder()
+                    .key("what")
+                    .color(NamedTextColor.GREEN)
+                    .bold(false)
+                    .name("No, what's that?")
+                    .action(_ -> explainHotspots(player))
+                    .build())));
+            return;
+        }
+
+        if (!toggles.get(DatapointToggles.Toggles.ToggleType.HAS_FISHED_IN_HOTSPOT)) {
+            FishingHotspotService.spawnNear(player);
+            setDialogue(player, "before-fishing");
+            return;
+        }
+
+        if (!BayouChapterService.isCompleted(player, BayouTask.LEARN_ABOUT_HOTSPOTS)) {
+            setDialogue(player, "after-fishing").thenRun(() ->
+                BayouChapterService.complete(player, BayouTask.LEARN_ABOUT_HOTSPOTS));
+            return;
+        }
+
+        setDialogue(player, "idle-" + (1 + (int) (Math.random() * 3)));
+    }
+
+    private void explainHotspots(SkyBlockPlayer player) {
+        if (isInDialogue(player)) {
+            return;
+        }
+        setDialogue(player, "explanation").thenRun(() -> {
+            player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_HATTIE, true);
+            FishingHotspotService.spawnNear(player);
+        });
     }
 
     @Override
     protected DialogueSet[] dialogues(HypixelPlayer player) {
         return Stream.of(
             DialogueSet.builder()
-                .key("hotspots-1").lines(
-                    "Hotspots are temporary rings that appear above the water or lava.",
-                    "Fish inside one and you'll get a bonus while your bobber stays in it.",
-                    "The Bayou, Hub, Spider's Den, and Crimson Isle all have them. Keep your eyes open!"
+                .key("first-interaction").lines(
+                    "Ever heard of a <d>Fishing Hotspot<f>?"
                 ).build(),
             DialogueSet.builder()
-                .key("hotspots-2").lines(
-                    "Hotspots can boost your <b>Fishing Speed<f>, <3>Sea Creature Chance<f>, <6>Treasure Chance<f>, or even <5>Trophy Fish Chance<f>.",
-                    "Some creatures only show up when you're fishing inside one.",
-                    "If the water starts glowing, don't waste the opportunity."
+                .key("explanation").lines(
+                    "Sometimes, a ring of <d>particles <f>will appear on the surface of the water near you.",
+                    "This is a <d>Fishing Hotspot<f>, and it will only be around for a little while. So cast your rod ASAP!",
+                    "After all, some rare <3>Sea Creatures <f>are exclusive to <d>Fishing Hotspots<f>!",
+                    "Wow! Look!",
+                    "A <d>Hotspot <f>just popped up right behind you!",
+                    "Cast your rod into it and fish something up!"
+                ).build(),
+            DialogueSet.builder()
+                .key("before-fishing").lines(
+                    "Look! There's a <d>Hotspot <f>right there!",
+                    "Cast your rod into it to gain its stat bonus!"
+                ).build(),
+            DialogueSet.builder()
+                .key("after-fishing")
+                .line("Marvelous, <7>{}<f>!", player == null ? "" : player.getUsername())
+                .line("These <d>Hotspots <f>can appear all over the <2>Backwater Bayou<f>!")
+                .line("They show up in the <a>Hub <f>and <c>Crimson Isle<f>, too!")
+                .line("Plenty of rare <3>Sea Creatures <f>can only be found by fishing in these <d>Hotspots<f>.")
+                .line("I'm most interested by the <c>Blue-Ringed Octopus<f>, which doesn't really behave like a traditional octopus!")
+                .build(),
+            DialogueSet.builder()
+                .key("idle-1").lines(
+                    "There are <d>Hotspots <f>here, in the <a>Hub<f>, and in the <c>Crimson Isle<f>!"
+                ).build(),
+            DialogueSet.builder()
+                .key("idle-2").lines(
+                    "Some <3>Sea Creatures <f>can only be caught in <d>Hotspots<f>!",
+                    "The <c>Snapping Turtle<f>, <c>Blue-Ringed Octopus<f>, and <c>Wiki-Tiki <f>can be found here on the <2>Bayou<f>!",
+                    "Some others can only be found in <d>Hotspots <f>on the <c>Crimson Isle<f>!"
+                ).build(),
+            DialogueSet.builder()
+                .key("idle-3").lines(
+                    "You can gain certain <a>Fishing <f>stat bonuses by casting your rod in <d>Fishing Hotspots<f>!",
+                    "I like fishing in <d>Hotspots <f>that grant <3>Sea Creature Chance <f>because I love finding new <3>Sea Creatures<f>!"
                 ).build()
         ).toArray(DialogueSet[]::new);
     }

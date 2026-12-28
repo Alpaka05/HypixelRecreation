@@ -61,6 +61,7 @@ public final class SeaCreatureMob extends BestiaryMob {
         this.ability = profile.ability().get();
         this.ownerUuid = ownerUuid;
         this.countingTowardsCap = countingTowardsCap;
+        profile.appearance().apply(this);
         if (profile.wearsHead() && profile.headTexture() != null) {
             setHelmet(ItemStacks.head(profile.headTexture(), Text.empty(), List.of()).build());
         }

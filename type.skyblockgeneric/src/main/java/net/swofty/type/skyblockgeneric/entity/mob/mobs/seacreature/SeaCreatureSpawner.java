@@ -31,6 +31,7 @@ public final class SeaCreatureSpawner {
     static {
         WaterSeaCreatures.ALL.forEach(SeaCreatureSpawner::register);
         LavaSeaCreatureProfiles.ALL.forEach(SeaCreatureSpawner::register);
+        BayouSeaCreatures.ALL.forEach(SeaCreatureSpawner::register);
     }
 
     public static void register(SeaCreatureProfile profile) {

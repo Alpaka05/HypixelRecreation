@@ -5,6 +5,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapter;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
@@ -12,6 +13,7 @@ import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.levels.causes.*;
+import net.swofty.type.skyblockgeneric.levels.causes.BayouChapterLevelCause;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.museum.MuseumRewards;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
@@ -66,6 +68,10 @@ public class SkyBlockLevelCause {
         double[] commissionMilestones = {20, 30, 30, 50, 50, 75};
         for (int milestone = 1; milestone <= commissionMilestones.length; milestone++) {
             CAUSES.put("commission-milestone-" + milestone, new FixedLevelCause(commissionMilestones[milestone - 1]));
+        }
+
+        for (BayouChapter chapter : BayouChapter.values()) {
+            CAUSES.put("bayou-chapter-" + chapter.name(), new BayouChapterLevelCause(chapter));
         }
 
         // Register all collection causes
@@ -195,6 +201,10 @@ public class SkyBlockLevelCause {
             }
         }
         return null;
+    }
+
+    public static SkyBlockLevelCauseAbstr getBayouChapterCause(BayouChapter chapter) {
+        return CAUSES.get("bayou-chapter-" + chapter.name());
     }
 
     public static NewAccessoryLevelCause getAccessoryCause(ItemType itemTypeLinker) {

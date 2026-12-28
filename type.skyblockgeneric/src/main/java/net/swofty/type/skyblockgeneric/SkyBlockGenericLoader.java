@@ -41,6 +41,7 @@ import net.swofty.type.generic.resourcepack.ResourcePackManager;
 import net.swofty.type.generic.user.categories.CustomGroups;
 import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.abiphone.AbiphoneNPC;
+import net.swofty.type.skyblockgeneric.fishing.hotspot.FishingHotspotService;
 import net.swofty.type.skyblockgeneric.text.SkyBlockTextScopes;
 import net.swofty.type.skyblockgeneric.abiphone.AbiphoneRegistry;
 import net.swofty.type.skyblockgeneric.block.attribute.BlockAttribute;
@@ -210,6 +211,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
             .forEach(mob -> MobRegistry.registerExtraMob(mob.getClass()));
 
         ScheduleUtility.delay(() -> SkyBlockMob.runRegionPopulators(MinecraftServer.getSchedulerManager()), 50);
+        FishingHotspotService.start(MinecraftServer.getSchedulerManager());
 
         /**
          * Start generic SkyBlock tablist

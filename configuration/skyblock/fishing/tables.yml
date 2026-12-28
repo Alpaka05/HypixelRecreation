@@ -488,30 +488,34 @@ tables:
         skillXp: 8
     junk:
       - itemId: RUSTY_COIN
-        chance: 50
+        chance: 89
         amount: 1
         skillXp: 2
       - itemId: BUSTED_BELT_BUCKLE
-        chance: 30
+        chance: 10
         amount: 1
         skillXp: 2
       - itemId: OLD_LEATHER_BOOT
-        chance: 20
+        chance: 0.8333
+        amount: 1
+        skillXp: 2
+      - itemId: MOBY_DUCK
+        chance: 0.1667
         amount: 1
         skillXp: 2
     seaCreatures:
+      - seaCreatureId: TITANOBOA
+        chance: 0.25
       - seaCreatureId: ALLIGATOR
+        chance: 1
+      - seaCreatureId: BAYOU_SLUDGE
         chance: 5
       - seaCreatureId: BANSHEE
-        chance: 3
-      - seaCreatureId: BAYOU_SLUDGE
-        chance: 3
+        chance: 15
       - seaCreatureId: DUMPSTER_DIVER
-        chance: 2
-      - seaCreatureId: TITANOBOA
-        chance: 1
+        chance: 28.75
       - seaCreatureId: TRASH_GOBBLER
-        chance: 1
+        chance: 50
   - id: CRIMSON_ISLE_LAVA
     regions:
       - CRIMSON_ISLE
