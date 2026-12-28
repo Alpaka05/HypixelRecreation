@@ -12,6 +12,7 @@ import net.swofty.commons.redis.RedisClient;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.HypixelGenericLoader;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.generic.utility.ScheduleUtility;
 
 /**
  * Periodically refreshes player presence to the friend service to avoid stale status.
@@ -20,7 +21,7 @@ import net.swofty.type.generic.user.HypixelPlayer;
 public final class PresenceHeartbeat {
 
     public static void start() {
-        MinecraftServer.getSchedulerManager().buildTask(PresenceHeartbeat::pulse)
+        MinecraftServer.getSchedulerManager().buildTask(() -> ScheduleUtility.runIsolated("presence heartbeat", PresenceHeartbeat::pulse))
                 .delay(TaskSchedule.seconds(2))
                 .repeat(TaskSchedule.seconds(10))
                 .schedule();

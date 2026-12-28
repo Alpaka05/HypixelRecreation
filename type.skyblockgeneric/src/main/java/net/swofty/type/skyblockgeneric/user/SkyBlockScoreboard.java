@@ -16,6 +16,7 @@ import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.scoreboard.HypixelScoreboard;
 import net.swofty.type.generic.utility.BlockUtility;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.darkauction.DarkAuctionHandler;
@@ -59,14 +60,14 @@ public class SkyBlockScoreboard {
                 skyblockName = 0;
             }
 
-            for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
+            ScheduleUtility.forEachIsolated("scoreboard", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 Locale l = player.getLocale();
                 SkyBlockDataHandler dataHandler = player.getSkyblockDataHandler();
                 SkyBlockRegion region = player.getRegion();
                 MissionData missionData = player.getMissionData();
 
                 if (dataHandler == null) {
-                    continue;
+                    return;
                 }
 
                 TextBody body = new TextBody();
@@ -209,7 +210,7 @@ public class SkyBlockScoreboard {
                 body.section("footer").line(BLANK).line(Text.key("scoreboard.common.footer"));
 
                 scoreboard.update(player, Text.of("  {}", getSidebarName(skyblockName, false, l)), body);
-            }
+            });
             return TaskSchedule.tick(4);
         });
     }

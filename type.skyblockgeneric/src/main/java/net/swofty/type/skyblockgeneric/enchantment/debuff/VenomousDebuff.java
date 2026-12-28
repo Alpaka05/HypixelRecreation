@@ -41,12 +41,11 @@ public class VenomousDebuff {
         // Apply Catacombs nerf (-80% effect in Catacombs)
         // TODO: Check if in Catacombs and apply speedReduction *= 0.2;
 
-        double originalSpeed = mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue();
+        double originalSpeed = mobOriginalSpeeds.computeIfAbsent(mob.getUuid(),
+                _ -> mob.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue());
         double reducedSpeed = originalSpeed * (1.0 - speedReduction);
 
         mob.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(reducedSpeed);
-
-        mobOriginalSpeeds.put(mob.getUuid(), originalSpeed);
     }
 
     private static final Map<UUID, Double> mobOriginalSpeeds = new ConcurrentHashMap<>();
@@ -62,7 +61,7 @@ public class VenomousDebuff {
         private final SkyBlockPlayer player;
         private final SkyBlockMob mob;
         private final List<VenomStack> stacks = new ArrayList<>();
-        private boolean scheduledCleanup = false;
+        private boolean ticking = false;
 
         public VenomousEffect(SkyBlockPlayer player, SkyBlockMob mob) {
             this.player = player;
@@ -74,21 +73,21 @@ public class VenomousDebuff {
                 VenomStack stack = new VenomStack(damageDealt, level, System.currentTimeMillis());
                 stacks.add(stack);
 
-                if (!scheduledCleanup) {
-                    scheduledCleanup = true;
+                if (!ticking) {
+                    ticking = true;
                     startDamageTicks();
-                    scheduleCleanup();
                 }
             }
         }
 
         public int getHighestLevel() {
-            return stacks.stream().mapToInt(s -> s.level).max().orElse(1);
+            return stacks.stream().mapToInt(s -> s.level).max().orElse(0);
         }
 
         private void startDamageTicks() {
             MinecraftServer.getSchedulerManager().scheduleTask(() -> {
                 if (mob.isRemoved() || mob.isDead()) {
+                    end();
                     return;
                 }
 
@@ -107,7 +106,7 @@ public class VenomousDebuff {
                 }
 
                 if (totalDamage > 0) {
-                    mob.damage(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) totalDamage));
+                    mob.damage(new Damage(DamageType.PLAYER_ATTACK, null, player, player.getPosition(), (float) totalDamage));
 
                     new DamageIndicator()
                             .damage((float) totalDamage)
@@ -119,16 +118,14 @@ public class VenomousDebuff {
                 if (!stacks.isEmpty()) {
                     startDamageTicks();
                 } else {
-                    resetMobSpeed(mob);
+                    end();
                 }
             }, TaskSchedule.seconds(1), TaskSchedule.stop());
         }
 
-        private void scheduleCleanup() {
-            MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-                activeEffects.remove(mob.getUuid());
-                resetMobSpeed(mob);
-            }, TaskSchedule.seconds(DURATION_SECONDS), TaskSchedule.stop());
+        private void end() {
+            activeEffects.remove(mob.getUuid(), this);
+            resetMobSpeed(mob);
         }
     }
 

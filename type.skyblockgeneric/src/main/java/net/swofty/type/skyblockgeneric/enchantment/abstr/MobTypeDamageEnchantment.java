@@ -26,7 +26,7 @@ public interface MobTypeDamageEnchantment extends EventBasedEnchant {
             return ItemStatistics.empty();
         }
         return ItemStatistics.builder()
-                .withBase(ItemStatistic.DAMAGE, damageBonuses()[level - 1])
+                .withAdditivePercentage(ItemStatistic.DAMAGE, damageBonuses()[level - 1])
                 .build();
     }
 }

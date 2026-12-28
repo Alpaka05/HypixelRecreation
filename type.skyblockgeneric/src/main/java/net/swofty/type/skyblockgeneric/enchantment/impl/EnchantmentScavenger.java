@@ -70,6 +70,10 @@ public class EnchantmentScavenger implements Ench, EnchFromTable, HypixelEventCl
         return 3;
     }
 
+    static int coinsFor(int enchantmentLevel, int mobLevel) {
+        return (int) Math.round(0.3 * enchantmentLevel * mobLevel);
+    }
+
     public int getScavengedCoins(PlayerKilledSkyBlockMobEvent event) {
         SkyBlockPlayer player = event.getPlayer();
 
@@ -82,8 +86,6 @@ public class EnchantmentScavenger implements Ench, EnchFromTable, HypixelEventCl
         if (response == null) return 0;
 
         int enchantmentLevel = response.level();
-        int coins = (int) (0.3 + ((enchantmentLevel - 1) * 0.3));
-
-        return coins * event.getKilledMob().getLevel();
+        return coinsFor(enchantmentLevel, event.getKilledMob().getLevel());
     }
 }

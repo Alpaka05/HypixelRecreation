@@ -15,7 +15,7 @@ import java.util.Map;
 
 public class EnchantmentSharpness implements Ench, EnchFromTable {
 
-    public static final int[] MULTIPLIERS = new int[]{5, 10, 15, 20, 30, 45, 65};
+    public static final int[] MULTIPLIERS = new int[]{5, 10, 15, 20, 30, 40, 50};
 
     @Override
     public String getDescription(int level) {
@@ -47,7 +47,7 @@ public class EnchantmentSharpness implements Ench, EnchFromTable {
     @Override
     public  ItemStatistics getStatistics(int level) {
         int increase = MULTIPLIERS[level - 1];
-        return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, (double) increase).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, (double) increase).build();
     }
 
     @Override

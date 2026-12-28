@@ -54,6 +54,7 @@ import net.swofty.type.generic.quest.QuestRegistry;
 import net.swofty.type.generic.redis.RedisOriginServer;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.generic.user.categories.Rank;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.generic.world.HypixelWorldLoader;
 import org.jetbrains.annotations.Nullable;
 import org.reflections.Reflections;
@@ -255,9 +256,7 @@ public record HypixelGenericLoader(HypixelTypeLoader loader) {
 
         // Update NPCs for loaded players
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-            for (HypixelPlayer player : getLoadedPlayers()) {
-                HypixelNPC.updateForPlayer(player);
-            }
+            ScheduleUtility.forEachIsolated("NPC visibility", getLoadedPlayers(), HypixelNPC::updateForPlayer);
         }, TaskSchedule.tick(2), TaskSchedule.tick(2));
 
         // Register player provider given we aren't a SkyBlock server

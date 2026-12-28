@@ -12,19 +12,32 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
  * Heals players, damages undead mobs.
  */
 public class InstantHealingHandler implements PotionEffectHandler {
+    private final PotionEffectType effectType;
+
+    public InstantHealingHandler(PotionEffectType effectType) {
+        this.effectType = effectType;
+    }
+
+    private double healAmount(int level) {
+        return effectType == PotionEffectType.STAMINA
+                ? effectType.getStaminaHealAmount(level) : effectType.getInstantHealAmount(level);
+    }
 
     @Override
     public void applyToPlayer(SkyBlockPlayer player, int level, long durationMs) {
-        double healAmount = PotionEffectType.HEALING.getInstantHealAmount(level);
+        double healAmount = healAmount(level);
         float currentHealth = player.getHealth();
         float maxHealth = player.getMaxHealth();
         player.setHealth(Math.min(maxHealth, currentHealth + (float) healAmount));
+        if (effectType == PotionEffectType.STAMINA) {
+            player.setMana((float) Math.min(player.getMaxMana(), player.getMana() + effectType.getStaminaManaBoost(level)));
+        }
         player.sendMessage("<c>+{} ❤", (int) healAmount);
     }
 
     @Override
     public void applyToMob(SkyBlockMob mob, int level, long durationMs, double distance) {
-        double healAmount = PotionEffectType.HEALING.getInstantHealAmount(level);
+        double healAmount = healAmount(level);
         double modifier = getDistanceModifier(distance);
         healAmount *= modifier;
 

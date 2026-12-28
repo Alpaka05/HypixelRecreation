@@ -88,7 +88,7 @@ public enum ItemStatistic {
 
     // Misc Stats
     SPEED("Speed", NamedTextColor.GREEN, NamedTextColor.WHITE, false, PackSprite.STAT_SPEED, 100D, 1D, 400D),
-    MAGIC_FIND("Magic Find", NamedTextColor.GREEN, NamedTextColor.AQUA, false, PackSprite.STAT_MAGIC_FIND, 900D),
+    MAGIC_FIND("Magic Find", NamedTextColor.GREEN, NamedTextColor.AQUA, false, PackSprite.STAT_MAGIC_FIND, 500D),
     PET_LUCK("Pet Luck", NamedTextColor.GREEN, NamedTextColor.LIGHT_PURPLE, false, PackSprite.STAT_PET_LUCK),
     SEA_CREATURE_CHANCE("Sea Creature Chance", NamedTextColor.RED, NamedTextColor.BLUE, true, PackSprite.STAT_SEA_CREATURE_CHANCE, 20D, 1D),
     FISHING_SPEED("Fishing Speed", NamedTextColor.GREEN, NamedTextColor.AQUA, false, PackSprite.STAT_FISHING_SPEED, 300D),

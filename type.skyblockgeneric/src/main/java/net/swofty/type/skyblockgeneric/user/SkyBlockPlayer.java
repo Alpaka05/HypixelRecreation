@@ -75,6 +75,7 @@ import net.swofty.type.skyblockgeneric.user.island.IslandVisits;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.DeathMessageCreator;
+import net.swofty.type.skyblockgeneric.utility.PlayerInventoryCrafting;
 import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -1121,7 +1122,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     @Override
     public void kill() {
-        setHealth(getMaxHealth());
+        setHealth(Math.max(1, getMaxHealth()));
         net.swofty.type.skyblockgeneric.slayer.SlayerService.handlePlayerDeath(this);
         teleport(HypixelConst.getTypeLoader().getLoaderValues().spawnPosition().apply(getOriginServer()));
 
@@ -1160,6 +1161,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return (float) event.getValue();
     }
 
+    public double reduceTrueDamage(double damage) {
+        double trueDefense = Math.max(0, getStatistics().allStatistics().getOverall(ItemStatistic.TRUE_DEFENSE));
+        return damage * 100 / (100 + trueDefense);
+    }
+
     @Override
     public float getHealth() {
         return this.health;
@@ -1168,12 +1174,26 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Override
     public void setHealth(float health) {
         if ((System.currentTimeMillis() - joined) < 3000) return;
-        if (health < 0) {
+        if (health <= 0) {
             kill();
             return;
         }
         this.health = health;
         this.sendPacket(new UpdateHealthPacket((health / getMaxHealth()) * 20, 20, 20));
+    }
+
+    @Override
+    public void releaseMenuItems() {
+        if (SkyBlockDataHandler.getUser(this) == null) return;
+
+        ItemStack cursorItem = getInventory().getCursorItem();
+        getInventory().setCursorItem(ItemStack.AIR);
+        try {
+            super.releaseMenuItems();
+        } finally {
+            if (!cursorItem.isAir()) addAndUpdateItem(cursorItem);
+            PlayerInventoryCrafting.returnCraftingGrid(this);
+        }
     }
 
     @Override

@@ -13,6 +13,7 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.*;
@@ -90,7 +91,7 @@ public abstract class SkyBlockRegenConfiguration {
                     .parallel() // parallelism for time-consuming operations
                     .map(RegionType::getMiningHandler) // map to mining handlers
                     .filter(Objects::nonNull) // filter out null mining handlers
-                    .forEach((mining) -> {
+                    .forEach(mining -> ScheduleUtility.runIsolated("block regeneration", () -> {
                         mining.activeMiningTasks.forEach((position, task) -> {
                             if (task.getRegenerationTime() <= System.currentTimeMillis()) {
                                 task.getInstance().setBlock(task.getPosition(), task.getReviveBlock());
@@ -105,7 +106,7 @@ public abstract class SkyBlockRegenConfiguration {
                                 }
                             }
                         });
-                    });
+                    }));
             return TaskSchedule.tick(20);
         });
     }

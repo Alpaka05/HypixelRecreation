@@ -232,7 +232,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
                 """, ramUsage, TPS);
 
             // Send per-player footer with their active effects
-            for (SkyBlockPlayer player : players) {
+            ScheduleUtility.forEachIsolated("SkyBlock tablist footer", players, player -> {
                 Text footer = Text.of("\n<a><l>Active Effects\n");
 
                 List<TemporaryStatistic> activeEffects = player.getStatistics().getDisplayableActiveEffects();
@@ -257,7 +257,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
                     <a>Ranks, Boosters & MORE! <c><l>STORE.HYPIXEL.NET""");
 
                 player.sendPlayerListHeaderAndFooter(header, footer);
-            }
+            });
         }).repeat(10, TimeUnit.SERVER_TICK).schedule();
 
 

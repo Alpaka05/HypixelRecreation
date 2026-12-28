@@ -83,12 +83,12 @@ public class EnchantmentProsecute implements Ench, EnchFromTable, EventBasedEnch
             return ItemStatistics.empty();
         }
 
-        double healthPercentage = targetCurrentHealth / targetMaxHealth;
+        double healthPercentage = targetCurrentHealth / targetMaxHealth * 100;
 
-        double damageBonusPerPercent = DAMAGE_BONUSES[level - 1];
+        double damageBonusPerPercent = DAMAGE_BONUSES[level - 1] * 100;
         double totalDamageBonus = healthPercentage * damageBonusPerPercent;
 
-        return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, totalDamageBonus).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, totalDamageBonus).build();
     }
 
     @Override

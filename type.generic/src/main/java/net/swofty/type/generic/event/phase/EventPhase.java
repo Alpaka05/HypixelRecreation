@@ -10,8 +10,8 @@ public enum EventPhase {
     SPAWN(40),
     POST_SPAWN(50),
     GAMEPLAY(60),
-    PERSIST(80),
-    DISCONNECT(90);
+    DISCONNECT(70),
+    PERSIST(80);
 
     private final int priority;
     private final EventNode<Event> node;

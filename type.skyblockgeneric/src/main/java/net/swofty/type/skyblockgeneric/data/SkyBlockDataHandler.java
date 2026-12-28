@@ -75,7 +75,6 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointUUIDList;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointWardrobe;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
-import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -99,6 +98,7 @@ public class SkyBlockDataHandler extends DataHandler {
 
     @Getter
     private UUID currentProfileId;
+    private volatile boolean appliedToPlayer;
 
     protected SkyBlockDataHandler() {
         super();
@@ -254,11 +254,23 @@ public class SkyBlockDataHandler extends DataHandler {
         for (Data data : Data.values()) {
             if (data.onLoad != null) data.onLoad.accept((SkyBlockPlayer) player, get(data));
         }
+        attachToPlayer();
+    }
+
+    void attachToPlayer() {
+        appliedToPlayer = true;
+    }
+
+    /** The player no longer carries this profile's items, so later saves must keep the stored ones. */
+    public void detachFromPlayer() {
+        appliedToPlayer = false;
     }
 
     @SneakyThrows
     @Override
     public void runOnSave(HypixelPlayer player) {
+        // Until the profile has been applied the player is empty-handed; reading them back would wipe the inventory.
+        if (!appliedToPlayer) return;
         if (player instanceof SkyBlockPlayer sbp) {
             for (Data data : Data.values()) {
                 if (data.onQuit != null) {
@@ -268,6 +280,35 @@ public class SkyBlockDataHandler extends DataHandler {
                 }
             }
         }
+    }
+
+    private static DatapointInventory carriedInventory(SkyBlockPlayer player) {
+        SkyBlockInventory inv = new SkyBlockInventory();
+        SkyBlockInventory stored = player.getSkyblockDataHandler()
+                .get(Data.INVENTORY, DatapointInventory.class).getValue();
+        inv.setNecklace(stored.getNecklace());
+        inv.setCloak(stored.getCloak());
+        inv.setBelt(stored.getBelt());
+        inv.setGloves(stored.getGloves());
+
+        ItemStack helmet = player.getHelmet();
+        if (SkyBlockItem.isSkyBlockItem(helmet)) inv.setHelmet(new SkyBlockItem(helmet).toUnderstandable());
+        ItemStack chestplate = player.getChestplate();
+        if (SkyBlockItem.isSkyBlockItem(chestplate))
+            inv.setChestplate(new SkyBlockItem(chestplate).toUnderstandable());
+        ItemStack leggings = player.getLeggings();
+        if (SkyBlockItem.isSkyBlockItem(leggings))
+            inv.setLeggings(new SkyBlockItem(leggings).toUnderstandable());
+        ItemStack boots = player.getBoots();
+        if (SkyBlockItem.isSkyBlockItem(boots)) inv.setBoots(new SkyBlockItem(boots).toUnderstandable());
+
+        for (int i = 0; i < 36; i++) {
+            ItemStack stack = player.getInventory().getItemStack(i);
+            if (SkyBlockItem.isSkyBlockItem(stack)) {
+                inv.getItems().put(i, new SkyBlockItem(stack).toUnderstandable());
+            }
+        }
+        return new DatapointInventory("inventory", inv);
     }
 
     public static SkyBlockDataHandler initUserWithDefaultData(UUID uuid, UUID profileId) {
@@ -356,8 +397,7 @@ public class SkyBlockDataHandler extends DataHandler {
                     player.setBoots(new SkyBlockItem(inv.getBoots()).getItemStack());
 
                     inv.getItems().forEach((slot, item) -> {
-                        PlayerItemOrigin origin = PlayerItemOrigin.INVENTORY_SLOT;
-                        origin.setData(slot);
+                        if (slot == 8) return; // Reserved for the SkyBlock menu
 
                         ItemStack updated = PlayerItemUpdater.playerUpdate(
                                 player,
@@ -365,34 +405,14 @@ public class SkyBlockDataHandler extends DataHandler {
                                 true
                         ).build();
 
-                        origin.setStack(player, updated);
+                        player.getInventory().setItemStack(slot, updated);
                     });
 
                     player.getInventory().setItemStack(8,
                             new NonPlayerItemUpdater(new SkyBlockItem(ItemType.SKYBLOCK_MENU).getItemStack())
                                     .getUpdatedItem().build());
                 },
-                (player) -> {
-                    SkyBlockInventory inv = new SkyBlockInventory();
-                    ItemStack helmet = player.getHelmet();
-                    if (SkyBlockItem.isSkyBlockItem(helmet)) inv.setHelmet(new SkyBlockItem(helmet).toUnderstandable());
-                    ItemStack chestplate = player.getChestplate();
-                    if (SkyBlockItem.isSkyBlockItem(chestplate))
-                        inv.setChestplate(new SkyBlockItem(chestplate).toUnderstandable());
-                    ItemStack leggings = player.getLeggings();
-                    if (SkyBlockItem.isSkyBlockItem(leggings))
-                        inv.setLeggings(new SkyBlockItem(leggings).toUnderstandable());
-                    ItemStack boots = player.getBoots();
-                    if (SkyBlockItem.isSkyBlockItem(boots)) inv.setBoots(new SkyBlockItem(boots).toUnderstandable());
-
-                    for (int i = 0; i < 36; i++) {
-                        ItemStack stack = player.getInventory().getItemStack(i);
-                        if (SkyBlockItem.isSkyBlockItem(stack)) {
-                            inv.getItems().put(i, new SkyBlockItem(stack).toUnderstandable());
-                        }
-                    }
-                    return new DatapointInventory("inventory", inv);
-                }),
+                SkyBlockDataHandler::carriedInventory),
 
         SKILLS("skills", false, false, false,
                 DatapointSkills.class, new DatapointSkills("skills")),

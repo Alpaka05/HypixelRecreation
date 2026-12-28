@@ -15,6 +15,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.utility.MathUtility;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
@@ -82,7 +83,7 @@ public class PetEntityImpl extends LivingEntity {
 
     public static void updateTextureLoop(Scheduler scheduler) {
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("pet textures", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 PetEntityImpl entity = player.getPetData().getEnabledPetEntityImpl();
                 if (entity == null || entity.isDead() || entity.getInstance() == null) return;
                 if (entity.isTextureTimeDependent()) {

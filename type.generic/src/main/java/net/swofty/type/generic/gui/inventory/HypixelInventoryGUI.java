@@ -309,7 +309,7 @@ public abstract class HypixelInventoryGUI {
     public void open(HypixelPlayer player) {
         this.player = player;
         this.itemInHand = player.getHeldSlot();
-        this.inventory = new Inventory(size, renderedTitle());
+        this.inventory = createInventory(size, renderedTitle());
 
         HypixelInventoryGUI previouslyOpen = GUI_MAP.get(player.getUuid());
         if (previouslyOpen != null) {
@@ -323,7 +323,10 @@ public abstract class HypixelInventoryGUI {
             );
             GUI_MAP.remove(player.getUuid());
 
-            if (previouslyOpen.getInventory().getInventoryType() == size) {
+            if (previouslyOpen.getInventory().getInventoryType() == size
+                    && previouslyOpen.getInventory().getViewers().size() <= 1
+                    && inventory.getViewers().isEmpty()
+                    && Arrays.stream(inventory.getItemStacks()).allMatch(ItemStack::isAir)) {
                 inventory = previouslyOpen.getInventory();
                 inventory.setTitle(renderedTitle());
                 for (int slot = 0; slot < inventory.getSize(); slot++) {
@@ -372,6 +375,10 @@ public abstract class HypixelInventoryGUI {
 
         GUI_MAP.put(player.getUuid(), this);
         afterOpen(openEvent);
+    }
+
+    protected Inventory createInventory(InventoryType size, Component title) {
+        return new Inventory(size, title);
     }
 
     protected void setTitle(String titleMarkup, Object... arguments) {

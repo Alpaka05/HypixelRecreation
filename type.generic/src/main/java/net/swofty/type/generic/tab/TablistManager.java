@@ -13,6 +13,7 @@ import net.swofty.type.generic.HypixelGenericLoader;
 import net.swofty.type.generic.text.HypixelTextRenderer;
 import net.swofty.type.generic.text.RenderContext;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.generic.utility.ScheduleUtility;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -51,7 +52,7 @@ public abstract class TablistManager {
     }
 
     public void runScheduler(Scheduler scheduler) {
-        scheduler.scheduleTask(() -> HypixelGenericLoader.getLoadedPlayers().forEach(this::updateForPlayer),
+        scheduler.scheduleTask(() -> ScheduleUtility.forEachIsolated("tablist", HypixelGenericLoader.getLoadedPlayers(), this::updateForPlayer),
                 TaskSchedule.seconds(5), TaskSchedule.seconds(3), ExecutionType.TICK_END);
     }
 

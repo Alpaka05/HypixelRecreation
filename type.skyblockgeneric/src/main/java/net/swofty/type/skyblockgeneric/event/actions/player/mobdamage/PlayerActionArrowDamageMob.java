@@ -15,6 +15,8 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
+import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
@@ -66,7 +68,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         ItemStatistics playerStats = shooter.getStatistics().allStatistics(shooter, mob);
         if (ammunition != null) playerStats = ItemStatistics.add(playerStats, ammunition);
 
-        Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics());
+        Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics(), mob);
         double damage = hit.getKey() * multiplier
                 * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), mob, true);
         if (mob instanceof SlayerBossMob boss) {
@@ -74,9 +76,12 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         }
         boolean critical = hit.getValue();
 
-        float damageAmount = (float) damage;
+        PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(shooter, (float) damage, mob);
+        SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
+        float damageAmount = ((Number) valueEvent.getValue()).floatValue();
         if (!AttackService.applyHit(shooter, mob, damageAmount, critical, HitType.PROJECTILE)) return;
         ArmorSetEffectDispatcher.onMobHit(shooter, mob, damageAmount, SetHitType.ARROW);
+        mob.recordHit(shooter.getUuid());
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY)
                 + EndermanKatana.soulcryFerocity(shooter, mob);

@@ -8,6 +8,8 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentProjectileProtection;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
@@ -32,11 +34,17 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         }
     }
 
+    private static double projectileProtection(SkyBlockPlayer player) {
+        return player.getStatistics().getAllOfEnchants(EnchantmentType.PROJECTILE_PROTECTION, false).entrySet().stream()
+                .mapToDouble(entry -> entry.getKey() * entry.getValue() * EnchantmentProjectileProtection.DEFENSE_PER_LEVEL)
+                .sum();
+    }
+
     public static void damagePlayer(SkyBlockMob mob, SkyBlockPlayer player, boolean melee) {
         if (mob.getLastAttack() + mob.damageCooldown() > System.currentTimeMillis()) return;
         mob.setLastAttack(System.currentTimeMillis());
 
-        hit(mob, player, mob.getStatistics());
+        hit(mob, player, mob.getStatistics(), melee);
 
         if (melee && mob instanceof SlayerBossMob slayerBoss) {
             slayerBoss.getAbility().onMeleeHit(slayerBoss, player);
@@ -45,10 +53,10 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
 
     /** A mob ability landing on a player: reduced like a normal hit, but not bound to the mob's attack cooldown. */
     public static void hit(SkyBlockMob mob, SkyBlockPlayer player, double damage) {
-        hit(mob, player, ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, damage).build());
+        hit(mob, player, ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, damage).build(), true);
     }
 
-    private static void hit(SkyBlockMob mob, SkyBlockPlayer player, ItemStatistics mobStatistics) {
+    private static void hit(SkyBlockMob mob, SkyBlockPlayer player, ItemStatistics mobStatistics, boolean melee) {
         ItemStatistics playerStatistics = player.getStatistics().allStatistics();
 
         Map.Entry<Double, Boolean> damageDealt =
@@ -56,6 +64,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
 
         double baseDefense = playerStatistics.getOverall(ItemStatistic.DEFENSE);
         double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob);
+        if (!melee) resistance += projectileProtection(player);
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));
         PlayerDamagedByMobValueUpdateEvent valueEvent = new PlayerDamagedByMobValueUpdateEvent(

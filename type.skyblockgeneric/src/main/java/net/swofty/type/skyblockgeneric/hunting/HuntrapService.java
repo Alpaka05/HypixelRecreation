@@ -9,6 +9,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.gui.inventories.hunting.GUIHuntrap;
@@ -59,14 +60,14 @@ public final class HuntrapService {
             player.sendMessage("<a>Placed your <e>{}<a>!", tier.displayName());
         });
         MinecraftServer.getSchedulerManager().submitTask(() -> {
-            tick();
+            ScheduleUtility.runIsolated("huntraps", HuntrapService::tick);
             return TaskSchedule.seconds(1);
         }, ExecutionType.TICK_START);
     }
 
     private static void tick() {
         List<SkyBlockPlayer> loadedPlayers = SkyBlockGenericLoader.getLoadedPlayers();
-        for (SkyBlockPlayer player : loadedPlayers) {
+        ScheduleUtility.forEachIsolated("huntraps", loadedPlayers, player -> {
             String world = HypixelConst.getTypeLoader().getType().name();
             List<DatapointHunting.PlacedHuntrap> traps = player.getHuntingData().getTraps();
             for (int i = 0; i < traps.size(); i++) {
@@ -93,7 +94,7 @@ public final class HuntrapService {
                 HuntrapDisplay display = DISPLAYS.remove(key);
                 if (display != null) display.remove();
             });
-        }
+        });
         Set<UUID> loaded = loadedPlayers.stream().map(SkyBlockPlayer::getUuid).collect(Collectors.toSet());
         DISPLAYS.keySet().stream().filter(key -> !loaded.contains(key.owner)).toList().forEach(key -> {
             HuntrapDisplay display = DISPLAYS.remove(key);

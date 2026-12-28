@@ -5,6 +5,7 @@ import lombok.Setter;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.text.Text;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.commands.MinionGenerationCommand;
 
 import java.time.Duration;
@@ -42,7 +43,7 @@ public final class SkyBlockCalendar {
     public static void tick(Scheduler scheduler) {
         scheduler.submitTask(() -> {
             elapsed += 10L;
-            checkForEvents(getElapsed() % YEAR);
+            ScheduleUtility.runIsolated("calendar events", () -> checkForEvents(getElapsed() % YEAR));
             return TaskSchedule.tick(10);
         });
     }

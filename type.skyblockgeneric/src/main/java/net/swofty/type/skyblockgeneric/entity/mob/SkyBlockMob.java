@@ -31,7 +31,9 @@ import net.swofty.type.generic.entity.ai.vanilla.VanillaNavigator;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.utility.MathUtility;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.enchantment.debuff.ThunderboltTracker;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
@@ -61,16 +63,19 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Setter
 public abstract class SkyBlockMob extends EntityCreature {
     @Getter
-    private static List<SkyBlockMob> mobs = new ArrayList<>();
+    private static List<SkyBlockMob> mobs = new CopyOnWriteArrayList<>();
     @Getter
     private long lastAttack = System.currentTimeMillis();
     @Getter
     private boolean hasBeenDamaged = false;
     private final Map<UUID, Double> damageContributions = new LinkedHashMap<>();
+    private final Map<UUID, Integer> directHits = new ConcurrentHashMap<>();
 
     private Text customName;
     /** The name tag Hypixel-style: an armour stand with this mob's entity id + 1, see {@link NameTagStand}. */
@@ -264,6 +269,15 @@ public abstract class SkyBlockMob extends EntityCreature {
                 : super.getAttributeValue(attribute);
     }
 
+    /** How often the player hit this mob with a swing or an arrow, without Ferocity and damage over time. */
+    public int getHitsBy(UUID player) {
+        return directHits.getOrDefault(player, 0);
+    }
+
+    public void recordHit(UUID player) {
+        directHits.merge(player, 1, Integer::sum);
+    }
+
     @Override
     public boolean damage(@NotNull Damage damage) {
         float healthBefore = getHealth();
@@ -293,6 +307,7 @@ public abstract class SkyBlockMob extends EntityCreature {
 
     @Override
     public void kill() {
+        if (isDead()) return;
         super.kill();
         mobs.remove(this);
         removeNameTags();
@@ -363,7 +378,7 @@ public abstract class SkyBlockMob extends EntityCreature {
             } else if (!shared && item.hasComponent(ArmorComponent.class)) {
                 affectors.add(LootAffector.ENCHANTMENT_LUCK);
             } else if (!shared) {
-                affectors.add(LootAffector.ENCHANTMENT_LOOTING);
+                affectors.add(LootAffector.ENCHANTMENT_CHANCE);
             }
             return affectors;
         });
@@ -453,6 +468,7 @@ public abstract class SkyBlockMob extends EntityCreature {
     public void remove() {
         mobs.remove(this);
         removeNameTags();
+        ThunderboltTracker.cleanupMobCounters(getUuid());
         super.remove();
     }
 
@@ -464,7 +480,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         scheduler.submitTask(() -> {
             if (SkyBlockGenericLoader.getLoadedPlayers().isEmpty()) return TaskSchedule.seconds(10);
 
-            MobRegistry.getMobsToRegionPopulate().forEach(mobRegistry -> {
+            ScheduleUtility.forEachIsolated("region populators", MobRegistry.getMobsToRegionPopulate(), mobRegistry -> {
                 RegionPopulator regionPopulator = (RegionPopulator) mobRegistry.getMobCache();
                 if (!regionPopulator.canPopulate(HypixelConst.getInstanceContainer())) return;
 
@@ -503,7 +519,8 @@ public abstract class SkyBlockMob extends EntityCreature {
         }
 
         if (!instance.isChunkLoaded(position)) {
-            instance.loadChunk(position).join();
+            instance.loadChunk(position);
+            return;
         }
 
         // Entity collision handling

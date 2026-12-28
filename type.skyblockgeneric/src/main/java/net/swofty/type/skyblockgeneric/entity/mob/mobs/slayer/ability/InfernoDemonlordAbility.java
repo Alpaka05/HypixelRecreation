@@ -287,8 +287,7 @@ final class InfernoDemonlordAbility extends SlayerAbilitySupport {
 
     /** True damage that True Defense softens, unlike the demons' beam and trail. */
     private static void burn(SlayerBossMob boss, SkyBlockPlayer player, double damage) {
-        double trueDefense = player.getStatistics().allStatistics().getOverall(ItemStatistic.TRUE_DEFENSE);
-        trueDamage(boss, player, damage * 100 / (100 + Math.max(0, trueDefense)));
+        trueDamage(boss, player, player.reduceTrueDamage(damage));
     }
 
     private boolean splitDue(SlayerBossMob boss) {

@@ -66,7 +66,7 @@ public class EnchantmentGiantKiller implements Ench, EnchFromTable, EventBasedEn
         double healthPercentageDifference = ((targetMaxHealth - playerMaxHealth) / playerMaxHealth) * 100;
         double damageMultiplier = Math.min(healthPercentageDifference * DAMAGE_MULTIPLIERS[level - 1], DAMAGE_CAPS[level - 1]);
 
-        return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, damageMultiplier).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, damageMultiplier).build();
     }
 
     @Override

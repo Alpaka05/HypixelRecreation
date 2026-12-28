@@ -139,9 +139,10 @@ public final class ProfileSwitcher {
 
             SkyBlockIsland previousIsland = player.getSkyBlockIsland();
 
+            player.releaseMenuItems();
             domain.save(player);
+            loaded.detachFromPlayer();
 
-            player.closeInventory();
             player.getPetData().updatePetEntityImpl(null);
             player.getInventory().clear();
 

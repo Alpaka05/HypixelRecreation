@@ -14,6 +14,7 @@ import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
+import net.minestom.server.inventory.Inventory;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -367,5 +368,10 @@ public class GUIGemstoneGrinder extends HypixelInventoryGUI {
     public void onClose(InventoryCloseEvent e, CloseReason reason) {
         SkyBlockPlayer player = (SkyBlockPlayer) e.getPlayer();
         if (item != null) player.addAndUpdateItem(item);
+    }
+
+    @Override
+    public void suddenlyQuit(Inventory inventory, HypixelPlayer player) {
+        if (item != null) ((SkyBlockPlayer) player).addAndUpdateItem(item);
     }
 }

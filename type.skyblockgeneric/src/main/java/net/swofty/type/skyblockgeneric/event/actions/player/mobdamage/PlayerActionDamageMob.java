@@ -33,12 +33,16 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.HitType;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerActionDamageMob implements HypixelEventClass {
-    private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
+    private static final Map<UUID, Long> COOLDOWN = new ConcurrentHashMap<>();
+
+    public static void clearCache(UUID uuid) {
+        COOLDOWN.remove(uuid);
+    }
 
     @PhasedEvent(node = EventNodes.ALL, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)
     public void run(EntityAttackEvent event) {
@@ -55,6 +59,12 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         else return;
         LivingEntity targetLivingEntity = (LivingEntity) targetEntity;
 
+        boolean absorbsHits = mob instanceof SlayerBossMob boss && boss.getAbility().absorbsHits();
+        if (!absorbsHits && COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
+                return;
+        COOLDOWN.put(player.getUuid(), System.currentTimeMillis() +
+                MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
+
         ItemStatistics entityStats = mob.getStatistics();
         Map.Entry<Double, Boolean> hit = player.getStatistics().runPrimaryDamageFormula(entityStats, player, targetLivingEntity);
 
@@ -65,14 +75,9 @@ public class PlayerActionDamageMob implements HypixelEventClass {
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
 
-        boolean absorbsHits = mob instanceof SlayerBossMob boss && boss.getAbility().absorbsHits();
-        if (!absorbsHits && COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
-                return;
-        COOLDOWN.put(player.getUuid(), System.currentTimeMillis() +
-                MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
-
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();
         if (!AttackService.applyHit(player, mob, damageAmount, critical, HitType.MELEE)) return;
+        mob.recordHit(player.getUuid());
         ArmorSetEffectDispatcher.onMobHit(player, mob, damageAmount, SetHitType.MELEE);
         CrimsonEquipment.onMeleeHit(player, mob);
         WeaponPassives.afterMeleeHit(player, heldItem, mob, damageAmount, critical);

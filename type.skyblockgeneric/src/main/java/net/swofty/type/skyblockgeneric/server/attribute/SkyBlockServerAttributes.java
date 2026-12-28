@@ -16,6 +16,7 @@ import tools.jackson.core.JacksonException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -64,9 +65,20 @@ public class SkyBlockServerAttributes {
         return type.cast(serverAttributes.get(attribute));
     }
 
+    private static final AtomicBoolean saveRunning = new AtomicBoolean();
+
     public static void saveAttributeLoop() {
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-            AttributeDatabase.saveDocument(toDocument());
+            if (!saveRunning.compareAndSet(false, true)) return;
+            Thread.startVirtualThread(() -> {
+                try {
+                    AttributeDatabase.saveDocument(toDocument());
+                } catch (Exception exception) {
+                    Logger.error(exception, "Failed to save the server attributes");
+                } finally {
+                    saveRunning.set(false);
+                }
+            });
         }, TaskSchedule.seconds(3), TaskSchedule.seconds(3), ExecutionType.TICK_END);
     }
 

@@ -17,6 +17,7 @@ import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.user.categories.Rank;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -70,7 +71,7 @@ public final class SlayerService {
         }
         started = true;
         MinecraftServer.getSchedulerManager().submitTask(() -> {
-            tick();
+            ScheduleUtility.runIsolated("slayer quests", SlayerService::tick);
             return TaskSchedule.tick(10);
         });
     }

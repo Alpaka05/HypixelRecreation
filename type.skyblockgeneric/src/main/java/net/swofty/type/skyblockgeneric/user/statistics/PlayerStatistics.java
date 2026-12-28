@@ -23,6 +23,7 @@ import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeRuneIn
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -72,9 +73,10 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerStatistics {
-    private static final Map<Player, BossBar> barCache = new HashMap<>();
+    private static final Map<Player, BossBar> barCache = new ConcurrentHashMap<>();
 
     private final SkyBlockPlayer player;
     @Setter
@@ -659,7 +661,7 @@ public class PlayerStatistics {
         return statistics;
     }
 
-    private ItemStatistics getBestiaryStatistics(SkyBlockPlayer causer, BestiaryMob enemy) {
+    ItemStatistics getBestiaryStatistics(SkyBlockPlayer causer, BestiaryMob enemy) {
         ItemStatistics statistics = ItemStatistics.builder().build();
 
         int kills = causer.getBestiaryData().getAmount(enemy);
@@ -667,10 +669,7 @@ public class PlayerStatistics {
         double magicFind = bestiaryData.getTotalMagicFind(tier);
         double strength = bestiaryData.getTotalStrength(tier);
 
-        if (magicFind > 0) statistics.addAdditive(ItemStatistic.MAGIC_FIND, magicFind);
-        if (strength > 0) statistics.addAdditive(ItemStatistic.STRENGTH, strength);
-
-        return statistics;
+        return statistics.addBase(ItemStatistic.MAGIC_FIND, magicFind).addBase(ItemStatistic.STRENGTH, strength);
     }
 
     public Map.Entry<Double, Boolean> runPrimaryDamageFormula(ItemStatistics enemyStatistics, SkyBlockPlayer causer, LivingEntity enemy) {
@@ -682,10 +681,10 @@ public class PlayerStatistics {
         return runPrimaryDamageFormula(originStatistics, enemyStatistics, null);
     }
 
-    private static Map.Entry<Double, Boolean> runPrimaryDamageFormula(ItemStatistics originStatistics, ItemStatistics enemyStatistics, LivingEntity enemy) {
+    public static Map.Entry<Double, Boolean> runPrimaryDamageFormula(ItemStatistics originStatistics, ItemStatistics enemyStatistics, LivingEntity enemy) {
         boolean isCrit = false;
-        double critChance = originStatistics.getBase(ItemStatistic.CRITICAL_CHANCE);
-        if (Math.random() <= (critChance / 100))
+        double critChance = originStatistics.getOverall(ItemStatistic.CRITICAL_CHANCE);
+        if (Math.random() < critChance / 100)
             isCrit = true;
 
         double baseDamage = originStatistics.getOverall(ItemStatistic.DAMAGE);
@@ -697,6 +696,10 @@ public class PlayerStatistics {
 
         double damage = baseDamage * strengthDamage * criticalDamage;
 
+        return new AbstractMap.SimpleEntry<>(damage * defenseMultiplier(enemyStatistics, enemy), isCrit);
+    }
+
+    private static double defenseMultiplier(ItemStatistics enemyStatistics, @Nullable LivingEntity enemy) {
         double enemyDefense = enemyStatistics.getOverall(ItemStatistic.DEFENSE);
 
         if (enemy instanceof SkyBlockMob) {
@@ -704,9 +707,11 @@ public class PlayerStatistics {
             enemyDefense *= (1 - lethalityReduction);
         }
 
-        if (enemyDefense > 0)
-            damage = damage * (1 - (enemyDefense / (enemyDefense + 100)));
-        return new AbstractMap.SimpleEntry<>(damage, isCrit);
+        return enemyDefense > 0 ? 100 / (100 + enemyDefense) : 1;
+    }
+
+    static double naturalRegeneration(double maxHealth, double healthRegeneration, double bonus) {
+        return (1.5 + maxHealth / 100) * Math.max(0, healthRegeneration) / 100 * (1 + bonus);
     }
 
     public void boostManaRegeneration(double percent, int ticks) {
@@ -715,6 +720,10 @@ public class PlayerStatistics {
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
             manaRegenerationPercentBonus -= percent;
         }, TaskSchedule.tick(ticks), TaskSchedule.stop());
+    }
+
+    public static void clearCache(Player player) {
+        barCache.remove(player);
     }
 
     public void boostStatistic(TemporaryStatistic temporaryStatistic) {
@@ -761,7 +770,9 @@ public class PlayerStatistics {
     }
 
     public void boostStatistic(TemporaryConditionalStatistic temporaryStatistic) {
-        temporaryConditionalStatistics.add(temporaryStatistic);
+        synchronized (temporaryStatistics) {
+            temporaryConditionalStatistics.add(temporaryStatistic);
+        }
     }
 
     public void boostHealthRegeneration(double percent, int ticks) {
@@ -823,7 +834,7 @@ public class PlayerStatistics {
     public static void barLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("action bar", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 SkyBlockActionBar actionBar = SkyBlockActionBar.getFor(player);
                 ItemStatistics statistics = player.getStatistics().allStatistics();
                 float maxHealth = player.getMaxHealth(statistics);
@@ -878,7 +889,7 @@ public class PlayerStatistics {
     public static void statisticsLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("accessory statistics", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 Thread.startVirtualThread(() -> {
                     player.getStatistics().updateAccessoryStatistics();
                 });
@@ -890,29 +901,32 @@ public class PlayerStatistics {
     public static void healthLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
-                if (player.getHealth() > player.getMaxHealth())
-                    player.setHealth(player.getMaxHealth());
+            ScheduleUtility.forEachIsolated("health regeneration", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
+                ItemStatistics statistics = player.getStatistics().allStatistics();
+                float maxHealth = player.getMaxHealth(statistics);
+                if (player.getHealth() > maxHealth)
+                    player.setHealth(maxHealth);
 
-                if (player.getHealth() < player.getMaxHealth()) {
-                    float healthToIncreaseBy = (float) (1.5 + ((int) player.getMaxHealth() * 0.01) +
-                            ((1.5 + ((int) player.getMaxHealth() * 0.01)) * player.getStatistics().getHealthRegenerationPercentBonus()));
+                if (player.getHealth() < maxHealth) {
+                    float healthToIncreaseBy = (float) naturalRegeneration(maxHealth,
+                            statistics.getOverall(ItemStatistic.HEALTH_REGENERATION),
+                            player.getStatistics().getHealthRegenerationPercentBonus());
 
                     RegenerationValueUpdateEvent event = new RegenerationValueUpdateEvent(player, healthToIncreaseBy);
                     SkyBlockValueEvent.callValueUpdateEvent(event);
                     healthToIncreaseBy = (float) event.getValue();
 
-                    player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + healthToIncreaseBy));
+                    player.setHealth(Math.min(maxHealth, player.getHealth() + healthToIncreaseBy));
                 }
             });
-            return TaskSchedule.tick(30);
+            return TaskSchedule.seconds(1);
         }, ExecutionType.TICK_END);
     }
 
     public static void missionLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("mission bar", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 if (player.getRegion() == null) return;
                 RegionType region = player.getRegion().getType();
                 List<MissionData.ActiveMission> activeMissions = player.getMissionData().getActiveMissions(region);
@@ -962,15 +976,15 @@ public class PlayerStatistics {
     public static void manaLoop() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
-            SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+            ScheduleUtility.forEachIsolated("mana regeneration", SkyBlockGenericLoader.getLoadedPlayers(), player -> {
                 if (player.isVitalityDiscovered())
                     player.regenerateVitality(player.getMaxVitality(player.getStatistics().allStatistics()));
                 if (player.getMana() > player.getMaxMana())
                     player.setMana(player.getMaxMana());
                 if (player.getMana() <= player.getMaxMana()) {
                     float manaPool = player.getMaxMana();
-                    float manaRegeneration = manaPool / 50
-                            + (int) ((manaPool / 50) * player.getStatistics().getManaRegenerationPercentBonus());
+                    float manaRegeneration = (float) (manaPool / 50
+                            * (1 + player.getStatistics().getManaRegenerationPercentBonus()));
                     SkyBlockItem pet = player.getPetData().getEnabledPet();
                     PetEvent.ManaRegen manaRegenEvent = player.getPetData()
                             .dispatch(new PetEvent.ManaRegen(player, pet, manaRegeneration));

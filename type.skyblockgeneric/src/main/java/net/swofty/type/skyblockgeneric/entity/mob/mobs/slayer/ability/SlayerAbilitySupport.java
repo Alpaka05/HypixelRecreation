@@ -74,6 +74,7 @@ abstract class SlayerAbilitySupport implements SlayerBossAbility {
             return;
         }
 
+        damage = player.reduceTrueDamage(damage);
         player.setHealth((float) Math.max(0, player.getHealth() - damage));
         new DamageIndicator().damage((float) damage).pos(player.getPosition()).critical(false).display(player.getInstance());
         player.sendMessage("<c>{} dealt {} true damage!", source, Math.round(damage));

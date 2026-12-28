@@ -64,7 +64,7 @@ public class EnchantmentExecute implements Ench, EnchFromTable, EventBasedEnchan
         double missingHealthPercentage = ((targetMaxHealth - targetCurrentHealth) / targetMaxHealth) * 100;
         double damageMultiplier = missingHealthPercentage * DAMAGE_MULTIPLIERS[level - 1];
 
-        return ItemStatistics.builder().withBase(ItemStatistic.DAMAGE, damageMultiplier).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, damageMultiplier).build();
     }
 
     @Override

@@ -1,6 +1,5 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.griffin;
 
-import net.minestom.server.entity.attribute.Attribute;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -37,7 +36,7 @@ public final class SacredStrengthAbility implements PetAbility {
 
     @Override
     public ItemStatistics getStatistics(SkyBlockPlayer player, Rarity rarity, int level) {
-        double maxHealth = player.getAttributeValue(Attribute.MAX_HEALTH);
+        double maxHealth = player.getMaxHealth(player.getStatistics().allNonPetStatistics(null, null));
         if (maxHealth <= 0 || player.getHealth() / maxHealth <= HEALTH_THRESHOLD) return ItemStatistics.empty();
 
         return ItemStatistics.builder()

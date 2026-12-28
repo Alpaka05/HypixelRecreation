@@ -102,7 +102,7 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
         activeFireEffects.put(targetId, fireEffect);
 
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-            activeFireEffects.remove(targetId);
+            activeFireEffects.remove(targetId, fireEffect);
         }, TaskSchedule.seconds(durationSeconds), TaskSchedule.stop());
     }
     
@@ -132,7 +132,7 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
                     return;
                 }
 
-                target.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) damagePerSecond)));
+                target.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, null, player, player.getPosition(), (float) damagePerSecond)));
 
                 new DamageIndicator()
                         .damage((float) damagePerSecond)
