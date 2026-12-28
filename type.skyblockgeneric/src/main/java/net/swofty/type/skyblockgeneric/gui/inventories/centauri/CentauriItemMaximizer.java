@@ -5,6 +5,7 @@ import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeGemDat
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeHotPotatoBookData;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -37,6 +38,8 @@ public final class CentauriItemMaximizer {
 
         for (EnchantmentType type : EnchantmentType.values()) {
             if (type.getEnch().getGroups().stream().noneMatch(itemGroups::contains)) continue;
+            if (type.getEnch() instanceof ConflictingEnch conflicting && conflicting.getConflictingEnchantments().stream()
+                    .anyMatch(item.getAttributeHandler()::hasEnchantment)) continue;
             int maximumLevel = type.getEnch().getLevelsToApply(player).maximumLevel();
             var current = item.getAttributeHandler().getEnchantment(type);
             if (current != null && current.level() >= maximumLevel) continue;

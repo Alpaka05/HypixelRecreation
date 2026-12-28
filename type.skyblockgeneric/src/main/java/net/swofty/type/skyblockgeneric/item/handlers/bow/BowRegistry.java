@@ -8,9 +8,14 @@ import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.server.property.ServerProperties;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentDragonTracer;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentInfiniteQuiver;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionArrowDamageMob;
+import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -59,7 +64,7 @@ public class BowRegistry {
                 shoot(player, power, _ -> {
                 }, hurricaneAngles(item.getAttributeHandler().getBowKills())));
         register("RUNAANS_BOW_HANDLER", (player, _, power) -> {
-            SkyBlockItem ammunition = player.getAndConsumeArrow();
+            SkyBlockItem ammunition = takeArrow(player);
             if (ammunition == null) return;
             launch(player, ammunition, power, 0);
             for (float angle : new float[]{-RUNAAN_ANGLE, RUNAAN_ANGLE}) {
@@ -127,7 +132,7 @@ public class BowRegistry {
 
     /** Uses up one arrow item and fires one arrow per yaw offset. */
     private static void shoot(SkyBlockPlayer player, double power, Consumer<ArrowEntityImpl> setup, float... yawOffsets) {
-        SkyBlockItem ammunition = player.getAndConsumeArrow();
+        SkyBlockItem ammunition = takeArrow(player);
         if (ammunition == null) return;
         for (float yawOffset : yawOffsets) {
             ArrowEntityImpl arrow = create(player, ammunition);
@@ -150,8 +155,21 @@ public class BowRegistry {
         }
     }
 
+    /** Infinite Quiver shoots the arrow without using it up. */
+    private static @Nullable SkyBlockItem takeArrow(SkyBlockPlayer player) {
+        SkyBlockEnchantment infiniteQuiver = new SkyBlockItem(player.getItemInMainHand())
+                .getAttributeHandler().getEnchantment(EnchantmentType.INFINITE_QUIVER);
+        boolean saved = infiniteQuiver != null && EnchantmentInfiniteQuiver.savesArrow(infiniteQuiver.level());
+        return saved ? player.getArrow() : player.getAndConsumeArrow();
+    }
+
     private static ArrowEntityImpl create(SkyBlockPlayer player, SkyBlockItem ammunition) {
-        return new ArrowEntityImpl(player, ammunition);
+        ArrowEntityImpl arrow = new ArrowEntityImpl(player, ammunition);
+        ItemAttributeHandler bow = new SkyBlockItem(player.getItemInMainHand()).getAttributeHandler();
+        arrow.setPiercing(bow.hasEnchantment(EnchantmentType.PIERCING));
+        SkyBlockEnchantment dragonTracer = bow.getEnchantment(EnchantmentType.DRAGON_TRACER);
+        if (dragonTracer != null) arrow.setDragonHomingRange(EnchantmentDragonTracer.range(dragonTracer.level()));
+        return arrow;
     }
 
     private static void launch(SkyBlockPlayer player, SkyBlockItem ammunition, double power, float yawOffset) {

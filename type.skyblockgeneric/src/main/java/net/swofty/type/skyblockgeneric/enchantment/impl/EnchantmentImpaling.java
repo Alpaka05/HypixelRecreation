@@ -29,6 +29,9 @@ public class EnchantmentImpaling implements Ench, EnchFromTable, EventBasedEncha
     @Override
     public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
         HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
+                1, 10,
+                2, 15,
+                3, 20,
                 4, 25,
                 5, 30
         ));

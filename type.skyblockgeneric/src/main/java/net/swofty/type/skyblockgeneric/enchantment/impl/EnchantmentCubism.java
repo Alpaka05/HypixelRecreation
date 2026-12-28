@@ -29,6 +29,9 @@ public class EnchantmentCubism implements Ench, EnchFromTable, EventBasedEnchant
     @Override
     public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
         HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
+                1, 10,
+                2, 20,
+                3, 30,
                 4, 40,
                 5, 50,
                 6, 200

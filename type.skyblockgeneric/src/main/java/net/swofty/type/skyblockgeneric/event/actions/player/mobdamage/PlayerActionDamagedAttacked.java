@@ -8,8 +8,7 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
-import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentProjectileProtection;
+import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
@@ -35,14 +34,9 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         }
     }
 
-    private static double projectileProtection(SkyBlockPlayer player) {
-        return player.getStatistics().getAllOfEnchants(EnchantmentType.PROJECTILE_PROTECTION, false).entrySet().stream()
-                .mapToDouble(entry -> entry.getKey() * entry.getValue() * EnchantmentProjectileProtection.DEFENSE_PER_LEVEL)
-                .sum();
-    }
-
-    public static void damagePlayer(SkyBlockMob mob, SkyBlockPlayer player, boolean melee) {
-        if (mob.getLastAttack() + mob.damageCooldown() > System.currentTimeMillis()) return;
+    /** @return false while the mob's attack is still on cooldown */
+    public static boolean damagePlayer(SkyBlockMob mob, SkyBlockPlayer player, boolean melee) {
+        if (mob.getLastAttack() + mob.damageCooldown() > System.currentTimeMillis()) return false;
         mob.setLastAttack(System.currentTimeMillis());
 
         hit(mob, player, mob.getStatistics(), melee);
@@ -50,6 +44,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         if (melee && mob instanceof SlayerBossMob slayerBoss) {
             slayerBoss.getAbility().onMeleeHit(slayerBoss, player);
         }
+        return true;
     }
 
     /** A mob ability landing on a player: reduced like a normal hit, but not bound to the mob's attack cooldown. */
@@ -64,8 +59,8 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
                 PlayerStatistics.runPrimaryDamageFormula(mobStatistics, playerStatistics);
 
         double baseDefense = playerStatistics.getOverall(ItemStatistic.DEFENSE);
-        double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob);
-        if (!melee) resistance += projectileProtection(player);
+        double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob)
+                + ArmorEnchantments.bonusDefense(player, mob, baseDefense, !melee);
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));
         PlayerDamagedByMobValueUpdateEvent valueEvent = new PlayerDamagedByMobValueUpdateEvent(

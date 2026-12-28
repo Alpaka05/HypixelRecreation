@@ -31,9 +31,11 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience;
+import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.PlayerStatisticEnchant;
 import net.swofty.type.skyblockgeneric.enchantment.debuff.LethalityDebuff;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -444,7 +446,12 @@ public class PlayerStatistics {
             sourceType, StatisticModifierType.GEMSTONE, parent, material, texture);
         for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
             String name = enchantment.type().getName() + " " + StringUtility.getAsRomanNumeral(enchantment.level());
-            addModifier(modifiers, name, enchantment.type().getEnch().getStatistics(enchantment.level()),
+            ItemStatistics enchantmentStatistics = enchantment.type().getEnch().getStatistics(enchantment.level());
+            if (enchantment.type().getEnch() instanceof PlayerStatisticEnchant playerStatistic) {
+                enchantmentStatistics = ItemStatistics.add(enchantmentStatistics,
+                    playerStatistic.getStatistics(player, enchantment.level()));
+            }
+            addModifier(modifiers, name, enchantmentStatistics,
                 sourceType, StatisticModifierType.ENCHANTMENT, parent, material, texture);
         }
         addModifier(modifiers, "Hot Potato Books", getHotPotatoBookStatistics(item, ItemStatistics.empty()),
@@ -537,7 +544,7 @@ public class PlayerStatistics {
                                   StatisticSourceType sourceType, List<StatisticModifier> modifiers) {
     }
 
-    private ItemStatistics equipmentStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
+    public ItemStatistics equipmentStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
         DatapointInventory inventory = player.getSkyblockDataHandler()
             .get(SkyBlockDataHandler.Data.INVENTORY, DatapointInventory.class);
         List<net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem> equipment = List.of(
@@ -635,6 +642,9 @@ public class PlayerStatistics {
         for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
             ItemStatistics enchantmentStatistics = enchantment.type().getEnch().getStatistics(enchantment.level()).clone();
             statistics = ItemStatistics.add(statistics, enchantmentStatistics);
+            if (enchantment.type().getEnch() instanceof PlayerStatisticEnchant playerStatistic) {
+                statistics = ItemStatistics.add(statistics, playerStatistic.getStatistics(player, enchantment.level()));
+            }
 
             if (causer != null && enemy != null) {
                 if (enchantment.type().getEnch() instanceof EventBasedEnchant eventBasedStatistic) {
@@ -878,6 +888,7 @@ public class PlayerStatistics {
                 }
 
                 updateMovementSpeed(player, statistics);
+                ArmorEnchantments.updateWaterAttributes(player);
                 player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE)
                         .setBaseValue(statistics.getOverall(ItemStatistic.SWING_RANGE));
 

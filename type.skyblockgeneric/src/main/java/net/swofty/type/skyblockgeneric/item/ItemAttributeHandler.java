@@ -506,6 +506,22 @@ public class ItemAttributeHandler {
         return ((ItemAttributeBowKills) item.getAttribute("bow_kills")).getValue();
     }
 
+    public void setToxophiliteCombatXp(double combatXp) {
+        ((ItemAttributeToxophiliteCombatXp) item.getAttribute("toxophilite_combat_xp")).setValue(combatXp);
+    }
+
+    public double getToxophiliteCombatXp() {
+        return ((ItemAttributeToxophiliteCombatXp) item.getAttribute("toxophilite_combat_xp")).getValue();
+    }
+
+    public void setHecatombSRuns(int runs) {
+        ((ItemAttributeHecatombSRuns) item.getAttribute("hecatomb_s_runs")).setValue(runs);
+    }
+
+    public int getHecatombSRuns() {
+        return ((ItemAttributeHecatombSRuns) item.getAttribute("hecatomb_s_runs")).getValue();
+    }
+
     public void setStoredPotential(int storedPotential) {
         ((ItemAttributeStoredPotential) item.getAttribute("stored_potential")).setValue(storedPotential);
     }
