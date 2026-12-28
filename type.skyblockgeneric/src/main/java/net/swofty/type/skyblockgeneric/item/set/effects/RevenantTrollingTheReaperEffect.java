@@ -20,7 +20,7 @@ public final class RevenantTrollingTheReaperEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Healing Wands are 50% more effective and grants <sbstat:defense:+100> against Zombies.");
+        return List.of("Healing Wands heal <a>+50%<7>.", "Gain <sbstat:defense:+100> against <2>Undead <7>mobs.");
     }
 
     @Override

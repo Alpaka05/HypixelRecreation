@@ -108,6 +108,8 @@ public class PlayerItemUpdater {
             toReturn = ItemStacks.clearAttributes(toReturn);
         }
 
+        NonPlayerItemUpdater.makeWearable(item, baseMaterial, toReturn);
+
         Color leatherColour = handler.getLeatherColour();
         if (leatherColour != null) {
             toReturn.set(DataComponents.DYED_COLOR, new Color(leatherColour.red(), leatherColour.green(), leatherColour.blue()));

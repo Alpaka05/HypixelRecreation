@@ -1,8 +1,11 @@
 package net.swofty.type.skyblockgeneric.item.set;
 
+import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.set.effects.GuardingChestplateEffect;
 import net.swofty.type.skyblockgeneric.item.set.effects.HollowSpiritEffect;
 import net.swofty.type.skyblockgeneric.item.set.effects.SeaCreaturePeaceTreatyEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
@@ -20,6 +23,7 @@ public final class ArmorSetEffectDispatcher {
     }
 
     public static float modifyIncomingDamage(SkyBlockPlayer player, SkyBlockMob mob, float damage) {
+        damage *= GuardingChestplateEffect.multiplierFor(player);
         Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
         for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {
             ArmorSetContext context = context(registry, player, wornItems);
@@ -84,6 +88,49 @@ public final class ArmorSetEffectDispatcher {
 
     public static void onSneak(SkyBlockPlayer player) {
         forEachActive(player, (context, effect) -> effect.onSneak(context));
+    }
+
+    public static void onSecond(SkyBlockPlayer player) {
+        forEachActive(player, (context, effect) -> effect.onSecond(context));
+    }
+
+    public static void onFerocity(SkyBlockPlayer player, SkyBlockMob mob) {
+        forEachActive(player, (context, effect) -> effect.onFerocity(context, mob));
+    }
+
+    public static void onTeleport(SkyBlockPlayer player) {
+        forEachActive(player, (context, effect) -> effect.onTeleport(context));
+    }
+
+    public static boolean preventDeath(SkyBlockPlayer player) {
+        boolean[] prevented = {false};
+        forEachActive(player, (context, effect) -> prevented[0] = prevented[0] || effect.preventDeath(context));
+        return prevented[0];
+    }
+
+    public static ItemStatistics getStatisticsAgainst(SkyBlockPlayer player, LivingEntity enemy) {
+        ItemStatistics[] statistics = {ItemStatistics.empty()};
+        forEachActive(player, (context, effect) ->
+                statistics[0] = ItemStatistics.add(statistics[0], effect.getStatisticsAgainst(context, enemy)));
+        return statistics[0];
+    }
+
+    public static double getKnockbackMultiplier(SkyBlockPlayer player) {
+        double[] resistance = {0};
+        forEachActive(player, (context, effect) -> resistance[0] += effect.getKnockbackResistance(context));
+        return Math.max(0, 1 - resistance[0]);
+    }
+
+    public static double getSpeedCapBonus(SkyBlockPlayer player) {
+        double[] bonus = {0};
+        forEachActive(player, (context, effect) -> bonus[0] += effect.getSpeedCapBonus(context));
+        return bonus[0];
+    }
+
+    public static double getArrowDamageMultiplier(SkyBlockPlayer player, SkyBlockMob mob) {
+        double[] multiplier = {1};
+        forEachActive(player, (context, effect) -> multiplier[0] *= effect.getArrowDamageMultiplier(context, mob));
+        return multiplier[0];
     }
 
     public static double getArrowSpeedMultiplier(SkyBlockPlayer player) {

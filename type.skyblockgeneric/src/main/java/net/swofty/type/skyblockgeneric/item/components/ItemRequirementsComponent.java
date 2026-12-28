@@ -1,6 +1,10 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
 import lombok.Getter;
+import net.swofty.commons.StringUtility;
+import net.swofty.commons.text.Text;
+import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
@@ -25,6 +29,11 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
 
     public boolean canUse(SkyBlockPlayer player) {
         return requirements.stream().allMatch(requirement -> requirement.isMet(player));
+    }
+
+    public static boolean canUse(SkyBlockItem item, SkyBlockPlayer player) {
+        return !item.hasComponent(ItemRequirementsComponent.class)
+                || item.getComponent(ItemRequirementsComponent.class).canUse(player);
     }
 
     public boolean ensureCanUse(SkyBlockPlayer player) {
@@ -61,6 +70,10 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
                 return definition == null || !definition.enabled()
                         || SlayerService.slayerLevel(player, slayer) >= level;
             }
+            if (type == Type.DUNGEON_SKILL) return player.getDungeonData().catacombsLevel() >= level;
+            if (type == Type.DUNGEON_TIER) {
+                return category.equals("CATACOMBS") && player.getDungeonData().completions(CatacombsFloor.byNumber(level)) > 0;
+            }
             if (type != Type.SKILL) return true;
             try {
                 SkillCategories skill = SkillCategories.valueOf(category);
@@ -70,11 +83,23 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             }
         }
 
+        /** The line Hypixel shows on the item as long as the requirement is not met. */
+        public Text lore() {
+            return switch (type) {
+                case SKILL -> Text.of("<4>❣ <c>Requires <a>{} Skill {}<c>.",
+                        category.substring(0, 1) + category.substring(1).toLowerCase(), level);
+                case SLAYER -> Text.of("<4>☠ <c>Requires <5>{} Slayer {}<c>.", SlayerType.valueOf(category).categoryName(), level);
+                case HEART_OF_THE_MOUNTAIN -> Text.of("<4>❣ <c>Requires <5>Heart of the Mountain Tier {}<c>.", level);
+                case DUNGEON_SKILL, DUNGEON_TIER, PENDING -> Text.of("<4>❣ <c>Requires {}.", display());
+            };
+        }
+
         public String display() {
             return switch (type) {
                 case SKILL -> category.substring(0, 1) + category.substring(1).toLowerCase() + " " + level;
-                case DUNGEON_SKILL -> category + " level " + level;
-                case DUNGEON_TIER -> category + " floor " + level + " completion";
+                case DUNGEON_SKILL -> "Catacombs Skill " + level;
+                case DUNGEON_TIER -> (category.equals("CATACOMBS") ? "" : "Master Mode ")
+                        + "The Catacombs Floor " + StringUtility.getAsRomanNumeral(level) + " Completion";
                 case SLAYER -> SlayerType.valueOf(category).categoryName() + " Slayer " + level;
                 case HEART_OF_THE_MOUNTAIN -> "Heart of the Mountain Tier " + level;
                 case PENDING -> description;

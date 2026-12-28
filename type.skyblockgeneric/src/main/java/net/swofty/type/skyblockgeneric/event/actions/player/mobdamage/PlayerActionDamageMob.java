@@ -85,7 +85,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         WeaponPassives.afterMeleeHit(player, heldItem, mob, damageAmount, critical);
 
 
-        double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY)
+        double ferocity = player.getStatistics().allStatistics(player, mob).getOverall(ItemStatistic.FEROCITY)
                 + EndermanKatana.soulcryFerocity(player, mob);
         if (player.getPosition().distance(mob.getPosition()) <= AttackService.MAX_MELEE_FEROCITY_DISTANCE)
             AttackService.scheduleExtraHits(player, mob, damageAmount, critical, ferocity);

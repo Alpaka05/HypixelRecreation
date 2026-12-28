@@ -9,6 +9,7 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
+import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
@@ -19,6 +20,7 @@ import net.minestom.server.network.player.PlayerConnection;
 import net.minestom.server.world.DimensionType;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
@@ -37,6 +39,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.RepeatedTest;
@@ -245,6 +248,12 @@ class CatacombsRunTest {
     private static final class TestPlayer extends DungeonPlayer {
         private final List<String> messages = new ArrayList<>();
         private final Instance world;
+        private final PlayerStatistics statistics = new PlayerStatistics(this) {
+            @Override
+            public ItemStatistics allNonPetStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
+                return ItemStatistic.getOfAllBaseValues();
+            }
+        };
         private Pos position;
 
         private TestPlayer(String name, CatacombsGame game) {
@@ -273,6 +282,15 @@ class CatacombsRunTest {
         @Override
         public void sendMessage(Component message) {
             messages.add(PlainTextComponentSerializer.plainText().serialize(message));
+        }
+
+        @Override
+        public void giveLoot(SkyBlockItem item, int amount, Pos source) {
+        }
+
+        @Override
+        public PlayerStatistics getStatistics() {
+            return statistics;
         }
 
         @Override

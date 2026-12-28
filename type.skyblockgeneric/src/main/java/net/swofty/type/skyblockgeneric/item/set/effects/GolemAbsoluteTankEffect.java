@@ -6,16 +6,20 @@ import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 
 import java.util.List;
 
-public final class WiseWitherWitherbornEffect extends ArmorSetEffect {
+public final class GolemAbsoluteTankEffect extends ArmorSetEffect {
     @Override
-    public String getName() { return "Witherborn"; }
+    public String getName() { return "Absolute Tank"; }
 
     @Override
     public ArmorSetBonusType getType() { return ArmorSetBonusType.FULL_SET; }
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Spawns a wither minion every 30 seconds that seeks and explodes on nearby enemies.");
+        return List.of("Grants immunity to knockback.");
     }
 
+    @Override
+    public double getKnockbackResistance(ArmorSetContext context) {
+        return 1;
+    }
 }

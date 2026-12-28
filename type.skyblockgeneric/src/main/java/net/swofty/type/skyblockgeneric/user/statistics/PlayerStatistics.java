@@ -46,6 +46,7 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
@@ -134,7 +135,7 @@ public class PlayerStatistics {
 
         ItemStatistics total = ItemStatistics.builder().build();
         for (SkyBlockItem item : armorPieces) {
-            if (item.hasComponent(ConstantStatisticsComponent.class))
+            if (item.hasComponent(ConstantStatisticsComponent.class) || !ItemRequirementsComponent.canUse(item, player))
                 continue;
 
             total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(), calculateExtraItemStatisticsToAdd(
@@ -144,18 +145,11 @@ public class PlayerStatistics {
             )));
         }
 		List<ArmorSetRegistry> wornSets = getWornArmorSets();
-		if (player.getArmorSet() == ArmorSetRegistry.ENDER
-					&& player.getRegion() != null
-					&& switch (player.getRegion().getType()) {
-                        case THE_END, THE_END_NEST, VOID_SEPULTURE, DRAGONS_NEST -> true;
-						default -> false;
-					}) {
-				total = ItemStatistics.multiply(total, 2);
-			}
 		for (ArmorSetRegistry armorSetRegistry : wornSets) {
 			ArmorSet armorSet = armorSetRegistry.create();
 			total = ItemStatistics.add(total, armorSet.getStatistics(player));
 		}
+        if (enemy != null) total = ItemStatistics.add(total, ArmorSetEffectDispatcher.getStatisticsAgainst(player, enemy));
         return total;
     }
 
@@ -298,7 +292,7 @@ public class PlayerStatistics {
         for (ArmorSetRegistry registry : getWornArmorSets()) {
             ArmorSetContext context = ArmorSetContext.of(registry, player);
             for (ArmorSetEffect effect : registry.getEffects()) {
-                if (effect.isActive(context)) total = effect.convertStatistics(total);
+                if (effect.isActive(context)) total = effect.convertStatistics(context, total);
             }
         }
         return total;
@@ -401,11 +395,7 @@ public class PlayerStatistics {
     }
 
 	private List<ArmorSetRegistry> getWornArmorSets() {
-		ItemType helmet = new SkyBlockItem(player.getHelmet()).getAttributeHandler().getPotentialType();
-		ItemType chestplate = new SkyBlockItem(player.getChestplate()).getAttributeHandler().getPotentialType();
-		ItemType leggings = new SkyBlockItem(player.getLeggings()).getAttributeHandler().getPotentialType();
-		ItemType boots = new SkyBlockItem(player.getBoots()).getAttributeHandler().getPotentialType();
-		return ArmorSetRegistry.getWornSets(boots, leggings, chestplate, helmet);
+		return ArmorSetRegistry.getWornSets(ArmorSetContext.getWornItems(player));
 	}
 
     /**
@@ -889,7 +879,9 @@ public class PlayerStatistics {
 
     private static void updateMovementSpeed(SkyBlockPlayer player, ItemStatistics statistics) {
         if (player.isSpeedManaged()) return;
-        double speed = statistics.getOverall(ItemStatistic.SPEED);
+        double speed = Math.min(statistics.getBase(ItemStatistic.SPEED) * statistics.getAdditive(ItemStatistic.SPEED)
+                * statistics.getMultiplicative(ItemStatistic.SPEED),
+                ItemStatistic.SPEED.getCap() + ArmorSetEffectDispatcher.getSpeedCapBonus(player));
         player.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue((float) (speed / 1000));
     }
 

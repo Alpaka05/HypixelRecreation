@@ -18,7 +18,7 @@ public class LapisArmorSet implements ArmorSet, SetEvents, MuseumableSet {
 	@Override
 	public ArrayList<String> getDescription() {
 		return new ArrayList<>(List.of(
-				"<f>Earn <a>50% <f>more Exp when mining"
+				"<7>Earn <a>+50% XP Orbs <7>from mining."
 		));
 	}
 

@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.item.set.impl;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -41,10 +42,11 @@ public record ArmorSetContext(
         return new ArmorSetContext(registry, player, wornItems, registry.getWornPieceCount(wornItems));
     }
 
+    /** The worn pieces the player meets the requirements of; the others give neither statistics nor bonuses. */
     public static Set<ItemType> getWornItems(SkyBlockPlayer player) {
         Set<ItemType> wornItems = EnumSet.noneOf(ItemType.class);
         for (SkyBlockItem item : player.getArmor()) {
-            if (item == null) continue;
+            if (item == null || !ItemRequirementsComponent.canUse(item, player)) continue;
             ItemType itemType = item.getAttributeHandler().getPotentialType();
             if (itemType != null) wornItems.add(itemType);
         }

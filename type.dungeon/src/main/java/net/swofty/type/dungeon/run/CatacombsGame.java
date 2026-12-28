@@ -51,6 +51,7 @@ import net.swofty.type.dungeon.npcs.NPCDungeonMort;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
+import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.dungeon.CatacombsQueue;
@@ -117,6 +118,9 @@ public class CatacombsGame {
     private boolean portalOpen;
     private boolean closed;
     private CatacombsRunState run;
+    /** Null until the run has started. */
+    @Getter
+    private volatile @Nullable DungeonRun dungeonRun;
     private WatcherFight watcher;
     private BonzoFight boss;
 
@@ -307,6 +311,7 @@ public class CatacombsGame {
         run = CatacombsAPI.startRun(new CatacombsRunConfig(floor,
                 members.values().stream().collect(Collectors.toMap(member -> member.getPlayer().getUuid(), DungeonMember::getDungeonClass)),
                 plan.rooms().size() + (hasBoss() ? 1 : 0), secrets.size())).enterClearing();
+        dungeonRun = new DungeonRun(id, floor.floor(), System.currentTimeMillis());
         plan.doors().stream().filter(door -> door.type() == DoorType.ENTRANCE).forEach(this::open);
         for (DungeonMember member : members.values()) {
             mort.sendNPCMessage(member.getPlayer(), "Here, I found this map when I first entered the dungeon.");

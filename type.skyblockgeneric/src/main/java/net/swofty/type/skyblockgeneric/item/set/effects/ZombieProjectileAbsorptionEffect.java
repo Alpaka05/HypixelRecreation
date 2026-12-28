@@ -24,7 +24,8 @@ public final class ZombieProjectileAbsorptionEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("After being hit by a projectile, heals 10 Health per second for 5 seconds.");
+        return List.of("Heals the wearer for <c>10❤ <7>per second",
+                "for <a>5 <7>seconds when hit by a", "projectile.");
     }
 
     /** Triggers on projectiles, and on every hit while the Reaper Mask is worn. */

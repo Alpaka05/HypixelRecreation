@@ -19,7 +19,9 @@ public final class SuperiorDragonSuperiorBloodEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Increases Combat stats and Magic Find by 5%, and increases Aspect of the Dragons ability damage by 50%.");
+        return List.of("Increases all <c>Combat <7>Stats by <a>5%",
+                "and <6>Aspect of the Dragons <7>ability",
+                "deals <a>+50% <7>damage.");
     }
 
     @Override
@@ -28,7 +30,7 @@ public final class SuperiorDragonSuperiorBloodEffect extends ArmorSetEffect {
         for (ItemStatistic statistic : List.of(HEALTH, DEFENSE, STRENGTH, INTELLIGENCE, CRITICAL_CHANCE,
                 CRITICAL_DAMAGE, BONUS_ATTACK_SPEED, ABILITY_DAMAGE, TRUE_DEFENSE, FEROCITY, HEALTH_REGENERATION,
                 VITALITY, MENDING, SWING_RANGE, SPEED, MAGIC_FIND)) {
-            builder.withMultiplicativePercentage(statistic, 5D);
+            builder.withAdditivePercentage(statistic, 5D);
         }
         return builder.build();
     }

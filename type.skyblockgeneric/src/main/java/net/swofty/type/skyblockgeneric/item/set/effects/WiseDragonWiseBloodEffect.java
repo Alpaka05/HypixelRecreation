@@ -15,7 +15,7 @@ public final class WiseDragonWiseBloodEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Reduces ability Mana costs to two thirds.");
+        return List.of("Abilities have <a>2/3 <7>of the mana cost.");
     }
 
     @Override

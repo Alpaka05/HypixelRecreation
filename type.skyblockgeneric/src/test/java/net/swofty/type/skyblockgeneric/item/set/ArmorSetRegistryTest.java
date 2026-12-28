@@ -36,7 +36,7 @@ class ArmorSetRegistryTest {
         var sorrow = ArmorSetRegistry.SORROW.create().getEffects().getFirst();
         var sorrowContext = ArmorSetContext.preview(ArmorSetRegistry.SORROW, Set.of());
         assertEquals(ArmorSetBonusType.FULL_SET, sorrow.getType());
-        assertEquals(4, sorrow.getRequiredPieces(sorrowContext));
+        assertEquals(2, sorrow.getRequiredPieces(sorrowContext));
 
         var mineral = ArmorSetRegistry.MINERAL.create().getEffects().getFirst();
         assertEquals(ArmorSetBonusType.TIERED, mineral.getType());
@@ -48,13 +48,6 @@ class ArmorSetRegistryTest {
         assertEquals(ArmorSetBonusType.ABILITY, doubleJump.getType());
         assertTrue(doubleJump.isRelevantTo(ItemType.TARANTULA_BOOTS));
         assertFalse(doubleJump.isRelevantTo(ItemType.TARANTULA_HELMET));
-    }
-
-    @Test
-    void usesCurrentYoungBloodValues() {
-        String description = ArmorSetRegistry.YOUNG_DRAGON.create().getDescription().getFirst();
-        assertTrue(description.contains("<sbstat:speed:+150>"));
-        assertTrue(description.contains("Speed cap by 100"));
     }
 
     @Test

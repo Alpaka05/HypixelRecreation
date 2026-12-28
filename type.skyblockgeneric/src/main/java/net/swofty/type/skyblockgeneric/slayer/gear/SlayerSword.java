@@ -44,7 +44,7 @@ public enum SlayerSword {
         return !wolfSlayer;
     }
 
-    /** Wolf swords double their bonus with Pack Mentality, in a full Pack or Mastiff set. */
+    /** Wolf swords double their bonus with Pack Mentality, in a full Pack, Mastiff or Wolfhound set. */
     public double outgoingMultiplier(SkyBlockMob mob, @Nullable ArmorSetRegistry wornSet) {
         if (!wolfSlayer) {
             return mob.getMobTypes().contains(MobType.ARTHROPOD) ? 1 + damageBonus : 1;
@@ -52,7 +52,8 @@ public enum SlayerSword {
         if (mob.getEntityType() != EntityType.WOLF) {
             return 1;
         }
-        boolean packMentality = wornSet == ArmorSetRegistry.PACK || wornSet == ArmorSetRegistry.MASTIFF;
+        boolean packMentality = wornSet == ArmorSetRegistry.PACK || wornSet == ArmorSetRegistry.MASTIFF
+                || wornSet == ArmorSetRegistry.WOLFHOUND;
         return 1 + damageBonus * (packMentality ? 2 : 1);
     }
 
