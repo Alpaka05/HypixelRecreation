@@ -1,18 +1,19 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.hound;
 
+import net.minestom.server.entity.EntityType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.HOUND, minimumRarity = Rarity.LEGENDARY, order = 2,
-        implemented = false, notImplementedReason = "awaits a unified XP-modifier pipeline; XP bonuses combine multiplicative (1.1x) + additive (+10%), so the kill handler can't just add XP")
+@PetAbilityRegistration(pet = PetHandler.HOUND, minimumRarity = Rarity.LEGENDARY, order = 2)
 public final class PackSlayerAbility implements PetAbility {
     private static final double BASE = 1.0;
     private static final double PER_LEVEL = 0.005;
@@ -32,6 +33,10 @@ public final class PackSlayerAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onKill(PetEvent.KilledMob kill) {
+    public void onSkillExperience(PetEvent.SkillExperience event) {
+        if (!(event.skill() == SkillCategories.COMBAT && event.source() != null)) return;
+        EntityType type = event.source().getEntityType();
+        if (!(type == EntityType.WOLF)) return;
+        event.amount(event.amount() * (BASE + PER_LEVEL * event.level()));
     }
 }

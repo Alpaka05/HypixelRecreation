@@ -7,8 +7,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistr
 
 import java.util.List;
 
-@PetAbilityRegistration(pet = PetHandler.PHOENIX, minimumRarity = Rarity.LEGENDARY, order = 3,
-        implemented = false, notImplementedReason = "awaits a death coin-loss system")
+@PetAbilityRegistration(pet = PetHandler.PHOENIX, minimumRarity = Rarity.LEGENDARY, order = 3)
 public final class EternalCoinsAbility implements PetAbility {
     @Override
     public String getName() {

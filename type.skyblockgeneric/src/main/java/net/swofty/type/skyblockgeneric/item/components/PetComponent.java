@@ -39,12 +39,13 @@ public class PetComponent extends SkyBlockItemComponent {
     private final String skullTexture;
     private final String handlerId;
     private final boolean passive;
+    private final int maxLevel;
 
     public PetComponent(String petName, RarityValue<Integer> georgePrice,
                         @Nullable RarityValue<KatUpgrade> katUpgrades,
                         ItemStatistics baseStatistics, RarityValue<ItemStatistics> perLevelStatistics,
                         Particle particleId, String skillCategory, String skullTexture,
-                        String handlerId, boolean passive) {
+                        String handlerId, boolean passive, int maxLevel) {
         this.petName = petName;
         this.georgePrice = georgePrice;
         this.katUpgrades = katUpgrades;
@@ -55,6 +56,7 @@ public class PetComponent extends SkyBlockItemComponent {
         this.skullTexture = skullTexture;
         this.handlerId = handlerId;
         this.passive = passive;
+        this.maxLevel = maxLevel;
 
         addInheritedComponent(new SkullHeadComponent(this::getTexture));
         addInheritedComponent(new TrackedUniqueComponent());
@@ -105,9 +107,9 @@ public class PetComponent extends SkyBlockItemComponent {
         lore.add("<8>" + skillCategory.asCategory().getName() + " Pet");
         lore.add(" ");
 
+        ItemStatistics statistics = getStatistics(item);
         for (ItemStatistic stat : ItemStatistic.values()) {
-            double value = baseStatistics.getOverall(stat)
-                    + getPerLevelStatistics(rarity).getOverall(stat) * level;
+            double value = statistics.getOverall(stat);
             if (value == 0) continue;
 
             if (stat.getIsPercentage()) {
@@ -134,14 +136,26 @@ public class PetComponent extends SkyBlockItemComponent {
             lore.add("<8>when the pet is not summoned!");
         }
 
-        if (level < 100) {
+        PetItemComponent heldItem = PetItemComponent.getHeldBy(item);
+        if (heldItem != null) {
+            SkyBlockItem held = new SkyBlockItem(petData.getHeldItem());
+            lore.add(" ");
+            lore.add(Text.of("<6>Held Item: <color:{}>{}", held.getAttributeHandler().getRarity().getColor(),
+                    held.getDisplayName()).serialize());
+            lore.addAll(heldItem.getEffectLore());
+        }
+
+        if (level < maxLevel) {
             double experience = petData.getExperienceInCurrentLevel(rarity);
             int nextLevel = level + 1;
-            long nextLevelExperience = petData.getExperienceForLevel(nextLevel, rarity);
+            long nextLevelExperience = petData.getExperienceToNextLevel(rarity);
 
             lore.add(" ");
             lore.add(progressText("Progress to Level " + nextLevel, experience, nextLevelExperience));
             lore.add(Text.of("<bar:{}:{}>", experience, nextLevelExperience).serialize());
+        } else {
+            lore.add(" ");
+            lore.add("<b><l>MAX LEVEL");
         }
 
         lore.add(" ");
@@ -151,6 +165,21 @@ public class PetComponent extends SkyBlockItemComponent {
         lore.add(Text.of("<rarity:{}>", rarity.name()).serialize());
 
         return lore;
+    }
+
+    /**
+     * The pet's own statistics at its current level, without the item it holds or its abilities.
+     */
+    public ItemStatistics getStatisticsWithoutItem(SkyBlockItem pet) {
+        Rarity rarity = pet.getAttributeHandler().getRarity();
+        int level = pet.getAttributeHandler().getPetData().getAsLevel(rarity);
+        return ItemStatistics.add(baseStatistics, ItemStatistics.multiply(getPerLevelStatistics(rarity), level));
+    }
+
+    public ItemStatistics getStatistics(SkyBlockItem pet) {
+        ItemStatistics statistics = getStatisticsWithoutItem(pet);
+        PetItemComponent heldItem = PetItemComponent.getHeldBy(pet);
+        return heldItem == null ? statistics : heldItem.applyTo(statistics);
     }
 
     public ItemStatistics getPerLevelStatistics(Rarity rarity) {

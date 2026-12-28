@@ -749,7 +749,7 @@ final class ItemTypeData {
     MATERIALS[362] = Material.BROWN_WOOL;
     RARITIES[362] = Rarity.COMMON;
     MATERIALS[363] = Material.PLAYER_HEAD;
-    RARITIES[363] = Rarity.COMMON;
+    RARITIES[363] = Rarity.RARE;
     MATERIALS[364] = Material.HOPPER;
     RARITIES[364] = Rarity.UNCOMMON;
     MATERIALS[365] = Material.BLAZE_ROD;
@@ -1096,7 +1096,7 @@ final class ItemTypeData {
     MATERIALS[534] = Material.EXPERIENCE_BOTTLE;
     RARITIES[534] = Rarity.EPIC;
     MATERIALS[535] = Material.IRON_SWORD;
-    RARITIES[535] = Rarity.COMMON;
+    RARITIES[535] = Rarity.UNCOMMON;
     MATERIALS[536] = Material.PLAYER_HEAD;
     RARITIES[536] = Rarity.COMMON;
     MATERIALS[537] = Material.PLAYER_HEAD;
@@ -2008,7 +2008,7 @@ final class ItemTypeData {
     MATERIALS[990] = Material.IRON_HOE;
     RARITIES[990] = Rarity.COMMON;
     MATERIALS[991] = Material.IRON_HOE;
-    RARITIES[991] = Rarity.COMMON;
+    RARITIES[991] = Rarity.RARE;
     MATERIALS[992] = Material.IRON_HOE;
     RARITIES[992] = Rarity.UNCOMMON;
     MATERIALS[993] = Material.PLAYER_HEAD;
@@ -2705,7 +2705,7 @@ final class ItemTypeData {
     MATERIALS[1337] = Material.DIAMOND_LEGGINGS;
     RARITIES[1337] = Rarity.RARE;
     MATERIALS[1338] = Material.PRISMARINE_CRYSTALS;
-    RARITIES[1338] = Rarity.COMMON;
+    RARITIES[1338] = Rarity.UNCOMMON;
     MATERIALS[1339] = Material.STONE;
     RARITIES[1339] = Rarity.COMMON;
     MATERIALS[1340] = Material.PLAYER_HEAD;
@@ -3582,7 +3582,7 @@ final class ItemTypeData {
     MATERIALS[1774] = Material.IRON_PICKAXE;
     RARITIES[1774] = Rarity.COMMON;
     MATERIALS[1775] = Material.IRON_PICKAXE;
-    RARITIES[1775] = Rarity.COMMON;
+    RARITIES[1775] = Rarity.RARE;
     MATERIALS[1776] = Material.COMMAND_BLOCK;
     RARITIES[1776] = Rarity.RARE;
     MATERIALS[1777] = Material.PLAYER_HEAD;
@@ -5052,7 +5052,7 @@ final class ItemTypeData {
     MATERIALS[2506] = Material.LEATHER_LEGGINGS;
     RARITIES[2506] = Rarity.LEGENDARY;
     MATERIALS[2507] = Material.PRISMARINE_SHARD;
-    RARITIES[2507] = Rarity.COMMON;
+    RARITIES[2507] = Rarity.UNCOMMON;
     MATERIALS[2508] = Material.PLAYER_HEAD;
     RARITIES[2508] = Rarity.EPIC;
     MATERIALS[2509] = Material.COOKED_MUTTON;

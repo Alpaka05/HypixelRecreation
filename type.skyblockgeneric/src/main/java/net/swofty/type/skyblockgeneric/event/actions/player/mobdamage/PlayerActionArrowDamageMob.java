@@ -76,6 +76,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         }
         boolean critical = hit.getValue();
 
+        damage = shooter.getPetData().dispatch(new PetEvent.OutgoingDamage(shooter, null, mob, true, damage)).damage();
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(shooter, (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();

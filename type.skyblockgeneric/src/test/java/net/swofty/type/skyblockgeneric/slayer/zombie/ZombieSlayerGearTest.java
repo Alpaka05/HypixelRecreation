@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.slayer.zombie;
 
+import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.MinecraftServer;
@@ -25,6 +26,7 @@ class ZombieSlayerGearTest {
     @BeforeAll
     static void initialize() {
         MinecraftServer.init();
+        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
     }
 
     @Test

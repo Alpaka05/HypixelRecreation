@@ -1,11 +1,15 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix;
 
+import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
@@ -13,8 +17,7 @@ import java.util.List;
 import static net.swofty.commons.StringUtility.commaify;
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.PHOENIX, minimumRarity = Rarity.EPIC, order = 1,
-        implemented = false, notImplementedReason = "awaits a 4th-strike ignite system")
+@PetAbilityRegistration(pet = PetHandler.PHOENIX, minimumRarity = Rarity.EPIC, order = 1)
 public final class FourthFlareAbility implements PetAbility {
     private static final RarityValue<Double> MULTIPLIER_BASE =
             new RarityValue<>(0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0);
@@ -24,6 +27,7 @@ public final class FourthFlareAbility implements PetAbility {
             new RarityValue<>(0.0, 0.0, 0.0, 2.0, 2.0, 0.0, 0.0);
     private static final RarityValue<Double> DURATION_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.02, 0.02, 0.0, 0.0);
+    private int strikes;
 
     @Override
     public String getName() {
@@ -46,5 +50,19 @@ public final class FourthFlareAbility implements PetAbility {
 
     @PetEventHandler
     public void onMeleeDamageDealt(PetEvent.MeleeDamageDealt event) {
+        if (++strikes < 4) return;
+        strikes = 0;
+        double multiplier = MULTIPLIER_BASE.getForRarity(event.rarity()) + MULTIPLIER_PER_LEVEL.getForRarity(event.rarity()) * event.level();
+        double seconds = DURATION_BASE.getForRarity(event.rarity()) + DURATION_PER_LEVEL.getForRarity(event.rarity()) * event.level();
+        double critDamage = event.player().getStatistics().allStatistics().getOverall(ItemStatistic.CRITICAL_DAMAGE);
+        SkyBlockMob mob = event.mob();
+        mob.getEntityMeta().setOnFire(true);
+        for (int second = 1; second <= seconds; second++) {
+            boolean last = second + 1 > seconds;
+            mob.scheduler().buildTask(() -> {
+                AttackService.applyHit(event.player(), mob, (float) (multiplier * critDamage), false);
+                if (last) mob.getEntityMeta().setOnFire(false);
+            }).delay(TaskSchedule.seconds(second)).schedule();
+        }
     }
 }

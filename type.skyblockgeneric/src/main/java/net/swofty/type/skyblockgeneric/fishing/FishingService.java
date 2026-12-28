@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.fishing;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.kyori.adventure.key.Key;
@@ -104,6 +105,7 @@ public final class FishingService {
         if (payload == null) {
             return null;
         }
+        payload = player.getPetData().dispatch(new PetEvent.FishCaught(player, null, payload, context.regionId())).payload();
 
         if (hotspotActive) {
             player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_FISHED_IN_HOTSPOT, true);

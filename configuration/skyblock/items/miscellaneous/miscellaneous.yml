@@ -78,6 +78,8 @@ items:
     material: PLAYER_HEAD
     name: "Crochet Tiger Plushie"
     components:
+      - id: PET_ITEM
+        statistics: {bonus_attack_speed: 35}
       - id: SELLABLE
         value: 250000.0
       - id: SKULL_HEAD
@@ -131,6 +133,8 @@ items:
     material: PLAYER_HEAD
     name: "Minos Relic"
     components:
+      - id: PET_ITEM
+        all_statistics_percent: 33.3
       - id: SELLABLE
         value: 5000000.0
       - id: SKULL_HEAD
@@ -144,6 +148,8 @@ items:
     material: AZURE_BLUET
     name: "Antique Remedies"
     components:
+      - id: PET_ITEM
+        percent_statistics: {strength: 80}
       - id: SELLABLE
         value: 250000.0
   - id: RUSTY_COIN

@@ -4,6 +4,8 @@ import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.Arrays;
@@ -11,8 +13,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.ENDERMAN, minimumRarity = Rarity.LEGENDARY,
-        implemented = false, notImplementedReason = "no special Zealot right now")
+@PetAbilityRegistration(pet = PetHandler.ENDERMAN, minimumRarity = Rarity.LEGENDARY)
 public final class ZealotMadnessAbility implements PetAbility {
     private static final RarityValue<Double> PER_LEVEL = new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.0);
 
@@ -29,5 +30,10 @@ public final class ZealotMadnessAbility implements PetAbility {
                 "<7>Increases your odds to find a",
                 "<7>special Zealot by <a>" + decimalify(value, 2) + "%<7>."
         );
+    }
+
+    @PetEventHandler
+    public void onSpecialZealotChance(PetEvent.SpecialZealotChance event) {
+        event.chance(event.chance() * (1 + PER_LEVEL.getForRarity(event.rarity()) * event.level() / 100));
     }
 }

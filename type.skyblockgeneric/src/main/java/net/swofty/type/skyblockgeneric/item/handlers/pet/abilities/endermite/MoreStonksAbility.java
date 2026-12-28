@@ -1,6 +1,9 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.endermite;
 
+import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
@@ -12,8 +15,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.ENDERMITE, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "awaits dispatch(PetEvent.BlockMined) hook + exp orb's type need to be confirmed")
+@PetAbilityRegistration(pet = PetHandler.ENDERMITE, minimumRarity = Rarity.COMMON)
 public final class MoreStonksAbility implements PetAbility {
     private static final RarityValue<Double> PER_LEVEL =
             new RarityValue<>(0.5, 0.8, 0.8, 1.0, 1.0, 1.0, 0.0);
@@ -37,6 +39,8 @@ public final class MoreStonksAbility implements PetAbility {
 
     @PetEventHandler
     public void onBlockMined(PetEvent.BlockMined event) {
-
+        if (!(event.material() == Material.END_STONE)) return;
+        event.player().addExperience(1);
+        if (Math.random() * 100 < PER_LEVEL.getForRarity(event.rarity()) * event.level()) event.bonusDrops().add(new SkyBlockItem(ItemType.END_STONE));
     }
 }

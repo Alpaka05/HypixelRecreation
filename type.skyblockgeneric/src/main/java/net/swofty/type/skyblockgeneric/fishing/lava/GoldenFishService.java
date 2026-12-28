@@ -89,7 +89,7 @@ public class GoldenFishService {
         var charm = rod.getAttributeHandler().getEnchantment(EnchantmentType.CHARM);
         var tier = TrophyFishRolls.pity(List.of(definition), player.getTrophyFishData())
                 .map(TrophyFishRolls.TrophyCatch::tier)
-                .orElseGet(() -> TrophyFishRolls.rollTier(charm == null ? 0 : charm.level()));
+                .orElseGet(() -> TrophyFishRolls.rollTier(player, charm == null ? 0 : charm.level()));
         CatchPayload.TrophyFish payload = new CatchPayload.TrophyFish(definition, tier);
         payload.apply(new CatchAwardContext(player, rod, bobber));
         player.getSkills().increase(player, SkillCategories.FISHING, payload.skillXp());

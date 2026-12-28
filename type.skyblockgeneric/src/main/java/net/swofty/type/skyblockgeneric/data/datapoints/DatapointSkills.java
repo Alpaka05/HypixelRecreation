@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
+import org.jetbrains.annotations.Nullable;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -151,6 +154,7 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
                     getCumulative(category) + value - getRaw(category)
             ));
             skills.put(category, value);
+            if (category == SkillCategories.TAMING) return;
             player.playSound(Sound.sound(Key.key("entity.experience_orb.pickup"), Sound.Source.PLAYER, 1f, 2f), Sound.Emitter.self());
         }
 
@@ -162,13 +166,19 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
          * @param value    The experience value to add to the existing skill.
          */
         public void increase(SkyBlockPlayer player, SkillCategories category, Double value) {
-            increase(player, category, value, 0);
+            increase(player, category, value, 0, null);
         }
 
-        /** @param bonusWisdom wisdom that only counts for this gain, on top of the player's own */
-        public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom) {
+        /**
+         * @param bonusWisdom wisdom that only counts for this gain, on top of the player's own
+         * @param source      the mob that was killed for the experience, if any
+         */
+        public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom,
+                             @Nullable SkyBlockMob source) {
             double wisdom = player.getStatistics().allStatistics().getOverall(category.getWisdomStatistic()) + bonusWisdom;
             double modifiedValue = value * (1D + wisdom / 100D);
+            modifiedValue = player.getPetData()
+                    .dispatch(new PetEvent.SkillExperience(player, null, category, source, modifiedValue)).amount();
             setRaw(player, category, getRaw(category) + modifiedValue);
         }
 

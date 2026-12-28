@@ -1,16 +1,20 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.jade_dragon;
 
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.AxeComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.JADE_DRAGON, minimumRarity = Rarity.LEGENDARY, order = 0,
-        implemented = false, notImplementedReason = "awaits a per-item stat augmentation system for axes")
+@PetAbilityRegistration(pet = PetHandler.JADE_DRAGON, minimumRarity = Rarity.LEGENDARY, order = 0)
 public final class ForestPowerAbility implements PetAbility {
     private static final double STRENGTH_BASE = 75;
     private static final double STRENGTH_PER_LEVEL = 0.25;
@@ -31,5 +35,14 @@ public final class ForestPowerAbility implements PetAbility {
                 "<7>Adds <c>+" + strength + " <stat:strength> <7>and <f>+" + speed,
                 "<stat:speed> <7>to all your Axes."
         );
+    }
+
+    @Override
+    public ItemStatistics getStatistics(SkyBlockPlayer player, Rarity rarity, int level) {
+        if (!(new SkyBlockItem(player.getItemInMainHand()).hasComponent(AxeComponent.class))) return ItemStatistics.empty();
+        return ItemStatistics.builder()
+                .withBase(ItemStatistic.STRENGTH, STRENGTH_BASE + STRENGTH_PER_LEVEL * level)
+                .withBase(ItemStatistic.SPEED, SPEED_BASE + SPEED_PER_LEVEL * level)
+                .build();
     }
 }

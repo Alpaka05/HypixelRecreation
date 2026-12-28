@@ -34,7 +34,8 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
             double experience = Double.parseDouble(parts[0]);
             ItemType skinId = parts[1].isBlank() ? null : ItemType.get(parts[1]);
             String skinVariant = parts[2].isBlank() ? null : parts[2];
-            return new PetData(experience, skinId, skinVariant);
+            ItemType heldItem = parts.length < 4 || parts[3].isBlank() ? null : ItemType.get(parts[3]);
+            return new PetData(experience, skinId, skinVariant, heldItem);
         } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
             return new PetData(0, null, null);
         }
@@ -47,7 +48,8 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
         String exp = String.valueOf(data.getExperience());
         String skinId = data.getSkinId() == null ? "" : data.getSkinId().name();
         String skinVariant = data.getSkinVariant() == null ? "" : data.getSkinVariant();
-        return exp + ":" + skinId + ":" + skinVariant;
+        String heldItem = data.getHeldItem() == null ? "" : data.getHeldItem().name();
+        return exp + ":" + skinId + ":" + skinVariant + ":" + heldItem;
     }
 
     @Getter
@@ -56,76 +58,76 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
         private double experience;
         private ItemType skinId;
         private String skinVariant;
+        private ItemType heldItem;
+        private int maxLevel = 100;
 
         public PetData(double experience, ItemType skinId, String skinVariant) {
+            this(experience, skinId, skinVariant, null);
+        }
+
+        public PetData(double experience, ItemType skinId, String skinVariant, ItemType heldItem) {
             this.experience = experience;
             this.skinId = skinId;
             this.skinVariant = skinVariant;
+            this.heldItem = heldItem;
         }
 
         // Returns true if the level was increased
         public boolean addExperience(double experience, Rarity rarity) {
-            Integer currentLevel = getAsLevel(rarity);
+            int currentLevel = getAsLevel(rarity);
             this.experience += experience;
             return getAsLevel(rarity) > currentLevel;
         }
 
         public void setLevel(int level, Rarity rarity) {
-            this.experience = getExperienceForLevel(level, rarity);
+            this.experience = getExperienceForLevel(Math.clamp(level, 1, maxLevel), rarity);
+        }
+
+        public boolean isMaxLevel(Rarity rarity) {
+            return getAsLevel(rarity) >= maxLevel;
         }
 
         public double getExperienceInCurrentLevel(Rarity rarity) {
-            // Get the experience required to level up
-            // Minus the last reached goal from the current experience
-            // Return the difference
-            double currentLevelGoal = getExperienceForLevel(getAsLevel(rarity), rarity);
-            double nextLevelGoal = getExperienceForLevel(getAsLevel(rarity) + 1, rarity);
-            return nextLevelGoal - (currentLevelGoal - getAsExperience(rarity));
+            return experience - getExperienceForLevel(getAsLevel(rarity), rarity);
+        }
+
+        public long getExperienceToNextLevel(Rarity rarity) {
+            int level = getAsLevel(rarity);
+            if (level >= maxLevel) return 0;
+            return getExperienceForLevel(level + 1, rarity) - getExperienceForLevel(level, rarity);
         }
 
         public Integer getAsLevel(Rarity rarity) {
-            return switch (rarity) {
-                case COMMON -> getLevel(experience, COMMON_XP_GOALS);
-                case UNCOMMON -> getLevel(experience, UNCOMMON_XP_GOALS);
-                case RARE -> getLevel(experience, RARE_XP_GOALS);
-                case EPIC -> getLevel(experience, EPIC_XP_GOALS);
-                case LEGENDARY -> getLevel(experience, LEGENDARY_XP_GOALS);
-                case MYTHIC -> getLevel(experience, MYTHIC_XP_GOALS);
-                default -> 0;
-            };
-        }
-
-        public double getAsExperience(Rarity rarity) {
-            return switch (rarity) {
-                case COMMON -> experience - COMMON_XP_GOALS.get(getAsLevel(Rarity.COMMON));
-                case UNCOMMON -> experience - UNCOMMON_XP_GOALS.get(getAsLevel(Rarity.UNCOMMON));
-                case RARE -> experience - RARE_XP_GOALS.get(getAsLevel(Rarity.RARE));
-                case EPIC -> experience - EPIC_XP_GOALS.get(getAsLevel(Rarity.EPIC));
-                case LEGENDARY -> experience - LEGENDARY_XP_GOALS.get(getAsLevel(Rarity.LEGENDARY));
-                case MYTHIC -> experience - MYTHIC_XP_GOALS.get(getAsLevel(Rarity.MYTHIC));
-                default -> 0;
-            };
-        }
-
-        public long getExperienceForLevel(int level, Rarity rarity) {
-            return switch (rarity) {
-                case COMMON -> COMMON_XP_GOALS.get(level - 1);
-                case UNCOMMON -> UNCOMMON_XP_GOALS.get(level - 1);
-                case RARE -> RARE_XP_GOALS.get(level - 1);
-                case EPIC -> EPIC_XP_GOALS.get(level - 1);
-                case LEGENDARY -> LEGENDARY_XP_GOALS.get(level - 1);
-                case MYTHIC -> MYTHIC_XP_GOALS.get(level - 1);
-                default -> 0;
-            };
-        }
-
-        private Integer getLevel(double xp, List<Integer> goals) {
-            for (int i = 0; i < goals.size(); i++) {
-                if (xp < goals.get(i)) {
-                    return i;
-                }
+            List<Integer> goals = getGoals(rarity);
+            int last = goals.size() - 1;
+            if (experience >= goals.get(last)) {
+                long perLevel = goals.get(last) - goals.get(last - 1);
+                return (int) Math.min(maxLevel, goals.size() + (long) ((experience - goals.get(last)) / perLevel));
+            }
+            for (int i = 1; i <= last; i++) {
+                if (experience < goals.get(i)) return i;
             }
             return goals.size();
+        }
+
+        /**
+         * Total experience needed for a level. Every level after 100 costs as much as the last one before it.
+         */
+        public long getExperienceForLevel(int level, Rarity rarity) {
+            List<Integer> goals = getGoals(rarity);
+            if (level <= goals.size()) return goals.get(level - 1);
+            int last = goals.size() - 1;
+            return goals.get(last) + (long) (level - goals.size()) * (goals.get(last) - goals.get(last - 1));
+        }
+
+        private static List<Integer> getGoals(Rarity rarity) {
+            return switch (rarity) {
+                case COMMON -> COMMON_XP_GOALS;
+                case UNCOMMON -> UNCOMMON_XP_GOALS;
+                case RARE -> RARE_XP_GOALS;
+                case EPIC -> EPIC_XP_GOALS;
+                default -> LEGENDARY_XP_GOALS;
+            };
         }
     }
 
@@ -163,5 +165,4 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
             4544130, 4877830, 5235530, 5619230, 6030930, 6472630, 6949330, 7466030, 8027730, 8639430, 9306130, 10032830, 10824530, 11686230, 12622930, 13639630, 14741330,
             15933030, 17219730, 18606430, 20103130, 21719830, 23466530, 25353230);
 
-    protected static final List<Integer> MYTHIC_XP_GOALS = LEGENDARY_XP_GOALS;
 }

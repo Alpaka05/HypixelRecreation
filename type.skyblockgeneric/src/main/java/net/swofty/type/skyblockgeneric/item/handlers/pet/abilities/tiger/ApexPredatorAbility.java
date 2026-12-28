@@ -35,7 +35,7 @@ public final class ApexPredatorAbility implements PetAbility {
         return List.of(
                 "<7>Deal <c>+" + decimalify(value, 1) + "% <7>damage against",
                 "<7>targets with no other mobs within",
-                "<a>" + decimalify(RANGE, 0) + " <7>blocks."
+                "<a>" + decimalify(RANGE, 1) + " <7>blocks."
         );
     }
 

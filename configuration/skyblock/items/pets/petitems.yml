@@ -5,8 +5,8 @@ items:
     rarity: COMMON
     components:
       - id: PET_ITEM
+        pet_growth: 10
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
   - id: BIG_TEETH
     material: ghast_tear
     name: "Big Teeth"
@@ -14,11 +14,11 @@ items:
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        statistics: {critical_chance: 5}
   - id: BUBBLEGUM
     material: player_head
     name: "Bubblegum"
-    rarity: COMMON
+    rarity: RARE
     components:
       - id: SKULL_HEAD
         texture: c68d716a20f1718c4478a9e9d423a4860143c2773be59c9c9d6984e8431155
@@ -27,11 +27,12 @@ items:
   - id: COMBAT_EXP_BOOST
     material: iron_sword
     name: "Combat Exp Boost"
-    rarity: COMMON
+    rarity: UNCOMMON
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        pet_growth: 30
+        pet_growth_skill: COMBAT
   - id: FARMING_EXP_BOOST_COMMON
     material: iron_hoe
     name: "Farming Exp Boost Common"
@@ -39,19 +40,21 @@ items:
     components:
       - id: ENCHANTED
       - id: PET_ITEM
+        pet_growth: 15
+        pet_growth_skill: FARMING
       - id: CUSTOM_DISPLAY_NAME
         display_name: Farming Exp Boost
-      - id: NOT_FINISHED_YET
   - id: FARMING_EXP_BOOST_RARE
     material: iron_hoe
     name: "Farming Exp Boost Rare"
-    rarity: COMMON
+    rarity: RARE
     components:
       - id: ENCHANTED
       - id: PET_ITEM
+        pet_growth: 45
+        pet_growth_skill: FARMING
       - id: CUSTOM_DISPLAY_NAME
         display_name: Farming Exp Boost
-      - id: NOT_FINISHED_YET
   - id: FISHING_EXP_BOOST
     material: cod
     name: "Fishing Exp Boost"
@@ -59,7 +62,8 @@ items:
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        pet_growth: 15
+        pet_growth_skill: FISHING
   - id: FORAGING_EXP_BOOST
     material: iron_axe
     name: "Foraging Exp Boost"
@@ -67,15 +71,16 @@ items:
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        pet_growth: 15
+        pet_growth_skill: FORAGING
   - id: HARDENED_SCALES
     material: prismarine_crystals
     name: "Hardened Scales"
-    rarity: COMMON
+    rarity: UNCOMMON
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        statistics: {defense: 25}
   - id: IRON_CLAWS
     material: iron_ingot
     name: "Iron Claws"
@@ -83,7 +88,7 @@ items:
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        percent_statistics: {critical_damage: 40, critical_chance: 40}
   - id: MINING_EXP_BOOST_COMMON
     material: iron_pickaxe
     name: "Mining Exp Boost Common"
@@ -91,24 +96,26 @@ items:
     components:
       - id: ENCHANTED
       - id: PET_ITEM
+        pet_growth: 15
+        pet_growth_skill: MINING
       - id: CUSTOM_DISPLAY_NAME
         display_name: Mining Exp Boost
-      - id: NOT_FINISHED_YET
   - id: MINING_EXP_BOOST_RARE
     material: iron_pickaxe
     name: "Mining Exp Boost Rare"
-    rarity: COMMON
+    rarity: RARE
     components:
       - id: ENCHANTED
       - id: PET_ITEM
+        pet_growth: 45
+        pet_growth_skill: MINING
       - id: CUSTOM_DISPLAY_NAME
         display_name: Mining Exp Boost
-      - id: NOT_FINISHED_YET
   - id: SHARPENED_CLAWS
     material: prismarine_shard
     name: "Sharpened Claws"
-    rarity: COMMON
+    rarity: UNCOMMON
     components:
       - id: ENCHANTED
       - id: PET_ITEM
-      - id: NOT_FINISHED_YET
+        statistics: {critical_damage: 15}

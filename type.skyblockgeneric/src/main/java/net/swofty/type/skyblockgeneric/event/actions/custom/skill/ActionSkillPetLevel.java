@@ -1,5 +1,10 @@
 package net.swofty.type.skyblockgeneric.event.actions.custom.skill;
 
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.PetExperience;
+import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
+import net.swofty.type.skyblockgeneric.entity.PetEntityImpl;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePetData;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.event.EventNodes;
@@ -24,19 +29,33 @@ public class ActionSkillPetLevel implements HypixelEventClass {
 
         if (enabledPet == null) return;
         PetComponent pet = enabledPet.getComponent(PetComponent.class);
-        if (pet.getSkillCategory() != event.getSkillCategory()) return;
+        SkillCategories skill = event.getSkillCategory();
+        double baseExperience = PetExperience.base(pet.getSkillCategory(), skill, xp);
+        if (baseExperience <= 0) return;
+
+        player.getSkills().increase(player, SkillCategories.TAMING, baseExperience);
 
         ItemAttributePetData.PetData petData = enabledPet.getAttributeHandler().getPetData();
-        boolean hasLeveled = petData.addExperience(xp, enabledPet.getAttributeHandler().getRarity());
+        if (petData.isMaxLevel(enabledPet.getAttributeHandler().getRarity())) return;
+
+        PetItemComponent heldItem = PetItemComponent.getHeldBy(enabledPet);
+        double petExperience = PetExperience.withGrowth(baseExperience,
+                player.getSkills().getCurrentLevel(SkillCategories.TAMING),
+                heldItem == null ? 0 : heldItem.getPetGrowth(skill));
+        petExperience = player.getPetData()
+                .dispatch(new PetEvent.PetExperience(player, null, petExperience)).amount();
+        boolean hasLeveled = petData.addExperience(petExperience, enabledPet.getAttributeHandler().getRarity());
 
         if (hasLeveled) {
             player.sendMessage(
-                    "<a>Your {}levelled up to level <9>{}<a>!",
-                    Text.of("<color:{}>{} Pet ",
+                    "<a>Your {} <a>leveled up to level <9>{}<a>!",
+                    Text.of("<color:{}>{}",
                             enabledPet.getAttributeHandler().getRarity().getColor(),
                             pet.getPetName()),
                     petData.getAsLevel(enabledPet.getAttributeHandler().getRarity())
             );
+            PetEntityImpl entity = player.getPetData().getEnabledPetEntityImpl();
+            if (entity != null) entity.refreshName();
         }
     }
 }

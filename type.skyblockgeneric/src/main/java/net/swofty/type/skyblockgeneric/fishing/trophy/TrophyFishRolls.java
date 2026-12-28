@@ -9,10 +9,13 @@ import net.swofty.commons.loot.LootTable;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 @UtilityClass
 public class TrophyFishRolls {
@@ -24,7 +27,7 @@ public class TrophyFishRolls {
     }
 
     public static Optional<TrophyCatch> roll(List<TrophyFishDefinition> fish, TrophyConditions conditions,
-                                             DatapointTrophyFish.TrophyFishData data, double trophyChance, int charmLevel) {
+                                             DatapointTrophyFish.TrophyFishData data, double trophyChance, Supplier<TrophyTier> tier) {
         double multiplier = 1 + Math.min(MAX_TROPHY_CHANCE, trophyChance) / 100;
         List<TrophyFishDefinition> catchable = fish.stream()
                 .filter(conditions::allow)
@@ -35,7 +38,7 @@ public class TrophyFishRolls {
                         Math.clamp(conditions.baseChance(entry) * multiplier / 100, 0, 1)))
                 .toList();
         return firstSuccess("trophy_fish", entries).map(caught ->
-                pity(catchable, data).orElseGet(() -> new TrophyCatch(caught, rollTier(charmLevel))));
+                pity(catchable, data).orElseGet(() -> new TrophyCatch(caught, tier.get())));
     }
 
     public static Optional<TrophyCatch> pity(List<TrophyFishDefinition> catchable, DatapointTrophyFish.TrophyFishData data) {
@@ -62,9 +65,11 @@ public class TrophyFishRolls {
         };
     }
 
-    public static TrophyTier rollTier(int charmLevel) {
+    public static TrophyTier rollTier(SkyBlockPlayer player, int charmLevel) {
         List<LootEntry<Void, TrophyTier>> entries = List.of(TrophyTier.values()).reversed().stream()
-                .map(tier -> new LootEntry<Void, TrophyTier>(key("tier/" + tier.name()), tier, tierChance(tier, charmLevel)))
+                .map(tier -> new LootEntry<Void, TrophyTier>(key("tier/" + tier.name()), tier,
+                        player.getPetData().dispatch(new PetEvent.TrophyTierChance(
+                                player, null, tier, tierChance(tier, charmLevel))).chance()))
                 .toList();
         return firstSuccess("trophy_tier", entries).orElse(TrophyTier.BRONZE);
     }

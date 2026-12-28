@@ -12,8 +12,8 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 
 public class IceBoltAbility extends RegisteredAbility {
     private static final double SCALING = 0.3;
-    private static final double SLOW = 0.5;
-    private static final int SLOW_TICKS = 100;
+    private static final double SLOW_PERCENT = 50;
+    private static final long SLOW_MILLIS = 5_000;
     private static final double EXPLOSION_RADIUS = 3;
     private static final double BLOCKS_PER_TICK = 1.2;
 
@@ -29,7 +29,7 @@ public class IceBoltAbility extends RegisteredAbility {
                             .trail(Particle.SNOWFLAKE)
                             .onMobHit(mob -> {
                                 AbilityDamage.hit(player, mob, initialDamage);
-                                mob.slow(SLOW, SLOW_TICKS);
+                                mob.slow(SLOW_PERCENT, SLOW_MILLIS);
                                 return true;
                             })
                             .onBlockHit(position -> {

@@ -99,10 +99,11 @@ class AbilityProjectileTest {
         assertEquals(1, mob.getDamageTakenMultiplier());
 
         double speed = mob.getAttributeValue(Attribute.MOVEMENT_SPEED);
-        mob.slow(0.5, 5);
-        mob.slow(0.5, 5);
+        mob.slow(50, 60);
+        mob.slow(50, 60);
         assertEquals(speed / 2, mob.getAttributeValue(Attribute.MOVEMENT_SPEED), 1e-6);
-        for (int tick = 0; tick < 7; tick++) mob.tick(tick);
+        Thread.sleep(80);
+        mob.tick(0);
         assertEquals(speed, mob.getAttributeValue(Attribute.MOVEMENT_SPEED), 1e-6);
     }
 

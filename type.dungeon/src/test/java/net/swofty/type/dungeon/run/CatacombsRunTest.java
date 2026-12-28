@@ -1,5 +1,6 @@
 package net.swofty.type.dungeon.run;
 
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
@@ -299,7 +300,8 @@ class CatacombsRunTest {
                 }
 
                 @Override
-                public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom) {
+                public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom,
+                                     SkyBlockMob source) {
                 }
             };
         }

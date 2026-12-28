@@ -63,7 +63,8 @@ public class LavaCatchResolver {
         var charm = context.rod().getAttributeHandler().getEnchantment(EnchantmentType.CHARM);
 
         return TrophyFishRolls.roll(FishingRegistry.getTrophyFish(), conditions(context),
-                        context.player().getTrophyFishData(), trophyChance, charm == null ? 0 : charm.level())
+                        context.player().getTrophyFishData(), trophyChance,
+                        () -> TrophyFishRolls.rollTier(context.player(), charm == null ? 0 : charm.level()))
                 .map(caught -> new CatchPayload.TrophyFish(caught.fish(), caught.tier()));
     }
 

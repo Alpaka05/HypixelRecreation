@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item;
 
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import io.sentry.Sentry;
 import net.minestom.server.color.Color;
 import net.minestom.server.item.ItemAnimation;
@@ -549,7 +550,14 @@ public class ItemConfigParser {
 					String handlerId = safeConfig.getString("handler_id", "");
 					yield new LoreUpdateComponent(handlerId, isAbsolute);
 				}
-				case "PET_ITEM" -> new PetItemComponent();
+				case "PET_ITEM" -> new PetItemComponent(
+						parsePetItemStatistics(safeConfig, "statistics"),
+						parsePetItemStatistics(safeConfig, "percent_statistics"),
+						safeConfig.getDouble("all_statistics_percent", 0D),
+						safeConfig.getDouble("pet_growth", 0D),
+						safeConfig.containsKey("pet_growth_skill")
+								? SkillCategories.valueOf(safeConfig.getString("pet_growth_skill")) : null
+				);
 				case "PICKAXE" -> new PickaxeComponent();
 				case "PLACEABLE" -> {
 					String blockType = safeConfig.getString("block_type");
@@ -766,7 +774,8 @@ public class ItemConfigParser {
 							skillCategory,
 							skullTexture,
 							handlerId,
-							passive
+							passive,
+							safeConfig.getInt("max_level", 100)
 					);
 				}
                 case "PET_SKIN" -> {
@@ -852,6 +861,16 @@ public class ItemConfigParser {
 			requirements.add(new UpgradesComponent.UpgradeRequirement(type, data));
 		}
 		return requirements;
+	}
+
+	private static Map<ItemStatistic, Double> parsePetItemStatistics(SafeConfig config, String key) {
+		Map<ItemStatistic, Double> statistics = new EnumMap<>(ItemStatistic.class);
+		if (!config.containsKey(key)) return statistics;
+		SafeConfig values = config.getNested(key);
+		for (String statistic : values.getKeys()) {
+			statistics.put(ItemStatistic.valueOf(statistic.toUpperCase()), values.getDouble(statistic));
+		}
+		return statistics;
 	}
 
 	private static ItemStatistics parsePerLevelStatistics(SafeConfig config) {

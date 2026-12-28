@@ -262,7 +262,7 @@ public class IslandMinionData {
             return percentageSpeedIncrease;
         }
 
-        public long getMillisBetweenActions(int speedPercentage) {
+        public long getMillisBetweenActions(double speedPercentage) {
             return (long) (getMinionTier().timeBetweenActions() * 1000D
                     / MinionGenerationCommand.divisionFactor / (1 + speedPercentage / 100D));
         }

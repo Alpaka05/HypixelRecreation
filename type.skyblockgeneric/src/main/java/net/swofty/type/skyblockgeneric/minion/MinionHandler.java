@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
 import lombok.Setter;
 import net.minestom.server.coordinate.Pos;
@@ -67,7 +69,13 @@ public record MinionHandler(Scheduler scheduler) {
         MinionAction action = minion.getAction();
         long lastAction = islandMinion.getLastAction();
         MinionExtensionData extensionData = islandMinion.getExtensionData();
-        long timeBetweenActions = islandMinion.getMillisBetweenActions(islandMinion.getSpeedPercentage());
+        double petSpeedPercentage = instance.getPlayers().stream()
+                .filter(SkyBlockPlayer.class::isInstance)
+                .map(SkyBlockPlayer.class::cast)
+                .mapToDouble(player -> player.getPetData().dispatch(new PetEvent.MinionSpeed(
+                        player, null, islandMinion.getMinion().getItemType(), 0)).percentage())
+                .max().orElse(0);
+        long timeBetweenActions = islandMinion.getMillisBetweenActions(islandMinion.getSpeedPercentage() + petSpeedPercentage);
 
         if (!instance.isChunkLoaded(minionEntity.getPosition().chunkX(), minionEntity.getPosition().chunkZ())) return;
 

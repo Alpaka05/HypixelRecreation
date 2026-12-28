@@ -69,7 +69,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));
         PlayerDamagedByMobValueUpdateEvent valueEvent = new PlayerDamagedByMobValueUpdateEvent(
-                player, (float) (damageDealt.getKey() * resistanceMultiplier), mob);
+                player, (float) (damageDealt.getKey() * resistanceMultiplier * mob.getDamageMultiplier()), mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
 
         SkyBlockItem pet = player.getPetData().getEnabledPet();

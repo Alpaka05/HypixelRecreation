@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.custom.skill;
 
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -17,7 +18,7 @@ public class ActionSkillDisplay implements HypixelEventClass {
         double newValue = event.getNewValueRaw();
         double difference = newValue - oldValue;
 
-        if (difference <= 0) return;
+        if (difference <= 0 || event.getSkillCategory() == SkillCategories.TAMING) return;
 
         int currentLevel = event.getPlayer().getSkills().getCurrentLevel(event.getSkillCategory());
         if (currentLevel >= event.getSkillCategory().asCategory().getHighestLevel()) return;

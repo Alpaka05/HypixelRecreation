@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.gui.inventories;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.event.inventory.InventoryClickEvent;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
@@ -183,7 +184,7 @@ public class GUIBrewingStand extends HypixelInventoryGUI implements RefreshingGU
 
         // Try to start brewing if not already brewing
         if (!brewingData.isBrewing()) {
-            tryStartBrewing();
+            tryStartBrewing((SkyBlockPlayer) player);
             brewingData = getBrewingData();
         }
 
@@ -227,7 +228,7 @@ public class GUIBrewingStand extends HypixelInventoryGUI implements RefreshingGU
         return true;
     }
 
-    private void tryStartBrewing() {
+    private void tryStartBrewing(SkyBlockPlayer player) {
         // Check ingredient from instance variable
         if (ingredientItem == null || ingredientItem.isNA() || ingredientItem.isAir()) return;
         if (ingredientItem.getConfig() == null) return;
@@ -249,7 +250,8 @@ public class GUIBrewingStand extends HypixelInventoryGUI implements RefreshingGU
         System.arraycopy(potionItems, 0, potions, 0, potionItems.length);
 
         data.setBrewingStartTime(System.currentTimeMillis());
-        data.setBrewingDurationSeconds(brewComp.getBrewingTimeSeconds());
+        data.setBrewingDurationSeconds((int) Math.round(player.getPetData().dispatch(
+                new PetEvent.BrewingTime(player, null, brewComp.getBrewingTimeSeconds())).seconds()));
 
         saveBrewingData(data);
     }

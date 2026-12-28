@@ -4,14 +4,15 @@ import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.GOBLIN, minimumRarity = Rarity.LEGENDARY, order = 2,
-        implemented = false, notImplementedReason = "awaits a goblin egg drop system")
+@PetAbilityRegistration(pet = PetHandler.GOBLIN, minimumRarity = Rarity.LEGENDARY, order = 2)
 public final class FreeRangeEggsAbility implements PetAbility {
     private static final RarityValue<Double> CHANCE_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0);
@@ -29,5 +30,10 @@ public final class FreeRangeEggsAbility implements PetAbility {
                 "<7>Increases the chance of finding",
                 "<7>rare goblin eggs by <a>" + chance + "%<7>."
         );
+    }
+
+    @PetEventHandler
+    public void onLootChance(PetEvent.LootChance event) {
+        if (event.item().name().endsWith("_GOBLIN_EGG")) event.chance(event.chance() * (1 + CHANCE_PER_LEVEL.getForRarity(event.rarity()) * event.level() / 100));
     }
 }

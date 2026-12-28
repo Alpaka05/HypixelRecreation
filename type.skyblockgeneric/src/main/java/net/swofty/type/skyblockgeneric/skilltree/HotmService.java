@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.skilltree;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
@@ -157,6 +158,10 @@ public final class HotmService {
         SkillTreeState tree = activeTree(player);
         boolean skyMall = mined && HotmPerks.hasSkyMallBuff(player, SkyMallBuff.POWDER);
         double total = amount * HotmPerks.powderMultiplier(tree, skyMall) * eventPowderMultiplier;
+        if (powder == TreePowder.MITHRIL) {
+            total = player.getPetData().dispatch(new PetEvent.ResourceGain(
+                    player, null, PetEvent.Resource.MITHRIL_POWDER, total)).amount();
+        }
         long gained = (long) total;
         if (ThreadLocalRandom.current().nextDouble() < total - gained) gained++;
 

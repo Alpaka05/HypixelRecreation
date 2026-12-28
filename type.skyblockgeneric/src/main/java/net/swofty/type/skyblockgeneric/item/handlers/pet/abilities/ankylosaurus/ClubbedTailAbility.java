@@ -1,9 +1,5 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.ankylosaurus;
 
-import net.minestom.server.entity.Entity;
-import net.minestom.server.entity.EntityType;
-import net.minestom.server.entity.damage.Damage;
-import net.minestom.server.entity.damage.DamageType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
@@ -11,14 +7,14 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.ANKYLOSAURUS, minimumRarity = Rarity.LEGENDARY, order = 2,
-        implemented = false, notImplementedReason = "awaits mob-damage-debuff system for the -10% part")
+@PetAbilityRegistration(pet = PetHandler.ANKYLOSAURUS, minimumRarity = Rarity.LEGENDARY, order = 2)
 public final class ClubbedTailAbility implements PetAbility {
     private static final int HITS_REQUIRED = 5;
     private static final double AOE_RADIUS = 5;
@@ -45,6 +41,14 @@ public final class ClubbedTailAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onDamageDealt(PetEvent.DamageDealt event) {
+    public void onMeleeDamageDealt(PetEvent.MeleeDamageDealt event) {
+        if (++hits < HITS_REQUIRED) return;
+        hits = 0;
+        float damage = (float) (event.damage() * DAMAGE_PERCENT_PER_LEVEL.getForRarity(event.rarity()) * event.level() / 100);
+        for (SkyBlockMob mob : event.mobsAround(event.mob().getPosition(), AOE_RADIUS)) {
+            if (mob == event.mob()) continue;
+            AttackService.applyHit(event.player(), mob, damage, false);
+            mob.reduceDamage(10, 10_000);
+        }
     }
 }

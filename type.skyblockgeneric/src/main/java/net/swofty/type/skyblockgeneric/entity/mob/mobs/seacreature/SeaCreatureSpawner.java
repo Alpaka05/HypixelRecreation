@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
@@ -95,6 +96,7 @@ public final class SeaCreatureSpawner {
             } else {
                 caught = add(profile, angler.getUuid(), true, instance, position);
             }
+            angler.getPetData().dispatch(new PetEvent.SeaCreatureSpawned(angler, null, caught));
         }
         announceCatch(angler, profile, instance, count);
         return caught;

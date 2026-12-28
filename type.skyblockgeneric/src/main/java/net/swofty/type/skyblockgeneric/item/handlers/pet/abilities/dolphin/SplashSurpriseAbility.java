@@ -10,9 +10,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import java.util.Arrays;
 import java.util.List;
 
-@PetAbilityRegistration(pet = PetHandler.DOLPHIN, minimumRarity = Rarity.LEGENDARY,
-        implemented = false,
-        notImplementedReason = "awaits a dispatch(PetEvent.FishCaught) hook; CatchPayload.SeaCreature does not carry the spawned entity to stun")
+@PetAbilityRegistration(pet = PetHandler.DOLPHIN, minimumRarity = Rarity.LEGENDARY)
 public final class SplashSurpriseAbility implements PetAbility {
     @Override
     public String getName() {
@@ -28,7 +26,7 @@ public final class SplashSurpriseAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onFishCaught(PetEvent.FishCaught event) {
-
+    public void onSeaCreatureSpawned(PetEvent.SeaCreatureSpawned event) {
+        event.mob().stun(5000);
     }
 }

@@ -16,8 +16,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.HERMIT_CRAB, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "Treasure is not defined; awaits dispatch(PetEvent.FishCaught) in FishingLootResolver")
+@PetAbilityRegistration(pet = PetHandler.HERMIT_CRAB, minimumRarity = Rarity.COMMON)
 public final class ComfortZoneAbility implements PetAbility {
     private static final long DURATION_MILLIS = 30_000L;
     private static final RarityValue<Double> FISHING_SPEED_PER_LEVEL =

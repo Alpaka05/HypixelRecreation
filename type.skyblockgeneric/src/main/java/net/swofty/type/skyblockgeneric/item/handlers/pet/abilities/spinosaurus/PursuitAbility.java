@@ -11,8 +11,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SPINOSAURUS, minimumRarity = Rarity.LEGENDARY, order = 1,
-        implemented = false, notImplementedReason = "awaits a trophy-fish tier system + trophy-catch hook")
+@PetAbilityRegistration(pet = PetHandler.SPINOSAURUS, minimumRarity = Rarity.LEGENDARY, order = 1)
 public final class PursuitAbility implements PetAbility {
     private static final double PER_LEVEL = 0.1;
 
@@ -33,6 +32,7 @@ public final class PursuitAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onFishCaught(PetEvent.FishCaught event) {
+    public void onTrophyTierChance(PetEvent.TrophyTierChance event) {
+        event.chance(event.chance() * (1 + PER_LEVEL * event.level() / 100));
     }
 }

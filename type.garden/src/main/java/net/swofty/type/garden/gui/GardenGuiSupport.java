@@ -1,5 +1,6 @@
 package net.swofty.type.garden.gui;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.minestom.server.component.DataComponents;
@@ -213,7 +214,8 @@ public final class GardenGuiSupport {
         GardenData.GardenCoreData core = core(player);
         boolean firstUniqueVisit = core.getServedUniqueVisitors().add(visitorId);
         core.setExperience(core.getExperience() + visitor.getGardenXp());
-        core.setCopper(core.getCopper() + visitor.getCopper());
+        core.setCopper(core.getCopper() + Math.round(player.getPetData().dispatch(new PetEvent.ResourceGain(
+            player, null, PetEvent.Resource.COPPER, visitor.getCopper())).amount()));
 
         player.getSkills().increase(player, SkillCategories.FARMING, (double) visitor.getFarmingXp());
         DatapointInteger bits = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BITS, DatapointInteger.class);

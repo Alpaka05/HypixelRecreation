@@ -107,7 +107,7 @@ class TrophyFishingTest {
         int rolls = 20_000;
         int caught = 0;
         for (int i = 0; i < rolls; i++) {
-            if (TrophyFishRolls.roll(blobfish, NOWHERE, data, 10_000, 0).isPresent()) caught++;
+            if (TrophyFishRolls.roll(blobfish, NOWHERE, data, 10_000, () -> TrophyTier.BRONZE).isPresent()) caught++;
         }
         assertEquals(0.625, caught / (double) rolls, 0.02);
     }

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.squid;
 
+import net.minestom.server.entity.EntityType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
@@ -12,8 +13,7 @@ import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SQUID, minimumRarity = Rarity.COMMON,
-        implemented = false, notImplementedReason = "awaits a LootRoll drop-doubling hook on squid kills")
+@PetAbilityRegistration(pet = PetHandler.SQUID, minimumRarity = Rarity.COMMON)
 public final class MoreInkAbility implements PetAbility {
     private static final RarityValue<Double> CHANCE_PER_LEVEL =
             new RarityValue<>(0.5, 0.75, 0.75, 1.0, 1.0, 0.0, 0.0);
@@ -34,6 +34,8 @@ public final class MoreInkAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onKill(PetEvent.KilledMob event) {
+    public void onMobDrop(PetEvent.MobDrop event) {
+        if (!(event.mob().getEntityType() == EntityType.SQUID || event.mob().getEntityType() == EntityType.GLOW_SQUID)) return;
+        if (Math.random() * 100 < CHANCE_PER_LEVEL.getForRarity(event.rarity()) * event.level()) event.amount(event.amount() * 2);
     }
 }
