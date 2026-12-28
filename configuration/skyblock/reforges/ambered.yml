@@ -1,0 +1,18 @@
+name: "Ambered"
+prefix: "Ambered"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Find <6>Goblins <7>from mining <a>40% <7>more"
+  - "<7>often."
+
+statistics:
+  MINING_SPEED:
+    common: 25
+    uncommon: 35
+    rare: 50
+    epic: 75
+    legendary: 100
+    mythic: 150
+    divine: 200

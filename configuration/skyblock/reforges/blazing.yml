@@ -1,0 +1,26 @@
+name: "Blazing"
+prefix: "Blazing"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+bonus:
+  - "<7>For every <c>1♨ Heat<7>, you are <a>0.05%"
+  - "<7>more likely to find <6>Worms<7>."
+
+statistics:
+  MINING_FORTUNE:
+    common: 3
+    uncommon: 4
+    rare: 5
+    epic: 6
+    legendary: 7
+    mythic: 8
+    divine: 9
+  HEAT_RESISTANCE:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 2
+    legendary: 3
+    mythic: 3
+    divine: 4

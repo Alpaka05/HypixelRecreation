@@ -8,6 +8,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -37,7 +38,8 @@ public class PlayerKilledSkyBlockMobEvent implements PlayerInstanceEvent {
                 .forEach(enchantment -> {
                     if (enchantment.type().getEnch() instanceof KillEventEnchant killEventEnchant
                             && enchantment.isUsableBy(player)) {
-                        killEventEnchant.onMobKilled(player, killedMob, enchantment.level());
+                        killEventEnchant.onMobKilled(player, killedMob,
+                                enchantment.level() + ReforgeBonuses.bonusLevels(player, enchantment.type()));
                     }
                 });
 

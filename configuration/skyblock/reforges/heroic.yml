@@ -12,15 +12,7 @@ statistics:
     epic: 32
     legendary: 40
     mythic: 50
-
-  INTELLIGENCE:
-    common: 40
-    uncommon: 50
-    rare: 65
-    epic: 80
-    legendary: 100
-    mythic: 125
-
+    divine: 60
   BONUS_ATTACK_SPEED:
     common: 1
     uncommon: 2
@@ -28,3 +20,12 @@ statistics:
     epic: 3
     legendary: 5
     mythic: 7
+    divine: 9
+  INTELLIGENCE:
+    common: 40
+    uncommon: 50
+    rare: 65
+    epic: 80
+    legendary: 100
+    mythic: 125
+    divine: 150

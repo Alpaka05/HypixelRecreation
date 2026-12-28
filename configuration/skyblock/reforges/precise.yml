@@ -1,0 +1,34 @@
+name: "Precise"
+prefix: "Precise"
+blacksmith: false
+applicableTypes:
+  - "BOWS"
+bonus:
+  - "<7>Deal <c>+10% Damage <7>when hitting a"
+  - "<7>mob's head."
+
+statistics:
+  STRENGTH:
+    common: 3
+    uncommon: 7
+    rare: 12
+    epic: 18
+    legendary: 25
+    mythic: 34
+    divine: 45
+  CRITICAL_CHANCE:
+    common: 8
+    uncommon: 9
+    rare: 10
+    epic: 11
+    legendary: 13
+    mythic: 15
+    divine: 18
+  CRITICAL_DAMAGE:
+    common: 5
+    uncommon: 10
+    rare: 18
+    epic: 32
+    legendary: 50
+    mythic: 70
+    divine: 90

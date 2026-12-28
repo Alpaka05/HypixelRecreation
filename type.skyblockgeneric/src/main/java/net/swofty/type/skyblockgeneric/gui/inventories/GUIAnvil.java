@@ -7,6 +7,7 @@ import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -16,6 +17,7 @@ import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AnvilCombinableComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.anvilcombine.AnvilCombineRegistry;
+import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -351,6 +353,12 @@ public class GUIAnvil extends HypixelInventoryGUI {
             lore.add(Text.empty());
             lore.add(Text.key("gui_anvil.cost_label"));
             lore.add(Text.key("gui_anvil.cost_exp_levels", levelCost));
+        }
+        if (sacrificeItem.hasComponent(ReforgeStoneComponent.class)) {
+            lore.add(Text.empty());
+            lore.add(Text.key("gui_anvil.cost_label"));
+            lore.add(Text.key("gui_anvil.cost_coins", StringUtility.commaify(
+                    sacrificeItem.getComponent(ReforgeStoneComponent.class).getCost())));
         }
 
         lore.add(Text.empty());

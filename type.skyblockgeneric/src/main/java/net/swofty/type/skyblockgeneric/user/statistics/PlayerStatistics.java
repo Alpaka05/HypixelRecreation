@@ -21,6 +21,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeHotPotatoBookData;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeRuneInfusedWith;
+import net.swofty.commons.skyblock.item.reforge.Reforge;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
@@ -57,6 +58,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CrimsonWeapons;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
@@ -629,9 +631,10 @@ public class PlayerStatistics {
     }
 
     private ItemStatistics getReforgeStatistics(SkyBlockItem item, ItemStatistics statistics) {
-        if (item.getAttributeHandler().getReforge() != null) {
-            statistics = item.getAttributeHandler().getReforge().getAfterCalculation(statistics,
-                    item.getAttributeHandler().getEffectiveRarity().ordinal() + 1);
+        Reforge reforge = item.getAttributeHandler().getReforge();
+        if (reforge != null) {
+            statistics = ItemStatistics.add(statistics, ReforgeBonuses.getReforgeStatistics(item, reforge));
+            statistics = ItemStatistics.add(statistics, ReforgeBonuses.getStatistics(player, item, reforge));
         }
         return statistics;
     }

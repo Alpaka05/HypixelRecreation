@@ -1,0 +1,34 @@
+name: "Treacherous"
+prefix: "Treacherous"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+bonus:
+  - "<7>Earn <b>+20% Ice Essence <7>from"
+  - "<6><l>TREASURE <7>catches."
+
+statistics:
+  STRENGTH:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 20
+    legendary: 25
+    mythic: 30
+    divine: 35
+  SEA_CREATURE_CHANCE:
+    common: 0.5
+    uncommon: 1
+    rare: 1.5
+    epic: 2
+    legendary: 2.5
+    mythic: 3.5
+    divine: 5.5
+  TREASURE_CHANCE:
+    common: 0.1
+    uncommon: 0.2
+    rare: 0.3
+    epic: 0.4
+    legendary: 0.6
+    mythic: 0.8
+    divine: 1

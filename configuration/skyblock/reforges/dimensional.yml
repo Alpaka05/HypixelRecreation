@@ -1,0 +1,26 @@
+name: "Dimensional"
+prefix: "Dimensional"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<a>Titanium <7>drops <2>+10 ᠅ Mithril Powder"
+  - "<7>when mined."
+
+statistics:
+  MINING_SPEED:
+    common: 10
+    uncommon: 15
+    rare: 20
+    epic: 30
+    legendary: 40
+    mythic: 50
+    divine: 60
+  MINING_WISDOM:
+    common: 1
+    uncommon: 1
+    rare: 1
+    epic: 2
+    legendary: 2
+    mythic: 3
+    divine: 4

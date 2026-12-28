@@ -1,0 +1,27 @@
+name: "Lustrous"
+prefix: "Lustrous"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Grants <e>+25 Mining Spread <7>while"
+  - "<b>Mayor Cole's <6>Mining Fiesta <7>perk is"
+  - "<7>active."
+
+statistics:
+  MINING_SPEED:
+    common: 10
+    uncommon: 20
+    rare: 30
+    epic: 40
+    legendary: 50
+    mythic: 60
+    divine: 75
+  MINING_FORTUNE:
+    common: 10
+    uncommon: 20
+    rare: 30
+    epic: 40
+    legendary: 50
+    mythic: 60
+    divine: 75

@@ -1,0 +1,34 @@
+name: "Loving"
+prefix: "Loving"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+applicableSlot: "CHESTPLATE"
+bonus:
+  - "<7>Grants <c>+5% Ability Damage<7>."
+
+statistics:
+  HEALTH:
+    common: 4
+    uncommon: 5
+    rare: 6
+    epic: 8
+    legendary: 10
+    mythic: 14
+    divine: 20
+  DEFENSE:
+    common: 4
+    uncommon: 5
+    rare: 6
+    epic: 7
+    legendary: 10
+    mythic: 14
+    divine: 20
+  INTELLIGENCE:
+    common: 20
+    uncommon: 40
+    rare: 60
+    epic: 80
+    legendary: 100
+    mythic: 120
+    divine: 140

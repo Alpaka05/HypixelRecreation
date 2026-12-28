@@ -12,7 +12,7 @@ statistics:
     epic: 10
     legendary: 15
     mythic: 20
-
+    divine: 25
   BONUS_ATTACK_SPEED:
     common: 8
     uncommon: 10
@@ -20,3 +20,4 @@ statistics:
     epic: 20
     legendary: 25
     mythic: 30
+    divine: 35

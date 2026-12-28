@@ -24,6 +24,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -153,7 +154,8 @@ public final class FishingService {
         BayouChapterService.onCatch(player, payload);
 
         if (!(payload instanceof CatchPayload.SeaCreature) && payload.skillXp() > 0) {
-            player.getSkills().increase(player, SkillCategories.FISHING, payload.skillXp());
+            player.getSkills().increase(player, SkillCategories.FISHING, payload.skillXp(),
+                ReforgeBonuses.has(rod, "Knowledgeable") ? 10 : 0, null);
         }
     }
 

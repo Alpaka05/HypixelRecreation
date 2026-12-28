@@ -1,0 +1,35 @@
+name: "Blood-Soaked"
+prefix: "Blood-Soaked"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+applicableSlot: "CLOAK"
+bonus:
+  - "<7>Adds <d>+1 Level <7>to your <9>Life Steal<7>,"
+  - "<9>Drain<7>, and <9>Vampirism <7>enchantments."
+
+statistics:
+  HEALTH:
+    common: 6
+    uncommon: 8
+    rare: 8
+    epic: 9
+    legendary: 10
+    mythic: 12
+    divine: 14
+  DEFENSE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7
+  VITALITY:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 2
+    legendary: 3
+    mythic: 3
+    divine: 4

@@ -1,0 +1,26 @@
+name: "Empowered"
+prefix: "Empowered"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<7>Grants <a>+10 Mending <7>while in"
+  - "<7><c>Dungeons<7>."
+
+statistics:
+  HEALTH:
+    common: 10
+    uncommon: 15
+    rare: 20
+    epic: 25
+    legendary: 35
+    mythic: 50
+    divine: 70
+  DEFENSE:
+    common: 10
+    uncommon: 15
+    rare: 20
+    epic: 25
+    legendary: 35
+    mythic: 50
+    divine: 70

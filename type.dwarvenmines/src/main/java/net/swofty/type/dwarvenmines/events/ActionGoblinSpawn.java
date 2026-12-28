@@ -12,6 +12,8 @@ import net.swofty.type.skyblockgeneric.entity.mob.impl.OwnedGoblin;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.DiamondGoblin;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.GoldenGoblin;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
@@ -36,6 +38,7 @@ public class ActionGoblinSpawn implements HypixelEventClass {
         double chance = GOBLIN_CHANCE * HotmPerks.rareOccurrenceMultiplier(HotmService.activeTree(player),
                 HotmAbilityService.isActive(player, HotmAbilityService.TUNNEL_VISION));
         if (HotmPerks.hasSkyMallBuff(player, SkyMallBuff.GOBLINS)) chance *= 10;
+        if (ReforgeBonuses.has(new SkyBlockItem(player.getItemInMainHand()), "Ambered")) chance *= 1.4;
         if (ThreadLocalRandom.current().nextDouble() >= chance) return;
 
         Pos position = freeSpot(player.getInstance(), player.getPosition());

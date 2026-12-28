@@ -4,14 +4,6 @@ applicableTypes:
   - "AXES"
 
 statistics:
-  SPEED:
-    common: 1
-    uncommon: 2
-    rare: 3
-    epic: 4
-    legendary: 5
-    mythic: 7
-
   STRENGTH:
     common: 2
     uncommon: 4
@@ -19,7 +11,7 @@ statistics:
     epic: 9
     legendary: 12
     mythic: 16
-
+    divine: 20
   CRITICAL_DAMAGE:
     common: 2
     uncommon: 4
@@ -27,3 +19,12 @@ statistics:
     epic: 9
     legendary: 12
     mythic: 16
+    divine: 20
+  SPEED:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 7
+    divine: 9

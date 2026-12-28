@@ -12,7 +12,7 @@ statistics:
     epic: 32
     legendary: 40
     mythic: 50
-
+    divine: 60
   CRITICAL_DAMAGE:
     common: 10
     uncommon: 15
@@ -20,7 +20,7 @@ statistics:
     epic: 27
     legendary: 35
     mythic: 45
-
+    divine: 55
   BONUS_ATTACK_SPEED:
     common: 1
     uncommon: 2
@@ -28,3 +28,4 @@ statistics:
     epic: 7
     legendary: 10
     mythic: 15
+    divine: 20

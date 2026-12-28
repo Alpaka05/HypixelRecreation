@@ -1,0 +1,18 @@
+name: "Lively"
+prefix: "Lively"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<6>Ores <7>you break regenerate <a>twice as"
+  - "<a>quickly<7>."
+
+statistics:
+  ORE_FORTUNE:
+    common: 5
+    uncommon: 10
+    rare: 20
+    epic: 30
+    legendary: 40
+    mythic: 50
+    divine: 65

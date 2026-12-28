@@ -1,0 +1,26 @@
+name: "Trashy"
+prefix: "Trashy"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+bonus:
+  - "<7>Grants <6>+1 Treasure Chance <7>while"
+  - "<7>in the <2>Backwater Bayou<7>."
+
+statistics:
+  FISHING_SPEED:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 6
+    mythic: 8
+    divine: 10
+  SEA_CREATURE_CHANCE:
+    common: 0.5
+    uncommon: 1
+    rare: 1.5
+    epic: 2
+    legendary: 3
+    mythic: 4
+    divine: 5

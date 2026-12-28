@@ -10,6 +10,8 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -74,6 +76,16 @@ public final class FirePillar {
         return true;
     }
 
+    public static void hit(SkyBlockPlayer player, Point block) {
+        FirePillar pillar = BY_BLOCK.get(key(player.getInstance(), block));
+        if (pillar == null) {
+            return;
+        }
+        for (int hits = ReforgeBonuses.firePillarHits(player); hits > 0; hits--) {
+            if (pillar.hit()) ReforgeBonuses.onFirePillarBroken(player);
+        }
+    }
+
     /** Moves the countdown on by a tick. */
     public synchronized State tick() {
         if (state != State.STANDING) {
@@ -101,9 +113,10 @@ public final class FirePillar {
         }
     }
 
-    private synchronized void hit() {
+    /** Returns true if this hit broke the pillar. */
+    private synchronized boolean hit() {
         if (state != State.STANDING) {
-            return;
+            return false;
         }
         hitsLeft--;
         sound("block.stone.hit", 1f, 1.2f);
@@ -113,6 +126,7 @@ public final class FirePillar {
         } else if (hitsLeft % 2 == 0) {
             takeBlock(hitsLeft / 2);
         }
+        return hitsLeft <= 0;
     }
 
     private void takeBlock(int height) {

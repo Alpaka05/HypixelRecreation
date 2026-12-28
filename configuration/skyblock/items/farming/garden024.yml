@@ -48,13 +48,28 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: BURROWING_SPORES
-    material: brown_mushroom
-    rarity: RARE
+    material: PAPER
+    name: "Burrowing Spores"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Rooted <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <6>Farming Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Burrowing Spores
-      - id: NOT_FINISHED_YET
-
+      - id: REFORGE_STONE
+        reforge: "Rooted"
+        cost: 250000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/burrowing_spores
+      - id: SELLABLE
+        value: 1
   - id: IRIDIUM
     material: prismarine_crystals
     rarity: EPIC
@@ -64,21 +79,60 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: BEADY_EYES
-    material: spider_eye
-    rarity: UNCOMMON
-    components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Beady Eyes
-      - id: NOT_FINISHED_YET
-
-  - id: CLIPPED_WINGS
-    material: feather
+    material: PAPER
+    name: "Beady Eyes"
     rarity: RARE
+    lore:
+      - "<7>Applies the <9>Beady <7>reforge when"
+      - "<7>combined with a <a>Vacuum<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Damage"
+      - " <b>Intelligence"
+      - ""
+      - "<9>Beady Bonus"
+      - "<7>Grants <6>+100 Farming Fortune"
+      - "<7>towards <2>Pests<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Clipped Wings
+      - id: REFORGE_STONE
+        reforge: "Beady"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/beady_eyes
+      - id: SELLABLE
+        value: 25000
       - id: NOT_FINISHED_YET
-
+  - id: CLIPPED_WINGS
+    material: PAPER
+    name: "Clipped Wings"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Buzzing <7>reforge when"
+      - "<7>combined with a <a>Vacuum<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - ""
+      - "<9>Buzzing Bonus"
+      - "<7>This item deals <c>x2 Damage <7>towards"
+      - "<2>Pests<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Buzzing"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/clipped_wings
+      - id: SELLABLE
+        value: 25000
+      - id: NOT_FINISHED_YET
   - id: BOOKWORMS_FAVORITE_BOOK
     material: book
     name: "Bookworm's Favorite Book"
@@ -105,13 +159,34 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: MANTID_CLAW
-    material: rabbit_foot
-    rarity: RARE
+    material: PAPER
+    name: "Mantid Claw"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Mantid <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <2>Bonus Pest Chance"
+      - " <6>Farming Fortune"
+      - ""
+      - "<9>Mantid Bonus"
+      - "<7>Grants <2>+0.25 Bonus Pest Chance"
+      - "<7>per <2>Pest <7>killed for <a>10 minutes<7>."
+      - "<7>Caps at <2>5 Bonus Pest Chance<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 22<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Mantid Claw
+      - id: REFORGE_STONE
+        reforge: "Mantid"
+        cost: 250000
+        mining_level: 22
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/mantid_claw
+      - id: SELLABLE
+        value: 75000
       - id: NOT_FINISHED_YET
-
   - id: FIRE_IN_A_BOTTLE
     material: experience_bottle
     rarity: RARE
@@ -129,13 +204,33 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: SQUEAKY_TOY
-    material: rabbit_foot
-    rarity: RARE
+    material: PAPER
+    name: "Squeaky Toy"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Squeaky <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<8><o>So lifelike!"
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <2>Bonus Pest Chance"
+      - " <6>Farming Fortune"
+      - ""
+      - "<9>Squeaky Bonus"
+      - "<2>Pests <7>spawn <a>2.5% <7>faster."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 21<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Squeaky Toy
-      - id: NOT_FINISHED_YET
-
+      - id: REFORGE_STONE
+        reforge: "Squeaky"
+        cost: 250000
+        mining_level: 21
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/squeaky_toy
+      - id: SELLABLE
+        value: 50000
   - id: SQUEAKY_MOUSEMAT
     material: gray_carpet
     rarity: EPIC

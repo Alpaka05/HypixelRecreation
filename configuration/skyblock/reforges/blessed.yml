@@ -1,0 +1,35 @@
+name: "Blessed"
+prefix: "Blessed"
+blacksmith: false
+applicableTypes:
+  - "HOES"
+bonus:
+  - "<7>You have a <a>0.25% <7>chance to find"
+  - "<7>enchanted forms of items when"
+  - "<7>harvesting <a>Crops<7>."
+
+statistics:
+  FARMING_FORTUNE:
+    common: 5
+    uncommon: 7
+    rare: 10
+    epic: 13
+    legendary: 16
+    mythic: 20
+    divine: 25
+  SPEED:
+    common: 5
+    uncommon: 7
+    rare: 9
+    epic: 13
+    legendary: 16
+    mythic: 20
+    divine: 25
+  FARMING_WISDOM:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

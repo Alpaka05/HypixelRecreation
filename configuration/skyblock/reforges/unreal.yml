@@ -4,14 +4,6 @@ applicableTypes:
   - "BOWS"
 
 statistics:
-  CRITICAL_CHANCE:
-    common: 8
-    uncommon: 9
-    rare: 10
-    epic: 11
-    legendary: 13
-    mythic: 15
-
   STRENGTH:
     common: 3
     uncommon: 7
@@ -19,7 +11,15 @@ statistics:
     epic: 18
     legendary: 25
     mythic: 34
-
+    divine: 43
+  CRITICAL_CHANCE:
+    common: 8
+    uncommon: 9
+    rare: 10
+    epic: 11
+    legendary: 13
+    mythic: 15
+    divine: 17
   CRITICAL_DAMAGE:
     common: 5
     uncommon: 10
@@ -27,3 +27,4 @@ statistics:
     epic: 32
     legendary: 50
     mythic: 70
+    divine: 90

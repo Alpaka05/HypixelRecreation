@@ -1,0 +1,19 @@
+name: "Tangled"
+prefix: "Tangled"
+blacksmith: false
+applicableTypes:
+  - "BOWS"
+bonus:
+  - "<7>Grants <3>+1% ☯ Combat Wisdom <7>but"
+  - "<3>Combat XP <7>gained while using this"
+  - "<7>doesn't count towards <c>Slayer Quests<7>."
+
+statistics:
+  COMBAT_WISDOM:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

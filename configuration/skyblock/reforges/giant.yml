@@ -1,0 +1,15 @@
+name: "Giant"
+prefix: "Giant"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+
+statistics:
+  HEALTH:
+    common: 50
+    uncommon: 60
+    rare: 80
+    epic: 120
+    legendary: 180
+    mythic: 240
+    divine: 300

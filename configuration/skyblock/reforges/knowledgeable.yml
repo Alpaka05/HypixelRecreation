@@ -1,0 +1,26 @@
+name: "Knowledgeable"
+prefix: "Knowledgeable"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+bonus:
+  - "<7>Grants <3>+10☯ Fishing Wisdom <7>towards"
+  - "<7>non <3>Sea Creature <7>catches."
+
+statistics:
+  TROPHY_FISH_CHANCE:
+    common: 0.1
+    uncommon: 0.2
+    rare: 0.3
+    epic: 0.4
+    legendary: 0.6
+    mythic: 0.8
+    divine: 1
+  TREASURE_CHANCE:
+    common: 0.1
+    uncommon: 0.2
+    rare: 0.3
+    epic: 0.4
+    legendary: 0.6
+    mythic: 0.8
+    divine: 1

@@ -4,6 +4,7 @@ prefix: "Rich"
 applicableTypes:
   - "SWORDS"
   - "FISHING_RODS"
+blacksmith: false
 
 statistics:
   INTELLIGENCE:

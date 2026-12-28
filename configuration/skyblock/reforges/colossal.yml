@@ -11,7 +11,7 @@ statistics:
     epic: 8
     legendary: 10
     mythic: 12
-
+    divine: 14
   DEFENSE:
     common: 3
     uncommon: 4
@@ -19,3 +19,4 @@ statistics:
     epic: 8
     legendary: 10
     mythic: 12
+    divine: 14

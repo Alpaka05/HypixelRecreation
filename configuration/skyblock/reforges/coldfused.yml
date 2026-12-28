@@ -1,0 +1,46 @@
+name: "Coldfused"
+prefix: "Coldfused"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+applicableItems:
+  - "BURSTFIRE_DAGGER"
+  - "BURSTMAW_DAGGER"
+  - "FIREDUST_DAGGER"
+  - "HEARTFIRE_DAGGER"
+  - "HEARTMAW_DAGGER"
+  - "MAWDUST_DAGGER"
+bonus:
+  - "<8>While a Wisp Pet is active:"
+  - "<c>+75 Strength"
+  - "<9>+55 Crit Damage"
+  - ""
+  - "<7>Deal <c>+1 Damage <7>to Fire Pillars. Breaking one"
+  - "<7>grants <f>+30 True Defense <7>and <c>+15%"
+  - "<c>Damage <7>for <a>60s<7>."
+
+statistics:
+  STRENGTH:
+    common: 15
+    uncommon: 20
+    rare: 25
+    epic: 35
+    legendary: 45
+    mythic: 55
+    divine: 65
+  CRITICAL_DAMAGE:
+    common: 20
+    uncommon: 30
+    rare: 40
+    epic: 50
+    legendary: 60
+    mythic: 70
+    divine: 90
+  MAGIC_FIND:
+    common: 2
+    uncommon: 2
+    rare: 2
+    epic: 2
+    legendary: 2
+    mythic: 2
+    divine: 2

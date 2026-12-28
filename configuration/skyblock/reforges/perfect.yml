@@ -1,0 +1,17 @@
+name: "Perfect"
+prefix: "Perfect"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<7>Grants <a>+2% Defense<7>."
+
+statistics:
+  DEFENSE:
+    common: 25
+    uncommon: 35
+    rare: 50
+    epic: 65
+    legendary: 80
+    mythic: 110
+    divine: 140

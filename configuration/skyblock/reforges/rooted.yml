@@ -1,0 +1,23 @@
+name: "Rooted"
+prefix: "Rooted"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+
+statistics:
+  HEALTH:
+    common: 2
+    uncommon: 5
+    rare: 8
+    epic: 11
+    legendary: 14
+    mythic: 17
+    divine: 20
+  FARMING_FORTUNE:
+    common: 6
+    uncommon: 9
+    rare: 12
+    epic: 15
+    legendary: 18
+    mythic: 21
+    divine: 25

@@ -1,0 +1,42 @@
+name: "Undead"
+prefix: "Undead"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<7>Take <c>-2% Damage <7>from <2>Undead"
+  - "<7>mobs."
+
+statistics:
+  HEALTH:
+    common: 6
+    uncommon: 8
+    rare: 12
+    epic: 18
+    legendary: 25
+    mythic: 33
+    divine: 45
+  DEFENSE:
+    common: 6
+    uncommon: 8
+    rare: 12
+    epic: 18
+    legendary: 25
+    mythic: 33
+    divine: 45
+  STRENGTH:
+    common: 1
+    uncommon: 2
+    rare: 2
+    epic: 3
+    legendary: 5
+    mythic: 7
+    divine: 10
+  BONUS_ATTACK_SPEED:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

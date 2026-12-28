@@ -1,12 +1,27 @@
 items:
   - id: FLOWERING_BOUQUET
-    material: player_head
+    material: PAPER
+    name: "Flowering Bouquet"
     rarity: RARE
+    lore:
+      - "<7>Applies the <9>Blooming <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - " <f>Speed"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 13<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Flowering Bouquet
-      - id: NOT_FINISHED_YET
-
+      - id: REFORGE_STONE
+        reforge: "Blooming"
+        cost: 100000
+        mining_level: 13
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/flowering_bouquet
+      - id: SELLABLE
+        value: 1
   - id: FRUIT_BOWL
     material: bowl
     rarity: RARE
@@ -16,13 +31,28 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: OVERGROWN_GRASS
-    material: grass_block
-    rarity: RARE
+    material: PAPER
+    name: "Overgrown Grass"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Mossy <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - " <f>Speed"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 23<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Overgrown Grass
-      - id: NOT_FINISHED_YET
-
+      - id: REFORGE_STONE
+        reforge: "Mossy"
+        cost: 250000
+        mining_level: 23
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/overgrown_grass
+      - id: SELLABLE
+        value: 1
   - id: GREEN_BANDANA
     material: lime_banner
     rarity: EPIC

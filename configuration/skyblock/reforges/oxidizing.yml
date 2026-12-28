@@ -1,0 +1,18 @@
+name: "Oxidizing"
+prefix: "Oxidizing"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+bonus:
+  - "<7>Grants <f>+25 Speed <7>if you've mined"
+  - "<7>at least <a>10 <7>blocks in the last <a>30s<7>."
+
+statistics:
+  MINING_SPEED:
+    common: 12
+    uncommon: 18
+    rare: 24
+    epic: 30
+    legendary: 42
+    mythic: 54
+    divine: 66

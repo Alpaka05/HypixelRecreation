@@ -1,0 +1,35 @@
+name: "Spiritual"
+prefix: "Spiritual"
+blacksmith: false
+applicableTypes:
+  - "BOWS"
+bonus:
+  - "<7>Killing an enemy has a <a>10% <7>chance to"
+  - "<7>spawn a Spirit Decoy while in"
+  - "<c>Dungeons<7>."
+
+statistics:
+  STRENGTH:
+    common: 4
+    uncommon: 8
+    rare: 14
+    epic: 20
+    legendary: 28
+    mythic: 38
+    divine: 50
+  CRITICAL_CHANCE:
+    common: 7
+    uncommon: 8
+    rare: 9
+    epic: 10
+    legendary: 12
+    mythic: 14
+    divine: 16
+  CRITICAL_DAMAGE:
+    common: 10
+    uncommon: 15
+    rare: 23
+    epic: 37
+    legendary: 55
+    mythic: 75
+    divine: 100

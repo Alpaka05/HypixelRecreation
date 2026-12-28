@@ -7,6 +7,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.TeleportPath;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 
 public class EtherTransmissionAbility extends RegisteredAbility {
     private static final int DISTANCE = 57;
@@ -20,6 +21,7 @@ public class EtherTransmissionAbility extends RegisteredAbility {
                             player.getPosition(), player.getEyeHeight(), distance(item));
                     if (destination == null) return false;
                     InstantTransmissionAbility.moveTo(player, destination);
+                    ReforgeBonuses.onTransmission(player);
                     player.getInstance().playSound(Sound.sound(Key.key("entity.ender_dragon.hurt"),
                             Sound.Source.PLAYER, 1f, 0.53968257f), player.getPosition());
                     return true;

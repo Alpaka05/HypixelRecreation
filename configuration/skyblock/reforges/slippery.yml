@@ -1,0 +1,27 @@
+name: "Slippery"
+prefix: "Slippery"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+bonus:
+  - "<7>Grants <3>+1% ☯ Combat Wisdom <7>but"
+  - "<3>Combat XP <7>gained while using this"
+  - "<7>doesn't count towards <c>Slayer Quests<7>."
+
+statistics:
+  SPEED:
+    common: 3
+    uncommon: 6
+    rare: 9
+    epic: 12
+    legendary: 15
+    mythic: 18
+    divine: 21
+  COMBAT_WISDOM:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

@@ -1,0 +1,26 @@
+name: "Suspicious"
+prefix: "Suspicious"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+bonus:
+  - "<7>Adds <c>+15 Damage <7>to this item's"
+  - "<7>base stats."
+
+statistics:
+  CRITICAL_CHANCE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 5
+    legendary: 7
+    mythic: 10
+    divine: 13
+  CRITICAL_DAMAGE:
+    common: 30
+    uncommon: 40
+    rare: 50
+    epic: 65
+    legendary: 85
+    mythic: 110
+    divine: 140

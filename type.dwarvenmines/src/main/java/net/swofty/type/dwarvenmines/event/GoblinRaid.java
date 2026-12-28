@@ -6,6 +6,7 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.goblin.MobGoblinRaider;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
@@ -60,7 +61,8 @@ public final class GoblinRaid {
         boolean won = isWon();
         for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
             int kills = KILLS.getOrDefault(player.getUuid(), 0);
-            if (kills > 0) HotmService.addPowder(player, TreePowder.MITHRIL, powderReward(kills, won), false);
+            if (kills > 0) HotmService.addPowder(player, TreePowder.MITHRIL,
+                    powderReward(kills, won) * (1 + 0.15 * ReforgeBonuses.worn(player, "Royal")), false);
         }
     }
 

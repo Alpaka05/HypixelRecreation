@@ -11,7 +11,7 @@ statistics:
     epic: 19
     legendary: 22
     mythic: 25
-
+    divine: 28
   CRITICAL_DAMAGE:
     common: 5
     uncommon: 10
@@ -19,3 +19,4 @@ statistics:
     epic: 32
     legendary: 50
     mythic: 70
+    divine: 90

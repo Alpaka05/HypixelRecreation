@@ -25,6 +25,10 @@ public class ReforgeLoader {
         public String name;
         public String prefix;
         public List<String> applicableTypes;
+        public boolean blacksmith = true;
+        public @Nullable String applicableSlot;
+        public @Nullable List<String> applicableItems;
+        public @Nullable List<String> bonus;
         public Map<String, ReforgeStatisticData> statistics;
     }
 
@@ -40,20 +44,25 @@ public class ReforgeLoader {
         public @Nullable Double epic;
         public @Nullable Double legendary;
         public @Nullable Double mythic;
+        public @Nullable Double divine;
     }
 
     public static void loadAllReforges() {
+        loadAllReforges(REFORGES_DIR);
+    }
+
+    public static void loadAllReforges(File directory) {
         try {
             // Ensure directory exists
-            if (!YamlFileUtils.ensureDirectoryExists(REFORGES_DIR)) {
+            if (!YamlFileUtils.ensureDirectoryExists(directory)) {
                 throw new IOException("Failed to create reforges directory");
             }
 
             LOADED_REFORGES.clear();
 
-            File[] reforgeFiles = REFORGES_DIR.listFiles((dir, name) -> name.toLowerCase().endsWith(".yml"));
+            File[] reforgeFiles = directory.listFiles((dir, name) -> name.toLowerCase().endsWith(".yml"));
             if (reforgeFiles == null) {
-                Logger.info("No reforge files found in {}", REFORGES_DIR.getPath());
+                Logger.info("No reforge files found in {}", directory.getPath());
                 return;
             }
 
@@ -68,7 +77,7 @@ public class ReforgeLoader {
                 }
             }
         } catch (Exception e) {
-            Logger.error(e, "Failed to load reforges from directory: {}", REFORGES_DIR.getPath());
+            Logger.error(e, "Failed to load reforges from directory: {}", directory.getPath());
         }
     }
 
@@ -107,7 +116,10 @@ public class ReforgeLoader {
         BiFunction<ItemStatistics, Integer, ItemStatistics> calculation = createCalculationFunction(config.statistics);
 
         String id = config.id == null || config.id.isBlank() ? config.name : config.id;
-        return new Reforge(id, config.name, config.prefix, applicableTypes, calculation);
+        return new Reforge(id, config.name, config.prefix, applicableTypes, calculation, config.blacksmith,
+                config.applicableSlot,
+                config.applicableItems == null ? Set.of() : Set.copyOf(config.applicableItems),
+                config.bonus == null ? List.of() : List.copyOf(config.bonus));
     }
 
     private static BiFunction<ItemStatistics, Integer, ItemStatistics> createCalculationFunction(
@@ -156,7 +168,7 @@ public class ReforgeLoader {
 
     private static boolean hasDirectRarityValues(ReforgeStatisticData data) {
         return data.common != null || data.uncommon != null || data.rare != null ||
-                data.epic != null || data.legendary != null || data.mythic != null;
+                data.epic != null || data.legendary != null || data.mythic != null || data.divine != null;
     }
 
     private static double getDirectRarityValue(ReforgeStatisticData data, int level) {
@@ -166,7 +178,9 @@ public class ReforgeLoader {
             case 3 -> data.rare != null ? data.rare : 0.0;
             case 4 -> data.epic != null ? data.epic : 0.0;
             case 5 -> data.legendary != null ? data.legendary : 0.0;
-            case 6, 7, 8 -> data.mythic != null ? data.mythic : 0.0;
+            case 7 -> data.divine != null ? data.divine : 0.0;
+            // Special and Very Special items have the stats of Mythic ones
+            case 6, 8, 9 -> data.mythic != null ? data.mythic : 0.0;
             default -> 0.0;
         };
     }
@@ -178,7 +192,8 @@ public class ReforgeLoader {
             case 3 -> "rare";
             case 4 -> "epic";
             case 5 -> "legendary";
-            case 6, 7, 8 -> "mythic";
+            case 7 -> "divine";
+            case 6, 8, 9 -> "mythic";
             default -> "common";
         };
     }
@@ -235,8 +250,10 @@ public class ReforgeLoader {
         return LOADED_REFORGES.values();
     }
 
+    /** The reforges the blacksmith rolls for this type, all with the same chance. */
     public static List<Reforge> getReforgesForType(ReforgeType type) {
         return LOADED_REFORGES.values().stream()
+                .filter(Reforge::isBlacksmith)
                 .filter(reforge -> reforge.getApplicableTypes().contains(type))
                 .toList();
     }

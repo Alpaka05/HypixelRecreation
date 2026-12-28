@@ -21,6 +21,8 @@ import net.swofty.type.skyblockgeneric.gems.GemRarity;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
+import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
@@ -74,7 +76,8 @@ public final class RegionMining {
         harvest(player, tool, statistics, position);
         if (mined == null || !mined.isMiningBlock()) return;
 
-        double spread = statistics.getOverall(mined.isGemstone() ? ItemStatistic.GEMSTONE_SPREAD : ItemStatistic.MINING_SPREAD);
+        double spread = statistics.getOverall(mined.isGemstone() ? ItemStatistic.GEMSTONE_SPREAD : ItemStatistic.MINING_SPREAD)
+                + ReforgeBonuses.miningSpread(tool, mined);
         int extraBlocks = MiningFormulas.rollPercentage(spread, ThreadLocalRandom.current().nextDouble());
         for (Point extra : spreadTargets(player, tool, position, mined, extraBlocks)) {
             harvest(player, tool, statistics, extra);
@@ -122,6 +125,7 @@ public final class RegionMining {
             int titaniumMultiplier = mineable == MineableBlock.TITANIUM
                     && HotmPerks.hasSkyMallBuff(player, SkyMallBuff.TITANIUM) ? 5 : 1;
             for (SkyBlockItem drop : drops) {
+                if (drop.hasComponent(ReforgeStoneComponent.class)) continue;
                 int sets = 1 + MiningFormulas.rollPercentage(fortune, ThreadLocalRandom.current().nextDouble());
                 drop.setAmount(drop.getAmount() * sets * titaniumMultiplier);
                 announceFlawedGemstone(player, drop);
@@ -174,7 +178,8 @@ public final class RegionMining {
         return statistics.getOverall(type.baseSkillFortune())
                 + statistics.getOverall(type.specificBlockFortune())
                 + (block == MineableBlock.TITANIUM ? HotmPerks.titaniumToolFortune(tool) : 0)
-                + CrimsonEssencePerk.miningFortune(player, block);
+                + CrimsonEssencePerk.miningFortune(player, block)
+                + ReforgeBonuses.miningFortune(player, tool, block);
     }
 
     private static List<Point> spreadTargets(SkyBlockPlayer player, SkyBlockItem tool, Point origin,

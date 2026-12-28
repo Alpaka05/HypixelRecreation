@@ -3,6 +3,7 @@ name: "Odd"
 prefix: "Odd"
 applicableTypes:
   - "BOWS"
+blacksmith: false
 
 statistics:
   INTELLIGENCE:

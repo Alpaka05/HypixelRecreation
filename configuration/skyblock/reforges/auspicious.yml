@@ -1,0 +1,25 @@
+name: "Auspicious"
+prefix: "Auspicious"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Grants <6>+1% Mining Fortune<7>."
+
+statistics:
+  MINING_SPEED:
+    common: 10
+    uncommon: 20
+    rare: 30
+    epic: 40
+    legendary: 50
+    mythic: 75
+    divine: 100
+  MINING_FORTUNE:
+    common: 3
+    uncommon: 6
+    rare: 9
+    epic: 13
+    legendary: 16
+    mythic: 20
+    divine: 25

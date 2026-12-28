@@ -1,0 +1,36 @@
+name: "Ridiculous"
+prefix: "Ridiculous"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+applicableSlot: "HELMET"
+bonus:
+  - "<e><l>SNEAK<7>: Fart, granting <a>+30 Defense"
+  - "<7>and <b>+50 Mana <7>for <a>5s<7>, but inflicts"
+  - "<9>-20% Crit Chance <7>for <a>20s<7>."
+
+statistics:
+  HEALTH:
+    common: 10
+    uncommon: 15
+    rare: 20
+    epic: 25
+    legendary: 35
+    mythic: 50
+    divine: 70
+  DEFENSE:
+    common: 10
+    uncommon: 15
+    rare: 20
+    epic: 25
+    legendary: 35
+    mythic: 50
+    divine: 70
+  CRITICAL_CHANCE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

@@ -151,6 +151,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_BIRCH_LOG
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MOIL_LOG
   - amount: 500
     rewards:
     - type: XP
@@ -506,6 +509,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: MANGROVE_GEM
     - amount: 25000
       rewards:
         - type: XP
@@ -574,6 +580,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: MARSHROOM
     - amount: 1000
       rewards:
         - type: XP

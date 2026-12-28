@@ -81,6 +81,15 @@ items:
               - item: DIAMOND_ORE
                 chance: 1.0
                 amount: 1
+          - conditions:
+              server_type: SKYBLOCK_DEEP_CAVERNS
+            drops:
+              - item: DIAMOND
+                chance: 1.0
+                amount: 1
+              - item: RARE_DIAMOND
+                chance: 0.002
+                amount: 1
           - conditions: null
             drops:
               - item: DIAMOND
@@ -97,6 +106,17 @@ items:
     name: "Diamond Block"
     rarity: COMMON
     components:
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              server_type: SKYBLOCK_DEEP_CAVERNS
+            drops:
+              - item: DIAMOND_BLOCK
+                chance: 1.0
+                amount: 1
+              - item: RARE_DIAMOND
+                chance: 0.002
+                amount: 1
       - id: PLACEABLE
       - id: SKILLABLE_MINE
         category: MINING

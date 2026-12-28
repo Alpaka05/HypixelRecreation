@@ -4,14 +4,6 @@ applicableTypes:
   - "ARMOR"
 
 statistics:
-  INTELLIGENCE:
-    common: 20
-    uncommon: 40
-    rare: 60
-    epic: 80
-    legendary: 100
-    mythic: 120
-
   HEALTH:
     common: 4
     uncommon: 6
@@ -19,7 +11,7 @@ statistics:
     epic: 12
     legendary: 15
     mythic: 20
-
+    divine: 25
   DEFENSE:
     common: 4
     uncommon: 6
@@ -27,3 +19,12 @@ statistics:
     epic: 12
     legendary: 15
     mythic: 20
+    divine: 25
+  INTELLIGENCE:
+    common: 20
+    uncommon: 40
+    rare: 60
+    epic: 80
+    legendary: 100
+    mythic: 120
+    divine: 140

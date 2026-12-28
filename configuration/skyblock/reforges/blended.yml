@@ -11,7 +11,7 @@ statistics:
     epic: 2
     legendary: 2
     mythic: 3
-
+    divine: 3
   DEFENSE:
     common: 1
     uncommon: 1
@@ -19,10 +19,7 @@ statistics:
     epic: 2
     legendary: 3
     mythic: 3
-
-  SPEED:
-    expression: "1"
-
+    divine: 3
   CRITICAL_CHANCE:
     common: 1
     uncommon: 1
@@ -30,7 +27,7 @@ statistics:
     epic: 2
     legendary: 3
     mythic: 3
-
+    divine: 3
   CRITICAL_DAMAGE:
     common: 1
     uncommon: 2
@@ -38,10 +35,15 @@ statistics:
     epic: 2
     legendary: 2
     mythic: 2
-
+    divine: 3
   BONUS_ATTACK_SPEED:
-    expression: "1"
-
+    common: 1
+    uncommon: 1
+    rare: 1
+    epic: 1
+    legendary: 1
+    mythic: 1
+    divine: 1
   INTELLIGENCE:
     common: 1
     uncommon: 1
@@ -49,11 +51,19 @@ statistics:
     epic: 2
     legendary: 2
     mythic: 3
-
+    divine: 3
+  SPEED:
+    common: 1
+    uncommon: 1
+    rare: 1
+    epic: 1
+    legendary: 1
+    mythic: 1
+    divine: 1
   STRENGTH:
-    common: 0
     uncommon: 1
     rare: 1
     epic: 1
     legendary: 2
     mythic: 2
+    divine: 2

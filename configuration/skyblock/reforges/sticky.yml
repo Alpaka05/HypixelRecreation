@@ -1,0 +1,17 @@
+name: "Sticky"
+prefix: "Sticky"
+blacksmith: false
+applicableTypes: [ ]
+bonus:
+  - "<7>Grants <d>+2.5 Hunting Fortune"
+  - "<7>towards <9>Water Shards<7>."
+
+statistics:
+  PULL:
+    common: 2.5
+    uncommon: 5
+    rare: 7.5
+    epic: 10
+    legendary: 15
+    mythic: 20
+    divine: 25

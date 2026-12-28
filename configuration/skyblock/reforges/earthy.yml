@@ -1,0 +1,17 @@
+name: "Earthy"
+prefix: "Earthy"
+blacksmith: false
+applicableTypes:
+  - "HOES"
+bonus:
+  - "<7>Earn <2>+5% Sowdust <7>from farming."
+
+statistics:
+  FARMING_FORTUNE:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 20
+    legendary: 25
+    mythic: 30
+    divine: 35

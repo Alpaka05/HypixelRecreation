@@ -1,0 +1,15 @@
+name: "Fortified"
+prefix: "Fortified"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+
+statistics:
+  DEFENSE:
+    common: 12
+    uncommon: 14
+    rare: 17
+    epic: 20
+    legendary: 25
+    mythic: 30
+    divine: 35

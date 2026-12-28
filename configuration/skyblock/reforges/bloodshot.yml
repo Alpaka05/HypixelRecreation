@@ -1,0 +1,39 @@
+name: "Bloodshot"
+prefix: "Bloodshot"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+applicableSlot: "BELT"
+bonus:
+  - "<7>When killing an enemy, you have a"
+  - "<a>2.5%<7> chance to cocoon them!"
+  - "<7>Cocooned enemies will quickly hatch,"
+  - "<7>and can be killed again."
+  - "<8>(Cannot trigger in Dungeons, Kuudra,"
+  - "<8>or on Bosses)."
+
+statistics:
+  STRENGTH:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7
+  CRITICAL_CHANCE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7
+  CRITICAL_DAMAGE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

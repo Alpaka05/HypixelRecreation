@@ -10,18 +10,31 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Exp Share Core
   - id: LAPIS_CRYSTAL
-    material: PLAYER_HEAD
-    name: Lapis Crystal
-    rarity: RARE
+    material: PAPER
+    name: "Lapis Crystal"
+    rarity: UNCOMMON
     lore:
-      - Can be used to reforge pickaxes.
+      - "<7>Applies the <9>Magnetic <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - ""
+      - "<9>Magnetic Bonus"
+      - "<7>Earn <a>+100% XP Orbs <7>from mining."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Lapis Crystal
-      - id: SKULL_HEAD
-        texture: db9ffd85bf0283a588706e3d27afb9d4917e06f2ba717c1aea68dc79393b91f4
+      - id: REFORGE_STONE
+        reforge: "Magnetic"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/lapis_crystal
       - id: SELLABLE
-        value: 50.0
+        value: 50
+      - id: NOT_FINISHED_YET
   - id: GOLDEN_POWDER
     material: GLOWSTONE_DUST
     name: Golden Powder

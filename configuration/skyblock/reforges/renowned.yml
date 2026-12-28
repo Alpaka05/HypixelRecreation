@@ -1,0 +1,73 @@
+name: "Renowned"
+prefix: "Renowned"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<7>Increases all <c>Combat <7>Stats by <a>+1%<7>."
+
+statistics:
+  HEALTH:
+    common: 2
+    uncommon: 3
+    rare: 4
+    epic: 6
+    legendary: 8
+    mythic: 10
+    divine: 12
+  DEFENSE:
+    common: 2
+    uncommon: 3
+    rare: 4
+    epic: 6
+    legendary: 8
+    mythic: 10
+    divine: 12
+  STRENGTH:
+    common: 3
+    uncommon: 4
+    rare: 6
+    epic: 8
+    legendary: 10
+    mythic: 12
+    divine: 15
+  CRITICAL_CHANCE:
+    common: 2
+    uncommon: 4
+    rare: 6
+    epic: 8
+    legendary: 10
+    mythic: 12
+    divine: 15
+  CRITICAL_DAMAGE:
+    common: 3
+    uncommon: 4
+    rare: 6
+    epic: 8
+    legendary: 10
+    mythic: 12
+    divine: 15
+  BONUS_ATTACK_SPEED:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 3
+    legendary: 4
+    mythic: 5
+    divine: 6
+  INTELLIGENCE:
+    common: 3
+    uncommon: 4
+    rare: 6
+    epic: 8
+    legendary: 10
+    mythic: 12
+    divine: 15
+  SPEED:
+    common: 1
+    uncommon: 1
+    rare: 1
+    epic: 1
+    legendary: 1
+    mythic: 1
+    divine: 1

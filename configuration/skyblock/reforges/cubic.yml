@@ -1,0 +1,26 @@
+name: "Cubic"
+prefix: "Cubic"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<7>Take <c>-2% Damage <7>from <4>Infernal"
+  - "<7>mobs."
+
+statistics:
+  HEALTH:
+    common: 5
+    uncommon: 7
+    rare: 10
+    epic: 15
+    legendary: 20
+    mythic: 25
+    divine: 30
+  STRENGTH:
+    common: 3
+    uncommon: 5
+    rare: 7
+    epic: 10
+    legendary: 12
+    mythic: 15
+    divine: 18

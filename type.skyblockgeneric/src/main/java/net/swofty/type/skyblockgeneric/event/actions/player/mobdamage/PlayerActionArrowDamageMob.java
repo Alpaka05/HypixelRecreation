@@ -25,6 +25,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
@@ -59,15 +60,19 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
             shooter = player;
         else return;
 
-        hit(shooter, collidedWith, arrow);
+        hit(shooter, collidedWith, arrow, ReforgeBonuses.arrowMultiplier(shooter, collidedWith, event.getCollisionPosition()));
         arrow.getOnImpact().accept(event.getCollisionPosition(), collidedWith);
     }
 
     public static void hit(SkyBlockPlayer shooter, SkyBlockMob mob, ArrowEntityImpl arrow) {
+        hit(shooter, mob, arrow, 1);
+    }
+
+    private static void hit(SkyBlockPlayer shooter, SkyBlockMob mob, ArrowEntityImpl arrow, double multiplier) {
         if (mob instanceof SeaCreatureMob && new SkyBlockItem(shooter.getItemInMainHand())
                 .getAttributeHandler().getPotentialType() != ItemType.PRISMARINE_BOW) return;
         hit(shooter, mob, arrow.getArrowItem().getAttributeHandler().getStatistics(),
-                arrow.getDamageMultiplier().applyAsDouble(mob));
+                arrow.getDamageMultiplier().applyAsDouble(mob) * multiplier);
     }
 
     /** Deals the damage of a shot, also for weapons that throw something else than an arrow. */

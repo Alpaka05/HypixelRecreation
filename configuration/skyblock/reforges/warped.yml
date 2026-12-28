@@ -1,0 +1,29 @@
+name: "Warped"
+prefix: "Warped"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+applicableItems:
+  - "ASPECT_OF_THE_END"
+  - "ASPECT_OF_THE_VOID"
+
+statistics:
+  DAMAGE:
+    common: 165
+    uncommon: 165
+    rare: 165
+    epic: 165
+    legendary: 165
+    mythic: 165
+  STRENGTH:
+    common: 165
+    uncommon: 165
+    rare: 165
+    epic: 165
+    legendary: 165
+    mythic: 165
+  INTELLIGENCE:
+    rare: 65
+    epic: 100
+    legendary: 150
+    mythic: 150

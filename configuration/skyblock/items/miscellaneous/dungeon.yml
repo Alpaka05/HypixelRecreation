@@ -203,19 +203,35 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
   - id: RED_NOSE
-    rarity: RARE
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Red Nose"
-    components:
-      - id: SELLABLE
-        value: 1.0
-  - id: NECROMANCER_BROOCH
     rarity: RARE
-    material: PLAYER_HEAD
-    name: "Necromancers Brooch"
+    lore:
+      - "<7>Applies the <9>Ridiculous <7>reforge when"
+      - "<7>combined with a <c>Helmet<7>."
+      - ""
+      - "<8><o>Bonzo never wears it in the"
+      - "<8><o>presence of other Necromancers."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <9>Crit Chance"
+      - ""
+      - "<9>Ridiculous Bonus"
+      - "<e><l>SNEAK<7>: Fart, granting <a>+30 Defense"
+      - "<7>and <b>+50 Mana <7>for <a>5s<7>, but inflicts"
+      - "<9>-20% Crit Chance <7>for <a>20s<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 17<c>."
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Necromancer's Brooch
+      - id: REFORGE_STONE
+        reforge: "Ridiculous"
+        cost: 100000
+        mining_level: 17
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/red_nose
       - id: SELLABLE
         value: 1.0
   - id: IMPLOSION_SCROLL
@@ -374,3 +390,28 @@ items:
       - id: DUNGEON_ITEM
       - id: SKULL_HEAD
         texture: 71c8042527f81c8e293e2810113489f4394cc6efe15d1afac431571c73b62dc4
+  - id: NECROMANCER_BROOCH
+    material: PAPER
+    name: "Necromancer's Brooch"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Necrotic <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>Rewarded to every Necromancer who"
+      - "<8><o>passes the final exam."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Intelligence"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 19<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Necrotic"
+        cost: 100000
+        mining_level: 19
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/necromancer_brooch
+      - id: SELLABLE
+        value: 1

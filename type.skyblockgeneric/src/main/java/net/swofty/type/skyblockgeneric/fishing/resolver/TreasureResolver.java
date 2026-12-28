@@ -20,6 +20,7 @@ import net.swofty.type.skyblockgeneric.fishing.catches.TreasureTier;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingTableDefinition;
 import net.swofty.type.skyblockgeneric.fishing.registry.TreasureDefinition;
 import net.swofty.type.skyblockgeneric.fishing.registry.TreasureRegistry;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class TreasureResolver {
@@ -38,7 +39,8 @@ public final class TreasureResolver {
         if (toJunk) return pick(untiered(table.junk()), TreasureTier.GOOD, random);
 
         List<TreasureDefinition> treasures = TreasureRegistry.getTreasures(table.id());
-        return pick(treasures.isEmpty() ? untiered(table.treasures()) : treasures, TreasureTier.roll(quality, random), random);
+        return pick(treasures.isEmpty() ? untiered(table.treasures()) : treasures, TreasureTier.roll(quality,
+            ReforgeBonuses.has(context.rod(), "Lucky") ? 1.07 : 1, random), random);
     }
 
     private static List<TreasureDefinition> untiered(List<FishingTableDefinition.LootEntry> entries) {

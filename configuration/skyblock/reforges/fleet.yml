@@ -1,0 +1,26 @@
+name: "Fleet"
+prefix: "Fleet"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Grants <e>+50% Mining Spread"
+  - "<7>towards <9>Blocks<7>."
+
+statistics:
+  MINING_SPEED:
+    common: 10
+    uncommon: 20
+    rare: 30
+    epic: 40
+    legendary: 50
+    mythic: 75
+    divine: 100
+  BLOCK_FORTUNE:
+    common: 25
+    uncommon: 30
+    rare: 35
+    epic: 45
+    legendary: 55
+    mythic: 65
+    divine: 75

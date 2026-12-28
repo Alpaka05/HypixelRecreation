@@ -1,0 +1,26 @@
+name: "Bountiful"
+prefix: "Bountiful"
+blacksmith: false
+applicableTypes:
+  - "HOES"
+bonus:
+  - "<7>Earn <6>+0.2 Coins <7>every time you"
+  - "<7>harvest a <a>Crop<7>."
+
+statistics:
+  FARMING_FORTUNE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 5
+    legendary: 7
+    mythic: 10
+    divine: 13
+  SPEED:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 5
+    legendary: 8
+    mythic: 13
+    divine: 20

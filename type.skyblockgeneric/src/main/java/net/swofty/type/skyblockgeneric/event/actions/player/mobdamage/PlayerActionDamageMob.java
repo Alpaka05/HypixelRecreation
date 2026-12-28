@@ -21,6 +21,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
@@ -63,6 +64,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         double damage = hit.getKey() + EnchantmentSoulEater.consume(player, mob, hit.getValue());
         damage = player.getPetData().dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, damage)).damage();
         boolean critical = hit.getValue();
+        damage *= ReforgeBonuses.meleeMultiplier(player, heldItem, mob, critical);
 
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);
@@ -89,7 +91,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         for (SkyBlockEnchantment enchantment : mainHandItem.getAttributeHandler().getEnchantments().toList()) {
             if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant
                     && enchantment.isUsableBy(player)) {
-                damageEventEnchant.onDamageDealt(player, targetLivingEntity, damageValue, enchantment.level());
+                damageEventEnchant.onDamageDealt(player, targetLivingEntity, damageValue,
+                        enchantment.level() + ReforgeBonuses.bonusLevels(player, enchantment.type()));
             }
         }
 

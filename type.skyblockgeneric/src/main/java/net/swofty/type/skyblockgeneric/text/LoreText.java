@@ -44,6 +44,7 @@ public final class LoreText {
         public static final String ABILITIES = "abilities";
         public static final String CUSTOM_AFTER_ABILITY = "custom_after_ability";
         public static final String FULL_SET_BONUS = "full_set_bonus";
+        public static final String REFORGE_BONUS = "reforge_bonus";
         public static final String RECIPES = "recipes";
         public static final String REFORGEABLE = "reforgeable";
         public static final String SOULBOUND = "soulbound";
@@ -71,6 +72,7 @@ public final class LoreText {
     private static final int ABILITIES_ORDER = 90;
     private static final int CUSTOM_AFTER_ABILITY_ORDER = 100;
     private static final int FULL_SET_BONUS_ORDER = 110;
+    private static final int REFORGE_BONUS_ORDER = 115;
     private static final int RECIPES_ORDER = 120;
     private static final int FOOTER_ORDER = 130;
 
@@ -144,6 +146,7 @@ public final class LoreText {
         body.section(Sections.ABILITIES, ABILITIES_ORDER);
         body.section(Sections.CUSTOM_AFTER_ABILITY, CUSTOM_AFTER_ABILITY_ORDER).separated();
         body.section(Sections.FULL_SET_BONUS, FULL_SET_BONUS_ORDER).separated();
+        body.section(Sections.REFORGE_BONUS, REFORGE_BONUS_ORDER).separated();
         body.section(Sections.RECIPES, RECIPES_ORDER).separated();
 
         TextBody.Section footer = body.section(FOOTER_GROUP, FOOTER_ORDER).separated();

@@ -1,0 +1,19 @@
+name: "Erudite"
+prefix: "Erudite"
+blacksmith: false
+applicableTypes: [ ]
+applicableItems:
+  - "DEIFIC_SPADE"
+  - "ARCHAIC_SPADE"
+  - "ANCESTRAL_SPADE"
+bonus:
+  - "<e>Griffin Burrow <7>chains always consist"
+  - "<7>of <a>2 <7>additional burrows."
+
+statistics:
+  SPEED:
+    rare: 8
+    epic: 11
+    legendary: 15
+    mythic: 20
+    divine: 25
