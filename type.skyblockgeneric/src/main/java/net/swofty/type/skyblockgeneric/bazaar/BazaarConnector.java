@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.bazaar;
 
+import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.protocol.objects.bazaar.BazaarBuyProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarCancelProtocol;
@@ -10,18 +11,31 @@ import net.swofty.commons.protocol.objects.bazaar.BazaarProcessPendingTransactio
 import net.swofty.commons.protocol.objects.bazaar.BazaarSellProtocol;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.proxyapi.ProxyService;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions.CompletedBazaarTransaction;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.tinylog.Logger;
 
 import java.text.DecimalFormat;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class BazaarConnector {
     private final SkyBlockPlayer player;
     private final ProxyService bazaarService;
+    private static final double INSTANT_BUY_MARKUP = 1.04;
+    private static final int DELIVERY_POLL_TICKS = 5;
+    private static final int DELIVERY_POLLS = 40;
     private static final DecimalFormat FORMATTER = new DecimalFormat("#,###.##");
 
     public BazaarConnector(SkyBlockPlayer player) {
@@ -144,6 +158,11 @@ public class BazaarConnector {
     }
 
     public CompletableFuture<BazaarResult> instantBuy(ItemType itemType, int quantity) {
+        return instantBuy(itemType, quantity, Double.MAX_VALUE, true);
+    }
+
+    private CompletableFuture<BazaarResult> instantBuy(ItemType itemType, int quantity, double maximumPrice,
+                                                       boolean needsSpace) {
         return getItemStatistics(itemType).thenCompose(stats -> {
             if (stats.bestAsk() <= 0) {
                 return CompletableFuture.completedFuture(
@@ -151,7 +170,13 @@ public class BazaarConnector {
                 );
             }
 
-            double priceWithFee = stats.bestAsk() * 1.04;
+            double priceWithFee = stats.bestAsk() * INSTANT_BUY_MARKUP;
+            if (priceWithFee > maximumPrice) {
+                return CompletableFuture.completedFuture(
+                        new BazaarResult(false, "The price has changed!")
+                );
+            }
+
             double totalCost = priceWithFee * quantity;
 
             if (totalCost > player.getCoins()) {
@@ -161,7 +186,7 @@ public class BazaarConnector {
             }
 
             int maxSpace = player.maxItemFit(itemType);
-            if (quantity > maxSpace) {
+            if (needsSpace && quantity > maxSpace) {
                 return CompletableFuture.completedFuture(
                         new BazaarResult(false, "Not enough inventory space!")
                 );
@@ -171,10 +196,87 @@ public class BazaarConnector {
 
             return createBuyOrder(itemType, priceWithFee, quantity)
                     .thenApply(result -> {
+                        if (!result.success()) player.addCoins(totalCost);
                         player.getBazaarConnector().processAllPendingTransactions();
                         return result;
                     });
         });
+    }
+
+    public boolean isTraded(ItemType itemType) {
+        return BazaarCategories.getFromItem(itemType) != null;
+    }
+
+    /** What an instant buy costs per unit and how many units other players offer up to that price. */
+    public CompletableFuture<InstantBuyOffer> getInstantBuyOffer(ItemType itemType) {
+        return getItemData(itemType).thenApply(data -> {
+            double price = INSTANT_BUY_MARKUP * data.sellOrders().stream().mapToDouble(MarketOrder::price).min().orElse(0);
+            double supply = data.sellOrders().stream()
+                    .filter(order -> order.price() <= price && !order.playerUUID().equals(player.getUuid()))
+                    .mapToDouble(MarketOrder::amount).sum();
+            return new InstantBuyOffer(price, supply);
+        });
+    }
+
+    /**
+     * Instantly buys several items and claims them as soon as all of them were delivered, all on the player's thread.
+     * Completes with what was claimed. What does not arrive in time, or arrives after the player left, stays
+     * claimable at the Bazaar.
+     */
+    public CompletableFuture<Map<ItemType, Integer>> buyAndCollect(Map<ItemType, Integer> quantities,
+                                                                   Map<ItemType, Double> maximumPrices) {
+        Instant start = Instant.now();
+        Map<ItemType, Integer> bought = new ConcurrentHashMap<>();
+        CompletableFuture<Boolean> purchases = CompletableFuture.completedFuture(true);
+        for (Map.Entry<ItemType, Integer> entry : quantities.entrySet()) {
+            ItemType type = entry.getKey();
+            purchases = purchases.thenCompose(successful -> {
+                if (!successful) return CompletableFuture.completedFuture(false);
+                return instantBuy(type, entry.getValue(), maximumPrices.get(type), false).thenApply(result -> {
+                    if (result.success()) bought.put(type, entry.getValue());
+                    else player.sendMessage("<c>{}", result.message());
+                    return result.success();
+                });
+            });
+        }
+
+        CompletableFuture<Map<ItemType, Integer>> collected = new CompletableFuture<>();
+        purchases.whenComplete((_, exception) -> {
+            if (exception != null) Logger.error(exception, "Failed to buy {} for {}", quantities, player.getUuid());
+            // A submitted task runs once right away, which would be on the thread of the Bazaar's response
+            player.scheduler().scheduleNextTick(() -> awaitDelivery(bought, start, collected));
+        });
+        return collected;
+    }
+
+    private void awaitDelivery(Map<ItemType, Integer> bought, Instant start, CompletableFuture<Map<ItemType, Integer>> collected) {
+        AtomicInteger polls = new AtomicInteger();
+        player.scheduler().submitTask(() -> {
+            boolean delivered = bought.entrySet().stream().allMatch(entry ->
+                    deliveries(entry.getKey(), start).mapToDouble(CompletedBazaarTransaction::getQuantity).sum() >= entry.getValue());
+            if (!delivered && polls.incrementAndGet() < DELIVERY_POLLS) return TaskSchedule.tick(DELIVERY_POLL_TICKS);
+            if (!delivered) player.sendMessage("<6>[Bazaar] <7>Head to the Bazaar to claim your items.");
+
+            Map<ItemType, Integer> claimed = new HashMap<>();
+            if (delivered) {
+                bought.keySet().forEach(type -> deliveries(type, start).toList().forEach(delivery -> {
+                    delivery.setClaimed(true);
+                    player.addCoins(delivery.getSecondaryAmount());
+                    claimed.merge(type, (int) delivery.getQuantity(), Integer::sum);
+                }));
+            }
+            collected.complete(claimed);
+            return TaskSchedule.stop();
+        });
+    }
+
+    private Stream<CompletedBazaarTransaction> deliveries(ItemType type, Instant since) {
+        return player.getSkyblockDataHandler()
+                .get(SkyBlockDataHandler.Data.COMPLETED_BAZAAR_TRANSACTIONS, DatapointCompletedBazaarTransactions.class)
+                .getValue().getUnclaimedTransactions().stream()
+                .filter(transaction -> transaction.getType() == DatapointCompletedBazaarTransactions.TransactionType.BUY_COMPLETED
+                        && transaction.getItemName().equals(type.name())
+                        && !transaction.getTimestamp().isBefore(since));
     }
 
     public CompletableFuture<BazaarResult> instantSell(ItemType itemType) {
@@ -424,6 +526,8 @@ public class BazaarConnector {
             double worstAsk,
             double averageAsk
     ) {}
+
+    public record InstantBuyOffer(double pricePerUnit, double supply) {}
 
     public record BazaarResult(
             boolean success,

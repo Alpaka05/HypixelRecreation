@@ -149,6 +149,7 @@ public class DatapointToggles extends Datapoint<DatapointToggles.Toggles> {
             HAS_SPOKEN_TO_MAGE_EMISSARY(false),
             HAS_SPOKEN_TO_BARBARIAN_EMISSARY(false),
             HAS_SPOKEN_TO_MASTER_TAO(false),
+            HAS_SPOKEN_TO_THE_HANDLER(false),
             ;
 
             private final boolean defaultValue;

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
+import lombok.Getter;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.reforge.Reforge;
 import net.swofty.commons.skyblock.item.reforge.ReforgeLoader;
@@ -12,8 +13,12 @@ import java.util.Map;
 /**
  * Makes a reforge stone applicable in the regular Anvil.
  */
+@Getter
 public class ReforgeStoneComponent extends SkyBlockItemComponent {
+    private final Map<Rarity, Integer> applicationCosts;
+
     public ReforgeStoneComponent(String reforgeId, Map<Rarity, Integer> applicationCosts) {
+        this.applicationCosts = applicationCosts;
         String handlerId = "REFORGE_STONE:" + reforgeId;
 
         AnvilCombineRegistry.register(handlerId, new AnvilCombineHandler(

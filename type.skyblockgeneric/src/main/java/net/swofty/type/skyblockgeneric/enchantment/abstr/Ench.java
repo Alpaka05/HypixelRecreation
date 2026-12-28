@@ -18,6 +18,10 @@ public interface Ench {
 
     List<EnchantItemGroups> getGroups();
 
+    default boolean isUltimate() {
+        return false;
+    }
+
     default ItemStatistics getStatistics(int level) {
         return ItemStatistics.empty();
     }

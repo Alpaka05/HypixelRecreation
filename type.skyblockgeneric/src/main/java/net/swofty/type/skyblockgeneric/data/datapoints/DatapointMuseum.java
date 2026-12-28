@@ -9,12 +9,15 @@ import net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem;
 import net.swofty.commons.protocol.Serializer;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.MuseumComponent;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.museum.MuseumDisplays;
 import net.swofty.type.skyblockgeneric.museum.MuseumableItemCategory;
 import org.json.JSONObject;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class DatapointMuseum extends SkyBlockDatapoint<DatapointMuseum.MuseumData> {
     private static final Serializer<MuseumData> serializer = new Serializer<>() {
@@ -50,6 +53,8 @@ public class DatapointMuseum extends SkyBlockDatapoint<DatapointMuseum.MuseumDat
     @Getter
     @Setter
     public static class MuseumData {
+        private static final int XP_PER_MILESTONE = 100;
+
         private ViewingInfo currentlyViewing = new ViewingInfo(UUID.randomUUID(), UUID.randomUUID());
         private boolean hasBoughtAppraisalService = false;
         private ArrayList<SkyBlockItem> currentlyInMuseum = new ArrayList<>();
@@ -118,6 +123,29 @@ public class DatapointMuseum extends SkyBlockDatapoint<DatapointMuseum.MuseumDat
 
         public Map<MuseumableItemCategory, List<SkyBlockItem>> getAllItemsByCategory() {
             return MuseumableItemCategory.sortAsMuseumItems(getAllItems());
+        }
+
+        /** Every 100 SkyBlock XP earned from donations are one Museum Milestone. */
+        public int getMilestone() {
+            return donationXp(getAllItems().stream().map(SkyBlockItem::getItemType)) / XP_PER_MILESTONE;
+        }
+
+        /** The milestone of a player who donated everything the museum accepts. */
+        public static int getHighestMilestone() {
+            return donationXp(Arrays.stream(MuseumableItemCategory.values())
+                    .flatMap(category -> category.getItems().stream())) / XP_PER_MILESTONE;
+        }
+
+        /** An armor set is donated as a whole, so its pieces count once. */
+        private static int donationXp(Stream<ItemType> donations) {
+            Map<Object, Integer> xpByDonation = new HashMap<>();
+            donations.filter(Objects::nonNull).forEach(type -> {
+                SkyBlockItem item = new SkyBlockItem(type);
+                if (!item.hasComponent(MuseumComponent.class)) return;
+                ArmorSetRegistry armorSet = ArmorSetRegistry.getArmorSet(type);
+                xpByDonation.put(armorSet == null ? type : armorSet, item.getComponent(MuseumComponent.class).getDonationXp());
+            });
+            return xpByDonation.values().stream().mapToInt(Integer::intValue).sum();
         }
 
         public void add(SkyBlockItem item) {

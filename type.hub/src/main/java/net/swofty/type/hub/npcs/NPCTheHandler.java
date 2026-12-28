@@ -1,15 +1,19 @@
 package net.swofty.type.hub.npcs;
 
 import net.minestom.server.coordinate.Pos;
+import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMuseum;
+import net.swofty.type.skyblockgeneric.gui.inventories.hex.GUIHex;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
 
 public class NPCTheHandler extends HypixelNPC {
+    private static final int REQUIRED_MUSEUM_MILESTONE = 8;
 
     public NPCTheHandler() {
         super(new HumanConfiguration() {
@@ -45,17 +49,47 @@ public class NPCTheHandler extends HypixelNPC {
         SkyBlockPlayer player = (SkyBlockPlayer) e.getPlayer();
         if (isInDialogue(player)) return;
 
-        setDialogue(player, "not-prosperous-" + (int) (Math.random() * 5 + 1));
+        if (!canUseTheHex(player)) {
+            setDialogue(player, "not-prosperous-" + (int) (Math.random() * 5 + 1));
+        } else if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_THE_HANDLER)) {
+            setDialogue(player, "first-interaction").thenRun(() ->
+                player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_THE_HANDLER, true));
+        } else {
+            setDialogue(player, "prosperous-" + (int) (Math.random() * 5 + 1));
+        }
+    }
+
+    public static void useTheHex(SkyBlockPlayer player) {
+        if (!canUseTheHex(player)) {
+            player.sendMessage("<e>[NPC] <5>The Handler<f>: <d>The Hex <f>will not see you now.");
+            return;
+        }
+        player.openView(new GUIHex());
+        player.getAchievementHandler().addProgressByTrigger("skyblock.gonna_put_a_spell_on_you_trigger", 1);
+    }
+
+    /** The milestone only counts once this server's museum holds enough items to reach it. */
+    private static boolean canUseTheHex(SkyBlockPlayer player) {
+        return DatapointMuseum.MuseumData.getHighestMilestone() < REQUIRED_MUSEUM_MILESTONE
+            || player.getMuseumData().getMilestone() >= REQUIRED_MUSEUM_MILESTONE;
     }
 
     @Override
     protected DialogueSet[] dialogues(HypixelPlayer player) {
         return List.of(
             DialogueSet.builder().key("not-prosperous-1").lines("<d>The Hex <f>will not see you now.").build(),
-            DialogueSet.builder().key("not-prosperous-2").lines("he Hex is troubled by your presence.").build(),
+            DialogueSet.builder().key("not-prosperous-2").lines("The Hex is troubled by your presence.").build(),
             DialogueSet.builder().key("not-prosperous-3").lines("There is an absence of <d>prosperity <f>within you.").build(),
             DialogueSet.builder().key("not-prosperous-4").lines("<d>The Hex <f>does not wish to be tainted with <d>useless <f>items.").build(),
-            DialogueSet.builder().key("not-prosperous-5").lines("<f>The Hex <f>does not have time for you.").build()
+            DialogueSet.builder().key("not-prosperous-5").lines("<d>The Hex <f>does not have time for you.").build(),
+            DialogueSet.builder().key("first-interaction").lines("I...feel...alive.", "I...am...free.", "I...am...", "...", "Refined.").build(),
+            DialogueSet.builder().key("prosperous-1").lines("<d>Enchant<f>. <a>Combine<f>. <9>Reforge<f>. <e>Upgrade<f>.",
+                "<d>The Hex<f> is only bound by what the human can understand.").build(),
+            DialogueSet.builder().key("prosperous-2").lines("<d>The Hex<f> will go so far as to communicate with the <6>Bazaar <f>for you.").build(),
+            DialogueSet.builder().key("prosperous-3").lines("<d>The Hex<f> knows of <a>inventory<f>, of <a>Storage<f>, of <5>Ender Chest<f>.",
+                "To upgrade the item, <d>The Hex <f>will take from wherever it must.").build(),
+            DialogueSet.builder().key("prosperous-4").lines("<d>The Hex<f> has given me everything.", "It is <d>all<f> one could ever need.").build(),
+            DialogueSet.builder().key("prosperous-5").lines("<d>The Hex<f> will be so kind as to upgrade the items in any way imaginable.").build()
         ).toArray(DialogueSet[]::new);
     }
 }

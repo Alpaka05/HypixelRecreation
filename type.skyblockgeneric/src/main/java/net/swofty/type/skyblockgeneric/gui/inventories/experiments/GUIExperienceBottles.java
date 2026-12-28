@@ -22,12 +22,12 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class GUIExperienceBottles extends StatelessView {
-    private static final Bottle[] BOTTLES = {
+    public static final List<Bottle> BOTTLES = List.of(
             new Bottle(11, Text.of("<f>Experience Bottle"), ItemType.EXPERIENCE_BOTTLE, 8),
             new Bottle(12, Text.of("<a>Grand Experience Bottle"), ItemType.GRAND_EXP_BOTTLE, 1_500),
             new Bottle(14, Text.of("<9>Titanic Experience Bottle"), ItemType.TITANIC_EXP_BOTTLE, 250_000),
             new Bottle(15, Text.of("<5>Colossal Experience Bottle"), ItemType.COLOSSAL_EXP_BOTTLE, 500_000)
-    };
+    );
 
     private final Map<ItemType, Double> bazaarPrices = new ConcurrentHashMap<>();
 
@@ -64,8 +64,7 @@ public final class GUIExperienceBottles extends StatelessView {
     }
 
     private ItemStack.Builder bottleItem(Bottle bottle, SkyBlockPlayer player) {
-        long experience = Math.round(bottle.baseExperience() * (1 + player.getSkills()
-                .getCurrentLevel(net.swofty.type.skyblockgeneric.skill.SkillCategories.ENCHANTING) * .05));
+        long experience = experienceFrom(bottle, new SkyBlockItem(bottle.itemType()), player);
         int currentLevel = player.getLevel();
         int appliedLevel = levelForExperience(player.getExperience() + experience);
         Double price = bazaarPrices.get(bottle.itemType());
@@ -121,7 +120,7 @@ public final class GUIExperienceBottles extends StatelessView {
         });
     }
 
-    private static long experienceFrom(Bottle bottle, SkyBlockItem item, SkyBlockPlayer player) {
+    public static long experienceFrom(Bottle bottle, SkyBlockItem item, SkyBlockPlayer player) {
         int baseExperience = item.hasComponent(ExperienceBottleComponent.class)
                 ? item.getComponent(ExperienceBottleComponent.class).getBaseExperience()
                 : Math.toIntExact(bottle.baseExperience());
@@ -129,12 +128,12 @@ public final class GUIExperienceBottles extends StatelessView {
         return Math.round(baseExperience * (1 + level * .05));
     }
 
-    private static int levelForExperience(long value) {
+    public static int levelForExperience(long value) {
         if (value <= 352) return (int) (Math.sqrt(value + 9) - 3);
         if (value <= 1_507) return (int) (8.1 + Math.sqrt((2.0 / 5.0) * (value - 195.975)));
         return (int) (18.0555 + Math.sqrt((2.0 / 9.0) * (value - 752.9861)));
     }
 
-    private record Bottle(int slot, Text name, ItemType itemType, long baseExperience) {
+    public record Bottle(int slot, Text name, ItemType itemType, long baseExperience) {
     }
 }
