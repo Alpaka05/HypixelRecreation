@@ -728,6 +728,24 @@ regions:
     y2: 65
     z2: 53
     serverType: SKYBLOCK_HUB
+  - id: moonglade_marsh
+    type: MOONGLADE_MARSH
+    x1: -832
+    y1: 0
+    z1: -160
+    x2: -480
+    y2: 256
+    z2: 160
+    serverType: SKYBLOCK_GALATEA
+  - id: wyrmgrove_tomb
+    type: WYRMGROVE_TOMB
+    x1: -606
+    y1: 84
+    z1: -34
+    x2: -558
+    y2: 104
+    z2: 13
+    serverType: SKYBLOCK_GALATEA
   - id: tangleburgs_path
     type: TANGLEBURGS_PATH
     x1: -533

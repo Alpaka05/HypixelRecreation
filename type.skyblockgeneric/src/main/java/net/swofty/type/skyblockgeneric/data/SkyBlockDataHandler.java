@@ -629,6 +629,9 @@ public class SkyBlockDataHandler extends DataHandler {
         BITS("bits", false, false, false,
                 DatapointInteger.class, new DatapointInteger("bits", 0)),
 
+        AGATHA_COUPONS("agatha_coupons", false, false, false,
+                DatapointInteger.class, new DatapointInteger("agatha_coupons", 0)),
+
         GEMS("gems", false, false, false,
                 DatapointInteger.class, new DatapointInteger("gems", 0)),
 

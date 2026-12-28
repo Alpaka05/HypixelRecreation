@@ -102,6 +102,8 @@ public enum ItemType {
 
   AGARIMOO_TONGUE,
 
+  AGATHA_COUPON,
+
   AIMING_BOW,
 
   AIR,

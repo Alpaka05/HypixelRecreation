@@ -14,6 +14,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
+import net.swofty.type.skyblockgeneric.foraging.AgathaContest;
 import net.swofty.type.skyblockgeneric.foraging.ForagingTreeManager;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
@@ -183,6 +184,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
         ));
 
         for (SkyBlockItem drop : drops) {
+            AgathaContest.onLogs(player, drop.getAttributeHandler().getPotentialType(), drop.getAmount());
             player.giveLoot(drop, drop.getAmount(), harvested.position().asPos());
         }
     }

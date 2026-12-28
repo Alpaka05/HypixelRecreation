@@ -100,6 +100,15 @@ public final class StandardMobDefinitions {
             new MobType[]{MobType.ANIMAL, MobType.SPOOKY}, drop(ItemType.ACACIA_LOG, 1, 15, UNCOMMON),
             drop(ItemType.SPRUCE_LOG, 1, 15, UNCOMMON), drop(ItemType.DARK_OAK_LOG, 1, 15, UNCOMMON));
 
+    public static final MobDefinition CHILLBLADE = hostile("CHILLBLADE", "Chillblade", EntityType.STRAY,
+            15, 400, 200, 16, 5, 22, RegionType.WYRMGROVE_TOMB, 10, Material.BONE, 15, 2,
+            new MobType[]{MobType.WOODLAND, MobType.SKELETAL}, drop(ItemType.BONE, 2, 3, 100, COMMON),
+            drop(ItemType.RUNEBLADE_TALISMAN, 1, 5, UNCOMMON));
+    public static final MobDefinition CHILLSHOT = hostile("CHILLSHOT", "Chillshot", EntityType.STRAY,
+            14, 400, 150, 15, 4, 21, RegionType.WYRMGROVE_TOMB, 10, Material.BONE, 15, 2,
+            new MobType[]{MobType.WOODLAND, MobType.SKELETAL}, drop(ItemType.BONE, 2, 3, 100, COMMON),
+            drop(ItemType.RUNEBLADE_TALISMAN, 1, 5, UNCOMMON));
+
     private StandardMobDefinitions() {
     }
 

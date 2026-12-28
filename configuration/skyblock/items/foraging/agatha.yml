@@ -1,0 +1,8 @@
+items:
+  - id: AGATHA_COUPON
+    material: NAME_TAG
+    name: "Agatha's Coupon"
+    rarity: UNCOMMON
+    components:
+      - id: SELLABLE
+        value: 10000
