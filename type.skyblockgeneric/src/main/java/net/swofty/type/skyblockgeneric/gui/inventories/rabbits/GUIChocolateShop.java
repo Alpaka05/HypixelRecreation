@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.gui.inventories.rabbits;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
@@ -13,6 +14,7 @@ import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointChocolateFactory;
 import net.swofty.type.skyblockgeneric.rabbits.ChocolateFactoryHelper;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -126,7 +128,7 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
 
                     <e>Click to trade!""",
                     ChocolateFactoryHelper.formatChocolate(250_000_000L));
-        }, (click, c) -> handlePurchase((SkyBlockPlayer) c.player(), 250_000_000L, "<f>Nibble Chocolate Stick", 1, c));
+        }, (click, c) -> purchaseAccessory((SkyBlockPlayer) c.player(), 250_000_000L, ItemType.NIBBLE_CHOCOLATE_STICK, null, "<f>Nibble Chocolate Stick", 1, c));
 
         // Slot 13: Smooth Chocolate Bar
         layout.slot(13, (s, c) -> {
@@ -157,7 +159,7 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
 
                     <e>Click to trade!""",
                     ChocolateFactoryHelper.formatChocolate(1_000_000_000L));
-        }, (click, c) -> handlePurchase((SkyBlockPlayer) c.player(), 1_000_000_000L, "<a>Smooth Chocolate Bar", 1, c));
+        }, (click, c) -> purchaseAccessory((SkyBlockPlayer) c.player(), 1_000_000_000L, ItemType.SMOOTH_CHOCOLATE_BAR, ItemType.NIBBLE_CHOCOLATE_STICK, "<a>Smooth Chocolate Bar", 1, c));
 
         // Slot 14: Rich Chocolate Chunk
         layout.slot(14, (s, c) -> {
@@ -188,7 +190,7 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
 
                     <e>Click to trade!""",
                     ChocolateFactoryHelper.formatChocolate(2_000_000_000L));
-        }, (click, c) -> handlePurchase((SkyBlockPlayer) c.player(), 2_000_000_000L, "<9>Rich Chocolate Chunk", 2, c));
+        }, (click, c) -> purchaseAccessory((SkyBlockPlayer) c.player(), 2_000_000_000L, ItemType.RICH_CHOCOLATE_CHUNK, ItemType.SMOOTH_CHOCOLATE_BAR, "<9>Rich Chocolate Chunk", 2, c));
 
         // Slot 15: Ganache Chocolate Slab
         layout.slot(15, (s, c) -> {
@@ -219,7 +221,7 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
 
                     <e>Click to trade!""",
                     ChocolateFactoryHelper.formatChocolate(3_000_000_000L));
-        }, (click, c) -> handlePurchase((SkyBlockPlayer) c.player(), 3_000_000_000L, "<5>Ganache Chocolate Slab", 2, c));
+        }, (click, c) -> purchaseAccessory((SkyBlockPlayer) c.player(), 3_000_000_000L, ItemType.GANACHE_CHOCOLATE_SLAB, ItemType.RICH_CHOCOLATE_CHUNK, "<5>Ganache Chocolate Slab", 2, c));
 
         // Slot 16: Prestige Chocolate Realm
         layout.slot(16, (s, c) -> {
@@ -250,7 +252,7 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
 
                     <e>Click to trade!""",
                     ChocolateFactoryHelper.formatChocolate(4_500_000_000L));
-        }, (click, c) -> handlePurchase((SkyBlockPlayer) c.player(), 4_500_000_000L, "<6>Prestige Chocolate Realm", 3, c));
+        }, (click, c) -> purchaseAccessory((SkyBlockPlayer) c.player(), 4_500_000_000L, ItemType.PRESTIGE_CHOCOLATE_REALM, ItemType.GANACHE_CHOCOLATE_SLAB, "<6>Prestige Chocolate Realm", 3, c));
 
         // Slot 19: Dark Cacao Truffle
         layout.slot(19, (s, c) -> {
@@ -547,12 +549,23 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
                 Text.of(requirement)));
     }
 
-    private void handlePurchase(SkyBlockPlayer player, long cost, String itemName, int requiredPrestige, ViewContext c) {
+    private void purchaseAccessory(SkyBlockPlayer player, long cost, ItemType accessory, @Nullable ItemType previousTier,
+                                   String itemName, int requiredPrestige, ViewContext c) {
+        if (previousTier != null && player.getAmountInInventory(previousTier) == 0) {
+            player.sendMessage("<c>You don't have the required items!");
+            return;
+        }
+        if (!handlePurchase(player, cost, itemName, requiredPrestige, c)) return;
+        if (previousTier != null) player.removeItemFromPlayer(previousTier, 1);
+        player.addAndUpdateItem(accessory);
+    }
+
+    private boolean handlePurchase(SkyBlockPlayer player, long cost, String itemName, int requiredPrestige, ViewContext c) {
         DatapointChocolateFactory.ChocolateFactoryData data = ChocolateFactoryHelper.getData(player);
 
         if (data.getPrestigeLevel() < requiredPrestige) {
             player.sendMessage("<c>You don't meet the requirements for this item!");
-            return;
+            return false;
         }
 
         if (data.getChocolate() >= cost) {
@@ -562,8 +575,10 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
             player.sendMessage("<a>Purchased {} <a>for <6>{} Chocolate<a>!", Text.of(itemName),
                     ChocolateFactoryHelper.formatChocolate(cost));
             c.session(State.class).refresh();
+            return true;
         } else {
             player.sendMessage("<c>You don't have enough Chocolate!");
+            return false;
         }
     }
 
