@@ -197,7 +197,7 @@ public class ItemConfigParser {
 						int level = type == ItemRequirementsComponent.Type.DUNGEON_TIER
 								? requirement.getInt("tier", 0)
 								: requirement.getInt("level", 0);
-						requirements.add(new ItemRequirementsComponent.Requirement(
+						requirements.add(ItemRequirementsComponent.Requirement.parse(
 								type, category, level, requirement.getString("description", "pending progression")));
 					}
 					yield new ItemRequirementsComponent(requirements);

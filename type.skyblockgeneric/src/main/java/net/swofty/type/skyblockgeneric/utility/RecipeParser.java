@@ -8,6 +8,7 @@ import net.swofty.type.skyblockgeneric.item.crafting.CraftingRequirements;
 import net.swofty.type.skyblockgeneric.item.crafting.ShapedRecipe;
 import net.swofty.type.skyblockgeneric.item.crafting.ShapelessRecipe;
 import net.swofty.type.skyblockgeneric.item.crafting.SkyBlockRecipe;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRewards;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -257,7 +258,7 @@ public final class RecipeParser {
         result.setAmount(amount);
 
         ShapelessRecipe recipe = new ShapelessRecipe(craftingType, result, amount,
-                player -> new SkyBlockRecipe.CraftingResult(true, null));
+                player -> SlayerRewards.canCraft(player, result.getAttributeHandler().getPotentialType()));
 
         for (Map<String, Object> ingredient : ingredients) {
             String materialType = requiredString(ingredient, "type", "ingredient");
@@ -283,7 +284,7 @@ public final class RecipeParser {
 
         result.setAmount(integer(asMap(config.get("result"), "result"), "amount", 1));
         return new ShapedRecipe(craftingType, result, ingredientMap, pattern,
-                player -> new SkyBlockRecipe.CraftingResult(true, null));
+                player -> SlayerRewards.canCraft(player, result.getAttributeHandler().getPotentialType()));
     }
 
     private static SkyBlockItem parseResult(Map<String, Object> resultConfig) {

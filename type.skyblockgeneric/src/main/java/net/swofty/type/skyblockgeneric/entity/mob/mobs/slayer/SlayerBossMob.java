@@ -8,8 +8,10 @@ import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.timer.Task;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
+import net.swofty.type.skyblockgeneric.slayer.SlayerLoot;
 import net.swofty.type.skyblockgeneric.slayer.SlayerService;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -187,6 +189,10 @@ public final class SlayerBossMob extends SkyBlockMob {
 
     @Override
     public boolean damage(@org.jetbrains.annotations.NotNull Damage damage) {
+        if (damage.getAttacker() instanceof SkyBlockPlayer attacker
+            && !SlayerService.canFight(attacker, ownerUuid, live().type(), live().tier().tier())) {
+            return false;
+        }
         float amount = damage.getAmount();
         float modified = ability.modifyIncomingDamage(this, damage, amount);
         if (modified <= 0F) {
@@ -206,7 +212,21 @@ public final class SlayerBossMob extends SkyBlockMob {
         ability.onDeath(this);
         abilityTasks.forEach(Task::cancel);
         abilityTasks.clear();
-        super.kill();
+        try {
+            super.kill();
+        } finally {
+            SlayerService.handleBossDeath(this);
+        }
+    }
+
+    @Override
+    protected @Nullable SkyBlockPlayer lootRecipient(@Nullable SkyBlockPlayer killer) {
+        return SlayerService.loadedPlayer(ownerUuid);
+    }
+
+    @Override
+    protected void awardDrops(SkyBlockPlayer player, @Nullable SkyBlockLootTable table, boolean shared) {
+        SlayerLoot.award(player, this, !shared);
     }
 
     private SlayerBossProfile live() {

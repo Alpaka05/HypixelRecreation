@@ -1,10 +1,13 @@
 package net.swofty.type.hub.npcs;
 
 import net.minestom.server.coordinate.Pos;
+import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.gui.inventories.slayer.GUISlayer;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCMaddoxTheSlayer extends HypixelNPC {
 
@@ -39,7 +42,27 @@ public class NPCMaddoxTheSlayer extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        e.player().openView(new net.swofty.type.skyblockgeneric.gui.inventories.slayer.GUISlayer());
+        SkyBlockPlayer player = (SkyBlockPlayer) e.player();
+        if (isInDialogue(player)) return;
+        if (player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_MADDOX)) {
+            player.openView(new GUISlayer());
+            return;
+        }
+        setDialogue(player, "initial-hello").thenRun(() -> {
+            player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_MADDOX, true);
+            player.openView(new GUISlayer());
+        });
+    }
+
+    @Override
+    public DialogueSet[] dialogues(HypixelPlayer player) {
+        return new DialogueSet[]{
+                DialogueSet.builder().key("initial-hello").lines(
+                        "Do you thirst for adventure?",
+                        "Do you wish to slay the mightiest beasts of the land?",
+                        "Complete <5>Slayer Quests <f>and fight bosses to unlock exotic rewards!"
+                ).build()
+        };
     }
 
 }

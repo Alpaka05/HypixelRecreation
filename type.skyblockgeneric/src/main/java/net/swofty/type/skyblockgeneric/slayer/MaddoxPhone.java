@@ -9,6 +9,7 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.gui.inventories.slayer.GUISlayer;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -22,15 +23,43 @@ public final class MaddoxPhone {
         "Hello?", "Someone answers!", "How does a lobster answer? Shello!", "Hey what do you need?",
         "You hear the line pick up...", "You again? What do you want this time?"
     };
-    private static final Map<UUID, Long> CALLING = new ConcurrentHashMap<>();
+    private static final String[] BUSY = {
+        "Please leave your message after the beep.",
+        "How can you tell if a bee is on the phone? You get a buzzy signal!",
+        "The phone keeps ringing, is it broken?",
+        "The phone picks up but it immediately hangs up!",
+        "What did the cat say on the phone? Can you hear meow?",
+        "No answer.",
+        "Seems like it's not picking up!",
+        "\"Your call is important to us, please stay on the line\", so you hang up."
+    };
+    private static final long COOLDOWN_MS = 20_000L;
+
+    private record Call(long at, int retries) {
+    }
+
+    private static final Map<UUID, Call> LAST_CALL = new ConcurrentHashMap<>();
+
+    static void hangUp(UUID player) {
+        LAST_CALL.remove(player);
+    }
 
     public static void call(SkyBlockPlayer player) {
         long now = System.currentTimeMillis();
-        Long since = CALLING.get(player.getUuid());
-        if (since != null && now - since < 3_000) {
+        if (HypixelConst.getTypeLoader().getType().name().contains("DUNGEON")) {
+            player.sendMessage("<c>There is no reception in here!");
             return;
         }
-        CALLING.put(player.getUuid(), now);
+        Call last = LAST_CALL.get(player.getUuid());
+        if (last != null && now - last.at() < COOLDOWN_MS) {
+            int retries = last.retries() + 1;
+            LAST_CALL.put(player.getUuid(), new Call(last.at(), retries));
+            player.sendMessage("<c>✆ {}", retries % 3 == 0
+                ? "HEY IT'S NOT PICKING UP STOP TRYING!"
+                : BUSY[(int) (Math.random() * BUSY.length)]);
+            return;
+        }
+        LAST_CALL.put(player.getUuid(), new Call(now, 0));
         String[] rings = {"Ring...", "Ring... Ring...", "Ring... Ring... Ring..."};
         for (int i = 0; i < rings.length; i++) {
             String ring = rings[i];
@@ -42,7 +71,6 @@ public final class MaddoxPhone {
             }, TaskSchedule.tick(i * 10), TaskSchedule.stop());
         }
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
-            CALLING.remove(player.getUuid());
             if (!player.isOnline()) {
                 return;
             }

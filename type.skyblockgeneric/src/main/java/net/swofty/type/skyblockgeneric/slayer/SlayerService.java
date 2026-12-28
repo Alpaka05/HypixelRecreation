@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.kyori.adventure.key.Key;
@@ -14,7 +15,10 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
+import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.generic.user.categories.Rank;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSlayer;
 import net.swofty.type.skyblockgeneric.elections.ElectionManager;
@@ -23,7 +27,8 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossProfile;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
-import net.swofty.type.skyblockgeneric.slayer.blaze.InfernoMiniBosses;
+import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,21 +41,25 @@ import org.jetbrains.annotations.Nullable;
  *   <li>sidebar: {@code Slayer Quest}, {@code Inferno Demonlord I}, {@code (1.2k/4.8k) Combat XP},
  *       {@code Slay the boss!}, {@code Boss slain!}</li>
  *   <li>chat: {@code SLAYER QUEST STARTED!}, {@code » Slay 2,400 Combat XP worth of Blazes.},
- *       {@code NICE! SLAYER BOSS SLAIN!}, {@code SLAYER QUEST COMPLETE!}, {@code SLAYER QUEST FAILED!}</li>
+ *       {@code NICE! SLAYER BOSS SLAIN!}, {@code » Talk to Maddox to claim your Blaze Slayer XP!},
+ *       {@code SLAYER QUEST COMPLETE!}, {@code SLAYER QUEST FAILED!}</li>
  * </ul>
  * Grinding progress goes to the sidebar only; Hypixel sends no chat line per kill.
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class SlayerService {
-    /** How long "Boss slain!" stays on the sidebar after a kill. Hypixel keeps it about four seconds. */
-    private static final long SLAIN_DISPLAY_MS = 4_000L;
     /** Grace after joining before a quest whose boss is not on this server counts as lost. */
     private static final long JOIN_GRACE_MS = 5_000L;
+    /** Quest progress needed since the last mini-boss before another one can come. */
+    private static final double MINI_BOSS_PROGRESS = 0.19D;
+    private static final double MINI_BOSS_CHANCE = 0.20D;
+    /** Wolf Slayer LVL 8. */
+    private static final double RAISED_MINI_BOSS_CHANCE = 0.30D;
+    private static final long MINI_BOSS_COOLDOWN_MS = 1_000L;
 
     /** Bosses alive on this server, by owner. */
     private static final Map<UUID, ActiveBoss> ACTIVE_BOSSES = new ConcurrentHashMap<>();
-    /** Recently finished quests, by owner, for the sidebar's "Boss slain!" line. */
-    private static final Map<UUID, SlainQuest> RECENTLY_SLAIN = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> LAST_MINI_BOSS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> SEEN_SINCE = new ConcurrentHashMap<>();
 
     private static boolean started;
@@ -67,101 +76,186 @@ public final class SlayerService {
     }
 
     public static StartResult startQuest(SkyBlockPlayer player, SlayerType type, SlayerTier tier) {
-        DatapointSlayer.SlayerData data = data(player);
-        if (data.getActiveQuest() != null) {
-            return StartResult.alreadyActive(data.getActiveQuest());
-        }
-
-        SlayerDefinition definition = SlayerRegistry.get(type);
-        if (definition == null || !definition.enabled()) {
-            return StartResult.unavailable(type);
-        }
-
-        SlayerTierDefinition tierDefinition = definition.tiers().get(tier);
-        if (tierDefinition == null) {
-            return StartResult.missingTier(type, tier);
-        }
-
-        // Staff skip the unlock chain so a single slayer can be tested on a fresh profile.
-        boolean staff = player.getRank().isEqualOrHigherThan(net.swofty.type.generic.user.categories.Rank.STAFF);
-        if (definition.unlockRequirement().isPresent() && !staff) {
-            SlayerUnlockRequirement requirement = definition.unlockRequirement().get();
-            if (data.progress(requirement.type()).completions(requirement.tier()) <= 0) {
-                return StartResult.locked(requirement);
+        synchronized (player) {
+            DatapointSlayer.SlayerData data = player.getSlayerData();
+            if (data.getActiveQuest() != null) {
+                return StartResult.alreadyActive(data.getActiveQuest());
             }
+
+            SlayerDefinition definition = SlayerRegistry.get(type);
+            if (definition == null || !definition.enabled()) {
+                return StartResult.unavailable(type);
+            }
+
+            SlayerTierDefinition tierDefinition = definition.tiers().get(tier);
+            if (tierDefinition == null) {
+                return StartResult.missingTier(type, tier);
+            }
+
+            String missing = missingRequirement(player, definition, tier);
+            if (missing != null) {
+                return StartResult.locked(missing);
+            }
+
+            int cost = questCost(player, tierDefinition);
+            if (player.getCoins() < cost) {
+                return StartResult.notEnoughCoins(cost);
+            }
+            player.removeCoins(cost);
+
+            SlayerQuest quest = SlayerQuest.start(type, tier);
+            data.setActiveQuest(quest);
+            save(player, data);
+
+            player.sendMessage("  <5><l>SLAYER QUEST STARTED!");
+            player.sendMessage("   <5><l>»</l> <7>Slay <c>{} Combat XP <7>worth of {}<7>.",
+                SlayerFormat.commas(tierDefinition.requiredCombatXp()), type.pluralMobName());
+            player.playSound(Sound.sound(Key.key("entity.wither.spawn"), Sound.Source.PLAYER, 0.5f, 1.5f));
+            return StartResult.started(quest);
         }
+    }
 
-        int cost = questCost(tierDefinition);
-        if (player.getCoins() < cost) {
-            return StartResult.notEnoughCoins(cost);
+    public static int questCost(SkyBlockPlayer player, SlayerTierDefinition tier) {
+        return SlayerRewards.questCost(player.getSlayerData(), tier,
+            ElectionManager.isPerkActive(SkyBlockMayor.Perk.SLASHED_PRICING));
+    }
+
+    /** What the player still needs for this boss and tier, or null. */
+    public static @Nullable String missingRequirement(SkyBlockPlayer player, SlayerDefinition definition, SlayerTier tier) {
+        // Staff skip the unlock chain so a single slayer can be tested on a fresh profile.
+        if (player.getRank().isEqualOrHigherThan(Rank.STAFF)) {
+            return null;
         }
+        return SlayerRewards.missingRequirement(player.getSlayerData(),
+            player.getSkills().getCurrentLevel(SkillCategories.COMBAT), definition, tier);
+    }
 
-        player.removeCoins(cost);
-        SlayerQuest quest = new SlayerQuest(type, tier, System.currentTimeMillis(), 0, false, null);
-        data.setActiveQuest(quest);
-        save(player, data);
-        RECENTLY_SLAIN.remove(player.getUuid());
+    /** Someone else's boss or mini-boss can only be hurt by players who could start that quest themselves. */
+    public static boolean canFight(SkyBlockPlayer attacker, UUID owner, SlayerType type, SlayerTier tier) {
+        SlayerDefinition definition = SlayerRegistry.get(type);
+        return attacker.getUuid().equals(owner) || definition == null
+            || missingRequirement(attacker, definition, tier) == null;
+    }
 
-        player.sendMessage("  <5><l>SLAYER QUEST STARTED!");
-        player.sendMessage("   <5><l>»</l> <7>Slay <c>{} Combat XP <7>worth of {}<7>.",
-            SlayerFormat.commas(tierDefinition.requiredCombatXp()), type.pluralMobName());
-        player.playSound(Sound.sound(Key.key("entity.wither.spawn"), Sound.Source.PLAYER, 0.5f, 1.5f));
-        return StartResult.started(quest);
+    /** Starts the same quest again; what the purse is short of comes from the bank. */
+    private static void restartQuest(SkyBlockPlayer player, SlayerType type, SlayerTier tier) {
+        SlayerTierDefinition definition = SlayerRegistry.get(type).tiers().get(tier);
+        double missing = questCost(player, definition) - player.getCoins();
+        if (missing <= 0) {
+            startOrExplain(player, type, tier);
+            return;
+        }
+        // A co-op bank is locked across servers, which must not hold up the tick a boss dies in.
+        Thread.startVirtualThread(() -> {
+            if (PersonalBankService.withdraw(player, missing)) {
+                player.addCoins(missing);
+                player.sendMessage("<7>Took <6>{} coins <7>from your bank for auto-slayer...",
+                    SlayerFormat.sidebar(Math.round(missing)));
+            }
+            startOrExplain(player, type, tier);
+        });
+    }
+
+    private static void startOrExplain(SkyBlockPlayer player, SlayerType type, SlayerTier tier) {
+        StartResult result = startQuest(player, type, tier);
+        if (!result.success()) {
+            player.sendMessage("<c>{}", result.message());
+        }
     }
 
     public static void cancelQuest(SkyBlockPlayer player) {
-        DatapointSlayer.SlayerData data = data(player);
-        if (data.getActiveQuest() == null) {
-            player.sendMessage("<c>You do not have an active Slayer quest.");
-            return;
+        synchronized (player) {
+            DatapointSlayer.SlayerData data = player.getSlayerData();
+            SlayerQuest quest = data.getActiveQuest();
+            if (quest == null) {
+                player.sendMessage("<c>You do not have an active Slayer quest.");
+                return;
+            }
+            if (quest.slain()) {
+                sendClaimReminder(player, quest);
+                return;
+            }
+            despawnBoss(player.getUuid());
+            data.setActiveQuest(null);
+            save(player, data);
+            player.sendMessage("<c>Your Slayer Quest has been cancelled!");
         }
-        despawnBoss(player.getUuid());
-        data.setActiveQuest(null);
+    }
+
+    public static void setAutoSlayer(SkyBlockPlayer player, boolean enabled) {
+        DatapointSlayer.SlayerData data = player.getSlayerData();
+        data.setAutoSlayer(enabled);
         save(player, data);
-        player.sendMessage("<c>Your Slayer Quest has been cancelled!");
     }
 
     public static void handleMobKill(SkyBlockPlayer player, SkyBlockMob mob) {
-        DatapointSlayer.SlayerData data = data(player);
-        SlayerQuest quest = data.getActiveQuest();
-        if (quest == null || mob == null) {
+        if (mob == null || mob instanceof SlayerBossMob || HypixelConst.isIslandServer()) {
             return;
         }
-
-        if (mob instanceof SlayerBossMob bossMob) {
-            completeBoss(player, data, quest, bossMob);
-            return;
-        }
-
-        if (quest.bossSpawned()) {
-            return;
-        }
-
-        SlayerDefinition definition = SlayerRegistry.get(quest.type());
-        if (definition == null || !definition.accepts(mob)) {
-            return;
-        }
-
-        SlayerTierDefinition tierDefinition = definition.tiers().get(quest.tier());
-        if (tierDefinition == null) {
-            return;
-        }
-
-        // One kill never fills more than 75 % of a quest (Hypixel, patch 0.20.9).
-        int gainedXp = (int) Math.min(mob.getOtherLoot().getSkillXPAmount(), tierDefinition.requiredCombatXp() * 0.75D);
-        gainedXp = Math.max(1, gainedXp);
-        SlayerQuest progressedQuest = quest.addCombatXp(gainedXp, tierDefinition.requiredCombatXp());
-        if (progressedQuest.combatXp() >= tierDefinition.requiredCombatXp()) {
-            SlayerBossMob boss = spawnBoss(player, definition, tierDefinition, mob.getPosition());
-            if (boss != null) {
-                progressedQuest = progressedQuest.markBossSpawned(boss.getUuid());
+        synchronized (player) {
+            DatapointSlayer.SlayerData data = player.getSlayerData();
+            SlayerQuest quest = data.getActiveQuest();
+            if (quest == null || quest.bossSpawned()) {
+                return;
             }
-        } else if (!(mob instanceof SlayerMiniBossMob)) {
-            InfernoMiniBosses.onQuestKill(player, progressedQuest, tierDefinition, mob.getPosition());
-        }
 
-        data.setActiveQuest(progressedQuest);
-        save(player, data);
+            SlayerDefinition definition = SlayerRegistry.get(quest.type());
+            SlayerTierDefinition tierDefinition = definition == null ? null : definition.tiers().get(quest.tier());
+            if (tierDefinition == null) {
+                return;
+            }
+            boolean counts = mob instanceof SlayerMiniBossMob miniBoss
+                ? miniBoss.kind().slayer() == quest.type()
+                : definition.accepts(mob);
+            int gainedXp = questXp(mob.getOtherLoot().getSkillXPAmount(), tierDefinition);
+            if (!counts || gainedXp <= 0) {
+                return;
+            }
+
+            SlayerQuest progressedQuest = quest.addCombatXp(gainedXp, tierDefinition.requiredCombatXp());
+            if (progressedQuest.combatXp() >= tierDefinition.requiredCombatXp()) {
+                SlayerBossMob boss = spawnBoss(player, definition, tierDefinition, mob.getPosition());
+                if (boss != null) {
+                    progressedQuest = progressedQuest.markBossSpawned(boss.getUuid());
+                }
+            } else if (trySpawnMiniBoss(player, data, progressedQuest, tierDefinition, mob.getPosition())) {
+                progressedQuest = progressedQuest.markMiniBossSpawned();
+            }
+
+            data.setActiveQuest(progressedQuest);
+            save(player, data);
+        }
+    }
+
+    /** One kill never fills more than 75 % of a quest (Hypixel, patch 0.20.9). */
+    static int questXp(long mobXp, SlayerTierDefinition tier) {
+        return (int) Math.min(mobXp, tier.requiredCombatXp() * 0.75D);
+    }
+
+    static boolean miniBossDue(SlayerQuest quest, int requiredCombatXp) {
+        return quest.tier().number() >= 3
+            && quest.combatXp() - quest.miniBossXp() >= requiredCombatXp * MINI_BOSS_PROGRESS;
+    }
+
+    private static boolean trySpawnMiniBoss(SkyBlockPlayer player, DatapointSlayer.SlayerData data, SlayerQuest quest,
+                                            SlayerTierDefinition tier, Pos at) {
+        long now = System.currentTimeMillis();
+        if (player.getInstance() == null || !miniBossDue(quest, tier.requiredCombatXp())
+            || now - LAST_MINI_BOSS.getOrDefault(player.getUuid(), 0L) < MINI_BOSS_COOLDOWN_MS) {
+            return false;
+        }
+        double chance = SlayerRewards.level(data, SlayerType.SVEN_PACKMASTER) >= 8
+            ? RAISED_MINI_BOSS_CHANCE : MINI_BOSS_CHANCE;
+        boolean strong = Math.random() < SlayerMiniBossMob.Kind.strongChance(quest.type(), quest.tier());
+        SlayerMiniBossMob.Kind kind = SlayerMiniBossMob.Kind.of(quest.type(), quest.tier(), strong);
+        if (kind == null || Math.random() >= chance) {
+            return false;
+        }
+        LAST_MINI_BOSS.put(player.getUuid(), now);
+        SlayerMiniBossMob.create(player.getUuid(), kind).setInstance(player.getInstance(), at);
+        player.sendMessage("<c><l>SLAYER MINI-BOSS </l><c>{} <c>has spawned!", kind.displayName());
+        player.playSound(Sound.sound(Key.key("entity.wither.ambient"), Sound.Source.HOSTILE, 1f, 1.2f));
+        return true;
     }
 
     /** Called from {@link SkyBlockPlayer#kill()}: dying with a boss up fails the quest, as on Hypixel. */
@@ -169,8 +263,8 @@ public final class SlayerService {
         if (player.getSkyblockDataHandler() == null) {
             return;
         }
-        SlayerQuest quest = data(player).getActiveQuest();
-        if (quest == null || !quest.bossSpawned()) {
+        SlayerQuest quest = player.getSlayerData().getActiveQuest();
+        if (quest == null || !quest.fightingBoss()) {
             return;
         }
         failQuest(player, "You died! What a noob!");
@@ -179,7 +273,8 @@ public final class SlayerService {
     /** The owner left this server: their boss cannot follow them, so it goes. */
     public static void handleDisconnect(SkyBlockPlayer player) {
         despawnBoss(player.getUuid());
-        RECENTLY_SLAIN.remove(player.getUuid());
+        LAST_MINI_BOSS.remove(player.getUuid());
+        MaddoxPhone.hangUp(player.getUuid());
         SEEN_SINCE.remove(player.getUuid());
     }
 
@@ -198,13 +293,11 @@ public final class SlayerService {
     }
 
     public static int slayerLevel(SkyBlockPlayer player, SlayerType type) {
-        SlayerDefinition definition = SlayerRegistry.get(type);
-        return definition == null ? 0 : definition.levelForXp(data(player).progress(type).getXp());
+        return SlayerRewards.level(player.getSlayerData(), type);
     }
 
     public static QuestStatus status(SkyBlockPlayer player) {
-        DatapointSlayer.SlayerData data = data(player);
-        SlayerQuest quest = data.getActiveQuest();
+        SlayerQuest quest = player.getSlayerData().getActiveQuest();
         if (quest == null) {
             return QuestStatus.none();
         }
@@ -223,29 +316,22 @@ public final class SlayerService {
      * </pre>
      */
     public static boolean appendSidebar(SkyBlockPlayer player, TextBody.Section section) {
-        SlayerType type;
-        SlayerTier tier;
-        Text progress;
-
-        SlainQuest slain = RECENTLY_SLAIN.get(player.getUuid());
         QuestStatus status = status(player);
-        if (status.active() && status.tier() != null) {
-            SlayerQuest quest = status.quest();
-            type = quest.type();
-            tier = quest.tier();
-            if (quest.bossSpawned()) {
-                progress = Text.of("<e>Slay the boss!");
-            } else {
-                progress = Text.of("<7>(<e>{}<7>/<c>{}<7>) Combat XP",
-                    SlayerFormat.sidebar(quest.combatXp()),
-                    SlayerFormat.sidebar(status.tier().requiredCombatXp()));
-            }
-        } else if (slain != null && System.currentTimeMillis() - slain.at() < SLAIN_DISPLAY_MS) {
-            type = slain.type();
-            tier = slain.tier();
-            progress = Text.of("<a>Boss slain!");
-        } else {
+        if (!status.active() || status.tier() == null) {
             return false;
+        }
+        SlayerQuest quest = status.quest();
+        SlayerType type = quest.type();
+        SlayerTier tier = quest.tier();
+        Text progress;
+        if (quest.slain()) {
+            progress = Text.of("<a>Boss slain!");
+        } else if (quest.bossSpawned()) {
+            progress = Text.of("<e>Slay the boss!");
+        } else {
+            progress = Text.of("<7>(<e>{}<7>/<c>{}<7>) Combat XP",
+                SlayerFormat.sidebar(quest.combatXp()),
+                SlayerFormat.sidebar(status.tier().requiredCombatXp()));
         }
 
         section.line(Text.literal(" "));
@@ -255,59 +341,122 @@ public final class SlayerService {
         return true;
     }
 
-    private static void completeBoss(SkyBlockPlayer player, DatapointSlayer.SlayerData data, SlayerQuest quest, SlayerBossMob bossMob) {
-        if (!bossMob.getOwnerUuid().equals(player.getUuid())) {
+    /** The boss died, by whoever's hand: its owner gets the credit. */
+    public static void handleBossDeath(SlayerBossMob boss) {
+        UUID owner = boss.getOwnerUuid();
+        ACTIVE_BOSSES.computeIfPresent(owner, (_, active) -> active.boss() == boss ? null : active);
+        SkyBlockPlayer player = loadedPlayer(owner);
+        if (player == null) {
             return;
         }
-        ACTIVE_BOSSES.remove(player.getUuid());
+        synchronized (player) {
+            DatapointSlayer.SlayerData data = player.getSlayerData();
+            SlayerQuest quest = data.getActiveQuest();
+            if (quest == null || !quest.fightingBoss() || !boss.getUuid().equals(quest.bossUuid())) {
+                return;
+            }
+            data.setActiveQuest(quest.markSlain());
+            save(player, data);
 
-        SlayerDefinition definition = SlayerRegistry.get(quest.type());
-        SlayerTierDefinition tierDefinition = definition == null ? null : definition.tiers().get(quest.tier());
-        if (definition == null || tierDefinition == null) {
-            return;
+            player.sendMessage("  <6><l>NICE! SLAYER BOSS SLAIN!");
+            if (player.isBoosterCookieActive()) {
+                player.addBits(quest.tier().bits());
+            }
+            heal(player, quest.tier(), SlayerRewards.level(data, quest.type()));
+
+            if (!data.isAutoSlayer() || SlayerRewards.bonusLevel(data) < SlayerRewards.AUTO_SLAYER_LEVEL) {
+                sendClaimReminder(player, quest);
+                return;
+            }
+            claim(player);
+            restartQuest(player, quest.type(), quest.tier());
         }
+    }
 
-        DatapointSlayer.SlayerProgress progress = data.progress(quest.type());
-        int slayerXp = slayerXpReward(tierDefinition);
-        progress.setXp(progress.getXp() + slayerXp);
-        progress.addCompletion(quest.tier());
-        data.setActiveQuest(null);
-        save(player, data);
-        RECENTLY_SLAIN.put(player.getUuid(), new SlainQuest(quest.type(), quest.tier(), System.currentTimeMillis()));
+    /** Turns a slain boss into Slayer XP, levels and RNG Meter progress. */
+    public static void claim(SkyBlockPlayer player) {
+        synchronized (player) {
+            DatapointSlayer.SlayerData data = player.getSlayerData();
+            SlayerQuest quest = data.getActiveQuest();
+            SlayerDefinition definition = quest == null ? null : SlayerRegistry.get(quest.type());
+            SlayerTierDefinition tier = definition == null ? null : definition.tiers().get(quest.tier());
+            if (tier == null || !quest.slain()) {
+                return;
+            }
 
-        player.sendMessage("  <6><l>NICE! SLAYER BOSS SLAIN!");
-        player.sendMessage("  <a><l>SLAYER QUEST COMPLETE!");
+            DatapointSlayer.SlayerProgress progress = data.progress(quest.type());
+            int slayerXp = slayerXpReward(tier);
+            progress.addXp(slayerXp);
+            progress.addCompletion(quest.tier());
+            data.setActiveQuest(null);
+
+            player.sendMessage("  <a><l>SLAYER QUEST COMPLETE!");
+            SlayerRewards.grantLevels(player, definition, progress);
+            save(player, data);
+            sendLevelProgress(player, definition, progress);
+            if (SlayerRNGMeter.fills(quest.tier())) {
+                RNGMeterService.ProgressResult meter = RNGMeterService.addProgress(player,
+                    SlayerRNGMeter.of(definition, data), slayerXp);
+                player.sendMessage("   <d>RNG Meter <f>- <d>{} Stored XP", SlayerFormat.commas(Math.round(meter.storedXp())));
+            }
+            player.playSound(Sound.sound(Key.key("entity.player.levelup"), Sound.Source.PLAYER, 1f, 1f));
+        }
+    }
+
+    private static void sendLevelProgress(SkyBlockPlayer player, SlayerDefinition definition,
+                                          DatapointSlayer.SlayerProgress progress) {
         int level = definition.levelForXp(progress.getXp());
         Integer nextLevelXp = definition.xpForLevel(level + 1);
+        String category = definition.type().categoryName();
         if (nextLevelXp == null) {
-            player.sendMessage("   <e>{} Slayer LVL {} <5>- <a><l>LVL MAXED OUT!",
-                quest.type().categoryName(), level);
+            player.sendMessage("   <e>{} Slayer LVL {} <5>- <a><l>LVL MAXED OUT!", category, level);
         } else {
             player.sendMessage("   <e>{} Slayer LVL {} <5>- <7>Next LVL in <d>{} XP<7>!",
-                quest.type().categoryName(), level, SlayerFormat.commas(nextLevelXp - progress.getXp()));
+                category, level, SlayerFormat.commas(nextLevelXp - progress.getXp()));
         }
-        player.playSound(Sound.sound(Key.key("entity.player.levelup"), Sound.Source.PLAYER, 1f, 1f));
+    }
+
+    private static void sendClaimReminder(SkyBlockPlayer player, SlayerQuest quest) {
+        player.sendMessage("   <5><l>»</l> <7>Talk to Maddox to claim your {} Slayer XP!", quest.type().categoryName());
+    }
+
+    /** A slain boss heals its owner every second, longer with each second slayer level. */
+    private static void heal(SkyBlockPlayer player, SlayerTier tier, int level) {
+        AtomicInteger secondsLeft = new AtomicInteger(healSeconds(level));
+        player.scheduler().submitTask(() -> {
+            if (secondsLeft.getAndDecrement() <= 0) {
+                return TaskSchedule.stop();
+            }
+            player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + tier.healPerSecond()));
+            return TaskSchedule.seconds(1);
+        });
+    }
+
+    static int healSeconds(int level) {
+        return 6 + Math.min(level, 9) / 2;
     }
 
     private static void failQuest(SkyBlockPlayer player, String reason) {
-        despawnBoss(player.getUuid());
-        DatapointSlayer.SlayerData data = data(player);
-        if (data.getActiveQuest() == null) {
-            return;
+        synchronized (player) {
+            DatapointSlayer.SlayerData data = player.getSlayerData();
+            if (data.getActiveQuest() == null || !data.getActiveQuest().fightingBoss()) {
+                return;
+            }
+            despawnBoss(player.getUuid());
+            data.setActiveQuest(null);
+            save(player, data);
+            player.sendMessage("  <c><l>SLAYER QUEST FAILED!");
+            player.sendMessage("   <5><l>»</l> <7>{}", reason);
         }
-        data.setActiveQuest(null);
-        save(player, data);
-        player.sendMessage("  <c><l>SLAYER QUEST FAILED!");
-        player.sendMessage("   <5><l>»</l> <7>{}", reason);
     }
 
     private static void tick() {
         long now = System.currentTimeMillis();
-        RECENTLY_SLAIN.values().removeIf(slain -> now - slain.at() > SLAIN_DISPLAY_MS * 4);
-
         ACTIVE_BOSSES.forEach((owner, active) -> {
-            if (active.boss().isRemoved() || active.boss().isDead()) {
-                // Killed by something that is not the owner, or removed by hand.
+            if (active.boss().isDead()) {
+                return; // handleBossDeath takes over
+            }
+            if (active.boss().isRemoved()) {
                 ACTIVE_BOSSES.remove(owner, active);
                 return;
             }
@@ -326,17 +475,17 @@ public final class SlayerService {
                 continue;
             }
             long seen = SEEN_SINCE.computeIfAbsent(player.getUuid(), uuid -> now);
-            SlayerQuest quest = data(player).getActiveQuest();
+            SlayerQuest quest = player.getSlayerData().getActiveQuest();
             // A boss lives on the server it was spawned on. A quest that arrives here with its boss
             // already up (server change, crash) has lost it.
-            if (quest != null && quest.bossSpawned() && !ACTIVE_BOSSES.containsKey(player.getUuid())
+            if (quest != null && quest.fightingBoss() && !ACTIVE_BOSSES.containsKey(player.getUuid())
                 && now - seen > JOIN_GRACE_MS) {
                 failQuest(player, "Your Slayer boss despawned!");
             }
         }
     }
 
-    private static @Nullable SkyBlockPlayer loadedPlayer(UUID uuid) {
+    public static @Nullable SkyBlockPlayer loadedPlayer(UUID uuid) {
         for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
             if (player.getUuid().equals(uuid)) {
                 return player;
@@ -352,14 +501,7 @@ public final class SlayerService {
         }
     }
 
-    private static int questCost(SlayerTierDefinition tierDefinition) {
-        if (ElectionManager.isPerkActive(SkyBlockMayor.Perk.SLASHED_PRICING)) {
-            return Math.max(1, tierDefinition.cost() / 2);
-        }
-        return tierDefinition.cost();
-    }
-
-    private static int slayerXpReward(SlayerTierDefinition tierDefinition) {
+    public static int slayerXpReward(SlayerTierDefinition tierDefinition) {
         if (ElectionManager.isPerkActive(SkyBlockMayor.Perk.SLAYER_XP_BUFF)) {
             return (int) Math.round(tierDefinition.slayerXp() * 1.25D);
         }
@@ -375,7 +517,7 @@ public final class SlayerService {
         SlayerBossProfile profile = new SlayerBossProfile(
             definition.type(),
             tierDefinition,
-            definition.targetMobTypes(),
+            definition.bossMobTypes(),
             definition.type().entityType()
         );
         SlayerBossMob mob = SlayerBossMob.create(player.getUuid(), player.getUsername(), profile);
@@ -386,18 +528,11 @@ public final class SlayerService {
         return mob;
     }
 
-    private static DatapointSlayer.SlayerData data(SkyBlockPlayer player) {
-        return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SLAYER, DatapointSlayer.class).getValue();
-    }
-
     private static void save(SkyBlockPlayer player, DatapointSlayer.SlayerData data) {
         player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SLAYER, DatapointSlayer.class).setValue(data);
     }
 
     private record ActiveBoss(SlayerBossMob boss, long deadline) {
-    }
-
-    private record SlainQuest(SlayerType type, SlayerTier tier, long at) {
     }
 
     public record QuestStatus(
@@ -435,9 +570,8 @@ public final class SlayerService {
             return new StartResult(false, "You need " + cost + " coins to start this quest.", Optional.empty());
         }
 
-        public static StartResult locked(SlayerUnlockRequirement requirement) {
-            return new StartResult(false, "You must slay " + requirement.type().displayName() + " "
-                + requirement.tier().numeral() + " first.", Optional.empty());
+        public static StartResult locked(String requirement) {
+            return new StartResult(false, requirement, Optional.empty());
         }
     }
 }

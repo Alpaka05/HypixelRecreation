@@ -1,84 +1,171 @@
 slayers:
   - id: REVENANT_HORROR
     enabled: true
+    bossMobTypes: [UNDEAD]
     targetMobTypes: [UNDEAD]
+    targetEntityTypes: [ZOMBIE, ZOMBIE_VILLAGER]
     levels:
-      - { level: 1, requiredXp: 5, title: Noob }
-      - { level: 2, requiredXp: 15, title: Novice }
-      - { level: 3, requiredXp: 200, title: Skilled }
-      - { level: 4, requiredXp: 1000, title: Destroyer }
-      - { level: 5, requiredXp: 5000, title: Bulldozer }
-      - { level: 6, requiredXp: 20000, title: Savage }
-      - { level: 7, requiredXp: 100000, title: Deathripper }
-      - { level: 8, requiredXp: 400000, title: Necromancer }
-      - { level: 9, requiredXp: 1000000, title: Grim Reaper }
+      - { level: 1, requiredXp: 5, title: Noob, skyblockXp: 15, stats: { HEALTH: 2 }, recipes: [WAND_OF_HEALING] }
+      - { level: 2, requiredXp: 15, title: Novice, skyblockXp: 25, stats: { HEALTH: 2 }, recipes: [ZOMBIE_RING, REVENANT_VISCERA, SMALL_SLAYER_SACK] }
+      - { level: 3, requiredXp: 200, title: Skilled, skyblockXp: 35, stats: { HEALTH: 3 }, items: [UNDEAD_CATALYST, MADDOX_BATPHONE], recipes: [REVENANT_FALCHION, WAND_OF_MENDING, CRYSTALLIZED_HEART, HEALING_TALISMAN, MADDOX_BATPHONE] }
+      - { level: 4, requiredXp: 1000, title: Destroyer, skyblockXp: 50, stats: { HEALTH: 3 }, recipes: [REVENANT_LEGGINGS, REVENANT_BOOTS] }
+      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { HEALTH: 4 }, recipes: [REVENANT_MINION, DEVOUR_RING, REVENANT_CHESTPLATE, VOODOO_DOLL] }
+      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { HEALTH: 4 }, items: [REVENANT_CATALYST], recipes: [WAND_OF_RESTORATION, REVIVED_HEART, REAPER_FALCHION, HEALING_RING] }
+      - { level: 7, requiredXp: 100000, title: Deathripper, skyblockXp: 125, stats: { HEALTH: 5 }, recipes: [ZOMBIE_ARTIFACT, REAPER_MASK, REAPER_SCYTHE, WAND_OF_ATONEMENT, REAPER_CHESTPLATE, REAPER_LEGGINGS, REAPER_BOOTS] }
+      - { level: 8, requiredXp: 400000, title: Necromancer, skyblockXp: 150, stats: { HEALTH: 5, HEALTH_REGENERATION: 30 }, recipes: [REAPER_ORB, AXE_OF_THE_SHREDDED, WARDEN_HELMET] }
+      - { level: 9, requiredXp: 1000000, title: Grim Reaper, skyblockXp: 150, stats: { HEALTH: 6 }, items: [REAPER_GEM] }
     tiers:
-      - { tier: I, cost: 2000, requiredCombatXp: 150, slayerXp: 5, bossLevel: 1, bossHealth: 500, bossDamage: 15, bossSpeed: 100, tokenItem: REVENANT_FLESH, tokenDrops: 1 }
-      - { tier: II, cost: 7500, requiredCombatXp: 1440, slayerXp: 25, bossLevel: 2, bossHealth: 20000, bossDamage: 50, bossSpeed: 110, tokenItem: REVENANT_FLESH, tokenDrops: 8 }
-      - { tier: III, cost: 20000, requiredCombatXp: 2400, slayerXp: 100, bossLevel: 3, bossHealth: 400000, bossDamage: 120, bossSpeed: 120, tokenItem: REVENANT_FLESH, tokenDrops: 32 }
-      - { tier: IV, cost: 50000, requiredCombatXp: 4800, slayerXp: 500, bossLevel: 4, bossHealth: 1500000, bossDamage: 400, bossSpeed: 130, tokenItem: REVENANT_FLESH, tokenDrops: 64 }
-      - { tier: V, cost: 100000, requiredCombatXp: 6000, slayerXp: 1500, bossLevel: 5, bossHealth: 10000000, bossDamage: 2400, bossSpeed: 135, tokenItem: REVENANT_FLESH, tokenDrops: 128 }
+      - { tier: I, cost: 2000, requiredCombatXp: 100, slayerXp: 5, bossLevel: 7, bossHealth: 500, bossDamage: 15, bossSpeed: 100, tokenItem: REVENANT_FLESH, tokenDrops: 1, tokenDropsMax: 2, timeLimitSeconds: 180 }
+      - { tier: II, cost: 7500, requiredCombatXp: 1000, slayerXp: 25, bossLevel: 44, bossHealth: 20000, bossDamage: 25, bossSpeed: 110, tokenItem: REVENANT_FLESH, tokenDrops: 4, tokenDropsMax: 8, timeLimitSeconds: 180 }
+      - { tier: III, cost: 20000, requiredCombatXp: 2500, slayerXp: 100, bossLevel: 137, bossHealth: 400000, bossDamage: 120, bossSpeed: 120, tokenItem: REVENANT_FLESH, tokenDrops: 8, tokenDropsMax: 16, timeLimitSeconds: 180 }
+      - { tier: IV, cost: 50000, requiredCombatXp: 5000, slayerXp: 500, bossLevel: 217, bossHealth: 1500000, bossDamage: 400, bossSpeed: 130, tokenItem: REVENANT_FLESH, tokenDrops: 16, tokenDropsMax: 32, timeLimitSeconds: 180 }
+      - { tier: V, cost: 100000, requiredCombatXp: 10000, slayerXp: 1500, bossLevel: 377, bossHealth: 10000000, bossDamage: 2400, bossSpeed: 135, tokenItem: REVENANT_FLESH, tokenDrops: 32, tokenDropsMax: 64, timeLimitSeconds: 180 }
+    drops:
+      - { item: MATCHA_DYE, level: 0, meterXp: 25000000, tiers: { I: { amount: "1", chance: 0.00004 }, II: { amount: "1", chance: 0.0001 }, III: { amount: "1", chance: 0.0002 }, IV: { amount: "1", chance: 0.0004 }, V: { amount: "1", chance: 0.001 } } }
+      - { item: FOUL_FLESH, level: 0, tiers: { II: { amount: "1", chance: 10 }, III: { amount: "1", chance: 10 }, IV: { amount: "2", chance: 10 }, V: { amount: "3", chance: 10 } } }
+      - { item: UNDEAD_CATALYST, level: 3, tiers: { II: { amount: "1", chance: 1 }, III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 }, V: { amount: "1", chance: 1 } } }
+      - { item: REVENANT_CATALYST, level: 6, tiers: { II: { amount: "1", chance: 0.5 }, III: { amount: "1", chance: 0.5 }, IV: { amount: "1", chance: 0.5 }, V: { amount: "1", chance: 0.5 } } }
+      - { item: PESTILENCE_RUNE, level: 2, tiers: { II: { amount: "1", chance: 0.25 }, III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: SHARD_REVENANT, level: 3, tiers: { III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 }, V: { amount: "1", chance: 1 } } }
+      - { item: ENCHANTED_BOOK, enchantment: SMITE, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: BEHEADED_HORROR, level: 5, tiers: { III: { amount: "1", chance: 0.1 }, IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: SNAKE_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.15 }, V: { amount: "1", chance: 0.15 } } }
+      - { item: FESTERING_MAGGOT, level: 6, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: SCYTHE_BLADE, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: REVENANT_VISCERA, level: 7, tiers: { V: { amount: "1", chance: 10 } } }
+      - { item: SHARD_OF_THE_SHREDDED, level: 7, tiers: { V: { amount: "1", chance: 0.1 } } }
+      - { item: SEVERED_HAND, level: 7, tiers: { V: { amount: "1", chance: 0.075 } } }
+      - { item: WARDEN_HEART, level: 7, tiers: { V: { amount: "1", chance: 0.02 } } }
 
   - id: TARANTULA_BROODFATHER
     enabled: true
     unlock: { type: REVENANT_HORROR, tier: II }
+    bossMobTypes: [ARTHROPOD]
     targetMobTypes: [ARTHROPOD]
+    targetEntityTypes: [SPIDER, CAVE_SPIDER]
     levels:
-      - { level: 1, requiredXp: 5, title: Noob }
-      - { level: 2, requiredXp: 25, title: Novice }
-      - { level: 3, requiredXp: 200, title: Skilled }
-      - { level: 4, requiredXp: 1000, title: Destroyer }
-      - { level: 5, requiredXp: 5000, title: Bulldozer }
-      - { level: 6, requiredXp: 20000, title: Savage }
-      - { level: 7, requiredXp: 100000, title: Pest Control Genius }
-      - { level: 8, requiredXp: 400000, title: Tarantula Exterminator }
-      - { level: 9, requiredXp: 1000000, title: Spider Annihilator }
+      - { level: 1, requiredXp: 5, title: Noob, skyblockXp: 15, stats: { CRITICAL_DAMAGE: 1 }, recipes: [SPIDER_RING] }
+      - { level: 2, requiredXp: 25, title: Novice, skyblockXp: 25, stats: { CRITICAL_DAMAGE: 1 }, recipes: [RECLUSE_FANG, TARANTULA_SILK] }
+      - { level: 3, requiredXp: 200, title: Skilled, skyblockXp: 35, stats: { CRITICAL_DAMAGE: 1 }, recipes: [MEDIUM_SLAYER_SACK] }
+      - { level: 4, requiredXp: 1000, title: Destroyer, skyblockXp: 50, stats: { CRITICAL_DAMAGE: 1 }, recipes: [TARANTULA_HELMET, TARANTULA_CHESTPLATE, TARANTULA_LEGGINGS, TARANTULA_BOOTS, TARANTULA_FANG] }
+      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 2 }, recipes: [TARANTULA_MINION, SPIDER_SHORTBOW] }
+      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { CRITICAL_DAMAGE: 2 }, recipes: [SCORPION_FOIL, SPIDER_ARTIFACT, FLYCATCHER] }
+      - { level: 7, requiredXp: 100000, title: Pest Control Genius, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, items: [SURVIVOR_CUBE], recipes: [MOSQUITO_SHORTBOW, MOSQUITO_PET, TARANTULA_RING, PRIMORDIAL_HELMET, PRIMORDIAL_CHESTPLATE, PRIMORDIAL_LEGGINGS, PRIMORDIAL_BOOTS, SHRIVELED_BRACELET] }
+      - { level: 8, requiredXp: 400000, title: Tarantula Exterminator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3, ALCHEMY_WISDOM: 5 }, recipes: [STING, SHRIVELED_CORNEA] }
+      - { level: 9, requiredXp: 1000000, title: Spider Annihilator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3 } }
     tiers:
-      - { tier: I, cost: 2000, requiredCombatXp: 225, slayerXp: 5, bossLevel: 1, bossHealth: 750, bossDamage: 35, bossSpeed: 120, tokenItem: TARANTULA_WEB, tokenDrops: 1 }
-      - { tier: II, cost: 7500, requiredCombatXp: 540, slayerXp: 25, bossLevel: 2, bossHealth: 30000, bossDamage: 110, bossSpeed: 125, tokenItem: TARANTULA_WEB, tokenDrops: 8 }
-      - { tier: III, cost: 20000, requiredCombatXp: 1320, slayerXp: 100, bossLevel: 3, bossHealth: 900000, bossDamage: 525, bossSpeed: 135, tokenItem: TARANTULA_WEB, tokenDrops: 32 }
-      - { tier: IV, cost: 50000, requiredCombatXp: 2000, slayerXp: 500, bossLevel: 4, bossHealth: 2400000, bossDamage: 1325, bossSpeed: 145, tokenItem: TARANTULA_WEB, tokenDrops: 64 }
-      - { tier: V, cost: 100000, requiredCombatXp: 10000, slayerXp: 1500, bossLevel: 5, bossHealth: 10000000, bossDamage: 3500, bossSpeed: 150, tokenItem: TARANTULA_WEB, tokenDrops: 128 }
+      - { tier: I, cost: 2000, requiredCombatXp: 250, slayerXp: 5, bossLevel: 26, bossHealth: 2500, bossDamage: 40, bossSpeed: 120, tokenItem: TARANTULA_WEB, tokenDrops: 1, tokenDropsMax: 2, timeLimitSeconds: 180 }
+      - { tier: II, cost: 7500, requiredCombatXp: 650, slayerXp: 25, bossLevel: 79, bossHealth: 50000, bossDamage: 80, bossSpeed: 125, tokenItem: TARANTULA_WEB, tokenDrops: 4, tokenDropsMax: 8, timeLimitSeconds: 180 }
+      - { tier: III, cost: 20000, requiredCombatXp: 1500, slayerXp: 100, bossLevel: 193, bossHealth: 1000000, bossDamage: 300, bossSpeed: 135, tokenItem: TARANTULA_WEB, tokenDrops: 8, tokenDropsMax: 16, timeLimitSeconds: 180 }
+      - { tier: IV, cost: 50000, requiredCombatXp: 3000, slayerXp: 500, bossLevel: 251, bossHealth: 2500000, bossDamage: 600, bossSpeed: 145, tokenItem: TARANTULA_WEB, tokenDrops: 16, tokenDropsMax: 32, timeLimitSeconds: 180 }
+      - { tier: V, cost: 100000, requiredCombatXp: 10000, slayerXp: 1500, bossLevel: 372, bossHealth: 10000000, bossDamage: 2200, bossSpeed: 150, tokenItem: TARANTULA_WEB, tokenDrops: 32, tokenDropsMax: 64, timeLimitSeconds: 180 }
+    drops:
+      - { item: BRICK_RED_DYE, level: 0, meterXp: 25000000, tiers: { I: { amount: "1", chance: 0.00004 }, II: { amount: "1", chance: 0.0001 }, III: { amount: "1", chance: 0.0002 }, IV: { amount: "1", chance: 0.0004 }, V: { amount: "1", chance: 0.001 } } }
+      - { item: TOXIC_ARROW_POISON, level: 1, tiers: { II: { amount: "8", chance: 5 }, III: { amount: "16", chance: 5 }, IV: { amount: "32", chance: 5 }, V: { amount: "64", chance: 5 } } }
+      - { item: SPIDER_CATALYST, level: 2, tiers: { II: { amount: "1", chance: 1 }, III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 }, V: { amount: "1", chance: 1 } } }
+      - { item: BITE_RUNE, level: 3, tiers: { II: { amount: "1", chance: 0.25 }, III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: TARANTULA_CATALYST, level: 4, tiers: { III: { amount: "1", chance: 0.5 }, IV: { amount: "1", chance: 0.5 }, V: { amount: "1", chance: 0.5 } } }
+      - { item: ENCHANTED_BOOK, enchantment: BANE_OF_ARTHROPODS, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: FLY_SWATTER, level: 5, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: TARANTULA_TALISMAN, level: 6, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: DARKNESS_WITHIN_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: VIAL_OF_VENOM, level: 6, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: DIGESTED_MOSQUITO, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: SHARD_PRIMORDIAL, level: 7, tiers: { V: { amount: "1", chance: 1 } } }
+      - { item: SHRIVELED_WASP, level: 7, tiers: { V: { amount: "1", chance: 0.2 } } }
+      - { item: ENSNARED_SNAIL, level: 7, tiers: { V: { amount: "1", chance: 0.075 } } }
+      - { item: PRIMORDIAL_EYE, level: 7, tiers: { V: { amount: "1", chance: 0.02 } } }
+      - { item: TARANTULA_SILK, level: 7, tiers: { V: { amount: "1", chance: 5 } } }
 
   - id: SVEN_PACKMASTER
     enabled: true
     unlock: { type: TARANTULA_BROODFATHER, tier: II }
-    targetMobTypes: [WOODLAND]
+    bossMobTypes: [ANIMAL, ARCANE]
+    targetMobTypes: [ANIMAL, ARCANE, SPOOKY, WOODLAND]
+    targetEntityTypes: [WOLF]
     levels:
-      - { level: 1, requiredXp: 10, title: Noob }
-      - { level: 2, requiredXp: 30, title: Novice }
-      - { level: 3, requiredXp: 250, title: Skilled }
-      - { level: 4, requiredXp: 1500, title: Destroyer }
-      - { level: 5, requiredXp: 5000, title: Bulldozer }
-      - { level: 6, requiredXp: 20000, title: Savage }
-      - { level: 7, requiredXp: 100000, title: King Hunter }
-      - { level: 8, requiredXp: 400000, title: Pack Leader }
-      - { level: 9, requiredXp: 1000000, title: Alpha Wolf }
+      - { level: 1, requiredXp: 10, title: Noob, skyblockXp: 15, stats: { SPEED: 1 }, bossMagicFind: 1, recipes: [RED_CLAW_TALISMAN] }
+      - { level: 2, requiredXp: 30, title: Novice, skyblockXp: 25, stats: { HEALTH: 2 }, bossMagicFind: 1, recipes: [RADIANT_POWER_ORB, GOLDEN_TOOTH, LARGE_SLAYER_SACK, EDIBLE_MACE] }
+      - { level: 3, requiredXp: 250, title: Skilled, skyblockXp: 35, stats: { SPEED: 1 }, bossMagicFind: 1, recipes: [HELMET_OF_THE_PACK, CHESTPLATE_OF_THE_PACK, LEGGINGS_OF_THE_PACK, BOOTS_OF_THE_PACK] }
+      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { HEALTH: 2 }, bossMagicFind: 1, recipes: [RED_CLAW_RING, SHAMAN_SWORD, MANA_FLUX_POWER_ORB, SVEN_MINION] }
+      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 1 }, bossMagicFind: 1, recipes: [WEIRD_TUBA, RED_CLAW_ARTIFACT, MASTIFF_HELMET, MASTIFF_CHESTPLATE, MASTIFF_LEGGINGS, MASTIFF_BOOTS] }
+      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { HEALTH: 3 }, bossMagicFind: 1, recipes: [OVERFLUX_POWER_ORB, POOCH_SWORD, WOLF_REPELLENT] }
+      - { level: 7, requiredXp: 100000, title: King Hunter, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, bossMagicFind: 1 }
+      - { level: 8, requiredXp: 400000, title: Pack Leader, skyblockXp: 150, stats: { SPEED: 1 }, bossMagicFind: 1, recipes: [PLASMAFLUX_POWER_ORB] }
+      - { level: 9, requiredXp: 1000000, title: Alpha Wolf, skyblockXp: 150, stats: { HEALTH: 5 }, bossMagicFind: 2 }
     tiers:
-      - { tier: I, cost: 2000, requiredCombatXp: 270, slayerXp: 5, bossLevel: 1, bossHealth: 2000, bossDamage: 60, bossSpeed: 130, tokenItem: WOLF_TOOTH, tokenDrops: 1 }
-      - { tier: II, cost: 7500, requiredCombatXp: 648, slayerXp: 25, bossLevel: 2, bossHealth: 40000, bossDamage: 200, bossSpeed: 135, tokenItem: WOLF_TOOTH, tokenDrops: 4 }
-      - { tier: III, cost: 20000, requiredCombatXp: 1584, slayerXp: 100, bossLevel: 3, bossHealth: 750000, bossDamage: 450, bossSpeed: 145, tokenItem: WOLF_TOOTH, tokenDrops: 16 }
-      - { tier: IV, cost: 50000, requiredCombatXp: 3168, slayerXp: 500, bossLevel: 4, bossHealth: 2000000, bossDamage: 1100, bossSpeed: 155, tokenItem: WOLF_TOOTH, tokenDrops: 64 }
+      - { tier: I, cost: 2000, requiredCombatXp: 750, slayerXp: 5, bossLevel: 38, bossHealth: 10000, bossDamage: 200, bossSpeed: 130, tokenItem: WOLF_TOOTH, tokenDrops: 1, tokenDropsMax: 2, timeLimitSeconds: 240 }
+      - { tier: II, cost: 7500, requiredCombatXp: 2000, slayerXp: 25, bossLevel: 88, bossHealth: 500000, bossDamage: 400, bossSpeed: 135, tokenItem: WOLF_TOOTH, tokenDrops: 4, tokenDropsMax: 8, timeLimitSeconds: 240 }
+      - { tier: III, cost: 20000, requiredCombatXp: 5000, slayerXp: 100, bossLevel: 184, bossHealth: 2500000, bossDamage: 600, bossSpeed: 145, tokenItem: WOLF_TOOTH, tokenDrops: 8, tokenDropsMax: 16, timeLimitSeconds: 240 }
+      - { tier: IV, cost: 50000, requiredCombatXp: 10000, slayerXp: 500, bossLevel: 258, bossHealth: 10000000, bossDamage: 800, bossSpeed: 155, tokenItem: WOLF_TOOTH, tokenDrops: 16, tokenDropsMax: 32, timeLimitSeconds: 240 }
+      - { tier: V, cost: 100000, requiredCombatXp: 20000, slayerXp: 1500, bossLevel: 512, bossHealth: 60000000, bossDamage: 1500, bossSpeed: 155, tokenItem: WOLF_TOOTH, tokenDrops: 32, tokenDropsMax: 64, timeLimitSeconds: 240 }
+    drops:
+      - { item: CELESTE_DYE, level: 0, meterXp: 25000000, tiers: { I: { amount: "1", chance: 0.00004 }, II: { amount: "1", chance: 0.0001 }, III: { amount: "1", chance: 0.0002 }, IV: { amount: "1", chance: 0.0004 }, V: { amount: "1", chance: 0.001 } } }
+      - { item: HAMSTER_WHEEL, level: 2, tiers: { II: { amount: "1", chance: 5 }, III: { amount: "2", chance: 5 }, IV: { amount: "3", chance: 5 }, V: { amount: "4", chance: 5 } } }
+      - { item: SPIRIT_RUNE, level: 2, tiers: { II: { amount: "1", chance: 0.25 }, III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: FURBALL, level: 3, tiers: { III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 }, V: { amount: "1", chance: 1 } } }
+      - { item: ENCHANTED_BOOK, enchantment: CRITICAL, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: ENCHANTED_BOOK, enchantment: BUTCHER, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
+      - { item: RED_CLAW_EGG, level: 5, tiers: { III: { amount: "1", chance: 0.2 }, IV: { amount: "1", chance: 0.2 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: SLAYENT_RING, level: 6, tiers: { III: { amount: "1", chance: 0.15 }, IV: { amount: "1", chance: 0.15 }, V: { amount: "1", chance: 0.15 } } }
+      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: COUTURE_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.15 }, V: { amount: "1", chance: 0.15 } } }
+      - { item: BOWL_OF_FRESH_AIR, level: 6, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: GRIZZLY_SALMON, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: OVERFLUX_CAPACITOR, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
+      - { item: GOLDEN_TOOTH, level: 7, tiers: { V: { amount: "1", chance: 10 } } }
+      - { item: SHARD_PACKMASTER, level: 7, tiers: { V: { amount: "1", chance: 1 } } }
+      - { item: EVER_REGENERATING_HEART, level: 7, tiers: { V: { amount: "1", chance: 0.15 } } }
+      - { item: NATURE_SPIRIT, level: 7, tiers: { V: { amount: "1", chance: 0.075 } } }
+      - { item: POINTY_EYE, level: 7, tiers: { V: { amount: "1", chance: 0.075 } } }
+      - { item: SOUL_OF_THE_OMEGA, level: 7, tiers: { V: { amount: "1", chance: 0.03 } } }
+      - { item: PLASMA_NUCLEUS, level: 8, tiers: { V: { amount: "1", chance: 0.02 } } }
 
   - id: VOIDGLOOM_SERAPH
     enabled: true
     unlock: { type: SVEN_PACKMASTER, tier: IV }
+    bossMobTypes: [ENDER]
     targetMobTypes: [ENDER]
+    targetEntityTypes: [ENDERMAN]
     levels:
-      - { level: 1, requiredXp: 10, title: Noob }
-      - { level: 2, requiredXp: 30, title: Novice }
-      - { level: 3, requiredXp: 250, title: Skilled }
-      - { level: 4, requiredXp: 1500, title: Destroyer }
-      - { level: 5, requiredXp: 5000, title: Bulldozer }
-      - { level: 6, requiredXp: 20000, title: Savage }
-      - { level: 7, requiredXp: 100000, title: Voidwracker }
-      - { level: 8, requiredXp: 400000, title: Tall Purple Hater }
-      - { level: 9, requiredXp: 1000000, title: Definition of End }
+      - { level: 1, requiredXp: 10, title: Noob, skyblockXp: 15, stats: { HEALTH: 1 }, recipes: [VOIDWALKER_KATANA] }
+      - { level: 2, requiredXp: 30, title: Novice, skyblockXp: 25, stats: { INTELLIGENCE: 2 }, recipes: [NULL_OVOID, SOULFLOW_PILE, LESSER_SOULFLOW_ENGINE, SOULFLOW] }
+      - { level: 3, requiredXp: 250, title: Skilled, skyblockXp: 35, stats: { HEALTH: 2 }, recipes: [FINAL_DESTINATION_HELMET, FINAL_DESTINATION_CHESTPLATE, FINAL_DESTINATION_LEGGINGS, FINAL_DESTINATION_BOOTS, SOUL_ESOWARD, VOIDEDGE_KATANA] }
+      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { INTELLIGENCE: 2 }, recipes: [VOIDLING_MINION] }
+      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { HEALTH: 3 }, recipes: [SOULFLOW_BATTERY, SOULFLOW_ENGINE, VORPAL_KATANA, GLOOMLOCK_GRIMOIRE, JUJU_SHORTBOW] }
+      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { INTELLIGENCE: 5 }, recipes: [GYROKINETIC_WAND, ASPECT_OF_THE_VOID, ATOMSPLIT_KATANA, SINSEEKER_SCYTHE] }
+      - { level: 7, requiredXp: 100000, title: Voidwracker, skyblockXp: 125, stats: { HEALTH: 4 }, recipes: [SOULFLOW_SUPERCELL, ETHERWARP_CONDUIT, ENDER_RELIC, TERMINATOR] }
+      - { level: 8, requiredXp: 400000, title: Tall Purple Hater, skyblockXp: 150, stats: { INTELLIGENCE: 4 } }
+      - { level: 9, requiredXp: 1000000, title: Definition of End, skyblockXp: 150, stats: { HEALTH: 5, TRACKING: 5 } }
     tiers:
-      - { tier: I, cost: 2000, requiredCombatXp: 2750, slayerXp: 5, bossLevel: 1, bossHealth: 300000, bossDamage: 1200, bossSpeed: 140, tokenItem: NULL_SPHERE, tokenDrops: 1 }
-      - { tier: II, cost: 7500, requiredCombatXp: 6600, slayerXp: 25, bossLevel: 2, bossHealth: 15000000, bossDamage: 5000, bossSpeed: 145, tokenItem: NULL_SPHERE, tokenDrops: 2 }
-      - { tier: III, cost: 20000, requiredCombatXp: 11000, slayerXp: 100, bossLevel: 3, bossHealth: 66000000, bossDamage: 12000, bossSpeed: 150, tokenItem: NULL_SPHERE, tokenDrops: 3 }
-      - { tier: IV, cost: 50000, requiredCombatXp: 22000, slayerXp: 500, bossLevel: 4, bossHealth: 300000000, bossDamage: 21000, bossSpeed: 160, tokenItem: NULL_SPHERE, tokenDrops: 4 }
+      - { tier: I, cost: 2000, requiredCombatXp: 2750, slayerXp: 5, bossLevel: 185, bossHealth: 300000, bossDamage: 800, bossSpeed: 140, tokenItem: NULL_SPHERE, tokenDrops: 2, tokenDropsMax: 4, timeLimitSeconds: 240 }
+      - { tier: II, cost: 7500, requiredCombatXp: 6600, slayerXp: 25, bossLevel: 393, bossHealth: 12000000, bossDamage: 2720, bossSpeed: 145, tokenItem: NULL_SPHERE, tokenDrops: 8, tokenDropsMax: 16, timeLimitSeconds: 240 }
+      - { tier: III, cost: 20000, requiredCombatXp: 11000, slayerXp: 100, bossLevel: 534, bossHealth: 50000000, bossDamage: 7650, bossSpeed: 150, tokenItem: NULL_SPHERE, tokenDrops: 16, tokenDropsMax: 32, timeLimitSeconds: 240 }
+      - { tier: IV, cost: 50000, requiredCombatXp: 22000, slayerXp: 500, bossLevel: 655, bossHealth: 210000000, bossDamage: 11000, bossSpeed: 160, tokenItem: NULL_SPHERE, tokenDrops: 32, tokenDropsMax: 64, timeLimitSeconds: 240 }
+    drops:
+      - { item: BYZANTIUM_DYE, level: 0, meterXp: 25000000, tiers: { I: { amount: "1", chance: 0.00004 }, II: { amount: "1", chance: 0.0001 }, III: { amount: "1", chance: 0.0002 }, IV: { amount: "1", chance: 0.0004 } } }
+      - { item: TWILIGHT_ARROW_POISON, level: 1, tiers: { II: { amount: "16", chance: 5 }, III: { amount: "32", chance: 5 }, IV: { amount: "64", chance: 5 } } }
+      - { item: SUMMONING_EYE, level: 2, tiers: { II: { amount: "1", chance: 1 }, III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
+      - { item: ENDERSNAKE_RUNE, level: 2, tiers: { II: { amount: "1", chance: 0.25 }, III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 } } }
+      - { item: ENCHANTED_BOOK, enchantment: MANA_STEAL, enchantmentLevel: 1, level: 2, tiers: { III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: TRANSMISSION_TUNER, level: 3, tiers: { III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: NULL_ATOM, level: 4, tiers: { III: { amount: "1", chance: 5 }, IV: { amount: "1", chance: 5 } } }
+      - { item: HAZMAT_ENDERMAN, level: 4, tiers: { III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
+      - { item: ENCHANTED_BOOK, enchantment: BIG_BRAIN, enchantmentLevel: 3, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 } } }
+      - { item: POCKET_ESPRESSO_MACHINE, level: 4, tiers: { IV: { amount: "1", chance: 0.5 } } }
+      - { item: ENCHANTED_BOOK, enchantment: SMARTY_PANTS, enchantmentLevel: 1, level: 5, tiers: { IV: { amount: "1", chance: 2 } } }
+      - { item: END_RUNE, level: 5, tiers: { IV: { amount: "1", chance: 0.5 } } }
+      - { item: HANDY_BLOOD_CHALICE, level: 5, tiers: { IV: { amount: "1", chance: 0.25 } } }
+      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 } } }
+      - { item: SINFUL_DICE, level: 6, tiers: { IV: { amount: "1", chance: 0.25 } } }
+      - { item: EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER, level: 6, tiers: { IV: { amount: "1", chance: 0.05 } } }
+      - { item: ETHERWARP_MERGER, level: 7, tiers: { IV: { amount: "1", chance: 0.5 } } }
+      - { item: PET_SKIN_ENDERMAN_SLAYER, level: 7, tiers: { IV: { amount: "1", chance: 0.25 } } }
+      - { item: ENCHANT_RUNE, level: 7, tiers: { IV: { amount: "1", chance: 0.075 } } }
+      - { item: END_STONE_IDOL, level: 7, tiers: { IV: { amount: "1", chance: 0.075 } } }
+      - { item: JUDGEMENT_CORE, level: 7, tiers: { IV: { amount: "1", chance: 0.075 } } }
 
   - id: RIFTSTALKER_BLOODFIEND
     enabled: false
@@ -95,19 +182,43 @@ slayers:
   - id: INFERNO_DEMONLORD
     enabled: true
     unlock: { type: VOIDGLOOM_SERAPH, tier: III }
+    bossMobTypes: [INFERNAL]
     targetMobTypes: [INFERNAL, MAGMATIC]
+    targetEntityTypes: [BLAZE]
     levels:
-      - { level: 1, requiredXp: 10, title: Noob }
-      - { level: 2, requiredXp: 30, title: Novice }
-      - { level: 3, requiredXp: 250, title: Skilled }
-      - { level: 4, requiredXp: 1500, title: Destroyer }
-      - { level: 5, requiredXp: 5000, title: Bulldozer }
-      - { level: 6, requiredXp: 20000, title: Savage }
-      - { level: 7, requiredXp: 100000, title: Hellsplitter }
-      - { level: 8, requiredXp: 400000, title: Demon Eater }
-      - { level: 9, requiredXp: 1000000, title: Gabagool King }
+      - { level: 1, requiredXp: 10, title: Noob, skyblockXp: 15, stats: { HEALTH: 3 }, recipes: [WISP_PET] }
+      - { level: 2, requiredXp: 30, title: Novice, skyblockXp: 25, stats: { STRENGTH: 1 }, recipes: [MOLTEN_POWDER, FIREDUST_DAGGER, TWILIGHT_DAGGER] }
+      - { level: 3, requiredXp: 250, title: Skilled, skyblockXp: 35, stats: { HEALTH: 4 }, recipes: [BURSTSTOPPER_TALISMAN, WARNING_FLARE, INFERNO_MINION] }
+      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { TRUE_DEFENSE: 1 }, recipes: [KINDLEBANE_DAGGER, MAWDREDGE_DAGGER, DEMONSLAYER_GAUNTLET, TELEPORTER_PILL] }
+      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { HEALTH: 5 }, recipes: [DESTRUCTION_CLOAK, TACTICAL_INSERTION] }
+      - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { STRENGTH: 2 }, recipes: [PYROCHAOS_DAGGER, DEATHRIPPER_DAGGER, ALERT_FLARE] }
+      - { level: 7, requiredXp: 100000, title: Hellsplitter, skyblockXp: 125, stats: { HEALTH: 6 }, recipes: [BURSTSTOPPER_ARTIFACT, ANNIHILATION_CLOAK, SOS_FLARE] }
+      - { level: 8, requiredXp: 400000, title: Demon Eater, skyblockXp: 150, stats: { TRUE_DEFENSE: 2 } }
+      - { level: 9, requiredXp: 1000000, title: Gabagool King, skyblockXp: 150, stats: { HEALTH: 7 } }
     tiers:
-      - { tier: I, cost: 10000, requiredCombatXp: 6000, slayerXp: 5, bossLevel: 436, bossHealth: 2500000, bossDamage: 100, bossSpeed: 130, tokenItem: DERELICT_ASHE, tokenDrops: 8, tokenDropsMax: 16 }
-      - { tier: II, cost: 25000, requiredCombatXp: 10000, slayerXp: 25, bossLevel: 551, bossHealth: 10000000, bossDamage: 100, bossSpeed: 135, tokenItem: DERELICT_ASHE, tokenDrops: 16, tokenDropsMax: 32 }
-      - { tier: III, cost: 60000, requiredCombatXp: 14000, slayerXp: 100, bossLevel: 695, bossHealth: 45000000, bossDamage: 100, bossSpeed: 145, tokenItem: DERELICT_ASHE, tokenDrops: 32, tokenDropsMax: 64 }
-      - { tier: IV, cost: 150000, requiredCombatXp: 28000, slayerXp: 500, bossLevel: 825, bossHealth: 150000000, bossDamage: 100, bossSpeed: 150, tokenItem: DERELICT_ASHE, tokenDrops: 64, tokenDropsMax: 96 }
+      - { tier: I, cost: 10000, requiredCombatXp: 6000, slayerXp: 5, bossLevel: 436, bossHealth: 2500000, bossDamage: 100, bossSpeed: 130, tokenItem: DERELICT_ASHE, tokenDrops: 8, tokenDropsMax: 16, timeLimitSeconds: 180 }
+      - { tier: II, cost: 25000, requiredCombatXp: 10000, slayerXp: 25, bossLevel: 551, bossHealth: 10000000, bossDamage: 100, bossSpeed: 135, tokenItem: DERELICT_ASHE, tokenDrops: 16, tokenDropsMax: 32, timeLimitSeconds: 180 }
+      - { tier: III, cost: 60000, requiredCombatXp: 14000, slayerXp: 100, bossLevel: 695, bossHealth: 45000000, bossDamage: 100, bossSpeed: 145, tokenItem: DERELICT_ASHE, tokenDrops: 32, tokenDropsMax: 64, timeLimitSeconds: 180 }
+      - { tier: IV, cost: 150000, requiredCombatXp: 28000, slayerXp: 500, bossLevel: 825, bossHealth: 150000000, bossDamage: 100, bossSpeed: 150, tokenItem: DERELICT_ASHE, tokenDrops: 64, tokenDropsMax: 96, timeLimitSeconds: 180 }
+    drops:
+      - { item: FLAME_DYE, level: 0, meterXp: 25000000, tiers: { I: { amount: "1", chance: 0.00004 }, II: { amount: "1", chance: 0.0001 }, III: { amount: "1", chance: 0.0002 }, IV: { amount: "1", chance: 0.0004 } } }
+      - { item: ENCHANTED_BLAZE_POWDER, level: 1, tiers: { II: { amount: "2", chance: 5 }, III: { amount: "8", chance: 5 }, IV: { amount: "16", chance: 5 } } }
+      - { item: BUNDLE_OF_MAGMA_ARROWS, level: 1, tiers: { II: { amount: "1", chance: 5 }, III: { amount: "1", chance: 5 }, IV: { amount: "1", chance: 5 } } }
+      - { item: WISPS_ICE_FLAVORED_WATER, level: 1, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: LAVATEARS_RUNE, level: 2, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: MANA_DISINTEGRATOR, level: 2, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: SCORCHED_BOOKS, level: 2, tiers: { II: { amount: "1", chance: 1 }, III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
+      - { item: GABAGOOL_DISTILLATE, level: 3, tiers: { II: { amount: "4", chance: 5 }, III: { amount: "16", chance: 5 }, IV: { amount: "32", chance: 5 } } }
+      - { item: KELVIN_INVERTER, level: 3, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: SHARD_INFERNO_DEMONLORD, level: 3, tiers: { II: { amount: "1", chance: 2 }, III: { amount: "1", chance: 2 }, IV: { amount: "1", chance: 2 } } }
+      - { item: SCORCHED_POWER_CRYSTAL, level: 4, tiers: { III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
+      - { item: ARCHFIEND_DICE, level: 4, tiers: { III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
+      - { item: ENCHANTED_BOOK, enchantment: SMOLDERING, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 } } }
+      - { item: FINE_OPAL_GEM, level: 5, tiers: { IV: { amount: "1-2", chance: 2.5 } } }
+      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 } } }
+      - { item: ENCHANTED_BOOK, enchantment: DUPLEX, enchantmentLevel: 1, level: 6, tiers: { IV: { amount: "1", chance: 2 } } }
+      - { item: FIERY_BURST_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.25 } } }
+      - { item: HIGH_CLASS_ARCHFIEND_DICE, level: 7, tiers: { IV: { amount: "1", chance: 0.25 } } }
+      - { item: SUBZERO_INVERTER, level: 7, tiers: { IV: { amount: "1", chance: 0.1 } } }
+      - { item: WILSON_ENGINEERING_PLANS, level: 7, tiers: { IV: { amount: "1", chance: 0.1 } } }
+      - { item: ENCHANTED_BOOK, enchantment: SHARPNESS, enchantmentLevel: 7, level: 7, tiers: { IV: { amount: "1", chance: 0.05 } } }

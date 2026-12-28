@@ -257,18 +257,32 @@ public abstract class SkyBlockMob extends EntityCreature {
         mobs.remove(this);
         removeNameTags();
 
-        if (getLastDamageSource() == null
-                || !(getLastDamageSource().getAttacker() instanceof SkyBlockPlayer player)) return;
+        SkyBlockPlayer killer = getLastDamageSource() != null
+                && getLastDamageSource().getAttacker() instanceof SkyBlockPlayer player ? player : null;
+        if (killer != null) rewardKill(killer);
 
+        SkyBlockPlayer looter = lootRecipient(killer);
+        if (looter == null) return;
+        awardDrops(looter, getLootTable(), false);
+        awardLootShares(looter);
+    }
+
+    private void rewardKill(SkyBlockPlayer player) {
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
         player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount(),
                 getSkillCategory() == SkillCategories.COMBAT
                         ? BlazeDaggers.combatWisdom(new SkyBlockItem(player.getItemInMainHand()), getMobTypes()) : 0);
         player.playSound(Sound.sound(Key.key("entity." + getEntityType().name().toLowerCase().replace("minecraft:", "") + ".death"), Sound.Source.PLAYER, 1f, 1f), Sound.Emitter.self());
+    }
 
-        awardDrops(player, getLootTable(), false);
-        awardLootShares(player);
+    /** Who gets the main drops: the killer, unless the mob belongs to someone. */
+    protected @Nullable SkyBlockPlayer lootRecipient(@Nullable SkyBlockPlayer killer) {
+        return killer;
+    }
+
+    protected Map<UUID, Double> getDamageContributions() {
+        return damageContributions;
     }
 
     private void awardLootShares(SkyBlockPlayer killer) {
@@ -296,7 +310,7 @@ public abstract class SkyBlockMob extends EntityCreature {
                 });
     }
 
-    private void awardDrops(SkyBlockPlayer player, @Nullable SkyBlockLootTable table, boolean shared) {
+    protected void awardDrops(SkyBlockPlayer player, @Nullable SkyBlockLootTable table, boolean shared) {
         if (table == null) return;
         List<SkyBlockLootTable.LootRecord> drops = table.roll(player, this, record -> {
             SkyBlockItem item = new SkyBlockItem(record.getItemType());

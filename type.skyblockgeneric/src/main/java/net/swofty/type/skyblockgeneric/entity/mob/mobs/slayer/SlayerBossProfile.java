@@ -38,7 +38,7 @@ public record SlayerBossProfile(
     }
 
     public OtherLoot asOtherLoot() {
-        return new OtherLoot(tier.requiredCombatXp(), 0, Math.max(1, tier.slayerXp() / 5));
+        return new OtherLoot(5, 1, 1);
     }
 
     public SkyBlockLootTable asLootTable() {

@@ -109,6 +109,7 @@ public class DatapointToggles extends Datapoint<DatapointToggles.Toggles> {
             HAS_REALLY_SPOKEN_TO_JAX(false),
             HAS_SPOKEN_TO_ALCHEMIST(false),
             HAS_SPOKEN_TO_BRAMASS_BEASTSLAYER(false),
+            HAS_SPOKEN_TO_MADDOX(false),
             HAS_SPOKEN_TO_RICK(false),
             HAS_SPOKEN_TO_MICHAEL(false),
             HAS_SPOKEN_TO_IKE(false),

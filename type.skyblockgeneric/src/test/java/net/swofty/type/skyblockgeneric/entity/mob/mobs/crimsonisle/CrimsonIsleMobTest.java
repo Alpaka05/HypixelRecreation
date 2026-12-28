@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle;
 
 import net.minestom.server.MinecraftServer;
+import net.minestom.server.entity.EntityType;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.instance.InstanceContainer;
@@ -70,7 +71,8 @@ class CrimsonIsleMobTest {
     @Test
     void onlyBlazesFillTheBlazeSlayerQuest() {
         SlayerDefinition inferno = new SlayerDefinition(SlayerType.INFERNO_DEMONLORD, true, Optional.empty(),
-                List.of(MobType.INFERNAL, MobType.MAGMATIC), List.of(), Map.of());
+                List.of(MobType.INFERNAL), List.of(MobType.INFERNAL, MobType.MAGMATIC), Set.of(EntityType.BLAZE),
+                List.of(), Map.of(), List.of());
 
         for (SkyBlockMob blaze : List.of(new MobCrimsonBlaze(), new MobMutatedBlaze(), new MobBezal(),
                 new MobSmolderingBlaze(), new MobMillenniaAgedBlaze())) {

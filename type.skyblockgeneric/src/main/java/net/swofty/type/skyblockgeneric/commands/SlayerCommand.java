@@ -54,7 +54,8 @@ public class SlayerCommand extends HypixelCommand {
             player.sendMessage("<5><l>SLAYER QUEST");
             player.sendMessage("<7>Boss: <c>{}", tier.displayName(status.quest().type()));
             player.sendMessage("<7>Progress: <e>{}<8>/<e>{} Combat XP", status.quest().combatXp(), tier.requiredCombatXp());
-            player.sendMessage(status.quest().bossSpawned() ? "<c>Boss spawned!" : "<7>Kill matching mobs to summon your boss.");
+            player.sendMessage(status.quest().slain() ? "<a>Boss slain!"
+                : status.quest().bossSpawned() ? "<e>Slay the boss!" : "<7>Kill matching mobs to summon your boss.");
         }, ArgumentType.Literal("status"));
 
         command.addSyntax((sender, context) -> {

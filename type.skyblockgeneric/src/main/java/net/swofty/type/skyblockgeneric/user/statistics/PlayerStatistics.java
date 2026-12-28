@@ -60,6 +60,7 @@ import net.swofty.type.skyblockgeneric.skill.SkillCategory;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
 import net.swofty.type.skyblockgeneric.user.SkyBlockActionBar;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRewards;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -233,6 +234,7 @@ public class PlayerStatistics {
 
         DatapointSkills.PlayerSkills skills = player.getSkills();
         spare = ItemStatistics.add(spare, skills.getSkillStatistics());
+        spare = ItemStatistics.add(spare, SlayerRewards.statistics(player.getSlayerData()));
 
         DatapointSkyBlockExperience.PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
         for (int i = 1; i <= experience.getLevel().asInt(); i++) {
@@ -443,6 +445,9 @@ public class PlayerStatistics {
         }
         addModifier(modifiers, "SkyBlock Level", levelStatistics, StatisticSourceType.SKYBLOCK_LEVELS,
             StatisticModifierType.PROGRESSION, null, Material.NETHER_STAR, null);
+
+        addModifier(modifiers, "Slayer LVLs", SlayerRewards.statistics(player.getSlayerData()),
+            StatisticSourceType.SLAYER, StatisticModifierType.PROGRESSION, null, Material.ROTTEN_FLESH, null);
 
         ItemStatistics fairySouls = ItemStatistics.builder().withBase(ItemStatistic.HEALTH,
             (double) player.getFairySouls().getExchangedFairySouls().size() * 2D).build();
