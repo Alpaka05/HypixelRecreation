@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.TeleportPath;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
@@ -34,6 +35,7 @@ public class InstantTransmissionAbility extends RegisteredAbility {
                         return false;
                     }
 
+                    ReforgeBonuses.onTransmission(player);
                     ItemStatistics.Builder statistics = ItemStatistics.builder().withBase(ItemStatistic.SPEED, 50D);
                     if (strongBlood) statistics.withBase(ItemStatistic.STRENGTH, 5D);
                     TemporaryStatistic boost = TemporaryStatistic.builder()

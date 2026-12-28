@@ -16,6 +16,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamagedByMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.effects.ZombieProjectileAbsorptionEffect;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -64,7 +65,8 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
                 PlayerStatistics.runPrimaryDamageFormula(mobStatistics, playerStatistics);
 
         double baseDefense = playerStatistics.getOverall(ItemStatistic.DEFENSE);
-        double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob);
+        double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob)
+                + ReforgeBonuses.defenseAgainst(player, mob);
         if (!melee) resistance += projectileProtection(player);
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));

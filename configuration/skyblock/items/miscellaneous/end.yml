@@ -44,26 +44,99 @@ items:
     name: Dragon Essence
     rarity: COMMON
   - id: DRAGON_SCALE
-    material: PLAYER_HEAD
-    name: Dragon Scale
+    material: PAPER
+    name: "Dragon Scale"
     rarity: RARE
+    lore:
+      - "<7>Applies the <9>Spiked <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>Some people say it is harder than"
+      - "<8><o>diamond. Hard to tell, really."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - " <e>Attack Speed"
+      - " <b>Intelligence"
+      - " <f>Speed"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 20<c>."
     components:
-      - id: SKULL_HEAD
-        texture: cadde5c31fbc3cbec9ff66360c4efb6e86584617179632ff38fea1e556649b19
+      - id: REFORGE_STONE
+        reforge: "Spiked"
+        cost: 100000
+        mining_level: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/dragon_scale
+      - id: SELLABLE
+        value: 1
   - id: DRAGON_CLAW
-    material: PLAYER_HEAD
-    name: Dragon Claw
+    material: PAPER
+    name: "Dragon Claw"
     rarity: RARE
+    lore:
+      - "<7>Applies the <9>Fabled <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<8><o>Dragons rarely use their claws."
+      - "<8><o>They should."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Damage"
+      - ""
+      - "<9>Fabled Bonus"
+      - "<9>Crits <7>have a chance to deal up to"
+      - "<c>+15% <7>more <c>Damage<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 22<c>."
     components:
-      - id: SKULL_HEAD
-        texture: 2b7f9f48726e525b0d9a0868178c3233474ee4ed3da3f7619857449d41a0c63a
+      - id: REFORGE_STONE
+        reforge: "Fabled"
+        cost: 100000
+        mining_level: 22
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/dragon_claw
+      - id: SELLABLE
+        value: 1
   - id: DRAGON_HORN
-    material: PLAYER_HEAD
-    name: Dragon Horn
+    material: PAPER
+    name: "Dragon Horn"
     rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Renowned <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - " <e>Attack Speed"
+      - " <b>Intelligence"
+      - " <f>Speed"
+      - ""
+      - "<9>Renowned Bonus"
+      - "<7>Increases all <c>Combat <7>Stats by <a>+1%<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 25<c>."
     components:
-      - id: SKULL_HEAD
-        texture: 8744c81099c1aebf20f677faed24cace520a294cf46bdeb6a257f436a323a1d8
+      - id: REFORGE_STONE
+        reforge: "Renowned"
+        cost: 250000
+        mining_level: 25
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/dragon_horn
+      - id: SELLABLE
+        value: 1
   - id: ENDERMAN_CORTEX_REWRITER
     material: PLAYER_HEAD
     name: Enderman Cortex Rewriter

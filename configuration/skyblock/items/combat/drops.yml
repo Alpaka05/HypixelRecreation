@@ -288,12 +288,37 @@ items:
       - id: SELLABLE
         value: 1.0
   - id: MOLTEN_CUBE
-    rarity: RARE
-    material: MAGMA_CREAM
+    material: PAPER
     name: "Molten Cube"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Cubic <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>The center of Magma Cubes is the"
+      - "<8><o>hottest part...also the hardest. Giant"
+      - "<8><o>ones can even create stones like"
+      - "<8><o>this one."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <c>Strength"
+      - ""
+      - "<9>Cubic Bonus"
+      - "<7>Take <c>-2% Damage <7>from <4>Infernal"
+      - "<7>mobs."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 20<c>."
     components:
+      - id: REFORGE_STONE
+        reforge: "Cubic"
+        cost: 100000
+        mining_level: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/molten_cube
       - id: SELLABLE
-        value: 1.0
+        value: 1
   - id: SCORCHED_POWER_CRYSTAL
     rarity: LEGENDARY
     material: PLAYER_HEAD

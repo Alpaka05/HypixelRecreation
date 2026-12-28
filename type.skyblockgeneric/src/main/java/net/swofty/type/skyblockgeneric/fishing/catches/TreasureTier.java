@@ -24,10 +24,15 @@ public enum TreasureTier {
     }
 
     public static TreasureTier roll(double qualityBonusPercent, RandomGenerator random) {
+        return roll(qualityBonusPercent, 1, random);
+    }
+
+    public static TreasureTier roll(double qualityBonusPercent, double outstandingMultiplier, RandomGenerator random) {
         double multiplier = 1 + qualityBonusPercent / 100;
+        double outstanding = OUTSTANDING_CHANCE * multiplier * outstandingMultiplier;
         double roll = random.nextDouble() * 100;
-        if (roll < OUTSTANDING_CHANCE * multiplier) return OUTSTANDING;
-        if (roll < (OUTSTANDING_CHANCE + GREAT_CHANCE) * multiplier) return GREAT;
+        if (roll < outstanding) return OUTSTANDING;
+        if (roll < outstanding + GREAT_CHANCE * multiplier) return GREAT;
         return GOOD;
     }
 }

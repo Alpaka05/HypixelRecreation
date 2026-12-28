@@ -20,6 +20,7 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.HypixelTypeLoader;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.data.domain.PlayerDataService;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
@@ -235,7 +236,8 @@ class FishingCastTest {
         public DatapointSkills.PlayerSkills getSkills() {
             return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
                 @Override
-                public void increase(SkyBlockPlayer player, SkillCategories category, Double value) {
+                public void increase(SkyBlockPlayer player, SkillCategories category, Double value,
+                                     double bonusWisdom, SkyBlockMob source) {
                     if (category == SkillCategories.FISHING) fishingXp += value;
                 }
             };

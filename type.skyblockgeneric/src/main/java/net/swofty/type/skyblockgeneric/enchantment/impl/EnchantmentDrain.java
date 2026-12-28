@@ -18,7 +18,7 @@ import java.util.Map;
 
 public class EnchantmentDrain implements Ench, EnchFromTable, DamageEventEnchant, ConflictingEnch {
 
-    public static final double[] HEAL_PERCENTAGES = new double[]{0.002, 0.003, 0.004, 0.005, 0.006};
+    public static final double[] HEAL_PERCENTAGES = new double[]{0.002, 0.003, 0.004, 0.005, 0.006, 0.007};
 
     private static final double MAX_CRIT_DAMAGE = 1000.0;
 

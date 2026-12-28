@@ -9,7 +9,6 @@ import net.minestom.server.particle.Particle;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
-import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.reforge.ReforgeType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -212,12 +211,8 @@ public class ItemConfigParser {
 				}
 				case "REFORGE_STONE" -> {
 					String reforgeId = safeConfig.getString("reforge");
-					Map<Rarity, Integer> costs = new EnumMap<>(Rarity.class);
-					for (Rarity rarity : Rarity.values()) {
-						int cost = safeConfig.getInt(rarity.name().toLowerCase() + "_cost", 0);
-						costs.put(rarity, cost);
-					}
-					yield new ReforgeStoneComponent(reforgeId, costs);
+					yield new ReforgeStoneComponent(reforgeId, safeConfig.getInt("cost"),
+							safeConfig.getInt("mining_level"));
 				}
 				case "ARMOR" -> new ArmorComponent();
 				case "ARROW" -> new ArrowComponent();

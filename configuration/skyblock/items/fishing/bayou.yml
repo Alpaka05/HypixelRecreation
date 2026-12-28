@@ -106,24 +106,62 @@ items:
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
   - id: OVERFLOWING_TRASH_CAN
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Overflowing Trash Can"
     rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Trashy <7>reforge when"
+      - "<7>combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Fishing Speed"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<9>Trashy Bonus"
+      - "<7>Grants <6>+1 Treasure Chance <7>while"
+      - "<7>in the <2>Backwater Bayou<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
     components:
-      - id: SKULL_HEAD
-        texture: 81873119ae884b89c086b0cc6eb44cff951a4193509d904062113b5785680c08
-      - id: NOT_FINISHED_YET
+      - id: REFORGE_STONE
+        reforge: "Trashy"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/overflowing_trash_can
+      - id: SELLABLE
+        value: 10000
   - id: CALCIFIED_HEART
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Calcified Heart"
     rarity: RARE
     lore:
-      - '<8><o>A cold and hardened heart that was'
-      - '<8><o>once brimming with eager love.'
+      - "<7>Applies the <9>Calcified <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <a>Defense"
+      - " <b>Fishing Speed"
+      - ""
+      - "<9>Calcified Bonus"
+      - "<7>Grants <a>+25 Defense <7>towards <3>Sea"
+      - "<3>Creatures<7>."
+      - ""
+      - "<8><o>A cold and hardened heart that was"
+      - "<8><o>once brimming with eager love."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
     components:
-      - id: SKULL_HEAD
-        texture: 1a3338663effdc3fe139b93174fcfbf4fa36c5b482eab957afdf99abb1e2f416
-      - id: NOT_FINISHED_YET
+      - id: REFORGE_STONE
+        reforge: "Calcified"
+        cost: 100000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/calcified_heart
+      - id: SELLABLE
+        value: 5000
   - id: POISON_SAMPLE
     material: PLAYER_HEAD
     name: "Poison Sample"

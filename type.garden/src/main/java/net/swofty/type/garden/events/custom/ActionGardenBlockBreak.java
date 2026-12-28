@@ -15,6 +15,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -45,7 +46,8 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             : player.getStatistics().allStatistics().getOverall(crop.specificFortune()));
         personal.setSowdust(personal.getSowdust() + Math.round(player.getPetData().dispatch(new PetEvent.ResourceGain(
             player, null, PetEvent.Resource.SOWDUST,
-            GardenServices.chips().calculateGardenSowdust(totalFortune, crop.doubleBreakCrop()))).amount()));
+            GardenServices.chips().calculateGardenSowdust(totalFortune, crop.doubleBreakCrop()))).amount()
+            * (ReforgeBonuses.has(new SkyBlockItem(player.getItemInMainHand()), "Earthy") ? 1.05 : 1)));
 
         long harvestedAmount = getHarvestedAmount(event, crop.cropId());
         GardenServices.milestones().advanceCropMilestone(player, crop.cropId(), harvestedAmount);
@@ -114,7 +116,7 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             false,
             0,
             false,
-            0,
+            ReforgeBonuses.worn(player, "Squeaky"),
             pests.getRepellentEndsAt() > now,
             pests.isRepellentMax()
         )) * 1000L);

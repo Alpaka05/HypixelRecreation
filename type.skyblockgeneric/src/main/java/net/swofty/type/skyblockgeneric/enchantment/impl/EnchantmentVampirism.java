@@ -15,7 +15,7 @@ import java.util.Map;
 
 public class EnchantmentVampirism implements Ench, EnchFromTable, KillEventEnchant {
 
-    public static final double[] HEAL_PERCENTAGES = new double[]{0.01, 0.02, 0.03, 0.04, 0.05, 0.06};
+    public static final double[] HEAL_PERCENTAGES = new double[]{0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07};
 
     @Override
     public String getDescription(int level) {
@@ -68,7 +68,7 @@ public class EnchantmentVampirism implements Ench, EnchFromTable, KillEventEncha
 
     @Override
     public void onMobKilled(SkyBlockPlayer player, SkyBlockMob killedMob, int level) {
-        if (level < 1 || level > 6) return;
+        if (level < 1 || level > 7) return;
 
         double healPercent = HEAL_PERCENTAGES[level - 1];
         float missingHealth = player.getMaxHealth() - player.getHealth();

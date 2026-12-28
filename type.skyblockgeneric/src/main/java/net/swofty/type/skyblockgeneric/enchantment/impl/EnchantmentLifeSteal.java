@@ -17,7 +17,7 @@ import java.util.Map;
 
 public class EnchantmentLifeSteal implements Ench, EnchFromTable, DamageEventEnchant, ConflictingEnch {
 
-    public static final double[] HEAL_PERCENTAGES = new double[]{0.005, 0.01, 0.015, 0.02, 0.025};
+    public static final double[] HEAL_PERCENTAGES = new double[]{0.005, 0.01, 0.015, 0.02, 0.025, 0.03};
 
     @Override
     public String getDescription(int level) {

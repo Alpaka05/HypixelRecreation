@@ -39,6 +39,8 @@ import net.swofty.type.skyblockgeneric.skilltree.TreeNodeDefinition;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 
 public class ItemLore {
@@ -95,6 +97,7 @@ public class ItemLore {
 		fillPickaxeAbility(lore);
 		fillBlazeDagger(lore);
 		fillFullSetBonus(lore);
+		fillReforgeBonus(lore);
 		fillRecipes(lore);
 		fillReforgeable(lore);
 		fillSoulbound(lore);
@@ -208,17 +211,20 @@ public class ItemLore {
 		String name = StringUtility.toNormalCase(statistic.getDisplayName());
 		TextColor colour = statistic.getLoreColor();
 		Text line = statistic.getIsPercentage()
-				? Text.of("<7>{}: <color:{}>{}%", name, colour, Math.round(overallValue))
-				: Text.of("<7>{}: <color:{}>+{}", name, colour, Math.round(overallValue));
+				? Text.of("<7>{}: <color:{}>{}%", name, colour, statisticNumber(overallValue))
+				: Text.of("<7>{}: <color:{}>+{}", name, colour, statisticNumber(overallValue));
 
 		long hotPotato = Math.round(hpbValue);
-		long reforged = Math.round(reforgeValue);
 		long gems = Math.round(gemstoneValue);
 		line = line.appendIf(hpbValue != 0, "<e> ({}{})", hotPotato >= 1 ? "+" : "", hotPotato);
-		line = line.appendIf(reforgeValue != 0, "<9> ({}{})", reforged > 0 ? "+" : "", reforged);
+		line = line.appendIf(reforgeValue != 0, "<9> ({}{})", reforgeValue > 0 ? "+" : "", statisticNumber(reforgeValue));
 		line = line.appendIf(gemstoneValue != 0, "<d> ({}{})", gems >= 1 ? "+" : "", gems);
 
 		return line;
+	}
+
+	private static String statisticNumber(double value) {
+		return BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
 	}
 
 	private static void fillGemstones(LoreText lore) {
@@ -446,6 +452,15 @@ public class ItemLore {
 				effect.getDescription(context, item).forEach(line -> section.line(Text.parseLenient("<gray>" + line)));
 			}
 		}
+	}
+
+	private static void fillReforgeBonus(LoreText lore) {
+		Reforge reforge = lore.item().getAttributeHandler().getReforge();
+		if (!lore.item().hasComponent(ReforgableComponent.class) || reforge == null || reforge.getBonus().isEmpty()) return;
+
+		TextBody.Section section = lore.section(LoreText.Sections.REFORGE_BONUS);
+		section.line(Text.of("<9>{} Bonus", reforge.getName()));
+		reforge.getBonus().forEach(line -> section.line(LoreText.gray(line)));
 	}
 
 	private static void fillRecipes(LoreText lore) {

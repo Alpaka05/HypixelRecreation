@@ -1,0 +1,2307 @@
+items:
+  - id: AMBER_MATERIAL
+    material: PAPER
+    name: "Amber Material"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Ambered <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>Put a bunch of Amber together and"
+      - "<8><o>it'll make more Amber - Throin the"
+      - "<8><o>Forger."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - ""
+      - "<9>Ambered Bonus"
+      - "<7>Find <6>Goblins <7>from mining <a>40% <7>more"
+      - "<7>often."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Ambered"
+        cost: 250000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/amber_material
+      - id: SELLABLE
+        value: 1
+  - id: AOTE_STONE
+    material: PAPER
+    name: "Warped Stone"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Warped <7>reforge when"
+      - "<7>combined with <9>Aspect of the End<7> and"
+      - "<5>Aspect of the Void<7>."
+      - ""
+      - "<8><o>If you look deep inside, you risk"
+      - "<8><o>finding yourself somewhere else."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Damage"
+      - " <c>Strength"
+      - " <b>Intelligence"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 26<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Warped"
+        cost: 250000
+        mining_level: 26
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/aote_stone
+      - id: SELLABLE
+        value: 1
+  - id: BLADE_OIL
+    material: PAPER
+    name: "Blade Oil"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Slippery <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <f>Speed"
+      - " <3>☯ Combat Wisdom"
+      - ""
+      - "<9>Slippery Bonus"
+      - "<7>Grants <3>+1% ☯ Combat Wisdom <7>but"
+      - "<3>Combat XP <7>gained while using this"
+      - "<7>doesn't count towards <c>Slayer Quests<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Slippery"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/blade_oil
+      - id: SELLABLE
+        value: 1
+  - id: BLAZEN_SPHERE
+    material: PAPER
+    name: "Blazen Sphere"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Blazing <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Fortune"
+      - " <c>Heat Resistance"
+      - ""
+      - "<9>Blazing Bonus"
+      - "<7>For every <c>1♨ Heat<7>, you are <a>0.05%"
+      - "<7>more likely to find <6>Worms<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 27<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Blazing"
+        cost: 100000
+        mining_level: 27
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/blazen_sphere
+      - id: NOT_FINISHED_YET
+  - id: BLAZE_WAX
+    material: PAPER
+    name: "Blaze Wax"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Waxed <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<8><o>Used by some Master Blacksmiths to"
+      - "<8><o>infuse equipments with an immense"
+      - "<8><o>power. It's also a great replacement"
+      - "<8><o>for butter."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <9>Crit Chance"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Waxed"
+        cost: 100000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/blaze_wax
+      - id: SELLABLE
+        value: 58600
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_BLAZE_POWDER
+                amount: 10
+              B:
+                type: BEZOS
+                amount: 10
+            result:
+              type: BLAZE_WAX
+              amount: 1
+  - id: BLESSED_FRUIT
+    material: PAPER
+    name: "Blessed Fruit"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Blessed <7>reforge when"
+      - "<7>combined with a <a>Farming Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - " <f>Speed"
+      - " <3>☯ Farming Wisdom"
+      - ""
+      - "<9>Blessed Bonus"
+      - "<7>You have a <a>0.25% <7>chance to find"
+      - "<7>enchanted forms of items when"
+      - "<7>harvesting <a>Crops<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Blessed"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/blessed_fruit
+      - id: SELLABLE
+        value: 1
+  - id: BLOOMING_THORNS
+    material: PAPER
+    name: "Blooming Thorns"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Thorny <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <e>Overbloom"
+      - " <6>Farming Fortune"
+      - ""
+      - "<9>Thorny Bonus"
+      - "<7>Grants an additional <e>+0.1"
+      - "<e>Overbloom <7>per tier of <9>Thorns <7>on all"
+      - "<7>of your armor pieces."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Thorny"
+        cost: 250000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/blooming_thorns
+      - id: NOT_FINISHED_YET
+  - id: BOO_STONE
+    material: PAPER
+    name: "Boo Stone"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Greater Spook <7>reforge"
+      - "<7>when combined with <5>Great Spook"
+      - "<7>armor and equipment."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <5>Fear"
+      - ""
+      - "<8><l>* <8>Soulbound <8><l>*"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Greater Spook"
+        cost: 100000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/boo_stone
+  - id: BULKY_STONE
+    material: PAPER
+    name: "Bulky Stone"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Bulky <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 25<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Bulky"
+        cost: 100000
+        mining_level: 25
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/bulky_stone
+      - id: SELLABLE
+        value: 1
+  - id: CANDY_CORN
+    material: PAPER
+    name: "Candy Corn"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Candied <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - ""
+      - "<9>Candied Bonus"
+      - "<7>Mobs are <a>1%<7> more likely to drop"
+      - "<7>candy during the <6>Spooky Festival<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Candied"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/candy_corn
+      - id: SELLABLE
+        value: 770
+      - id: NOT_FINISHED_YET
+  - id: CROSSGUARD_POLISH
+    material: PAPER
+    name: "Crossguard Polish"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Polished <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <a>Defense"
+      - " <f>True Defense"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 20<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Polished"
+        cost: 100000
+        mining_level: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/crossguard_polish
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND
+                amount: 4
+              B:
+                type: ENCHANTED_SLIME_BALL
+                amount: 4
+            result:
+              type: CROSSGUARD_POLISH
+              amount: 1
+  - id: DAEDALUS_NOTES
+    material: PAPER
+    name: "Daedalus' Notes"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Applies the <9>Erudite <7>reforge when"
+      - "<7>combined with <9>Ancestral Spade<7>,"
+      - "<5>Archaic Spade<7>, and <6>Deific Spade<7>."
+      - ""
+      - "<8><o>One of the greatest minds of his time."
+      - "<8><o>Much can be learned from what"
+      - "<8><o>Daedalus left behind."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <f>Speed"
+      - ""
+      - "<9>Erudite Bonus"
+      - "<e>Griffin Burrow <7>chains always consist"
+      - "<7>of <a>2 <7>additional burrows."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Erudite"
+        cost: 500000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/daedalus_notes
+      - id: NOT_FINISHED_YET
+  - id: DIAMOND_ATOM
+    material: PAPER
+    name: "Diamond Atom"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Perfect <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>This miniscule stone is the dream of"
+      - "<8><o>every blacksmith."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <a>Defense"
+      - ""
+      - "<9>Perfect Bonus"
+      - "<7>Grants <a>+2% Defense<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 22<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Perfect"
+        cost: 100000
+        mining_level: 22
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/diamond_atom
+      - id: SELLABLE
+        value: 1
+  - id: DIAMONITE
+    material: PAPER
+    name: "Diamonite"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Fleet <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>Magical form of diamond."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Block Fortune"
+      - ""
+      - "<9>Fleet Bonus"
+      - "<7>Grants <e>+50% Mining Spread"
+      - "<7>towards <9>Blocks<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Fleet"
+        cost: 250000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/diamonite
+      - id: SELLABLE
+        value: 12200
+  - id: DIRT_BOTTLE
+    material: PAPER
+    name: "Bottle of Sand"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Dirty <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7> or"
+      - "<b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <e>Attack Speed"
+      - " <c>Ferocity"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 10<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Dirty"
+        cost: 25000
+        mining_level: 10
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/dirt_bottle
+      - id: SELLABLE
+        value: 1
+  - id: DWARVEN_TREASURE
+    material: PAPER
+    name: "Dwarven Treasure"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Royal <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Royal Bonus"
+      - "<7>Earn <2>+15% ᠅ Mithril Powder <7>from"
+      - "<b>Mining Events <7>in the <2>Dwarven Mines<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 14<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Royal"
+        cost: 25000
+        mining_level: 14
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/dwarven_treasure
+  - id: ENDSTONE_GEODE
+    material: PAPER
+    name: "End Stone Geode"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Hyper <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <e>Attack Speed"
+      - " <f>Speed"
+      - ""
+      - "<9>Hyper Bonus"
+      - "<7>Grants <f>+5 Speed <7>for <a>5s <7>after"
+      - "<7>using a <6>Transmission <7>ability."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 14<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Hyper"
+        cost: 100000
+        mining_level: 14
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/endstone_geode
+      - id: SELLABLE
+        value: 1
+  - id: ENTROPY_SUPPRESSOR
+    material: PAPER
+    name: "Entropy Suppressor"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Coldfused <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<8><o>Can be used with Blaze Slayer"
+      - "<8><o>daggers."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Damage"
+      - " <b>Magic Find"
+      - ""
+      - "<9>Coldfused Bonus"
+      - "<8>While a Wisp Pet is active:"
+      - "<c>+75 Strength"
+      - "<9>+55 Crit Damage"
+      - ""
+      - "<7>Deal <c>+1 Damage <7>to Fire Pillars. Breaking one"
+      - "<7>grants <f>+30 True Defense <7>and <c>+15%"
+      - "<c>Damage <7>for <a>60s<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 20<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Coldfused"
+        cost: 250000
+        mining_level: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/entropy_suppressor
+  - id: EXTREMELY_MILD_ADHESIVE
+    material: PAPER
+    name: "Extremely Mild Adhesive"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Sticky <7>reforge when"
+      - "<7>combined with a <b>Fishing Net<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Pull"
+      - ""
+      - "<9>Sticky Bonus"
+      - "<7>Grants <d>+2.5 Hunting Fortune"
+      - "<7>towards <9>Water Shards<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 10<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Sticky"
+        cost: 100000
+        mining_level: 10
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/reforge_stones/extremely_mild_adhesive
+      - id: SELLABLE
+        value: 25000
+      - id: NOT_FINISHED_YET
+  - id: FRIGID_HUSK
+    material: PAPER
+    name: "Frigid Husk"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Applies the <9>Glacial <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>Spread like a sickness through the"
+      - "<8><o>tunnels, sucking the life from"
+      - "<8><o>everything it covered."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Glacial Bonus"
+      - "<7>Grants <6>+2 Mining Fortune <7>for"
+      - "<7>every <b>1❄ Cold <7>you have."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Glacial"
+        cost: 500000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/frigid_husk
+      - id: NOT_FINISHED_YET
+  - id: FROZEN_BAUBLE
+    material: PAPER
+    name: "Frozen Bauble"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Festive <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Intelligence"
+      - " <b>Fishing Speed"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 20<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Festive"
+        cost: 250000
+        mining_level: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/frozen_bauble
+      - id: SELLABLE
+        value: 1
+  - id: FULL_JAW_FANGING_KIT
+    material: PAPER
+    name: "Full-Jaw Fanging Kit"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Fanged <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<8><o>Fangs! Very menacing."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <e>Attack Speed"
+      - " <4>Vitality"
+      - ""
+      - "<9>Fanged Bonus"
+      - "<7>Every <c>7th <7>melee hit on a mob deals"
+      - "<c>+100% Damage<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 13<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Fanged"
+        cost: 100000
+        mining_level: 13
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/full_jaw_fanging_kit
+  - id: GEOMETRIC_ODDITY
+    material: PAPER
+    name: "Geometric Oddity"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Geometric <7>reforge when"
+      - "<7>combined with <a>Froggles<7>, <9>Silver"
+      - "<9>Froggles<7>, <5>Golden Froggles<7>, and"
+      - "<6>Diamond Froggles<7>."
+      - ""
+      - "<8><o>A man, who knows not where he is"
+      - "<8><o>nor where he has been, reaches into"
+      - "<8><o>his pocket."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Fishing Speed"
+      - " <6>Trophy Chance"
+      - ""
+      - "<9>Geometric Bonus"
+      - "<7>Gain a <a>+5%<7> chance to catch a bonus"
+      - "<6>Trophy <7>while fishing in a <d>Wormhole<f>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Geometric"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/geometric_oddity
+      - id: SELLABLE
+        value: 1
+      - id: NOT_FINISHED_YET
+  - id: GIANT_TOOTH
+    material: PAPER
+    name: "Giant Tooth"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Giant <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>Super clean, great hygiene."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 25<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Giant"
+        cost: 250000
+        mining_level: 25
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/giant_tooth
+      - id: SELLABLE
+        value: 1
+  - id: GLEAMING_CRYSTAL
+    material: PAPER
+    name: "Gleaming Crystal"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Lustrous <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Lustrous Bonus"
+      - "<7>Grants <e>+25 Mining Spread <7>while"
+      - "<b>Mayor Cole's <6>Mining Fiesta <7>perk is"
+      - "<7>active."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Lustrous"
+        cost: 250000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/gleaming_crystal
+      - id: SELLABLE
+        value: 1
+  - id: GOLDEN_BALL
+    material: PAPER
+    name: "Golden Ball"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Applies the <9>Bountiful <7>reforge when"
+      - "<7>combined with a <a>Farming Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - " <f>Speed"
+      - ""
+      - "<9>Bountiful Bonus"
+      - "<7>Earn <6>+0.2 Coins <7>every time you"
+      - "<7>harvest a <a>Crop<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Bountiful"
+        cost: 500000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/golden_ball
+      - id: SELLABLE
+        value: 1
+  - id: GORDIAN_KNOT
+    material: PAPER
+    name: "Gordian Knot"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Tangled <7>reforge when"
+      - "<7>combined with a <c>Bow<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <3>☯ Combat Wisdom"
+      - ""
+      - "<9>Tangled Bonus"
+      - "<7>Grants <3>+1% ☯ Combat Wisdom <7>but"
+      - "<3>Combat XP <7>gained while using this"
+      - "<7>doesn't count towards <c>Slayer Quests<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Tangled"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/gordian_knot
+      - id: SELLABLE
+        value: 1
+  - id: HARDENED_WOOD
+    material: PAPER
+    name: "Hardened Wood"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Stiff <7>reforge when"
+      - "<7>combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<9>Stiff Bonus"
+      - "<3>Sea Creatures <7>killed with this <b>Fishing"
+      - "<b>Rod <7>drop <a>+1 Chum<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 12<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Stiff"
+        cost: 25000
+        mining_level: 12
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/hardened_wood
+      - id: SELLABLE
+        value: 1
+      - id: NOT_FINISHED_YET
+  - id: HASHBROWN
+    material: PAPER
+    name: "Hashbrown"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Deep Fried <7>reforge when"
+      - "<7>combined with a <a>Farming Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - ""
+      - "<9>Deep Fried Bonus"
+      - "<7>Find Seasonings <a>25% <7>more often"
+      - "<7>during the <e>Feast<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Deep Fried"
+        cost: 250000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/hashbrown
+      - id: NOT_FINISHED_YET
+  - id: HOT_STUFF
+    material: PAPER
+    name: "Scorched Topaz"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Heated <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>Oooh, das hot!"
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Heated Bonus"
+      - "<7>Grants <6>+1 Mining Fortune <7>and <6>+4"
+      - "<6>Mining Speed <7>per <c>1♨ Heat <7>you have."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Heated"
+        cost: 250000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/hot_stuff
+      - id: NOT_FINISHED_YET
+  - id: JADERALD
+    material: PAPER
+    name: "Jaderald"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Jaded <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>Extremely rare stone, only found in"
+      - "<8><o>the Crystal Hollows."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Jaded"
+        cost: 250000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/jaderald
+      - id: SELLABLE
+        value: 1000000
+  - id: JERRY_STONE
+    material: PAPER
+    name: "Jerry Stone"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Jerry's <7>reforge when"
+      - "<7>combined with <f>Aspect of the Jerry"
+      - "<7>and <a>Aspect of the Jerry, Signature"
+      - "<a>Edition<7>."
+      - ""
+      - "<8><o>Use with your favorite Aspect of the"
+      - "<8><o>Jerry."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Jerry's"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/jerry_stone
+      - id: SELLABLE
+        value: 1
+  - id: KUUDRA_MANDIBLE
+    material: PAPER
+    name: "Kuudra Mandible"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Applies the <9>Chomp <7>reforge when"
+      - "<7>combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <b>Fishing Speed"
+      - ""
+      - "<9>Chomp Bonus"
+      - "<7>Each unique <c>Lava Sea Creature"
+      - "<7>killed with this rod in your inventory"
+      - "<7>reduces their <c>Health <7>when fished"
+      - "<7>by <a>1%<7>."
+      - "<8>Capped at -20% health."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 33<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Chomp"
+        cost: 500000
+        mining_level: 33
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/kuudra_mandible
+      - id: SELLABLE
+        value: 1
+      - id: NOT_FINISHED_YET
+  - id: LARGE_WALNUT
+    material: PAPER
+    name: "Large Walnut"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Earthy <7>reforge when"
+      - "<7>combined with a <a>Farming Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - ""
+      - "<9>Earthy Bonus"
+      - "<7>Earn <2>+5% Sowdust <7>from farming."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 12<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Earthy"
+        cost: 25000
+        mining_level: 12
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/large_walnut
+      - id: SELLABLE
+        value: 1
+  - id: LIVING_ALLOY
+    material: PAPER
+    name: "Living Alloy"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Lively <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Ore Fortune"
+      - ""
+      - "<9>Lively Bonus"
+      - "<6>Ores <7>you break regenerate <a>twice as"
+      - "<a>quickly<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Lively"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/living_alloy
+      - id: NOT_FINISHED_YET
+  - id: LUCKY_DICE
+    material: PAPER
+    name: "Lucky Dice"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Lucky <7>reforge when"
+      - "<7>combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Fishing Speed"
+      - " <6>Treasure Chance"
+      - ""
+      - "<9>Lucky Bonus"
+      - "<6>Treasure <7>catches are <a>7% <7>more likely"
+      - "<7>to be <d><l>OUTSTANDING."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Lucky"
+        cost: 250000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/lucky_dice
+      - id: SELLABLE
+        value: 1
+  - id: MANGROVE_GEM
+    material: PAPER
+    name: "Mangrove Gem"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Groovy <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Foraging Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Groovy"
+        cost: 100000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/mangrove_gem
+      - id: SELLABLE
+        value: 1000
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_MANGROVE_LOG
+                amount: 16
+            result:
+              type: MANGROVE_GEM
+              amount: 1
+  - id: MARSHROOM
+    material: PAPER
+    name: "Marshroom"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Marshy <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<8><o>A rare type of mushroom native to"
+      - "<8><o>the Moonglade Marsh."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Fishing Speed"
+      - " <3>Sea Creature Chance"
+      - " <6>Foraging Fortune"
+      - ""
+      - "<9>Marshy Bonus"
+      - "<7>Earn <3>+1% Forest Whispers <7>from"
+      - "<7>foraging."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Marshy"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/reforge_stones/marshroom
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: STRETCHING_STICKS
+                amount: 16
+              B:
+                type: ENCHANTED_VINESAP
+                amount: 1
+              C:
+                type: WET_WATER
+                amount: 16
+            result:
+              type: MARSHROOM
+              amount: 1
+      - id: NOT_FINISHED_YET
+  - id: METEOR_SHARD
+    material: PAPER
+    name: "Meteor Chunk"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Fortified <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<8><o>A very strange find once found"
+      - "<8><o>inside the carcass of a Ghast. It"
+      - "<8><o>seems like they enjoy a snack that"
+      - "<8><o>is out of this world from time to time."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <a>Defense"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Fortified"
+        cost: 100000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/meteor_shard
+      - id: SELLABLE
+        value: 41150
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: SILVER_FANG
+                amount: 10
+              B:
+                type: STARFALL
+                amount: 5
+              C:
+                type: TENTACLE_MEAT
+                amount: 10
+            result:
+              type: METEOR_SHARD
+              amount: 1
+  - id: MIDAS_JEWEL
+    material: PAPER
+    name: "Midas Jewel"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Applies the <9>Gilded <7>reforge when"
+      - "<7>combined with <6>Midas Staff<7>, <6>Midas"
+      - "<6>Staff<7>, <6>Midas' Sword<7>, and <6>Midas'"
+      - "<6>Sword<7>."
+      - ""
+      - "<8><o>Midas' most prized possession - a"
+      - "<8><o>gift from his older brother, whose"
+      - "<8><o>boundless generosity got the better"
+      - "<8><o>of him. While he always admired his"
+      - "<8><o>brother, Midas swore his kingdom"
+      - "<8><o>would not end the same way."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Damage"
+      - " <c>Strength"
+      - " <c>Ability Damage"
+      - ""
+      - "<9>Byron's Compassion <8>(Gilded)"
+      - "<7>Killing a mob has a rare chance to"
+      - "<7>grant <6>Coins <7>to a nearby player."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 25<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Gilded"
+        cost: 250000
+        mining_level: 25
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/midas_jewel
+      - id: SELLABLE
+        value: 1
+  - id: MOIL_LOG
+    material: PAPER
+    name: "Moil Log"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Moil <7>reforge when"
+      - "<7>combined with an <2>Axe<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Foraging Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Moil"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/moil_log
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "AAA"
+            ingredients:
+              A:
+                type: BIRCH_LOG
+                amount: 64
+            result:
+              type: MOIL_LOG
+              amount: 1
+  - id: MOONGLADE_JEWEL
+    material: PAPER
+    name: "Moonglade Jewel"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Moonglade <7>reforge when"
+      - "<7>combined with an <2>Axe<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Foraging Fortune"
+      - " <3>☯ Foraging Wisdom"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 12<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Moonglade"
+        cost: 100000
+        mining_level: 12
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/moonglade_jewel
+      - id: SELLABLE
+        value: 1000
+  - id: MOONSTONE
+    material: PAPER
+    name: "Moonstone"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Lunar <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <f>Speed"
+      - " <3>☯ Farming Wisdom"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 11<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Lunar"
+        cost: 100000
+        mining_level: 11
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/moonstone
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: COMPACTED_MOONFLOWER
+                amount: 1
+              B:
+                type: FINE_AMETHYST_GEM
+                amount: 8
+            result:
+              type: MOONSTONE
+              amount: 1
+  - id: MORNING_DEW
+    material: PAPER
+    name: "Morning Dew"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Majestic <7>reforge when"
+      - "<7>combined with <f>Safari Belt<7>."
+      - ""
+      - "<8><o>That, too, soon fades away, along"
+      - "<8><o>with a single tear, like morning dew."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <2>Sweep"
+      - " <6>Foraging Fortune"
+      - " <d>Hunting Fortune"
+      - " <3>☯ Hunting Wisdom"
+      - ""
+      - "<9>Majestic Bonus"
+      - "<7>Grants <f>+50 Speed <7>while in the"
+      - "<2>Critter Safari<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Majestic"
+        cost: 250000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/safari/morning_dew
+      - id: SELLABLE
+        value: 100000
+      - id: NOT_FINISHED_YET
+  - id: ONYX
+    material: PAPER
+    name: "Black Diamond"
+    rarity: COMMON
+    lore:
+      - "<7>Applies the <9>Fruitful <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Fruitful Bonus"
+      - "<7>Grants <a>+75 Defense <7>while on <6>Mining"
+      - "<6>Islands<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Fruitful"
+        cost: 5000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/onyx
+      - id: SELLABLE
+        value: 1
+  - id: OPTICAL_LENS
+    material: PAPER
+    name: "Optical Lens"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Precise <7>reforge when"
+      - "<7>combined with a <c>Bow<7>."
+      - ""
+      - "<8><o>This vicious material can sometimes"
+      - "<8><o>be found on the floor of The"
+      - "<8><o>Catacombs."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - ""
+      - "<9>Precise Bonus"
+      - "<7>Deal <c>+10% Damage <7>when hitting a"
+      - "<7>mob's head."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 22<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Precise"
+        cost: 100000
+        mining_level: 22
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/optical_lens
+      - id: SELLABLE
+        value: 1
+  - id: OVERPRICED_DRINK
+    material: PAPER
+    name: "Overpriced Drink"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Overpriced <7>reforge when"
+      - "<7>combined with a <a>Farming Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <e>Overbloom"
+      - " <6>Farming Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Overpriced"
+        cost: 250000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/overpriced_drink
+  - id: OXIDIZING_SUBSTANCE
+    material: PAPER
+    name: "Oxidizing Substance"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Oxidizing <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - ""
+      - "<9>Oxidizing Bonus"
+      - "<7>Grants <f>+25 Speed <7>if you've mined"
+      - "<7>at least <a>10 <7>blocks in the last <a>30s<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Oxidizing"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/oxidizing_substance
+  - id: PETRIFIED_STARFALL
+    material: PAPER
+    name: "Petrified Starfall"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Stellar <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>It's not actually a star."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Stellar Bonus"
+      - "<7>Earn <2>+20% ᠅ Mithril Powder <7>and"
+      - "<6>+75 Mining Fortune <7>when mining"
+      - "<7>near <5>Fallen Stars<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 26<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Stellar"
+        cost: 250000
+        mining_level: 26
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/petrified_starfall
+      - id: SELLABLE
+        value: 7680
+      - id: NOT_FINISHED_YET
+  - id: PITCHIN_KOI
+    material: PAPER
+    name: "Pitchin' Koi"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Pitchin' <7>reforge when"
+      - "<7>combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Fishing Speed"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 18<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Pitchin'"
+        cost: 100000
+        mining_level: 18
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/pitchin_koi
+      - id: SELLABLE
+        value: 22222
+  - id: POCKET_ICEBERG
+    material: PAPER
+    name: "Pocket Iceberg"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Scraped <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>Woah, woah, too many drops!"
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <2>Breaking Power"
+      - " <3>☯ Mining Wisdom"
+      - ""
+      - "<9>Scraped Bonus"
+      - "<7>If the block you are mining has the"
+      - "<7>same <2>Breaking Power <7>as this item,"
+      - "<6>+25 Mining Fortune<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 25<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Scraped"
+        cost: 100000
+        mining_level: 25
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/pocket_iceberg
+      - id: SELLABLE
+        value: 1
+  - id: PRECURSOR_GEAR
+    material: PAPER
+    name: "Precursor Gear"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Ancient <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <b>Intelligence"
+      - ""
+      - "<9>Ancient Bonus"
+      - "<7>Grants <9>+1 Crit Damage <7>per"
+      - "<c>Catacombs <7>skill level you have."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Ancient"
+        cost: 250000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/precursor_gear
+      - id: SELLABLE
+        value: 1
+  - id: PREMIUM_FLESH
+    material: PAPER
+    name: "Premium Flesh"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Undead <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>The Zombie it came from was"
+      - "<8><o>probably a great warrior before its"
+      - "<8><o>death."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <c>Strength"
+      - " <e>Attack Speed"
+      - ""
+      - "<9>Undead Bonus"
+      - "<7>Take <c>-2% Damage <7>from <2>Undead"
+      - "<7>mobs."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 16<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Undead"
+        cost: 25000
+        mining_level: 16
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/premium_flesh
+      - id: SELLABLE
+        value: 1
+  - id: PRESUMED_GALLON_OF_RED_PAINT
+    material: PAPER
+    name: "Presumed Gallon of Red Paint"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Blood-Soaked <7>reforge"
+      - "<7>when combined with a <9>Cloak<7>."
+      - ""
+      - "<8><o>Not sure if paint."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <4>Vitality"
+      - ""
+      - "<9>Blood-Soaked Bonus"
+      - "<7>Adds <d>+1 Level <7>to your <9>Life Steal<7>,"
+      - "<9>Drain<7>, and <9>Vampirism <7>enchantments."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Blood-Soaked"
+        cost: 100000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/presumed_gallon_of_red
+  - id: PURE_MITHRIL
+    material: PAPER
+    name: "Pure Mithril"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Mithraic <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>It takes a few hours of forging to"
+      - "<8><o>purify Mithril - the impurities extract"
+      - "<8><o>themselves while the Mithril coalesces."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Mithraic Bonus"
+      - "<7>Grants <6>+50 Mining Fortune <7>towards"
+      - "<a>Mithril <7>and <a>Titanium<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 18<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Mithraic"
+        cost: 250000
+        mining_level: 18
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/pure_mithril
+      - id: SELLABLE
+        value: 29000
+  - id: RARE_DIAMOND
+    material: PAPER
+    name: "Rare Diamond"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Reinforced <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <a>Defense"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 8<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Reinforced"
+        cost: 100000
+        mining_level: 8
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/rare_diamond
+      - id: SELLABLE
+        value: 1
+  - id: RED_SCARF
+    material: PAPER
+    name: "Red Scarf"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Loving <7>reforge when"
+      - "<7>combined with a <c>Chestplate<7>."
+      - ""
+      - "<8><o>Given by his mother. Scarf always"
+      - "<8><o>studied harder than everyone else,"
+      - "<8><o>hoping that one day he could bring"
+      - "<8><o>her back."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - " <b>Intelligence"
+      - ""
+      - "<9>Loving Bonus"
+      - "<7>Grants <c>+5% Ability Damage<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 21<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Loving"
+        cost: 100000
+        mining_level: 21
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/red_scarf
+      - id: SELLABLE
+        value: 1
+  - id: REFINED_AMBER
+    material: PAPER
+    name: "Andesite Whetstone"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Refined <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <3>☯ Mining Wisdom"
+      - ""
+      - "<9>Refined Bonus"
+      - "<7>You have a <a>0.25% <7>chance to find"
+      - "<7>enchanted forms of items when mining"
+      - "<6>Ores<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Refined"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/refined_amber
+      - id: SELLABLE
+        value: 1
+  - id: ROCK_GEMSTONE
+    material: PAPER
+    name: "Dwarven Geode"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Auspicious <7>reforge when"
+      - "<7>combined with a <6>Mining Tool<7>."
+      - ""
+      - "<8><o>The lowest gemstone in the food"
+      - "<8><o>chain."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<9>Auspicious Bonus"
+      - "<7>Grants <6>+1% Mining Fortune<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 21<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Auspicious"
+        cost: 250000
+        mining_level: 21
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/rock_gemstone
+      - id: SELLABLE
+        value: 23000
+  - id: RUSTY_ANCHOR
+    material: PAPER
+    name: "Rusty Anchor"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Treacherous <7>reforge"
+      - "<7>when combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <3>Sea Creature Chance"
+      - " <6>Treasure Chance"
+      - ""
+      - "<9>Treacherous Bonus"
+      - "<7>Earn <b>+20% Ice Essence <7>from"
+      - "<6><l>TREASURE <7>catches."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Treacherous"
+        cost: 100000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/rusty_anchor
+      - id: SELLABLE
+        value: 1
+  - id: SADAN_BROOCH
+    material: PAPER
+    name: "Sadan's Brooch"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Empowered <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>Very original..."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Health"
+      - " <a>Defense"
+      - ""
+      - "<9>Empowered Bonus"
+      - "<7>Grants <a>+10 Mending <7>while in"
+      - "<7><c>Dungeons<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 25<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Empowered"
+        cost: 250000
+        mining_level: 25
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/sadan_brooch
+      - id: SELLABLE
+        value: 1
+  - id: SALMON_OPAL
+    material: PAPER
+    name: "Kaleidoscopic Mineral"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Headstrong <7>reforge"
+      - "<7>when combined with a <c>Bow<7>."
+      - ""
+      - "<8><o>https://en.wikipedia.org/wiki/Opal."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - ""
+      - "<9>Headstrong Bonus"
+      - "<7>Deal <c>+8% Damage <7>when hitting a"
+      - "<7>mob's head."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Headstrong"
+        cost: 25000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/salmon_opal
+      - id: SELLABLE
+        value: 2000
+  - id: SALT_CUBE
+    material: PAPER
+    name: "Salt Cube"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Salty <7>reforge when"
+      - "<7>combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<9>Salty Bonus"
+      - "<7>This gives <a>x2 stats <7>while on"
+      - "<c>Jerry's Workshop<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Salty"
+        cost: 25000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/salt_cube
+      - id: SELLABLE
+        value: 1
+  - id: SEARING_STONE
+    material: PAPER
+    name: "Searing Stone"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Strengthened <7>reforge"
+      - "<7>when combined with <9>Equipment<7>."
+      - ""
+      - "<8><o>Legends say this stone will never"
+      - "<8><o>cease glowing."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <a>Defense"
+      - " <c>Strength"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Strengthened"
+        cost: 100000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/searing_stone
+      - id: SELLABLE
+        value: 35650
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "CCC"
+            ingredients:
+              A:
+                type: ENCHANTED_MAGMA_CREAM
+                amount: 10
+              B:
+                type: MAGMA_CHUNK
+                amount: 50
+              C:
+                type: ENCHANTED_NETHERRACK
+                amount: 10
+            result:
+              type: SEARING_STONE
+              amount: 1
+  - id: SHINY_PRISM
+    material: PAPER
+    name: "Shiny Prism"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Glistening <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<8><o>No matter the angle you look at it,"
+      - "<8><o>you still won't find love."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <f>True Defense"
+      - " <b>Intelligence"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Glistening"
+        cost: 100000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/shiny_prism
+      - id: SELLABLE
+        value: 13800
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_GLOWSTONE_DUST
+                amount: 10
+              B:
+                type: GAZING_PEARL
+                amount: 10
+            result:
+              type: SHINY_PRISM
+              amount: 1
+  - id: SHRIVELED_CORNEA
+    material: PAPER
+    name: "Shriveled Cornea"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Applies the <9>Bloodshot <7>reforge when"
+      - "<7>combined with a <9>Belt<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - ""
+      - "<9>Bloodshot Bonus"
+      - "<7>When killing an enemy, you have a"
+      - "<a>2.5%<7> chance to cocoon them!"
+      - "<7>Cocooned enemies will quickly hatch,"
+      - "<7>and can be killed again."
+      - "<8>(Cannot trigger in Dungeons, Kuudra,"
+      - "<8>or on Bosses)."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 26<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Bloodshot"
+        cost: 500000
+        mining_level: 26
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/shriveled_cornea
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: TARANTULA_BROODFATHER
+            pattern:
+              - "OAO"
+              - "ABA"
+              - "OAO"
+            ingredients:
+              A:
+                type: SHRIVELED_WASP
+                amount: 1
+              B:
+                type: ENCHANTED_EYE_OF_ENDER
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SHRIVELED_CORNEA
+              amount: 1
+      - id: NOT_FINISHED_YET
+  - id: SKYMART_BROCHURE
+    material: PAPER
+    name: "SkyMart Brochure"
+    rarity: COMMON
+    lore:
+      - "<7>Applies the <9>Bustling <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Farming Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 9<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Bustling"
+        cost: 5000
+        mining_level: 9
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/skymart_brochure
+      - id: SELLABLE
+        value: 1
+  - id: SLIMERALD
+    material: PAPER
+    name: "Slimerald"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Applies the <9>Slimy <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <6>Mining Fortune"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 10<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Slimy"
+        cost: 25000
+        mining_level: 10
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/slimerald
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_EMERALD
+                amount: 1
+              B:
+                type: ENCHANTED_SLIME_BALL
+                amount: 1
+            result:
+              type: SLIMERALD
+              amount: 1
+  - id: SPIRIT_DECOY
+    material: PAPER
+    name: "Spirit Stone"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Spiritual <7>reforge when"
+      - "<7>combined with a <c>Bow<7>."
+      - ""
+      - "<8><o>As light as a feather, and you can"
+      - "<8><o>almost see through it. Some people"
+      - "<8><o>say looking at it for too long can"
+      - "<8><o>change your personality."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - ""
+      - "<9>Spiritual Bonus"
+      - "<7>Killing an enemy has a <a>10% <7>chance to"
+      - "<7>spawn a Spirit Decoy while in"
+      - "<c>Dungeons<7>."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 24<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Spiritual"
+        cost: 250000
+        mining_level: 24
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/spirit_decoy
+      - id: SELLABLE
+        value: 1
+      - id: NOT_FINISHED_YET
+  - id: SUNSTONE
+    material: PAPER
+    name: "Sunstone"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Sunny <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <f>Speed"
+      - " <3>☯ Farming Wisdom"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 11<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Sunny"
+        cost: 100000
+        mining_level: 11
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/sunstone
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: COMPACTED_SUNFLOWER
+                amount: 1
+              B:
+                type: FINE_TOPAZ_GEM
+                amount: 8
+            result:
+              type: SUNSTONE
+              amount: 1
+  - id: SUSPICIOUS_VIAL
+    material: PAPER
+    name: "Suspicious Vial"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Suspicious <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<8><o>Smells like fish."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <9>Crit Chance"
+      - " <9>Crit Damage"
+      - ""
+      - "<9>Suspicious Bonus"
+      - "<7>Adds <c>+15 Damage <7>to this item's"
+      - "<7>base stats."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 23<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Suspicious"
+        cost: 100000
+        mining_level: 23
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/suspicious_vial
+      - id: SELLABLE
+        value: 1
+  - id: TERRY_SNOWGLOBE
+    material: PAPER
+    name: "Terry's Snowglobe"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Snowy <7>reforge when"
+      - "<7>combined with <9>Equipment<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <b>Fishing Speed"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Snowy"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/terry_snowglobe
+      - id: SELLABLE
+        value: 1
+  - id: TITANIUM_TESSERACT
+    material: PAPER
+    name: "Titanium Tesseract"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Dimensional <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Mining Speed"
+      - " <3>☯ Mining Wisdom"
+      - ""
+      - "<9>Dimensional Bonus"
+      - "<a>Titanium <7>drops <2>+10 ᠅ Mithril Powder"
+      - "<7>when mined."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 20<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Dimensional"
+        cost: 100000
+        mining_level: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/titanium_tesseract
+  - id: TOIL_LOG
+    material: PAPER
+    name: "Rotting Branch"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Toil <7>reforge when"
+      - "<7>combined with an <2>Axe<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <3>☯ Foraging Wisdom"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Toil"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/toil_log
+      - id: SELLABLE
+        value: 1
+  - id: WATERMENS_ENCYCLOPEDIA
+    material: PAPER
+    name: "Watermen's Encyclopedia"
+    rarity: RARE
+    lore:
+      - "<7>Applies the <9>Knowledgeable <7>reforge"
+      - "<7>when combined with a <b>Fishing Rod<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <6>Trophy Chance"
+      - " <6>Treasure Chance"
+      - ""
+      - "<9>Knowledgeable Bonus"
+      - "<7>Grants <3>+10☯ Fishing Wisdom <7>towards"
+      - "<7>non <3>Sea Creature <7>catches."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 15<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Knowledgeable"
+        cost: 100000
+        mining_level: 15
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/watermens_encyclopedia
+      - id: SELLABLE
+        value: 1
+  - id: WITHER_BLOOD
+    material: PAPER
+    name: "Wither Blood"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <9>Withered <7>reforge when"
+      - "<7>combined with a <c>Melee Weapon<7>."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <c>Strength"
+      - ""
+      - "<9>Withered Bonus"
+      - "<7>Grants <c>+1 Strength <7>per <c>Catacombs"
+      - "<7>skill level you have."
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 30<c>."
+    components:
+      - id: REFORGE_STONE
+        reforge: "Withered"
+        cost: 250000
+        mining_level: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/wither_blood
+      - id: SELLABLE
+        value: 1

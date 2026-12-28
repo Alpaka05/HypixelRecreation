@@ -194,13 +194,30 @@ items:
       - id: SELLABLE
         value: 50000
   - id: DEEP_SEA_ORB
-    material: ENDER_PEARL
+    material: PAPER
     name: "Deep Sea Orb"
     rarity: EPIC
     lore:
-      - "\xA78\xA7oThe smell of the deep sea"
-      - "\xA78\xA7oattracts sea monsters."
+      - "<7>Applies the <9>Submerged <7>reforge when"
+      - "<7>combined with <c>Armor<7>."
+      - ""
+      - "<8><o>The smell of the deep sea attracts"
+      - "<8><o>sea monsters."
+      - ""
+      - "<7>Grants the following stats that scale"
+      - "<7>with the item's rarity:"
+      - " <9>Crit Chance"
+      - " <b>Fishing Speed"
+      - " <3>Sea Creature Chance"
+      - ""
+      - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
     components:
+      - id: REFORGE_STONE
+        reforge: "Submerged"
+        cost: 250000
+        mining_level: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/reforge_stones/deep_sea_orb
       - id: SELLABLE
         value: 1
   - id: VAMPIRE_FANG

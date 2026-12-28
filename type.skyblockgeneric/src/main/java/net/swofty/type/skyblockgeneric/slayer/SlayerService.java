@@ -28,6 +28,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossProfile;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -190,7 +191,8 @@ public final class SlayerService {
     }
 
     public static void handleMobKill(SkyBlockPlayer player, SkyBlockMob mob) {
-        if (mob == null || mob instanceof SlayerBossMob || HypixelConst.isIslandServer()) {
+        if (mob == null || mob instanceof SlayerBossMob || HypixelConst.isIslandServer()
+            || ReforgeBonuses.blocksSlayerProgress(player)) {
             return;
         }
         synchronized (player) {

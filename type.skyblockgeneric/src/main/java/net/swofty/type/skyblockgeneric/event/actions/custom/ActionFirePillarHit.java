@@ -7,6 +7,7 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerDamageSkyBlockBlockEvent;
 import net.swofty.type.skyblockgeneric.slayer.blaze.FirePillar;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /** Left clicks on an Inferno Demonlord's Fire Pillar count as hits on it. */
 public class ActionFirePillarHit implements HypixelEventClass {
@@ -15,6 +16,6 @@ public class ActionFirePillarHit implements HypixelEventClass {
         if (event.getStatus() != ClientPlayerActionPacket.Status.STARTED_DIGGING) {
             return;
         }
-        FirePillar.hit(event.getPlayer().getInstance(), event.getBlockPosition());
+        FirePillar.hit((SkyBlockPlayer) event.getPlayer(), event.getBlockPosition());
     }
 }

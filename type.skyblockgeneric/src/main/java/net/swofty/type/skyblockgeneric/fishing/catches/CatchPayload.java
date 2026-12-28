@@ -11,6 +11,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 import net.swofty.type.skyblockgeneric.fishing.FishingService;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.levels.causes.TrophyFishLevelCause;
@@ -60,6 +61,8 @@ public sealed interface CatchPayload {
         @Override
         public void apply(CatchAwardContext ctx) {
             ItemType type = ItemType.valueOf(itemId);
+            int amount = fromTreasure() && type == ItemType.ICE_ESSENCE && ReforgeBonuses.has(ctx.rod(), "Treacherous")
+                    ? (int) Math.round(this.amount * 1.2) : this.amount;
             ctx.give(type, amount);
             if (tier == null) return;
 
