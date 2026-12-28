@@ -50,6 +50,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDeaths;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointExperimentation;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointFairySouls;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointForge;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
@@ -724,6 +725,9 @@ public class SkyBlockDataHandler extends DataHandler {
 
         KAT("kat", false, false, false,
                 DatapointKat.class, new DatapointKat("kat")),
+
+        FORGE("forge", false, false, false,
+                DatapointForge.class, new DatapointForge("forge")),
 
         GARDEN_CORE("garden_core", false, true, false,
                 DatapointGardenCore.class, new DatapointGardenCore("garden_core")),
