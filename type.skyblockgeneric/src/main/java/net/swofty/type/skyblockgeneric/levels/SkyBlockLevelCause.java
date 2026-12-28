@@ -4,7 +4,9 @@ import lombok.NonNull;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
+import net.swofty.type.skyblockgeneric.crimson.KuudraCollection;
 import net.swofty.type.skyblockgeneric.crimson.ReputationTier;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapter;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -121,6 +123,14 @@ public class SkyBlockLevelCause {
         // Register all Crimson Isle reputation tiers
         for (ReputationTier tier : ReputationTier.values()) {
             CAUSES.put("crimson-reputation-" + tier.name(), new CrimsonReputationLevelCause(tier));
+        }
+
+        // Register all Kuudra completions and collection tiers
+        for (KuudraTier tier : KuudraTier.values()) {
+            CAUSES.put("kuudra-" + tier.name(), new FixedLevelCause(tier.getSkyBlockXp()));
+        }
+        for (KuudraCollection tier : KuudraCollection.values()) {
+            CAUSES.put("kuudra-collection-" + tier.name(), new FixedLevelCause(tier.getSkyBlockXp()));
         }
 
         // Register all Museum rewards

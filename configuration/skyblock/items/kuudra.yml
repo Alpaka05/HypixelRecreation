@@ -1,0 +1,264 @@
+items:
+  - id: WHEEL_OF_FATE
+    material: PLAYER_HEAD
+    name: "Wheel of Fate"
+    rarity: RARE
+    lore:
+      - "<7>Can be consumed inside a <c>Kuudra"
+      - "<7>chest to reroll the Shard inside into"
+      - "<7>a higher rarity one."
+      - ""
+      - "<8><i>May the eternal luck of Kuudra be in your favor."
+    components:
+      - id: SKULL_HEAD
+        texture: 5c87f59b02886fef594eaebb46dc337aabb845b2c41bb4d238c12607d8a09544
+      - id: TRACKED_UNIQUE
+  - id: MANDRAA
+    material: PAPER
+    name: "Mandraa"
+    rarity: RARE
+    components:
+      - id: POWER_STONE
+      - id: SELLABLE
+        value: 1
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/power_stones/mandraa
+  - id: TENTACLE_DYE
+    material: BLUE_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<5>Tentacle Dye'
+      - id: ARMOR_DYE
+        from_color: '#324D6C'
+        display_color: '<5>'
+  - id: KUUDRA_TENTACLE
+    material: PAPER
+    name: "Kuudra Tentacle"
+    rarity: RARE
+    components:
+      - id: RIGHT_CLICK_RECIPE
+        recipe_item: KUUDRAS_KIDNEY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/kuudra/kuudra_tentacle
+  - id: KUUDRAS_KIDNEY
+    material: PLAYER_HEAD
+    name: "Kuudra's Kidney"
+    rarity: RARE
+    lore:
+      - "<7>While in <c>Kuudra's Hollow<7>:"
+      - "<7>• Pick up crates <a>10% <7>faster."
+      - "<7>• Build the ballista <a>5% <7>faster."
+      - ""
+      - "<8>Works while in Accessory Bag!"
+    components:
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 6768112ce79544de28ffab7c085ecd4368f0194027fe4d5916f748e0aa3b65a1
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "TTT"
+              - "TTT"
+              - "TTT"
+            ingredients:
+              T:
+                type: KUUDRA_TENTACLE
+                amount: 1
+            result:
+              type: KUUDRAS_KIDNEY
+              amount: 1
+  - id: KUUDRAS_LUNG
+    material: PLAYER_HEAD
+    name: "Kuudra's Lung"
+    rarity: EPIC
+    lore:
+      - "<7>While in <c>Kuudra's Hollow<7>:"
+      - "<7>• Pick up crates <a>20% <7>faster."
+      - "<7>• Build the ballista <a>10% <7>faster."
+      - ""
+      - "<8>Works while in Accessory Bag!"
+    components:
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 4055a6b8591c46c19c890020b3d2aaef76479513f86802aeedc064c5dc271be
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "TTT"
+              - "TPT"
+              - "TTT"
+            ingredients:
+              T:
+                type: KUUDRA_TENTACLE
+                amount: 2
+              P:
+                type: KUUDRAS_KIDNEY
+                amount: 1
+            result:
+              type: KUUDRAS_LUNG
+              amount: 1
+  - id: KUUDRAS_HEART
+    material: PLAYER_HEAD
+    name: "Kuudra's Heart"
+    rarity: LEGENDARY
+    lore:
+      - "<7>While in <c>Kuudra's Hollow<7>:"
+      - "<7>• Pick up crates <a>30% <7>faster."
+      - "<7>• Build the ballista <a>15% <7>faster."
+      - ""
+      - "<8>Works while in Accessory Bag!"
+    components:
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 79c08e7447aecda5c9ab6113eb0efbabfa1bd9f811811208d89875c146ee8844
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "TTT"
+              - "TPT"
+              - "TTT"
+            ingredients:
+              T:
+                type: KUUDRA_TENTACLE
+                amount: 4
+              P:
+                type: KUUDRAS_LUNG
+                amount: 1
+            result:
+              type: KUUDRAS_HEART
+              amount: 1
+  - id: UNCOMMON_KUUDRA_CHUNK
+    material: PLAYER_HEAD
+    name: "Kuudra Chunk"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A chunk of Kuudra's enchanted"
+      - "<7>flesh, capable of upgrading your"
+      - "<c>Kuudra Pet<7> to <a>Uncommon<7> rarity!"
+      - ""
+      - "<e>Right-click with your Kuudra Pet"
+      - "<e>equipped to apply this upgrade!"
+    components:
+      - id: SKULL_HEAD
+        texture: d09368a0dc03b57a7d68e2b2c05b72047bd65c276c014d993976a747b2446c99
+      - id: INTERACTABLE
+        handler_id: KUUDRA_CHUNK_INTERACT
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: RARE_KUUDRA_CHUNK
+    material: PLAYER_HEAD
+    name: "Meaty Kuudra Chunk"
+    rarity: RARE
+    lore:
+      - "<7>A chunk of Kuudra's enchanted"
+      - "<7>flesh, capable of upgrading your"
+      - "<c>Kuudra Pet<7> to <9>Rare<7> rarity!"
+      - ""
+      - "<e>Right-click with your Kuudra Pet"
+      - "<e>equipped to apply this upgrade!"
+    components:
+      - id: SKULL_HEAD
+        texture: d09368a0dc03b57a7d68e2b2c05b72047bd65c276c014d993976a747b2446c99
+      - id: INTERACTABLE
+        handler_id: KUUDRA_CHUNK_INTERACT
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: EPIC_KUUDRA_CHUNK
+    material: PLAYER_HEAD
+    name: "Hardened Kuudra Chunk"
+    rarity: EPIC
+    lore:
+      - "<7>A chunk of Kuudra's enchanted"
+      - "<7>flesh, capable of upgrading your"
+      - "<c>Kuudra Pet<7> to <5>Epic<7> rarity!"
+      - ""
+      - "<e>Right-click with your Kuudra Pet"
+      - "<e>equipped to apply this upgrade!"
+    components:
+      - id: SKULL_HEAD
+        texture: d09368a0dc03b57a7d68e2b2c05b72047bd65c276c014d993976a747b2446c99
+      - id: INTERACTABLE
+        handler_id: KUUDRA_CHUNK_INTERACT
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: LEGENDARY_KUUDRA_CHUNK
+    material: PLAYER_HEAD
+    name: "Enriched Kuudra Chunk"
+    rarity: LEGENDARY
+    lore:
+      - "<7>A chunk of Kuudra's enchanted"
+      - "<7>flesh, capable of upgrading your"
+      - "<c>Kuudra Pet<7> to <6>Legendary<7> rarity!"
+      - ""
+      - "<e>Right-click with your Kuudra Pet"
+      - "<e>equipped to apply this upgrade!"
+    components:
+      - id: SKULL_HEAD
+        texture: d09368a0dc03b57a7d68e2b2c05b72047bd65c276c014d993976a747b2446c99
+      - id: INTERACTABLE
+        handler_id: KUUDRA_CHUNK_INTERACT
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: KUUDRA_SHOP_ITEM
+    material: PLAYER_HEAD
+    name: "Open Shop"
+    rarity: SPECIAL
+    lore:
+      - "<6>Ability: Open Shop <e><l>RIGHT CLICK"
+      - "<7>Open the Perk Menu so you can make"
+      - "<7>upgrades!"
+    components:
+      - id: SKULL_HEAD
+        texture: 6f81230193ceddc4e875edfae54886007b0ac79e6eb0cb0fcd1311407d7bfb88
+  - id: MINIATURE_NUKE
+    material: PLAYER_HEAD
+    name: "Miniature Nuke"
+    rarity: SPECIAL
+    lore:
+      - "<7>A miniature nuke capable of massive"
+      - "<7>destruction."
+      - ""
+      - "<6>Ability: Detonate <e><l>RIGHT CLICK"
+      - "<7>Detonate the Nuke, dealing <c>80.0%<7> max"
+      - "<7>health true damage to all enemies in"
+      - "<7>a <a>20<7> block radius."
+    components:
+      - id: SKULL_HEAD
+        texture: 909878b7ec239bc1586e220b6c1337d226268ed99d11ffec02dfe3e60ccb7060
+  - id: ELLES_LAVA_ROD
+    material: FISHING_ROD
+    name: "Elle's Lava Rod"
+    rarity: SPECIAL
+    default_statistics:
+      DAMAGE: 50
+      STRENGTH: 50
+      FISHING_SPEED: 8
+    components:
+      - id: FISHING_ROD_METADATA
+        subtitle: Lava Rod
+        medium: LAVA
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/kuudra/elles_lava_rod
+  - id: ELLES_PICKAXE
+    material: IRON_PICKAXE
+    name: "Elle's Pickaxe"
+    rarity: SPECIAL
+    default_statistics:
+      breaking_power: 5
+      damage: 10
+      mining_speed: 250
+    components:
+      - id: PICKAXE
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/kuudra/elles_pickaxe

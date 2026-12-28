@@ -244,6 +244,7 @@ public class FishingHook {
 	}
 
 	public void tryRetrieve(SkyBlockItem rodInHand) {
+		if (owner.onReelIn(getSpawnPosition())) return;
 		if (requiredMedium == FishingMedium.LAVA && GoldenFishService.tryHook(owner, rodInHand, getSpawnPosition())) {
 			return;
 		}

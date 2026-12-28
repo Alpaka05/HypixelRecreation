@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.item.ItemStack;
@@ -43,6 +44,9 @@ public class InteractableRegistry {
         registerBaitBox("LEGENDARY", ItemType.LIGHT_BAIT);
         registerBaitBox("MYTHIC", ItemType.MYTHIC_BAIT);
         registerBaitBox("WHALE", ItemType.WHALE_BAIT);
+        register("KUUDRA_CHUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                KuudraProgress::upgradePet
+        ).build());
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());

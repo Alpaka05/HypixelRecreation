@@ -89,7 +89,7 @@ public class SkyBlockScoreboard {
                         name = name.formatted(player.getUsername());
                     }
                     location.line(Text.key("scoreboard.skyblock.region_line",
-                        Text.of("<color:{}>{}", type.getColor(), name)));
+                        Text.of("<color:{}>{}{}", type.getColor(), name, player.getRegionSuffix())));
                 } catch (NullPointerException ignored) {
                     location.line(" {}", Text.key("scoreboard.skyblock.region_unknown"));
                 }

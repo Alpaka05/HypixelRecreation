@@ -56,6 +56,21 @@ items:
         texture: c0259e8964c3deb95b1233bb2dc82c986177e63ae36c11265cb385180bb91cc0
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "KK"
+              - "KK"
+            ingredients:
+              K:
+                type: KUUDRA_TIER_KEY
+                amount: 1
+            result:
+              type: KUUDRA_HOT_TIER_KEY
+              amount: 1
   - id: KUUDRA_BURNING_TIER_KEY
     material: PLAYER_HEAD
     name: "Burning Kuudra Key"
@@ -70,6 +85,21 @@ items:
         texture: 330f6f6e63b245f839e3ccdce5a5f22056201d0274411dfe5d94bbe449c4ece
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "KK"
+              - "KK"
+            ingredients:
+              K:
+                type: KUUDRA_HOT_TIER_KEY
+                amount: 1
+            result:
+              type: KUUDRA_BURNING_TIER_KEY
+              amount: 1
   - id: KUUDRA_FIERY_TIER_KEY
     material: PLAYER_HEAD
     name: "Fiery Kuudra Key"
@@ -84,6 +114,21 @@ items:
         texture: bd854393bbf9444542502582d4b5a23cc73896506e2fc739d545bc35bc7b1c06
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "KK"
+              - "KK"
+            ingredients:
+              K:
+                type: KUUDRA_BURNING_TIER_KEY
+                amount: 1
+            result:
+              type: KUUDRA_FIERY_TIER_KEY
+              amount: 1
   - id: KUUDRA_INFERNAL_TIER_KEY
     material: PLAYER_HEAD
     name: "Infernal Kuudra Key"
@@ -98,3 +143,18 @@ items:
         texture: 82ee25414aa7efb4a2b4901c6e33e5eaa705a6ab212ebebfd6a4de984125c7a0
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "KK"
+              - "KK"
+            ingredients:
+              K:
+                type: KUUDRA_FIERY_TIER_KEY
+                amount: 1
+            result:
+              type: KUUDRA_INFERNAL_TIER_KEY
+              amount: 1

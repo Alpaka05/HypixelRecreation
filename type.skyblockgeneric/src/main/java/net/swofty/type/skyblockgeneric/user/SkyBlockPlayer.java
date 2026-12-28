@@ -537,6 +537,16 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return SkyBlockRegion.getRegionOfPosition(this.getPosition());
     }
 
+    /** Shown behind the region on the scoreboard, such as the tier of an instance. */
+    public Text getRegionSuffix() {
+        return Text.empty();
+    }
+
+    /** Called when the player reels in a rod. True if the hook pulled something else than a catch. */
+    public boolean onReelIn(Pos hook) {
+        return false;
+    }
+
     public void addAndUpdateItem(@Nullable List<SkyBlockItem> items) {
         if (items == null) return;
         for (SkyBlockItem item : items) {

@@ -10,6 +10,7 @@ import net.swofty.type.skyblockgeneric.crimson.DojoTest;
 import net.swofty.type.skyblockgeneric.crimson.FactionQuest;
 import net.swofty.type.skyblockgeneric.crimson.ReputationTier;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -38,6 +39,7 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             json.put("requestedFlower", value.requestedFlower);
             json.put("dojoScores", names(value.dojoScores));
             json.put("claimedBelts", value.claimedBelts.stream().map(Enum::name).toList());
+            json.put("kuudraCompletions", names(value.kuudraCompletions));
             return json.toString();
         }
 
@@ -60,6 +62,8 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             JSONObject scores = object.getJSONObject("dojoScores");
             scores.keySet().forEach(key -> data.dojoScores.put(DojoTest.valueOf(key), scores.getInt(key)));
             object.getJSONArray("claimedBelts").forEach(name -> data.claimedBelts.add(DojoBelt.valueOf((String) name)));
+            JSONObject completions = object.optJSONObject("kuudraCompletions", new JSONObject());
+            completions.keySet().forEach(key -> data.kuudraCompletions.put(KuudraTier.valueOf(key), completions.getInt(key)));
             return data;
         }
 
@@ -96,6 +100,7 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
         private @Nullable String requestedFlower;
         private final Map<DojoTest, Integer> dojoScores = new EnumMap<>(DojoTest.class);
         private final Set<DojoBelt> claimedBelts = EnumSet.noneOf(DojoBelt.class);
+        private final Map<KuudraTier, Integer> kuudraCompletions = new EnumMap<>(KuudraTier.class);
 
         public int getReputation(CrimsonFaction faction) {
             return reputation.getOrDefault(faction, 0);
@@ -137,6 +142,16 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             if (score <= getDojoScore(test)) return false;
             dojoScores.put(test, score);
             return true;
+        }
+
+        public int getKuudraCompletions(KuudraTier tier) {
+            return kuudraCompletions.getOrDefault(tier, 0);
+        }
+
+        /** Progress of the Kuudra collection: a completion counts as many points as the number of its tier. */
+        public int getKuudraCollection() {
+            return kuudraCompletions.entrySet().stream()
+                    .mapToInt(entry -> entry.getKey().number() * entry.getValue()).sum();
         }
 
         public int getTotalDojoScore() {

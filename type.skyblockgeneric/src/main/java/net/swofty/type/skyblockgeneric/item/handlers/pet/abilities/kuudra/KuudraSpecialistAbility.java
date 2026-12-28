@@ -7,10 +7,12 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistr
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 
+import net.swofty.type.skyblockgeneric.region.RegionType;
+import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+
 import java.util.List;
 
-@PetAbilityRegistration(pet = PetHandler.KUUDRA, minimumRarity = Rarity.LEGENDARY,
-        implemented = false, notImplementedReason = "awaits a Kuudra boss mob")
+@PetAbilityRegistration(pet = PetHandler.KUUDRA, minimumRarity = Rarity.LEGENDARY)
 public final class KuudraSpecialistAbility implements PetAbility {
 
     @Override
@@ -27,7 +29,8 @@ public final class KuudraSpecialistAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onDamageDealt(PetEvent.DamageDealt event) {
-
+    public void onOutgoingDamage(PetEvent.OutgoingDamage event) {
+        SkyBlockRegion region = event.player().getRegion();
+        if (region != null && region.getType() == RegionType.KUUDRA_HOLLOW) event.damage(event.damage() * 1.2);
     }
 }

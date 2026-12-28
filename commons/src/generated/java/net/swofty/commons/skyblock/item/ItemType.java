@@ -1562,6 +1562,10 @@ public enum ItemType {
 
   ELEPHANT_PET,
 
+  ELLES_LAVA_ROD,
+
+  ELLES_PICKAXE,
+
   EMBER_BOOTS,
 
   EMBER_CHESTPLATE,
@@ -1939,6 +1943,8 @@ public enum ItemType {
   ENSNARED_SNAIL,
 
   EON_PICKAXE,
+
+  EPIC_KUUDRA_CHUNK,
 
   ETERNAL_FLAME_RING,
 
@@ -3116,6 +3122,12 @@ public enum ItemType {
 
   KNOCKOFF_COLA,
 
+  KUUDRAS_HEART,
+
+  KUUDRAS_KIDNEY,
+
+  KUUDRAS_LUNG,
+
   KUUDRA_BURNING_TIER_KEY,
 
   KUUDRA_FIERY_TIER_KEY,
@@ -3126,7 +3138,11 @@ public enum ItemType {
 
   KUUDRA_PET,
 
+  KUUDRA_SHOP_ITEM,
+
   KUUDRA_TEETH,
+
+  KUUDRA_TENTACLE,
 
   KUUDRA_TIER_KEY,
 
@@ -3217,6 +3233,8 @@ public enum ItemType {
   LEECH_SUCKER,
 
   LEECH_SWORD,
+
+  LEGENDARY_KUUDRA_CHUNK,
 
   LEGEND_ROD,
 
@@ -3390,6 +3408,8 @@ public enum ItemType {
 
   MANA_DISINTEGRATOR,
 
+  MANDRAA,
+
   MANGCORE,
 
   MANGROVE_BOAT,
@@ -3555,6 +3575,8 @@ public enum ItemType {
   MINER_OUTFIT_LEGGINGS,
 
   MINE_AFFINITY_TALISMAN,
+
+  MINIATURE_NUKE,
 
   MINING_EXP_BOOST_COMMON,
 
@@ -4285,6 +4307,8 @@ public enum ItemType {
   RARE_BAIT,
 
   RARE_HOOK,
+
+  RARE_KUUDRA_CHUNK,
 
   RAT_PET,
 
@@ -5758,6 +5782,8 @@ public enum ItemType {
 
   TENDER_WOOD,
 
+  TENTACLE_DYE,
+
   TENTACLE_MEAT,
 
   TEPID_GREEN_TEA,
@@ -5883,6 +5909,8 @@ public enum ItemType {
   UNCOMMON_BAIT,
 
   UNCOMMON_HOOK,
+
+  UNCOMMON_KUUDRA_CHUNK,
 
   UNDEAD_BOW,
 
@@ -6031,6 +6059,8 @@ public enum ItemType {
   WHEAT_CRYSTAL,
 
   WHEAT_MINION,
+
+  WHEEL_OF_FATE,
 
   WHIPPED_MAGMA_CREAM,
 
