@@ -35,7 +35,8 @@ public class TypeSpidersDenLoader implements SkyBlockTypeLoader {
 
     @Override
     public void afterInitialize(MinecraftServer server) {
-
+        ArachneAltar.init();
+        SpiderRelics.init();
     }
 
     @Override

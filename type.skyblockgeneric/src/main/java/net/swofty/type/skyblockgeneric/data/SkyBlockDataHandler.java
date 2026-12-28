@@ -698,6 +698,21 @@ public class SkyBlockDataHandler extends DataHandler {
         TRIAL_OF_FIRE_LEVEL("trial_of_fire_level", false, false, false,
                 DatapointInteger.class, new DatapointInteger("trial_of_fire_level", 0)),
 
+        TRIAL_OF_BLUE_FLAMES_LEVEL("trial_of_blue_flames_level", false, false, false,
+                DatapointInteger.class, new DatapointInteger("trial_of_blue_flames_level", 0)),
+
+        CLAIMED_ACCESSORIES("claimed_accessories", false, false, false,
+                DatapointStringList.class, new DatapointStringList("claimed_accessories")),
+
+        SPIDER_RELICS("spider_relics", false, false, false,
+                DatapointStringList.class, new DatapointStringList("spider_relics")),
+
+        STONKS_BID("stonks_bid", false, false, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("stonks_bid")),
+
+        ROMERO_QUEST("romero_quest", false, false, false,
+                DatapointInteger.class, new DatapointInteger("romero_quest", 0)),
+
         LATEST_NEW_YEAR_CAKE_YEAR("latest_new_year_cake_year", false, false, false,
                 DatapointInteger.class, new DatapointInteger("latest_new_year_cake_year", 0)),
 

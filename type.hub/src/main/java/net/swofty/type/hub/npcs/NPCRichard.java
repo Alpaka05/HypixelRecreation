@@ -5,6 +5,11 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.hub.stonks.GUIStonksAuction;
+import net.swofty.type.hub.stonks.StonksAuction;
+import net.swofty.type.skyblockgeneric.elections.ElectionManager;
+import net.swofty.type.skyblockgeneric.elections.SkyBlockMayor;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCRichard extends HypixelNPC {
 
@@ -13,6 +18,13 @@ public class NPCRichard extends HypixelNPC {
             @Override
             public String[] holograms(HypixelPlayer player) {
                 return new String[]{"<6><l>STONKS AUCTION", "<f>Richard", "<e><l>CLICK"};
+            }
+
+            @Override
+            public boolean visible(HypixelPlayer player) {
+                return ElectionManager.isPerkActive(SkyBlockMayor.Perk.STOCK_EXCHANGE)
+                        || ((SkyBlockPlayer) player).getSkyblockDataHandler() != null
+                        && StonksAuction.finishedAuction((SkyBlockPlayer) player) != null;
             }
 
             @Override
@@ -39,6 +51,12 @@ public class NPCRichard extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
-
+        SkyBlockPlayer player = (SkyBlockPlayer) event.player();
+        Long finished = StonksAuction.finishedAuction(player);
+        if (finished != null) {
+            StonksAuction.claim(player, finished);
+            return;
+        }
+        GUIStonksAuction.open(player);
     }
 }

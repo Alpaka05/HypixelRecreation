@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.event.actions.race;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
+import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.event.player.PlayerDisconnectEvent;
 import net.minestom.server.event.player.PlayerMoveEvent;
@@ -28,7 +29,7 @@ public class RaceEvents implements HypixelEventClass {
 		if (!(HypixelConst.getTypeLoader() instanceof RaceInstance raceInstance)) {
 			return;
 		}
-		RaceManager race = raceInstance.getRace();
+		RaceManager race = raceInstance.getRace(player);
 		if (race == null) return;
 
 		race.updateForPlayer(HypixelConst.getInstanceContainer(), player);
@@ -40,7 +41,7 @@ public class RaceEvents implements HypixelEventClass {
 		if (!(HypixelConst.getTypeLoader() instanceof RaceInstance raceInstance)) {
 			return;
 		}
-		RaceManager race = raceInstance.getRace();
+		RaceManager race = raceInstance.getRace(player);
 		if (race == null) return;
 		if (!race.getPerPlayerStartTime().containsKey(player.getUuid())) return;
 		race.cancelRace(player);
@@ -52,14 +53,14 @@ public class RaceEvents implements HypixelEventClass {
 		if (!(HypixelConst.getTypeLoader() instanceof RaceInstance raceInstance)) {
 			return;
 		}
-		RaceManager race = raceInstance.getRace();
+		RaceManager race = raceInstance.getRace(player);
 
 		if (lastClickedTimes.containsKey(player.getUuid()) && lastClickedTimes.get(player.getUuid()) >= System.currentTimeMillis() - 500) return;
 		if (race == null) return;
 
 		Pos playerPos = event.getPlayer().getPosition();
 
-		if (playerPos.samePoint(race.getRace().startPosition(), 0.5)) {
+		if (isAt(playerPos, race.getRace().startPosition())) {
 			if (!race.getPerPlayerStartTime().containsKey(player.getUuid()) || race.getPerPlayerStartTime().get(player.getUuid()).lastCheckpointIndex() == -1) {
 				player.playSound(Sound.sound(
 						Key.key("block.note_block.pling"), Sound.Source.NEUTRAL,
@@ -73,17 +74,21 @@ public class RaceEvents implements HypixelEventClass {
 		}
 
 		for (int i = 0; i < race.getRace().getCheckpoints().size(); i++) {
-			if (playerPos.samePoint(race.getRace().getCheckpoints().get(i), 0.5)) {
+			if (isAt(playerPos, race.getRace().getCheckpoints().get(i))) {
 				race.checkpointPlayer(player, i);
 				lastClickedTimes.put(player.getUuid(), System.currentTimeMillis());
 				break;
 			}
 		}
 
-		if (playerPos.samePoint(race.getRace().endPosition(), 0.5)) {
+		if (isAt(playerPos, race.getRace().endPosition())) {
 			race.finishedRace(player);
 			lastClickedTimes.put(player.getUuid(), System.currentTimeMillis());
 		}
+	}
+
+	private static boolean isAt(Pos player, Point target) {
+		return player.sameBlock(target) || player.samePoint(target, 0.5);
 	}
 
 }

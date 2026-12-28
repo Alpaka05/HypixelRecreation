@@ -1,6 +1,10 @@
 package net.swofty.type.spidersden.npcs;
 
 import net.minestom.server.coordinate.Pos;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.spidersden.SpiderRelics;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
@@ -41,6 +45,29 @@ public class NPCArchaelogist extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
+        SkyBlockPlayer player = (SkyBlockPlayer) event.player();
+        if (isInDialogue(player)) return;
+        if (!ClaimedAccessories.has(player, ItemType.ARCHAEOLOGIST_COMPASS)) {
+            setDialogue(player, "intro").thenRun(() -> ClaimedAccessories.offer(player, ItemType.ARCHAEOLOGIST_COMPASS));
+            return;
+        }
+        if (!SpiderRelics.hasFoundAll(player)) {
+            setDialogue(player, "hint");
+            return;
+        }
+        setDialogue(player, "complete").thenRun(() -> SpiderRelics.claimReward(player));
+    }
 
+    @Override
+    protected DialogueSet[] dialogues(HypixelPlayer player) {
+        return new DialogueSet[]{
+                DialogueSet.builder().key("intro").lines(
+                        "Are you an adventurer?",
+                        "There are <b>28 Relics <f>hidden all over the <c>Spider's Den<f>, but I am too weak to search for them.",
+                        "Take this compass, it will help you find them!"
+                ).build(),
+                DialogueSet.builder().key("hint").lines("When in doubt, check behind cobwebs!").build(),
+                DialogueSet.builder().key("complete").lines("Congratulations! You found all of the <b>Relics<f>!").build()
+        };
     }
 }

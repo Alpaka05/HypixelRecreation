@@ -7,9 +7,12 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCBramassBeastslayer extends HypixelNPC {
+    private static final int CODEX_MILESTONE = 50;
 
     public NPCBramassBeastslayer() {
         super(new HumanConfiguration() {
@@ -50,6 +53,12 @@ public class NPCBramassBeastslayer extends HypixelNPC {
             setDialogue(player, "initial-hello").thenRun(() -> {
                 player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_BRAMASS_BEASTSLAYER, true);
             });
+        }
+
+        if (player.getBestiaryData().getMilestone() >= CODEX_MILESTONE
+                && !ClaimedAccessories.has(player, ItemType.BEASTSLAYERS_CODEX)) {
+            ClaimedAccessories.offer(player, ItemType.BEASTSLAYERS_CODEX);
+            return;
         }
 
         setDialogue(player, "idle-" + (1 + (int)(Math.random() * 7)));

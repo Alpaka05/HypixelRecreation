@@ -251,3 +251,12 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 7a257396f89a3f23dc705951ebb339fd7c6690592df755efc48b0d81229e084e
+
+  - id: YELLOW_ROCK
+    material: GOLD_NUGGET
+    name: "Yellow Rock"
+    rarity: COMMON
+    lore:
+      - "<8><o>A little rough around the edges, but beauty can be found within."
+    components:
+      - id: ENCHANTED

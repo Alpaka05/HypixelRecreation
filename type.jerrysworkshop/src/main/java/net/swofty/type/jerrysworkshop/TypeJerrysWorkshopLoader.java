@@ -16,6 +16,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.tab.TablistManager;
 import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.jerrysworkshop.present.Present;
+import net.swofty.type.jerrysworkshop.treasure.FrozenTreasures;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.entity.GlassDisplay;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -49,6 +50,7 @@ public class TypeJerrysWorkshopLoader implements SkyBlockTypeLoader {
         GlassDisplay.create(new SkyBlockItem(ItemType.DIRT), HypixelConst.getInstanceContainer(), new Pos(13, 77, 101), (player, _) -> player.notImplemented());
 
         Present.spawnAll();
+        FrozenTreasures.start();
     }
 
     @Override

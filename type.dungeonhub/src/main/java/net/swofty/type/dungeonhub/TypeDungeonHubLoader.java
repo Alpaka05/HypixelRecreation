@@ -12,6 +12,10 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.tab.TablistManager;
 import net.swofty.type.generic.tab.TablistModule;
+import net.swofty.type.dungeonhub.race.DungeonHubRaces;
+import net.swofty.type.skyblockgeneric.race.RaceInstance;
+import net.swofty.type.skyblockgeneric.race.RaceManager;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 
 import net.swofty.type.skyblockgeneric.tabmodules.AccountInformationModule;
@@ -23,7 +27,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class TypeDungeonHubLoader implements SkyBlockTypeLoader {
+public class TypeDungeonHubLoader implements SkyBlockTypeLoader, RaceInstance {
+
+    @Override
+    public @Nullable RaceManager getRace(SkyBlockPlayer player) {
+        return DungeonHubRaces.selected(player);
+    }
 
     @Override
     public ServerType getType() {

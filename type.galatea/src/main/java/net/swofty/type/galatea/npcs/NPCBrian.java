@@ -1,15 +1,19 @@
 package net.swofty.type.galatea.npcs;
 
 import net.minestom.server.coordinate.Pos;
-import net.swofty.type.generic.entity.npc.HypixelNPC;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.galatea.TrialOfBlueFlames;
+import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
+import net.swofty.type.skyblockgeneric.campfire.CampfireTrialNPC;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 
-public class NPCBrian extends HypixelNPC {
+public class NPCBrian extends CampfireTrialNPC {
 
     public NPCBrian() {
-        super(new HumanConfiguration() {
+        super(TrialOfBlueFlames.TRIAL, new HumanConfiguration() {
             @Override
             public String[] holograms(HypixelPlayer player) {
                 return new String[]{"<3>Brian", "<e><l>CLICK"};
@@ -39,6 +43,11 @@ public class NPCBrian extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent event) {
-        event.player().notImplemented();
+        SkyBlockPlayer player = (SkyBlockPlayer) event.player();
+        if (trial.completedTrials(player) > 0 && !ClaimedAccessories.has(player, ItemType.SOUL_CAMPFIRE_TALISMAN_1)) {
+            ClaimedAccessories.offer(player, ItemType.SOUL_CAMPFIRE_TALISMAN_1);
+            return;
+        }
+        upgradeBadge(player);
     }
 }

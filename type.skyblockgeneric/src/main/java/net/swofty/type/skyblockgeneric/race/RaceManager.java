@@ -38,9 +38,20 @@ public class RaceManager {
 	@Getter
 	private static final Map<UUID, HologramCache> perPlayerHolo = new HashMap<>();
 
+	private static final Map<UUID, Race> RUNNING = new ConcurrentHashMap<>();
+
+	public static boolean forbidsAbility(SkyBlockPlayer player, String abilityId) {
+		Race running = RUNNING.get(player.getUuid());
+		return running != null && !running.allowsAbility(abilityId);
+	}
+
+	public static boolean forbidsGrapplingHook(SkyBlockPlayer player) {
+		Race running = RUNNING.get(player.getUuid());
+		return running != null && !running.allowsGrapplingHook();
+	}
+
 	public void updateForPlayer(Instance instance, SkyBlockPlayer player) {
 		List<Point> checkpoints = race.getCheckpoints();
-		if (checkpoints.isEmpty()) return;
 
 		Point start = race.startPosition();
 		Point end = race.endPosition();
@@ -134,6 +145,7 @@ public class RaceManager {
 		if (!getRace().canStart(player)) return;
 
 		perPlayerStartTime.put(player.getUuid(), new RunData(System.currentTimeMillis(), -1));
+		RUNNING.put(player.getUuid(), race);
 		player.sendMessage("{} <e>Race started! Good luck!", title());
 		updateForPlayer(HypixelConst.getInstanceContainer(), player);
 
@@ -147,6 +159,7 @@ public class RaceManager {
 				long timeElapsed = System.currentTimeMillis() - perPlayerStartTime.get(player.getUuid()).startTime();
 				if (timeElapsed >= race.timeLimit() * 1000L) {
 					perPlayerStartTime.remove(player.getUuid());
+					RUNNING.remove(player.getUuid());
 					player.sendMessage("{} <c>Race cancelled! Time limit reached!", title());
 					player.playSound(Sound.sound(
 							Key.key("block.note_block.pling"), Sound.Source.NEUTRAL,
@@ -196,6 +209,7 @@ public class RaceManager {
 		}
 
 		perPlayerStartTime.remove(player.getUuid());
+		RUNNING.remove(player.getUuid());
 		long totalTime = System.currentTimeMillis() - runData.startTime();
 
 		SkyBlockDataHandler dataHandler = player.getSkyblockDataHandler();
@@ -223,6 +237,7 @@ public class RaceManager {
 	public void cancelRace(SkyBlockPlayer player) {
 		if (!perPlayerStartTime.containsKey(player.getUuid())) return;
 		perPlayerStartTime.remove(player.getUuid());
+		RUNNING.remove(player.getUuid());
 		updateForPlayer(HypixelConst.getInstanceContainer(), player);
 	}
 

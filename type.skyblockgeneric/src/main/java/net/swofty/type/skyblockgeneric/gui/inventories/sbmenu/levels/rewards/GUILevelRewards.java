@@ -10,6 +10,10 @@ import net.swofty.type.generic.gui.v2.StatelessView;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience;
 import net.swofty.type.skyblockgeneric.levels.CustomLevelAward;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockEmblems;
@@ -22,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 public class GUILevelRewards extends StatelessView {
+    private static final int BOOK_OF_PROGRESSION_LEVEL = 25;
 
     @Override
     public ViewConfiguration<DefaultState> configuration() {
@@ -130,6 +135,21 @@ public class GUILevelRewards extends StatelessView {
                     Text.keyLines("gui_sbmenu.levels.rewards.statistic.lore",
                             nextLevel == null ? Text.of("<c>MAX") : Text.literal(String.valueOf(nextLevel.asInt()))));
         });
+
+        layout.slot(15, (_, c) -> {
+            SkyBlockPlayer player = (SkyBlockPlayer) c.player();
+            String status = ClaimedAccessories.has(player, ItemType.BOOK_OF_PROGRESSION) ? "<a>Claimed!"
+                    : player.getSkyBlockExperience().getLevel().asInt() >= BOOK_OF_PROGRESSION_LEVEL ? "<e>Click to claim!"
+                    : "<c>Requires SkyBlock Level " + BOOK_OF_PROGRESSION_LEVEL + "!";
+            return ItemStacks.appendLore(new NonPlayerItemUpdater(new SkyBlockItem(ItemType.BOOK_OF_PROGRESSION)).getUpdatedItem(),
+                    List.of(Text.empty(), Text.of(status)));
+        }, (_, c) -> claimBook((SkyBlockPlayer) c.player()));
+    }
+
+    private static void claimBook(SkyBlockPlayer player) {
+        if (player.getSkyBlockExperience().getLevel().asInt() < BOOK_OF_PROGRESSION_LEVEL
+                || ClaimedAccessories.has(player, ItemType.BOOK_OF_PROGRESSION)) return;
+        ClaimedAccessories.offer(player, ItemType.BOOK_OF_PROGRESSION);
     }
 
     public static int getTotalAwards() {

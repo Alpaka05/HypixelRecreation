@@ -14,6 +14,12 @@ public interface Race {
 	void onFinish(SkyBlockPlayer player, long time, boolean isBest);
 	void onCheckpoint(SkyBlockPlayer player, int checkpointIndex, long time);
 	int timeLimit();
+	default boolean allowsAbility(String abilityId) {
+		return true;
+	}
+	default boolean allowsGrapplingHook() {
+		return true;
+	}
 	default boolean canStart(SkyBlockPlayer player) {
 		return true;
 	}
