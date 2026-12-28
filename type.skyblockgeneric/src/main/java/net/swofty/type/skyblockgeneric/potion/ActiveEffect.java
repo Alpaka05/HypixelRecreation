@@ -115,7 +115,8 @@ public record ActiveEffect(PotionEffectType type, int level, @Nullable Brew brew
             case DAMAGE -> "Instantly deals <c>%s <7>damage.".formatted(decimalify(type.getInstantDamageAmount(level), 1));
             case STAMINA -> "Instantly heals for <c>+%s❤ <7>and grants a <b>%s ✎ Mana <7>boost.".formatted(
                     decimalify(staminaHealth(), 1), decimalify(staminaMana(), 1));
-            case DUNGEON -> "Combines several potion effects.";
+            case DUNGEON -> "Grants " + String.join(", ", PotionEffectType.dungeonParts(level).stream()
+                    .map(part -> "<a>" + part.type().getLevelDisplay(part.level()) + "<7>").toList()) + ".";
             case JERRY_CANDY -> "Increases a bunch of stats!";
             case WISPS_ICE_FLAVORED_WATER -> "Gain <c>+10 Health Regen <7>and <f>+25 True Defense<7>.";
             case SMOLDERING_POLARIZATION -> "Grants <3>+10☯ Combat Wisdom <7>against Blazes and pacifies nearby Blazes while fighting <4>Inferno Demonlord<7>.";

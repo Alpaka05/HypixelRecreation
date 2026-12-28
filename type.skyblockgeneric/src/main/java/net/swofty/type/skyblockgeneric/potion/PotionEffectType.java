@@ -243,7 +243,7 @@ public enum PotionEffectType {
      * Get display name with roman numeral level
      */
     public String getLevelDisplay(int level) {
-        if (maxLevel == 1) return displayName;
+        if (category == PotionEffectCategory.BASE) return displayName;
         return displayName + " " + StringUtility.getAsRomanNumeral(level);
     }
 
@@ -252,13 +252,6 @@ public enum PotionEffectType {
      */
     public String getColor() {
         return category.getColor();
-    }
-
-    /**
-     * Get the description for this effect at the given level
-     */
-    public String getDescription(int level) {
-        return new ActiveEffect(this, level).description();
     }
 
     /**

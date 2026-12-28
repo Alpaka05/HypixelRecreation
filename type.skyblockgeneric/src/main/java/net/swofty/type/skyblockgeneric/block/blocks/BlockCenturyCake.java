@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.block.blocks;
 import net.minestom.server.event.player.PlayerBlockBreakEvent;
 import net.minestom.server.event.player.PlayerBlockInteractEvent;
 import net.minestom.server.event.player.PlayerBlockPlaceEvent;
+import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.ItemStack;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
@@ -45,6 +46,10 @@ public class BlockCenturyCake extends BlockDecoration implements BlockInteractab
         if (cake == null || !HypixelConst.isIslandServer()) return;
         event.setBlockingItemUse(true);
         eat((SkyBlockPlayer) event.getPlayer(), cake);
+    }
+
+    public static boolean isCake(Block block) {
+        return CenturyCake.fromName(block.getTag(ITEM_TYPE_TAG)) != null;
     }
 
     public static void eat(SkyBlockPlayer player, CenturyCake cake) {

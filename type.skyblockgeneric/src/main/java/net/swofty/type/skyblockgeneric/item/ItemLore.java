@@ -31,6 +31,8 @@ import net.swofty.type.skyblockgeneric.item.upgrade.ItemUpgrades;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
+import net.swofty.type.skyblockgeneric.potion.Brew;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import net.swofty.type.skyblockgeneric.text.LoreText;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
@@ -275,7 +277,8 @@ public class ItemLore {
 		section.line(Text.parseLenient(effectType.getColor()
 				+ effectType.getLevelDisplay(potionData.getLevel()) + durationStr));
 
-		String description = effectType.getDescription(potionData.getLevel());
+		String description = new ActiveEffect(effectType, potionData.getLevel(),
+				Brew.fromName(potionData.getBrew())).description();
 		if (!description.isEmpty()) section.line(LoreText.gray(description));
 	}
 
