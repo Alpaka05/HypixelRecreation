@@ -316,6 +316,218 @@ services:
     networks:
       - hypixel_network
 
+  # The other SkyBlock islands: docker compose --profile skyblock up -d
+  hypixelcore_crimson_isle:
+    <<: *game_runtime
+    container_name: hypixelcore_crimson_isle
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_CRIMSON_ISLE
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_backwater_bayou:
+    <<: *game_runtime
+    container_name: hypixelcore_backwater_bayou
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_BACKWATER_BAYOU
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_spiders_den:
+    <<: *game_runtime
+    container_name: hypixelcore_spiders_den
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_SPIDERS_DEN
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_the_end:
+    <<: *game_runtime
+    container_name: hypixelcore_the_end
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_THE_END
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_the_park:
+    <<: *game_runtime
+    container_name: hypixelcore_the_park
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_THE_PARK
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_gold_mine:
+    <<: *game_runtime
+    container_name: hypixelcore_gold_mine
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_GOLD_MINE
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_deep_caverns:
+    <<: *game_runtime
+    container_name: hypixelcore_deep_caverns
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_DEEP_CAVERNS
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_dwarven_mines:
+    <<: *game_runtime
+    container_name: hypixelcore_dwarven_mines
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_DWARVEN_MINES
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_dungeon_hub:
+    <<: *game_runtime
+    container_name: hypixelcore_dungeon_hub
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_DUNGEON_HUB
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  hypixelcore_dungeon:
+    <<: *game_runtime
+    container_name: hypixelcore_dungeon
+    profiles: ["skyblock"]
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar HypixelCore.jar SKYBLOCK_DUNGEON
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  service_orchestrator:
+    <<: *game_runtime
+    container_name: service_orchestrator
+    profiles: ["skyblock"]
+    mem_limit: ${SERVICE_MEMORY_LIMIT:-512m}
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar ServiceOrchestrator.jar
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  service_election:
+    <<: *game_runtime
+    container_name: service_election
+    profiles: ["skyblock"]
+    mem_limit: ${SERVICE_MEMORY_LIMIT:-512m}
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar ServiceElection.jar
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
+  service_jacobscontest:
+    <<: *game_runtime
+    container_name: service_jacobscontest
+    profiles: ["skyblock"]
+    mem_limit: ${SERVICE_MEMORY_LIMIT:-512m}
+    restart: ${RESTART_POLICY:-on-failure:3}
+    environment:
+      <<: *forwarding_env
+      SERVICE_CMD: java -jar ServiceJacobsContest.jar
+    depends_on:
+      proxy:
+        condition: service_healthy
+    volumes:
+      - ./configuration:/app/configuration_files
+    networks:
+      - hypixel_network
+
 volumes:
   mongodb-data:
     driver: local

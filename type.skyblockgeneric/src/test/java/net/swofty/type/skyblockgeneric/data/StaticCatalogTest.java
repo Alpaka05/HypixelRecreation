@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class StaticCatalogTest {
     @Test
     void loadsRegionsFromYaml() {
-        assertEquals(128, RegionCatalog.getAllRegions().size());
+        assertEquals(130, RegionCatalog.getAllRegions().size());
         assertEquals(RegionType.VILLAGE, RegionCatalog.getAllRegions().getFirst().getType());
         assertEquals(ServerType.SKYBLOCK_HUB, RegionCatalog.getAllRegions().getFirst().getServerType());
     }

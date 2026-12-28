@@ -167,6 +167,13 @@ docker stats --no-stream
 
 A bare `docker compose up -d` starts every selected service. The checked-in file selects more servers than a minimal installer selection; check your memory budget first.
 
+The remaining SkyBlock islands (Crimson Isle, Backwater Bayou, Spider's Den, The End, The Park, the mines and the dungeon servers) with their services are in the `skyblock` profile. Start all of them, or name the ones you want:
+
+```bash
+docker compose --profile skyblock up -d
+docker compose up -d hypixelcore_crimson_isle hypixelcore_backwater_bayou
+```
+
 ### 4. Stop Containers
 
 ```bash

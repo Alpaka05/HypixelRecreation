@@ -26,7 +26,8 @@ public record MobDefinition(
         int bestiaryBracket,
         RegionType targetRegion,
         boolean attacks,
-        boolean targetsPlayers
+        boolean targetsPlayers,
+        int population
 ) {
     public MobDefinition {
         Objects.requireNonNull(displayName, "displayName");
@@ -43,6 +44,9 @@ public record MobDefinition(
         }
         if (maxBestiaryTier < 1 || bestiaryBracket < 1) {
             throw new IllegalArgumentException("Bestiary tier and bracket must be positive");
+        }
+        if (population < 1) {
+            throw new IllegalArgumentException("Population must be positive");
         }
         if (targetsPlayers && !attacks) {
             throw new IllegalArgumentException("A mob cannot target players without an attack goal");
@@ -73,6 +77,7 @@ public record MobDefinition(
         private RegionType targetRegion;
         private boolean attacks;
         private boolean targetsPlayers;
+        private int population = 1;
 
         private Builder(String mobId, String displayName, EntityType entityType) {
             this.mobId = mobId;
@@ -88,11 +93,12 @@ public record MobDefinition(
         public Builder gui(GUIMaterial value) { guiMaterial = value; return this; }
         public Builder bestiary(int maxTier, int bracket) { maxBestiaryTier = maxTier; bestiaryBracket = bracket; return this; }
         public Builder behaviour(RegionType region, boolean attacks, boolean targetsPlayers) { targetRegion = region; this.attacks = attacks; this.targetsPlayers = targetsPlayers; return this; }
+        public Builder population(int value) { population = value; return this; }
 
         public MobDefinition build() {
             return new MobDefinition(displayName, mobId, entityType, level, health, damage, speed, otherLoot,
                     mobTypes, lootTable, guiMaterial, maxBestiaryTier, bestiaryBracket, targetRegion, attacks,
-                    targetsPlayers);
+                    targetsPlayers, population);
         }
     }
 }

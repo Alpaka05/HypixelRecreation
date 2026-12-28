@@ -1151,3 +1151,21 @@ regions:
     y2: 320
     z2: 512
     serverType: SKYBLOCK_BACKWATER_BAYOU
+  - id: spiders_den_1
+    type: SPIDERS_DEN
+    x1: -432
+    y1: 0
+    z1: -384
+    x2: -193
+    y2: 191
+    z2: -209
+    serverType: SKYBLOCK_SPIDERS_DEN
+  - id: spiders_den_2
+    type: SPIDERS_DEN
+    x1: -432
+    y1: 0
+    z1: -208
+    x2: -241
+    y2: 191
+    z2: -129
+    serverType: SKYBLOCK_SPIDERS_DEN

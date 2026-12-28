@@ -2,24 +2,15 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden;
 
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
-import net.swofty.type.skyblockgeneric.entity.mob.impl.RegionPopulator;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.ProfiledBestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.StandardMobDefinitions;
-import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-
-import java.util.List;
 
 public class MobVoraciousSpider extends ProfiledBestiaryMob {
     private long nextLeapAt;
 
     public MobVoraciousSpider() {
         super(StandardMobDefinitions.VORACIOUS_SPIDER);
-    }
-
-    @Override
-    public List<RegionPopulator.Populator> getPopulators() {
-        return List.of(new RegionPopulator.Populator(RegionType.SPIDERS_DEN, 3));
     }
 
     @Override
