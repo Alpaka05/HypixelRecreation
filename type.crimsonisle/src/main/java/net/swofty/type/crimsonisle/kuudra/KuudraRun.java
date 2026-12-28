@@ -90,8 +90,10 @@ public class KuudraRun {
     private final KuudraSupplies supplies = new KuudraSupplies(this);
     @Getter
     private final KuudraWaves waves = new KuudraWaves(this);
+    @Getter
     private final KuudraCannons cannons = new KuudraCannons(this);
     private final KuudraTentacles tentacles = new KuudraTentacles(this);
+    @Getter
     private final KuudraStomach stomach = new KuudraStomach(this);
     private final Deque<Line> lines = new ArrayDeque<>();
     private final BossBar bossBar = BossBar.bossBar(Text.of("<e><l>« <c><l>Kuudra <e><l>»").asComponent(), 1,

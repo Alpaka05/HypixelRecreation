@@ -1,5 +1,6 @@
 package net.swofty.type.crimsonisle.kuudra;
 
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
@@ -33,8 +34,10 @@ class KuudraCannons {
     private static final int LAUNCH_TICKS = 30;
 
     private final KuudraRun run;
+    @Getter
     private final List<Entity> hitboxes = new ArrayList<>();
     private final List<NameTagStand> labels = new ArrayList<>();
+    @Getter
     private Entity ballista;
 
     void place() {

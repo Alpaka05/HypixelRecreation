@@ -44,6 +44,7 @@ class KuudraSupplies {
             ItemType.KUUDRAS_HEART, new double[]{30, 15});
 
     private final KuudraRun run;
+    @Getter
     private final List<KuudraCrate> crates = new ArrayList<>();
     @Getter
     private final List<Pile> piles = new ArrayList<>();
