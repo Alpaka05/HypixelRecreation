@@ -1,0 +1,102 @@
+items:
+  - id: SPIKED_TALISMAN
+    material: PAPER
+    name: "Spiked Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Your <a>Fishing Rods <7>deal <c>+5% \ue050"
+      - "<c>Damage <7>to <3>Sea Creatures<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Spiked Talisman"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/spiked_talisman
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_PUFFERFISH
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SPIKED_TALISMAN
+              amount: 1
+
+  - id: SPIKED_RING
+    material: PAPER
+    name: "Spiked Ring"
+    rarity: RARE
+    lore:
+      - "<7>Your <a>Fishing Rods <7>deal <c>+10% \ue050"
+      - "<c>Damage <7>to <3>Sea Creatures<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Spiked Ring"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/spiked_ring
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_PUFFERFISH
+                amount: 4
+              B:
+                type: SPIKED_TALISMAN
+                amount: 1
+            result:
+              type: SPIKED_RING
+              amount: 1
+
+  - id: SPIKED_ATROCITY
+    material: PAPER
+    name: "Spiked Atrocity"
+    rarity: EPIC
+    lore:
+      - "<7>Your <a>Fishing Rods <7>deal <c>+15% \ue050"
+      - "<c>Damage <7>to <3>Sea Creatures<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Spiked Atrocity"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/spiked_atrocity
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_COOKED_PUFFERFISH
+                amount: 1
+              B:
+                type: SPIKED_RING
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SPIKED_ATROCITY
+              amount: 1

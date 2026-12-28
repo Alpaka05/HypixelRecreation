@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.FishingHook;
 import net.swofty.type.skyblockgeneric.event.actions.player.ActionPlayerStrayTooFar;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.SoulflowAccessories;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.server.eventcaller.CustomEventCaller;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -31,5 +32,6 @@ public class ActionPlayerClearSkyBlockCache implements HypixelEventClass {
         ActionPlayerStrayTooFar.startedStray.remove(player.getUuid());
         CustomEventCaller.clearCache(player);
         PlayerStatistics.clearCache(player);
+        SoulflowAccessories.clearCache(player.getUuid());
     }
 }

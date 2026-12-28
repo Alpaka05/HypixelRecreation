@@ -1,5 +1,9 @@
 package net.swofty.type.skyblockgeneric.item.upgrade;
 
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
+import java.util.HashMap;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.item.ItemStack;
@@ -368,6 +372,26 @@ class ItemModifierTest {
                     return new InetSocketAddress(0);
                 }
             });
+        }
+
+        @Override
+        public DatapointSkills.PlayerSkills getSkills() {
+            return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
+                @Override
+                public Double getRaw(SkillCategories category) {
+                    return 0D;
+                }
+
+                @Override
+                public Integer getCurrentLevel(SkillCategories category) {
+                    return category == SkillCategories.COMBAT ? 60 : 0;
+                }
+
+                @Override
+                public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom,
+                                     SkyBlockMob source) {
+                }
+            };
         }
 
         @Override

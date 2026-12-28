@@ -34,7 +34,13 @@ items:
     material: PLAYER_HEAD
     name: Pig's Foot
     rarity: RARE
+    lore:
+      - "<8><o>Like a Rabbit's Foot, but more"
+      - "<8><o>useless."
     components:
+      - id: ACCESSORY
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
       - id: SKULL_HEAD
         texture: 604faebefd0a8f721403e3142efecb83fbf4b7d1f705d0c9b44d91f0bf40127b
     default_statistics:

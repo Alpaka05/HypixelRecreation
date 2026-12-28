@@ -205,7 +205,7 @@ public abstract class ShopView extends StatefulPaginatedView<ShopView.ShopItem, 
 
         try {
             SkyBlockItem sbItem = item.item;
-            ShopPrice price = item.price;
+            ShopPrice price = priceFor(item, player);
 
             ItemStack.Builder itemStack = PlayerItemUpdater.playerUpdate(player, sbItem.getItemStackBuilder().build());
             itemStack.amount(item.amount);
@@ -254,8 +254,8 @@ public abstract class ShopView extends StatefulPaginatedView<ShopView.ShopItem, 
             return;
         }
 
-        ShopPrice price = item.price;
-        ShopPrice stackPrice = item.price.divide(item.amount);
+        ShopPrice price = priceFor(item, player);
+        ShopPrice stackPrice = price.divide(item.amount);
 
         if (item.isStackable() && click.click() instanceof Click.Right) {
             ctx.navigator().push(new TradingOptionsView(), new TradingOptionsView.State(item, stackPrice));
@@ -279,6 +279,10 @@ public abstract class ShopView extends StatefulPaginatedView<ShopView.ShopItem, 
         }
 
         ctx.session(Object.class).refresh();
+    }
+
+    protected ShopPrice priceFor(ShopItem item, SkyBlockPlayer player) {
+        return item.price.discountFor(player);
     }
 
     @Override

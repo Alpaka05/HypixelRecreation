@@ -7,13 +7,32 @@ items:
       pressure_resistance: 10
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Pressure Talisman
+        display_name: "Pressure Talisman"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 4c84e82d57afdc4bfd26a3aedbd4bca7fddf0d9b9a06ed317ce0ff15afe1053c
       - id: SELLABLE
         value: 1000
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 1
+              B:
+                type: DEEP_ROOT
+                amount: 1
+            result:
+              type: PRESSURE_TALISMAN
+              amount: 1
 
   - id: PRESSURE_RING
     material: PLAYER_HEAD
@@ -23,13 +42,35 @@ items:
       pressure_resistance: 20
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Pressure Ring
+        display_name: "Pressure Ring"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: ed387797e8699db520d0cfcf2ac69270542f6fbba408d259b6d8a0e435efd3af
       - id: SELLABLE
         value: 1000
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: DEEP_ROOT
+                amount: 4
+              B:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 4
+              C:
+                type: PRESSURE_TALISMAN
+                amount: 1
+            result:
+              type: PRESSURE_RING
+              amount: 1
 
   - id: PRESSURE_ARTIFACT
     material: PLAYER_HEAD
@@ -39,10 +80,32 @@ items:
       pressure_resistance: 30
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Pressure Artifact
+        display_name: "Pressure Artifact"
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: e76edf328d2f8e8b6532399c82461a4e4880753b6e9f926604884aecf0dd5d33
       - id: SELLABLE
         value: 1000
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: DEEP_ROOT
+                amount: 16
+              B:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 8
+              C:
+                type: PRESSURE_RING
+                amount: 1
+            result:
+              type: PRESSURE_ARTIFACT
+              amount: 1

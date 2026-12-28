@@ -3,23 +3,90 @@ items:
     material: ZOMBIE_HEAD
     name: "Zombie Talisman"
     rarity: COMMON
+    lore:
+      - "<7>Take <c>5% <7>less <c>\ue050 Damage <7>from <2>\ue084"
+      - "<2>Undead <7>mobs."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Zombie Talisman"
+      - id: ACCESSORY
       - id: SELLABLE
-        value: 50.0
+        value: 50
+
   - id: ZOMBIE_RING
     material: PLAYER_HEAD
     name: "Zombie Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>Take <c>10% <7>less <c>\ue050 Damage <7>from <2>\ue084"
+      - "<2>Undead <7>mobs."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Zombie Ring"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 55d996cb5a8e5a71a274275f46944b944eeeacd2e1cadef918b05b879a03336f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=zombie level=2
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - ABA
+            ingredients:
+              A:
+                type: REVENANT_FLESH
+                amount: 32
+              B:
+                type: ZOMBIE_TALISMAN
+                amount: 1
+            result:
+              type: ZOMBIE_RING
+              amount: 1
+
   - id: ZOMBIE_ARTIFACT
     material: PLAYER_HEAD
     name: "Zombie Artifact"
     rarity: RARE
+    lore:
+      - "<7>Take <c>15% <7>less <c>\ue050 Damage <7>from <2>\ue084"
+      - "<2>Undead <7>mobs."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Zombie Artifact"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: da8ecb39160fb33714e7a1df418dda43b58598068f6052676328b267d03187fc
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=zombie level=7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - ABA
+              - CDC
+              - ABA
+            ingredients:
+              A:
+                type: ENCHANTED_IRON_INGOT
+                amount: 8
+              B:
+                type: ENCHANTED_DIAMOND
+                amount: 8
+              C:
+                type: REVENANT_VISCERA
+                amount: 24
+              D:
+                type: ZOMBIE_RING
+                amount: 1
+            result:
+              type: ZOMBIE_ARTIFACT
+              amount: 1

@@ -1,27 +1,59 @@
 items:
   - id: WOLF_TALISMAN
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Wolf Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Take <c>5% <7>less <c>\ue050 Damage <7>from <a>\ue071"
+      - "<a>Animal <7>mobs."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Wolf Talisman
+        display_name: "Wolf Talisman"
       - id: ACCESSORY
-      - id: SKULL_HEAD
-        texture: f4cb7a6bf6c32c49f2589147e6f0f888e9e35875dd1ea2a8af379ca710589e6b
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/wolf_talisman
       - id: SELLABLE
-        value: 10000.0
-      - id: NOT_FINISHED_YET
-    rarity: UNCOMMON
+        value: 10000
+
   - id: WOLF_RING
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Wolf Ring"
     rarity: RARE
+    lore:
+      - "<7>Take <c>10% <7>less <c>\ue050 Damage <7>from <a>\ue071"
+      - "<a>Animal <7>mobs."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Wolf Ring
+        display_name: "Wolf Ring"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/wolf_ring
+
+  - id: WOLF_ARTIFACT
+    material: PAPER
+    name: "Wolf Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Take <c>15% <7>less <c>\ue050 Damage <7>from <a>\ue071"
+      - "<a>Animal <7>mobs."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Wolf Artifact"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/wolf_artifact
+
+  - id: WOLF_PAW
+    material: PLAYER_HEAD
+    name: "Wolf Paw"
+    rarity: UNCOMMON
+    default_statistics:
+      speed: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Wolf Paw"
       - id: ACCESSORY
       - id: SKULL_HEAD
-        texture: f83a2aa9d3734b919ac24c9659e5e0f86ecafbf64d4788cfa433bbec189e8
-      - id: SELLABLE
-        value: 100
-      - id: NOT_FINISHED_YET
+        texture: 7afd22704eeb5c67be649ddfe1da0c658158a7058d01739de31c94f6b9808869
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false

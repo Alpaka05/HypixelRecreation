@@ -98,6 +98,8 @@ public enum ItemType {
 
   AMALGAMATED_CRIMSONITE_NEW,
 
+  AMBER_MATERIAL,
+
   AMBER_POWER_SCROLL,
 
   AMETHYST_POWER_SCROLL,
@@ -153,6 +155,8 @@ public enum ItemType {
   ANTI_SENTIENT_PICKAXE,
 
   ANVIL,
+
+  AOTE_STONE,
 
   APPLE,
 
@@ -506,7 +510,11 @@ public enum ItemType {
 
   BLADE_OF_THE_VOLCANO,
 
+  BLADE_OIL,
+
   BLAST_O_LANTERN,
+
+  BLAZEN_SPHERE,
 
   BLAZE_ASHES,
 
@@ -530,7 +538,11 @@ public enum ItemType {
 
   BLAZE_ROD_DISTILLATE,
 
+  BLAZE_WAX,
+
   BLESSED_BAIT,
+
+  BLESSED_FRUIT,
 
   BLOCK_DATA_TOOL,
 
@@ -543,6 +555,8 @@ public enum ItemType {
   BLOOD_DONOR_TALISMAN,
 
   BLOOD_RUNE,
+
+  BLOOMING_THORNS,
 
   BLUE_BANNER,
 
@@ -613,6 +627,8 @@ public enum ItemType {
   BOOSTER_COOKIE,
 
   BOOTS_OF_THE_PACK,
+
+  BOO_STONE,
 
   BOSS_SPIRIT_BOW,
 
@@ -745,6 +761,8 @@ public enum ItemType {
   BUDGET_HOPPER,
 
   BUILDERS_WAND,
+
+  BULKY_STONE,
 
   BUNDLE_OF_MAGMA_ARROWS,
 
@@ -883,6 +901,8 @@ public enum ItemType {
   CANDLE,
 
   CANDY_ARTIFACT,
+
+  CANDY_CORN,
 
   CANDY_RING,
 
@@ -1184,6 +1204,8 @@ public enum ItemType {
 
   CROCHET_TIGER_PLUSHIE,
 
+  CROOKED_ARTIFACT,
+
   CROPIE,
 
   CROPIE_BOOTS,
@@ -1197,6 +1219,8 @@ public enum ItemType {
   CROPIE_TALISMAN,
 
   CROPSHOT_GARDEN_CHIP,
+
+  CROSSGUARD_POLISH,
 
   CROWN_OF_GREED,
 
@@ -1258,6 +1282,8 @@ public enum ItemType {
 
   DAEDALUS_AXE,
 
+  DAEDALUS_NOTES,
+
   DAEDALUS_STICK,
 
   DAMAGE_SPLASH_POTION,
@@ -1309,6 +1335,8 @@ public enum ItemType {
   DAYLIGHT_DETECTOR,
 
   DAYSWITCH,
+
+  DAY_CRYSTAL,
 
   DEAD_BUSH,
 
@@ -1377,6 +1405,8 @@ public enum ItemType {
   DETECTOR_RAIL,
 
   DIAMOND,
+
+  DIAMOND_ATOM,
 
   DIAMOND_AXE,
 
@@ -1454,6 +1484,8 @@ public enum ItemType {
 
   DIAMOND_VOLCANIC_STONEFISH,
 
+  DIAMONITE,
+
   DIGESTED_MOSQUITO,
 
   DIGESTED_MUSHROOMS,
@@ -1467,6 +1499,8 @@ public enum ItemType {
   DIORITE_WALL,
 
   DIRT,
+
+  DIRT_BOTTLE,
 
   DIRT_ROD,
 
@@ -1541,6 +1575,8 @@ public enum ItemType {
   DWARF_TURTLE_SHELMET,
 
   DWARVEN_SACK,
+
+  DWARVEN_TREASURE,
 
   EARTH_SHARD,
 
@@ -1914,6 +1950,8 @@ public enum ItemType {
 
   ENDER_RELIC,
 
+  ENDSTONE_GEODE,
+
   ENDSTONE_ROSE,
 
   END_BOOTS,
@@ -1946,6 +1984,8 @@ public enum ItemType {
 
   ENSNARED_SNAIL,
 
+  ENTROPY_SUPPRESSOR,
+
   EON_PICKAXE,
 
   ETERNAL_FLAME_RING,
@@ -1975,6 +2015,8 @@ public enum ItemType {
   EXPLOSIVE_BOW,
 
   EXP_SHARE_CORE,
+
+  EXTREMELY_MILD_ADHESIVE,
 
   EYE_OF_ENDER,
 
@@ -2314,11 +2356,15 @@ public enum ItemType {
 
   FRIED_FROZEN_CHICKEN,
 
+  FRIGID_HUSK,
+
   FROG_DYE,
 
   FROG_PET,
 
   FROZEN_BAIT,
+
+  FROZEN_BAUBLE,
 
   FROZEN_BLAZE_BOOTS,
 
@@ -2335,6 +2381,8 @@ public enum ItemType {
   FRUIT_BOWL,
 
   FTX_3070,
+
+  FULL_JAW_FANGING_KIT,
 
   FUMING_POTATO_BOOK,
 
@@ -2366,6 +2414,8 @@ public enum ItemType {
 
   GENERALS_HOPE_OF_THE_RESISTANCE,
 
+  GEOMETRIC_ODDITY,
+
   GHAST_CLOAK,
 
   GHAST_MINION,
@@ -2379,6 +2429,8 @@ public enum ItemType {
   GIANT_CLEAVER,
 
   GIANT_FISHING_ROD,
+
+  GIANT_TOOTH,
 
   GILL_MEMBRANE,
 
@@ -2413,6 +2465,8 @@ public enum ItemType {
   GLASS_BOTTLE,
 
   GLASS_PANE,
+
+  GLEAMING_CRYSTAL,
 
   GLISTENING_SCALE,
 
@@ -2463,6 +2517,8 @@ public enum ItemType {
   GOLDEN_AXE,
 
   GOLDEN_BAIT,
+
+  GOLDEN_BALL,
 
   GOLDEN_BOOTS,
 
@@ -2565,6 +2621,8 @@ public enum ItemType {
   GOLEM_PET,
 
   GOLEM_SWORD,
+
+  GORDIAN_KNOT,
 
   GRANDMA_WOLF_PET,
 
@@ -2704,6 +2762,8 @@ public enum ItemType {
 
   HARDENED_SCALES,
 
+  HARDENED_WOOD,
+
   HARD_STONE,
 
   HARD_STONE_MINION,
@@ -2711,6 +2771,8 @@ public enum ItemType {
   HARVESTING_SWORD,
 
   HARVEST_HARBINGER_POTION,
+
+  HASHBROWN,
 
   HASTE_ARTIFACT,
 
@@ -2863,6 +2925,8 @@ public enum ItemType {
   HOT_HOLLOW_LEGGINGS,
 
   HOT_POTATO_BOOK,
+
+  HOT_STUFF,
 
   HOT_TERROR_BOOTS,
 
@@ -3044,6 +3108,8 @@ public enum ItemType {
 
   JACK_O_LANTERN,
 
+  JADERALD,
+
   JADE_DRAGON_PET,
 
   JALAPENO_BOOK,
@@ -3059,6 +3125,8 @@ public enum ItemType {
   JERRY_PET,
 
   JERRY_STAFF,
+
+  JERRY_STONE,
 
   JERRY_TALISMAN_BLUE,
 
@@ -3148,6 +3216,8 @@ public enum ItemType {
 
   KUUDRA_INFERNAL_TIER_KEY,
 
+  KUUDRA_MANDIBLE,
+
   KUUDRA_PET,
 
   KUUDRA_TEETH,
@@ -3203,6 +3273,8 @@ public enum ItemType {
   LARGE_FORAGING_SACK,
 
   LARGE_MINING_SACK,
+
+  LARGE_WALNUT,
 
   LAST_BREATH,
 
@@ -3324,7 +3396,11 @@ public enum ItemType {
 
   LIVID_DAGGER,
 
+  LIVING_ALLOY,
+
   LUCKY_CLOVER_CORE,
+
+  LUCKY_DICE,
 
   LUCKY_DYE,
 
@@ -3428,6 +3504,8 @@ public enum ItemType {
 
   MANGROVE_FENCE_GATE,
 
+  MANGROVE_GEM,
+
   MANGROVE_HANGING_SIGN,
 
   MANGROVE_LEAVES,
@@ -3453,6 +3531,8 @@ public enum ItemType {
   MANTID_CLAW,
 
   MARINE_DYE,
+
+  MARSHROOM,
 
   MASTER_SKULL_TIER_1,
 
@@ -3531,6 +3611,10 @@ public enum ItemType {
   MERCENARY_LEGGINGS,
 
   METAPHYSICAL_SERUM,
+
+  METEOR_SHARD,
+
+  MIDAS_JEWEL,
 
   MIDAS_STAFF,
 
@@ -3612,6 +3696,8 @@ public enum ItemType {
 
   MOBY_DUCK,
 
+  MOIL_LOG,
+
   MOLE_HAT,
 
   MOLE_PET,
@@ -3638,11 +3724,19 @@ public enum ItemType {
 
   MOONGLADE_ARTIFACT,
 
+  MOONGLADE_JEWEL,
+
   MOONGLADE_RING,
 
   MOONGLADE_TALISMAN,
 
+  MOONLIGHT_CRYSTAL,
+
+  MOONSTONE,
+
   MOOSHROOM_COW_PET,
+
+  MORNING_DEW,
 
   MOSQUITO_BOW,
 
@@ -3720,6 +3814,8 @@ public enum ItemType {
 
   NETHERRACK_LOOKING_SUNSHADE,
 
+  NETHER_ARTIFACT,
+
   NETHER_BRICK,
 
   NETHER_BRICKS,
@@ -3749,6 +3845,10 @@ public enum ItemType {
   NIBBLE_CHOCOLATE_STICK,
 
   NIGHTSWITCH,
+
+  NIGHT_CRYSTAL,
+
+  NIGHT_VISION_CHARM,
 
   NIGHT_VISION_POTION,
 
@@ -3850,7 +3950,11 @@ public enum ItemType {
 
   OMEGA_ENCHANTED_EGG,
 
+  ONYX,
+
   OPAL_POWER_SCROLL,
+
+  OPTICAL_LENS,
 
   ORANGE_BANNER,
 
@@ -3888,11 +3992,15 @@ public enum ItemType {
 
   OVERGROWN_GRASS,
 
+  OVERPRICED_DRINK,
+
   OWL_PET,
 
   OXEYE_DAISY,
 
   OXFORD_SHOES,
+
+  OXIDIZING_SUBSTANCE,
 
   PACKED_ICE,
 
@@ -3998,6 +4106,8 @@ public enum ItemType {
 
   PESTHUNTER_RING,
 
+  PETRIFIED_STARFALL,
+
   PET_CAKE,
 
   PET_LUCK_POTION_1,
@@ -4054,6 +4164,8 @@ public enum ItemType {
 
   PITCHER_PLANT,
 
+  PITCHIN_KOI,
+
   PLANT_MATTER,
 
   PLASMA,
@@ -4063,6 +4175,8 @@ public enum ItemType {
   PLASMA_NUCLEUS,
 
   POCKET_ESPRESSO_MACHINE,
+
+  POCKET_ICEBERG,
 
   POCKET_SACK_IN_A_SACK,
 
@@ -4118,9 +4232,19 @@ public enum ItemType {
 
   POTATO_MINION,
 
+  POTATO_RING,
+
   POTATO_TALISMAN,
 
   POTION_AFFINITY_TALISMAN,
+
+  POWDER_OF_ONE,
+
+  POWDER_OF_THE_FEW,
+
+  POWDER_OF_THE_MANY,
+
+  POWDER_OF_THE_PEOPLE,
 
   POWERED_RAIL,
 
@@ -4142,7 +4266,11 @@ public enum ItemType {
 
   PRECURSOR_DRONE_PET,
 
+  PRECURSOR_GEAR,
+
   PREHISTORIC_EGG,
+
+  PREMIUM_FLESH,
 
   PRESSURE_ARTIFACT,
 
@@ -4151,6 +4279,8 @@ public enum ItemType {
   PRESSURE_TALISMAN,
 
   PRESTIGE_CHOCOLATE_REALM,
+
+  PRESUMED_GALLON_OF_RED_PAINT,
 
   PRIMORDIAL_BOOTS,
 
@@ -4198,6 +4328,8 @@ public enum ItemType {
 
   PULPOUS_ORANGE_JUICE,
 
+  PULSE_RING,
+
   PUMPKIN,
 
   PUMPKIN_AND_MELON_CRYSTAL,
@@ -4215,6 +4347,8 @@ public enum ItemType {
   PUMPKIN_MINION,
 
   PURE_BLACK_DYE,
+
+  PURE_MITHRIL,
 
   PURE_WHITE_DYE,
 
@@ -4312,6 +4446,8 @@ public enum ItemType {
 
   RARE_BAIT,
 
+  RARE_DIAMOND,
+
   RARE_HOOK,
 
   RAT_PET,
@@ -4341,6 +4477,8 @@ public enum ItemType {
   REAPER_LEGGINGS,
 
   REAPER_MASK,
+
+  REAPER_ORB,
 
   REAPER_SCYTHE,
 
@@ -4406,6 +4544,8 @@ public enum ItemType {
 
   RED_SANDSTONE_WALL,
 
+  RED_SCARF,
+
   RED_STAINED_GLASS,
 
   RED_STAINED_GLASS_PANE,
@@ -4417,6 +4557,8 @@ public enum ItemType {
   RED_TULIP_DYE,
 
   RED_WOOL,
+
+  REFINED_AMBER,
 
   REFINED_MINERAL,
 
@@ -4492,6 +4634,8 @@ public enum ItemType {
 
   ROBOTRON_REFLECTOR,
 
+  ROCK_GEMSTONE,
+
   ROCK_PET,
 
   ROD_OF_THE_SEA,
@@ -4562,11 +4706,15 @@ public enum ItemType {
 
   RUNIC_STAFF,
 
+  RUSTY_ANCHOR,
+
   RUSTY_COIN,
 
   RUSTY_SHIP_ENGINE,
 
   RUSTY_TITANIUM_PICKAXE,
+
+  SADAN_BROOCH,
 
   SALMON_BOOTS_NEW,
 
@@ -4575,6 +4723,10 @@ public enum ItemType {
   SALMON_HELMET_NEW,
 
   SALMON_LEGGINGS_NEW,
+
+  SALMON_OPAL,
+
+  SALT_CUBE,
 
   SAND,
 
@@ -4628,6 +4780,8 @@ public enum ItemType {
 
   SCYTHE_BLADE,
 
+  SEAL_OF_THE_FAMILY,
+
   SEAL_PET,
 
   SEAL_RING,
@@ -4635,6 +4789,8 @@ public enum ItemType {
   SEAL_TALISMAN,
 
   SEARED_ESCARGOT,
+
+  SEARING_STONE,
 
   SEA_CREATURE_ARTIFACT,
 
@@ -4663,6 +4819,8 @@ public enum ItemType {
   SHADOW_FURY,
 
   SHADOW_WARP_SCROLL,
+
+  SHADY_RING,
 
   SHAMAN_SWORD,
 
@@ -5080,9 +5238,13 @@ public enum ItemType {
 
   SHIMMERING_LIGHT_TUNIC,
 
+  SHINY_PRISM,
+
   SHORT_GRASS,
 
   SHREDDED_LINE,
+
+  SHRIVELED_CORNEA,
 
   SHRIVELED_WASP,
 
@@ -5170,7 +5332,11 @@ public enum ItemType {
 
   SKYBLOCK_MENU,
 
+  SKYMART_BROCHURE,
+
   SLAYENT_RING,
+
+  SLIMERALD,
 
   SLIME_BALL,
 
@@ -5205,6 +5371,8 @@ public enum ItemType {
   SMALL_FORAGING_SACK,
 
   SMALL_MINING_SACK,
+
+  SMELTING_TALISMAN,
 
   SMOOTH_CHOCOLATE_BAR,
 
@@ -5374,6 +5542,8 @@ public enum ItemType {
 
   SPEED_POTION_5,
 
+  SPEED_RELIC,
+
   SPEED_RING,
 
   SPEED_TALISMAN,
@@ -5412,9 +5582,17 @@ public enum ItemType {
 
   SPIDER_TALISMAN,
 
+  SPIKED_ATROCITY,
+
   SPIKED_BAIT,
 
+  SPIKED_RING,
+
+  SPIKED_TALISMAN,
+
   SPINOSAURUS_PET,
+
+  SPIRIT_DECOY,
 
   SPIRIT_PET,
 
@@ -5722,6 +5900,10 @@ public enum ItemType {
 
   SUNSET_DYE,
 
+  SUNSHINE_CRYSTAL,
+
+  SUNSTONE,
+
   SUPERBOOM_TNT,
 
   SUPERIOR_DRAGON_BOOTS,
@@ -5743,6 +5925,10 @@ public enum ItemType {
   SUPER_ENCHANTED_EGG,
 
   SUPER_UNDEAD_BOW,
+
+  SURVIVOR_CUBE,
+
+  SUSPICIOUS_VIAL,
 
   SWEEP_BOOSTER,
 
@@ -5784,6 +5970,8 @@ public enum ItemType {
 
   TARANTULA_PET,
 
+  TARANTULA_RING,
+
   TARANTULA_SILK,
 
   TARANTULA_TALISMAN,
@@ -5811,6 +5999,8 @@ public enum ItemType {
   TERROR_HELMET,
 
   TERROR_LEGGINGS,
+
+  TERRY_SNOWGLOBE,
 
   TESSELLATED_ENDER_PEARL,
 
@@ -5868,6 +6058,8 @@ public enum ItemType {
 
   TITANIUM_TALISMAN,
 
+  TITANIUM_TESSERACT,
+
   TITANOBOA_SHED,
 
   TITAN_LINE,
@@ -5875,6 +6067,8 @@ public enum ItemType {
   TNT,
 
   TNT_MINECART,
+
+  TOIL_LOG,
 
   TORCH,
 
@@ -6042,6 +6236,8 @@ public enum ItemType {
 
   WASHED_UP_SOUVENIR,
 
+  WATERMENS_ENCYCLOPEDIA,
+
   WATER_BOTTLE,
 
   WATER_BREATHING_POTION,
@@ -6138,9 +6334,17 @@ public enum ItemType {
 
   WISHING_COMPASS,
 
+  WITCH_ARTIFACT,
+
   WITCH_PET,
 
+  WITCH_RING,
+
+  WITCH_TALISMAN,
+
   WITHER_ARTIFACT,
+
+  WITHER_BLOOD,
 
   WITHER_BOOTS,
 
@@ -6166,7 +6370,11 @@ public enum ItemType {
 
   WIZARD_WAND,
 
+  WOLF_ARTIFACT,
+
   WOLF_FUR_MIXIN,
+
+  WOLF_PAW,
 
   WOLF_PET,
 
@@ -6189,6 +6397,8 @@ public enum ItemType {
   WOODEN_SWORD,
 
   WOOD_SWORD,
+
+  WOOD_TALISMAN,
 
   WORM_BAIT,
 

@@ -1,33 +1,45 @@
 items:
   - id: SCARFS_STUDIES
     material: PLAYER_HEAD
-    name: "Scarfs Studies"
-    rarity: COMMON
+    name: "Scarf's Studies"
+    rarity: RARE
     lore:
       - "<7>Gain <a>2% <7>more Dungeons class"
       - "<7>experience."
       - ""
-      - "<7><7><o>The collection of his studies,"
-      - "<7><o>beautiful handwriting!"
+      - "<8><o>The collection of his studies,"
+      - "<8><o>beautiful handwriting!"
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Scarf's Studies"
+      - id: ACCESSORY
+      - id: EXTRA_RARITY
+        display: DUNGEON ACCESSORY
       - id: SKULL_HEAD
-        texture: 6de4ab129e137f9f4cbf7060318ee1748dc39da9b5d129a8da0e614e2337693
+        texture: 33453d6a5aaca67affa01f432afd9c4cfeff4582d7251cca33c534e782c03ab1
+      - id: SELLABLE
+        value: 1000
 
   - id: SCARFS_THESIS
     material: PLAYER_HEAD
-    name: "Scarfs Thesis"
-    rarity: COMMON
+    name: "Scarf's Thesis"
+    rarity: EPIC
     lore:
       - "<7>Gain <a>4% <7>more Dungeons class"
       - "<7>experience."
       - ""
-      - "<7><7><o>A research on how to preserve and"
-      - "<7><o>enhance class abilities in death."
+      - "<8><o>A research on how to preserve and"
+      - "<8><o>enhance class abilities in death."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Scarf's Thesis"
+      - id: ACCESSORY
+      - id: EXTRA_RARITY
+        display: DUNGEON ACCESSORY
       - id: SKULL_HEAD
         texture: 8ce4c87eb4dde27459e3e7f85921e7e57b11199260caa5ce63f139ee3d188c
+      - id: SELLABLE
+        value: 1000
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:
@@ -46,19 +58,25 @@ items:
 
   - id: SCARFS_GRIMOIRE
     material: PLAYER_HEAD
-    name: "Scarfs Grimoire"
-    rarity: COMMON
+    name: "Scarf's Grimoire"
+    rarity: LEGENDARY
     lore:
       - "<7>Gain <a>6% <7>more Dungeons class"
       - "<7>experience."
       - ""
-      - "<7><7><o>Dark and powerful spells, includes"
-      - '<7><o>his favorite "Barrier" that his'
-      - "<7><o>Professor taught him."
+      - "<8><o>Dark and powerful spells, includes"
+      - "<8><o>his favorite \"Barrier\" that his"
+      - "<8><o>Professor taught him."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Scarf's Grimoire"
+      - id: ACCESSORY
+      - id: EXTRA_RARITY
+        display: DUNGEON ACCESSORY
       - id: SKULL_HEAD
-        texture: bafb195cc75f31b619a077b7853653254ac18f220dc32d1412982ff437b4d57a
+        texture: de37d47e03852160997629d22a5ed5ea1a6cbf31e33581d9876772ad605c2269
+      - id: SELLABLE
+        value: 1000
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:

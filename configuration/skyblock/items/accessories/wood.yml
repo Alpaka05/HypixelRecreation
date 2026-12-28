@@ -1,0 +1,35 @@
+items:
+  - id: WOOD_TALISMAN
+    material: PLAYER_HEAD
+    name: "Wood Affinity Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants <f>+10\ue022 Speed <7>while in \ue067"
+      - "<2>Foraging Zones<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Wood Affinity Talisman"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 907a913471a5bbbb4c0a7f233d78c27628cf0e516a2fb46360cd0e370c508345
+      - id: SELLABLE
+        value: 160
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: OAK_LEAVES
+                amount: 1
+              B:
+                type: ENCHANTED_OAK_LOG
+                amount: 1
+            result:
+              type: WOOD_TALISMAN
+              amount: 1

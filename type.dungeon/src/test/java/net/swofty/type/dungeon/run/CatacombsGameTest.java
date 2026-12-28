@@ -93,7 +93,7 @@ class CatacombsGameTest {
             SkyBlockItem book = CatacombsGame.item(reward);
             assertEquals(ItemType.ENCHANTED_BOOK, book.getAttributeHandler().getPotentialType());
             assertEquals(1, book.getAttributeHandler().getEnchantment(type).level());
-            assertEquals(type.getName() + " I", CatacombsGame.rewardText(reward).plain());
+            assertEquals("Enchanted Book (" + type.getName() + " I)", CatacombsGame.rewardText(reward).plain());
         }
         assertNull(CatacombsGame.item(new FloorOneLoot.Reward("ENCHANTMENT_DOES_NOT_EXIST_1", 1, 0)));
     }

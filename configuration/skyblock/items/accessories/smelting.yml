@@ -1,0 +1,38 @@
+items:
+  - id: SMELTING_TALISMAN
+    material: PAPER
+    name: "Smelting Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically smelts <6>Ores<7> that you"
+      - "<7>mine unless your <6>Mining Tool<7> is"
+      - "<7>enchanted with <9>Silk Touch<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Smelting Talisman"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/smelting_talisman
+      - id: INTERACTABLE
+        handler_id: ACCESSORY_TOGGLE_INTERACT
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_TOGGLE
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: COAL
+                amount: 4
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SMELTING_TALISMAN
+              amount: 1

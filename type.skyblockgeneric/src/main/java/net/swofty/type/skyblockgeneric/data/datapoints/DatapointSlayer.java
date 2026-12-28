@@ -32,6 +32,7 @@ public class DatapointSlayer extends SkyBlockDatapoint<DatapointSlayer.SlayerDat
             });
             object.put("progress", progressObject);
             object.put("autoSlayer", value.isAutoSlayer());
+            object.put("quickBoss", value.getQuickBoss());
 
             if (value.getActiveQuest() != null) {
                 SlayerQuest quest = value.getActiveQuest();
@@ -79,6 +80,7 @@ public class DatapointSlayer extends SkyBlockDatapoint<DatapointSlayer.SlayerDat
             }
 
             data.setAutoSlayer(object.optBoolean("autoSlayer", false));
+            data.setQuickBoss(object.optString("quickBoss", null));
             JSONObject questObject = object.optJSONObject("activeQuest");
             if (questObject != null) {
                 data.setActiveQuest(new SlayerQuest(
@@ -105,6 +107,7 @@ public class DatapointSlayer extends SkyBlockDatapoint<DatapointSlayer.SlayerDat
             });
             clone.setActiveQuest(value.getActiveQuest());
             clone.setAutoSlayer(value.isAutoSlayer());
+            clone.setQuickBoss(value.getQuickBoss());
             return clone;
         }
 
@@ -132,6 +135,8 @@ public class DatapointSlayer extends SkyBlockDatapoint<DatapointSlayer.SlayerDat
         private Map<SlayerType, SlayerProgress> progress = new EnumMap<>(SlayerType.class);
         private @Nullable SlayerQuest activeQuest;
         private boolean autoSlayer;
+        /** The boss and tier whose next quest starts almost complete thanks to the Slayen't Ring, e.g. SVEN_PACKMASTER:IV. */
+        private @Nullable String quickBoss;
 
         public SlayerProgress progress(SlayerType type) {
             return progress.computeIfAbsent(type, ignored -> new SlayerProgress());

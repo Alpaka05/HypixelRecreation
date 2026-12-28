@@ -680,6 +680,9 @@ public class SkyBlockDataHandler extends DataHandler {
         SOULFLOW("soulflow", false, false, false,
                 DatapointInteger.class, new DatapointInteger("soulflow", 0)),
 
+        DARK_AUCTION_PURCHASES("dark_auction_purchases", false, false, false,
+                DatapointInteger.class, new DatapointInteger("dark_auction_purchases", 0)),
+
         COMMISSIONS_COMPLETED("commissions_completed", false, false, false,
                 DatapointInteger.class, new DatapointInteger("commissions_completed", 0)),
 

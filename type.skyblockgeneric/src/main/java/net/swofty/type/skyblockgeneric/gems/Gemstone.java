@@ -61,7 +61,14 @@ public enum Gemstone {
                     .getFromRarity(handler.getEffectiveRarity());
             statistics = statistics.addBase(gemstone.getCorrespondingStatistic(), amount);
         }
-        return statistics;
+        return halvesGemstones(item) ? ItemStatistics.multiply(statistics, 0.5) : statistics;
+    }
+
+    private static boolean halvesGemstones(SkyBlockItem item) {
+        return switch (item.getAttributeHandler().getPotentialType()) {
+            case POWER_TALISMAN, POWER_RING, POWER_ARTIFACT, POWER_RELIC -> true;
+            case null, default -> false;
+        };
     }
 
     public GemRarity getQuality(ItemType gem) {

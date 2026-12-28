@@ -8,6 +8,7 @@ import net.swofty.commons.loot.LootPool;
 import net.swofty.commons.loot.LootRoll;
 import net.swofty.commons.loot.LootTable;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
@@ -52,9 +53,10 @@ public class CustomDropComponent extends SkyBlockItemComponent {
 
         CustomDropComponent component = brokenItem.getComponent(CustomDropComponent.class);
 
+        boolean smelts = AccessoryEffects.smeltsOres(player);
         // Find the first matching rule
         for (DropRule rule : component.getRules()) {
-            if (rule.matches(brokenWith, region, serverType, isOnIsland)) {
+            if (rule.matches(brokenWith, region, serverType, isOnIsland, smelts)) {
 
                 if (rule.drops().isEmpty()) {
                     return drops;
@@ -105,10 +107,11 @@ public class CustomDropComponent extends SkyBlockItemComponent {
             DropConditions conditions,
             List<Drop> drops
     ) {
-        public boolean matches(SkyBlockItem brokenWith, SkyBlockRegion region, ServerType serverType, boolean isOnIsland) {
+        public boolean matches(SkyBlockItem brokenWith, SkyBlockRegion region, ServerType serverType,
+                               boolean isOnIsland, boolean smelts) {
             if (conditions == null) return true;
 
-            return conditions.matches(brokenWith, region, serverType, isOnIsland);
+            return conditions.matches(brokenWith, region, serverType, isOnIsland, smelts);
         }
     }
 
@@ -122,7 +125,8 @@ public class CustomDropComponent extends SkyBlockItemComponent {
             String regionNot, // For negation like "!DWARVEN_MINES"
             ServerType serverType
     ) {
-        public boolean matches(SkyBlockItem tool, SkyBlockRegion currentRegion, ServerType currentServerType, boolean isOnIsland) {
+        public boolean matches(SkyBlockItem tool, SkyBlockRegion currentRegion, ServerType currentServerType,
+                               boolean isOnIsland, boolean smelts) {
             // Check silk touch condition
             if (silkTouch != null) {
                 boolean hasSilkTouch = tool != null && hasSilkTouch(tool);
@@ -133,7 +137,8 @@ public class CustomDropComponent extends SkyBlockItemComponent {
 
             // Check smelting touch condition
             if (smeltingTouch != null) {
-                boolean hasSmeltingTouch = tool != null && hasSmeltingTouch(tool);
+                boolean hasSmeltingTouch = tool != null
+                        && (hasSmeltingTouch(tool) || smelts && !hasSilkTouch(tool));
                 if (smeltingTouch != hasSmeltingTouch) {
                     return false;
                 }

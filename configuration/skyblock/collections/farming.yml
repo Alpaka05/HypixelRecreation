@@ -538,6 +538,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: NIGHT_VISION_CHARM
   - amount: 25000
     rewards:
     - type: XP
@@ -730,6 +733,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: VACCINE_TALISMAN
   - amount: 1750
     rewards:
     - type: XP
@@ -956,6 +962,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PIGGY_BANK
   - amount: 5000
     rewards:
     - type: XP
@@ -1147,14 +1156,14 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_SUGAR_CANE
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: SPEED_ARTIFACT
   - amount: 50000
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPEED_ARTIFACT
 - itemType: MOONFLOWER
   rewards:
     - amount: 1000
@@ -1206,6 +1215,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: MOONLIGHT_CRYSTAL
 - itemType: SUNFLOWER
   rewards:
     - amount: 1000
@@ -1257,6 +1269,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: SUNSHINE_CRYSTAL
 - itemType: WILD_ROSE
   rewards:
     - amount: 1000

@@ -6,6 +6,7 @@ import net.swofty.commons.protocol.objects.darkauction.PlayerLeftAuctionProtocol
 import net.swofty.service.darkauction.DarkAuctionScheduler;
 import net.swofty.service.darkauction.DarkAuctionService;
 import net.swofty.service.darkauction.DarkAuctionState;
+import net.swofty.service.darkauction.loot.DarkAuctionItemPool;
 import net.swofty.commons.redis.RedisMessageHandler;
 import org.tinylog.Logger;
 
@@ -83,7 +84,7 @@ public class EndpointPlayerLeftAuction implements RedisMessageHandler<
                     Logger.info("No other bidders found, resetting bid to starting bid");
                     auction.setHighestBidderId(null);
                     auction.setHighestBidderName(null);
-                    auction.setCurrentBid(DarkAuctionState.STARTING_BID);
+                    auction.setCurrentBid(DarkAuctionItemPool.getStartingBid(auction.getCurrentItem()));
 
                     // Broadcast the reset
                     if (auction.getPhase() == DarkAuctionPhase.BIDDING) {

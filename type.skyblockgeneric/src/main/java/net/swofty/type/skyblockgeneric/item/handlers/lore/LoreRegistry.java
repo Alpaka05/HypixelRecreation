@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.item.handlers.lore;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
@@ -50,6 +51,8 @@ public class LoreRegistry {
 
             return lore;
         }, null, LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("ACCESSORY_TOGGLE", new LoreConfig(AccessoryToggle::lore, null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
     }
 
     private static int calculateGreedBonus(long price) {

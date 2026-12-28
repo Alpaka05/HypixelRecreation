@@ -3,11 +3,18 @@ items:
     material: DISPENSER
     name: "Personal Deletor 4000"
     rarity: UNCOMMON
+    lore:
+      - "<7>Automatically delete specific items on"
+      - "<7>pickup."
+      - ""
+      - "<e>Right-click to configure!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Deletor 4000
+        display_name: "Personal Deletor 4000"
       - id: ACCESSORY
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -19,13 +26,13 @@ items:
               - ACA
             ingredients:
               A:
-                type: ENCHANTED_IRON_INGOT
-                amount: 16
+                type: ENCHANTED_COBBLESTONE
+                amount: 1
               B:
-                type: ENCHANTED_LAVA_BUCKET
+                type: LAVA_BUCKET
                 amount: 1
               C:
-                type: ENCHANTED_REDSTONE_BLOCK
+                type: ENCHANTED_IRON_INGOT
                 amount: 1
             result:
               type: PERSONAL_DELETOR_4000
@@ -35,11 +42,18 @@ items:
     material: DISPENSER
     name: "Personal Deletor 5000"
     rarity: RARE
+    lore:
+      - "<7>Automatically delete specific items on"
+      - "<7>pickup."
+      - ""
+      - "<e>Right-click to configure!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Deletor 5000
+        display_name: "Personal Deletor 5000"
       - id: ACCESSORY
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -47,17 +61,14 @@ items:
             recipe-type: MINING
             pattern:
               - AAA
-              - AOA
               - ABA
+              - AAA
             ingredients:
               A:
                 type: ENCHANTED_IRON_INGOT
-                amount: 32
+                amount: 2
               B:
                 type: PERSONAL_DELETOR_4000
-                amount: 1
-              O:
-                type: AIR
                 amount: 1
             result:
               type: PERSONAL_DELETOR_5000
@@ -67,11 +78,18 @@ items:
     material: DISPENSER
     name: "Personal Deletor 6000"
     rarity: EPIC
+    lore:
+      - "<7>Automatically delete specific items on"
+      - "<7>pickup."
+      - ""
+      - "<e>Right-click to configure!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Deletor 6000
+        display_name: "Personal Deletor 6000"
       - id: ACCESSORY
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -79,17 +97,14 @@ items:
             recipe-type: MINING
             pattern:
               - AAA
-              - AOA
               - ABA
+              - AAA
             ingredients:
               A:
                 type: ENCHANTED_IRON_INGOT
-                amount: 64
+                amount: 8
               B:
                 type: PERSONAL_DELETOR_5000
-                amount: 1
-              O:
-                type: AIR
                 amount: 1
             result:
               type: PERSONAL_DELETOR_6000
@@ -99,11 +114,18 @@ items:
     material: DISPENSER
     name: "Personal Deletor 7000"
     rarity: LEGENDARY
+    lore:
+      - "<7>Automatically delete specific items on"
+      - "<7>pickup."
+      - ""
+      - "<e>Right-click to configure!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Personal Deletor 7000
+        display_name: "Personal Deletor 7000"
       - id: ACCESSORY
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -111,17 +133,14 @@ items:
             recipe-type: MINING
             pattern:
               - AAA
-              - AOA
               - ABA
+              - AAA
             ingredients:
               A:
-                type: ENCHANTED_IRON_BLOCK
-                amount: 1
+                type: ENCHANTED_IRON_INGOT
+                amount: 32
               B:
                 type: PERSONAL_DELETOR_6000
-                amount: 1
-              O:
-                type: AIR
                 amount: 1
             result:
               type: PERSONAL_DELETOR_7000

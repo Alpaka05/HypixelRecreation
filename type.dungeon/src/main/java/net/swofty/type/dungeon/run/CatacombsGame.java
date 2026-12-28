@@ -51,6 +51,7 @@ import net.swofty.type.dungeon.npcs.NPCDungeonMort;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.dungeon.CatacombsQueue;
@@ -689,7 +690,7 @@ public class CatacombsGame {
         int levelBefore = data.catacombsLevel();
         int classBefore = data.classLevel(dungeonClass);
         double hecatomb = hecatombBoost(player, rank);
-        double classXp = base * (1 + hecatomb * 2);
+        double classXp = base * (1 + hecatomb * 2) * AccessoryEffects.classExperienceMultiplier(player);
         double earned = data.complete(floor.floor(), dungeonClass, base * (1 + hecatomb), classXp,
                 LocalDate.now(ZoneOffset.UTC).toEpochDay());
         player.setDungeonData(data);

@@ -3,25 +3,89 @@ items:
     material: PLAYER_HEAD
     name: "Spider Talisman"
     rarity: UNCOMMON
+    lore:
+      - "<7>Take <c>5% <7>less <c>\ue050 Damage <7>from <4>\ue074"
+      - "<4>Arthropod <7>mobs."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Spider Talisman"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 9d83d0494939dba5f27a1dcba7031d5feff44d6efe8d8623e12052470d0a6674
       - id: SELLABLE
-        value: 50.0
+        value: 50
+
   - id: SPIDER_RING
     material: PLAYER_HEAD
     name: "Spider Ring"
     rarity: RARE
+    lore:
+      - "<7>Take <c>10% <7>less <c>\ue050 Damage <7>from <4>\ue074"
+      - "<4>Arthropod <7>mobs."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Spider Ring"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: 604ada2212a38e67b6dbad2d156ee110c546dbfd7165b7f50b8ec17ff224dba5
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=spider level=1
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - ABA
+            ingredients:
+              A:
+                type: TARANTULA_WEB
+                amount: 32
+              B:
+                type: SPIDER_TALISMAN
+                amount: 1
+            result:
+              type: SPIDER_RING
+              amount: 1
+
   - id: SPIDER_ARTIFACT
     material: PLAYER_HEAD
     name: "Spider Artifact"
     rarity: EPIC
+    lore:
+      - "<7>Take <c>15% <7>less <c>\ue050 Damage <7>from <4>\ue074"
+      - "<4>Arthropod <7>mobs."
     components:
-      - id: TALISMAN
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Spider Artifact"
+      - id: ACCESSORY
       - id: SKULL_HEAD
         texture: b81b5cf3a65bf9cab4bca55781721a86d567d9e106551647f35b715edf00a13f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=spider level=6
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: ENCHANTED_EMERALD
+                amount: 8
+              B:
+                type: TARANTULA_SILK
+                amount: 8
+              C:
+                type: SPIDER_RING
+                amount: 1
+            result:
+              type: SPIDER_ARTIFACT
+              amount: 1

@@ -25,7 +25,7 @@ public class DarkAuctionState {
     /** Item type names, books also carry their enchantment, see {@link DarkAuctionBookPool}. */
     private final List<String> roundItems;
     private int currentRound = 0;
-    private long currentBid = STARTING_BID;
+    private long currentBid;
     private UUID highestBidderId = null;
     private String highestBidderName = null;
     private DarkAuctionPhase phase = DarkAuctionPhase.QUEUE;
@@ -52,6 +52,7 @@ public class DarkAuctionState {
         items.add(ItemType.FLOWER_MINION.name());           // Round 5: Always Flower Minion
 
         this.roundItems = Collections.unmodifiableList(items);
+        this.currentBid = DarkAuctionItemPool.getStartingBid(getCurrentItem());
     }
 
     public String getCurrentItem() {
@@ -86,7 +87,7 @@ public class DarkAuctionState {
     }
 
     public void resetForNextRound() {
-        currentBid = STARTING_BID;
+        currentBid = DarkAuctionItemPool.getStartingBid(getCurrentItem());
         highestBidderId = null;
         highestBidderName = null;
         clearEscrowForRound();

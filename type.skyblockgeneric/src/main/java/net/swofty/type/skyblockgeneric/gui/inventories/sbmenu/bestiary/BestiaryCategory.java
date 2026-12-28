@@ -78,6 +78,7 @@ public enum BestiaryCategory {
         DASHER_SPIDER("<a>Dasher Spider", "It'll dash your hopes of survival.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobDasherSpider())),
         WEAVER_SPIDER("<a>Weaver Spider", "Weaving webs and weaving woes.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobWeaverSpider())),
         VORACIOUS_SPIDER("<a>Voracious Spider", "Always hungry.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobVoraciousSpider())),
+        BROODMOTHER("<a>Broodmother", "The Broodmother to end all Broodmothers.", new GUIMaterial(Material.SPIDER_EYE), List.of(new MobBroodmother())),
         GRAVEL_SKELETON("<a>Gravel Skeleton", "These Skeletons just never stay dead.", new GUIMaterial(Material.SKELETON_SKULL), List.of(new MobGravelSkeleton())),
         SILVERFISH("<a>Silverfish", "Small but vicious.", new GUIMaterial(Material.STRING), List.of(new MobSilverfish())),
         RAIN_SLIME("<a>Rain Slime", "Only comes out in the rain.", new GUIMaterial(Material.SLIME_BALL), List.of(new MobRainSlime()));

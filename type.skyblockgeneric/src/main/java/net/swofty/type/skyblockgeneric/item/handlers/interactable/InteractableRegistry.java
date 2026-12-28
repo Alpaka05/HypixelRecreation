@@ -8,6 +8,8 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIPersonalAutomation;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
 import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BoxOfJunk;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIEnrichmentSwapper;
@@ -43,6 +45,10 @@ public class InteractableRegistry {
         register("ACCESSORY_ENRICHMENT_SWAPPER", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> player.openView(new GUIEnrichmentSwapper())
         ).build());
+        register("ACCESSORY_TOGGLE_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler(AccessoryToggle::toggle).build());
+        register("PERSONAL_AUTOMATION_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler(GUIPersonalAutomation::open).build());
         registerBaitBox("COMMON", ItemType.COMMON_BAIT);
         registerBaitBox("UNCOMMON", ItemType.UNCOMMON_BAIT);
         registerBaitBox("RARE", ItemType.RARE_BAIT);

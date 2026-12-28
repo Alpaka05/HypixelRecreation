@@ -1,0 +1,73 @@
+items:
+  - id: NIGHT_CRYSTAL
+    material: PAPER
+    name: "Night Crystal"
+    rarity: RARE
+    lore:
+      - "<7>Grants <c>+5\ue00d Strength <7>and <a>+5\ue008"
+      - "<a>Defense <7>during the night."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Night Crystal"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/night_crystal
+      - id: SELLABLE
+        value: 52000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AOA
+              - OBO
+              - AOA
+            ingredients:
+              A:
+                type: ENCHANTED_QUARTZ
+                amount: 1
+              B:
+                type: ENCHANTED_QUARTZ_BLOCK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: NIGHT_CRYSTAL
+              amount: 1
+
+  - id: SUNSHINE_CRYSTAL
+    material: PAPER
+    name: "Sunshine Crystal"
+    rarity: EPIC
+    lore:
+      - "<7>Grants <c>+10\ue00d Strength <7>and <a>+10\ue008"
+      - "<a>Defense <7>during the day."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Sunshine Crystal"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/sunshine_crystal
+      - id: SELLABLE
+        value: 1500000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: COMPACTED_SUNFLOWER
+                amount: 4
+              B:
+                type: DAY_CRYSTAL
+                amount: 1
+            result:
+              type: SUNSHINE_CRYSTAL
+              amount: 1

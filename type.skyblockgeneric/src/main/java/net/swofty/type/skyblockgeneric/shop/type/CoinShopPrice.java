@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.shop.ShopPrice;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -47,6 +48,11 @@ public class CoinShopPrice implements ShopPrice {
     @Override
     public ShopPrice divide(double amount) {
         return new CoinShopPrice(this.amount / amount);
+    }
+
+    @Override
+    public ShopPrice discountFor(SkyBlockPlayer player) {
+        return new CoinShopPrice(amount * AccessoryEffects.shopPriceMultiplier(player));
     }
 
 }

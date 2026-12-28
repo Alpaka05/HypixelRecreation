@@ -1,5 +1,9 @@
 package net.swofty.type.skyblockgeneric.enchantment;
 
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
+import java.util.HashMap;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
@@ -72,8 +76,10 @@ class ArmorAndBowEnchantmentTest {
         instance = MinecraftServer.getInstanceManager().createInstanceContainer();
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) instance.loadChunk(x, z).join();
         player = new TestPlayer(instance);
-        PlayerDataService.store(SkyBlockDomain.KEY, player.getUuid(),
-                SkyBlockDataHandler.initUserWithDefaultData(player.getUuid(), UUID.randomUUID()));
+        SkyBlockDataHandler handler = SkyBlockDataHandler.initUserWithDefaultData(player.getUuid(), UUID.randomUUID());
+        // Without an owner the data is not written through to Redis
+        for (SkyBlockDataHandler.Data data : SkyBlockDataHandler.Data.values()) handler.get(data).setUser(null);
+        PlayerDataService.store(SkyBlockDomain.KEY, player.getUuid(), handler);
     }
 
     @AfterEach
@@ -360,6 +366,26 @@ class ArmorAndBowEnchantmentTest {
                 }
             });
             this.world = world;
+        }
+
+        @Override
+        public DatapointSkills.PlayerSkills getSkills() {
+            return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
+                @Override
+                public Double getRaw(SkillCategories category) {
+                    return 0D;
+                }
+
+                @Override
+                public Integer getCurrentLevel(SkillCategories category) {
+                    return category == SkillCategories.ENCHANTING ? 60 : 0;
+                }
+
+                @Override
+                public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom,
+                                     SkyBlockMob source) {
+                }
+            };
         }
 
         @Override
