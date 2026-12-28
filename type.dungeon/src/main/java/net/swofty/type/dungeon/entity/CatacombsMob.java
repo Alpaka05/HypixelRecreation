@@ -13,6 +13,7 @@ import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.utils.time.TimeUnit;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.dungeons.catacombs.mob.CatacombsMobStats.Stats;
@@ -23,12 +24,15 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaMeleeAttackGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamagedAttacked;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
+import net.swofty.type.skyblockgeneric.loottable.MobLootTable;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -39,6 +43,8 @@ public class CatacombsMob extends SkyBlockMob {
         BOW,
         PASSIVE
     }
+
+    private static final double ARMOR_DROP_CHANCE = 2.5;
 
     @Getter
     private final CatacombsGame game;
@@ -122,7 +128,31 @@ public class CatacombsMob extends SkyBlockMob {
 
     @Override public String getDisplayName() { return name; }
     @Override public Integer getLevel() { return stats.level(); }
-    @Override public @Nullable SkyBlockLootTable getLootTable() { return null; }
+
+    @Override
+    public @Nullable SkyBlockLootTable getLootTable() {
+        return switch (stats.id()) {
+            case "ZOMBIE_GRUNT" -> armorDrops(ItemType.ROTTEN_HELMET, ItemType.ROTTEN_CHESTPLATE,
+                    ItemType.ROTTEN_LEGGINGS, ItemType.ROTTEN_BOOTS);
+            case "SKELETON_GRUNT" -> armorDrops(ItemType.SKELETON_GRUNT_HELMET, ItemType.SKELETON_GRUNT_CHESTPLATE,
+                    ItemType.SKELETON_GRUNT_LEGGINGS, ItemType.SKELETON_GRUNT_BOOTS);
+            case "LOST_ADVENTURER" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.weighted("fragments", 0,
+                    fragments(ItemType.YOUNG_DRAGON_FRAGMENT, 3), fragments(ItemType.UNSTABLE_DRAGON_FRAGMENT, 3),
+                    fragments(ItemType.HOLY_DRAGON_FRAGMENT, 3), fragments(ItemType.SUPERIOR_DRAGON_FRAGMENT, 2)));
+            default -> null;
+        };
+    }
+
+    private static MobLootTable.Drop fragments(ItemType fragment, int maximum) {
+        return new MobLootTable.Drop(fragment, 1, maximum, 25, BestiaryDropRarity.RARE);
+    }
+
+    private SkyBlockLootTable armorDrops(ItemType... pieces) {
+        return MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("armor", Arrays.stream(pieces)
+                .map(piece -> new MobLootTable.Drop(piece, 1, ARMOR_DROP_CHANCE, BestiaryDropRarity.RARE))
+                .toArray(MobLootTable.Drop[]::new)));
+    }
+
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500; }
     @Override public OtherLoot getOtherLoot() { return new OtherLoot(stats.combatXp(), stats.coins(), stats.xpOrbs()); }

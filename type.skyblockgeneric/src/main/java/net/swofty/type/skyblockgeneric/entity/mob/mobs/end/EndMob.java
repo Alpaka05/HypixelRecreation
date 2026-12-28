@@ -144,10 +144,10 @@ public abstract class EndMob extends BestiaryMob implements RegionPopulator {
         return List.of(
                 drop(ItemType.ENDER_PEARL, minPearls, maxPearls, 100),
                 drop(ItemType.ENCHANTED_ENDER_PEARL, 1, 1, 1),
-                drop(ItemType.END_HELMET, 1, 1, 0.25),
-                drop(ItemType.END_CHESTPLATE, 1, 1, 0.25),
-                drop(ItemType.END_LEGGINGS, 1, 1, 0.25),
-                drop(ItemType.END_BOOTS, 1, 1, 0.25),
+                drop(ItemType.END_HELMET, 1, 1, 2.5),
+                drop(ItemType.END_CHESTPLATE, 1, 1, 2.5),
+                drop(ItemType.END_LEGGINGS, 1, 1, 2.5),
+                drop(ItemType.END_BOOTS, 1, 1, 2.5),
                 drop(ItemType.ENDER_NECKLACE, 1, 1, 0.5),
                 drop(ItemType.PEARLESCENT_DYE, 1, 1, 0.00001)
         );

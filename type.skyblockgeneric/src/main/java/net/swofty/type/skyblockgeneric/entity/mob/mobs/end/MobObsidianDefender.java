@@ -59,7 +59,7 @@ public class MobObsidianDefender extends EndMob {
                 drop(ItemType.OBSIDIAN, 6, 6, 100),
                 drop(ItemType.OBSIDIAN, 1, 1, 50),
                 drop(ItemType.ENCHANTED_OBSIDIAN, 1, 1, 1),
-                drop(ItemType.OBSIDIAN_CHESTPLATE, 1, 1, 0.1),
+                drop(ItemType.OBSIDIAN_CHESTPLATE, 1, 1, 0.5),
                 drop(ItemType.ENDER_BELT, 1, 1, 1),
                 drop(ItemType.PEARLESCENT_DYE, 1, 1, 0.00001)
         );

@@ -57,6 +57,7 @@ public class MobSpecialZealot extends EndMob {
         return List.of(
                 drop(ItemType.ENDER_PEARL, 3, 4, 100),
                 drop(ItemType.ENCHANTED_ENDER_PEARL, 1, 1, 5),
+                drop(ItemType.CRYSTAL_FRAGMENT, 1, 1, 12.2),
                 drop(ItemType.PEARLESCENT_DYE, 1, 1, 0.001)
         );
     }

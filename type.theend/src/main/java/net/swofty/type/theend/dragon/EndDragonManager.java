@@ -22,11 +22,13 @@ import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.Task;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -457,13 +459,9 @@ public final class EndDragonManager {
         if (behaviorTask != null) behaviorTask.cancel();
         behaviorTask = null;
         SkyBlockPlayer killer = lastDamager == null ? null : SkyBlockGenericLoader.getFromUUID(lastDamager);
-        if (killer != null) {
-            killer.addAndUpdateItem(dragon.getVariant().fragment(), 2);
-            killer.addAndUpdateItem(ItemType.DRAGON_SCALE);
-            if (ThreadLocalRandom.current().nextDouble() < 0.1) killer.addAndUpdateItem(ItemType.DRAGON_CLAW);
-        }
         Pos deathPosition = dragon.getPosition();
         sendVictoryMessage(killer);
+        awardLoot(deathPosition);
         hideBossBar();
         restoreArena();
         createLootCircle(deathPosition);
@@ -474,6 +472,21 @@ public final class EndDragonManager {
         eyePlacers.clear();
         lastDamager = null;
         state = DragonState.PATH;
+    }
+
+    private void awardLoot(Pos position) {
+        List<Map.Entry<UUID, Float>> damagers = damageByPlayer.entrySet().stream()
+                .sorted(Map.Entry.<UUID, Float>comparingByValue().reversed()).toList();
+        for (int index = 0; index < damagers.size(); index++) {
+            UUID uuid = damagers.get(index).getKey();
+            SkyBlockPlayer player = SkyBlockGenericLoader.getFromUUID(uuid);
+            if (player == null) continue;
+            int eyes = Collections.frequency(eyePlacers.values(), uuid);
+            int quality = DragonLoot.quality(eyes, index + 1, damagers.get(index).getValue() / damagers.getFirst().getValue());
+            double magicFind = player.getStatistics().allStatistics().getOverall(ItemStatistic.MAGIC_FIND);
+            DragonLoot.roll(dragon.getVariant(), quality, eyes, magicFind, ThreadLocalRandom.current())
+                    .forEach((item, amount) -> player.giveLoot(new SkyBlockItem(item, amount), amount, position));
+        }
     }
 
     private void createLootCircle(Pos deathPosition) {
