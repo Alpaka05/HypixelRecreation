@@ -49,6 +49,28 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/emerald_artifact
       - id: SELLABLE
         value: 7600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "A A"
+              - "ABA"
+              - "ACA"
+            ingredients:
+              A:
+                type: ENCHANTED_EMERALD_BLOCK
+                amount: 6
+              B:
+                type: EMERALD_RING
+                amount: 1
+              C:
+                type: AVARICIOUS_CHALICE
+                amount: 1
+            result:
+              type: EMERALD_ARTIFACT
+              amount: 1
 
   - id: EMERALD_TALISMAN
     material: PAPER

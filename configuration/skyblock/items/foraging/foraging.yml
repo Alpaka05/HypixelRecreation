@@ -98,14 +98,30 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_2/salts/lushlilac
   - id: MANGCORE
-    rarity: EPIC
+    rarity: RARE
     material: PLAYER_HEAD
     name: "Mangcore"
     components:
       - id: SELLABLE
-        value: 204800.0
+        value: 358400.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_2/logs/stacked/mangcore
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_MANGROVE_LOG
+                amount: 32
+            result:
+              type: MANGCORE
+              amount: 1
   - id: VINESAP
     rarity: UNCOMMON
     material: PLAYER_HEAD

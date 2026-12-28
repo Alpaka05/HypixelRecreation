@@ -1,0 +1,253 @@
+items:
+  - id: STOCK_OF_STONKS
+    material: PAPER
+    name: "Stock of Stonks"
+    rarity: EPIC
+    lore:
+      - "<7>Can be traded in to <a>Liz <7>when <6>Diaz <7>is"
+      - "<7>Mayor for <d>special items<7>!"
+      - ""
+      - "<8><o>Started as a shady venture by an"
+      - "<8><o>estranged comrade of Diaz's. She"
+      - "<8><o>later adopted it herself for"
+      - "<8><o>personal use to fuel her candidacy."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Stock of Stonks"
+
+  - id: FRESHLY_MINTED_COINS
+    material: PLAYER_HEAD
+    name: "Freshly-Minted Coins"
+    rarity: RARE
+    lore:
+      - "<7>Nothing beats the smell of fresh"
+      - "<6>Coins<7>. Except for lots of things."
+      - ""
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: SKULL_HEAD
+        texture: 8893a7d3a92c5c3c124e5c81a4969d61d71751527fe0fbfb6852ca70fb0d0908
+
+  - id: AVARICIOUS_CHALICE
+    material: PLAYER_HEAD
+    name: "Avaricious Chalice"
+    rarity: EPIC
+    lore:
+      - "<7>Said to make any drink inside it taste"
+      - "<7>like <6>gold<7>."
+      - ""
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: SKULL_HEAD
+        texture: 315ca96954db319fef597654e5866e0891e67eeabd97d28910f15d6094e246b7
+
+  - id: BLOOD_STAINED_COINS
+    material: PLAYER_HEAD
+    name: "Blood-Stained Coins"
+    rarity: RARE
+    lore:
+      - "<7>This is probably not what they meant"
+      - "<7>by \"<c>blood money<7>\"."
+      - ""
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: SKULL_HEAD
+        texture: bbe4898219dbd916c9dfee066084b813ed8f63ff58f2e0b2328c9098e0fd1485
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: HEMOGLASS
+                amount: 1
+              B:
+                type: FRESHLY_MINTED_COINS
+                amount: 1
+            result:
+              type: BLOOD_STAINED_COINS
+              amount: 1
+
+  - id: BLOOD_SOAKED_COINS
+    material: PLAYER_HEAD
+    name: "Blood-Soaked Coins"
+    rarity: EPIC
+    lore:
+      - "<7>When you pay through the nose,"
+      - "<7>you'll end up with a nosebleed."
+      - ""
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: SKULL_HEAD
+        texture: f8bb26d18befad40a7535ebac0e18be20f362c000cc508f2b33b43abcc2723e9
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: HEMOGLASS
+                amount: 8
+              B:
+                type: BLOOD_STAINED_COINS
+                amount: 1
+            result:
+              type: BLOOD_SOAKED_COINS
+              amount: 1
+
+  - id: HEMOVIBE
+    material: REDSTONE_ORE
+    name: "Hemovibe"
+    rarity: UNCOMMON
+    lore:
+      - "<8>Collection Item"
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: SELLABLE
+        value: 100
+
+  - id: HEMOGLASS
+    material: PLAYER_HEAD
+    name: "Hemoglass"
+    rarity: RARE
+    lore:
+      - "<8>Collection Item"
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: SKULL_HEAD
+        texture: b448a4bae16402bc95fd2c1e1ae6a632c8475d72bdf986d36f0b76b1b706663c
+      - id: SELLABLE
+        value: 16000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: HEMOVIBE
+                amount: 32
+            result:
+              type: HEMOGLASS
+              amount: 1
+
+  - id: ARACHNE_FANG
+    material: PAPER
+    name: "Arachne's Fang"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Straight from the spider's mouth."
+      - ""
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/arachnes_fang
+      - id: SELLABLE
+        value: 500
+
+  - id: ARACHNE_KEEPER_FRAGMENT
+    material: PAPER
+    name: "Arachne's Calling"
+    rarity: RARE
+    lore:
+      - "<7>Place <a>4 <7>of these at the <5>Altar <7>in"
+      - "<4>Arachne's Sanctuary <7>to summon her."
+      - ""
+      - "<7><o>\"It's time.\" </o><7>- Uninformed Spider"
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/arachnes_calling
+      - id: SELLABLE
+        value: 400
+
+  - id: ARACHNE_CRYSTAL
+    material: PLAYER_HEAD
+    name: "Arachne Crystal"
+    rarity: EPIC
+    lore:
+      - "<7>Place this at the <5>Altar <7>in"
+      - "<4>Arachne's Sanctuary <7>to call forth"
+      - "<7>the true strength of <4>Arachne<7>."
+      - ""
+      - "<7><o>\"What have we done?\" </o><7>- Unknown Spider"
+    components:
+      - id: SKULL_HEAD
+        texture: aa11ba288bd6aa7d49360b03bdc618189154c44e588516ea29caff22946cee00
+      - id: SELLABLE
+        value: 1000
+
+  - id: DARK_QUEENS_SOUL_DROP
+    material: CLAY_BALL
+    name: "Dark Queen's Soul"
+    rarity: EPIC
+    lore:
+      - "<7>A portion of Arachne's Soul that can"
+      - "<7>be used to craft items."
+      - ""
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: SELLABLE
+        value: 5000
+
+  - id: WEAK_WOLF_CATALYST
+    material: PAPER
+    name: "Weak Wolf Catalyst"
+    rarity: RARE
+    lore:
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/weak_wolf_catalyst
+
+  - id: STRONG_WOLF_CATALYST
+    material: PAPER
+    name: "Strong Wolf Catalyst"
+    rarity: EPIC
+    lore:
+      - "<e>Right-click to view recipes!"
+    components:
+      - id: ENCHANTED
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/strong_wolf_catalyst
+
+  - id: EMPTY_CHUM_BUCKET
+    material: PLAYER_HEAD
+    name: "Empty Chum Bucket"
+    rarity: COMMON
+    lore:
+      - "<7>Place it down next to water."
+      - ""
+      - "<7>Sea Creatures slain nearby will drop"
+      - "<a>+1 Chum<7>."
+      - "<8>Up to +4 total from buckets!"
+    components:
+      - id: SKULL_HEAD
+        texture: 11bfd536fb2d01fc87dee9d4f8a7248ab1a59387719400513153dbfd06965b22
+
+  - id: FULL_CHUM_BUCKET
+    material: PLAYER_HEAD
+    name: "Full Chum Bucket"
+    rarity: UNCOMMON
+    lore:
+      - "<7>The result of a hard day's labor!"
+      - "<7>Trade it with Moby."
+    components:
+      - id: SKULL_HEAD
+        texture: 7a257396f89a3f23dc705951ebb339fd7c6690592df755efc48b0d81229e084e

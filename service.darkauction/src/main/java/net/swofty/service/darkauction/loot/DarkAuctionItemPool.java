@@ -16,6 +16,7 @@ public class DarkAuctionItemPool {
         // Accessories (weight 24)
         items.add(new WeightedItem(ItemType.WITHER_ARTIFACT, 24));
         items.add(new WeightedItem(ItemType.NETHER_ARTIFACT, 24));
+        items.add(new WeightedItem(ItemType.HOCUS_POCUS_CIPHER, 24));
 
         // Special Items (weight 16)
         items.add(new WeightedItem(ItemType.HYPERION, 16));

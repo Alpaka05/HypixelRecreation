@@ -28,6 +28,28 @@ items:
       - id: ACCESSORY
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/wolf_ring
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_BONE
+                amount: 2
+              B:
+                type: WOLF_TALISMAN
+                amount: 1
+              C:
+                type: WEAK_WOLF_CATALYST
+                amount: 1
+            result:
+              type: WOLF_RING
+              amount: 1
 
   - id: WOLF_ARTIFACT
     material: PAPER
@@ -42,6 +64,31 @@ items:
       - id: ACCESSORY
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/wolf_artifact
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ACA"
+            ingredients:
+              A:
+                type: ENCHANTED_BONE_BLOCK
+                amount: 1
+              B:
+                type: STRONG_WOLF_CATALYST
+                amount: 1
+              C:
+                type: MANGCORE
+                amount: 1
+              D:
+                type: WOLF_RING
+                amount: 1
+            result:
+              type: WOLF_ARTIFACT
+              amount: 1
 
   - id: WOLF_PAW
     material: PLAYER_HEAD

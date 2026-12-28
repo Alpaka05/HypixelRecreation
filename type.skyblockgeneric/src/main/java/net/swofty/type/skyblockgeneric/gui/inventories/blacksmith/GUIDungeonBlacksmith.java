@@ -33,5 +33,10 @@ public class GUIDungeonBlacksmith extends StatelessView {
                 <d>Essence<7>!
 
                 <e>Click to view!"""), (_, viewCtx) -> viewCtx.push(new GUIEssenceCrafting()));
+        layout.slot(24, ItemStacks.item(Material.EMERALD, """
+                <a>Essence Shop
+                <7>Trade <d>Essence <7>for special items!
+
+                <e>Click to view!"""), (_, viewCtx) -> viewCtx.push(new GUIEssenceShop()));
     }
 }
