@@ -18,7 +18,8 @@ public class ItemListCommand extends HypixelCommand {
         command.addSyntax((sender, context) -> {
             if (!permissionCheck(sender)) return;
 
-            ((SkyBlockPlayer) sender).openView(new GUICreative(), GUICreative.createInitialState());
+            SkyBlockPlayer player = (SkyBlockPlayer) sender;
+            player.openView(new GUICreative(), GUICreative.createInitialState(player));
         });
 
         ArgumentString lookup = new ArgumentString("lookup");
@@ -26,7 +27,8 @@ public class ItemListCommand extends HypixelCommand {
             if (!permissionCheck(sender)) return;
 
             String lookupValue = context.get(lookup);
-            ((SkyBlockPlayer) sender).openView(new GUICreative(), GUICreative.createInitialState(lookupValue, 0));
+            SkyBlockPlayer player = (SkyBlockPlayer) sender;
+            player.openView(new GUICreative(), GUICreative.createInitialState(player, lookupValue));
         }, lookup);
     }
 }
