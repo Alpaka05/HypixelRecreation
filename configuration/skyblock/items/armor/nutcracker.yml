@@ -8,6 +8,17 @@ items:
       defense: 35
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -21,6 +32,17 @@ items:
       defense: 45
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: NUTCRACKER_LEGGINGS
@@ -32,6 +54,17 @@ items:
       defense: 35
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: NUTCRACKER_BOOTS
@@ -43,5 +76,16 @@ items:
       defense: 30
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

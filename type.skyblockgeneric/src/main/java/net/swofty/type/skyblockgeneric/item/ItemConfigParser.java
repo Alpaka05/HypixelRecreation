@@ -911,7 +911,7 @@ public class ItemConfigParser {
 				slot = Gemstone.Slots.UNIVERSAL;
 			}
 
-			int coins = entryConfig.getInt("coins", 50000);
+			int coins = entryConfig.getInt("coins", 0);
 			List<GemstoneComponent.ItemRequirement> itemRequirements = new ArrayList<>();
 
 			if (entryConfig.containsKey("items")) {

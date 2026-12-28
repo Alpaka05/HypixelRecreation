@@ -11,6 +11,9 @@ items:
       strength: 15
       heat_resistance: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -44,6 +47,9 @@ items:
       strength: 15
       heat_resistance: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -77,6 +83,9 @@ items:
       strength: 15
       heat_resistance: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -110,6 +119,9 @@ items:
       strength: 15
       heat_resistance: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

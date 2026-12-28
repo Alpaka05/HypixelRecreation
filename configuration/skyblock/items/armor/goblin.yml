@@ -9,6 +9,11 @@ items:
       mining_speed: 10
       mining_fortune: 4
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+          - gemstone: AMBER
+            coins: 5000
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -23,6 +28,11 @@ items:
       mining_speed: 10
       mining_fortune: 4
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+          - gemstone: AMBER
+            coins: 5000
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: GOBLIN_LEGGINGS
@@ -35,6 +45,11 @@ items:
       mining_speed: 10
       mining_fortune: 4
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+          - gemstone: AMBER
+            coins: 5000
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: GOBLIN_BOOTS
@@ -47,5 +62,10 @@ items:
       mining_speed: 10
       mining_fortune: 4
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+          - gemstone: AMBER
+            coins: 5000
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

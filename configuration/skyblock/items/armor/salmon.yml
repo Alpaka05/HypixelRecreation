@@ -8,6 +8,12 @@ items:
       defense: 30
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -38,6 +44,12 @@ items:
       defense: 55
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -68,6 +80,12 @@ items:
       defense: 45
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -98,6 +116,12 @@ items:
       defense: 20
       sea_creature_chance: 1.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

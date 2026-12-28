@@ -8,11 +8,15 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockFace;
 import net.minestom.server.item.Material;
 import net.minestom.server.tag.Tag;
+import net.swofty.commons.StringUtility;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
+import net.swofty.type.skyblockgeneric.gems.GemRarity;
+import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
@@ -68,7 +72,7 @@ public final class RegionMining {
         harvest(player, tool, statistics, position);
         if (mined == null || !mined.isMiningBlock()) return;
 
-        double spread = statistics.getOverall(ItemStatistic.MINING_SPREAD);
+        double spread = statistics.getOverall(mined.isGemstone() ? ItemStatistic.GEMSTONE_SPREAD : ItemStatistic.MINING_SPREAD);
         int extraBlocks = MiningFormulas.rollPercentage(spread, ThreadLocalRandom.current().nextDouble());
         for (Point extra : spreadTargets(player, tool, position, mined, extraBlocks)) {
             harvest(player, tool, statistics, extra);
@@ -110,12 +114,14 @@ public final class RegionMining {
 
         MineableBlock mineable = MineableBlock.get(block);
         if (mineable != null) {
+            if (mineable.isGemstone()) refineGemstones(drops, statistics.getOverall(ItemStatistic.PRISTINE));
             double fortune = fortune(player, tool, statistics, mineable);
             int titaniumMultiplier = mineable == MineableBlock.TITANIUM
                     && HotmPerks.hasSkyMallBuff(player, SkyMallBuff.TITANIUM) ? 5 : 1;
             for (SkyBlockItem drop : drops) {
                 int sets = 1 + MiningFormulas.rollPercentage(fortune, ThreadLocalRandom.current().nextDouble());
                 drop.setAmount(drop.getAmount() * sets * titaniumMultiplier);
+                announceFlawedGemstone(player, drop);
             }
         }
 
@@ -126,6 +132,37 @@ public final class RegionMining {
         for (SkyBlockItem drop : drops) {
             player.giveLoot(drop, drop.getAmount(), position.asPos());
         }
+    }
+
+    /**
+     * Pristine rolls once for every rough gemstone, before fortune multiplies them.
+     */
+    static void refineGemstones(List<SkyBlockItem> drops, double pristine) {
+        List<SkyBlockItem> refined = new ArrayList<>();
+        for (SkyBlockItem drop : drops) {
+            ItemType type = drop.getAttributeHandler().getPotentialType();
+            Gemstone gemstone = Gemstone.getFromItemType(type);
+            if (gemstone == null || gemstone.getQuality(type) != GemRarity.ROUGH) continue;
+
+            int flawed = 0;
+            for (int gem = 0; gem < drop.getAmount(); gem++) {
+                if (ThreadLocalRandom.current().nextDouble(100) < pristine) flawed++;
+            }
+            if (flawed == 0) continue;
+            drop.setAmount(drop.getAmount() - flawed);
+            refined.add(new SkyBlockItem(gemstone.getItem().get(GemRarity.FLAWED.ordinal()), flawed));
+        }
+        drops.removeIf(drop -> drop.getAmount() == 0);
+        drops.addAll(refined);
+    }
+
+    private static void announceFlawedGemstone(SkyBlockPlayer player, SkyBlockItem drop) {
+        ItemType type = drop.getAttributeHandler().getPotentialType();
+        Gemstone gemstone = Gemstone.getFromItemType(type);
+        if (gemstone == null || gemstone.getQuality(type) != GemRarity.FLAWED) return;
+        player.sendMessage("<d><l>PRISTINE!</l> <f>You found <a>{} Flawed {} Gemstone <8>x{}<f>!",
+                gemstone.getCorrespondingStatistic().getSymbol().getSprite(),
+                StringUtility.toNormalCase(gemstone.name()), drop.getAmount());
     }
 
     private static double fortune(SkyBlockPlayer player, SkyBlockItem tool, ItemStatistics statistics, MineableBlock block) {

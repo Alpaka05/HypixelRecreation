@@ -6,6 +6,16 @@ items:
     default_statistics:
       health: 125
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 100000
+            items:
+              - FINE_AQUAMARINE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: HELMET
   - id: DIAMOND_HUNTER_CHESTPLATE
@@ -15,6 +25,16 @@ items:
     default_statistics:
       health: 175
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 100000
+            items:
+              - FINE_AQUAMARINE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: DIAMOND_HUNTER_LEGGINGS
@@ -24,6 +44,16 @@ items:
     default_statistics:
       health: 150
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 100000
+            items:
+              - FINE_AQUAMARINE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: DIAMOND_HUNTER_BOOTS
@@ -33,5 +63,15 @@ items:
     default_statistics:
       health: 100
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 100000
+            items:
+              - FINE_AQUAMARINE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

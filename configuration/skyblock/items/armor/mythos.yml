@@ -8,6 +8,12 @@ items:
       health: 100
       defense: 50
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -21,6 +27,12 @@ items:
       health: 160
       defense: 80
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: MYTHOS_LEGGINGS
@@ -32,6 +44,12 @@ items:
       health: 140
       defense: 70
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: MYTHOS_BOOTS
@@ -43,5 +61,11 @@ items:
       health: 80
       defense: 60
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

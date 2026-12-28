@@ -7,6 +7,13 @@ items:
       defense: 110
       health: 90
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:10
+              - FINE_RUBY_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -19,6 +26,13 @@ items:
       defense: 160
       health: 150
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:10
+              - FINE_RUBY_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: OLD_DRAGON_LEGGINGS
@@ -29,6 +43,13 @@ items:
       defense: 140
       health: 130
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:10
+              - FINE_RUBY_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: OLD_DRAGON_BOOTS
@@ -39,5 +60,12 @@ items:
       defense: 90
       health: 80
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:10
+              - FINE_RUBY_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

@@ -8,6 +8,19 @@ items:
       defense: 105
       strength: 40
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -40,6 +53,19 @@ items:
       defense: 180
       strength: 40
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -70,6 +96,19 @@ items:
       defense: 140
       strength: 40
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -100,6 +139,19 @@ items:
       defense: 95
       strength: 40
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

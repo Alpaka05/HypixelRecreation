@@ -22,6 +22,8 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class SkyBlockRegenConfiguration {
 
+    private static final long GEMSTONE_REGENERATION_TIME = 180_000;
+
     private final Map<BlockVec, MiningTask> activeMiningTasks = new ConcurrentHashMap<>();
 
     public abstract MiningTask handleStageOne(MiningTask task, Pos brokenBlock);
@@ -71,6 +73,16 @@ public abstract class SkyBlockRegenConfiguration {
             activeMiningTasks.put(block.asBlockVec(), task);
             instance.setBlock(block, task.getIntermediaryBlock());
         }
+    }
+
+    /**
+     * Gemstone veins break away completely and take three minutes to grow back.
+     */
+    protected static MiningTask regrowGemstone(MiningTask task) {
+        task.setIntermediaryBlock(Block.AIR);
+        task.setReviveBlock(task.getInitialMinedBlock());
+        task.setRegenerationTime(System.currentTimeMillis() + GEMSTONE_REGENERATION_TIME);
+        return task;
     }
 
     private Optional<MiningTask> findMiningTask(Pos block) {

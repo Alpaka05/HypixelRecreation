@@ -670,13 +670,7 @@ public class PlayerStatistics {
     }
 
     private ItemStatistics getGemstoneStatistics(SkyBlockItem item, ItemStatistics statistics) {
-        for (ItemStatistic statistic : ItemStatistic.values()) {
-            int extra = Gemstone.getExtraStatisticFromGemstone(statistic, item);
-            if (extra != 0) {
-                statistics = statistics.addBase(statistic, (double) extra);
-            }
-        }
-        return statistics;
+        return ItemStatistics.add(statistics, Gemstone.getStatistics(item));
     }
 
     ItemStatistics getBestiaryStatistics(SkyBlockPlayer causer, BestiaryMob enemy) {
