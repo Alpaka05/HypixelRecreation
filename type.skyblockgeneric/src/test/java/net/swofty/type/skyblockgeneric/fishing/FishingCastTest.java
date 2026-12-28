@@ -142,6 +142,16 @@ class FishingCastTest {
     }
 
     @Test
+    void takingItemsFromTheSacksOnlyTakesTheRequestedAmount() {
+        player.getSackItems().increase(ItemType.RAW_FISH, 10);
+
+        assertTrue(player.removeItemFromPlayer(ItemType.RAW_FISH, 3));
+        assertEquals(7, player.getSackItems().getAmount(ItemType.RAW_FISH));
+        assertFalse(player.removeItemFromPlayer(ItemType.RAW_FISH, 8));
+        assertEquals(7, player.getSackItems().getAmount(ItemType.RAW_FISH));
+    }
+
+    @Test
     void switchingTheHeldSlotRemovesTheHook() {
         tick();
         player.setHeldItemSlot((byte) 1);

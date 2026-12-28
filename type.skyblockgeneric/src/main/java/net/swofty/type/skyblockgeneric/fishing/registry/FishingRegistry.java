@@ -15,7 +15,6 @@ import net.swofty.commons.YamlFileUtils;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
-import net.swofty.type.skyblockgeneric.fishing.catches.TreasureTier;
 import net.swofty.type.skyblockgeneric.fishing.hotspot.HotspotDefinition;
 import org.jetbrains.annotations.Nullable;
 import org.tinylog.Logger;
@@ -189,7 +188,7 @@ public final class FishingRegistry {
                 stringList(entry.get("regions")),
                 entry.containsKey("medium") ? FishingMedium.valueOf(String.valueOf(entry.get("medium")).toUpperCase()) : FishingMedium.WATER,
                 intValue(entry, "maxActive", defaultMaxActiveForServer(serverType)),
-                intValue(entry, "durationSeconds", 240),
+                intValue(entry, "durationSeconds", 120),
                 parseStatistics(buffs, defaultHotspotBuffs()),
                 stringList(entry.get("seaCreatures")),
                 spawnPoints
@@ -346,9 +345,9 @@ public final class FishingRegistry {
 
     private static int defaultMaxActiveForServer(String serverType) {
         return switch (serverType) {
-            case "SKYBLOCK_BACKWATER_BAYOU", "SKYBLOCK_JERRYS_WORKSHOP" -> 2;
-            case "SKYBLOCK_HUB" -> 3;
-            case "SKYBLOCK_CRIMSON_ISLE" -> 4;
+            case "SKYBLOCK_HUB", "SKYBLOCK_BACKWATER_BAYOU" -> 2;
+            case "SKYBLOCK_SPIDERS_DEN" -> 1;
+            case "SKYBLOCK_CRIMSON_ISLE" -> 3;
             default -> 1;
         };
     }
@@ -370,14 +369,11 @@ public final class FishingRegistry {
 
         List<FishingTableDefinition.LootEntry> result = new ArrayList<>();
         for (Map<String, Object> entry : entries) {
-            int amount = intValue(entry, "amount", 1);
             result.add(new FishingTableDefinition.LootEntry(
                 string(entry, "itemId"),
                 doubleValue(entry, "chance", 0.0D),
-                amount,
-                intValue(entry, "maxAmount", amount),
-                doubleValue(entry, "skillXp", 0.0D),
-                entry.containsKey("tier") ? TreasureTier.valueOf(string(entry, "tier")) : TreasureTier.GOOD
+                intValue(entry, "amount", 1),
+                doubleValue(entry, "skillXp", 0.0D)
             ));
         }
         return result;

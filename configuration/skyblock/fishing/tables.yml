@@ -5,160 +5,58 @@ tables:
       - WATER
     items:
       - itemId: RAW_FISH
-        chance: 220
+        chance: 36
         amount: 1
         skillXp: 5
       - itemId: RAW_SALMON
-        chance: 150
+        chance: 22
+        amount: 1
+        skillXp: 6
+      - itemId: PUFFERFISH
+        chance: 10
+        amount: 1
+        skillXp: 7
+      - itemId: INK_SAC
+        chance: 8
+        amount: 1
+        skillXp: 5
+      - itemId: LILY_PAD
+        chance: 8
+        amount: 1
+        skillXp: 5
+      - itemId: CLAY_BALL
+        chance: 6
+        amount: 1
+        skillXp: 5
+      - itemId: PRISMARINE_CRYSTALS
+        chance: 4
+        amount: 1
+        skillXp: 6
+      - itemId: PRISMARINE_SHARD
+        chance: 3
         amount: 1
         skillXp: 6
       - itemId: TROPICAL_FISH
-        chance: 100
+        chance: 2
         amount: 1
         skillXp: 8
-      - itemId: PUFFERFISH
-        chance: 80
-        amount: 1
-        skillXp: 7
-    treasures:
-      - itemId: RAW_FISH
-        chance: 220
-        amount: 16
-        skillXp: 10
-        tier: GOOD
-      - itemId: RAW_SALMON
-        chance: 150
-        amount: 16
-        skillXp: 10
-        tier: GOOD
-      - itemId: TROPICAL_FISH
-        chance: 100
-        amount: 12
-        skillXp: 10
-        tier: GOOD
-      - itemId: CLAY_BALL
-        chance: 100
-        amount: 32
-        skillXp: 10
-        tier: GOOD
       - itemId: SPONGE
-        chance: 100
-        amount: 16
+        chance: 1
+        amount: 1
         skillXp: 10
-        tier: GOOD
-      - itemId: COINS
-        chance: 100
-        amount: 25000
-        maxAmount: 50000
-        skillXp: 10
-        tier: GOOD
-      - itemId: PUFFERFISH
-        chance: 80
-        amount: 12
-        skillXp: 10
-        tier: GOOD
-      - itemId: PRISMARINE_SHARD
-        chance: 50
-        amount: 8
-        skillXp: 10
-        tier: GOOD
+    treasures:
       - itemId: PRISMARINE_CRYSTALS
         chance: 50
-        amount: 8
+        amount: 2
         skillXp: 10
-        tier: GOOD
-      - itemId: GRAND_EXP_BOTTLE
-        chance: 50
-        amount: 4
+      - itemId: PRISMARINE_SHARD
+        chance: 35
+        amount: 2
         skillXp: 10
-        tier: GOOD
-      - itemId: ENCHANTED_RAW_FISH
-        chance: 220
-        amount: 4
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_RAW_SALMON
-        chance: 150
-        amount: 4
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_TROPICAL_FISH
-        chance: 100
-        amount: 3
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_PUFFERFISH
-        chance: 100
-        amount: 3
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_CLAY_BALL
-        chance: 100
-        amount: 8
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_SPONGE
-        chance: 100
+      - itemId: SPONGE
+        chance: 15
         amount: 1
-        skillXp: 10
-        tier: GREAT
-      - itemId: TITANIC_EXP_BOTTLE
-        chance: 100
-        amount: 1
-        skillXp: 10
-        tier: GREAT
-      - itemId: COINS
-        chance: 100
-        amount: 100000
-        maxAmount: 250000
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_RAW_FISH
-        chance: 220
-        amount: 32
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: ENCHANTED_RAW_SALMON
-        chance: 150
-        amount: 32
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: ENCHANTED_TROPICAL_FISH
-        chance: 100
-        amount: 24
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: ENCHANTED_PUFFERFISH
-        chance: 100
-        amount: 24
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: ENCHANTED_CLAY_BALL
-        chance: 100
-        amount: 64
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: ENCHANTED_SPONGE
-        chance: 100
-        amount: 8
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: COINS
-        chance: 100
-        amount: 500000
-        maxAmount: 1000000
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: TITANIC_EXP_BOTTLE
-        chance: 50
-        amount: 1
-        skillXp: 10
-        tier: OUTSTANDING
-      - itemId: ENCHANTED_WET_SPONGE
-        chance: 25
-        amount: 1
-        skillXp: 10
-        tier: OUTSTANDING
+        skillXp: 12
     junk: [ ]
     seaCreatures:
       - seaCreatureId: SQUID
@@ -167,51 +65,6 @@ tables:
         chance: 4
       - seaCreatureId: NIGHT_SQUID
         chance: 2
-  - id: HUB_WATER
-    regions:
-      - HUB
-    mediums:
-      - WATER
-    items:
-      - itemId: RAW_FISH
-        chance: 100
-        amount: 1
-        skillXp: 5
-    treasures:
-      - itemId: ENCHANTED_RAW_FISH
-        chance: 100
-        amount: 1
-        maxAmount: 2
-        skillXp: 10
-        tier: GOOD
-      - itemId: ENCHANTED_RAW_FISH
-        chance: 100
-        amount: 8
-        maxAmount: 16
-        skillXp: 10
-        tier: GREAT
-      - itemId: ENCHANTED_RAW_FISH
-        chance: 100
-        amount: 80
-        maxAmount: 160
-        skillXp: 10
-        tier: OUTSTANDING
-    junk: [ ]
-    seaCreatures:
-      - seaCreatureId: SEA_WALKER
-        chance: 5000
-      - seaCreatureId: SEA_ARCHER
-        chance: 2875
-      - seaCreatureId: SEA_LEECH
-        chance: 1500
-      - seaCreatureId: SQUID
-        chance: 1200
-      - seaCreatureId: SEA_WITCH
-        chance: 700
-      - seaCreatureId: CATFISH
-        chance: 250
-      - seaCreatureId: WATER_HYDRA
-        chance: 25
   - id: DEFAULT_LAVA
     regions: [ ]
     mediums:

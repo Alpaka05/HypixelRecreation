@@ -1,18 +1,17 @@
 package net.swofty.type.skyblockgeneric.fishing.catches;
 
-import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 import net.swofty.type.skyblockgeneric.fishing.FishingService;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Sealed view of what the rod can pull out of the water. Each variant
@@ -62,7 +61,7 @@ public sealed interface CatchPayload {
             String displayName = StringUtility.stripColor(item.getDisplayName());
             String article = "AEIOU".indexOf(displayName.charAt(0)) >= 0 ? "an" : "a";
             Text name = Text.of("<color:{0}>{1}", item.getAttributeHandler().getRarity().getColor(), displayName);
-            sendTreasureMessage(ctx, tier, amount == 1 ? Text.of("{} {}<f>", article, name) : Text.of("{} <f>x{}", name, amount));
+            tier.announce(ctx.player(), amount == 1 ? Text.of("{} {}<f>", article, name) : Text.of("{} <f>x{}", name, amount));
         }
     }
 
@@ -72,13 +71,8 @@ public sealed interface CatchPayload {
         @Override
         public void apply(CatchAwardContext ctx) {
             ctx.player().addCoins(amount);
-            sendTreasureMessage(ctx, tier, Text.of("<6>{} Coins<f>", StringUtility.commaify(amount)));
+            tier.announce(ctx.player(), Text.of("<6>{} Coins<f>", StringUtility.commaify(amount)));
         }
-    }
-
-    private static void sendTreasureMessage(CatchAwardContext ctx, TreasureTier tier, Text reward) {
-        ctx.player().sendMessage(Text.of("<color:{0}>{1} <l>{2} CATCH! </l><f>You caught {3}!", tier.getColour(),
-                Text.component(ItemStatistic.TREASURE_CHANCE.getColouredSymbol()), tier.name(), reward));
     }
 
     record SeaCreature(String seaCreatureId, double skillXp, int spawnCount) implements CatchPayload {

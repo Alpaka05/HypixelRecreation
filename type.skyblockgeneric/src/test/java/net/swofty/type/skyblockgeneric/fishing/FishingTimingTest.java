@@ -45,11 +45,9 @@ class FishingTimingTest {
     }
 
     @Test
-    void islandsChangeTheSpeedCapAndSeaCreatureChance() {
+    void islandsChangeTheSpeedCap() {
         assertEquals(100, FishingStatistics.fishingSpeedCap(ServerType.SKYBLOCK_HUB));
         assertEquals(350, FishingStatistics.fishingSpeedCap(ServerType.SKYBLOCK_CRIMSON_ISLE));
         assertEquals(300, FishingStatistics.fishingSpeedCap(null));
-        assertEquals(5, FishingStatistics.seaCreatureChance(20, ServerType.SKYBLOCK_ISLAND));
-        assertEquals(20, FishingStatistics.seaCreatureChance(20, ServerType.SKYBLOCK_HUB));
     }
 }

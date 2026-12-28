@@ -1,11 +1,12 @@
 package net.swofty.type.skyblockgeneric.fishing.catches;
 
 import java.util.random.RandomGenerator;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-@Getter
 @RequiredArgsConstructor
 public enum TreasureTier {
     GOOD(NamedTextColor.GOLD),
@@ -16,6 +17,11 @@ public enum TreasureTier {
     private static final double OUTSTANDING_CHANCE = 1;
 
     private final NamedTextColor colour;
+
+    void announce(SkyBlockPlayer player, Text reward) {
+        player.sendMessage(Text.of("<color:{0}>{1} <l>{2} CATCH! </l><f>You caught {3}!", colour,
+                Text.component(ItemStatistic.TREASURE_CHANCE.getColouredSymbol()), name(), reward));
+    }
 
     public static TreasureTier roll(double qualityBonusPercent, RandomGenerator random) {
         double multiplier = 1 + qualityBonusPercent / 100;

@@ -29,6 +29,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
@@ -280,15 +281,13 @@ public class FishingHook {
 			return;
 		}
 
-		FishingService.beginCast(owner, rod, requiredMedium);
+		FishingSession session = FishingService.beginCast(owner, rod, requiredMedium);
 		sessionStarted = true;
-		waitForNextBite();
+        FishingBaitComponent bait = FishingItemSupport.getBait(session.baitItemId());
+		waitForNextBite(bait);
 	}
 
-	private void waitForNextBite() {
-		FishingSession session = FishingService.getSession(owner.getUuid());
-		if (session == null) return;
-
+	private void waitForNextBite(@Nullable FishingBaitComponent bait) {
 		biteWindowTicks = 0;
 		fishAngle = Math.random() * Math.PI * 2;
 		RandomGenerator random = RandomGenerator.getDefault();
@@ -298,7 +297,6 @@ public class FishingHook {
 			return;
 		}
 
-		FishingBaitComponent bait = FishingItemSupport.getBait(session.baitItemId());
 		ItemStatistics hotspotBuffs = FishingHotspotService.getActiveHotspotBuffs(owner, requiredMedium, controller.getPosition());
 		approachTicks = (int) FishingService.computeWaitTicks(owner, rod, bait, hotspotBuffs);
 		countdownTicks = FishingTiming.countdownTicks(FishingService.enchantmentLevel(rod, EnchantmentType.QUICK_BITE), random);
@@ -326,7 +324,7 @@ public class FishingHook {
 		} else if (--biteWindowTicks == 0) {
 			FishingService.updateSession(session.withBiteReady(false));
 			hideIndicator();
-			waitForNextBite();
+			waitForNextBite(FishingItemSupport.getBait(session.baitItemId()));
 		}
 	}
 

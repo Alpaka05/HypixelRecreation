@@ -97,7 +97,7 @@ public final class FishingService {
             : null;
         SkyBlockRegion region = player.getRegion();
         var hotspotBuffs = FishingHotspotService.getActiveHotspotBuffs(player, session.medium(), hook.getSpawnPosition());
-        boolean hotspotActive = hasAnyBuffValue(hotspotBuffs);
+        boolean hotspotActive = FishingHotspotService.isBobberInHotspot(player, session.medium(), hook.getSpawnPosition());
         FishingContext context = new FishingContext(
             player,
             rod,
@@ -110,30 +110,29 @@ public final class FishingService {
             hook.getSpawnPosition(),
             hotspotActive,
             hotspotBuffs,
-            System.currentTimeMillis() - session.castAt(),
-            HypixelConst.getTypeLoader().getType()
+            System.currentTimeMillis() - session.castAt()
         );
 
-        CatchPayload payload = FishingCatchResolver.resolve(context);
+        updateSession(session.withResolved(true));
+        CatchPayload payload = player.getPetData().dispatch(new PetEvent.FishCaught(player, player.getPetData().getEnabledPet(),
+            FishingCatchResolver.resolve(context), context.regionId())).payload();
         if (payload == null) {
             return null;
         }
 
-        updateSession(session.withResolved(true));
-        payload = player.getPetData().dispatch(new PetEvent.FishCaught(
-            player, player.getPetData().getEnabledPet(), payload, context.regionId())).payload();
-        if (bait != null) {
-            consumeBait(player, rod, bait);
-        }
+        consumeBait(player, rod, session);
         awardCatch(player, rod, hook, payload);
         return payload;
     }
 
-    private static void consumeBait(SkyBlockPlayer player, SkyBlockItem rod, FishingBaitComponent bait) {
+    private static void consumeBait(SkyBlockPlayer player, SkyBlockItem rod, FishingSession session) {
+        if (session.baitItemId() == null) {
+            return;
+        }
         if (Math.random() * 100 < baitPreservationChance(rod)) {
             return;
         }
-        FishingBaitService.consumeOneBait(player, bait.getItemId());
+        FishingBaitService.consumeOneBait(player, session.baitItemId());
     }
 
     static double baitPreservationChance(SkyBlockItem rod) {
@@ -168,14 +167,5 @@ public final class FishingService {
         if (materialized) {
             player.addAndUpdateItem(ItemType.valueOf(sinker.getMaterializedItemId()));
         }
-    }
-
-    private static boolean hasAnyBuffValue(ItemStatistics statistics) {
-        for (ItemStatistic statistic : ItemStatistic.values()) {
-            if (statistics.getOverall(statistic) != 0.0D) {
-                return true;
-            }
-        }
-        return false;
     }
 }

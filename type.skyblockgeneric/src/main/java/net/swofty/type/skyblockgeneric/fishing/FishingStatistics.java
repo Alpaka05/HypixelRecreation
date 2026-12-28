@@ -24,6 +24,10 @@ public final class FishingStatistics {
         return baitItem == null ? total : ItemStatistics.add(total, baitItem.getAttributeHandler().getStatistics());
     }
 
+    public static double total(FishingContext context, ItemStatistic statistic) {
+        return uncapped(collect(context.player(), context.rod(), context.bait(), context.hotspotBuffs()), statistic);
+    }
+
     /** Fishing Speed is capped per island, which can be above the global cap of {@link ItemStatistics#getOverall}. */
     public static double uncapped(ItemStatistics statistics, ItemStatistic statistic) {
         return statistics.getBase(statistic) * statistics.getAdditive(statistic) * statistics.getMultiplicative(statistic);
@@ -35,13 +39,6 @@ public final class FishingStatistics {
             case SKYBLOCK_BACKWATER_BAYOU -> 200;
             case SKYBLOCK_CRIMSON_ISLE -> 350;
             case null, default -> 300;
-        };
-    }
-
-    public static double seaCreatureChance(double chance, @Nullable ServerType serverType) {
-        return switch (serverType) {
-            case SKYBLOCK_ISLAND, SKYBLOCK_GARDEN -> chance / 4;
-            case null, default -> chance;
         };
     }
 }
