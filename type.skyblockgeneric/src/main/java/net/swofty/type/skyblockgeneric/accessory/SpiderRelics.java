@@ -1,16 +1,24 @@
-package net.swofty.type.spidersden;
+package net.swofty.type.skyblockgeneric.accessory;
 
 import net.minestom.server.coordinate.BlockVec;
+import net.minestom.server.coordinate.Point;
+import net.minestom.server.network.packet.server.play.SpawnPositionPacket;
+import net.minestom.server.network.packet.server.play.data.WorldPos;
+import net.swofty.commons.ServerType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
 import net.swofty.type.generic.entity.InteractionEntity;
-import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.commons.skyblock.item.ItemType;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.IntStream;
 
 public final class SpiderRelics {
     private static final int COINS_PER_RELIC = 10_000;
@@ -80,7 +88,26 @@ public final class SpiderRelics {
     }
 
     public static boolean hasFoundAll(SkyBlockPlayer player) {
-        return datapoint(player).getValue().stream().filter(relic -> !relic.isBlank() && !relic.equals(REWARD_CLAIMED)).count() >= RELICS.size();
+        return countFound(player) >= RELICS.size();
+    }
+
+    private static long countFound(SkyBlockPlayer player) {
+        return datapoint(player).getValue().stream().filter(relic -> !relic.isBlank() && !relic.equals(REWARD_CLAIMED)).count();
+    }
+
+    public static List<String> lore(SkyBlockItem item, @Nullable SkyBlockPlayer player) {
+        return List.of("", "<7>Relics Found: <b>" + (player == null ? 0 : countFound(player)) + "<8>/" + RELICS.size());
+    }
+
+    public static void pointToNearest(SkyBlockPlayer player, SkyBlockItem compass) {
+        if (HypixelConst.getTypeLoader().getType() != ServerType.SKYBLOCK_SPIDERS_DEN) return;
+        nearestMissing(datapoint(player).getValue(), player.getPosition()).ifPresent(relic -> player.sendPacket(
+                new SpawnPositionPacket(new WorldPos(player.getInstance().getDimensionName(), relic), 0, 0)));
+    }
+
+    static Optional<BlockVec> nearestMissing(List<String> found, Point position) {
+        return IntStream.range(0, RELICS.size()).filter(index -> !found.contains(String.valueOf(index)))
+                .mapToObj(RELICS::get).min(Comparator.comparingDouble(relic -> relic.distanceSquared(position)));
     }
 
     /** The bonus for the whole collection, paid once. */

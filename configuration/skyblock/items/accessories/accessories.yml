@@ -250,18 +250,19 @@ items:
       - "<6>Ability: Relic Magnet <e><l>RIGHT CLICK</l>"
       - "<7>Points towards the nearest <b>Relic"
       - "<7>while on the  <c>Spider's Den<7>."
-      - ""
-      - "<7>Relics Found: <b>28<8>/28"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Archaeologist's Compass"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: RELIC_MAGNET
+      - id: INTERACTABLE
+        handler_id: RELIC_MAGNET_INTERACT
       - id: CONSTANT_STATISTICS
       - id: SELLABLE
         value: 1000
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
-      - id: NOT_FINISHED_YET
 
   - id: ATMOSPHERIC_FILTER
     material: PLAYER_HEAD

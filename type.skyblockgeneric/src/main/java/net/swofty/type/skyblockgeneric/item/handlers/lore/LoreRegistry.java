@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.lore;
 
+import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
 import net.swofty.type.skyblockgeneric.garden.VinylSet;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
@@ -64,6 +65,8 @@ public class LoreRegistry {
         register("ACCESSORY_COUNTER", new LoreConfig(AccessoryGrowth::lore, null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("DUNGEON_ACCESSORY", new LoreConfig(DungeonAccessories::lore, null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("RELIC_MAGNET", new LoreConfig(SpiderRelics::lore, null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("MAGIC_8_BALL", new LoreConfig((_, _) -> SeasonalAccessories.lore(), null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));

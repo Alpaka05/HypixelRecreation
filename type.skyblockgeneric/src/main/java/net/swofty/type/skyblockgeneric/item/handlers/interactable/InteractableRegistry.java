@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIDungeonAccessory;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
@@ -60,6 +61,8 @@ public class InteractableRegistry {
                 .rightClickHandler(AccessoryToggle::toggle).build());
         register("DUNGEON_ACCESSORY_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(GUIDungeonAccessory::open).build());
+        register("RELIC_MAGNET_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler(SpiderRelics::pointToNearest).build());
         register("VINYL_SET_INTERACT", InteractableItemConfig.builder().rightClickHandler(VinylSet::fill).build());
         register("PERSONAL_AUTOMATION_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(GUIPersonalAutomation::open).build());
