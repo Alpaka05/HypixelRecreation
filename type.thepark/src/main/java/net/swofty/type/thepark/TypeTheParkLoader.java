@@ -61,6 +61,7 @@ public class TypeTheParkLoader implements SkyBlockTypeLoader, RaceInstance {
 
 	@Override
 	public void afterInitialize(MinecraftServer server) {
+		ParkRain.start();
 		List<Point> trapBlocks = List.of(
 				new BlockVec(-466, 119, -54),
 				new BlockVec(-449, 120, -65),

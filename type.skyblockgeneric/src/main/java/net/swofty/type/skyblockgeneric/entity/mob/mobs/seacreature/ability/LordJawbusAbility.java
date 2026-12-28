@@ -2,10 +2,13 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.ability;
 
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
+import net.minestom.server.entity.Player;
 import net.minestom.server.particle.Particle;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.LavaSeaCreatureProfiles;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureAbility;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -57,7 +60,11 @@ public final class LordJawbusAbility implements SeaCreatureAbility {
     }
 
     @Override
-    public boolean isInvulnerable() {
+    public boolean blocksDamage(SeaCreatureMob mob, @Nullable Player attacker) {
+        return isInvulnerable();
+    }
+
+    private boolean isInvulnerable() {
         return !followers.isEmpty();
     }
 
@@ -66,9 +73,7 @@ public final class LordJawbusAbility implements SeaCreatureAbility {
         mob.setNoGravity(true);
         followers = IntStream.range(0, FOLLOWERS).mapToObj(_ -> {
             var choices = LavaSeaCreatureProfiles.JAWBUS_FOLLOWERS;
-            SeaCreatureMob follower = SeaCreatureMob.create(choices.get(ThreadLocalRandom.current().nextInt(choices.size())));
-            follower.setInstance(mob.getInstance(), mob.getPosition());
-            return follower;
+            return SeaCreatureSpawner.summon(mob, choices.get(ThreadLocalRandom.current().nextInt(choices.size())), mob.getPosition());
         }).toList();
     }
 }

@@ -1,7 +1,7 @@
 items:
   - id: CHALLENGE_ROD
     material: FISHING_ROD
-    name: "Challenge Rod"
+    name: "Challenging Rod"
     rarity: UNCOMMON
     default_statistics:
       DAMAGE: 75
@@ -18,7 +18,7 @@ items:
         item_model: hypixel_skyblock:item/fishing/rod/challenging_rod
   - id: CHAMP_ROD
     material: FISHING_ROD
-    name: "Champ Rod"
+    name: "Rod of Champions"
     rarity: RARE
     default_statistics:
       DAMAGE: 90
@@ -33,9 +33,28 @@ items:
         value: 17800.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod/rod_of_champions
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_LILY_PAD
+                amount: 8
+              B:
+                type: CHALLENGE_ROD
+                amount: 1
+            result:
+              type: CHAMP_ROD
+              amount: 1
   - id: LEGEND_ROD
     material: FISHING_ROD
-    name: "Legend Rod"
+    name: "Rod of Legends"
     rarity: EPIC
     default_statistics:
       DAMAGE: 130
@@ -50,9 +69,28 @@ items:
         value: 111000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod/rod_of_legends
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_LILY_PAD
+                amount: 16
+              B:
+                type: CHAMP_ROD
+                amount: 1
+            result:
+              type: LEGEND_ROD
+              amount: 1
   - id: ROD_OF_THE_SEA
     material: FISHING_ROD
-    name: "Rod Of The Sea"
+    name: "Rod of the Sea"
     rarity: LEGENDARY
     default_statistics:
       DAMAGE: 150
@@ -67,6 +105,27 @@ items:
         value: 111000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod/rod_of_the_sea
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: ENCHANTED_SHARK_FIN
+                amount: 1
+              B:
+                type: GREAT_WHITE_SHARK_TOOTH
+                amount: 1
+              C:
+                type: LEGEND_ROD
+                amount: 1
+            result:
+              type: ROD_OF_THE_SEA
+              amount: 1
   - id: GIANT_FISHING_ROD
     material: FISHING_ROD
     name: "Giant Fishing Rod"

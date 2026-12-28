@@ -16,6 +16,9 @@ public record RegionTag(String id, Set<String> regionIds, boolean requireMatch) 
     public static final RegionTag HUB = require("HUB", Set.of("HUB"));
     public static final RegionTag THE_END = require("END", Set.of("THE_END", "DRAGONS_NEST"));
 
+    public static final RegionTag OASIS = require("OASIS", Set.of("OASIS"));
+    public static final RegionTag ABANDONED_QUARRY = require("ABANDONED_QUARRY", Set.of("ABANDONED_QUARRY"));
+
     public static RegionTag require(String id, Set<String> regionIds) {
         return new RegionTag(id, Set.copyOf(regionIds), true);
     }

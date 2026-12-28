@@ -351,3 +351,33 @@ items:
         from_color: '#034150'
         to_color: '#009295'
         display_color: '<9>'
+
+  - id: AQUAMARINE_DYE
+    material: CYAN_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<#7FFFD4>Aquamarine Dye'
+      - id: ARMOR_DYE
+        from_color: '#7FFFD4'
+        display_color: '<#7FFFD4>'
+
+  - id: ICEBERG_DYE
+    material: LIGHT_BLUE_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<#71A6D2>Iceberg Dye'
+      - id: ARMOR_DYE
+        from_color: '#71A6D2'
+        display_color: '<#71A6D2>'
+
+  - id: MIDNIGHT_DYE
+    material: PURPLE_DYE
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<#50216C>Midnight Dye'
+      - id: ARMOR_DYE
+        from_color: '#50216C'
+        display_color: '<#50216C>'

@@ -1,7 +1,7 @@
 items:
   - id: MINNOW_BAIT
     material: PLAYER_HEAD
-    name: "Minnow Bait"
+    name: "Basic Bait"
     rarity: COMMON
     default_statistics:
       FISHING_SPEED: 25
@@ -12,6 +12,25 @@ items:
         value: 12.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/minnow_bait
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - AAO
+              - OOO
+            ingredients:
+              A:
+                type: RAW_FISH
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MINNOW_BAIT
+              amount: 1
   - id: FISH_BAIT
     material: PLAYER_HEAD
     name: "Fish Bait"
@@ -25,26 +44,52 @@ items:
         value: 20.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/fish_bait
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - BAO
+              - AOO
+            ingredients:
+              A:
+                type: RAW_FISH
+                amount: 1
+              B:
+                type: RAW_SALMON
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: FISH_BAIT
+              amount: 1
   - id: LIGHT_BAIT
     material: PLAYER_HEAD
-    name: "Light Bait"
-    rarity: COMMON
+    name: "Legendary Bait"
+    rarity: LEGENDARY
     components:
       - id: FISHING_BAIT
+        tag_bonuses:
+          LEGENDARY: 25
         texture: e3bcc16f402342b4acd29aecac72d1d5a116e0abb478bb4960e734fd70686ba
       - id: SELLABLE
-        value: 16.0
+        value: 162.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/light_bait
   - id: DARK_BAIT
     material: PLAYER_HEAD
-    name: "Dark Bait"
-    rarity: COMMON
+    name: "Epic Bait"
+    rarity: EPIC
     components:
       - id: FISHING_BAIT
+        tag_bonuses:
+          EPIC: 25
         texture: 7281618a5c8239078fd43fef8eae14ea00665f635bd56d4451cccd5d0fa11821
       - id: SELLABLE
-        value: 8.0
+        value: 68.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/dark_bait
   - id: SPIKED_BAIT
@@ -60,6 +105,28 @@ items:
         value: 20.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/spiked_bait
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - OAO
+              - OBO
+            ingredients:
+              A:
+                type: RAW_FISH
+                amount: 1
+              B:
+                type: PUFFERFISH
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SPIKED_BAIT
+              amount: 1
   - id: SPOOKY_BAIT
     material: PLAYER_HEAD
     name: "Spooky Bait"
@@ -75,6 +142,28 @@ items:
         value: 10.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/spooky_bait
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - BAO
+              - OOO
+            ingredients:
+              A:
+                type: RAW_FISH
+                amount: 1
+              B:
+                type: PUMPKIN
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SPOOKY_BAIT
+              amount: 1
   - id: CARROT_BAIT
     material: PLAYER_HEAD
     name: "Carrot Bait"
@@ -86,6 +175,28 @@ items:
         value: 7.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/carrot_bait
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - BAO
+              - OOO
+            ingredients:
+              A:
+                type: RAW_FISH
+                amount: 1
+              B:
+                type: CARROT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: CARROT_BAIT
+              amount: 1
   - id: CORRUPTED_BAIT
     material: PLAYER_HEAD
     name: "Corrupted Bait"
@@ -113,10 +224,12 @@ items:
     material: PLAYER_HEAD
     name: "Ice Bait"
     rarity: UNCOMMON
+    default_statistics:
+      FISHING_SPEED: 25
+      SEA_CREATURE_CHANCE: 4
     components:
       - id: FISHING_BAIT
-        tag_bonuses:
-          WINTER: 20
+        server_type: SKYBLOCK_JERRYS_WORKSHOP
         texture: 609e161bdc325c71572a548a79bb15481c924d63e4fb821379d5dd6c8929f39f
       - id: SELLABLE
         value: 3.0
@@ -135,6 +248,24 @@ items:
         value: 8.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/community_center/mayor/marina/shark_bait
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - AAO
+              - OOO
+              - OOO
+            ingredients:
+              A:
+                type: SHARK_FIN
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SHARK_BAIT
+              amount: 16
   - id: GLOWY_CHUM_BAIT
     material: PLAYER_HEAD
     name: "Glowy Chum Bait"
@@ -153,6 +284,8 @@ items:
     material: PLAYER_HEAD
     name: "Hot Bait"
     rarity: UNCOMMON
+    default_statistics:
+      FISHING_SPEED: 15
     components:
       - id: FISHING_BAIT
         trophy_fish_chance_bonus: 5
@@ -178,10 +311,12 @@ items:
     material: PLAYER_HEAD
     name: "Frozen Bait"
     rarity: RARE
+    default_statistics:
+      FISHING_SPEED: 50
+      SEA_CREATURE_CHANCE: 8
     components:
       - id: FISHING_BAIT
-        tag_bonuses:
-          WINTER: 35
+        server_type: SKYBLOCK_JERRYS_WORKSHOP
         texture: 38dc68a97cefe92c8cdaa7cb1a7a4de8f16c161da736edf54f79b74beecd6513
       - id: SELLABLE
         value: 10.0
@@ -193,7 +328,7 @@ items:
     rarity: UNCOMMON
     components:
       - id: FISHING_BAIT
-        treasure_chance_bonus: 4
+        treasure_chance_bonus: 5
         texture: 72e2908dbb112dcd0b367df43fafcc41a56d9cf803e90a367834b4911f84f391
       - id: SELLABLE
         value: 100.0
@@ -204,10 +339,10 @@ items:
     name: "Treasure Bait"
     rarity: RARE
     default_statistics:
-      FISHING_SPEED: 10
+      FISHING_SPEED: 25
     components:
       - id: FISHING_BAIT
-        treasure_chance_bonus: 2
+        treasure_chance_bonus: 2.5
         texture: c1695c80854447b5db5a0ee6d57ef0a7d91d815bd7e6318c516a39d12fe0639e
       - id: SELLABLE
         value: 500.0
@@ -231,7 +366,7 @@ items:
     components:
       - id: FISHING_BAIT
         tag_bonuses:
-          HOTSPOT: 50
+          HOTSPOT: 20
         texture: de9b17db5c4cadef737e2fefb42a0123c32cbeaa1ca8932579eb2f05018612cd
       - id: SELLABLE
         value: 5000.0
@@ -240,13 +375,271 @@ items:
   - id: WHALE_BAIT
     material: PLAYER_HEAD
     name: "Whale Bait"
-    rarity: RARE
-    default_statistics:
-      FISHING_SPEED: 30
+    rarity: MYTHIC
     components:
       - id: FISHING_BAIT
+        tag_bonuses:
+          LEGENDARY: 25
+          MYTHIC: 25
         texture: 5b4fb49ae77cfcf0b8f62df9c69cc96b27096ad2737d6d0aa450b50664fb2303
       - id: SELLABLE
         value: 44.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/bait/whale_bait
+  - id: COMMON_BAIT
+    material: PLAYER_HEAD
+    name: "Common Bait"
+    rarity: COMMON
+    components:
+      - id: FISHING_BAIT
+        tag_bonuses:
+          COMMON: 25
+        texture: b8e749ba141c054bb0c125320b17677bdcb3a7e9807a57527c0877b94548a2e
+      - id: SELLABLE
+        value: 12.0
+  - id: UNCOMMON_BAIT
+    material: PLAYER_HEAD
+    name: "Uncommon Bait"
+    rarity: UNCOMMON
+    components:
+      - id: FISHING_BAIT
+        tag_bonuses:
+          UNCOMMON: 25
+        texture: b8e749ba141c054bb0c125320b17677bdcb3a7e9807a57527c0877b94548a2e
+      - id: SELLABLE
+        value: 21.0
+  - id: RARE_BAIT
+    material: PLAYER_HEAD
+    name: "Rare Bait"
+    rarity: RARE
+    components:
+      - id: FISHING_BAIT
+        tag_bonuses:
+          RARE: 25
+        texture: b8e749ba141c054bb0c125320b17677bdcb3a7e9807a57527c0877b94548a2e
+      - id: SELLABLE
+        value: 37.0
+  - id: MYTHIC_BAIT
+    material: PLAYER_HEAD
+    name: "Mythic Bait"
+    rarity: MYTHIC
+    components:
+      - id: FISHING_BAIT
+        tag_bonuses:
+          MYTHIC: 25
+        texture: b8e749ba141c054bb0c125320b17677bdcb3a7e9807a57527c0877b94548a2e
+      - id: SELLABLE
+        value: 318.0
+  - id: BOX_OF_FISHING_BAIT_COMMON
+    material: BARREL
+    name: "Box of Common Bait"
+    rarity: COMMON
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_COMMON
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - ABO
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: WALKER_SCUTE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_COMMON
+              amount: 1
+      - id: SELLABLE
+        value: 1960
+  - id: BOX_OF_FISHING_BAIT_UNCOMMON
+    material: BARREL
+    name: "Box of Uncommon Bait"
+    rarity: UNCOMMON
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_UNCOMMON
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - ABO
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: SOGGY_SKULL
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_UNCOMMON
+              amount: 1
+      - id: SELLABLE
+        value: 3460
+  - id: BOX_OF_FISHING_BAIT_RARE
+    material: BARREL
+    name: "Box of Rare Bait"
+    rarity: RARE
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_RARE
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - ABO
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: LEECH_SUCKER
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_RARE
+              amount: 1
+      - id: SELLABLE
+        value: 5960
+  - id: BOX_OF_FISHING_BAIT_EPIC
+    material: BARREL
+    name: "Box of Epic Bait"
+    rarity: EPIC
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_EPIC
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - ABO
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: WILTED_ROSE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_EPIC
+              amount: 1
+      - id: SELLABLE
+        value: 10960
+  - id: BOX_OF_FISHING_BAIT_LEGENDARY
+    material: BARREL
+    name: "Box of Legendary Bait"
+    rarity: LEGENDARY
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_LEGENDARY
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - ABO
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: GLISTENING_SCALE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_LEGENDARY
+              amount: 1
+      - id: SELLABLE
+        value: 25960
+  - id: BOX_OF_FISHING_BAIT_MYTHIC
+    material: BARREL
+    name: "Box of Mythic Bait"
+    rarity: MYTHIC
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_MYTHIC
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - ABO
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: HYDRA_HEART
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_MYTHIC
+              amount: 1
+      - id: SELLABLE
+        value: 50960
+  - id: BOX_OF_FISHING_BAIT_WHALE
+    material: BARREL
+    name: "Box of Whale Bait"
+    rarity: MYTHIC
+    components:
+      - id: INTERACTABLE
+        handler_id: OPEN_BOX_OF_FISHING_BAIT_WHALE
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - OOO
+              - BAC
+              - OOO
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: GLISTENING_SCALE
+                amount: 1
+              C:
+                type: HYDRA_HEART
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BOX_OF_FISHING_BAIT_WHALE
+              amount: 1
+      - id: SELLABLE
+        value: 75960

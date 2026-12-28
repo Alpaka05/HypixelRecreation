@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.event.EventNodes;
@@ -12,6 +13,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
@@ -52,6 +54,8 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
     }
 
     public static void hit(SkyBlockPlayer shooter, SkyBlockMob mob, ArrowEntityImpl arrow) {
+        if (mob instanceof SeaCreatureMob && new SkyBlockItem(shooter.getItemInMainHand())
+                .getAttributeHandler().getPotentialType() != ItemType.PRISMARINE_BOW) return;
         hit(shooter, mob, arrow.getArrowItem().getAttributeHandler().getStatistics(),
                 arrow.getDamageMultiplier().applyAsDouble(mob));
     }

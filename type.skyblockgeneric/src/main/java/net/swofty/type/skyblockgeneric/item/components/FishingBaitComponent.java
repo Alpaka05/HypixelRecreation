@@ -1,10 +1,13 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
+import net.swofty.commons.ServerType;
 import net.swofty.commons.text.Text;
 import lombok.Getter;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -20,6 +23,7 @@ public class FishingBaitComponent extends SkyBlockItemComponent {
     private final double doubleHookChanceBonus;
     private final List<FishingMedium> mediums;
     private final String texture;
+    private final @Nullable ServerType serverType;
 
     public FishingBaitComponent(
         String itemId,
@@ -30,7 +34,8 @@ public class FishingBaitComponent extends SkyBlockItemComponent {
         double trophyFishChanceBonus,
         double doubleHookChanceBonus,
         List<FishingMedium> mediums,
-        String texture
+        String texture,
+        @Nullable ServerType serverType
     ) {
         this.itemId = itemId;
         ItemType type = ItemType.get(itemId);
@@ -44,6 +49,7 @@ public class FishingBaitComponent extends SkyBlockItemComponent {
         this.doubleHookChanceBonus = doubleHookChanceBonus;
         this.mediums = List.copyOf(mediums);
         this.texture = texture;
+        this.serverType = serverType;
 
         addInheritedComponent(new CustomDisplayNameComponent(ignored -> Text.parseLenient(this.displayName)));
         if (texture != null && !texture.isBlank()) {

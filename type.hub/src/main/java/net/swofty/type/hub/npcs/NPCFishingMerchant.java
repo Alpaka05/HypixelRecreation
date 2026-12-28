@@ -61,9 +61,7 @@ public class NPCFishingMerchant extends HypixelNPC {
         return new DialogueSet[]{
             DialogueSet.builder()
                 .key("hello").lines(
-                    "Fishing is my trade.",
-                    "I buy and sell any fish, rod, or treasure you can find!",
-                    "Click me again to open the Fisherman Shop!"
+                    "Welcome! Feel free to browse my fishing wares!"
                 ).build(),
         };
     }

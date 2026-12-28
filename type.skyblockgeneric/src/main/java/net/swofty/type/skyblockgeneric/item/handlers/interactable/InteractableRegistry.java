@@ -2,6 +2,8 @@ package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.item.ItemStack;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
@@ -15,6 +17,7 @@ import java.util.Map;
 
 public class InteractableRegistry {
     private static final Map<String, InteractableItemConfig> REGISTERED_HANDLERS = new HashMap<>();
+    private static final int BAITS_PER_BOX = 160;
 
     static {
         register("SKYBLOCK_MENU_INTERACT", InteractableItemConfig.builder().rightClickHandler(
@@ -32,6 +35,13 @@ public class InteractableRegistry {
         register("MADDOX_BATPHONE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> net.swofty.type.skyblockgeneric.slayer.MaddoxPhone.call(player))
         ).build());
+        registerBaitBox("COMMON", ItemType.COMMON_BAIT);
+        registerBaitBox("UNCOMMON", ItemType.UNCOMMON_BAIT);
+        registerBaitBox("RARE", ItemType.RARE_BAIT);
+        registerBaitBox("EPIC", ItemType.DARK_BAIT);
+        registerBaitBox("LEGENDARY", ItemType.LIGHT_BAIT);
+        registerBaitBox("MYTHIC", ItemType.MYTHIC_BAIT);
+        registerBaitBox("WHALE", ItemType.WHALE_BAIT);
         register("BLAZE_DAGGER_ATTUNE", InteractableItemConfig.builder().rightClickHandler(
                 net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers::attune
         ).build());
@@ -90,6 +100,20 @@ public class InteractableRegistry {
                     HypixelNPC.updateForPlayer(player);
                     skyBlockItem.setAmount(0);
                 })
+        ).build());
+    }
+
+    private static void registerBaitBox(String kind, ItemType bait) {
+        register("OPEN_BOX_OF_FISHING_BAIT_" + kind, InteractableItemConfig.builder().rightClickHandler(
+                (player, item) -> {
+                    if (item.getAmount() > 1) {
+                        item.setAmount(item.getAmount() - 1);
+                        player.setItemInHand(item);
+                    } else {
+                        player.setItemInMainHand(ItemStack.AIR);
+                    }
+                    player.addAndUpdateItem(bait, BAITS_PER_BOX);
+                }
         ).build());
     }
 

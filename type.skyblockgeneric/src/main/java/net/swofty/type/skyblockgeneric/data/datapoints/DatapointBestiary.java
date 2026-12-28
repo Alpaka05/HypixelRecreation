@@ -92,7 +92,11 @@ public class DatapointBestiary extends SkyBlockDatapoint<DatapointBestiary.Playe
         }
 
         public Integer getAmount(BestiaryMob mob) {
-            return mobs.getOrDefault(mob.getMobID(), 0);
+            return getAmount(mob.getMobID());
+        }
+
+        public Integer getAmount(String mobId) {
+            return mobs.getOrDefault(mobId, 0);
         }
 
         public Integer getAmount(List<BestiaryMob> mobs) {

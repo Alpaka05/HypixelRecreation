@@ -189,19 +189,6 @@ items:
         value: 200000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/magma_lord_fragment
-  - id: BOBBIN_SCRIPTURES
-    material: PAPER
-    name: "Bobbin' Scriptures"
-    rarity: RARE
-    lore:
-      - "<7>The sacred ways of bobbin', written"
-      - "<7>by a long-forgotten worshipper of"
-      - "<7>Kuudra."
-    components:
-      - id: SELLABLE
-        value: 250000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/bobbin_time/bobbin_scriptures
   - id: RADIOACTIVE_VIAL
     material: PLAYER_HEAD
     name: "Radioactive Vial"

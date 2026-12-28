@@ -2,55 +2,201 @@ seaCreatures:
   # ---------- water ----------
   - id: SQUID
     requiredFishingLevel: 1
-    skillXp: 20
+    skillXp: 25
     tags: [WATER, COMMON]
-  - id: SEA_WALKER
-    requiredFishingLevel: 4
-    skillXp: 40
-    tags: [WATER, COMMON]
-  - id: NIGHT_SQUID
-    requiredFishingLevel: 6
-    skillXp: 80
-    tags: [WATER, NIGHT, UNCOMMON]
-  - id: SEA_GUARDIAN
-    requiredFishingLevel: 8
-    skillXp: 120
-    tags: [WATER, UNCOMMON]
   - id: SEA_WITCH
-    requiredFishingLevel: 10
-    skillXp: 150
+    requiredFishingLevel: 7
+    skillXp: 350
     tags: [WATER, UNCOMMON]
-  - id: SEA_ARCHER
-    requiredFishingLevel: 15
-    skillXp: 200
-    tags: [WATER, RARE]
-  - id: MONSTER_OF_THE_DEEP
-    requiredFishingLevel: 20
-    skillXp: 300
-    tags: [WATER, RARE]
+  - id: RIDER_OF_THE_DEEP
+    requiredFishingLevel: 11
+    skillXp: 540
+    tags: [WATER, UNCOMMON]
   - id: CATFISH
-    requiredFishingLevel: 24
-    skillXp: 400
-    tags: [WATER, RAINING, RARE]
-  - id: CARROT_KING
-    requiredFishingLevel: 26
-    skillXp: 500
+    requiredFishingLevel: 13
+    skillXp: 737
     tags: [WATER, RARE]
+  - id: SEA_WALKER
+    requiredFishingLevel: 1
+    skillXp: 25
+    tags: [WATER, COMMON]
+  - id: SEA_ARCHER
+    requiredFishingLevel: 1
+    skillXp: 25
+    tags: [WATER, UNCOMMON]
   - id: SEA_LEECH
-    requiredFishingLevel: 30
-    skillXp: 650
+    requiredFishingLevel: 1
+    skillXp: 25
+    tags: [WATER, RARE]
+  - id: OUTPOST_PROTECTOR
+    requiredFishingLevel: 1
+    skillXp: 30
     tags: [WATER, EPIC]
-  - id: GUARDIAN_DEFENDER
+  - id: HUB_GUARDIAN
+    requiredFishingLevel: 1
+    skillXp: 1452
+    tags: [WATER, LEGENDARY]
+  - id: WATER_HYDRA
+    requiredFishingLevel: 1
+    skillXp: 3100
+    tags: [WATER, MYTHIC]
+  - id: FROZEN_STEVE
+    requiredFishingLevel: 1
+    skillXp: 25
+    tags: [WATER, COMMON]
+  - id: FROSTY
+    requiredFishingLevel: 1
+    skillXp: 30
+    tags: [WATER, UNCOMMON]
+  - id: GRINCH
+    requiredFishingLevel: 13
+    skillXp: 312
+    tags: [WATER, RARE]
+  - id: NUTCRACKER
+    requiredFishingLevel: 18
+    skillXp: 1725
+    tags: [WATER, EPIC]
+  - id: YETI
+    requiredFishingLevel: 25
+    skillXp: 3500
+    tags: [WATER, LEGENDARY]
+  - id: REINDRAKE
     requiredFishingLevel: 35
+    skillXp: 4650
+    tags: [WATER, MYTHIC]
+  - id: JUMPIN_JACK
+    requiredFishingLevel: 6
+    skillXp: 210
+    tags: [WATER, SPOOKY, COMMON]
+    weight: 5000
+  - id: SCARECROW
+    requiredFishingLevel: 9
+    skillXp: 320
+    tags: [WATER, SPOOKY, UNCOMMON]
+    weight: 2875
+  - id: NIGHTMARE
+    requiredFishingLevel: 14
+    skillXp: 962
+    tags: [WATER, SPOOKY, RARE]
+    weight: 1500
+  - id: WEREWOLF
+    requiredFishingLevel: 17
+    skillXp: 1035
+    tags: [WATER, SPOOKY, EPIC]
+    weight: 500
+  - id: PHANTOM_FISHER
+    requiredFishingLevel: 21
+    skillXp: 3140
+    tags: [WATER, SPOOKY, LEGENDARY]
+    weight: 100
+  - id: GRIM_REAPER
+    requiredFishingLevel: 26
+    skillXp: 7800
+    tags: [WATER, SPOOKY, MYTHIC]
+    weight: 25
+  - id: NURSE_SHARK
+    requiredFishingLevel: 5
+    skillXp: 220
+    tags: [WATER, SHARK, UNCOMMON]
+    weight: 2875
+  - id: BLUE_SHARK
+    requiredFishingLevel: 10
+    skillXp: 650
+    tags: [WATER, SHARK, RARE]
+    weight: 1500
+  - id: TIGER_SHARK
+    requiredFishingLevel: 18
+    skillXp: 1485
+    tags: [WATER, SHARK, EPIC]
+    weight: 500
+  - id: GREAT_WHITE_SHARK
+    requiredFishingLevel: 24
+    skillXp: 3200
+    tags: [WATER, SHARK, LEGENDARY]
+    weight: 100
+  - id: FROG_MAN
+    requiredFishingLevel: 5
+    skillXp: 180
+    tags: [WATER, HOTSPOT, COMMON]
+    weight: 5000
+  - id: INKLING
+    requiredFishingLevel: 7
+    skillXp: 380
+    tags: [WATER, HOTSPOT, UNCOMMON]
+    weight: 2875
+  - id: SNAPPING_TURTLE
+    requiredFishingLevel: 10
+    skillXp: 750
+    tags: [WATER, HOTSPOT, RARE]
+    weight: 1500
+  - id: MANTA_RAY
+    requiredFishingLevel: 19
+    skillXp: 1860
+    tags: [WATER, HOTSPOT, EPIC]
+    weight: 500
+  - id: BLUE_RINGED_OCTOPUS
+    requiredFishingLevel: 35
+    skillXp: 4740
+    tags: [WATER, HOTSPOT, LEGENDARY]
+    weight: 100
+  - id: WIKI_TIKI
+    requiredFishingLevel: 40
+    skillXp: 14800
+    tags: [WATER, HOTSPOT, MYTHIC]
+    weight: 25
+  - id: MITHRIL_GRUBBER
+    requiredFishingLevel: 6
+    skillXp: 290
+    tags: [WATER, ABANDONED_QUARRY, UNCOMMON]
+  - id: MEDIUM_MITHRIL_GRUBBER
+    requiredFishingLevel: 6
+    skillXp: 330
+    tags: [WATER, ABANDONED_QUARRY, UNCOMMON]
+  - id: LARGE_MITHRIL_GRUBBER
+    requiredFishingLevel: 6
+    skillXp: 410
+    tags: [WATER, ABANDONED_QUARRY, UNCOMMON]
+  - id: BLOATED_MITHRIL_GRUBBER
+    requiredFishingLevel: 6
+    skillXp: 490
+    tags: [WATER, ABANDONED_QUARRY, UNCOMMON]
+  - id: OASIS_SHEEP
+    requiredFishingLevel: 10
+    skillXp: 40
+    tags: [WATER, OASIS, UNCOMMON]
+  - id: OASIS_RABBIT
+    requiredFishingLevel: 10
+    skillXp: 40
+    tags: [WATER, OASIS, UNCOMMON]
+  - id: CARROT_KING
+    requiredFishingLevel: 14
+    skillXp: 787
+    tags: [WATER, RARE]
+    fixedChance: 5
+    requiredBaitId: CARROT_BAIT
+  - id: BOGGED
+    requiredFishingLevel: 5
+    skillXp: 187
+    tags: [WATER, COMMON]
+  - id: WETWING
+    requiredFishingLevel: 7
+    skillXp: 460
+    tags: [WATER, UNCOMMON]
+  - id: TADGANG
+    requiredFishingLevel: 9
+    skillXp: 362
+    tags: [WATER, RARE]
+  - id: ENT
+    requiredFishingLevel: 12
     skillXp: 900
     tags: [WATER, EPIC]
-  - id: WATER_HYDRA
-    requiredFishingLevel: 60
-    skillXp: 7500
+  - id: THE_LOCH_EMPEROR
+    requiredFishingLevel: 20
+    skillXp: 1767
     tags: [WATER, LEGENDARY]
-  - id: THE_SEA_EMPEROR
-    requiredFishingLevel: 80
-    skillXp: 20000
+  - id: NESSIE
+    requiredFishingLevel: 25
+    skillXp: 7300
     tags: [WATER, MYTHIC]
 
   # ---------- lava (Crimson Isle) ----------

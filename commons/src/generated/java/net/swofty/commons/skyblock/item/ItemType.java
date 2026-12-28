@@ -114,13 +114,21 @@ public enum ItemType {
 
   ANDESITE_WALL,
 
+  ANGLER_BELT,
+
   ANGLER_BOOTS,
 
+  ANGLER_BRACELET,
+
   ANGLER_CHESTPLATE,
+
+  ANGLER_CLOAK,
 
   ANGLER_HELMET,
 
   ANGLER_LEGGINGS,
+
+  ANGLER_NECKLACE,
 
   ANGUISH_ARTIFACT,
 
@@ -143,6 +151,8 @@ public enum ItemType {
   ANVIL,
 
   APPLE,
+
+  AQUAMARINE_DYE,
 
   ARACHNE_BOOTS,
 
@@ -538,6 +548,8 @@ public enum ItemType {
 
   BLUE_GOBLIN_EGG,
 
+  BLUE_ICE_HUNK,
+
   BLUE_ORCHID,
 
   BLUE_RING,
@@ -589,6 +601,20 @@ public enum ItemType {
   BOWL,
 
   BOWL_OF_FRESH_AIR,
+
+  BOX_OF_FISHING_BAIT_COMMON,
+
+  BOX_OF_FISHING_BAIT_EPIC,
+
+  BOX_OF_FISHING_BAIT_LEGENDARY,
+
+  BOX_OF_FISHING_BAIT_MYTHIC,
+
+  BOX_OF_FISHING_BAIT_RARE,
+
+  BOX_OF_FISHING_BAIT_UNCOMMON,
+
+  BOX_OF_FISHING_BAIT_WHALE,
 
   BOX_OF_SEEDS,
 
@@ -1032,6 +1058,8 @@ public enum ItemType {
 
   COMBAT_EXP_BOOST,
 
+  COMMON_BAIT,
+
   COMMON_HOOK,
 
   COMPACT,
@@ -1308,6 +1336,8 @@ public enum ItemType {
 
   DEEP_ROOT,
 
+  DEEP_SEA_ORB,
+
   DEFENSE_ENRICHMENT,
 
   DELIRIUM_NECKLACE,
@@ -1473,6 +1503,8 @@ public enum ItemType {
   ECTOPLASM,
 
   EDIBLE_MACE,
+
+  EDIBLE_SEAWEED,
 
   EERIE_PET,
 
@@ -2074,6 +2106,12 @@ public enum ItemType {
 
   FINE_TOPAZ_GEM,
 
+  FINWAVE_BELT,
+
+  FINWAVE_CLOAK,
+
+  FINWAVE_GLOVES,
+
   FIREDUST_DAGGER,
 
   FIREWORK_ROCKET,
@@ -2322,6 +2360,8 @@ public enum ItemType {
 
   GLASS_PANE,
 
+  GLISTENING_SCALE,
+
   GLISTERING_MELON,
 
   GLOOMLOCK_GRIMOIRE,
@@ -2529,6 +2569,8 @@ public enum ItemType {
   GREAT_SPOOK_TALISMAN,
 
   GREAT_WHITE_SHARK_TOOTH,
+
+  GREAT_WHITE_TOOTH_MEAL,
 
   GREENHOUSE_BLUEPRINT,
 
@@ -2792,6 +2834,8 @@ public enum ItemType {
 
   HURRICANE_BOW,
 
+  HYDRA_HEART,
+
   HYPERCHARGE_GARDEN_CHIP,
 
   HYPERGOLIC_IONIZED_CERAMICS,
@@ -2808,13 +2852,25 @@ public enum ItemType {
 
   ICE,
 
+  ICEBERG_DYE,
+
   ICE_BAIT,
+
+  ICE_ESSENCE,
+
+  ICE_HUNK,
 
   ICE_MINION,
 
   ICE_ROD,
 
   ICE_SPRAY_WAND,
+
+  ICHTHYIC_BELT,
+
+  ICHTHYIC_CLOAK,
+
+  ICHTHYIC_GLOVES,
 
   ICY_SINKER,
 
@@ -2871,6 +2927,8 @@ public enum ItemType {
   INFINI_TORCH,
 
   INK_SAC,
+
+  INK_SPLAT,
 
   INK_WAND,
 
@@ -3106,6 +3164,8 @@ public enum ItemType {
 
   LEATHER_LEGGINGS,
 
+  LEECH_SUCKER,
+
   LEECH_SWORD,
 
   LEGEND_ROD,
@@ -3190,7 +3250,11 @@ public enum ItemType {
 
   LIVID_DAGGER,
 
+  LUCKY_CLOVER_CORE,
+
   LUCKY_DYE,
+
+  LUCKY_HOOF,
 
   LUMINO_FIBER,
 
@@ -3394,6 +3458,8 @@ public enum ItemType {
 
   MIDAS_SWORD,
 
+  MIDNIGHT_DYE,
+
   MILK_BUCKET,
 
   MILLENIA_OLD_BLAZE_ASHES,
@@ -3516,6 +3582,8 @@ public enum ItemType {
 
   MOSSY_STONE_BRICK_WALL,
 
+  MOUND_OF_SEAGRASS,
+
   MOVE_JERRY,
 
   MOVE_SAM,
@@ -3543,6 +3611,8 @@ public enum ItemType {
   MYCELIUM,
 
   MYSTERIOUS_CROP,
+
+  MYTHIC_BAIT,
 
   MYTHOS_BOOTS,
 
@@ -4114,6 +4184,8 @@ public enum ItemType {
 
   RABBIT_FOOT,
 
+  RABBIT_HAT,
+
   RABBIT_HELMET,
 
   RABBIT_HIDE,
@@ -4143,6 +4215,10 @@ public enum ItemType {
   RAMPART_LEGGINGS,
 
   RAREFINDER_GARDEN_CHIP,
+
+  RARE_BAIT,
+
+  RARE_HOOK,
 
   RAT_PET,
 
@@ -5064,6 +5140,8 @@ public enum ItemType {
 
   SNOW_SUIT_LEGGINGS,
 
+  SOGGY_SKULL,
+
   SOLAR_PANEL,
 
   SORROW,
@@ -5319,6 +5397,10 @@ public enum ItemType {
   SQUEAKY_MOUSEMAT,
 
   SQUEAKY_TOY,
+
+  SQUID_BOOTS,
+
+  SQUID_HAT,
 
   SQUID_PET,
 
@@ -5648,6 +5730,8 @@ public enum ItemType {
 
   TIGHTLY_TIED_HAY_BALE,
 
+  TIKI_MASK,
+
   TIME_KNIFE,
 
   TITANIC_EXP_BOTTLE,
@@ -5702,6 +5786,8 @@ public enum ItemType {
 
   TROUBLED_BUBBLE,
 
+  TRUE_ICE,
+
   TUNGSTEN,
 
   TURTLE_PET,
@@ -5713,6 +5799,10 @@ public enum ItemType {
   ULTIMATE_CARROT_CANDY_UPGRADE,
 
   UMBER,
+
+  UNCOMMON_BAIT,
+
+  UNCOMMON_HOOK,
 
   UNDEAD_BOW,
 
@@ -5737,6 +5827,8 @@ public enum ItemType {
   VACCINE_TALISMAN,
 
   VALKYRIE,
+
+  VAMPIRE_FANG,
 
   VANQUISHED_BLAZE_BELT,
 
@@ -5773,6 +5865,10 @@ public enum ItemType {
   VOLTA,
 
   VORPAL_KATANA,
+
+  WALKER_SCUTE,
+
+  WALNUT,
 
   WAND_OF_ATONEMENT,
 
@@ -5825,6 +5921,8 @@ public enum ItemType {
   WATER_BREATHING_POTION,
 
   WATER_BUCKET,
+
+  WATER_HYDRA_HEAD,
 
   WEAKNESS_SPLASH_POTION,
 
@@ -5885,6 +5983,8 @@ public enum ItemType {
   WILD_STRAWBERRY_DYE,
 
   WILSON_ENGINEERING_PLANS,
+
+  WILTED_ROSE,
 
   WINTER_ROD,
 

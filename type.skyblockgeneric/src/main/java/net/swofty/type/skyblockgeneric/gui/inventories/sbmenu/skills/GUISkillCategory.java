@@ -12,6 +12,7 @@ import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
+import net.swofty.type.skyblockgeneric.gui.inventories.fishing.GUISeaCreatureGuide;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bestiary.GUIBestiary;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.skills.GUIHeartOfTheMountain;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -101,6 +102,16 @@ public class GUISkillCategory extends StatelessView {
 
                     <e>Click to view!"""),
                     (_, c) -> c.push(new GUIHeartOfTheMountain(false)));
+        }
+
+        if (category == SkillCategories.FISHING) {
+            layout.slot(47, ItemStacks.item(Material.BOOK, 1, """
+                    <a>⚑ Sea Creature Guide
+                    <7>Your guide to the creatures of the
+                    <7>deep!
+
+                    <e>Click to view!"""),
+                    (_, c) -> c.push(new GUISeaCreatureGuide()));
         }
 
         List<SkillCategory.SkillReward> rewards = List.of(category.asCategory().getRewards());

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.fishing.resolver;
 
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 import lombok.experimental.UtilityClass;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
@@ -107,6 +108,10 @@ public class LavaCatchResolver {
         Map<Boolean, List<WeightedCreature>> pools = availableCreatures(context);
         if (pools.values().stream().allMatch(List::isEmpty)) return Optional.empty();
         if (!FishingLootResolver.rollChance("sea_creature", statistics.getOverall(ItemStatistic.SEA_CREATURE_CHANCE))) {
+            return Optional.empty();
+        }
+        if (!SeaCreatureSpawner.hasRoomFor(context.player())) {
+            context.player().sendMessage("<c>There is not enough space for another Sea Creature! Kill some to make space for new ones!");
             return Optional.empty();
         }
 

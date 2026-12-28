@@ -1,9 +1,9 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.ability;
 
-import net.minestom.server.instance.Instance;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.LavaSeaCreatureProfiles;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureAbility;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -11,12 +11,10 @@ public final class MagmaSlugAbility implements SeaCreatureAbility {
     private static final int BABIES = 3;
 
     @Override
-    public void onDeath(SeaCreatureMob mob) {
-        Instance instance = mob.getInstance();
-        if (instance == null) return;
+    public void onKilled(SeaCreatureMob mob) {
         AtomicInteger alive = new AtomicInteger(BABIES);
         for (int i = 0; i < BABIES; i++) {
-            SeaCreatureMob.create(LavaSeaCreatureProfiles.babyMagmaSlug(alive)).setInstance(instance, mob.getPosition());
+            SeaCreatureSpawner.summon(mob, LavaSeaCreatureProfiles.babyMagmaSlug(alive), mob.getPosition());
         }
     }
 
@@ -29,7 +27,7 @@ public final class MagmaSlugAbility implements SeaCreatureAbility {
         }
 
         @Override
-        public void onDeath(SeaCreatureMob mob) {
+        public void onKilled(SeaCreatureMob mob) {
             last = alive.decrementAndGet() == 0;
         }
 

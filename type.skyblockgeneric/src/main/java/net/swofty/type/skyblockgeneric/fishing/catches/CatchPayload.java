@@ -78,9 +78,7 @@ public sealed interface CatchPayload {
             if (spawnCount > 1) {
                 ctx.player().sendMessage("<a><l>DOUBLE HOOK!");
             }
-            for (int i = 0; i < spawnCount; i++) {
-                SeaCreatureSpawner.spawn(ctx.player(), seaCreatureId, ctx.hookPosition());
-            }
+            SeaCreatureSpawner.spawnCatch(ctx.player(), seaCreatureId, ctx.hookPosition(), spawnCount);
         }
     }
 

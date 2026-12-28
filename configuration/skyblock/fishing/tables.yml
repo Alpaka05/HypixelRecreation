@@ -5,66 +5,406 @@ tables:
       - WATER
     items:
       - itemId: RAW_FISH
-        chance: 36
+        chance: 40
         amount: 1
-        skillXp: 5
+        skillXp: 25
       - itemId: RAW_SALMON
-        chance: 22
+        chance: 27.2727
         amount: 1
-        skillXp: 6
-      - itemId: PUFFERFISH
-        chance: 10
-        amount: 1
-        skillXp: 7
-      - itemId: INK_SAC
-        chance: 8
-        amount: 1
-        skillXp: 5
-      - itemId: LILY_PAD
-        chance: 8
-        amount: 1
-        skillXp: 5
-      - itemId: CLAY_BALL
-        chance: 6
-        amount: 1
-        skillXp: 5
-      - itemId: PRISMARINE_CRYSTALS
-        chance: 4
-        amount: 1
-        skillXp: 6
-      - itemId: PRISMARINE_SHARD
-        chance: 3
-        amount: 1
-        skillXp: 6
+        skillXp: 25
       - itemId: TROPICAL_FISH
-        chance: 2
+        chance: 18.1818
         amount: 1
-        skillXp: 8
-      - itemId: SPONGE
-        chance: 1
+        skillXp: 25
+      - itemId: PUFFERFISH
+        chance: 14.5455
         amount: 1
-        skillXp: 10
+        skillXp: 50
     treasures:
-      - itemId: PRISMARINE_CRYSTALS
-        chance: 50
-        amount: 2
-        skillXp: 10
-      - itemId: PRISMARINE_SHARD
-        chance: 35
-        amount: 2
-        skillXp: 10
+      - itemId: RAW_FISH
+        chance: 21.7556
+        amount: 16
+        skillXp: 25
+      - itemId: RAW_SALMON
+        chance: 14.8333
+        amount: 16
+        skillXp: 25
+      - itemId: TROPICAL_FISH
+        chance: 9.8889
+        amount: 12
+        skillXp: 25
+      - itemId: CLAY_BALL
+        chance: 9.8889
+        amount: 32
+        skillXp: 30
       - itemId: SPONGE
-        chance: 15
+        chance: 9.8889
+        amount: 16
+        skillXp: 25
+      - itemId: PUFFERFISH
+        chance: 7.9111
+        amount: 12
+        skillXp: 50
+      - itemId: PRISMARINE_SHARD
+        chance: 4.9444
+        amount: 8
+        skillXp: 25
+      - itemId: PRISMARINE_CRYSTALS
+        chance: 4.9444
+        amount: 8
+        skillXp: 25
+      - itemId: GRAND_EXP_BOTTLE
+        chance: 4.9444
+        amount: 4
+        skillXp: 25
+      - itemId: ENCHANTED_RAW_FISH
+        chance: 2.5287
+        amount: 4
+        skillXp: 25
+      - itemId: ENCHANTED_RAW_SALMON
+        chance: 1.7241
+        amount: 4
+        skillXp: 25
+      - itemId: ENCHANTED_TROPICAL_FISH
+        chance: 1.1494
+        amount: 3
+        skillXp: 25
+      - itemId: ENCHANTED_PUFFERFISH
+        chance: 1.1494
+        amount: 3
+        skillXp: 25
+      - itemId: ENCHANTED_CLAY_BALL
+        chance: 1.1494
+        amount: 8
+        skillXp: 25
+      - itemId: ENCHANTED_SPONGE
+        chance: 1.1494
         amount: 1
-        skillXp: 12
+        skillXp: 25
+      - itemId: TITANIC_EXP_BOTTLE
+        chance: 1.1494
+        amount: 1
+        skillXp: 25
+      - itemId: ENCHANTED_RAW_FISH
+        chance: 0.2604
+        amount: 32
+        skillXp: 25
+      - itemId: ENCHANTED_RAW_SALMON
+        chance: 0.1775
+        amount: 32
+        skillXp: 25
+      - itemId: ENCHANTED_TROPICAL_FISH
+        chance: 0.1183
+        amount: 24
+        skillXp: 25
+      - itemId: ENCHANTED_PUFFERFISH
+        chance: 0.1183
+        amount: 24
+        skillXp: 25
+      - itemId: ENCHANTED_CLAY_BALL
+        chance: 0.1183
+        amount: 64
+        skillXp: 25
+      - itemId: ENCHANTED_SPONGE
+        chance: 0.1183
+        amount: 8
+        skillXp: 25
+      - itemId: ENCHANTED_WET_SPONGE
+        chance: 0.0296
+        amount: 1
+        skillXp: 25
+      - itemId: TITANIC_EXP_BOTTLE
+        chance: 0.0592
+        amount: 1
+        skillXp: 25
     junk: [ ]
     seaCreatures:
       - seaCreatureId: SQUID
-        chance: 6
+        chance: 1200
+      - seaCreatureId: SEA_WITCH
+        chance: 700
+      - seaCreatureId: RIDER_OF_THE_DEEP
+        chance: 400
+      - seaCreatureId: CATFISH
+        chance: 250
+      - seaCreatureId: MITHRIL_GRUBBER
+        chance: 385
+      - seaCreatureId: MEDIUM_MITHRIL_GRUBBER
+        chance: 210
+      - seaCreatureId: LARGE_MITHRIL_GRUBBER
+        chance: 70
+      - seaCreatureId: BLOATED_MITHRIL_GRUBBER
+        chance: 35
+      - seaCreatureId: OASIS_SHEEP
+        chance: 700
+      - seaCreatureId: OASIS_RABBIT
+        chance: 300
+  - id: HUB_WATER
+    regions: [ ]
+    servers:
+      - SKYBLOCK_HUB
+    mediums:
+      - WATER
+    items:
+      - itemId: RAW_FISH
+        chance: 100
+        amount: 1
+        skillXp: 25
+    treasures:
+      - itemId: ENCHANTED_RAW_FISH
+        chance: 89
+        amount: 2
+        skillXp: 25
+      - itemId: ENCHANTED_RAW_FISH
+        chance: 10
+        amount: 12
+        skillXp: 25
+      - itemId: ENCHANTED_RAW_FISH
+        chance: 1
+        amount: 120
+        skillXp: 25
+    junk: [ ]
+    seaCreatures:
       - seaCreatureId: SEA_WALKER
-        chance: 4
-      - seaCreatureId: NIGHT_SQUID
-        chance: 2
+        chance: 5000
+      - seaCreatureId: SEA_ARCHER
+        chance: 2875
+      - seaCreatureId: SEA_LEECH
+        chance: 1500
+      - seaCreatureId: OUTPOST_PROTECTOR
+        chance: 500
+      - seaCreatureId: HUB_GUARDIAN
+        chance: 100
+      - seaCreatureId: WATER_HYDRA
+        chance: 25
+  - id: GALATEA_WATER
+    regions: [ ]
+    servers:
+      - SKYBLOCK_GALATEA
+    mediums:
+      - WATER
+    items:
+      - itemId: FIG_LOG
+        chance: 58.8235
+        amount: 40
+        skillXp: 25
+      - itemId: MANGROVE_LOG
+        chance: 41.1765
+        amount: 40
+        skillXp: 25
+    treasures:
+      - itemId: FIG_LOG
+        chance: 28.2047
+        amount: 100
+        skillXp: 25
+      - itemId: MANGROVE_LOG
+        chance: 19.7433
+        amount: 100
+        skillXp: 25
+      - itemId: SHARD_VERDANT
+        chance: 14.1024
+        amount: 1
+        skillXp: 25
+      - itemId: SHARD_COD
+        chance: 11.2819
+        amount: 1
+        skillXp: 25
+      - itemId: SHARD_AZURE
+        chance: 11.2819
+        amount: 1
+        skillXp: 25
+      - itemId: SHARD_PIRANHA
+        chance: 4.2307
+        amount: 1
+        skillXp: 25
+      - itemId: SHARD_PIRANHA
+        chance: 0.141
+        amount: 1
+        skillXp: 25
+      - itemId: SHARD_EEL
+        chance: 0.0141
+        amount: 1
+        skillXp: 25
+      - itemId: ENCHANTED_FIG_LOG
+        chance: 5.2632
+        amount: 2
+        skillXp: 25
+      - itemId: ENCHANTED_MANGROVE_LOG
+        chance: 3.6842
+        amount: 2
+        skillXp: 25
+      - itemId: SHARD_SALMON
+        chance: 1.0526
+        amount: 1
+        skillXp: 25
+      - itemId: ENCHANTED_FIG_LOG
+        chance: 0.5263
+        amount: 10
+        skillXp: 25
+      - itemId: ENCHANTED_MANGROVE_LOG
+        chance: 0.3684
+        amount: 10
+        skillXp: 25
+      - itemId: SHARD_EEL
+        chance: 0.1053
+        amount: 1
+        skillXp: 25
+    junk: [ ]
+    seaCreatures:
+      - seaCreatureId: BOGGED
+        chance: 5000
+      - seaCreatureId: WETWING
+        chance: 2875
+      - seaCreatureId: TADGANG
+        chance: 1500
+      - seaCreatureId: ENT
+        chance: 500
+      - seaCreatureId: THE_LOCH_EMPEROR
+        chance: 100
+      - seaCreatureId: NESSIE
+        chance: 25
+  - id: JERRYS_WORKSHOP_WATER
+    regions: [ ]
+    servers:
+      - SKYBLOCK_JERRYS_WORKSHOP
+    mediums:
+      - WATER
+    items:
+      - itemId: ICE
+        chance: 38.0952
+        amount: 32
+        skillXp: 25
+      - itemId: PACKED_ICE
+        chance: 19.0476
+        amount: 8
+        skillXp: 25
+      - itemId: SNOW_BLOCK
+        chance: 19.0476
+        amount: 16
+        skillXp: 25
+      - itemId: ICE_ESSENCE
+        chance: 9.5238
+        amount: 1
+        skillXp: 25
+      - itemId: ICE_HUNK
+        chance: 4.7619
+        amount: 1
+        skillXp: 25
+      - itemId: WHITE_GIFT
+        chance: 4.7619
+        amount: 1
+        skillXp: 25
+      - itemId: RAW_SALMON
+        chance: 4.7619
+        amount: 1
+        skillXp: 25
+    treasures:
+      - itemId: PACKED_ICE
+        chance: 32.3636
+        amount: 24
+        skillXp: 25
+      - itemId: ENCHANTED_ICE
+        chance: 16.1818
+        amount: 4
+        skillXp: 25
+      - itemId: ENCHANTED_SNOW_BLOCK
+        chance: 16.1818
+        amount: 1
+        skillXp: 25
+      - itemId: ICE_ESSENCE
+        chance: 8.0909
+        amount: 5
+        skillXp: 25
+      - itemId: WHITE_GIFT
+        chance: 4.0455
+        amount: 2
+        skillXp: 25
+      - itemId: ICE_HUNK
+        chance: 4.0455
+        amount: 8
+        skillXp: 25
+      - itemId: BLUE_ICE_HUNK
+        chance: 4.0455
+        amount: 1
+        skillXp: 25
+      - itemId: GREEN_GIFT
+        chance: 4.0455
+        amount: 1
+        skillXp: 25
+      - itemId: ENCHANTED_ICE
+        chance: 2.963
+        amount: 8
+        skillXp: 25
+      - itemId: ENCHANTED_SNOW_BLOCK
+        chance: 2.963
+        amount: 8
+        skillXp: 25
+      - itemId: ICE_ESSENCE
+        chance: 0.7407
+        amount: 25
+        skillXp: 25
+      - itemId: BLUE_ICE_HUNK
+        chance: 0.7407
+        amount: 4
+        skillXp: 25
+      - itemId: WHITE_GIFT
+        chance: 0.7407
+        amount: 8
+        skillXp: 25
+      - itemId: GREEN_GIFT
+        chance: 0.7407
+        amount: 4
+        skillXp: 25
+      - itemId: RED_GIFT
+        chance: 0.7407
+        amount: 1
+        skillXp: 25
+      - itemId: ENCHANTED_PACKED_ICE
+        chance: 0.3704
+        amount: 1
+        skillXp: 25
+      - itemId: ENCHANTED_PACKED_ICE
+        chance: 0.3077
+        amount: 4
+        skillXp: 25
+      - itemId: ENCHANTED_SNOW_BLOCK
+        chance: 0.3077
+        amount: 64
+        skillXp: 25
+      - itemId: BLUE_ICE_HUNK
+        chance: 0.0769
+        amount: 16
+        skillXp: 25
+      - itemId: ICE_ESSENCE
+        chance: 0.0769
+        amount: 13
+        skillXp: 25
+      - itemId: WHITE_GIFT
+        chance: 0.0769
+        amount: 32
+        skillXp: 25
+      - itemId: GREEN_GIFT
+        chance: 0.0769
+        amount: 16
+        skillXp: 25
+      - itemId: RED_GIFT
+        chance: 0.0769
+        amount: 4
+        skillXp: 25
+    junk: [ ]
+    seaCreatures:
+      - seaCreatureId: FROZEN_STEVE
+        chance: 5000
+      - seaCreatureId: FROSTY
+        chance: 2875
+      - seaCreatureId: GRINCH
+        chance: 1500
+      - seaCreatureId: NUTCRACKER
+        chance: 500
+      - seaCreatureId: YETI
+        chance: 100
+      - seaCreatureId: REINDRAKE
+        chance: 25
   - id: DEFAULT_LAVA
     regions: [ ]
     mediums:

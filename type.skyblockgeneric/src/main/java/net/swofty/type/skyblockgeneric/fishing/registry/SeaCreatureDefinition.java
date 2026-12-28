@@ -11,13 +11,23 @@ public record SeaCreatureDefinition(
     int requiredFishingLevel,
     double skillXp,
     @Nullable TrophyFisherRank requiredTrophyRank,
-    List<FishingTag> tags
+    List<FishingTag> tags,
+    double weight,
+    double fixedChance,
+    @Nullable String requiredBaitId
 ) {
     public boolean hasTag(FishingTag tag) {
         return tags.contains(tag);
     }
 
+    public boolean hasTag(String tagId) {
+        return tags.stream().anyMatch(tag -> tag.id().equals(tagId));
+    }
+
     public boolean isAvailable(FishingContext context) {
+        if (requiredBaitId != null && (context.bait() == null || !requiredBaitId.equals(context.bait().getItemId()))) {
+            return false;
+        }
         for (FishingTag tag : tags) {
             if (!tag.isAvailable(context)) {
                 return false;

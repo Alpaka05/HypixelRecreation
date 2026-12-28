@@ -3,12 +3,14 @@ package net.swofty.type.skyblockgeneric.fishing.resolver;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.kyori.adventure.key.Key;
+import net.swofty.commons.ServerType;
 import net.swofty.commons.loot.LootEntry;
 import net.swofty.commons.loot.LootPool;
 import net.swofty.commons.loot.LootRoll;
 import net.swofty.commons.loot.LootTable;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.fishing.FishingContext;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
@@ -18,8 +20,8 @@ import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingTableDefinition;
 import net.swofty.type.skyblockgeneric.fishing.registry.SeaCreatureDefinition;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
-import net.swofty.type.skyblockgeneric.fishing.tag.FishingTag;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -77,28 +79,7 @@ public final class FishingLootResolver {
         if (tableOpt.isEmpty()) return Optional.empty();
         FishingTableDefinition table = tableOpt.get();
 
-        double seaCreatureChance = getTotalStatistic(context, ItemStatistic.SEA_CREATURE_CHANCE);
-        if (context.hook() != null && context.hook().isTreasureOnly()) {
-            return Optional.empty();
-        }
-
-        List<LootEntry<FishingContext, SeaCreatureDefinition>> entries = new ArrayList<>();
-        for (FishingTableDefinition.SeaCreatureRoll roll : table.seaCreatures()) {
-            SeaCreatureDefinition definition = FishingRegistry.getSeaCreature(roll.seaCreatureId());
-            if (definition != null && context.player().getSkills().getCurrentLevel(net.swofty.type.skyblockgeneric.skill.SkillCategories.FISHING) < definition.requiredFishingLevel()) {
-                continue;
-            }
-            if (definition != null && !definition.isAvailable(context)) {
-                continue;
-            }
-            double tagBonus = definition == null ? 0.0D : getTagBonus(context, definition.tags());
-            if (definition == null) continue;
-            entries.add(new LootEntry<>(key("sea_creature/" + roll.seaCreatureId()), definition,
-                    Math.min(100, roll.chance() + seaCreatureChance + tagBonus) / 100D));
-        }
-        Optional<SeaCreatureDefinition> selected = new LootTable<FishingContext, SeaCreatureDefinition>(
-                key("sea_creatures"), List.of(new LootPool<>(key("creatures"), LootPool.Mode.FIRST_SUCCESS, entries)))
-                .roll(context).stream().map(LootRoll::value).findFirst();
+        Optional<SeaCreatureDefinition> selected = SeaCreatureSelector.select(context, table);
         if (selected.isEmpty()) return Optional.empty();
         SeaCreatureDefinition definition = selected.get();
         CatchPayload.SeaCreature payload = new CatchPayload.SeaCreature(definition.id(), definition.skillXp());
@@ -141,19 +122,30 @@ public final class FishingLootResolver {
     }
 
     static Optional<FishingTableDefinition> findTable(FishingContext context) {
+        return findTable(FishingRegistry.getTables(), context.medium(), context.regionId(),
+                HypixelConst.getTypeLoader().getType());
+    }
+
+    /** The table of the region wins over the one of the island, which wins over the general one. */
+    static Optional<FishingTableDefinition> findTable(List<FishingTableDefinition> tables, FishingMedium medium,
+                                                      @Nullable String regionId, ServerType server) {
+        FishingTableDefinition island = null;
         FishingTableDefinition fallback = null;
-        for (FishingTableDefinition definition : FishingRegistry.getTables()) {
-            if (!definition.mediums().isEmpty() && !definition.mediums().contains(context.medium())) {
+        for (FishingTableDefinition definition : tables) {
+            if (!definition.mediums().isEmpty() && !definition.mediums().contains(medium)) {
                 continue;
             }
-            if (context.regionId() != null && definition.regions().contains(context.regionId())) {
+            if (regionId != null && definition.regions().contains(regionId)) {
                 return Optional.of(definition);
             }
-            if (definition.regions().isEmpty() && fallback == null) {
+            if (island == null && definition.servers().contains(server)) {
+                island = definition;
+            }
+            if (fallback == null && definition.regions().isEmpty() && definition.servers().isEmpty()) {
                 fallback = definition;
             }
         }
-        return Optional.ofNullable(fallback);
+        return Optional.ofNullable(island == null ? fallback : island);
     }
 
     private static boolean rollDoubleHook(FishingContext context) {
@@ -182,31 +174,6 @@ public final class FishingLootResolver {
             if (baitItem != null) {
                 total += baitItem.getAttributeHandler().getStatistics().getOverall(statistic);
             }
-        }
-        return total;
-    }
-
-    private static double getTagBonus(FishingContext context, List<FishingTag> tags) {
-        double total = 0.0D;
-        if (context.hook() != null) {
-            total += getTagBonus(context.hook().getTagBonuses(), tags);
-        }
-        if (context.line() != null) {
-            total += getTagBonus(context.line().getTagBonuses(), tags);
-        }
-        if (context.sinker() != null) {
-            total += getTagBonus(context.sinker().getTagBonuses(), tags);
-        }
-        if (context.bait() != null) {
-            total += getTagBonus(context.bait().getTagBonuses(), tags);
-        }
-        return total;
-    }
-
-    private static double getTagBonus(java.util.Map<String, Double> bonuses, List<FishingTag> tags) {
-        double total = 0.0D;
-        for (FishingTag tag : tags) {
-            total += bonuses.getOrDefault(tag.id(), 0.0D);
         }
         return total;
     }
