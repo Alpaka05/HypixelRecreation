@@ -18,30 +18,19 @@ public class GUIShopLibrarian extends ShopView {
         attachItem(ShopItem.Stackable(new SkyBlockItem(Material.EXPERIENCE_BOTTLE), 1, new CoinShopPrice(30)));
         attachItem(ShopItem.Stackable(new SkyBlockItem(ItemType.BOOK), 1, new CoinShopPrice(20)));
 
-        SkyBlockItem sharpness = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
-        sharpness.getAttributeHandler().addEnchantment(
-                new SkyBlockEnchantment(EnchantmentType.SHARPNESS, 1)
-        );
+        attachItem(book(EnchantmentType.SHARPNESS, 30));
+        attachItem(book(EnchantmentType.SCAVENGER, 40));
+        attachItem(book(EnchantmentType.PROTECTION, 20));
+        attachItem(book(EnchantmentType.FIRE_PROTECTION, 30));
+        attachItem(book(EnchantmentType.PROJECTILE_PROTECTION, 25));
+        attachItem(book(EnchantmentType.BANE_OF_ARTHROPODS, 20));
+        attachItem(book(EnchantmentType.SMITE, 20));
+        attachItem(book(EnchantmentType.EFFICIENCY, 30));
+    }
 
-        SkyBlockItem scavenger = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
-        scavenger.getAttributeHandler().addEnchantment(
-                new SkyBlockEnchantment(EnchantmentType.SCAVENGER, 1)
-        );
-
-        SkyBlockItem protection = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
-        protection.getAttributeHandler().addEnchantment(
-                new SkyBlockEnchantment(EnchantmentType.PROTECTION, 1)
-        );
-
-        SkyBlockItem efficiency = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
-        efficiency.getAttributeHandler().addEnchantment(
-                new SkyBlockEnchantment(EnchantmentType.EFFICIENCY, 1)
-        );
-
-        attachItem(ShopItem.Single(sharpness, 1, new CoinShopPrice(30)));
-        attachItem(ShopItem.Single(scavenger, 1, new CoinShopPrice(40)));
-        attachItem(ShopItem.Single(protection, 1, new CoinShopPrice(20)));
-        attachItem(ShopItem.Single(efficiency, 1, new CoinShopPrice(20)));
-
+    private static ShopItem book(EnchantmentType enchantment, int price) {
+        SkyBlockItem book = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
+        book.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(enchantment, 1));
+        return ShopItem.Single(book, 1, new CoinShopPrice(price));
     }
 }

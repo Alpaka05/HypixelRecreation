@@ -13,6 +13,6 @@ public class GUIShopAlda extends ShopView {
 
     @Override
     public void initializeShopItems() {
-        attachItem(ShopItem.Single(new SkyBlockItem(ItemType.ABIPHONE_BASIC), 1, new CoinShopPrice(100000)));
+        attachItem(ShopItem.Single(new SkyBlockItem(ItemType.ABIPHONE_BASIC), 1, new CoinShopPrice(5_000)));
     }
 }
