@@ -4,17 +4,17 @@ import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.bazaar.BazaarAwarder;
 import net.swofty.type.skyblockgeneric.bazaar.BazaarConnector;
-import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.bazaar.BazaarProduct;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions.CompletedBazaarTransaction;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.text.DecimalFormat;
@@ -87,19 +87,10 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
     private void setupItems() {
         if (completions == null || completions.isEmpty()) return;
 
-        var firstCompletion = completions.getFirst();
-        String itemName = firstCompletion.getItemName();
-        ItemType itemType;
-
-        try {
-            itemType = ItemType.valueOf(itemName);
-        } catch (IllegalArgumentException e) {
-            itemType = ItemType.STONE;
-        }
-
+        BazaarProduct product = BazaarProduct.byId(completions.getFirst().getItemName());
+        String name = product == null ? completions.getFirst().getItemName() : product.displayName();
         boolean isSell = isSellOrder();
 
-        ItemType finalItemType = itemType;
         set(new GUIItem(13) {
             @Override
             public ItemStack.Builder getItem(HypixelPlayer p) {
@@ -107,7 +98,7 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
 
                 lore.add(Text.key("gui_bazaar.order_completed.order_completed_label"));
                 lore.add(Text.literal(" "));
-                lore.add(Text.key("gui_bazaar.order_completed.completed_count", (int) summary.totalQuantity, finalItemType.getDisplayName()));
+                lore.add(Text.key("gui_bazaar.order_completed.completed_count", (int) summary.totalQuantity, name));
                 lore.add(Text.key("gui_bazaar.order_completed.transactions_count", summary.transactionCount));
                 lore.add(Text.literal(" "));
 
@@ -123,17 +114,13 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
                     }
                 }
 
-                return ItemStacks.item(
-                        finalItemType.material,
-                        Math.max(1, (int) summary.totalQuantity),
-                        Text.key("gui_bazaar.order_completed.order_name", finalItemType.getDisplayName()),
-                        lore
-                );
+                ItemStack.Builder icon = product == null ? ItemStack.builder(Material.BARRIER) : product.display();
+                return ItemStacks.lore(ItemStacks.customName(icon, Text.key("gui_bazaar.order_completed.order_name", name)), lore);
             }
         });
 
         setupTransactionHistory();
-        setupClaimButton();
+        setupClaimButton(name);
         setupToggleButton();
     }
 
@@ -179,12 +166,12 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
         });
     }
 
-    private void setupClaimButton() {
+    private void setupClaimButton(String name) {
         set(new GUIClickableItem(16) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                claimRewards(player);
+                claimRewards(player, name);
             }
 
             @Override
@@ -192,15 +179,10 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
                 List<Text> lore = new ArrayList<>(Text.keyLines("gui_bazaar.order_completed.claim_rewards_header"));
                 lore.add(Text.literal(" "));
 
-                boolean isSell = isSellOrder();
-                if (isSell) {
-                    lore.add(Text.of("<6>▶ +{} coins", FORMATTER.format(Math.abs(summary.totalValue))));
-                } else {
-                    lore.add(Text.of("<a>▶ +{}x {}", (int) summary.totalQuantity, getItemType().getDisplayName()));
-                    if (summary.totalSecondaryAmount > 0) {
-                        lore.add(Text.of("<6>▶ +{} coins refund", FORMATTER.format(summary.totalSecondaryAmount)));
-                    }
-                }
+                int items = completions.stream().mapToInt(CompletedBazaarTransaction::getClaimableItems).sum();
+                double coins = completions.stream().mapToDouble(CompletedBazaarTransaction::getClaimableCoins).sum();
+                if (items > 0) lore.add(Text.of("<a>▶ +{}x {}", items, name));
+                if (coins > 0) lore.add(Text.of("<6>▶ +{} coins", FORMATTER.format(coins)));
 
                 lore.add(Text.literal(" "));
                 lore.add(Text.key("gui_bazaar.order_completed.claim_click"));
@@ -228,51 +210,22 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
         });
     }
 
-    private void claimRewards(SkyBlockPlayer player) {
-        if (completions == null || completions.isEmpty()) {
+    private void claimRewards(SkyBlockPlayer player, String name) {
+        BazaarAwarder.Claim claim = BazaarAwarder.claim(player, completions);
+        if (claim.items() > 0) {
+            player.sendMessage(Text.key("gui_bazaar.order_completed.received_items", claim.items(), name));
+        }
+        if (claim.coins() > 0) {
+            player.sendMessage(Text.key("gui_bazaar.order_completed.received_coins", FORMATTER.format(claim.coins())));
+        }
+        if (claim.itemsLeft() > 0) {
+            player.sendMessage(Text.key("gui_bazaar.order_completed.items_left", claim.itemsLeft(), name));
+        } else if (claim.items() == 0 && claim.coins() == 0) {
             player.sendMessage(Text.key("gui_bazaar.order_completed.no_rewards"));
-            return;
-        }
-
-        boolean isSell = isSellOrder();
-        ItemType itemType = getItemType();
-
-        try {
-            if (isSell) {
-                player.addCoins(Math.abs(summary.totalValue));
-                player.sendMessage(Text.key("gui_bazaar.order_completed.received_coins", FORMATTER.format(Math.abs(summary.totalValue))));
-            } else {
-                SkyBlockItem item = new SkyBlockItem(itemType);
-                item.setAmount((int) summary.totalQuantity);
-                player.addAndUpdateItem(item);
-                player.sendMessage(Text.key("gui_bazaar.order_completed.received_items", (int) summary.totalQuantity, itemType.getDisplayName()));
-
-                if (summary.totalSecondaryAmount > 0) {
-                    player.addCoins(summary.totalSecondaryAmount);
-                    player.sendMessage(Text.key("gui_bazaar.order_completed.received_refund", FORMATTER.format(summary.totalSecondaryAmount)));
-                }
-            }
-
-            var completedTransactions = player.getSkyblockDataHandler().get(
-                    SkyBlockDataHandler.Data.COMPLETED_BAZAAR_TRANSACTIONS,
-                    DatapointCompletedBazaarTransactions.class
-            ).getValue();
-
-            List<String> transactionIds = completions.stream()
-                    .map(DatapointCompletedBazaarTransactions.CompletedBazaarTransaction::getId)
-                    .toList();
-
-            completedTransactions.claimTransactions(transactionIds);
-
-            player.sendMessage(Text.key("gui_bazaar.order_completed.all_claimed"));
+        } else {
             player.playSuccessSound();
-
-            new GUIBazaarOrders().open(player);
-
-        } catch (Exception e) {
-            player.sendMessage(Text.key("gui_bazaar.order_completed.claim_failed", e.getMessage()));
-            org.tinylog.Logger.error(e, "Failed to claim bazaar rewards");
         }
+        new GUIBazaarOrders().open(player);
     }
 
     private boolean isSellOrder() {
@@ -280,15 +233,6 @@ public class GUIBazaarOrderCompletedOptions extends HypixelInventoryGUI {
         var firstCompletion = completions.getFirst();
         return firstCompletion.getType() == DatapointCompletedBazaarTransactions.TransactionType.SELL_COMPLETED ||
                 firstCompletion.getType() == DatapointCompletedBazaarTransactions.TransactionType.SELL_ORDER_EXPIRED;
-    }
-
-    private ItemType getItemType() {
-        if (completions == null || completions.isEmpty()) return ItemType.STONE;
-        try {
-            return ItemType.valueOf(completions.getFirst().getItemName());
-        } catch (IllegalArgumentException e) {
-            return ItemType.STONE;
-        }
     }
 
     @Override

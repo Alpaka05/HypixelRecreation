@@ -182,6 +182,21 @@ items:
         effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 0
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: GLACITE
+                amount: 32
+            result:
+              type: ENCHANTED_GLACITE
+              amount: 1
   - id: TUNGSTEN
     rarity: COMMON
     material: PLAYER_HEAD
@@ -200,6 +215,21 @@ items:
         value: 1600.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/glacite/tungsten/tungsten
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: TUNGSTEN
+                amount: 32
+            result:
+              type: ENCHANTED_TUNGSTEN
+              amount: 1
   - id: UMBER
     rarity: COMMON
     material: PLAYER_HEAD
@@ -218,6 +248,21 @@ items:
         value: 1600.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/glacite/umber/umber
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: UMBER
+                amount: 32
+            result:
+              type: ENCHANTED_UMBER
+              amount: 1
   - id: SULPHUR
     rarity: UNCOMMON
     material: GLOWSTONE_DUST
@@ -269,6 +314,25 @@ items:
     rarity: UNCOMMON
     material: IRON_SHOVEL
     name: "Promising Shovel"
+    components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - " B "
+              - " B "
+            ingredients:
+              A:
+                type: IRON_BLOCK
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: PROMISING_SHOVEL
+              amount: 1
   - id: GOLD_ESSENCE
     material: GOLD_NUGGET
     name: "Gold Essence"

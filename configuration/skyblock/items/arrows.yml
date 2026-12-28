@@ -9,3 +9,38 @@ items:
       - id: ARROW
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/flint_arrow
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "A  "
+              - "B  "
+              - "C  "
+            ingredients:
+              A:
+                type: FLINT
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+              C:
+                type: FEATHER
+                amount: 1
+            result:
+              type: FLINT_ARROW
+              amount: 1
+  - id: MAGMA_ARROW
+    material: ARROW
+    name: "Magma Arrow"
+    rarity: EPIC
+    default_statistics:
+      damage: 40
+      critical_chance: 10
+    components:
+      - id: ARROW
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 25

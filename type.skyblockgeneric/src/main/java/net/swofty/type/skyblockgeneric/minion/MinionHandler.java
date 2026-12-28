@@ -77,6 +77,7 @@ public record MinionHandler(Scheduler scheduler) {
                         player, null, islandMinion.getMinion().getItemType(), 0)).percentage()
                         + AccessoryEffects.minionSpeedPercentage(player, islandMinion.getMinion().getItemType()))
                 .max().orElse(0);
+        islandMinion.collectCeramics();
         long timeBetweenActions = islandMinion.getMillisBetweenActions(islandMinion.getSpeedPercentage() + petSpeedPercentage);
 
         if (!instance.isChunkLoaded(minionEntity.getPosition().chunkX(), minionEntity.getPosition().chunkZ())) return;

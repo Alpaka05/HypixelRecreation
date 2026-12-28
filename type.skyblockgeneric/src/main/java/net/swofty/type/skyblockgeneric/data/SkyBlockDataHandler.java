@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.data;
 
+import net.swofty.type.generic.data.datapoints.DatapointMapStringLong;
 import lombok.Getter;
 import lombok.SneakyThrows;
 import net.minestom.server.MinecraftServer;
@@ -631,6 +632,27 @@ public class SkyBlockDataHandler extends DataHandler {
         GEMS("gems", false, false, false,
                 DatapointInteger.class, new DatapointInteger("gems", 0)),
 
+        REAPER_PEPPERS_EATEN("reaper_peppers_eaten", false, false, false,
+                DatapointInteger.class, new DatapointInteger("reaper_peppers_eaten", 0)),
+
+        BITS_AVAILABLE("bits_available", false, false, false,
+                DatapointInteger.class, new DatapointInteger("bits_available", 0)),
+
+        LAST_BITS_PAYOUT("last_bits_payout", false, false, false,
+                DatapointLong.class, new DatapointLong("last_bits_payout", 0L)),
+
+        FAME("fame", true, false, false,
+                DatapointLong.class, new DatapointLong("fame", 0L)),
+
+        FREE_COOKIE_CLAIMED("free_cookie_claimed", true, false, false,
+                DatapointBoolean.class, new DatapointBoolean("free_cookie_claimed", false)),
+
+        ACCOUNT_UPGRADES("account_upgrades", true, false, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("account_upgrades")),
+
+        PROFILE_UPGRADES("profile_upgrades", false, true, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("profile_upgrades")),
+
         MUSEUM_DATA("museum_data", false, false, false,
                 DatapointMuseum.class, new DatapointMuseum("museum_data"),
                 (player, datapoint) -> {
@@ -669,12 +691,6 @@ public class SkyBlockDataHandler extends DataHandler {
 
         BOOSTER_COOKIE_EXPIRATION_DATE("booster_cookie_expiration_date", false, false, false,
                 DatapointLong.class, new DatapointLong("booster_cookie_expiration_date", 1L)),
-
-        BITS_AVAILABLE("bits_available", false, false, false,
-                DatapointInteger.class, new DatapointInteger("bits_available", 0)),
-
-        LAST_BITS_PAYOUT("last_bits_payout", false, false, false,
-                DatapointLong.class, new DatapointLong("last_bits_payout", 0L)),
 
         ACTIVE_EFFECTS("active_effects", false, false, false,
                 DatapointActiveEffects.class, new DatapointActiveEffects("active_effects")),

@@ -1,8 +1,10 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.auction;
 
+import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
+import net.swofty.type.generic.gui.inventory.item.GUIQueryItem;
+import net.swofty.commons.skyblock.item.Rarity;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.SneakyThrows;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.Inventory;
@@ -23,7 +25,6 @@ import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.RefreshingGUI;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
-import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.generic.utility.PaginationList;
 import org.tinylog.Logger;
@@ -50,12 +51,17 @@ public class GUIAuctionBrowser extends HypixelInventoryGUI implements Refreshing
     private AuctionCategories category = AuctionCategories.WEAPONS;
 
     private int page = 1;
-    @Getter
-    private List<AuctionItem> itemCache = new ArrayList<>();
+    private String search = "";
+    private Rarity tier;
+    private List<AuctionItem> itemCache = List.of();
 
     public GUIAuctionBrowser() {
         super(Text.key("gui_auction.browser.title"), InventoryType.CHEST_6_ROW);
+    }
 
+    @Override
+    public void onOpen(InventoryGUIOpenEvent e) {
+        setItems();
         Thread.startVirtualThread(this::updateItemsCache);
     }
 
@@ -70,15 +76,9 @@ public class GUIAuctionBrowser extends HypixelInventoryGUI implements Refreshing
         new ProxyService(ServiceType.AUCTION_HOUSE).handleRequest(message)
                 .thenAccept(responseRaw -> {
                     AuctionFetchItemsProtocol.AuctionFetchItemsResponse response = (AuctionFetchItemsProtocol.AuctionFetchItemsResponse) responseRaw;
-                    List<AuctionItem> auctionItems = response.items();
-
-                    // Items are already sorted, so just paginate them
-                    PaginationList<AuctionItem> paginationList = new PaginationList<>(auctionItems, 24);
-                    paginationList.addAll(auctionItems);
-
-                    // Set the items in the GUI
-                    List<AuctionItem> paginatedItems = paginationList.getPage(page);
-                    setItemCache(paginatedItems);
+                    itemCache = response.items();
+                    setItems();
+                    updateItemStacks(getInventory(), getPlayer());
                 })
                 .exceptionally(ex -> {
                     Logger.error(ex, "Auction browse failed for category {}", category);
@@ -86,7 +86,16 @@ public class GUIAuctionBrowser extends HypixelInventoryGUI implements Refreshing
                 });
     }
 
-    @SneakyThrows
+    private List<AuctionItem> getMatchingItems() {
+        String query = search.toLowerCase();
+        return itemCache.stream().filter(auction -> {
+            SkyBlockItem item = new SkyBlockItem(auction.getItem());
+            if (tier != null && item.getAttributeHandler().getRarity() != tier) return false;
+            return query.isEmpty() || item.getDisplayName().toLowerCase().contains(query)
+                    || item.getLoreText().stream().anyMatch(line -> line.plain().toLowerCase().contains(query));
+        }).toList();
+    }
+
     private void setItems() {
         fill(ItemStacks.named(category.getMaterial(), ""));
         set(GUIClickableItem.getGoBackItem(49, new GUIAuctionHouse()));
@@ -186,6 +195,7 @@ public class GUIAuctionBrowser extends HypixelInventoryGUI implements Refreshing
                     }
 
                     setCategory(category);
+                    page = 1;
                     Thread.startVirtualThread(() -> updateItemsCache());
                 }
 
@@ -211,50 +221,94 @@ public class GUIAuctionBrowser extends HypixelInventoryGUI implements Refreshing
             });
         }
 
-        int highestCoveredSlot = 0;
-
-        if (getItemCache() == null) {
-            fillInAir(highestCoveredSlot);
-            return;
-        }
-
-        for (AuctionItem auctionItem : getItemCache()) {
-            int slot = PAGINATED_SLOTS[getItemCache().indexOf(auctionItem)];
-            highestCoveredSlot++;
-
-            set(new GUIClickableItem(slot) {
+        PaginationList<AuctionItem> pages = new PaginationList<>(getMatchingItems(), PAGINATED_SLOTS.length);
+        int pageCount = Math.max(1, pages.getPageCount());
+        page = Math.clamp(page, 1, pageCount);
+        List<AuctionItem> visible = pages.isEmpty() ? List.of() : pages.getPage(page);
+        for (int i = 0; i < PAGINATED_SLOTS.length; i++) {
+            if (i >= visible.size()) {
+                set(PAGINATED_SLOTS[i], ItemStack.builder(Material.AIR));
+                continue;
+            }
+            AuctionItem auctionItem = visible.get(i);
+            set(new GUIClickableItem(PAGINATED_SLOTS[i]) {
                 @Override
                 public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                    SkyBlockPlayer player = (SkyBlockPlayer) p;
-                    new GUIAuctionViewItem(auctionItem.getUuid(), GUIAuctionBrowser.this).open(player);
+                    new GUIAuctionViewItem(auctionItem.getUuid(), GUIAuctionBrowser.this).open(p);
                 }
 
                 @Override
                 public ItemStack.Builder getItem(HypixelPlayer p) {
                     SkyBlockPlayer player = (SkyBlockPlayer) p;
-                    SkyBlockItem skyBlockItem = new SkyBlockItem(auctionItem.getItem());
-
-                    return ItemStacks.item(skyBlockItem.getMaterial(), skyBlockItem.getAmount(),
-                            skyBlockItem.getDisplayNameText(player),
-                            new AuctionItemLoreHandler(auctionItem).getLoreTexts());
+                    return ItemStacks.lore(
+                            PlayerItemUpdater.playerUpdate(player, new SkyBlockItem(auctionItem.getItem()).getItemStack()),
+                            new AuctionItemLoreHandler(auctionItem).getLoreTexts(player));
                 }
             });
         }
 
-        // Fill the rest of the slots with air
-        fillInAir(highestCoveredSlot / 2);
+        if (page > 1) set(pageButton(46, page - 1, pageCount, "gui_auction.browser.previous_page"));
+        if (page < pageCount) set(pageButton(53, page + 1, pageCount, "gui_auction.browser.next_page"));
+        set(new GUIQueryItem(48) {
+            @Override
+            public HypixelInventoryGUI onQueryFinish(String query, HypixelPlayer player) {
+                search = query == null ? "" : query.trim();
+                page = 1;
+                return GUIAuctionBrowser.this;
+            }
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                List<Text> lore = new ArrayList<>(Text.keyLines("gui_auction.browser.search.lore"));
+                if (!search.isEmpty()) lore.add(Text.key("gui_auction.browser.search_filter", search));
+                lore.add(Text.literal(" "));
+                lore.add(Text.key("gui_auction.browser.search_click"));
+                return ItemStacks.item(Material.OAK_SIGN, 1, Text.key("gui_auction.browser.search"), lore);
+            }
+        });
+        set(new GUIClickableItem(51) {
+            @Override
+            public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                int next = (tier == null ? 0 : tier.ordinal() + 1) % (Rarity.VERY_SPECIAL.ordinal() + 2);
+                tier = next > Rarity.VERY_SPECIAL.ordinal() ? null : Rarity.values()[next];
+                page = 1;
+                setItems();
+                updateItemStacks(getInventory(), p);
+            }
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                List<Text> lore = new ArrayList<>(List.of(Text.literal(" ")));
+                lore.add(tier == null ? Text.of("<8>▶ No filter") : Text.of("<7>No filter"));
+                for (Rarity rarity : Rarity.values()) {
+                    if (rarity == Rarity.ADMIN) continue;
+                    String name = StringUtility.toNormalCase(rarity.name());
+                    lore.add(rarity == tier ? Text.of("<color:{}>▶ {}", rarity.getColor(), name) : Text.of("<7>{}", name));
+                }
+                lore.add(Text.literal(" "));
+                lore.add(Text.key("gui_auction.browser.tier_click"));
+                return ItemStacks.item(Material.ENDER_EYE, 1, Text.key("gui_auction.browser.tier"), lore);
+            }
+        });
     }
 
-    private void fillInAir(int highestCoveredSlot) {
-        for (int i = highestCoveredSlot; i < PAGINATED_SLOTS.length; i++) {
-            int slot = PAGINATED_SLOTS[i];
-            set(new GUIItem(slot) {
-                @Override
-                public ItemStack.Builder getItem(HypixelPlayer p) {
-                    return ItemStacks.item(Material.AIR, 1, Text.literal(" "), List.of());
-                }
-            });
-        }
+    private GUIClickableItem pageButton(int slot, int target, int pageCount, String nameKey) {
+        return new GUIClickableItem(slot) {
+            @Override
+            public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                page = target;
+                setItems();
+                updateItemStacks(getInventory(), p);
+            }
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                return ItemStacks.item(Material.ARROW, 1, Text.key(nameKey), List.of(
+                        Text.of("<7>({}/{})", target, pageCount),
+                        Text.literal(" "),
+                        Text.key("gui_auction.browser.page_click")));
+            }
+        };
     }
 
     @Override
@@ -285,12 +339,12 @@ public class GUIAuctionBrowser extends HypixelInventoryGUI implements Refreshing
                 player.closeInventory();
                 return;
             }
-            setItems();
+            updateItemsCache();
         });
     }
 
     @Override
     public int refreshRate() {
-        return 10;
+        return 40;
     }
 }

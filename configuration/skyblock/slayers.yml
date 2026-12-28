@@ -49,9 +49,9 @@ slayers:
       - { level: 2, requiredXp: 25, title: Novice, skyblockXp: 25, stats: { CRITICAL_DAMAGE: 1 }, recipes: [RECLUSE_FANG, TARANTULA_SILK] }
       - { level: 3, requiredXp: 200, title: Skilled, skyblockXp: 35, stats: { CRITICAL_DAMAGE: 1 }, recipes: [MEDIUM_SLAYER_SACK] }
       - { level: 4, requiredXp: 1000, title: Destroyer, skyblockXp: 50, stats: { CRITICAL_DAMAGE: 1 }, recipes: [TARANTULA_HELMET, TARANTULA_CHESTPLATE, TARANTULA_LEGGINGS, TARANTULA_BOOTS, TARANTULA_FANG] }
-      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 2 }, recipes: [TARANTULA_MINION, SPIDER_SHORTBOW] }
+      - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 2 }, recipes: [TARANTULA_MINION, SCORPION_BOW] }
       - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { CRITICAL_DAMAGE: 2 }, recipes: [SCORPION_FOIL, SPIDER_ARTIFACT, FLYCATCHER] }
-      - { level: 7, requiredXp: 100000, title: Pest Control Genius, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, items: [SURVIVOR_CUBE], recipes: [MOSQUITO_SHORTBOW, MOSQUITO_PET, TARANTULA_RING, PRIMORDIAL_HELMET, PRIMORDIAL_CHESTPLATE, PRIMORDIAL_LEGGINGS, PRIMORDIAL_BOOTS, SHRIVELED_BRACELET] }
+      - { level: 7, requiredXp: 100000, title: Pest Control Genius, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, items: [SURVIVOR_CUBE], recipes: [MOSQUITO_BOW, MOSQUITO_PET, TARANTULA_RING, PRIMORDIAL_HELMET, PRIMORDIAL_CHESTPLATE, PRIMORDIAL_LEGGINGS, PRIMORDIAL_BOOTS, SHRIVELED_BRACELET] }
       - { level: 8, requiredXp: 400000, title: Tarantula Exterminator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3, ALCHEMY_WISDOM: 5 }, recipes: [STING, SHRIVELED_CORNEA, THE_PRIMORDIAL] }
       - { level: 9, requiredXp: 1000000, title: Spider Annihilator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3 } }
     tiers:
@@ -208,7 +208,11 @@ slayers:
       - { item: LAVATEARS_RUNE, level: 2, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
       - { item: MANA_DISINTEGRATOR, level: 2, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
       - { item: SCORCHED_BOOKS, level: 2, tiers: { II: { amount: "1", chance: 1 }, III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
-      - { item: GABAGOOL_DISTILLATE, level: 3, tiers: { II: { amount: "4", chance: 5 }, III: { amount: "16", chance: 5 }, IV: { amount: "32", chance: 5 } } }
+      - { item: BLAZE_ROD_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: GLOWSTONE_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: MAGMA_CREAM_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: NETHER_WART_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: GABAGOOL_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 2.82 }, III: { amount: "6-10", chance: 2.7 }, IV: { amount: "16-24", chance: 2.54 } } }
       - { item: KELVIN_INVERTER, level: 3, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
       - { item: SHARD_INFERNO_DEMONLORD, level: 3, tiers: { II: { amount: "1", chance: 2 }, III: { amount: "1", chance: 2 }, IV: { amount: "1", chance: 2 } } }
       - { item: SCORCHED_POWER_CRYSTAL, level: 4, tiers: { III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }

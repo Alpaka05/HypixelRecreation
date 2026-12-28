@@ -1,5 +1,6 @@
 package net.swofty.type.hub.gui.elizabeth;
 
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
 import lombok.Getter;
 import net.kyori.adventure.inventory.Book;
 import net.kyori.adventure.text.Component;
@@ -19,11 +20,7 @@ import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.hub.gui.elizabeth.subguis.GUIBitsAbiphone;
-import net.swofty.type.hub.gui.elizabeth.subguis.GUIBitsConfirmBuy;
 import net.swofty.type.hub.gui.elizabeth.subguis.GUIBitsSubCategorys;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -51,27 +48,19 @@ public class GUIBitsShop extends HypixelInventoryGUI {
             37, 38, 39, 40
     };
 
-    private enum BitItems {
-        GOD_POTION(ItemType.GOD_POTION, 1500, 1),
-        KISMET_FEATHER(ItemType.KISMET_FEATHER, 1350, 1),
-        MATRIARCHS_PERFUME(ItemType.MATRIARCHS_PERFUME, 1200, 1),
-        HOLOGRAM(ItemType.HOLOGRAM, 2000, 1),
-        DITTO_BLOB(ItemType.DITTO_BLOB, 600, 1),
-        BUILDERS_WAND(ItemType.BUILDERS_WAND, 12000, 1),
-        BLOCK_ZAPPER(ItemType.BLOCK_ZAPPER, 5000, 1),
-        BITS_TALISMAN(ItemType.BITS_TALISMAN, 15000, 1),
-        PORTALIZER(ItemType.PORTALIZER, 4800, 1),
-        AUTOPET_RULES_2_PACK(ItemType.AUTOPET_RULES_2_PACK, 21000, 1),
-        ;
-        private final ItemType item;
-        private final Integer price;
-        private final Integer amount;
-        BitItems(ItemType item, Integer price, Integer amount) {
-            this.item = item;
-            this.price = price;
-            this.amount = amount;
-        }
-    }
+    private static final List<CommunityShopItem> ITEMS = List.of(
+            new CommunityShopItem(ItemType.GOD_POTION, 1500, 1),
+            new CommunityShopItem(ItemType.KISMET_FEATHER, 1350, 1),
+            new CommunityShopItem(ItemType.MATRIARCHS_PERFUME, 1200, 1),
+            new CommunityShopItem(ItemType.HOLOGRAM, 2000, 1),
+            new CommunityShopItem(ItemType.DITTO_BLOB, 600, 1),
+            new CommunityShopItem(ItemType.BUILDERS_WAND, 12000, 1),
+            new CommunityShopItem(ItemType.BLOCK_ZAPPER, 5000, 1),
+            new CommunityShopItem(ItemType.BITS_TALISMAN, 15000, 1),
+            new CommunityShopItem(ItemType.PORTALIZER, 4800, 1),
+            new CommunityShopItem(ItemType.AUTOPET_RULES_2_PACK, 21000, 1)
+    );
+
     @Getter
     private enum SubCategorys {
         KAT_ITEMS("Kat Items", new GUIBitsShop(), new GUIMaterial(Material.RED_TULIP), true, """
@@ -136,12 +125,12 @@ public class GUIBitsShop extends HypixelInventoryGUI {
                 <7>stronger as you use the gear it's
                 <7>on.""",
                 List.of(
-                        CommunityShopItem.stackingEnchantment(EnchantmentType.EXPERTISE, 4000),
+                        new CommunityShopItem(ItemType.EXPERTISE, 4000, 1),
                         new CommunityShopItem(ItemType.COMPACT, 4000, 1),
                         new CommunityShopItem(ItemType.CULTIVATING, 4000, 1),
-                        CommunityShopItem.stackingEnchantment(EnchantmentType.CHAMPION, 4000),
-                        CommunityShopItem.stackingEnchantment(EnchantmentType.HECATOMB, 6000),
-                        CommunityShopItem.stackingEnchantment(EnchantmentType.TOXOPHILITE, 4000)
+                        new CommunityShopItem(ItemType.CHAMPION, 4000, 1),
+                        new CommunityShopItem(ItemType.HECATOMB, 6000, 1),
+                        new CommunityShopItem(ItemType.TOXOPHILITE, 4000, 1)
                 )),
         ENRICHMENTS("Enrichments", new GUIBitsShop(),
                 new GUIMaterial("32fa8f38c7b22096619c3a6d6498b405530e48d5d4f91e2aacea578844d5c67"), false, """
@@ -224,46 +213,19 @@ public class GUIBitsShop extends HypixelInventoryGUI {
                 }
             });
         }
-        BitItems[] allBitItems = BitItems.values();
-        int indexBitItems = 0;
-        for (int slot : itemSlots) {
-            if (indexBitItems + 1 <= BitItems.values().length) {
-                BitItems bitItems = allBitItems[indexBitItems];
-                set(new GUIClickableItem(slot) {
-                    @Override
-                    public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                SkyBlockPlayer player = (SkyBlockPlayer) p;
-                        if (player.getBits() >= bitItems.price) {
-                            SkyBlockItem skyBlockItem = new SkyBlockItem(bitItems.item);
-                            ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
-                            itemStack.amount(bitItems.amount);
-                            SkyBlockItem finalItem = new SkyBlockItem(itemStack.build());
-                            if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS)) {
-                                player.addAndUpdateItem(finalItem);
-                                player.removeBits(bitItems.price);
-                                new GUIBitsShop().open(player);
-                            } else {
-                                new GUIBitsConfirmBuy(finalItem, bitItems.price).open(player);
-                            }
-                        } else {
-                            player.sendMessage("<c>You don't have enough Bits to buy that!");
-                        }
-                    }
+        for (int i = 0; i < Math.min(ITEMS.size(), itemSlots.length); i++) {
+            CommunityShopItem item = ITEMS.get(i);
+            set(new GUIClickableItem(itemSlots[i]) {
+                @Override
+                public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                    item.click((SkyBlockPlayer) p, new GUIBitsShop());
+                }
 
-                    @Override
-                    public ItemStack.Builder getItem(HypixelPlayer p) {
-                        SkyBlockItem item = new SkyBlockItem(bitItems.item);
-                        ItemStack.Builder itemStack = new NonPlayerItemUpdater(item).getUpdatedItem();
-                        return ItemStacks.appendLore(itemStack, """
-                                \s
-                                <7>Cost
-                                <b>{:,} Bits
-                                <r>\s
-                                <e>Click to trade!""", bitItems.price);
-                    }
-                });
-                indexBitItems++;
-            }
+                @Override
+                public ItemStack.Builder getItem(HypixelPlayer p) {
+                    return item.display();
+                }
+            });
         }
         SubCategorys[] allSubCategorys = SubCategorys.values();
         int indexSubCategorys = 0;
@@ -309,16 +271,18 @@ public class GUIBitsShop extends HypixelInventoryGUI {
                         <7>Bits: <b>{:,}
                         <8>Earn from Booster Cookies!
 
-                        <7>Fame Rank: <e>
+                        <7>Fame Rank: <e>{}
                         <8>Rank up by spending gems & bits!
-                        <e>Click to get link!""", player.getGems(), player.getBits()));
+                        <e>Click to get link!""", player.getGems(), player.getBits(),
+                        CommunityShop.getRank(player).getDisplayName()));
             }
         });
         set(new GUIClickableItem(48) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                player.getToggles().set(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS, false);
+                player.getToggles().set(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS,
+                        !player.getToggles().get(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS));
                 new GUIBitsShop().open(player);
             }
 

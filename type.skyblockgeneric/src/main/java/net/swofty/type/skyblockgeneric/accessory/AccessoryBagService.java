@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.accessory;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.minestom.server.item.ItemStack;
@@ -19,7 +21,6 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class AccessoryBagService {
@@ -28,7 +29,6 @@ public final class AccessoryBagService {
     private static final int DEFAULT_SLOTS = 18;
     private static final int SLOTS_PER_COLLECTION_TIER = 6;
     private static final int REDSTONE_MINER_SLOTS = 4;
-    private static final List<Integer> COMMUNITY_UPGRADE_DAYS = List.of(4, 6, 8, 10, 14, 18);
     private static final AttributeId ACCESSORY_SIZE_ATTRIBUTE = AttributeId.parse("R34");
     private static final List<CustomCollectionAward> COLLECTION_UPGRADES = List.of(
             CustomCollectionAward.ACCESSORY_BAG, CustomCollectionAward.ACCESSORY_BAG_UPGRADE_1,
@@ -47,7 +47,7 @@ public final class AccessoryBagService {
         DatapointAccessoryPowers.AccessoryPowers powers = player.getAccessoryPowers();
         return DEFAULT_SLOTS + collectionSlots(player)
                 + powers.getJacobusUpgrades() * SLOTS_PER_UPGRADE
-                + powers.getCommunityUpgrades() * SLOTS_PER_UPGRADE
+                + CommunityUpgrades.getLevel(player, CommunityUpgrade.ACCESSORY_BAG) * SLOTS_PER_UPGRADE
                 + (powers.isRedstoneMinerQuest() ? REDSTONE_MINER_SLOTS : 0)
                 + attributeSlots(player.getHuntingData());
     }
@@ -60,24 +60,6 @@ public final class AccessoryBagService {
     public static int collectionSlots(SkyBlockPlayer player) {
         return (int) COLLECTION_UPGRADES.stream().filter(player::hasCustomCollectionAward).count()
                 * SLOTS_PER_COLLECTION_TIER;
-    }
-
-    public static boolean canStartCommunityUpgrade(DatapointAccessoryPowers.AccessoryPowers powers) {
-        return powers.getCommunityUpgradeEnd() == 0 && powers.getCommunityUpgrades() < COMMUNITY_UPGRADE_DAYS.size();
-    }
-
-    public static int communityUpgradeDays(DatapointAccessoryPowers.AccessoryPowers powers) {
-        return COMMUNITY_UPGRADE_DAYS.get(powers.getCommunityUpgrades());
-    }
-
-    /** Starts Elizabeth's next free upgrade, or claims the running one once its time is up. */
-    public static void advanceCommunityUpgrade(DatapointAccessoryPowers.AccessoryPowers powers, long now) {
-        if (canStartCommunityUpgrade(powers)) {
-            powers.setCommunityUpgradeEnd(now + TimeUnit.DAYS.toMillis(communityUpgradeDays(powers)));
-        } else if (powers.getCommunityUpgradeEnd() != 0 && powers.getCommunityUpgradeEnd() <= now) {
-            powers.setCommunityUpgradeEnd(0);
-            powers.setCommunityUpgrades(powers.getCommunityUpgrades() + 1);
-        }
     }
 
     /** The price of the next {@value #SLOTS_PER_UPGRADE} slots at Jacobus. */

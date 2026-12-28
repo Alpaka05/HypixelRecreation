@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.item.ItemStack;
@@ -18,7 +19,6 @@ import net.swofty.type.skyblockgeneric.gui.inventories.GUIEnrichmentSwapper;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.GUISkyBlockMenu;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUINewYearCakeBag;
 import net.swofty.type.skyblockgeneric.potion.Consumables;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
@@ -68,6 +68,10 @@ public class InteractableRegistry {
                 KuudraProgress::upgradePet
         ).build());
         registerBundle("ECCENTRIC_PAINTING_BUNDLE_INTERACT", ItemType.ECCENTRIC_PAINTING, 9);
+        register("BUNDLE_OF_MAGMA_ARROWS_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> MagmaArrowBundle.open(player)).build());
+        register("REAPER_PEPPER_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> ReaperPepper.eat(player)).build());
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());

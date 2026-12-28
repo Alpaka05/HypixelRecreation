@@ -12,7 +12,7 @@ import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUINewYearCakeBag;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.user.BoosterCookie;
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -162,21 +162,21 @@ class ActiveEffectsTest {
     void theCookieGrantsItsBuffAndPaysBitsFromItsPool() {
         double wisdom = stat(player, ItemStatistic.COMBAT_WISDOM);
         double magicFind = stat(player, ItemStatistic.MAGIC_FIND);
-        assertEquals(0, BoosterCookie.earnBits(player, 12), "no bits without a cookie");
+        assertEquals(0, BoosterCookies.earn(player, 12), "no bits without a cookie");
 
         long now = System.currentTimeMillis();
-        BoosterCookie.consume(player, now);
-        BoosterCookie.consume(player, now);
+        BoosterCookies.consume(player, now);
+        BoosterCookies.consume(player, now);
         assertEquals(now + 8 * 24 * HOUR, player.getBoosterCookieExpirationDate());
-        assertEquals(9_600, BoosterCookie.bitsAvailable(player));
+        assertEquals(9_600, BoosterCookies.getAvailable(player));
         assertEquals(wisdom + 25, stat(player, ItemStatistic.COMBAT_WISDOM), 0.01);
         assertEquals(magicFind + 10, stat(player, ItemStatistic.MAGIC_FIND), 0.01);
 
-        BoosterCookie.second(player, now + 1000);
+        BoosterCookies.second(player, now + 1000);
         assertEquals(0, player.getBits());
-        BoosterCookie.second(player, now + HOUR / 2);
+        BoosterCookies.second(player, now + HOUR / 2);
         assertEquals(250, player.getBits());
-        assertEquals(9_350, BoosterCookie.bitsAvailable(player));
+        assertEquals(9_350, BoosterCookies.getAvailable(player));
     }
 
     @Test
@@ -184,7 +184,7 @@ class ActiveEffectsTest {
         double critDamage = stat(player, ItemStatistic.CRITICAL_DAMAGE);
         useHeld(ItemType.SPIDER_EGG_MIXIN);
         assertTrue(effects().getMixins().isEmpty());
-        BoosterCookie.consume(player, System.currentTimeMillis());
+        BoosterCookies.consume(player, System.currentTimeMillis());
         useHeld(ItemType.SPIDER_EGG_MIXIN);
         assertTrue(effects().getMixins().isEmpty());
         useHeld(ItemType.GOD_POTION);

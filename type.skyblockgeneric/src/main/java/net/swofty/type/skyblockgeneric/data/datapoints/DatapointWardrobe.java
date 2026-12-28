@@ -19,11 +19,6 @@ public class DatapointWardrobe extends SkyBlockDatapoint<DatapointWardrobe.Wardr
         public String serialize(WardrobeData value) {
             JSONObject json = new JSONObject();
             json.put("equippedSlot", value.equippedSlot);
-            json.put("communitySlots", value.communitySlots);
-            json.put("equipmentSlots", value.equipmentSlots);
-            json.put("loadoutSlots", value.loadoutSlots);
-            json.put("upgrade", value.upgrade);
-            json.put("upgradeFinishesAt", value.upgradeFinishesAt);
             List<JSONObject> sets = new ArrayList<>();
             for (ArmorSet set : value.sets) sets.add(set.toJson());
             json.put("sets", sets);
@@ -35,11 +30,6 @@ public class DatapointWardrobe extends SkyBlockDatapoint<DatapointWardrobe.Wardr
             JSONObject json = new JSONObject(serialized);
             WardrobeData data = new WardrobeData();
             data.equippedSlot = json.optInt("equippedSlot", -1);
-            data.communitySlots = Math.clamp(json.optInt("communitySlots", 0), 0, 9);
-            data.equipmentSlots = Math.clamp(json.optInt("equipmentSlots", 0), 0, 9);
-            data.loadoutSlots = Math.clamp(json.optInt("loadoutSlots", 0), 0, 9);
-            data.upgrade = json.optString("upgrade", null);
-            data.upgradeFinishesAt = json.optLong("upgradeFinishesAt", 0);
             JSONArray sets = json.optJSONArray("sets");
             if (sets != null) {
                 for (int i = 0; i < Math.min(27, sets.length()); i++) {
@@ -68,11 +58,6 @@ public class DatapointWardrobe extends SkyBlockDatapoint<DatapointWardrobe.Wardr
     public static class WardrobeData {
         private ArmorSet[] sets = new ArmorSet[27];
         private int equippedSlot = -1;
-        private int communitySlots;
-        private int equipmentSlots;
-        private int loadoutSlots;
-        private String upgrade;
-        private long upgradeFinishesAt;
 
         public WardrobeData() {
             for (int i = 0; i < sets.length; i++) sets[i] = new ArmorSet();

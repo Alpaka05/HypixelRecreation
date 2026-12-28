@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.wardrobe;
 
+import java.time.Duration;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.network.packet.server.SendablePacket;
 import net.minestom.server.network.player.GameProfile;
@@ -147,15 +150,17 @@ class WardrobeServiceTest {
 
     @Test
     void slotUpgradesCostGemsAndTakeSixDays() {
-        assertTrue(WardrobeUpgrade.ARMOR.start(player, 0));
-        assertFalse(WardrobeUpgrade.LOADOUT.start(player, 0));
-        assertFalse(WardrobeUpgrade.ARMOR.claim(player, WardrobeUpgrade.DURATION_MS - 1));
-        assertTrue(WardrobeUpgrade.ARMOR.claim(player, WardrobeUpgrade.DURATION_MS));
+        long sixDays = Duration.ofDays(6).toMillis();
+        assertFalse(WardrobeService.isUnlocked(18, player));
+        assertTrue(CommunityUpgrades.start(player, CommunityUpgrade.ARMOR_WARDROBE, 0));
+        assertFalse(CommunityUpgrades.start(player, CommunityUpgrade.LOADOUTS, 0));
+        assertFalse(CommunityUpgrades.claim(player, CommunityUpgrade.ARMOR_WARDROBE, sixDays - 1));
+        assertTrue(CommunityUpgrades.claim(player, CommunityUpgrade.ARMOR_WARDROBE, sixDays));
 
-        assertTrue(WardrobeService.isUnlocked(4, Rank.DEFAULT, WardrobeService.data(player)));
-        assertFalse(WardrobeUpgrade.ARMOR.start(player, 0));
+        assertTrue(WardrobeService.isUnlocked(18, player));
+        assertFalse(CommunityUpgrades.start(player, CommunityUpgrade.ARMOR_WARDROBE, 0));
         player.gems = 300;
-        assertTrue(WardrobeUpgrade.ARMOR.start(player, 0));
+        assertTrue(CommunityUpgrades.start(player, CommunityUpgrade.ARMOR_WARDROBE, 0));
         assertEquals(50, player.gems);
     }
 

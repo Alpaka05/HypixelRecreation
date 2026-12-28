@@ -1,9 +1,9 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minestom.server.entity.LivingEntity;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.deployable.Deployables;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
@@ -14,14 +14,12 @@ import org.jetbrains.annotations.Nullable;
 
 /** What potions, cakes, the Booster Cookie and deployables add to the statistics. */
 public final class PlayerBuffs {
-    private static final ItemStatistics COOKIE = cookieStatistics();
-
     private PlayerBuffs() {
     }
 
     public static ItemStatistics statistics(SkyBlockPlayer player, @Nullable LivingEntity enemy) {
         ItemStatistics total = ItemStatistics.add(ActiveEffectService.statistics(player, enemy), Deployables.statistics(player));
-        return player.isBoosterCookieActive() ? ItemStatistics.add(total, COOKIE) : total;
+        return ItemStatistics.add(total, BoosterCookies.getStatistics(player));
     }
 
     static Map<String, ItemStatistics> sources(SkyBlockPlayer player) {
@@ -36,13 +34,7 @@ public final class PlayerBuffs {
         }
         sources.put("Century Cakes", ActiveEffectService.stored(player).cakeStatistics(System.currentTimeMillis()));
         sources.put(Deployables.displayName(player), Deployables.statistics(player));
-        if (player.isBoosterCookieActive()) sources.put("Booster Cookie", COOKIE);
+        sources.put("Community Center", BoosterCookies.getStatistics(player));
         return sources;
-    }
-
-    private static ItemStatistics cookieStatistics() {
-        ItemStatistics.Builder builder = ItemStatistics.builder().withBase(ItemStatistic.MAGIC_FIND, 10D);
-        ItemStatistic.WISDOM_STATS.forEach(wisdom -> builder.withBase(wisdom, 25D));
-        return builder.build();
     }
 }

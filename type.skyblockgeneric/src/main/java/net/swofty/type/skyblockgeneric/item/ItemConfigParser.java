@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item;
 
+import net.swofty.type.skyblockgeneric.item.components.InfernoFuelComponent;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import io.sentry.Sentry;
 import net.minestom.server.color.Color;
@@ -478,8 +479,19 @@ public class ItemConfigParser {
 						));
 					}
 
-					yield new MinionComponent(minionType, baseItem, isByDefaultCraftable, ingredientsMap);
+					Map<Integer, List<String>> grids = new HashMap<>();
+					if (safeConfig.containsKey("grids")) {
+						for (String grid : safeConfig.getList("grids", String.class)) {
+							String[] tierAndGrid = grid.split("=");
+							grids.put(Integer.parseInt(tierAndGrid[0]), List.of(tierAndGrid[1].split(",")));
+						}
+					}
+
+					yield new MinionComponent(minionType, baseItem, isByDefaultCraftable, ingredientsMap, grids);
 				}
+				case "INFERNO_FUEL" -> new InfernoFuelComponent(safeConfig.getInt("speed_multiplier"),
+						ItemType.valueOf(safeConfig.getString("specialty")), safeConfig.getInt("minimum"),
+						safeConfig.getInt("maximum"), safeConfig.getBoolean("hypergolic", false));
 				case "MINION_FUEL" -> {
 					double percentage = safeConfig.getDouble("fuel_percentage");
 					long lastTime = safeConfig.getInt("last_time_ms");

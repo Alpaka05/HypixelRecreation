@@ -1,5 +1,7 @@
 package net.swofty.type.hub.npcs;
 
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.hub.gui.GUIShopOphelia;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.minestom.server.coordinate.Pos;

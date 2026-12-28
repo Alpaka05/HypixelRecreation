@@ -27,7 +27,7 @@ public class PlaceEventRegistry {
                     SkyBlockDataHandler.Data.MINION_DATA, DatapointMinionData.class
             ).getValue();
 
-            int slots = playerData.getSlots();
+            int slots = player.getMinionSlots();
 
             IslandMinionData minionData = player.getSkyBlockIsland().getMinionData();
 
@@ -49,7 +49,7 @@ public class PlaceEventRegistry {
             event.setBlock(Block.AIR);
 
             player.sendMessage("<b>You placed a minion! ({}/{})",
-                    minionData.getMinions().size(), playerData.getSlots());
+                    minionData.getMinions().size(), player.getMinionSlots());
         });
         register("minion_storage", (event, player, item) -> {
             if (!HypixelConst.isIslandServer()) {

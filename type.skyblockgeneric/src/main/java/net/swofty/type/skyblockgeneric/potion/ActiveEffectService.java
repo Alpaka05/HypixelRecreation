@@ -25,7 +25,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointActiveEffects;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
-import net.swofty.type.skyblockgeneric.user.BoosterCookie;
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -133,7 +133,7 @@ public final class ActiveEffectService {
     }
 
     static void second(SkyBlockPlayer player) {
-        BoosterCookie.second(player, System.currentTimeMillis());
+        BoosterCookies.second(player, System.currentTimeMillis());
         ActiveEffects effects = active(player);
         effects.tick(SECOND_MS, !HypixelConst.isIslandServer());
         syncVanillaEffects(player);

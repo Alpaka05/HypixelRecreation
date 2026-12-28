@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import java.lang.reflect.Field;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
@@ -264,7 +265,8 @@ class AccessoryEffectsTest {
         for (var yaml : YamlFileUtils.getYamlFiles(Path.of("..", "configuration", "skyblock", "collections").toFile())) {
             for (Object id : unlockedItems(YamlFileUtils.loadYaml(yaml))) {
                 ConfigurableSkyBlockItem item = ConfigurableSkyBlockItem.getFromID(String.valueOf(id));
-                if (item == null || item.hasComponent(NotFinishedYetComponent.class)) continue;
+                if (item == null || !item.hasComponent(AccessoryComponent.class)
+                        || item.hasComponent(NotFinishedYetComponent.class)) continue;
                 assertTrue(item.hasComponent(CraftableComponent.class), String.valueOf(id));
             }
         }

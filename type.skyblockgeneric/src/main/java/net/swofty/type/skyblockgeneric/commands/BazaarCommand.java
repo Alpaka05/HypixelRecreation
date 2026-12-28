@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.commands;
 
+import net.swofty.type.skyblockgeneric.gui.inventories.bazaar.GUISpecialBazaar;
 import net.swofty.type.generic.command.CommandParameters;
 import net.swofty.type.generic.command.HypixelCommand;
 import net.swofty.type.generic.user.categories.Rank;
@@ -19,7 +20,8 @@ public class BazaarCommand extends HypixelCommand {
                 player.sendMessage("<c>You need an active Booster Cookie to use /bazaar!");
                 return;
             }
-            new GUIBazaar(BazaarCategories.FARMING).open(player);
+            if (player.isIronman()) player.openView(new GUISpecialBazaar());
+            else new GUIBazaar(BazaarCategories.FARMING).open(player);
         });
     }
 }

@@ -218,6 +218,27 @@ items:
         fuel_percentage: 20.0
         last_time_ms: 0
       - id: ENCHANTED
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_CACTUS
+                amount: 4
+              B:
+                type: ENCHANTED_WILD_ROSE
+                amount: 4
+              C:
+                type: LEVER
+                amount: 1
+            result:
+              type: THORNY_VINES
+              amount: 1
   - id: DAYSWITCH
     material: sunflower
     name: "Dayswitch"
@@ -227,6 +248,27 @@ items:
         fuel_percentage: 20.0
         last_time_ms: 0
       - id: ENCHANTED
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_SAND
+                amount: 4
+              B:
+                type: ENCHANTED_SUNFLOWER
+                amount: 4
+              C:
+                type: LEVER
+                amount: 1
+            result:
+              type: DAYSWITCH
+              amount: 1
   - id: NIGHTSWITCH
     material: wither_rose
     name: "Nightswitch"
@@ -236,3 +278,24 @@ items:
         fuel_percentage: 20.0
         last_time_ms: 0
       - id: ENCHANTED
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_MOONFLOWER
+                amount: 16
+              B:
+                type: ENCHANTED_END_STONE
+                amount: 16
+              C:
+                type: LEVER
+                amount: 1
+            result:
+              type: NIGHTSWITCH
+              amount: 1

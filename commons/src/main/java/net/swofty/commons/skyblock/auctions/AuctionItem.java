@@ -1,5 +1,7 @@
 package net.swofty.commons.skyblock.auctions;
 
+import org.jetbrains.annotations.Nullable;
+import java.util.Comparator;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.Getter;
@@ -17,6 +19,9 @@ import java.util.UUID;
 @Getter
 @Setter
 public class AuctionItem {
+    private static final long BID_EXTENSION = 2 * 60 * 1000;
+    private static final double MINIMUM_RAISE = 1.025;
+
     private UUID uuid;
     private UUID originator;
     private UnderstandableSkyBlockItem item;
@@ -50,6 +55,39 @@ public class AuctionItem {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AuctionItem fromSerializedString(String json) {
         return new AuctionItemSerializer<>().deserialize(json);
+    }
+
+    public enum BidResult {
+        ACCEPTED,
+        ENDED,
+        TOO_LOW
+    }
+
+    /**
+     * @param amount what the bidder offers in total, including what they already bid before
+     */
+    public BidResult placeBid(UUID bidder, long amount, long now) {
+        if (now >= endTime || (isBin && !bids.isEmpty())) return BidResult.ENDED;
+        if (amount < getMinimumBid()) return BidResult.TOO_LOW;
+
+        List<Bid> newBids = new ArrayList<>(bids);
+        newBids.add(new Bid(now, bidder, amount));
+        bids = newBids;
+        endTime = isBin ? now : Math.max(endTime, now + BID_EXTENSION);
+        return BidResult.ACCEPTED;
+    }
+
+    public long getMinimumBid() {
+        Bid highest = getHighestBid();
+        return highest == null ? startingPrice : (long) Math.ceil(highest.value() * MINIMUM_RAISE);
+    }
+
+    public @Nullable Bid getHighestBid() {
+        return bids.stream().max(Comparator.comparingLong(Bid::value)).orElse(null);
+    }
+
+    public long getHighestBidOf(UUID bidder) {
+        return bids.stream().filter(bid -> bid.uuid().equals(bidder)).mapToLong(Bid::value).max().orElse(0);
     }
 
     public Document toDocument() {

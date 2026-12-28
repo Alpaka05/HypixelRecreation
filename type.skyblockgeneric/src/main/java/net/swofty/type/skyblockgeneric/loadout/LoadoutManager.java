@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.loadout;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
@@ -32,12 +34,12 @@ public final class LoadoutManager {
 
     public static int unlockedLoadouts(SkyBlockPlayer player) {
         return Math.min(DatapointLoadouts.LOADOUT_COUNT, WardrobeService.rankSlots(player.getRank())
-                + WardrobeService.data(player).getLoadoutSlots());
+                + CommunityUpgrades.getLevel(player, CommunityUpgrade.LOADOUTS));
     }
 
     public static int unlockedEquipmentSets(SkyBlockPlayer player) {
         return Math.min(DatapointLoadouts.EQUIPMENT_SET_COUNT, WardrobeService.equipmentRankSlots(player.getRank())
-                + WardrobeService.data(player).getEquipmentSlots());
+                + CommunityUpgrades.getLevel(player, CommunityUpgrade.EQUIPMENT_WARDROBE));
     }
 
     public static boolean equip(SkyBlockPlayer player, int index) {

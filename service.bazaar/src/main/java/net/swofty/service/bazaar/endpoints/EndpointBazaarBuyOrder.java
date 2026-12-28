@@ -2,10 +2,11 @@ package net.swofty.service.bazaar.endpoints;
 
 import net.swofty.commons.protocol.objects.bazaar.BazaarBuyProtocol;
 import net.swofty.service.bazaar.BazaarMarket;
+import net.swofty.service.bazaar.BazaarMarket.LimitOrder;
 import net.swofty.commons.redis.RedisMessageHandler;
 import org.tinylog.Logger;
 
-import java.util.UUID;
+import java.time.Instant;
 import net.swofty.commons.redis.RedisMessageContext;
 
 public class EndpointBazaarBuyOrder implements RedisMessageHandler<
@@ -20,19 +21,14 @@ public class EndpointBazaarBuyOrder implements RedisMessageHandler<
     @Override
     public BazaarBuyProtocol.BazaarBuyResponse handle(BazaarBuyProtocol.BazaarBuyMessage msg, RedisMessageContext context) {
 
-        String itemName    = msg.itemName();
-        UUID   playerUUID  = msg.playerUUID();
-        UUID   profileUUID = msg.profileUUID();
-        double price       = msg.price();
-        double amount      = msg.amount();
-
         try {
-            BazaarMarket.get().submitBuy(itemName, playerUUID, profileUUID, price, amount);
-            Logger.info("Buy order submitted for {} by {} (profile: {}) — price={}, amount={}",
-                    itemName, playerUUID, profileUUID, price, amount);
-            return new BazaarBuyProtocol.BazaarBuyResponse(true, null);
+            String error = BazaarMarket.get().submit(new LimitOrder(
+                    msg.orderId(), msg.itemName(), msg.playerUUID(), msg.profileUUID(), LimitOrder.Side.BUY,
+                    msg.price(), msg.taxRate(), msg.amount(), Instant.now()
+            ), msg.instant(), msg.orderLimit());
+            return new BazaarBuyProtocol.BazaarBuyResponse(error == null, error);
         } catch (Exception e) {
-            Logger.error(e, "Failed to submit buy order for {} by {}", itemName, playerUUID);
+            Logger.error(e, "Failed to submit buy order for {} by {}", msg.itemName(), msg.playerUUID());
             return new BazaarBuyProtocol.BazaarBuyResponse(false, "Buy order failed");
         }
     }

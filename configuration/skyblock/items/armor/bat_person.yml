@@ -10,6 +10,24 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: a83b3f04fc16bc2c2cb36a12044265b0b933f3dfa2b342eb45798ff7d715b0d8
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "   "
+            ingredients:
+              A:
+                type: SPOOKY_SHARD
+                amount: 1
+              B:
+                type: SPOOKY_HELMET
+                amount: 1
+            result:
+              type: BAT_PERSON_HELMET
+              amount: 1
   - id: BAT_PERSON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Bat Person Chestplate
@@ -19,6 +37,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: SPOOKY_SHARD
+                amount: 1
+              B:
+                type: SPOOKY_CHESTPLATE
+                amount: 1
+            result:
+              type: BAT_PERSON_CHESTPLATE
+              amount: 1
   - id: BAT_PERSON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Bat Person Leggings
@@ -28,6 +64,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "A A"
+            ingredients:
+              A:
+                type: SPOOKY_SHARD
+                amount: 1
+              B:
+                type: SPOOKY_LEGGINGS
+                amount: 1
+            result:
+              type: BAT_PERSON_LEGGINGS
+              amount: 1
   - id: BAT_PERSON_BOOTS
     material: LEATHER_BOOTS
     name: Bat Person Boots
@@ -37,3 +91,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: SPOOKY_SHARD
+                amount: 1
+              B:
+                type: SPOOKY_BOOTS
+                amount: 1
+            result:
+              type: BAT_PERSON_BOOTS
+              amount: 1

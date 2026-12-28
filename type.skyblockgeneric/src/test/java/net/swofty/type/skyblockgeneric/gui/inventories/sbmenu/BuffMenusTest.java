@@ -26,7 +26,7 @@ import net.swofty.type.skyblockgeneric.potion.Brew;
 import net.swofty.type.skyblockgeneric.potion.BuffTestWorld;
 import net.swofty.type.skyblockgeneric.potion.Mixin;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
-import net.swofty.type.skyblockgeneric.user.BoosterCookie;
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -75,7 +75,7 @@ class BuffMenusTest {
     @Test
     void theCookieMenuKnowsWhetherTheBuffIsActive() {
         assertTrue(render(new GUIBoosterCookie(), new DefaultState()).contains("Requires Cookie Buff!"));
-        BoosterCookie.consume(player, System.currentTimeMillis() + 60_000);
+        BoosterCookies.consume(player, System.currentTimeMillis() + 60_000);
         String text = render(new GUIBoosterCookie(), new DefaultState());
         assertTrue(text.contains("Bits Available: 4,800") && text.contains("Duration: 4d 0h"), text);
         assertTrue(text.contains("Click to check it out!"), text);

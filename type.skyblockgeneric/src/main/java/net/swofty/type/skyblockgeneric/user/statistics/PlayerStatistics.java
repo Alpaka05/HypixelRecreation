@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
 import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
+import net.swofty.type.skyblockgeneric.item.handlers.interactable.ReaperPepper;
 import java.util.function.Predicate;
 import lombok.Getter;
 import lombok.NonNull;
@@ -282,6 +283,7 @@ public class PlayerStatistics {
         DatapointSkills.PlayerSkills skills = player.getSkills();
         spare = ItemStatistics.add(spare, skills.getSkillStatistics());
         spare = ItemStatistics.add(spare, SlayerRewards.statistics(player.getSlayerData()));
+        spare = ItemStatistics.add(spare, ReaperPepper.getStatistics(player));
 
         DatapointSkyBlockExperience.PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
         for (int i = 1; i <= experience.getLevel().asInt(); i++) {
@@ -548,6 +550,8 @@ public class PlayerStatistics {
             StatisticModifierType.PROGRESSION, null, Material.WITHER_SKELETON_SKULL, null);
         addModifier(modifiers, "Pet Score", petScoreStatistics(), StatisticSourceType.PET,
             StatisticModifierType.PROGRESSION, null, Material.BONE, null);
+        addModifier(modifiers, "Reaper Pepper", ReaperPepper.getStatistics(player),
+            StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.PROGRESSION, null, Material.RED_DYE, null);
     }
 
     private void addTemporaryModifiers(List<StatisticModifier> modifiers) {

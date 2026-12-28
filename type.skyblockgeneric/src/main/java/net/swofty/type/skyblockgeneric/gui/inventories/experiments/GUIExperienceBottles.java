@@ -116,8 +116,8 @@ public final class GUIExperienceBottles extends StatelessView {
         }
 
         player.getBazaarConnector().instantBuy(bottle.itemType(), 1).thenAccept(result -> {
-            player.sendMessage(Text.of(result.success() ? "<a>{}" : "<c>{}", result.message()));
             if (result.success()) player.closeInventory();
+            else player.sendMessage(Text.of("<c>{}", result.message()));
         });
     }
 

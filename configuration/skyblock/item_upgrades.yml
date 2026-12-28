@@ -3408,7 +3408,7 @@ item_upgrades:
       - [{ type: ESSENCE, essence: UNDEAD, amount: 400 }]
       - [{ type: ESSENCE, essence: UNDEAD, amount: 500 }]
       - [{ type: ESSENCE, essence: UNDEAD, amount: 600 }]
-  REAPER_SWORD:
+  REAPER_FALCHION:
     stars:
       - [{ type: ESSENCE, essence: UNDEAD, amount: 200 }]
       - [{ type: ESSENCE, essence: UNDEAD, amount: 400 }]
@@ -3471,7 +3471,7 @@ item_upgrades:
       - [{ type: ITEM, item: COMPACT_OOZE, amount: 8 }, { type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 8 }, { type: ITEM, item: HEAVY_PEARL, amount: 3 }, { type: ESSENCE, essence: CRIMSON, amount: 4000 }]
       - [{ type: ITEM, item: COMPACT_OOZE, amount: 9 }, { type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 9 }, { type: ITEM, item: HEAVY_PEARL, amount: 4 }, { type: ESSENCE, essence: CRIMSON, amount: 5000 }]
       - [{ type: ITEM, item: COMPACT_OOZE, amount: 10 }, { type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 10 }, { type: ITEM, item: HEAVY_PEARL, amount: 5 }, { type: ESSENCE, essence: CRIMSON, amount: 6000 }]
-  REVENANT_SWORD:
+  REVENANT_FALCHION:
     stars:
       - [{ type: ESSENCE, essence: UNDEAD, amount: 200 }]
       - [{ type: ESSENCE, essence: UNDEAD, amount: 400 }]

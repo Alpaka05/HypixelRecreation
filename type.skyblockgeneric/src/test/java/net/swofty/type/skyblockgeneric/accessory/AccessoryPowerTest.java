@@ -254,18 +254,6 @@ class AccessoryPowerTest {
                 .mapToLong(AccessoryBagService::jacobusCost).sum());
     }
 
-    @Test
-    void elizabethsUpgradeIsClaimedOnceItsTimeIsUp() {
-        DatapointAccessoryPowers.AccessoryPowers powers = player.getAccessoryPowers();
-        long day = 86_400_000;
-        AccessoryBagService.advanceCommunityUpgrade(powers, 1000);
-        AccessoryBagService.advanceCommunityUpgrade(powers, 3 * day);
-        assertEquals(0, powers.getCommunityUpgrades());
-        AccessoryBagService.advanceCommunityUpgrade(powers, 4 * day + 1000);
-        assertEquals(1, powers.getCommunityUpgrades());
-        assertEquals(6, AccessoryBagService.communityUpgradeDays(powers));
-    }
-
     private void fillBagWithUniqueAccessories(int amount) {
         Arrays.stream(ItemType.values()).filter(type -> AccessoryPower.isAccessory(new SkyBlockItem(type)))
                 .collect(Collectors.toMap(type -> AccessoryRegistry.tierOf(type).family(), type -> type, (first, _) -> first))

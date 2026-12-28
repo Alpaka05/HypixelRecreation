@@ -4,7 +4,6 @@ import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -12,9 +11,9 @@ import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.bazaar.BazaarConnector;
+import net.swofty.type.skyblockgeneric.bazaar.BazaarProduct;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.text.DecimalFormat;
@@ -30,7 +29,7 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
             .withZone(ZoneId.systemDefault());
 
     public GUIBazaarOrderOptions(BazaarConnector.BazaarOrder order) {
-        super(Text.key("gui_bazaar.order_options.title", order.getItemType().getDisplayName()), InventoryType.CHEST_4_ROW);
+        super(Text.key("gui_bazaar.order_options.title", order.getProduct().displayName()), InventoryType.CHEST_4_ROW);
         this.order = order;
 
         fill(ItemStacks.named(Material.BLACK_STAINED_GLASS_PANE, ""));
@@ -41,8 +40,7 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
     }
 
     private void setupItems() {
-        ItemType itemType = order.getItemType();
-        if (itemType == null) return;
+        BazaarProduct product = order.getProduct();
 
         boolean isSell = order.side() == BazaarConnector.OrderSide.SELL;
 
@@ -75,12 +73,7 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
                 lore.add(Text.literal(" "));
                 lore.add(Text.key("gui_bazaar.order_options.order_id", order.orderId().toString().substring(0, 8)));
 
-                return ItemStacks.item(
-                        itemType.material,
-                        Math.max(1, (int) order.amount()),
-                        Text.of(isSell ? "<6>{} Order" : "<a>{} Order", itemType.getDisplayName()),
-                        lore
-                );
+                return ItemStacks.lore(ItemStacks.customName(product.display(), Text.of(isSell ? "<6>{} Order" : "<a>{} Order", product.displayName())), lore);
             }
         });
 
@@ -206,7 +199,7 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
     }
 
     private void setupActionButtons() {
-        ItemType itemType = order.getItemType();
+        BazaarProduct product = order.getProduct();
         boolean isSell = order.side() == BazaarConnector.OrderSide.SELL;
 
         set(new GUIClickableItem(20) {
@@ -219,17 +212,6 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
                         .thenAccept(success -> {
                             if (success) {
                                 p.sendMessage(Text.key("gui_bazaar.order_options.cancel_success"));
-
-                                if (isSell) {
-                                    SkyBlockItem item = new SkyBlockItem(order.getItemType());
-                                    item.setAmount((int) order.amount());
-                                    player.addAndUpdateItem(item);
-                                    p.sendMessage(Text.key("gui_bazaar.order_options.cancel_return_items", (int) order.amount(), itemType.getDisplayName()));
-                                } else {
-                                    double refund = order.price() * order.amount();
-                                    player.addCoins(refund);
-                                    p.sendMessage(Text.key("gui_bazaar.order_options.cancel_refund_coins", FORMATTER.format(refund)));
-                                }
 
                                 new GUIBazaarOrders().open(p);
                             } else {
@@ -244,7 +226,7 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
                 lore.add(Text.literal(" "));
 
                 if (isSell) {
-                    lore.add(Text.of("<a>▶ {}x {}", (int) order.amount(), itemType.getDisplayName()));
+                    lore.add(Text.of("<a>▶ {}x {}", (int) order.amount(), product.displayName()));
                 } else {
                     lore.add(Text.of("<6>▶ {} coins", FORMATTER.format(order.amount() * order.price())));
                 }
@@ -262,13 +244,13 @@ public class GUIBazaarOrderOptions extends HypixelInventoryGUI {
         set(new GUIClickableItem(24) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                new GUIBazaarItem(itemType).open(p);
+                new GUIBazaarItem(product).open(p);
             }
 
             @Override
             public ItemStack.Builder getItem(HypixelPlayer p) {
                 return ItemStacks.item(Material.EMERALD, 1, Text.key("gui_bazaar.order_options.view_market"),
-                        Text.keyLines("gui_bazaar.order_options.view_market.lore", itemType.getDisplayName()));
+                        Text.keyLines("gui_bazaar.order_options.view_market.lore", product.displayName()));
             }
         });
     }

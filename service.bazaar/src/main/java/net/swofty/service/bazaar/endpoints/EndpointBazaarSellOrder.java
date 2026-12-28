@@ -3,10 +3,11 @@ package net.swofty.service.bazaar.endpoints;
 import net.swofty.commons.protocol.RedisProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarSellProtocol;
 import net.swofty.service.bazaar.BazaarMarket;
+import net.swofty.service.bazaar.BazaarMarket.LimitOrder;
 import net.swofty.commons.redis.RedisMessageHandler;
 import org.tinylog.Logger;
 
-import java.util.UUID;
+import java.time.Instant;
 import net.swofty.commons.redis.RedisMessageContext;
 
 public class EndpointBazaarSellOrder implements RedisMessageHandler<
@@ -21,19 +22,14 @@ public class EndpointBazaarSellOrder implements RedisMessageHandler<
     @Override
     public BazaarSellProtocol.BazaarSellResponse handle(BazaarSellProtocol.BazaarSellMessage msg, RedisMessageContext context) {
 
-        String itemName    = msg.itemName();
-        UUID   playerUUID  = msg.playerUUID();
-        UUID   profileUUID = msg.profileUUID();
-        double price       = msg.price();
-        double amount      = msg.amount();
-
         try {
-            BazaarMarket.get().submitSell(itemName, playerUUID, profileUUID, price, amount);
-            Logger.info("Sell order submitted for {} by {} (profile: {}) — price={}, amount={}",
-                    itemName, playerUUID, profileUUID, price, amount);
-            return new BazaarSellProtocol.BazaarSellResponse(true, null);
+            String error = BazaarMarket.get().submit(new LimitOrder(
+                    msg.orderId(), msg.itemName(), msg.playerUUID(), msg.profileUUID(), LimitOrder.Side.SELL,
+                    msg.price(), msg.taxRate(), msg.amount(), Instant.now()
+            ), msg.instant(), msg.orderLimit());
+            return new BazaarSellProtocol.BazaarSellResponse(error == null, error);
         } catch (Exception e) {
-            Logger.error(e, "Failed to submit sell order for {} by {}", itemName, playerUUID);
+            Logger.error(e, "Failed to submit sell order for {} by {}", msg.itemName(), msg.playerUUID());
             return new BazaarSellProtocol.BazaarSellResponse(false, "Sell order failed");
         }
     }

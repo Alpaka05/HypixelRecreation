@@ -36,6 +36,16 @@ public abstract class MinionAction {
 
     public abstract @NonNull Map<ItemType, Integer> rollDrops();
 
+    /** What the minion harvests at that time while it burns the fuel. */
+    public @NonNull Map<ItemType, Integer> rollDrops(IslandMinionData.IslandMinion minion, @Nullable ItemType activeFuel, long time) {
+        return rollDrops();
+    }
+
+    /** Whether the time offline may repeat a sample of harvests instead of rolling each one. */
+    public boolean canBeSampled() {
+        return true;
+    }
+
     /** The block the ideal layout menu shows at this offset from the minion, air if the minion fills it itself. */
     public @NonNull Block getIdealBlock(int offsetX, int offsetZ) {
         return Block.AIR;
@@ -66,7 +76,7 @@ public abstract class MinionAction {
             minion.getMinionEntity().swingAnimation();
             harvest.task().run();
         });
-        return toItems(rollDrops());
+        return toItems(rollDrops(minion, minion.getFuelExtension().getItemTypePassedIn(), System.currentTimeMillis()));
     }
 
     @Getter

@@ -3,6 +3,25 @@ items:
     material: ENDER_PEARL
     name: Silent Pearl
     rarity: UNCOMMON
+    components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: END_STONE
+                amount: 1
+              B:
+                type: ENDER_PEARL
+                amount: 8
+            result:
+              type: SILENT_PEARL
+              amount: 8
   - id: REMNANT_OF_THE_EYE
     material: PAPER
     name: Remnant of the Eye

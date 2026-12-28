@@ -414,7 +414,11 @@ class ArmorBonusTest {
             return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
                 @Override
                 public Integer getCurrentLevel(SkillCategories category) {
-                    return category == SkillCategories.COMBAT ? combatLevel : 0;
+                    return switch (category) {
+                        case COMBAT -> combatLevel;
+                        case ENCHANTING -> 60;
+                        default -> 0;
+                    };
                 }
             };
         }

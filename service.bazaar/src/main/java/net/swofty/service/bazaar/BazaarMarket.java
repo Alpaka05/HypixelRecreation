@@ -1,302 +1,208 @@
 package net.swofty.service.bazaar;
 
-import net.swofty.commons.skyblock.bazaar.BuyOrderRefundTransaction;
+import net.swofty.commons.protocol.objects.bazaar.BazaarGetPricesProtocol.Prices;
 import net.swofty.commons.skyblock.bazaar.OrderExpiredBazaarTransaction;
 import net.swofty.commons.skyblock.bazaar.SuccessfulBazaarTransaction;
 import org.tinylog.Logger;
 
+import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.PriorityQueue;
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class BazaarMarket {
-    private static final BazaarMarket INSTANCE = new BazaarMarket();
-    public static BazaarMarket get() { return INSTANCE; }
+    public static final double DEFAULT_TAX_RATE = 0.0125;
+    public static final int DEFAULT_ORDER_LIMIT = 14;
+    private static final Duration ORDER_LIFETIME = Duration.ofDays(7);
 
-    private static final double TAX_RATE = 0.0125;
-    private static final long EXPIRE_DAYS = 7;
+    private static final BazaarMarket INSTANCE = new BazaarMarket(new OrderRepository(), new BazaarPropagator());
 
-    private final BazaarPropagator propagator = new BazaarPropagator();
-    private final Map<String, PriorityQueue<LimitOrder>> buyBook = new ConcurrentHashMap<>();
-    private final Map<String, PriorityQueue<LimitOrder>> sellBook = new ConcurrentHashMap<>();
-    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    private final OrderRepository repository;
+    private final BazaarPropagator propagator;
+    private final Map<UUID, LimitOrder> orders = new HashMap<>();
+    private final Set<UUID> seenOrders = new HashSet<>();
 
-    // Track order refund information
-    private final Map<UUID, OrderRefundTracker> refundTrackers = new ConcurrentHashMap<>();
+    BazaarMarket(OrderRepository repository, BazaarPropagator propagator) {
+        this.repository = repository;
+        this.propagator = propagator;
+    }
 
-    private BazaarMarket() {
-        scheduler.scheduleAtFixedRate(this::expireOldOrders, 1, 1, TimeUnit.HOURS);
+    public static BazaarMarket get() {
+        return INSTANCE;
     }
 
     public static class LimitOrder {
         public enum Side { BUY, SELL }
-        public final UUID orderId;
-        public final UUID owner;
-        public final UUID profileUuid;
-        public final Side side;
-        public final double originalPrice;  // Original bid/ask price
-        public double remaining;
-        public final Instant ts;
 
-        public LimitOrder(UUID owner, UUID profileUuid, Side side, double price, double qty) {
-            this(UUID.randomUUID(), owner, profileUuid, side, price, qty, Instant.now());
-        }
-
-        LimitOrder(UUID id, UUID owner, UUID profileUuid, Side side, double price, double qty, Instant ts) {
-            this.orderId = id;
-            this.owner = owner;
-            this.profileUuid = profileUuid;
-            this.side = side;
-            this.originalPrice = price;
-            this.remaining = qty;
-            this.ts = ts;
-        }
-    }
-
-    // Track refunds for each buy order
-    private static class OrderRefundTracker {
         public final UUID orderId;
         public final String itemName;
         public final UUID owner;
         public final UUID profileUuid;
-        public final double originalPricePerUnit;
-        public final double originalQuantity;
-        public double totalSpent = 0.0;
-        public double quantityFilled = 0.0;
-        public double accumulatedRefunds = 0.0;
+        public final Side side;
+        public final double originalPrice;
+        public final double taxRate;
+        public double remaining;
+        public final Instant ts;
 
-        public OrderRefundTracker(LimitOrder order, String itemName) {
-            this.orderId = order.orderId;
+        public LimitOrder(UUID orderId, String itemName, UUID owner, UUID profileUuid, Side side, double price,
+                          double taxRate, double remaining, Instant ts) {
+            this.orderId = orderId;
             this.itemName = itemName;
-            this.owner = order.owner;
-            this.profileUuid = order.profileUuid;
-            this.originalPricePerUnit = order.originalPrice;
-            this.originalQuantity = order.remaining;
+            this.owner = owner;
+            this.profileUuid = profileUuid;
+            this.side = side;
+            this.originalPrice = price;
+            this.taxRate = taxRate;
+            this.remaining = remaining;
+            this.ts = ts;
         }
 
-        public void recordPartialFill(double quantity, double actualPrice) {
-            quantityFilled += quantity;
-            totalSpent += quantity * actualPrice;
+        private boolean crosses(LimitOrder other) {
+            return side == Side.BUY ? originalPrice >= other.originalPrice : originalPrice <= other.originalPrice;
+        }
+    }
 
-            // Calculate price improvement refund
-            double priceImprovement = (originalPricePerUnit - actualPrice) * quantity;
-            if (priceImprovement > 0) {
-                accumulatedRefunds += priceImprovement;
+    void start() {
+        for (LimitOrder order : repository.loadAll()) {
+            orders.put(order.orderId, order);
+            seenOrders.add(order.orderId);
+        }
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        scheduler.scheduleAtFixedRate(() -> {
+            try {
+                expireOldOrders(Instant.now());
+            } catch (Exception e) {
+                Logger.error(e, "Failed to expire bazaar orders");
             }
+        }, 0, 1, TimeUnit.HOURS);
+    }
+
+    /**
+     * Fills the order against the book. An instant order never rests in the book, its unfilled part is returned.
+     *
+     * @return null on success, otherwise the reason why the order was rejected
+     */
+    public synchronized String submit(LimitOrder order, boolean instant, int orderLimit) {
+        if (seenOrders.contains(order.orderId)) return "Order already submitted";
+        if (!(order.remaining > 0) || !Double.isFinite(order.originalPrice) || order.originalPrice < 0) {
+            return "Invalid order";
         }
+        if (!instant && getOrders(order.owner, order.profileUuid).size() >= orderLimit) return "Order limit reached";
 
-        public double getRemainingQuantity() {
-            return originalQuantity - quantityFilled;
+        seenOrders.add(order.orderId);
+        orders.put(order.orderId, order);
+        if (!instant) repository.saveNew(order);
+        match(order);
+        if (instant && order.remaining > 0) close(order);
+        return null;
+    }
+
+    public enum CancelResult { CANCELLED, FILLED, UNKNOWN }
+
+    public synchronized CancelResult cancel(UUID orderId, UUID owner, UUID profile) {
+        LimitOrder order = orders.get(orderId);
+        if (order == null) {
+            // Remembering the id rejects the order in case its submission is still on the way
+            return seenOrders.add(orderId) ? CancelResult.UNKNOWN : CancelResult.FILLED;
         }
+        if (!order.owner.equals(owner) || !order.profileUuid.equals(profile)) return CancelResult.FILLED;
+        close(order);
+        return CancelResult.CANCELLED;
+    }
 
-        public double getExpiryRefund() {
-            return getRemainingQuantity() * originalPricePerUnit;
+    public synchronized List<LimitOrder> getBuyOrders(String item) {
+        return book(item, LimitOrder.Side.BUY);
+    }
+
+    public synchronized List<LimitOrder> getSellOrders(String item) {
+        return book(item, LimitOrder.Side.SELL);
+    }
+
+    public synchronized List<LimitOrder> getOrders(UUID owner, UUID profile) {
+        return orders.values().stream()
+                .filter(order -> order.owner.equals(owner) && order.profileUuid.equals(profile))
+                .sorted(Comparator.comparing(order -> order.ts))
+                .toList();
+    }
+
+    public synchronized Map<String, Prices> getPrices() {
+        Map<String, Prices> prices = new HashMap<>();
+        for (LimitOrder order : orders.values()) {
+            Prices own = order.side == LimitOrder.Side.SELL
+                    ? new Prices(order.originalPrice, 0) : new Prices(0, order.originalPrice);
+            prices.merge(order.itemName, own, (a, b) -> new Prices(
+                    a.bestAsk() == 0 || b.bestAsk() == 0 ? a.bestAsk() + b.bestAsk() : Math.min(a.bestAsk(), b.bestAsk()),
+                    Math.max(a.bestBid(), b.bestBid())));
         }
-
-        public double getTotalRefundOwed() {
-            return accumulatedRefunds + (getRemainingQuantity() > 0 ? getExpiryRefund() : 0);
-        }
+        return prices;
     }
 
-    void injectLoadedOrder(String item, LimitOrder lo) {
-        var book = (lo.side == LimitOrder.Side.BUY ? buyBook : sellBook)
-                .computeIfAbsent(item, k -> newBook(lo.side));
-        book.add(lo);
-
-        // For buy orders, create/restore refund tracker
-        if (lo.side == LimitOrder.Side.BUY) {
-            refundTrackers.put(lo.orderId, new OrderRefundTracker(lo, item));
-        }
+    private List<LimitOrder> book(String item, LimitOrder.Side side) {
+        Comparator<LimitOrder> byPrice = Comparator.comparingDouble(order -> order.originalPrice);
+        if (side == LimitOrder.Side.BUY) byPrice = byPrice.reversed();
+        return orders.values().stream()
+                .filter(order -> order.side == side && order.itemName.equals(item))
+                .sorted(byPrice.thenComparing(order -> order.ts))
+                .toList();
     }
 
-    public void submitBuy(String item, UUID buyer, UUID buyerProfile, double price, double qty) {
-        var order = new LimitOrder(buyer, buyerProfile, LimitOrder.Side.BUY, price, qty);
-        refundTrackers.put(order.orderId, new OrderRefundTracker(order, item));
-        submitOrder(item, order);
-    }
+    private void match(LimitOrder incoming) {
+        LimitOrder.Side opposite = incoming.side == LimitOrder.Side.BUY ? LimitOrder.Side.SELL : LimitOrder.Side.BUY;
+        for (LimitOrder resting : book(incoming.itemName, opposite)) {
+            if (incoming.remaining <= 0 || !incoming.crosses(resting)) return;
+            if (resting.owner.equals(incoming.owner)) continue;
 
-    public void submitSell(String item, UUID seller, UUID sellerProfile, double price, double qty) {
-        submitOrder(item, new LimitOrder(seller, sellerProfile, LimitOrder.Side.SELL, price, qty));
-    }
+            LimitOrder buy = incoming.side == LimitOrder.Side.BUY ? incoming : resting;
+            LimitOrder sell = incoming.side == LimitOrder.Side.BUY ? resting : incoming;
+            double quantity = Math.min(buy.remaining, sell.remaining);
+            double price = resting.originalPrice;
 
-    public void submitDelete(UUID orderId, UUID player, UUID profile) {
-        // Handle refund for canceled buy order
-        OrderRefundTracker tracker = refundTrackers.remove(orderId);
-        if (tracker != null && tracker.accumulatedRefunds > 0) {
-            // Issue refund for price improvements already accumulated
-            var refundTx = new BuyOrderRefundTransaction(
-                    orderId, tracker.itemName, tracker.owner, tracker.profileUuid,
-                    tracker.accumulatedRefunds, "CANCELLED", Instant.now()
-            );
-            propagator.propagate(refundTx);
-        }
-
-        OrderRepository.delete(orderId);
-        buyBook.values().forEach(q -> q.removeIf(o -> o.orderId.equals(orderId)));
-        sellBook.values().forEach(q -> q.removeIf(o -> o.orderId.equals(orderId)));
-    }
-
-    private void submitOrder(String item, LimitOrder incoming) {
-        var buys = buyBook.computeIfAbsent(item, k -> newBook(LimitOrder.Side.BUY));
-        var sells = sellBook.computeIfAbsent(item, k -> newBook(LimitOrder.Side.SELL));
-
-        OrderRepository.saveNew(incoming, item);
-        (incoming.side == LimitOrder.Side.BUY ? buys : sells).add(incoming);
-        match(item, buys, sells);
-    }
-
-    public List<LimitOrder> getBuyOrders(String item) {
-        var buyBook = this.buyBook.get(item);
-        return buyBook != null ? new ArrayList<>(buyBook) : new ArrayList<>();
-    }
-
-    public List<LimitOrder> getSellOrders(String item) {
-        var sellBook = this.sellBook.get(item);
-        return sellBook != null ? new ArrayList<>(sellBook) : new ArrayList<>();
-    }
-
-    private PriorityQueue<LimitOrder> newBook(LimitOrder.Side side) {
-        Comparator<LimitOrder> cmp = side == LimitOrder.Side.BUY
-                ? Comparator.<LimitOrder>comparingDouble(o -> -o.originalPrice).thenComparing(o -> o.ts)
-                : Comparator.<LimitOrder>comparingDouble(o -> o.originalPrice).thenComparing(o -> o.ts);
-        return new PriorityQueue<>(cmp);
-    }
-
-    private void match(String item,
-                       PriorityQueue<LimitOrder> buys,
-                       PriorityQueue<LimitOrder> sells) {
-        while (!buys.isEmpty() && !sells.isEmpty()) {
-            // peek the top buy
-            LimitOrder b = buys.peek();
-
-            // 1) Pull off any sell orders from the same owner
-            List<LimitOrder> skippedSells = new ArrayList<>();
-            LimitOrder s = null;
-            while (!sells.isEmpty()) {
-                LimitOrder top = sells.peek();
-                if (top.owner.equals(b.owner)) {
-                    // same person → skip for now
-                    skippedSells.add(sells.poll());
-                } else {
-                    s = top;
-                    break;
-                }
-            }
-
-            // 2) If no eligible sell left, or prices no longer cross, restore and stop
-            if (s == null || b.originalPrice < s.originalPrice) {
-                sells.addAll(skippedSells);
-                break;
-            }
-
-            // 3) We’ve found a valid counter-party: remove that sell and put back the rest
-            sells.poll();
-            sells.addAll(skippedSells);
-
-            // 4) Execute your normal matching logic
-            double qty         = Math.min(b.remaining, s.remaining);
-            double actualPrice = s.originalPrice;
-            double gross       = actualPrice * qty;
-            double tax         = gross * TAX_RATE;
-
-            // Track partial fills/refunds for the buy side
-            OrderRefundTracker tracker = refundTrackers.get(b.orderId);
-            if (tracker != null) {
-                tracker.recordPartialFill(qty, actualPrice);
-            }
-
-            Logger.debug("Match — buyPrice={} sellPrice={} actualPrice={}",
-                    b.originalPrice, s.originalPrice, actualPrice);
-            double priceImprovement = (b.originalPrice - actualPrice) * qty;
-            var tx = new SuccessfulBazaarTransaction(
-                    item,
-                    b.owner, b.profileUuid,
-                    s.owner, s.profileUuid,
-                    actualPrice, b.originalPrice,
-                    qty, tax, priceImprovement,
-                    b.orderId, s.orderId,
+            propagator.propagate(new SuccessfulBazaarTransaction(
+                    incoming.itemName,
+                    buy.owner, buy.profileUuid,
+                    sell.owner, sell.profileUuid,
+                    price, buy.originalPrice,
+                    quantity, price * quantity * sell.taxRate, (buy.originalPrice - price) * quantity,
+                    buy.orderId, sell.orderId,
                     Instant.now()
-            );
-            propagator.propagate(tx);
-
-            // Update quantities and repository
-            b.remaining -= qty;
-            s.remaining -= qty;
-
-            if (b.remaining <= 0) {
-                buys.poll();
-                OrderRepository.delete(b.orderId);
-                if (tracker != null && tracker.accumulatedRefunds > 0) {
-                    var refundTx = new BuyOrderRefundTransaction(
-                            b.orderId, item, b.owner, b.profileUuid,
-                            tracker.accumulatedRefunds, "COMPLETED", Instant.now()
-                    );
-                    propagator.propagate(refundTx);
-                    refundTrackers.remove(b.orderId);
-                }
-            } else {
-                OrderRepository.updateRemaining(b.orderId, b.remaining);
-            }
-
-            if (s.remaining <= 0) {
-                OrderRepository.delete(s.orderId);
-            } else {
-                OrderRepository.updateRemaining(s.orderId, s.remaining);
-            }
+            ));
+            fill(buy, quantity);
+            fill(sell, quantity);
         }
     }
 
-    private void expireOldOrders() {
-        Instant cutoff = Instant.now().minus(EXPIRE_DAYS, ChronoUnit.DAYS);
-        expireSide(buyBook, cutoff);
-        expireSide(sellBook, cutoff);
+    private void fill(LimitOrder order, double quantity) {
+        order.remaining -= quantity;
+        if (order.remaining > 0) {
+            repository.updateRemaining(order.orderId, order.remaining);
+            return;
+        }
+        orders.remove(order.orderId);
+        repository.delete(order.orderId);
     }
 
-    private void expireSide(Map<String, PriorityQueue<LimitOrder>> book, Instant cutoff) {
-        for (var entry : book.entrySet()) {
-            String item = entry.getKey();
-            var pq = entry.getValue();
+    private void close(LimitOrder order) {
+        propagator.propagate(new OrderExpiredBazaarTransaction(
+                order.orderId, order.itemName, order.owner, order.profileUuid, order.side.name(),
+                order.originalPrice, order.remaining, Instant.now()
+        ));
+        orders.remove(order.orderId);
+        repository.delete(order.orderId);
+    }
 
-            List<LimitOrder> toExpire = new ArrayList<>();
-            for (var o : pq) {
-                if (o.ts.isBefore(cutoff)) toExpire.add(o);
-            }
-
-            for (var o : toExpire) {
-                pq.remove(o);
-                OrderRepository.delete(o.orderId);
-
-                if (o.side == LimitOrder.Side.BUY) {
-                    // Handle buy order expiry with accumulated refunds
-                    OrderRefundTracker tracker = refundTrackers.remove(o.orderId);
-                    if (tracker != null) {
-                        double totalRefund = tracker.getTotalRefundOwed();
-                        if (totalRefund > 0) {
-                            var refundTx = new BuyOrderRefundTransaction(
-                                    o.orderId, item, o.owner, o.profileUuid,
-                                    totalRefund, "EXPIRED", Instant.now()
-                            );
-                            propagator.propagate(refundTx);
-                        }
-                    }
-                } else {
-                    // Sell order expiry - return items
-                    var evt = new OrderExpiredBazaarTransaction(
-                            o.orderId, item, o.owner, o.profileUuid, o.side.name(),
-                            o.originalPrice, o.remaining, Instant.now()
-                    );
-                    propagator.propagate(evt);
-                }
-            }
+    synchronized void expireOldOrders(Instant now) {
+        Instant cutoff = now.minus(ORDER_LIFETIME);
+        for (LimitOrder order : new ArrayList<>(orders.values())) {
+            if (order.ts.isBefore(cutoff)) close(order);
         }
     }
 }

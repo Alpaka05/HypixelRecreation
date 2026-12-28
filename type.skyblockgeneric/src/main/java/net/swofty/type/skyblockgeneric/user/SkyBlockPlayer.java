@@ -10,6 +10,9 @@ import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomatio
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.PiggyBank;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -21,7 +24,6 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.entity.RelativeFlags;
-import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
@@ -69,7 +71,6 @@ import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.components.AbiphoneComponent;
 import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
-import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
@@ -1165,6 +1166,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     public void setBoosterCookieExpirationDate(long timestamp) {
         getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BOOSTER_COOKIE_EXPIRATION_DATE, DatapointLong.class).setValue(timestamp);
+    }
+
+    public int getMinionSlots() {
+        return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.MINION_DATA, DatapointMinionData.class).getValue().getSlots()
+                + CommunityUpgrades.getLevel(this, CommunityUpgrade.MINION_SLOTS);
     }
 
     public boolean isBoosterCookieActive() {

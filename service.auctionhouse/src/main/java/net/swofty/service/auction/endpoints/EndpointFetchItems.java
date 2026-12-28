@@ -28,7 +28,7 @@ public class EndpointFetchItems implements RedisMessageHandler<
         AuctionsFilter filter = messageObject.filter();
         AuctionCategories category = messageObject.category();
 
-        List<Document> results = AuctionService.cacheService.getAuctions(category.toString(), filter);
+        List<Document> results = new ArrayList<>(AuctionService.cacheService.getAuctions(category.toString(), filter));
 
         if (results.isEmpty()) {
             return new AuctionFetchItemsProtocol.AuctionFetchItemsResponse(new ArrayList<>(), true, null);
@@ -38,16 +38,12 @@ public class EndpointFetchItems implements RedisMessageHandler<
         switch (sorting) {
             case HIGHEST_BID:
                 results.sort((o1, o2) -> {
-                    int price1 = o1.getInteger("starting-price");
-                    int price2 = o2.getInteger("starting-price");
-                    return Integer.compare(price2, price1);
+                    return Long.compare(price(o2), price(o1));
                 });
                 break;
             case LOWEST_BID:
                 results.sort((o1, o2) -> {
-                    int price1 = o1.getInteger("starting-price");
-                    int price2 = o2.getInteger("starting-price");
-                    return Integer.compare(price1, price2);
+                    return Long.compare(price(o1), price(o2));
                 });
                 break;
             case ENDING_SOON:
@@ -61,7 +57,7 @@ public class EndpointFetchItems implements RedisMessageHandler<
                 results.sort((o1, o2) -> {
                     int bids1 = o1.getList("bids", String.class).size();
                     int bids2 = o2.getList("bids", String.class).size();
-                    return Integer.compare(bids1, bids2);
+                    return Integer.compare(bids2, bids1);
                 });
                 break;
         }
@@ -76,5 +72,11 @@ public class EndpointFetchItems implements RedisMessageHandler<
             }
         }
         return new AuctionFetchItemsProtocol.AuctionFetchItemsResponse(items, true, null);
+    }
+
+    private static long price(Document document) {
+        return document.getList("bids", String.class).stream()
+                .mapToLong(bid -> AuctionItem.Bid.fromString(bid).value())
+                .max().orElse(document.getInteger("starting-price"));
     }
 }

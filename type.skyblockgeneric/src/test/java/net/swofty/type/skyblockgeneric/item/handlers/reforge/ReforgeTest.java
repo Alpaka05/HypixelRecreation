@@ -59,6 +59,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ReforgeTest {
     private static final Path CONFIGURATION = Path.of("../configuration/skyblock");
     private static final int STONES = 93;
+    private static final int COMBAT_LEVEL = 24;
 
     private TestPlayer player;
     private HypixelTypeLoader originalTypeLoader;
@@ -414,7 +415,11 @@ class ReforgeTest {
             return new DatapointSkills.PlayerSkills(experience, ItemStatistics.empty()) {
                 @Override
                 public Integer getCurrentLevel(SkillCategories category) {
-                    return category == SkillCategories.MINING ? miningLevel : super.getCurrentLevel(category);
+                    return switch (category) {
+                        case MINING -> miningLevel;
+                        case COMBAT -> COMBAT_LEVEL;
+                        default -> super.getCurrentLevel(category);
+                    };
                 }
             };
         }

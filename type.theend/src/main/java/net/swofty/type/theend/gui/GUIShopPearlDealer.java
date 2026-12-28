@@ -28,6 +28,6 @@ public class GUIShopPearlDealer extends ShopView {
         attachItem(ShopItem.Stackable(new SkyBlockItem(ItemType.OBSIDIAN), 1, new CoinShopPrice(50)));
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.REMNANT_OF_THE_EYE), 1, new CoinShopPrice(200_000)));
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.STONK), 1, new CoinShopPrice(499_999)));
-        attachItem(ShopItem.Single(new SkyBlockItem(ItemType.SILENT_PEARL), 1, new CoinShopPrice(1_200)));
+        attachItem(ShopItem.Single(new SkyBlockItem(ItemType.SILENT_PEARL), 8, new CoinShopPrice(10_000)));
     }
 }

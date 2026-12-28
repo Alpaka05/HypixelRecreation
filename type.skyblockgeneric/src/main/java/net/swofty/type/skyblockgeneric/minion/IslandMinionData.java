@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import lombok.AccessLevel;
+import net.swofty.type.skyblockgeneric.item.components.InfernoFuelComponent;
 import lombok.Getter;
 import lombok.Setter;
 import net.minestom.server.coordinate.Point;
@@ -48,8 +50,13 @@ public class IslandMinionData {
                 new MinionHandler.InternalMinionTags(),
                 new MinionExtensionData(),
                 mithrilInfusion);
+        islandMinion.siblings = this;
         minions.add(islandMinion);
         return islandMinion;
+    }
+
+    private int getInfernoMinionCount() {
+        return (int) minions.stream().filter(minion -> minion.getMinion() == MinionRegistry.INFERNO).count();
     }
 
     public void spawn(IslandMinion minion) {
@@ -72,6 +79,8 @@ public class IslandMinionData {
     @Getter
     public static class IslandMinion {
         private static final int STACK_SIZE = 64;
+        private static final int RISING_CELSIUS_PERCENTAGE = 18;
+        private static final int RISING_CELSIUS_MAXIMUM = 180;
 
         private final UUID minionUUID;
         private final Pos position;
@@ -88,6 +97,10 @@ public class IslandMinionData {
         private final boolean mithrilInfusion;
         @Setter
         private volatile @Nullable Storage storage;
+        @Setter
+        private volatile long eyedropsUntil;
+        @Getter(AccessLevel.NONE)
+        private @Nullable IslandMinionData siblings;
 
         public IslandMinion(UUID minionUUID, Pos position, MinionRegistry minion, int tier,
                             List<ItemQuantifiable> itemsInMinion, int generatedItems, long lastAction,
@@ -259,7 +272,21 @@ public class IslandMinionData {
                 }
             }
 
-            return percentageSpeedIncrease;
+            if (minion != MinionRegistry.INFERNO) return percentageSpeedIncrease;
+
+            int infernoMinions = siblings == null ? 1 : siblings.getInfernoMinionCount();
+            percentageSpeedIncrease += Math.min(RISING_CELSIUS_MAXIMUM, infernoMinions * RISING_CELSIUS_PERCENTAGE);
+            InfernoFuelComponent infernoFuel = InfernoFuelComponent.of(activeFuel);
+            return infernoFuel == null ? percentageSpeedIncrease
+                    : (100 + percentageSpeedIncrease) * (1 + infernoFuel.getSpeedMultiplier()) - 100;
+        }
+
+        /** Hypergolic fuel leaves ceramics behind once it has burnt down, they wait until the storage has room. */
+        public synchronized void collectCeramics() {
+            int ceramics = getFuelExtension().getCeramics();
+            if (ceramics == 0) return;
+            int left = addItem(new SkyBlockItem(ItemType.HYPERGOLIC_IONIZED_CERAMICS, ceramics));
+            getFuelExtension().setCeramics(left);
         }
 
         public long getMillisBetweenActions(double speedPercentage) {
@@ -299,6 +326,7 @@ public class IslandMinionData {
             data.put("minionUUID", minionUUID.toString());
             data.put("extensionData", extensionData.toString());
             data.put("mithrilInfusion", mithrilInfusion);
+            if (eyedropsUntil > 0) data.put("eyedropsUntil", eyedropsUntil);
             Storage chest = storage;
             if (chest != null) {
                 data.put("storageType", chest.type().name());
@@ -349,6 +377,7 @@ public class IslandMinionData {
                     extensionData,
                     data.containsKey("mithrilInfusion") && (boolean) data.get("mithrilInfusion")
             );
+            if (data.get("eyedropsUntil") instanceof Number until) islandMinion.setEyedropsUntil(until.longValue());
             if (data.containsKey("storageType")) {
                 islandMinion.setStorage(new Storage(
                         MinionStorage.valueOf(data.get("storageType").toString()),
@@ -380,7 +409,9 @@ public class IslandMinionData {
     public static IslandMinionData deserialize(Map<String, Object> data, SkyBlockIsland island) {
         IslandMinionData islandMinionData = new IslandMinionData(island);
         data.forEach((uuid, minionData) -> {
-            islandMinionData.minions.add(IslandMinion.deserialize((Map<String, Object>) minionData));
+            IslandMinion minion = IslandMinion.deserialize((Map<String, Object>) minionData);
+            minion.siblings = islandMinionData;
+            islandMinionData.minions.add(minion);
         });
         return islandMinionData;
     }

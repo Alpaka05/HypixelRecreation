@@ -1,5 +1,7 @@
 package net.swofty.type.hub.gui;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.swofty.commons.StringUtility;
@@ -48,7 +50,7 @@ public class GUIJacobus extends StatelessView {
 
                 <7>Redstone collection: <c>{} Slots
                 <7>Elizabeth: <d>+{} Slots""", AccessoryBagService.collectionSlots(player),
-                powers.getCommunityUpgrades() * AccessoryBagService.SLOTS_PER_UPGRADE);
+                CommunityUpgrades.getLevel(player, CommunityUpgrade.ACCESSORY_BAG) * AccessoryBagService.SLOTS_PER_UPGRADE);
         if (powers.getJacobusUpgrades() > 0) {
             ItemStacks.appendLore(item, "<7>Jacobus: <6>+{} Slots",
                     powers.getJacobusUpgrades() * AccessoryBagService.SLOTS_PER_UPGRADE);

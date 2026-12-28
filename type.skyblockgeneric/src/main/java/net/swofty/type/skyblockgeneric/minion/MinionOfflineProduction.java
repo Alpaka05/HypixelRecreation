@@ -33,20 +33,23 @@ public final class MinionOfflineProduction {
         if (!type.getExpectations().stream().allMatch(expectation -> expectation.meetsExpectation(island, minion))) return;
 
         MinionAction action = type.getAction();
-        List<Map<ItemType, Integer>> samples = new ArrayList<>();
-        for (int i = 0; i < SAMPLED_HARVESTS; i++) samples.add(action.rollDrops());
-
         MinionFuelExtension fuel = minion.getFuelExtension();
         ItemType fuelType = fuel.getItemTypePassedIn();
         long fuelEnd = Math.clamp(fuel.getExpiry(), from, to);
 
-        work(minion, island, action, samples, fuelEnd - from, fuelType);
-        work(minion, island, action, samples, to - fuelEnd, null);
+        work(minion, island, action, from, fuelEnd, fuelType);
+        work(minion, island, action, fuelEnd, to, null);
         fuel.refresh(to);
+        minion.collectCeramics();
     }
 
     private static void work(IslandMinionData.IslandMinion minion, Instance island, MinionAction action,
-                             List<Map<ItemType, Integer>> samples, long duration, @Nullable ItemType fuel) {
+                             long from, long to, @Nullable ItemType fuel) {
+        if (to <= from) return;
+        long duration = to - from;
+        List<Map<ItemType, Integer>> samples = new ArrayList<>();
+        for (int i = 0; i < SAMPLED_HARVESTS; i++) samples.add(action.rollDrops(minion, fuel, from));
+
         ItemType speedFuel = fuel == ItemType.SOLAR_PANEL ? null : fuel;
         long actions = duration / minion.getMillisBetweenActions(minion.getSpeedPercentage(speedFuel));
         while (actions > 0 && action.fillGap(minion, island)) actions--;
@@ -58,6 +61,8 @@ public final class MinionOfflineProduction {
         int batchSize = Math.max(1, (int) (ITEMS_PER_BATCH / Math.max(1, itemsPerHarvest * outputMultiplier)));
 
         long harvests = actions / ACTIONS_PER_HARVEST;
+        long rolled = 0;
+        long millisPerHarvest = duration / Math.max(1, harvests);
         while (harvests > 0) {
             if (minion.isStorageFull()) {
                 if (minion.getExtensionData().getAutomatedShipping() != null) {
@@ -69,7 +74,9 @@ public final class MinionOfflineProduction {
             Map<ItemType, Integer> drops = new EnumMap<>(ItemType.class);
             int batch = (int) Math.min(batchSize, harvests);
             for (int i = 0; i < batch; i++) {
-                MathUtility.getRandomElement(samples).forEach((item, amount) -> drops.merge(item, amount, Integer::sum));
+                Map<ItemType, Integer> harvest = action.canBeSampled() ? MathUtility.getRandomElement(samples)
+                        : action.rollDrops(minion, fuel, from + rolled++ * millisPerHarvest);
+                harvest.forEach((item, amount) -> drops.merge(item, amount, Integer::sum));
             }
             collect(minion, drops, fuel);
             harvests -= batch;

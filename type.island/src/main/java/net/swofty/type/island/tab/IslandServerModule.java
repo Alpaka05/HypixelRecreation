@@ -5,8 +5,6 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.generic.tab.TablistSkinRegistry;
 import net.swofty.type.generic.user.HypixelPlayer;
-import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionHandler;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -23,10 +21,6 @@ public class IslandServerModule extends TablistModule {
         Locale l = player.getLocale();
         IslandMinionData minionData = player.getCurrentIsland().getMinionData();
         List<IslandMinionData.IslandMinion> minions = minionData == null ? List.of() : minionData.getMinions();
-        DatapointMinionData.ProfileMinionData data = player.getSkyblockDataHandler().get(
-                SkyBlockDataHandler.Data.MINION_DATA,
-                DatapointMinionData.class
-        ).getValue();
 
         ArrayList<TablistEntry> entries = new ArrayList<>(List.of(
                 centered(Text.key("tablist.module.server_info"), l, TablistSkinRegistry.CYAN)
@@ -34,7 +28,7 @@ public class IslandServerModule extends TablistModule {
 
         entries.add(new TablistEntry(Text.key("tablist.server_info.area.private_island"), TablistSkinRegistry.GRAY));
         entries.add(new TablistEntry(Text.key("tablist.server_info.server_label", HypixelConst.getServerName()), TablistSkinRegistry.GRAY));
-        entries.add(new TablistEntry(Text.key("tablist.island.minions_label", minions.size(), data.getSlots()), TablistSkinRegistry.GRAY));
+        entries.add(new TablistEntry(Text.key("tablist.island.minions_label", minions.size(), player.getMinionSlots()), TablistSkinRegistry.GRAY));
 
         entries.add(getGrayEntry());
         entries.add(new TablistEntry(Text.key("tablist.module.minions", minions.size()), TablistSkinRegistry.GRAY));

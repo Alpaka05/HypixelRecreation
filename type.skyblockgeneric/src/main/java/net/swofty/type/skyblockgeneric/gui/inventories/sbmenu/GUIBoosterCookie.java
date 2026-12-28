@@ -1,8 +1,11 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu;
 
+import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
+import net.swofty.type.skyblockgeneric.community.FameRank;
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
-import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
@@ -16,7 +19,6 @@ import net.swofty.type.skyblockgeneric.bazaar.BazaarCategories;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIAnvil;
 import net.swofty.type.skyblockgeneric.gui.inventories.auction.GUIAuctionHouse;
 import net.swofty.type.skyblockgeneric.gui.inventories.bazaar.GUIBazaar;
-import net.swofty.type.skyblockgeneric.user.BoosterCookie;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class GUIBoosterCookie extends StatelessView {
@@ -38,6 +40,9 @@ public class GUIBoosterCookie extends StatelessView {
         Text requirement = Text.of(active ? "<e>Click to check it out!" : "<c>Requires Cookie Buff!");
         int gems = handler.get(SkyBlockDataHandler.Data.GEMS, DatapointInteger.class).getValue();
 
+        FameRank rank = CommunityShop.getRank(player);
+        long fame = CommunityShop.getFame(player);
+
         layout.slot(11, ItemStacks.item(Material.DIAMOND, """
                 <b>Bits
                 <7>Bits are earned from booster
@@ -50,12 +55,13 @@ public class GUIBoosterCookie extends StatelessView {
                 <8>Eligible to farm while you have
                 <8>the cookie buff.
 
-                <7>Bits Multiplier: <b>1x
-                <7>Per <6>Cookie<7>: <b>+4,800 bits <7>available
+                <7>Bits Multiplier: <b>{}x
+                <7>Per <6>Cookie<7>: <b>+{:,} bits <7>available
 
                 <8>Your Fame Rank's bit multiplier
                 <8>applies on the bits from every
-                <8>cookie you've ever eaten!""", player.getBits(), BoosterCookie.bitsAvailable(player)));
+                <8>cookie you've ever eaten!""", player.getBits(), BoosterCookies.getAvailable(player), rank.getBitsMultiplier(),
+                Math.round(BoosterCookies.BITS_PER_COOKIE * rank.getBitsMultiplier())));
         layout.slot(13, ItemStacks.item(Material.COOKIE, """
                 <6>Booster Cookie
                 <7>Acquire Booster Cookies from the
@@ -99,19 +105,20 @@ public class GUIBoosterCookie extends StatelessView {
                 <6>projects <7>and spending <b>Bits <7>& <a>Gems
                 <7>with Elizabeth.
 
-                <7>Your rank: <e>New player
-                <7>Bits Multiplier: <b>1x
-                <7>Election Votes: <a>1
+                <7>Your rank: <e>{}
+                <7>Bits Multiplier: <b>{}x
+                <7>Election Votes: <a>{}
                 <8>The election is run every SkyBlock
                 <8>year.
 
-                <7>Your total: <e>10,850 Fame
+                <7>Your total: <e>{:,} Fame
 
-                <7>Next rank: <b>Settler
-                <6><l><m>           <f><l><m>         <r> <e>10,850<6>/<e>20k
+                {}
                 <8>You earn 1 fame per bit and
                 <8>200 per gem spent in the
-                <8>community shop."""));
+                <8>community shop.""", rank.getDisplayName(), rank.getBitsMultiplier(), rank.getElectionVotes(), fame,
+                rank.next() == null ? Text.of("<a>Highest rank reached!")
+                        : Text.of("<7>Next rank: <b>{} <e>{:,}<6>/<e>{:short}", rank.next().getDisplayName(), fame, rank.next().getRequiredFame())));
         layout.slot(28, ItemStacks.head("3b11fb90db7f57beb435954013b1c7ef776c6bd96cbf3308aa8ebac29591ebbd", """
                 <d>The Hex
                 <7>Access <d>The Hex <7>from anywhere in

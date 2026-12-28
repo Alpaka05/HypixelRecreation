@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.wardrobe;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.type.generic.user.categories.Rank;
@@ -33,8 +35,9 @@ public final class WardrobeService {
         return 2;
     }
 
-    public static boolean isUnlocked(int slot, Rank rank, DatapointWardrobe.WardrobeData data) {
-        return slot < Math.min(SLOTS, rankSlots(rank) + data.getCommunitySlots());
+    public static boolean isUnlocked(int slot, SkyBlockPlayer player) {
+        return slot < Math.min(SLOTS, rankSlots(player.getRank())
+                + CommunityUpgrades.getLevel(player, CommunityUpgrade.ARMOR_WARDROBE));
     }
 
     public static boolean accepts(int pieceIndex, SkyBlockItem item) {

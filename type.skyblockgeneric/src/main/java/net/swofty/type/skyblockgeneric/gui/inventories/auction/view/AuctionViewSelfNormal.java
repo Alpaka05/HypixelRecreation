@@ -1,12 +1,12 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.auction.view;
 
+import net.swofty.type.skyblockgeneric.auction.AuctionRules;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.auctions.AuctionItem;
 import net.swofty.commons.text.Text;
-import net.swofty.type.generic.data.datapoints.DatapointDouble;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
@@ -50,7 +50,6 @@ public class AuctionViewSelfNormal implements AuctionView {
 
         if (item.getEndTime() < System.currentTimeMillis()) {
             List<UUID> ownedActive = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_OWNED, DatapointUUIDList.class).getValue();
-            List<UUID> ownedInactive = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_INACTIVE_OWNED, DatapointUUIDList.class).getValue();
 
             if (ownedActive.contains(item.getUuid())) {
                 if (item.getBids().isEmpty()) {
@@ -58,10 +57,7 @@ public class AuctionViewSelfNormal implements AuctionView {
                         @Override
                         public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                             SkyBlockPlayer player = (SkyBlockPlayer) p;
-                            ownedActive.remove(item.getUuid());
-                            player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_OWNED, DatapointUUIDList.class).setValue(ownedActive);
-                            ownedInactive.add(item.getUuid());
-                            player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_INACTIVE_OWNED, DatapointUUIDList.class).setValue(ownedInactive);
+                            if (!AuctionRules.claimOwned(player, item.getUuid())) return;
                             player.closeInventory();
 
                             player.addAndUpdateItem(item.getItem());
@@ -80,16 +76,10 @@ public class AuctionViewSelfNormal implements AuctionView {
                         @Override
                         public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                             SkyBlockPlayer player = (SkyBlockPlayer) p;
-                            double coins = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.COINS, DatapointDouble.class).getValue();
-                            long highestBid = item.getBids().stream().max(Comparator.comparingLong(AuctionItem.Bid::value)).map(AuctionItem.Bid::value).orElse(0L);
-                            player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.COINS, DatapointDouble.class).setValue(coins + highestBid);
-
-                            ownedActive.remove(item.getUuid());
-                            player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_OWNED, DatapointUUIDList.class).setValue(ownedActive);
-                            ownedInactive.add(item.getUuid());
-                            player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_INACTIVE_OWNED, DatapointUUIDList.class).setValue(ownedInactive);
-
-                            player.sendMessage(Text.key("gui_auction.view_self_normal.collected_coins", highestBid));
+                            if (!AuctionRules.claimOwned(player, item.getUuid())) return;
+                            long proceeds = AuctionRules.getProceeds(item.getHighestBid().value());
+                            player.addCoins(proceeds);
+                            player.sendMessage(Text.key("gui_auction.view_self_normal.collected_coins", proceeds));
                             player.closeInventory();
                         }
 

@@ -1,5 +1,6 @@
 package net.swofty.type.crimsonisle.dojo;
 
+import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Pos;
@@ -45,6 +46,7 @@ class DojoSessionTest {
     @BeforeAll
     static void initialize() {
         MinecraftServer.init();
+        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
         instance = MinecraftServer.getInstanceManager().createInstanceContainer();
     }
 

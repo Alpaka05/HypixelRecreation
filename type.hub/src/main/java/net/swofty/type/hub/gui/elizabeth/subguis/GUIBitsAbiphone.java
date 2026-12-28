@@ -1,5 +1,6 @@
 package net.swofty.type.hub.gui.elizabeth.subguis;
 
+import net.swofty.type.hub.gui.elizabeth.CommunityShopItem;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.Inventory;
@@ -7,14 +8,11 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.hub.gui.elizabeth.GUIBitsShop;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class GUIBitsAbiphone extends HypixelInventoryGUI {
@@ -28,37 +26,16 @@ public class GUIBitsAbiphone extends HypixelInventoryGUI {
         set(GUIClickableItem.getGoBackItem(31, new GUIBitsShop()));
 
         set(new GUIClickableItem(12) {
-            final int price = 6450;
-            final ItemType item = ItemType.ABIPHONE_CONTACTS_TRIO;
+            final CommunityShopItem item = new CommunityShopItem(ItemType.ABIPHONE_CONTACTS_TRIO, 6450, 1);
 
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                SkyBlockPlayer player = (SkyBlockPlayer) p;
-                if (player.getBits() >= price) {
-                    SkyBlockItem skyBlockItem = new SkyBlockItem(item);
-                    ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
-                    SkyBlockItem finalItem = new SkyBlockItem(itemStack.build());
-                    if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS)) {
-                        player.addAndUpdateItem(finalItem);
-                        player.removeBits(price);
-                    } else {
-                        new GUIBitsConfirmBuy(finalItem, price).open(player);
-                    }
-                } else {
-                    player.sendMessage("<c>You don't have enough Bits to buy that!");
-                }
+                item.click((SkyBlockPlayer) p, new GUIBitsAbiphone());
             }
 
             @Override
             public ItemStack.Builder getItem(HypixelPlayer p) {
-                SkyBlockItem skyBlockItem = new SkyBlockItem(item);
-                ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
-                return ItemStacks.appendLore(itemStack, """
-                        \s
-                        <7>Cost
-                        <b>{:,} Bits
-                        <r>\s
-                        <e>Click to trade!""", price);
+                return item.display();
             }
         });
         set(new GUIClickableItem(14) {

@@ -27,8 +27,6 @@ public class DatapointAccessoryPowers extends SkyBlockDatapoint<DatapointAccesso
             value.templates.forEach((slot, template) -> templates.put(String.valueOf(slot), tuning(template)));
             object.put("templates", templates);
             object.put("jacobus_upgrades", value.jacobusUpgrades);
-            object.put("community_upgrades", value.communityUpgrades);
-            object.put("community_upgrade_end", value.communityUpgradeEnd);
             object.put("redstone_miner_quest", value.redstoneMinerQuest);
             object.put("met_maxwell", value.metMaxwell);
             return object.toString();
@@ -52,8 +50,6 @@ public class DatapointAccessoryPowers extends SkyBlockDatapoint<DatapointAccesso
                 powers.templates.put(Integer.parseInt(slot), tuning(templates.getJSONObject(slot)));
             }
             powers.jacobusUpgrades = object.optInt("jacobus_upgrades");
-            powers.communityUpgrades = object.optInt("community_upgrades");
-            powers.communityUpgradeEnd = object.optLong("community_upgrade_end");
             powers.redstoneMinerQuest = object.optBoolean("redstone_miner_quest");
             powers.metMaxwell = object.optBoolean("met_maxwell");
             return powers;
@@ -97,8 +93,6 @@ public class DatapointAccessoryPowers extends SkyBlockDatapoint<DatapointAccesso
         /** Unlocked template slots, an empty tuning means nothing is saved in the slot. */
         private final Map<Integer, Map<TuningStat, Integer>> templates = new TreeMap<>(Map.of(1, Map.of()));
         private int jacobusUpgrades;
-        private int communityUpgrades;
-        private long communityUpgradeEnd;
         private boolean redstoneMinerQuest;
         private boolean metMaxwell;
     }
