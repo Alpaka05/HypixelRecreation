@@ -10,6 +10,7 @@ import net.swofty.type.skyblockgeneric.crimson.DojoTest;
 import net.swofty.type.skyblockgeneric.crimson.FactionQuest;
 import net.swofty.type.skyblockgeneric.crimson.ReputationTier;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -38,6 +39,7 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             json.put("requestedFlower", value.requestedFlower);
             json.put("dojoScores", names(value.dojoScores));
             json.put("claimedBelts", value.claimedBelts.stream().map(Enum::name).toList());
+            json.put("kuudraWaves", names(value.kuudraWaves));
             json.put("matriarchDay", value.matriarchDay);
             json.put("pearlsCollected", value.pearlsCollected);
             json.put("perfumesUsed", value.perfumesUsed);
@@ -63,6 +65,8 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             JSONObject scores = object.getJSONObject("dojoScores");
             scores.keySet().forEach(key -> data.dojoScores.put(DojoTest.valueOf(key), scores.getInt(key)));
             object.getJSONArray("claimedBelts").forEach(name -> data.claimedBelts.add(DojoBelt.valueOf((String) name)));
+            JSONObject waves = object.optJSONObject("kuudraWaves", new JSONObject());
+            waves.keySet().forEach(key -> data.kuudraWaves.put(KuudraTier.valueOf(key), waves.getInt(key)));
             data.matriarchDay = object.optLong("matriarchDay", -1);
             data.pearlsCollected = object.optInt("pearlsCollected");
             data.perfumesUsed = object.optInt("perfumesUsed");
@@ -105,6 +109,7 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
         private @Nullable String requestedFlower;
         private final Map<DojoTest, Integer> dojoScores = new EnumMap<>(DojoTest.class);
         private final Set<DojoBelt> claimedBelts = EnumSet.noneOf(DojoBelt.class);
+        private final Map<KuudraTier, Integer> kuudraWaves = new EnumMap<>(KuudraTier.class);
 
         private long matriarchDay = -1;
         private int pearlsCollected;
@@ -168,6 +173,17 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             if (score <= getDojoScore(test)) return false;
             dojoScores.put(test, score);
             return true;
+        }
+
+        /** The highest wave of Kuudra's minions defeated in this or a higher tier. */
+        public int getHighestKuudraWave(KuudraTier tier) {
+            return kuudraWaves.entrySet().stream()
+                    .filter(entry -> entry.getKey().compareTo(tier) >= 0)
+                    .mapToInt(Map.Entry::getValue).max().orElse(0);
+        }
+
+        public void recordKuudraWave(KuudraTier tier, int wave) {
+            kuudraWaves.merge(tier, wave, Math::max);
         }
 
         public int getTotalDojoScore() {

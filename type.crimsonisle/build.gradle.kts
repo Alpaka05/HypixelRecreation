@@ -28,3 +28,16 @@ dependencies {
     implementation(libs.tinylog.impl)
     implementation(libs.joml)
 }
+
+val testConfiguration by tasks.registering(Copy::class) {
+    from(rootDir.resolve("configuration/skyblock")) {
+        include("shards.yml", "items/kuudra.yml", "items/crimson_faction_shop.yml", "levels/*.yml", "collections/*.yml")
+    }
+    into(layout.buildDirectory.dir("tmp/test/configuration/skyblock"))
+}
+
+tasks.test {
+    // The shards are read from the working directory, into which the settings loader also writes.
+    dependsOn(testConfiguration)
+    workingDir = temporaryDir
+}

@@ -3,11 +3,14 @@ package net.swofty.type.crimsonisle.npcs;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.coordinate.Pos;
+import net.swofty.type.crimsonisle.kuudra.KuudraPlayer;
+import net.swofty.type.crimsonisle.kuudra.KuudraQueue;
 import net.swofty.type.generic.entity.npc.NPCOption;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonFaction;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionBringElleItems;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionExploreCrimsonIsle;
@@ -24,6 +27,8 @@ import java.util.Map;
 
 /** Elle moves around the island as her quest advances, so there is one NPC per place she waits at. */
 public class NPCElle extends CrimsonNpc {
+    /** Where players stand when they come back from Kuudra. */
+    public static final Pos SKULL_ARRIVAL = Place.FORGOTTEN_SKULL.position.add(0, 0, 1);
     private static final Map<Place, NPCElle> ELLES = new EnumMap<>(Place.class);
 
     private final Place place;
@@ -39,7 +44,8 @@ public class NPCElle extends CrimsonNpc {
         STRONGHOLD(new Pos(-360.5, 86, -517.5)),
         DRAGONTAIL(new Pos(-563.5, 98, -681.5)),
         CHIEFS_HUT(new Pos(-595.5, 108, -671.5)),
-        COMMUNITY_CENTER(new Pos(-125.5, 92, -761.5));
+        COMMUNITY_CENTER(new Pos(-125.5, 92, -761.5)),
+        FORGOTTEN_SKULL(new Pos(-369, 113, -1026));
 
         private final Pos position;
     }
@@ -67,6 +73,8 @@ public class NPCElle extends CrimsonNpc {
             case STRONGHOLD -> missions.isCurrentlyActive(MissionBringElleItems.ID);
             case DRAGONTAIL -> missions.isCurrentlyActive(MissionExploreCrimsonIsle.ID);
             case CHIEFS_HUT, COMMUNITY_CENTER -> missions.hasCompleted(MissionExploreCrimsonIsle.ID);
+            case FORGOTTEN_SKULL -> CrimsonIsleService.getData(player).getFaction() != null
+                    && !KuudraTier.BASIC.isCompletedBy(player);
         };
     }
 
@@ -80,7 +88,16 @@ public class NPCElle extends CrimsonNpc {
             case STRONGHOLD -> collectItems(player);
             case DRAGONTAIL -> setRandomDialogue(player, "explore-", 2);
             case CHIEFS_HUT, COMMUNITY_CENTER -> talkAboutFactions(player);
+            case FORGOTTEN_SKULL -> offerKuudra(player);
         }
+    }
+
+    private void offerKuudra(SkyBlockPlayer player) {
+        String question = hasSpoken(player, "kuudra") ? "kuudra-again" : "kuudra";
+        markSpoken(player, "kuudra");
+        setDialogue(player, question).thenRun(() -> NPCOption.sendOption(player, "elle_kuudra", true, List.of(
+                option("yes", NamedTextColor.GREEN, "YES", () -> KuudraQueue.start((KuudraPlayer) player, KuudraTier.BASIC)),
+                option("no", NamedTextColor.RED, "NO", () -> setDialogue(player, "kuudra-declined")))));
     }
 
     private void askForHelp(SkyBlockPlayer player) {
@@ -252,7 +269,15 @@ public class NPCElle extends CrimsonNpc {
                 dialogue("switch-BARBARIAN",
                         "So you want to join the Barbarian Faction then..."),
                 dialogue("stay",
-                        "Great!")
+                        "Great!"),
+                dialogue("kuudra",
+                        "<7>" + player.getUsername() + " <f>if you know other strong adventurers, now is the time to bring them.",
+                        "This monster is something else, trust me.",
+                        "Are you ready to fight?"),
+                dialogue("kuudra-again",
+                        "Are you ready?"),
+                dialogue("kuudra-declined",
+                        "Come back when you are ready, hurry up!")
         };
     }
 

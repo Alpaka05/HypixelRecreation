@@ -296,7 +296,7 @@ public enum RegionType {
     // Dungeons
     DUNGEON_HUB("Dungeon Hub"),
     CATACOMBS("Catacombs"),
-    KUUDRA_HOLLOW("Kuudra's Hollow");
+    KUUDRA_HOLLOW("Kuudra's Hollow", NamedTextColor.RED);
 
     private final String name;
     private final TextColor color;
