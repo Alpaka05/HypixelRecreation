@@ -2,6 +2,7 @@ package net.swofty.dungeons.catacombs;
 
 public enum CatacombsDungeonSize {
     TINY(4, 4),
+    TINY_TALL(4, 5),
     SMALL(5, 5),
     MEDIUM_TALL(5, 6),
     MEDIUM(6, 6),

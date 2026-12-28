@@ -14,7 +14,7 @@ public record CatacombsRunConfig(
 ) {
     public CatacombsRunConfig {
         partyClasses = Map.copyOf(partyClasses);
-        if (!floor.rules().allowsPartySize(partyClasses.size())) {
+        if (partyClasses.isEmpty() || partyClasses.size() > floor.rules().maximumPartySize()) {
             throw new IllegalArgumentException("Invalid Catacombs party size " + partyClasses.size());
         }
     }

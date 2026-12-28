@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 public enum CatacombsFloor {
     ENTRANCE("Entrance", "The Watcher", CatacombsDungeonSize.TINY, 0, -1),
-    FLOOR_ONE("Floor I", "Bonzo", CatacombsDungeonSize.TINY, 1, 24),
+    FLOOR_ONE("Floor I", "Bonzo", CatacombsDungeonSize.TINY_TALL, 1, 24),
     FLOOR_TWO("Floor II", "Scarf", CatacombsDungeonSize.SMALL, 3, 26),
     FLOOR_THREE("Floor III", "The Professor", CatacombsDungeonSize.SMALL, 5, 28),
     FLOOR_FOUR("Floor IV", "Thorn", CatacombsDungeonSize.SMALL, 9, 30),

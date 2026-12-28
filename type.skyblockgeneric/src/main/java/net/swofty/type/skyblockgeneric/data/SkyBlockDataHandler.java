@@ -43,6 +43,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCommissions;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDeaths;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointExperimentation;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointFairySouls;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
@@ -540,6 +541,15 @@ public class SkyBlockDataHandler extends DataHandler {
 
         SLAYER("slayer", false, false, false,
                 DatapointSlayer.class, new DatapointSlayer("slayer")),
+
+        DUNGEONS("dungeons", false, false, false,
+                DatapointDungeons.class, new DatapointDungeons("dungeons")),
+
+        WITHER_ESSENCE("wither_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("wither_essence", 0L)),
+
+        UNDEAD_ESSENCE("undead_essence", false, false, false,
+                DatapointLong.class, new DatapointLong("undead_essence", 0L)),
 
         RACE_BEST_TIME("race_best_time", false, false, false, DatapointMapStringLong.class,
                 new DatapointMapStringLong("race_best_time")),

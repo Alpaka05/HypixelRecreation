@@ -140,7 +140,12 @@ public final class CatacombsRunState {
     }
 
     public DungeonScoreBreakdown score() {
-        return new DungeonScoreBreakdown(skillScore(), explorationScore(), speedScore(), bonusScore());
+        double multiplier = config.floor().rules().scoreMultiplier();
+        return new DungeonScoreBreakdown(
+                (int) Math.round(skillScore() * multiplier),
+                (int) Math.round(explorationScore() * multiplier),
+                (int) Math.round(speedScore() * multiplier),
+                (int) Math.round(bonusScore() * multiplier));
     }
 
     public Map<String, Integer> scoreTrace() {
@@ -182,13 +187,15 @@ public final class CatacombsRunState {
         if (spiritPetFirstDeathReduction && deaths > 0) {
             deathPenalty--;
         }
-        return clamp(100 - deathPenalty - failedPuzzles * 10, 20, 100);
+        int roomScore = (int) Math.floor(80 * ratio(completedRooms, config.totalRooms()));
+        return 20 + clamp(roomScore - deathPenalty - failedPuzzles * 10, 0, 80);
     }
 
     private int explorationScore() {
         double roomCompletion = ratio(completedRooms, config.totalRooms());
-        double secretCompletion = ratio(secretsFound, config.totalSecrets());
-        return clamp((int) Math.floor(roomCompletion * 60 + secretCompletion * 40), 0, 100);
+        double requiredSecrets = config.totalSecrets() * config.floor().rules().requiredSecretRatio();
+        double secretCompletion = requiredSecrets <= 0 ? 1 : Math.min(1, secretsFound / requiredSecrets);
+        return (int) Math.floor(roomCompletion * 60) + (int) Math.floor(secretCompletion * 40);
     }
 
     private int speedScore() {
@@ -202,11 +209,7 @@ public final class CatacombsRunState {
     }
 
     private int bonusScore() {
-        int bonus = Math.min(5, crypts);
-        if (secretsFound >= config.totalSecrets()) {
-            bonus += 5;
-        }
-        return clamp(bonus, 0, config.floor().rules().bonusScoreCap());
+        return clamp(Math.min(5, crypts), 0, config.floor().rules().bonusScoreCap());
     }
 
     private int speedPenalty(double percentOver) {

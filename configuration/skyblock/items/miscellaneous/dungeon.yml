@@ -78,3 +78,52 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 1259231a946987ea53141789a09496f098d6ecac412a01e0a24c906a99fdbd9a
+  - id: RECOMBOBULATOR_3000
+    rarity: LEGENDARY
+    material: PLAYER_HEAD
+    name: "Recombobulator 3000"
+  - id: BONZO_MASK
+    rarity: RARE
+    material: PLAYER_HEAD
+    name: "Bonzos Mask"
+    default_statistics:
+      health: 100
+      defense: 100
+      intelligence: 100
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Bonzo's Mask
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 1
+  - id: BALLOON_SNAKE
+    rarity: RARE
+    material: PLAYER_HEAD
+    name: "Balloon Snake"
+    default_statistics:
+      health: 10
+      intelligence: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+  - id: RED_NOSE
+    rarity: RARE
+    material: PLAYER_HEAD
+    name: "Red Nose"
+    components:
+      - id: SELLABLE
+        value: 1.0
+  - id: NECROMANCER_BROOCH
+    rarity: RARE
+    material: PLAYER_HEAD
+    name: "Necromancers Brooch"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Necromancer's Brooch
+      - id: SELLABLE
+        value: 1.0

@@ -29,6 +29,7 @@ public final class BalanceConfigurations {
             Map.entry(ServerType.SKYBLOCK_GARDEN, DEFAULT_CHAIN),
             Map.entry(ServerType.SKYBLOCK_HUB, DEFAULT_CHAIN),
             Map.entry(ServerType.SKYBLOCK_DUNGEON_HUB, DEFAULT_CHAIN),
+            Map.entry(ServerType.SKYBLOCK_DUNGEON, DEFAULT_CHAIN),
             Map.entry(ServerType.SKYBLOCK_THE_FARMING_ISLANDS, DEFAULT_CHAIN),
             Map.entry(ServerType.SKYBLOCK_SPIDERS_DEN, DEFAULT_CHAIN),
             Map.entry(ServerType.SKYBLOCK_THE_END, DEFAULT_CHAIN),

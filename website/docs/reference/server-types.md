@@ -16,6 +16,7 @@ These server types are part of the SkyBlock gamemode and share SkyBlock-specific
 | `SKYBLOCK_THE_END`             | The End          | `hypixel_skyblock_the_end.polar`                        |
 | `SKYBLOCK_CRIMSON_ISLE`        | Crimson Isle     | `hypixel_skyblock_crimson_isle.polar`                   |
 | `SKYBLOCK_DUNGEON_HUB`         | Dungeon Hub      | `hypixel_skyblock_dungeon_hub.polar`                    |
+| `SKYBLOCK_DUNGEON`             | Catacombs runs   | None, floors are generated (needs `ServiceOrchestrator` and `ServiceParty`) |
 | `SKYBLOCK_THE_FARMING_ISLANDS` | Farming Islands  | `hypixel_skyblock_hub.polar`                            |
 | `SKYBLOCK_GOLD_MINE`           | Gold Mine        | `hypixel_skyblock_gold_mine.polar`                      |
 | `SKYBLOCK_DEEP_CAVERNS`        | Deep Caverns     | `hypixel_skyblock_deep_caverns.polar`                   |
