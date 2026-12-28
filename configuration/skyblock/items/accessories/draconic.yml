@@ -17,6 +17,28 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 11c51b946cb484b9c76b2c5bf5eab0c74c9ced95f35aa81e699bd5d9b57e20f
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABB"
+              - "BCB"
+              - "BBA"
+            ingredients:
+              A:
+                type: RITUAL_RESIDUE
+                amount: 1
+              B:
+                type: MITE_GEL
+                amount: 16
+              C:
+                type: ABSOLUTE_ENDER_PEARL
+                amount: 32
+            result:
+              type: DRACONIC_TALISMAN
+              amount: 1
 
   - id: DRACONIC_RING
     material: PLAYER_HEAD
@@ -36,6 +58,31 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: fee1e74047277a70661a8eaf9c4c6ebf83554b275a16816ec79bba1bce320434
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ADA"
+            ingredients:
+              A:
+                type: RITUAL_RESIDUE
+                amount: 1
+              B:
+                type: MITE_GEL
+                amount: 32
+              C:
+                type: DRACONIC_TALISMAN
+                amount: 1
+              D:
+                type: TESSELLATED_ENDER_PEARL
+                amount: 1
+            result:
+              type: DRACONIC_RING
+              amount: 1
 
   - id: DRACONIC_ARTIFACT
     material: PLAYER_HEAD
@@ -55,3 +102,28 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: ead7dcbe93401b3d3b4e5222ef8097aef4431f48064d0a0531fa0952c211e0e6
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ABA"
+            ingredients:
+              A:
+                type: RITUAL_RESIDUE
+                amount: 3
+              B:
+                type: TESSELLATED_ENDER_PEARL
+                amount: 1
+              C:
+                type: MITE_GEL
+                amount: 64
+              D:
+                type: DRACONIC_RING
+                amount: 1
+            result:
+              type: DRACONIC_ARTIFACT
+              amount: 1

@@ -1,0 +1,406 @@
+items:
+  - id: CONDENSED_FERMENTO
+    material: PAPER
+    name: "Condensed Fermento"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 2250000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/condensed_fermento
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: FERMENTO
+                amount: 1
+            result:
+              type: CONDENSED_FERMENTO
+              amount: 1
+
+  - id: HELIANTHUS
+    material: PLAYER_HEAD
+    name: "Helianthus"
+    rarity: LEGENDARY
+    lore:
+      - "<7>The Crème de la Crop"
+    components:
+      - id: SELLABLE
+        value: 500000
+      - id: SKULL_HEAD
+        texture: a98ac9224491a9dd480531bd971591724ce29921ec8f141461276f1bf3a59ed3
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/helianthus
+
+  - id: CONDENSED_HELIANTHUS
+    material: PAPER
+    name: "Condensed Helianthus"
+    rarity: LEGENDARY
+    lore:
+      - "<7>The Crème de la Crop"
+    components:
+      - id: SELLABLE
+        value: 4500000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/condensed_helianthus
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: HELIANTHUS
+                amount: 1
+            result:
+              type: CONDENSED_HELIANTHUS
+              amount: 1
+
+  - id: CARROT_ZEST
+    material: FIRE_CORAL
+    name: "Carrot Zest"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Dropped rarely from <b>Carrot <7>during"
+      - "<7>the <e>Harvest Feast <7>event."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: CANE_KNOT
+    material: KELP
+    name: "Cane Knot"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Dropped rarely from <b>Sugar Cane"
+      - "<7>during the <e>Harvest Feast <7>event."
+      - ""
+      - "<7>A bundle of Sugar Cane so tied up"
+      - "<7>that it questions our understanding"
+      - "<7>of friction and thermodynamics."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VISITORS_GRATITUDE
+    material: PAPER
+    name: "Visitors' Gratitude"
+    rarity: COMMON
+    lore:
+      - "<7>You made someone smile today! <d>❤"
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/community_center/mayor/finnegan/visitors_gratitude
+
+  - id: CARROT_COLORED_VINYL_SET
+    material: HOPPER_MINECART
+    name: "Carrot-Colored Vinyl Set"
+    rarity: RARE
+    lore:
+      - "<7>Fill this with any <a>5 <7>Pest Vinyls."
+      - ""
+      - "<7>Once full, you may gift this to a"
+      - "<b>Visitor <7>to <d>charm <7>them."
+      - ""
+      - "<d>Charmed Visitors <7>can give better"
+      - "<7>rewards next time they visit!"
+    components:
+      - id: INTERACTABLE
+        handler_id: VINYL_SET_INTERACT
+      - id: LORE_UPDATE
+        handler_id: VINYL_SET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "B B"
+              - "BBB"
+            ingredients:
+              A:
+                type: CARROT_ZEST
+                amount: 3
+              B:
+                type: ENCHANTED_OAK_LOG
+                amount: 3
+            result:
+              type: CARROT_COLORED_VINYL_SET
+              amount: 1
+
+  - id: WILTED_BERBERIS
+    material: DEAD_BUSH
+    name: "Wilted Berberis"
+    rarity: COMMON
+    lore:
+      - "<7>The plant equivalent of an alien"
+      - "<7>zombie."
+
+  - id: LUSH_BERBERIS
+    material: LARGE_FERN
+    name: "Lush Berberis"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A wonderful plant!"
+    components:
+      - id: SELLABLE
+        value: 3
+
+  - id: ENCHANTED_LUSH_BERBERIS
+    material: LARGE_FERN
+    name: "Enchanted Lush Berberis"
+    rarity: RARE
+    lore:
+      - "<7>A wonderful enchanted plant!"
+    components:
+      - id: SELLABLE
+        value: 480
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: LUSH_BERBERIS
+                amount: 32
+            result:
+              type: ENCHANTED_LUSH_BERBERIS
+              amount: 1
+
+  - id: BERBERIS_FUEL_INJECTOR
+    material: OAK_TRAPDOOR
+    name: "Berberis Fuel Injector"
+    rarity: RARE
+    lore:
+      - "<8>Minion Upgrade"
+      - ""
+      - "<7>This item can be used as a minion"
+      - "<7>upgrade, only for <e>farming <7>minions."
+      - ""
+      - "<7>Increases the speed of your minion"
+      - "<7>by <a>15%<7>."
+      - ""
+      - "<7>Your minion will occasionally"
+      - "<7>generate <a>Lush Berberis <7>items."
+      - ""
+      - "<5><k>X<5> Rift-Transferable <5><k>X"
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: WILTED_BERBERIS
+                amount: 48
+            result:
+              type: BERBERIS_FUEL_INJECTOR
+              amount: 1
+      - id: MINION_UPGRADE
+        speed_increase: 15.0
+
+  - id: VINYL_PRETTY_FLY
+    material: MUSIC_DISC_STAL
+    name: "Pretty Fly Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts <2>Fly"
+      - "<2>Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_CRICKET_CHOIR
+    material: MUSIC_DISC_CHIRP
+    name: "Cricket Choir Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Cricket Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_CICADA_SYMPHONY
+    material: MUSIC_DISC_BLOCKS
+    name: "Cicada Symphony Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Locust Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_RODENT_REVOLUTION
+    material: MUSIC_DISC_13
+    name: "Rodent Revolution Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts <2>Rat"
+      - "<2>Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_BUZZIN_BEATS
+    material: MUSIC_DISC_WARD
+    name: "Buzzin' Beats Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Mosquito Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_EARTHWORM_ENSEMBLE
+    material: MUSIC_DISC_MALL
+    name: "Earthworm Ensemble Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Earthworm Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_DYNAMITES
+    material: MUSIC_DISC_STRAD
+    name: "DynaMITES Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts <2>Mite"
+      - "<2>Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_WINGS_OF_HARMONY
+    material: MUSIC_DISC_WAIT
+    name: "Wings of Harmony Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts <2>Moth"
+      - "<2>Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_SLOW_AND_GROOVY
+    material: MUSIC_DISC_FAR
+    name: "Slow and Groovy Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts <2>Slug"
+      - "<2>Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_BEETLE
+    material: MUSIC_DISC_MELLOHI
+    name: "Not Just a Pest Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Beetle Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_FIREFLY
+    material: MUSIC_DISC_PIGSTEP
+    name: "Firefly in the Hole Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Firefly Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_IMAGINE_DRAGONFLIES
+    material: MUSIC_DISC_RELIC
+    name: "Imagine Dragonflies Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Dragonfly Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000
+
+  - id: VINYL_PRAY_FOR_ME
+    material: MUSIC_DISC_CREATOR
+    name: "Pray For Me Vinyl"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Place in a <6>Chirping Stereo <7>to play"
+      - "<7>funky tunes for <2> Pests<7>."
+      - ""
+      - "<7>When playing, this vinyl attracts"
+      - "<2>Praying Mantis Pests<7>."
+    components:
+      - id: SELLABLE
+        value: 50000

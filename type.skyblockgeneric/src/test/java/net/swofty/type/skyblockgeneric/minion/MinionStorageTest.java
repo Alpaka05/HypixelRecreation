@@ -260,6 +260,21 @@ class MinionStorageTest {
         MinionAction.onMinionIteration(minion, List.of(item), null);
     }
 
+    @Test
+    void theBerberisInjectorIsLimitedToOneInFiveMinutes() {
+        IslandMinionData.IslandMinion minion = place(MinionRegistry.CLAY, 2);
+        BerberisInjector.onHarvest(minion, 1);
+        assertEquals(Map.of(), contents(minion));
+
+        upgrade(minion, 0, ItemType.BERBERIS_FUEL_INJECTOR);
+        BerberisInjector.onHarvest(minion, 1);
+        BerberisInjector.onHarvest(minion, BerberisInjector.COOLDOWN_MS);
+        assertEquals(Map.of(ItemType.LUSH_BERBERIS, 1), contents(minion));
+        BerberisInjector.produceOffline(minion, 2 * BerberisInjector.COOLDOWN_MS + 1);
+        assertEquals(Map.of(ItemType.LUSH_BERBERIS, 3), contents(minion));
+        assertTrue(MinionRegistry.WHEAT.isFarmingMinion() && !MinionRegistry.COBBLESTONE.isFarmingMinion());
+    }
+
     private static void upgrade(IslandMinionData.IslandMinion minion, int index, ItemType type) {
         minion.getExtensionData().setData(MinionExtensions.UPGRADE_SLOT.getSlots()[index], new MinionUpgradeExtension(type, null));
     }

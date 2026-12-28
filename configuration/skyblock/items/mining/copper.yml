@@ -1,0 +1,54 @@
+items:
+  - id: COPPER_INGOT
+    material: COPPER_INGOT
+    name: "Copper Ingot"
+    rarity: COMMON
+    components:
+      - id: SELLABLE
+        value: 0.5
+
+  - id: COPPER_BLOCK
+    material: COPPER_BLOCK
+    name: "Block of Copper"
+    rarity: COMMON
+    components:
+      - id: SELLABLE
+        value: 4.5
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: COPPER_INGOT
+                amount: 1
+            result:
+              type: COPPER_BLOCK
+              amount: 1
+
+  - id: ENCHANTED_COPPER_INGOT
+    material: COPPER_INGOT
+    name: "Enchanted Copper Ingot"
+    rarity: UNCOMMON
+    components:
+      - id: SELLABLE
+        value: 80
+      - id: ENCHANTED
+        recipe_type: MINING
+        item_id: COPPER_INGOT
+
+  - id: ENCHANTED_COPPER_BLOCK
+    material: COPPER_BLOCK
+    name: "Enchanted Copper Block"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 12800
+      - id: ENCHANTED
+        recipe_type: MINING
+        item_id: ENCHANTED_COPPER_INGOT

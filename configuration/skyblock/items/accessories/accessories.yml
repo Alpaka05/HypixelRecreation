@@ -308,6 +308,22 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/autostep_talisman
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "   "
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: ENCHANTED_COPPER_INGOT
+                amount: 1
+            result:
+              type: AUTOSTEP_TALISMAN
+              amount: 1
 
   - id: BEASTSLAYERS_CODEX
     material: PAPER
@@ -554,6 +570,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/exposed_pocket_lightning_rod
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_COPPER_BLOCK
+                amount: 1
+              B:
+                type: POCKET_LIGHTNING_ROD
+                amount: 1
+            result:
+              type: EXPOSED_POCKET_LIGHTNING_ROD
+              amount: 1
 
   - id: FARMER_ORB
     material: PLAYER_HEAD

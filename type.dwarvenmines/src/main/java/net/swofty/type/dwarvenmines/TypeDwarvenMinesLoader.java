@@ -14,6 +14,8 @@ import net.swofty.commons.text.Text;
 import net.swofty.type.dwarvenmines.event.MiningEventManager;
 import net.swofty.type.dwarvenmines.forge.ForgeRecipes;
 import net.swofty.type.dwarvenmines.gui.GUIGemstoneGrinder;
+import net.swofty.type.dwarvenmines.king.DwarvenKing;
+import net.swofty.type.dwarvenmines.king.NPCDwarvenKing;
 import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.SkyBlockTypeLoader;
@@ -99,10 +101,12 @@ public class TypeDwarvenMinesLoader implements SkyBlockTypeLoader {
 
     @Override
     public List<HypixelNPC> getNPCs() {
-        return new ArrayList<>(SkyBlockGenericLoader.loopThroughPackage(
+        List<HypixelNPC> npcs = new ArrayList<>(SkyBlockGenericLoader.loopThroughPackage(
                 "net.swofty.type.dwarvenmines.npcs",
                 HypixelNPC.class
         ).toList());
+        for (DwarvenKing king : DwarvenKing.values()) npcs.add(new NPCDwarvenKing(king));
+        return npcs;
     }
 
 

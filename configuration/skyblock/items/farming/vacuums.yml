@@ -1,0 +1,68 @@
+items:
+  - id: SKYMART_VACUUM
+    material: PAPER
+    name: "SkyMart Vacuum"
+    rarity: COMMON
+    default_statistics:
+      damage: 100
+      farming_fortune: 5
+    lore:
+      - "<7>Can be used to damage <2> Pests<7>."
+      - ""
+      - "<6>Ability: Vacuum <e><l>HOLD RIGHT CLICK"
+      - "<7>Deals <c>100  Damage <7>per second to"
+      - "<7>nearby <2> Pests<7>."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/skymart_vacuum
+
+  - id: SKYMART_TURBO_VACUUM
+    material: PAPER
+    name: "SkyMart Turbo Vacuum"
+    rarity: UNCOMMON
+    default_statistics:
+      damage: 150
+      farming_fortune: 10
+    lore:
+      - "<7>Can be used to damage <2> Pests<7>."
+      - ""
+      - "<6>Ability: Vacuum <e><l>HOLD RIGHT CLICK"
+      - "<7>Deals <c>150  Damage <7>per second to"
+      - "<7>nearby <2> Pests<7>."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/skymart_turbo_vacuum
+
+  - id: SKYMART_HYPER_VACUUM
+    material: PAPER
+    name: "SkyMart Hyper Vacuum"
+    rarity: RARE
+    default_statistics:
+      damage: 200
+      farming_fortune: 15
+    lore:
+      - "<7>Can be used to damage <2> Pests<7>."
+      - ""
+      - "<6>Ability: Vacuum <e><l>HOLD RIGHT CLICK"
+      - "<7>Deals <c>200  Damage <7>per second to"
+      - "<7>nearby <2> Pests<7>."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/skymart_hyper_vacuum
+
+  - id: INFINI_VACUUM
+    material: PAPER
+    name: "InfiniVacuum™"
+    rarity: EPIC
+    default_statistics:
+      damage: 300
+      farming_fortune: 20
+    lore:
+      - "<7>Can be used to damage <2> Pests<7>."
+      - ""
+      - "<6>Ability: Vacuum <e><l>HOLD RIGHT CLICK"
+      - "<7>Deals <c>300  Damage <7>per second to"
+      - "<7>nearby <2> Pests<7>."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/infini_vacuum

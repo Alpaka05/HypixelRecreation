@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.region.mining.handler.MiningHandlers;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
+import org.jetbrains.annotations.Nullable;
 
 @Getter
 public enum MineableBlock {
@@ -84,6 +85,12 @@ public enum MineableBlock {
     MITHRIL_MEDIUM3(Material.PRISMARINE_BRICKS, MiningHandlers.pickaxe(800, 4), MiningBlockClassification.dwarvenMetalBlock()),
     MITHRIL_STRONG(Material.LIGHT_BLUE_WOOL, MiningHandlers.pickaxe(1500, 4), MiningBlockClassification.dwarvenMetalBlock()),
     TITANIUM(Material.POLISHED_DIORITE, MiningHandlers.pickaxe(2000, 5), MiningBlockClassification.dwarvenMetalBlock()),
+    GLACITE(Material.PACKED_ICE, MiningHandlers.pickaxe(6000, 9), MiningBlockClassification.dwarvenMetalBlock()),
+    UMBER_LOW(Material.TERRACOTTA, MiningHandlers.pickaxe(5600, 9), MiningBlockClassification.dwarvenMetalBlock()),
+    UMBER_MEDIUM(Material.BROWN_TERRACOTTA, MiningHandlers.pickaxe(5600, 9), MiningBlockClassification.dwarvenMetalBlock()),
+    UMBER_HIGH(Material.SMOOTH_RED_SANDSTONE, MiningHandlers.pickaxe(5600, 9), MiningBlockClassification.dwarvenMetalBlock()),
+    TUNGSTEN_LOW(Material.INFESTED_COBBLESTONE, MiningHandlers.pickaxe(5600, 9), MiningBlockClassification.dwarvenMetalBlock()),
+    TUNGSTEN_HIGH(Material.CLAY, MiningHandlers.pickaxe(5600, 9), MiningBlockClassification.dwarvenMetalBlock()),
     DWARVEN_GOLD(Material.GOLD_BLOCK, MiningHandlers.pickaxe(600, 3), MiningBlockClassification.oreBlock()),
 
     // Gemstone veins (pickaxe), as blocks and as shards
@@ -148,7 +155,7 @@ public enum MineableBlock {
     }
 
     public boolean isMithril() {
-        return isDwarvenMetal() && this != TITANIUM;
+        return name().startsWith("MITHRIL");
     }
 
     /**
@@ -168,9 +175,9 @@ public enum MineableBlock {
     }
 
     public String getDisplayName() {
-        if (this == TITANIUM) return "Titanium";
+        if (isDwarvenMetal()) return StringUtility.toNormalCase(name().split("_")[0]);
         if (isGemstone()) return StringUtility.toNormalCase(name().split("_")[1]) + " Gemstone";
-        return isMithril() ? "Mithril" : StringUtility.toNormalCase(material.key().value());
+        return StringUtility.toNormalCase(material.key().value());
     }
 
     public static SkyBlockItem asBrokenItem(Material material) {
@@ -179,9 +186,18 @@ public enum MineableBlock {
                 : new SkyBlockItem(material);
     }
 
+    /** Planted carrots, potatoes and cocoa beans are blocks with another name than the item they grow. */
+    public static @Nullable Material materialOf(Block block) {
+        if (block.compare(Block.CARROTS)) return Material.CARROT;
+        if (block.compare(Block.POTATOES)) return Material.POTATO;
+        if (block.compare(Block.COCOA)) return Material.COCOA_BEANS;
+        return Material.fromKey(block.key());
+    }
+
     public static MineableBlock get(Block block) {
+        Material material = materialOf(block);
         for (MineableBlock mineableBlock : values()) {
-            if (block.key().equals(mineableBlock.getMaterial().key()))
+            if (mineableBlock.getMaterial() == material)
                 return mineableBlock;
         }
         return null;

@@ -95,6 +95,10 @@ public enum MinionRegistry {
         }
     }
 
+    public boolean isFarmingMinion() {
+        return minionClass.getPackageName().endsWith(".farming");
+    }
+
     public String getDisplay() {
         return StringUtility.toNormalCase(name()) + " Minion";
     }

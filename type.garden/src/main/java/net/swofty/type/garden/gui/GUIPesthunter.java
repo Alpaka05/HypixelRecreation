@@ -38,6 +38,15 @@ public class GUIPesthunter extends StatelessView {
             "§7Offline pest timer: §e" + pests.getOfflineAccumulatorMs() / 1000 + "s"
         ));
 
+        layout.slot(22, ItemStackCreator.getStack(
+            "§aPesthunter's Wares",
+            Material.EMERALD,
+            1,
+            "§7Trade the §2Pests §7in your vacuum bag!",
+            "",
+            "§eClick to view!"
+        ), (click, c) -> c.push(new GUIPesthunterShop()));
+
         layout.slot(13, ItemStackCreator.getStack(
             "§ePesthunter Bonus",
             Material.CLOCK,

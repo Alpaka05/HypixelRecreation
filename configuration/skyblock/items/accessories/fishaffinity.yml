@@ -131,7 +131,7 @@ items:
                 type: ENCHANTED_RAW_FISH
                 amount: 8
               B:
-                type: ENDSTONE_ROSE
+                type: WILTED_ROSE
                 amount: 4
               C:
                 type: FISH_AFFINITY_ARTIFACT

@@ -14,6 +14,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
+import net.swofty.type.skyblockgeneric.foraging.AgathaContest;
 import net.swofty.type.skyblockgeneric.foraging.ForagingTreeManager;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
@@ -56,7 +57,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
         SkyBlockRegion region = SkyBlockRegion.getRegionOfPosition(event.getBlockPosition());
 
         Block block = event.getBlock();
-        Material material = Material.fromKey(block.name());
+        Material material = MineableBlock.materialOf(block);
 
         // Leaves on public foraging islands are authored parts of their tree. Handle them before
         // region mineability validation so players can remove them and the tree can restore them.
@@ -183,6 +184,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
         ));
 
         for (SkyBlockItem drop : drops) {
+            AgathaContest.onLogs(player, drop.getAttributeHandler().getPotentialType(), drop.getAmount());
             player.giveLoot(drop, drop.getAmount(), harvested.position().asPos());
         }
     }

@@ -14,10 +14,10 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_talisman
       - id: DEFAULT_CRAFTABLE
-        default-craftable: true
+        default-craftable: false
         recipes:
           - type: SHAPED
-            recipe-type: NONE
+            recipe-type: FORAGING
             pattern:
               - " A "
               - "A A"
@@ -46,6 +46,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_ring
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_HONEYCOMB
+                amount: 1
+              B:
+                type: HONEYCOMB_TALISMAN
+                amount: 1
+            result:
+              type: HONEYCOMB_RING
+              amount: 1
 
   - id: HONEYCOMB_ARTIFACT
     material: PAPER
@@ -62,3 +81,22 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_artifact
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_HONEYCOMB
+                amount: 8
+              B:
+                type: HONEYCOMB_RING
+                amount: 1
+            result:
+              type: HONEYCOMB_ARTIFACT
+              amount: 1

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.fishing;
 
+import net.swofty.type.skyblockgeneric.foraging.AgathaContest;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -154,6 +155,7 @@ public final class FishingService {
 
         payload.apply(new CatchAwardContext(player, rod, hook.getSpawnPosition()));
         BayouChapterService.onCatch(player, payload);
+        AgathaContest.onCatch(player, payload);
 
         if (!(payload instanceof CatchPayload.SeaCreature) && payload.skillXp() > 0) {
             player.getSkills().increase(player, SkillCategories.FISHING, payload.skillXp(),

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.lore;
 
+import net.swofty.type.skyblockgeneric.garden.VinylSet;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
@@ -38,6 +39,7 @@ public class LoreRegistry {
                 "<e> ",
                 "<e>Click to open!"
         ), (item, player) -> "<a>SkyBlock Menu <7>(Click)"));
+        register("VINYL_SET", new LoreConfig((item, player) -> VinylSet.lore(item), null));
         register("GOD_POTION", new LoreConfig(Consumables::godPotionLore, null));
         register("HOT_POTATO_BOOK", new LoreConfig((item, player) -> PotatoType.allLores(), null));
         register("FISHING_ROD", new LoreConfig(

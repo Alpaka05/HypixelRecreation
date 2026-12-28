@@ -36,6 +36,7 @@ public final class GardenPestRuntime {
             .collect(Collectors.groupingBy(player -> player.getSkyblockDataHandler().getCurrentProfileId()));
 
         playersByProfile.values().forEach(GardenPestRuntime::tickProfile);
+        GardenPestHunt.cleanUp();
     }
 
     private static void tickProfile(List<SkyBlockPlayer> viewers) {
@@ -48,6 +49,7 @@ public final class GardenPestRuntime {
         GardenData.GardenPestsData pests = GardenGuiSupport.pests(primary);
         long now = System.currentTimeMillis();
 
+        GardenPestHunt.tick(viewers);
         if (pests.getLastSpawnCheckAt() <= 0L) {
             pests.setLastSpawnCheckAt(now);
             return;

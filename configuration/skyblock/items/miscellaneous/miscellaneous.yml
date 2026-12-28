@@ -140,9 +140,14 @@ items:
       - id: SKULL_HEAD
         texture: 40b4648cbd817c7b5fc654c9c054e360d81bbfe1a00f214657a174e3e0d07d21
   - id: EMPERORS_SKULL
-    rarity: UNCOMMON
-    material: PLAYER_HEAD
-    name: "Emperors Skull"
+    material: PAPER
+    name: "Emperor's Skull"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 50000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/emperors_skull
   - id: ANTIQUE_REMEDIES
     rarity: EPIC
     material: AZURE_BLUET

@@ -1,0 +1,136 @@
+items:
+  - id: HELIX_LOG
+    material: STRIPPED_MANGROVE_LOG
+    name: "Helix Log"
+    rarity: COMMON
+    lore:
+      - "<7>A particularly resilient type of log"
+      - "<7>that, should they not know the"
+      - "<7>secret to cutting it, will outlast most"
+      - "<7>foragers."
+    components:
+      - id: SELLABLE
+        value: 20
+
+  - id: ENCHANTED_HELIX_LOG
+    material: STRIPPED_MANGROVE_LOG
+    name: "Enchanted Helix Log"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A hardened mass of helix logs all"
+      - "<7>wrapped around each other in a"
+      - "<7>spiral."
+    components:
+      - id: SELLABLE
+        value: 3200
+      - id: ENCHANTED
+        recipe_type: FORAGING
+        item_id: HELIX_LOG
+
+  - id: HELIXIS
+    material: PAPER
+    name: "Helixis"
+    rarity: RARE
+    lore:
+      - "<7>Perhaps even the trees of Galatea"
+      - "<7>have something to say about its"
+      - "<7>technological intricacies."
+    components:
+      - id: SELLABLE
+        value: 512000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/logs/helixis
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_HELIX_LOG
+                amount: 32
+            result:
+              type: HELIXIS
+              amount: 1
+
+  - id: RUBY_VEILSHROOM
+    material: PAPER
+    name: "Ruby Veilshroom"
+    rarity: COMMON
+    lore:
+      - "<7>Having absorbed the heat of the sun"
+      - "<7>to gain its blazing red coloring, it"
+      - "<7>now exudes a unique warmth."
+    components:
+      - id: SELLABLE
+        value: 5
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom
+
+  - id: ENCHANTED_RUBY_VEILSHROOM
+    material: PAPER
+    name: "Enchanted Ruby Veilshroom"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Ruby Veilshrooms only grow in"
+      - "<7>Torrhus Canyon, nurtured by the"
+      - "<7>relentless heat of the blazing sun"
+      - "<7>beating down upon them."
+    components:
+      - id: SELLABLE
+        value: 800
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom
+      - id: ENCHANTED
+        recipe_type: FORAGING
+        item_id: RUBY_VEILSHROOM
+
+  - id: VEILSHROOM_BUNCH
+    material: PAPER
+    name: "Veilshroom Bunch"
+    rarity: RARE
+    lore:
+      - "<7>A bouquet of ruby veilshrooms. The"
+      - "<7>heat emanating from them can be felt"
+      - "<7>even through the wrapping - best to"
+      - "<7>handle with care."
+    components:
+      - id: SELLABLE
+        value: 128000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/resources/veilshroom_bunch
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_RUBY_VEILSHROOM
+                amount: 32
+            result:
+              type: VEILSHROOM_BUNCH
+              amount: 1
+
+  - id: ENCHANTED_HONEYCOMB
+    material: HONEYCOMB
+    name: "Enchanted Honeycomb"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A block of sparkling honey. It smells"
+      - "<7>incredible."
+    components:
+      - id: SELLABLE
+        value: 16000
+      - id: ENCHANTED
+        recipe_type: FORAGING
+        item_id: HONEYCOMB

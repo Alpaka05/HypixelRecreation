@@ -52,6 +52,7 @@ public final class TreeGiftService {
                 continue;
             }
             awardPlayer(player, treeType, sizeMultiplier, rewardScale, share);
+            AgathaContest.onTreeGift(player);
         }
     }
 

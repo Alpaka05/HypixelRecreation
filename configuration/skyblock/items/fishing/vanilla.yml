@@ -13,6 +13,22 @@ items:
       - id: PLACEABLE
       - id: SELLABLE
         value: 12.0
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: TUNGSTEN
+                chance: 1
+                amount: 3
+          - conditions: null
+            drops:
+              - item: CLAY
+                chance: 1
+                amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 75.0
   - id: RAW_FISH
     material: cod
     name: "Raw Fish"

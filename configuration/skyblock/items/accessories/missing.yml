@@ -434,6 +434,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/oxidized_pocket_lightning_rod
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_COPPER_BLOCK
+                amount: 8
+              B:
+                type: WEATHERED_POCKET_LIGHTNING_ROD
+                amount: 1
+            result:
+              type: OXIDIZED_POCKET_LIGHTNING_ROD
+              amount: 1
   - id: PANDORAS_BOX
     material: PLAYER_HEAD
     name: "Pandora's Box"
@@ -713,6 +732,22 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/pocket_lightning_rod
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - " A "
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_COPPER_INGOT
+                amount: 16
+            result:
+              type: POCKET_LIGHTNING_ROD
+              amount: 1
   - id: PUNCHCARD_ARTIFACT
     material: PLAYER_HEAD
     name: "Punchcard Artifact"
@@ -1126,6 +1161,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/weathered_pocket_lightning_rod
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_COPPER_BLOCK
+                amount: 2
+              B:
+                type: EXPOSED_POCKET_LIGHTNING_ROD
+                amount: 1
+            result:
+              type: WEATHERED_POCKET_LIGHTNING_ROD
+              amount: 1
   - id: WEDDING_RING_0
     material: GOLD_NUGGET
     name: "Shiny Yellow Rock"

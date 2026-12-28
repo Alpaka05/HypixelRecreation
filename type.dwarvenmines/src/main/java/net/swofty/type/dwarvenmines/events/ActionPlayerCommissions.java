@@ -33,7 +33,7 @@ public class ActionPlayerCommissions implements HypixelEventClass {
 	@PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
 	public void onBlockMined(CustomBlockBreakEvent event) {
 		MineableBlock block = MineableBlock.get(event.getMaterial().block());
-		if (block == null || !block.isDwarvenMetal()) return;
+		if (block == null || !block.isMithril() && block != MineableBlock.TITANIUM) return;
 
 		SkyBlockRegion region = SkyBlockRegion.getRegionOfPosition(event.getPoint());
 		Objective.BlockTarget target = block == MineableBlock.TITANIUM

@@ -27,4 +27,5 @@ dependencies {
     implementation("dev.hollowcube:polar:1.15.0")
     implementation("it.unimi.dsi:fastutil:8.5.18")
     implementation("dev.hollowcube:schem:2.0.1")
+    testImplementation(libs.minestom)
 }

@@ -1,0 +1,21 @@
+items:
+  - id: INFESTED_COBBLESTONE
+    material: INFESTED_COBBLESTONE
+    rarity: COMMON
+    components:
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: TUNGSTEN
+                chance: 1
+                amount: 1
+          - conditions: null
+            drops:
+              - item: INFESTED_COBBLESTONE
+                chance: 1
+                amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 75.0

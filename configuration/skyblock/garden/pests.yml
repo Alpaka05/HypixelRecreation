@@ -19,17 +19,17 @@ fortune_penalties:
   - { pests: 7, percent: 50 }
   - { pests: 8, percent: 75 }
 registry:
-  - { id: FLY, display_name: Fly, crop: WHEAT, garden_level: 5, sprayonator_item: DUNG, vinyl: PRETTY_FLY_VINYL }
-  - { id: CRICKET, display_name: Cricket, crop: CARROT, garden_level: 5, sprayonator_item: HONEY_JAR, vinyl: CRICKET_CHOIR_VINYL }
-  - { id: LOCUST, display_name: Locust, crop: POTATO, garden_level: 5, sprayonator_item: PLANT_MATTER, vinyl: CICADA_SYMPHONY_VINYL }
-  - { id: RAT, display_name: Rat, crop: PUMPKIN, garden_level: 5, sprayonator_item: TASTY_CHEESE, vinyl: RODENT_REVOLUTION_VINYL }
-  - { id: MOSQUITO, display_name: Mosquito, crop: SUGAR_CANE, garden_level: 5, sprayonator_item: COMPOST, vinyl: BUZZIN_BEATS_VINYL }
-  - { id: EARTHWORM, display_name: Earthworm, crop: MELON_SLICE, garden_level: 6, sprayonator_item: null, vinyl: EARTHWORM_ENSEMBLE_VINYL }
-  - { id: MITE, display_name: Mite, crop: CACTUS, garden_level: 7, sprayonator_item: TASTY_CHEESE, vinyl: DYNAMITES_VINYL }
-  - { id: MOTH, display_name: Moth, crop: COCOA_BEANS, garden_level: 8, sprayonator_item: HONEY_JAR, vinyl: WINGS_OF_HARMONY_VINYL }
-  - { id: SLUG, display_name: Slug, crop: MUSHROOM, garden_level: 9, sprayonator_item: PLANT_MATTER, vinyl: SLOW_AND_GROOVY_VINYL }
-  - { id: BEETLE, display_name: Beetle, crop: NETHER_WART, garden_level: 10, sprayonator_item: DUNG, vinyl: NOT_JUST_A_PEST_VINYL }
-  - { id: FIREFLY, display_name: Firefly, crop: MOONFLOWER, garden_level: 11, sprayonator_item: JELLY, vinyl: FIREFLY_IN_THE_HOLE_VINYL, night_only: true }
-  - { id: DRAGONFLY, display_name: Dragonfly, crop: SUNFLOWER, garden_level: 11, sprayonator_item: null, vinyl: IMAGINE_DRAGONFLIES_VINYL, day_only: true }
-  - { id: PRAYING_MANTIS, display_name: Praying Mantis, crop: WILD_ROSE, garden_level: 12, sprayonator_item: null, vinyl: PRAY_FOR_ME_VINYL }
-  - { id: FIELD_MOUSE, display_name: Field Mouse, crop: RANDOM, garden_level: 5, trap_only: true }
+  - { id: FLY, display_name: Fly, crop: WHEAT, garden_level: 5, sprayonator_item: DUNG, vinyl: VINYL_PRETTY_FLY, texture: 9d90e777826a52461368e26d1b2e19bfa1ba582d602483e545f4124d0f731842 }
+  - { id: CRICKET, display_name: Cricket, crop: CARROT, garden_level: 5, sprayonator_item: HONEY_JAR, vinyl: VINYL_CRICKET_CHOIR, texture: a24c69f96ce556221e195c8ef2bfad71ebf7f95f5ae914a484a8d0ec21672674 }
+  - { id: LOCUST, display_name: Locust, crop: POTATO, garden_level: 5, sprayonator_item: PLANT_MATTER, vinyl: VINYL_CICADA_SYMPHONY, texture: 4b24a482a32db1ea78fb98060b0c2fa4a373cbd18a68edddeb7419455a59cda9 }
+  - { id: RAT, display_name: Rat, crop: PUMPKIN, garden_level: 5, sprayonator_item: TASTY_CHEESE, vinyl: VINYL_RODENT_REVOLUTION, texture: a8abb471db0ab78703011979dc8b40798a941f3a4dec3ec61cbeec2af8cffe8 }
+  - { id: MOSQUITO, display_name: Mosquito, crop: SUGAR_CANE, garden_level: 5, sprayonator_item: COMPOST, vinyl: VINYL_BUZZIN_BEATS, texture: 52a9fe05bc663efcd12e56a3ccc5ec035bf577b78708548b6f4ffcf1d30eccfe }
+  - { id: EARTHWORM, display_name: Earthworm, crop: MELON_SLICE, garden_level: 6, sprayonator_item: null, vinyl: VINYL_EARTHWORM_ENSEMBLE, texture: 6403ba4027a333d8d2fd32ab59d1cfdbaa7d908d80d2381db2a69cbe65450ad8 }
+  - { id: MITE, display_name: Mite, crop: CACTUS, garden_level: 7, sprayonator_item: TASTY_CHEESE, vinyl: VINYL_DYNAMITES, texture: be6baf6431a9daa2ca604d5a3c26e9a761d5952f0817174a4fe0b764616e21ff }
+  - { id: MOTH, display_name: Moth, crop: COCOA_BEANS, garden_level: 8, sprayonator_item: HONEY_JAR, vinyl: VINYL_WINGS_OF_HARMONY, texture: 65485c4b34e5b5470be94de100e61f7816f81bc5a11dfdf0eccf890172da5d0a }
+  - { id: SLUG, display_name: Slug, crop: MUSHROOM, garden_level: 9, sprayonator_item: PLANT_MATTER, vinyl: VINYL_SLOW_AND_GROOVY, texture: 7a79d0fd677b54530961117ef84adc206e2cc5045c1344d61d776bf8ac2fe1ba }
+  - { id: BEETLE, display_name: Beetle, crop: NETHER_WART, garden_level: 10, sprayonator_item: DUNG, vinyl: VINYL_BEETLE, texture: 70a1e836bf1968b2eaa4837227a19204f17295d870ee9e754bd6b6d60ddbed3c }
+  - { id: FIREFLY, display_name: Firefly, crop: MOONFLOWER, garden_level: 11, sprayonator_item: JELLY, vinyl: VINYL_FIREFLY, night_only: true, texture: 4ce79e90adf34718f313ec24d6c6135b69b3788c618498446ccc83ca640c0b14 }
+  - { id: DRAGONFLY, display_name: Dragonfly, crop: SUNFLOWER, garden_level: 11, sprayonator_item: null, vinyl: VINYL_IMAGINE_DRAGONFLIES, day_only: true, texture: 254aff4c0b2dce3a672349cc0ee9e6f3a9deebe4b3556e84611eca250a7821bf }
+  - { id: PRAYING_MANTIS, display_name: Praying Mantis, crop: WILD_ROSE, garden_level: 12, sprayonator_item: null, vinyl: VINYL_PRAY_FOR_ME, texture: 1e04bb6367caa4e88f5fd0ee80f0745d137a6060223dbbc42a16471fdf64bb83 }
+  - { id: FIELD_MOUSE, display_name: Field Mouse, crop: RANDOM, garden_level: 5, trap_only: true, texture: f379e09252817314bd0b694f7d53b48af2c7fa8499109802a41bb294d2f93e3e }

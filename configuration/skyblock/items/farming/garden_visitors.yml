@@ -86,28 +86,40 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: CROPIE
-    material: player_head
+    material: PLAYER_HEAD
+    name: "Cropie"
     rarity: UNCOMMON
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Cropie
-      - id: NOT_FINISHED_YET
+      - id: SELLABLE
+        value: 25000
+      - id: SKULL_HEAD
+        texture: dd01cba23ede2cd2895107f0c0258e971d2485538fe9649ef2853bd26e6232dc
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/cropie
 
   - id: SQUASH
-    material: player_head
+    material: PLAYER_HEAD
+    name: "Squash"
     rarity: RARE
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Squash
-      - id: NOT_FINISHED_YET
+      - id: SELLABLE
+        value: 75000
+      - id: SKULL_HEAD
+        texture: 36ae076649ef22f60e8511831c68fd2b6ea63c32164dab33a8aebc18ff2a54c8
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/squash
 
   - id: FERMENTO
-    material: player_head
+    material: PLAYER_HEAD
+    name: "Fermento"
     rarity: EPIC
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Fermento
-      - id: NOT_FINISHED_YET
+      - id: SELLABLE
+        value: 250000
+      - id: SKULL_HEAD
+        texture: cb41daeb57d2ae62c66e58eb6debb2a7d446e34541a771350728c9db15beafba
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/garden/fermento
 
   - id: FARMING_EXP_BOOST_UNCOMMON
     material: iron_hoe

@@ -2,6 +2,7 @@ package net.swofty.type.garden.npc;
 
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
+import net.minestom.server.item.ItemStack;
 import net.swofty.commons.StringUtility;
 import net.swofty.type.garden.config.GardenConfigRegistry;
 import net.swofty.type.garden.gui.GardenGuiSupport;
@@ -11,6 +12,8 @@ import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
+import net.swofty.type.skyblockgeneric.garden.VinylSet;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -84,6 +87,12 @@ public class NPCGardenVisitorSlot extends HypixelNPC {
             return;
         }
         GardenData.GardenVisitorState visitor = currentVisitor(player, slot);
+        if (visitor != null && VinylSet.isFull(new SkyBlockItem(player.getItemInMainHand()))
+            && GardenGuiSupport.visitors(player).getCharmedVisitors().add(visitor.getVisitorId())) {
+            player.setItemInMainHand(ItemStack.AIR);
+            player.sendMessage("§aYou charmed §e" + displayName(player, visitor) + "§a!");
+            return;
+        }
         if (visitor != null) {
             player.openView(new GardenVisitorOfferView(visitor.getVisitorId()));
         }

@@ -44,6 +44,10 @@ public class MinionUpgradeExtension extends MinionExtension {
                     }
 
                     ItemType itemTypeLinker = upgradeItem.getAttributeHandler().getPotentialType();
+                    if (itemTypeLinker == ItemType.BERBERIS_FUEL_INJECTOR && !minion.getMinion().isFarmingMinion()) {
+                        player.sendMessage("<c>This item is not a valid Minion Upgrade.");
+                        return;
+                    }
                     if (!STACKABLE_UPGRADES.contains(itemTypeLinker)
                             && minion.getExtensionData().hasMinionUpgrade(itemTypeLinker)) {
                         player.sendMessage("<c>This upgrade is already applied to your minion.");

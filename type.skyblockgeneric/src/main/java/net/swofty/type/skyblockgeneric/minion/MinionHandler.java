@@ -180,8 +180,10 @@ public record MinionHandler(Scheduler scheduler) {
         tags.setCurrentStep(0);
         tags.setAction(event.getAction());
 
-        if (!items.isEmpty())
+        if (!items.isEmpty()) {
             MinionAction.onMinionIteration(islandMinion, minion, items);
+            BerberisInjector.onHarvest(islandMinion, System.currentTimeMillis());
+        }
     }
 
     @Getter

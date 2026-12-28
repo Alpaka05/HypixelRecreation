@@ -5,6 +5,9 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.world.DimensionType;
+import net.swofty.type.generic.entity.InteractionEntity;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.theend.altar.GUIDraconicAltar;
 import net.swofty.commons.CustomWorlds;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.ServiceType;
@@ -29,6 +32,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class TypeTheEndLoader implements SkyBlockTypeLoader {
+    private static final Pos DRACONIC_ALTAR = new Pos(-593.5, 5, -275.5);
+
     @Override
     public ServerType getType() {
         return ServerType.SKYBLOCK_THE_END;
@@ -43,6 +48,10 @@ public class TypeTheEndLoader implements SkyBlockTypeLoader {
     public void afterInitialize(MinecraftServer server) {
         EndDragonManager.initialize(HypixelConst.getInstanceContainer(), new Pos(-671, 9, -276));
         EndRaceService.initialize();
+
+        InteractionEntity altar = new InteractionEntity(3, 2, (player, _) ->
+                ((SkyBlockPlayer) player).openView(new GUIDraconicAltar()));
+        altar.setInstance(HypixelConst.getInstanceContainer(), DRACONIC_ALTAR);
     }
 
     @Override
