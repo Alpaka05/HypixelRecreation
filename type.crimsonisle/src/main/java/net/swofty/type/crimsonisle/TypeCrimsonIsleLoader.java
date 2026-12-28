@@ -15,6 +15,7 @@ import net.swofty.type.crimsonisle.dojo.DojoManager;
 import net.swofty.type.crimsonisle.faction.RescueMission;
 import net.swofty.type.crimsonisle.faction.TownBoard;
 import net.swofty.type.crimsonisle.npcs.faction.RescueGuard;
+import net.swofty.type.crimsonisle.matriarch.Matriarch;
 import net.swofty.type.crimsonisle.miniboss.CrimsonMinibossManager;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.tab.AreaServerModule;
@@ -57,6 +58,7 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
         TownBoard.spawnAll(HypixelConst.getInstanceContainer());
         RescueMission.initialize();
         DojoManager.initialize();
+        Matriarch.start(HypixelConst.getInstanceContainer());
     }
 
     private static void markWantedVillagers() {
