@@ -92,6 +92,13 @@ class SlayerRulesTest {
     }
 
     @Test
+    void infernoDemonlordFourDropsDuplexFromLevelSix() {
+        SlayerDefinition blaze = SlayerRegistry.get(SlayerType.INFERNO_DEMONLORD);
+        assertEquals(List.of(), ids(blaze, SlayerTier.IV, 5, 1e9, "ENCHANTED_BOOK:DUPLEX:1"));
+        assertEquals(List.of("ENCHANTED_BOOK:DUPLEX:1"), ids(blaze, SlayerTier.IV, 6, 1e9, "ENCHANTED_BOOK:DUPLEX:1"));
+    }
+
+    @Test
     void fullMeterGuaranteesTheSelectedDropOnce() {
         SlayerDefinition zombie = SlayerRegistry.get(SlayerType.REVENANT_HORROR);
         SlayerDrop scythe = drop(zombie, "SCYTHE_BLADE");
