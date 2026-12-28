@@ -1,11 +1,11 @@
 package net.swofty.type.skyblockgeneric.calendar;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Getter;
 import lombok.Setter;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.text.Text;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.commands.MinionGenerationCommand;
 
 import java.time.Duration;

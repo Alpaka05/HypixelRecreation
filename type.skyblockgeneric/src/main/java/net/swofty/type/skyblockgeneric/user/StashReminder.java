@@ -1,8 +1,8 @@
 package net.swofty.type.skyblockgeneric.user;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointStash;
 

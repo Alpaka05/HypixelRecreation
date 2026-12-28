@@ -1,7 +1,5 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
-import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentProjectileProtection;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.damage.EntityDamage;
 import net.minestom.server.event.entity.EntityAttackEvent;
@@ -11,6 +9,8 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentProjectileProtection;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;

@@ -1,6 +1,5 @@
 package net.swofty.type.skyblockgeneric.hunting;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.block.Block;
@@ -10,6 +9,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.gui.inventories.hunting.GUIHuntrap;

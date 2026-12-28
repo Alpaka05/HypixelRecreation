@@ -1,6 +1,5 @@
 package net.swofty.type.generic.presence;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
@@ -13,6 +12,7 @@ import net.swofty.commons.redis.RedisClient;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.HypixelGenericLoader;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.generic.utility.ScheduleUtility;
 
 /**
  * Periodically refreshes player presence to the friend service to avoid stale status.

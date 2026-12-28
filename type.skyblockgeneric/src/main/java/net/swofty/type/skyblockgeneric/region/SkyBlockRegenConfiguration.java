@@ -1,7 +1,5 @@
 package net.swofty.type.skyblockgeneric.region;
 
-import java.util.concurrent.CopyOnWriteArrayList;
-import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -14,9 +12,11 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public abstract class SkyBlockRegenConfiguration {
 

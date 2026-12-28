@@ -1,6 +1,5 @@
 package net.swofty.type.generic.entity.hologram;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Builder;
 import lombok.Getter;
 import net.minestom.server.coordinate.Pos;
@@ -9,6 +8,7 @@ import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.generic.utility.ScheduleUtility;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;

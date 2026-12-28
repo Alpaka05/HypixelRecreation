@@ -1,6 +1,5 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -23,6 +22,7 @@ import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeRuneIn
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;

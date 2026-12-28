@@ -1,18 +1,19 @@
 package net.swofty.type.skyblockgeneric.potion.handler;
 
-import java.util.concurrent.atomic.AtomicLong;
-import net.minestom.server.timer.TaskSchedule;
-import net.minestom.server.entity.damage.DamageType;
-import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.LivingEntity;
+import net.minestom.server.entity.damage.Damage;
+import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.potion.Potion;
 import net.minestom.server.potion.PotionEffect;
+import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Handler for debuff potions (Weakness, Slowness, Poison).

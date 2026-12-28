@@ -1,6 +1,5 @@
 package net.swofty.type.skyblockgeneric.server.attribute;
 
-import java.util.concurrent.atomic.AtomicBoolean;
 import lombok.Getter;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.timer.ExecutionType;
@@ -17,6 +16,7 @@ import tools.jackson.core.JacksonException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Function;
 

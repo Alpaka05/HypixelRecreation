@@ -1,6 +1,5 @@
 package net.swofty.type.generic.tab;
 
-import net.swofty.type.generic.utility.ScheduleUtility;
 import net.kyori.adventure.text.Component;
 import net.minestom.server.color.TeamColor;
 import net.minestom.server.entity.GameMode;
@@ -14,6 +13,7 @@ import net.swofty.type.generic.HypixelGenericLoader;
 import net.swofty.type.generic.text.HypixelTextRenderer;
 import net.swofty.type.generic.text.RenderContext;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.generic.utility.ScheduleUtility;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;

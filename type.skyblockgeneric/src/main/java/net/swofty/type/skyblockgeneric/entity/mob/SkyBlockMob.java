@@ -1,7 +1,5 @@
 package net.swofty.type.skyblockgeneric.entity.mob;
 
-import net.swofty.type.skyblockgeneric.enchantment.debuff.ThunderboltTracker;
-import net.swofty.type.generic.utility.ScheduleUtility;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -30,7 +28,9 @@ import net.swofty.type.generic.entity.ai.vanilla.VanillaNavigator;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.utility.MathUtility;
+import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.enchantment.debuff.ThunderboltTracker;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;

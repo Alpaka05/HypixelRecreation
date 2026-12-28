@@ -1115,9 +1115,12 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
         ItemStack cursorItem = getInventory().getCursorItem();
         getInventory().setCursorItem(ItemStack.AIR);
-        super.releaseMenuItems();
-        if (!cursorItem.isAir()) addAndUpdateItem(cursorItem);
-        PlayerInventoryCrafting.returnCraftingGrid(this);
+        try {
+            super.releaseMenuItems();
+        } finally {
+            if (!cursorItem.isAir()) addAndUpdateItem(cursorItem);
+            PlayerInventoryCrafting.returnCraftingGrid(this);
+        }
     }
 
     @Override

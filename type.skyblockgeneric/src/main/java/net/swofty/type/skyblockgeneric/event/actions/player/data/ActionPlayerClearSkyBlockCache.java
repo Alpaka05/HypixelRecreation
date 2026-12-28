@@ -1,7 +1,5 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.data;
 
-import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamageMob;
-import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import lombok.SneakyThrows;
 import net.minestom.server.event.player.PlayerDisconnectEvent;
 import net.swofty.type.generic.event.EventNodes;
@@ -10,10 +8,12 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.event.actions.player.ActionPlayerStrayTooFar;
+import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamageMob;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.server.eventcaller.CustomEventCaller;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.SkyBlockScoreboard;
+import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 
 public class ActionPlayerClearSkyBlockCache implements HypixelEventClass {
 
