@@ -19,6 +19,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.minestom.server.world.DimensionType;
 import net.swofty.type.garden.plot.GardenPlotService;
 import net.swofty.type.garden.world.GardenAssetRegistry;
+import net.swofty.type.garden.world.GardenPlaceholderWorld;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenCore;
@@ -55,6 +56,7 @@ public class SkyBlockGarden implements SkyBlockGardenHandle {
     private boolean created = false;
     private SharedInstance gardenInstance;
     private PolarWorld world;
+    private boolean placeholder = false;
     @Setter
     private boolean barnSwapInProgress = false;
     @Setter
@@ -101,8 +103,9 @@ public class SkyBlockGarden implements SkyBlockGardenHandle {
 
             if (!database.exists() || !database.has("polar_blob")) {
                 gardenVersion = CURRENT_GARDEN_VERSION;
+                placeholder = Files.notExists(GardenAssetRegistry.getGardenSeed());
                 try {
-                    world = PolarReader.read(Files.readAllBytes(GardenAssetRegistry.getGardenSeed()));
+                    world = placeholder ? new PolarWorld() : PolarReader.read(Files.readAllBytes(GardenAssetRegistry.getGardenSeed()));
                 } catch (IOException e) {
                     Logger.error(e, "Failed to create Garden world");
                     throw new RuntimeException("Failed to create Garden world", e);
@@ -120,6 +123,10 @@ public class SkyBlockGarden implements SkyBlockGardenHandle {
             }
 
             temporaryInstance.setChunkLoader(new PolarLoader(world));
+            if (placeholder) {
+                Logger.warn("The Garden world {} is missing, using plain ground instead", GardenAssetRegistry.getGardenSeed());
+                temporaryInstance.setGenerator(unit -> GardenPlaceholderWorld.generate(unit, BUILD_LIMITS));
+            }
             created = true;
 
             future.complete(gardenInstance);
@@ -148,7 +155,7 @@ public class SkyBlockGarden implements SkyBlockGardenHandle {
     }
 
     private void save() {
-        if (world == null || gardenInstance == null) {
+        if (world == null || gardenInstance == null || placeholder) {
             return;
         }
         new PolarLoader(world).saveInstance(gardenInstance);

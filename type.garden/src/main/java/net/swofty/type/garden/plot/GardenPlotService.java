@@ -152,21 +152,6 @@ public class GardenPlotService {
         });
     }
 
-    private int detectBarnBaseY(SharedInstance instance) {
-        int detected = Integer.MAX_VALUE;
-        for (int x = barnSwapRegion.minX(); x <= barnSwapRegion.maxX(); x++) {
-            for (int z = barnSwapRegion.minZ(); z <= barnSwapRegion.maxZ(); z++) {
-                for (int y = -64; y <= 255; y++) {
-                    if (!instance.getBlock(x, y, z).isAir()) {
-                        detected = Math.min(detected, y);
-                        break;
-                    }
-                }
-            }
-        }
-        return detected == Integer.MAX_VALUE ? 0 : detected;
-    }
-
     private GardenBarnSkinDefinition getBarnSkinDefinition(String skinId) {
         return getBarnSkins().stream()
             .filter(definition -> definition.id().equalsIgnoreCase(skinId))

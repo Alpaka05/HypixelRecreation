@@ -1,7 +1,6 @@
 package net.swofty.type.garden.events.traditional;
 
 import lombok.SneakyThrows;
-import net.minestom.server.coordinate.Pos;
 import net.minestom.server.event.player.AsyncPlayerConfigurationEvent;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.EventNodes;
@@ -16,6 +15,6 @@ public class ActionPlayerJoin implements HypixelEventClass {
     public void run(AsyncPlayerConfigurationEvent event) {
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
         event.setSpawningInstance(HypixelConst.getEmptyInstance());
-        player.setRespawnPoint(new Pos(0, 100, 0));
+        player.setRespawnPoint(HypixelConst.getTypeLoader().getLoaderValues().spawnPosition().apply(player.getOriginServer()));
     }
 }
