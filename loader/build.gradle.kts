@@ -38,6 +38,7 @@ dependencies {
     implementation(project(":type.backwaterbayou"))
     implementation(project(":type.jerrysworkshop"))
     implementation(project(":type.dungeonhub"))
+    implementation(project(":type.dungeon"))
     implementation(project(":type.skyblockgeneric"))
     implementation(project(":type.garden"))
 
