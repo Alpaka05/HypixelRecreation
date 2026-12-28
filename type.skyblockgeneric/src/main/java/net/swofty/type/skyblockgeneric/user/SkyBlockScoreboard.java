@@ -168,7 +168,12 @@ public class SkyBlockScoreboard {
                     }
                 }
 
-                boolean objective = !electionRoom && !darkAuction && region != null
+                TextBody.Section slayer = body.section("slayer");
+                boolean slayerShown = !electionRoom && !darkAuction
+                    && net.swofty.type.skyblockgeneric.slayer.SlayerService.appendSidebar(player, slayer);
+                slayer.when(() -> slayerShown);
+
+                boolean objective = !electionRoom && !darkAuction && !slayerShown && region != null
                     && !missionData.getActiveMissions(region.getType()).isEmpty();
                 TextBody.Section objectives = body.section("objective").when(() -> objective);
                 if (objective) {
@@ -193,11 +198,6 @@ public class SkyBlockScoreboard {
                             progressMission.getMaxProgress()));
                     }
                 }
-
-                TextBody.Section slayer = body.section("slayer");
-                boolean slayerShown = !electionRoom && !darkAuction
-                    && net.swofty.type.skyblockgeneric.slayer.SlayerService.appendSidebar(player, slayer);
-                slayer.when(() -> slayerShown);
 
                 player.appendSidebar(body.section("server"));
                 TextBody.Section area = body.section("area");

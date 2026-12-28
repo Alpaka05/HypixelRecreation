@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public class HypixelScoreboard {
+    private static final int MAX_LINES = 15;
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
     private final Map<UUID, Sidebar> sidebarCache = new HashMap<>();
     private final Map<UUID, List<Component>> lineCache = new HashMap<>();
@@ -76,7 +77,7 @@ public class HypixelScoreboard {
         Sidebar sidebar = sidebarCache.get(player.getUuid());
         if (sidebar == null) return;
 
-        List<Component> lines = render(player, rawLines);
+        List<Component> lines = render(player, limit(rawLines));
         List<Component> cached = lineCache.getOrDefault(player.getUuid(), new ArrayList<>());
         if (cached.equals(lines)) return;
 
@@ -109,6 +110,14 @@ public class HypixelScoreboard {
         }
 
         lineCache.put(player.getUuid(), new ArrayList<>(lines));
+    }
+
+    /** The client shows no more than {@value #MAX_LINES} lines; the last one is the footer and always stays. */
+    private static List<Text> limit(List<Text> lines) {
+        if (lines.size() <= MAX_LINES) return lines;
+        List<Text> limited = new ArrayList<>(lines.subList(0, MAX_LINES - 1));
+        limited.add(lines.getLast());
+        return limited;
     }
 
     public void removeScoreboard(Player player) {
