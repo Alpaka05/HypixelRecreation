@@ -99,6 +99,8 @@ public class IslandMinionData {
         private volatile @Nullable Storage storage;
         @Setter
         private volatile long eyedropsUntil;
+        @Setter
+        private volatile long nextBerberis;
         @Getter(AccessLevel.NONE)
         private @Nullable IslandMinionData siblings;
 

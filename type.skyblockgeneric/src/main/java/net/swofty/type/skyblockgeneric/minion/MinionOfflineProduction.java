@@ -39,6 +39,7 @@ public final class MinionOfflineProduction {
 
         work(minion, island, action, from, fuelEnd, fuelType);
         work(minion, island, action, fuelEnd, to, null);
+        BerberisInjector.produceOffline(minion, to - from);
         fuel.refresh(to);
         minion.collectCeramics();
     }
