@@ -75,6 +75,12 @@ public class HypixelPlayer extends Player {
 		hookManager = new PlayerHookManager(this, new HashMap<>());
 	}
 
+	/** Skips the command tree sent before the first spawn: it delays the world, and loading the rank sends it again. */
+	@Override
+	public void refreshCommands() {
+		if (getInstance() != null) super.refreshCommands();
+	}
+
 	private static ServerType resolveInitialOriginServer() {
 		if (HypixelConst.getTypeLoader() == null || HypixelConst.getTypeLoader().getType() == null) {
 			return ServerType.PROTOTYPE_LOBBY;
