@@ -208,6 +208,29 @@ items:
         value: 128.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/golden_tooth
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            requirements:
+              - type: SLAYER
+                slayer: SVEN_PACKMASTER
+                level: 2
+                message: "<7>You must have <c>Wolf Slayer 2"
+            pattern:
+              - " T "
+              - "TGT"
+              - " T "
+            ingredients:
+              T:
+                type: WOLF_TOOTH
+                amount: 32
+              G:
+                type: ENCHANTED_GOLD_INGOT
+                amount: 32
+            result:
+              type: GOLDEN_TOOTH
+              amount: 1
   - id: DIGESTED_MOSQUITO
     rarity: LEGENDARY
     material: ROTTEN_FLESH

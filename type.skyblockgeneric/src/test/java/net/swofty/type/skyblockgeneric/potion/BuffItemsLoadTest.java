@@ -24,7 +24,7 @@ class BuffItemsLoadTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"brewing", "potions", "communitycenter/communitycenter", "miscellaneous/cake", "mining/vanilla", "compactedItems", "combat/deployables", "combat/blaze_slayer"})
+    @ValueSource(strings = {"brewing", "potions", "communitycenter/communitycenter", "miscellaneous/cake", "mining/vanilla", "compactedItems", "combat/deployables", "combat/drops", "combat/blaze_slayer"})
     @SuppressWarnings("unchecked")
     void everyConfiguredItemLoads(String family) throws Exception {
         Map<String, Object> data = YamlFileUtils.loadYaml(new File("../configuration/skyblock/items/" + family + ".yml"));

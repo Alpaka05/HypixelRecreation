@@ -12,6 +12,7 @@ import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AbilityComponent;
+import net.swofty.type.skyblockgeneric.item.components.CraftableComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.potion.BuffTestWorld;
@@ -67,6 +68,8 @@ class DeployablesTest {
                 .getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK);
         assertNotNull(ability);
         assertTrue(item.hasComponent(ItemRequirementsComponent.class));
+        assertTrue(item.hasComponent(CraftableComponent.class));
+        assertFalse(item.getComponent(CraftableComponent.class).getRecipes().isEmpty());
     }
 
     @Test
