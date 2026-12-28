@@ -43,6 +43,7 @@ public class InteractableRegistry {
         registerBaitBox("LEGENDARY", ItemType.LIGHT_BAIT);
         registerBaitBox("MYTHIC", ItemType.MYTHIC_BAIT);
         registerBaitBox("WHALE", ItemType.WHALE_BAIT);
+        registerBundle("ECCENTRIC_PAINTING_BUNDLE_INTERACT", ItemType.ECCENTRIC_PAINTING, 9);
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());
@@ -108,7 +109,11 @@ public class InteractableRegistry {
     }
 
     private static void registerBaitBox(String kind, ItemType bait) {
-        register("OPEN_BOX_OF_FISHING_BAIT_" + kind, InteractableItemConfig.builder().rightClickHandler(
+        registerBundle("OPEN_BOX_OF_FISHING_BAIT_" + kind, bait, BAITS_PER_BOX);
+    }
+
+    private static void registerBundle(String id, ItemType content, int amount) {
+        register(id, InteractableItemConfig.builder().rightClickHandler(
                 (player, item) -> {
                     if (item.getAmount() > 1) {
                         item.setAmount(item.getAmount() - 1);
@@ -116,7 +121,7 @@ public class InteractableRegistry {
                     } else {
                         player.setItemInMainHand(ItemStack.AIR);
                     }
-                    player.addAndUpdateItem(bait, BAITS_PER_BOX);
+                    player.addAndUpdateItem(content, amount);
                 }
         ).build());
     }

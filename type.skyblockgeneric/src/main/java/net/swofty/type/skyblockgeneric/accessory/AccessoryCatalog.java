@@ -1,0 +1,39 @@
+package net.swofty.type.skyblockgeneric.accessory;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.item.ConfigurableSkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+/**
+ * Every accessory line a player can collect, with its accessories from the lowest to the highest tier.
+ */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class AccessoryCatalog {
+    private static class Holder {
+        private static final Map<String, List<ItemType>> FAMILIES = Arrays.stream(ItemType.values())
+                .filter(AccessoryCatalog::isObtainableAccessory)
+                .sorted(Comparator.comparingInt(type -> AccessoryRegistry.tierOf(type).tier()))
+                .collect(Collectors.groupingBy(type -> AccessoryRegistry.tierOf(type).family(),
+                        TreeMap::new, Collectors.toUnmodifiableList()));
+    }
+
+    public static Map<String, List<ItemType>> families() {
+        return Holder.FAMILIES;
+    }
+
+    private static boolean isObtainableAccessory(ItemType type) {
+        ConfigurableSkyBlockItem item = ConfigurableSkyBlockItem.getFromID(type.name());
+        return item != null && item.hasComponent(AccessoryComponent.class)
+                && !item.hasComponent(NotFinishedYetComponent.class);
+    }
+}

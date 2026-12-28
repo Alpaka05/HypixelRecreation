@@ -44,8 +44,8 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
 
             JSONObject jsonObject = new JSONObject(json);
             jsonObject.getJSONArray("values").forEach((value) -> {
-                if (value instanceof String)
-                    experience.add(SkyBlockLevelCause.getCause((String) value));
+                SkyBlockLevelCauseAbstr cause = value instanceof String key ? SkyBlockLevelCause.getCause(key) : null;
+                if (cause != null) experience.add(cause);
             });
 
             if (!jsonObject.has("emblem") || jsonObject.isNull("emblem")) return new PlayerSkyBlockExperience(experience, null);

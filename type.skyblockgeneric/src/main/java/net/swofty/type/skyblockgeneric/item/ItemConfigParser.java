@@ -567,7 +567,7 @@ public class ItemConfigParser {
 					String handlerId = safeConfig.getString("handler_id");
 					yield new PlaceEventComponent(handlerId);
 				}
-				case "POWER_STONE" -> new PowerStoneComponent();
+				case "POWER_STONE" -> new PowerStoneComponent(itemId);
 				case "QUIVER_DISPLAY" -> {
 					boolean shouldBeArrow = safeConfig.getBoolean("should_be_arrow");
 					yield new QuiverDisplayComponent(shouldBeArrow);

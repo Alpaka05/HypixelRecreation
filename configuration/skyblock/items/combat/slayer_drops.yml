@@ -54,6 +54,7 @@ items:
         value: 1.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/power_stones/furball
+      - id: POWER_STONE
   - id: SLAYENT_RING
     material: PAPER
     name: "Slayen't Ring"
@@ -124,6 +125,7 @@ items:
         value: 10000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/power_stones/hazmat_enderman
+      - id: POWER_STONE
   - id: POCKET_ESPRESSO_MACHINE
     material: PLAYER_HEAD
     name: "Pocket Espresso Machine"
@@ -161,6 +163,7 @@ items:
         value: 10000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/power_stones/scorched_books
+      - id: POWER_STONE
   - id: MATCHA_DYE
     material: GREEN_DYE
     rarity: LEGENDARY

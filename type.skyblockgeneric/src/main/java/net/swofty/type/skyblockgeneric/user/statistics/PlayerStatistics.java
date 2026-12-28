@@ -9,7 +9,6 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.attribute.Attribute;
-import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.timer.ExecutionType;
 import net.minestom.server.timer.Scheduler;
@@ -26,6 +25,9 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
 import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
+import net.swofty.type.skyblockgeneric.accessory.BagPower;
+import net.swofty.type.skyblockgeneric.accessory.TuningStat;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
@@ -44,6 +46,7 @@ import net.swofty.type.skyblockgeneric.fishing.ship.FishingShipService;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
@@ -86,6 +89,7 @@ public class PlayerStatistics {
     @Setter
     @Getter
     private double manaRegenerationPercentBonus;
+    @Getter
     private ItemStatistics accessoryStatistics = ItemStatistics.builder().build();
     private final List<TemporaryStatistic> temporaryStatistics = Collections.synchronizedList(new ArrayList<>());
     private final List<TemporaryConditionalStatistic> temporaryConditionalStatistics = Collections.synchronizedList(new ArrayList<>());
@@ -134,7 +138,7 @@ public class PlayerStatistics {
 
         ItemStatistics total = ItemStatistics.builder().build();
         for (SkyBlockItem item : armorPieces) {
-            if (item.hasComponent(ConstantStatisticsComponent.class))
+            if (hasConstantStatistics(item))
                 continue;
 
             total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(), calculateExtraItemStatisticsToAdd(
@@ -216,7 +220,7 @@ public class PlayerStatistics {
     public ItemStatistics mainHandStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
         SkyBlockItem item = getMainHandItem();
 
-        if (item.hasComponent(ConstantStatisticsComponent.class))
+        if (hasConstantStatistics(item))
             return ItemStatistics.empty();
         if (item.hasComponent(StandardItemComponent.class)) {
             StandardItemComponent standardItem = item.getComponent(StandardItemComponent.class);
@@ -386,15 +390,15 @@ public class PlayerStatistics {
                 StatisticSourceType.PET, StatisticModifierType.BASIC, null, pet.getMaterial(), texture(pet));
         }
 
-        Set<ItemType> usedAccessories = new HashSet<>();
-        for (ItemStack stack : player.getInventory().getItemStacks()) {
-            if (!SkyBlockItem.isSkyBlockItem(stack)) continue;
-            SkyBlockItem accessory = new SkyBlockItem(stack);
-            addAccessoryModifiers(modifiers, accessory, usedAccessories);
+        for (SkyBlockItem accessory : player.getEffectiveAccessories()) {
+            addItemModifiers(modifiers, accessory, StatisticSourceType.ACCESSORY_BAG);
         }
-        for (SkyBlockItem accessory : player.getAccessoryBag().getAllAccessories()) {
-            addAccessoryModifiers(modifiers, accessory, usedAccessories);
-        }
+        BagPower power = player.getAccessoryPowers().getSelected();
+        int accessoryPower = player.getMagicalPower();
+        addModifier(modifiers, power.getDisplayName(), power.statistics(accessoryPower),
+            StatisticSourceType.THAUMATURGIST_POWER, StatisticModifierType.PROGRESSION, null, Material.LAPIS_LAZULI, null);
+        addModifier(modifiers, "Tuning", tuningStatistics(accessoryPower),
+            StatisticSourceType.TUNING, StatisticModifierType.PROGRESSION, null, Material.COMPARATOR, null);
         modifiers.add(new StatisticModifier("Base Value", Material.NETHER_STAR, null,
             ItemStatistic.getOfAllBaseValues(), StatisticSourceType.INNATE, StatisticModifierType.INNATE, null));
         return modifiers;
@@ -416,16 +420,19 @@ public class PlayerStatistics {
         return new SkyBlockItem(player.getInventory().getItemStack(player.getHeldSlot()));
     }
 
-    private void addAccessoryModifiers(List<StatisticModifier> modifiers, SkyBlockItem item, Set<ItemType> used) {
-        if (item == null || !item.hasComponent(ConstantStatisticsComponent.class)) return;
-        ItemType type = item.getAttributeHandler().getPotentialType();
-        if (type != null && !used.add(type)) return;
-        addItemModifiers(modifiers, item, StatisticSourceType.ACCESSORY_BAG);
+    /** Accessories work from anywhere in the inventory, so they add nothing on top when held or worn. */
+    private static boolean hasConstantStatistics(SkyBlockItem item) {
+        return item.hasComponent(ConstantStatisticsComponent.class) || item.hasComponent(AccessoryComponent.class);
+    }
+
+    private ItemStatistics tuningStatistics(int accessoryPower) {
+        return TuningStat.statistics(TuningStat.limit(player.getAccessoryPowers().getTuning(),
+                accessoryPower / AccessoryPower.POWER_PER_TUNING_POINT));
     }
 
     private void addItemModifiers(List<StatisticModifier> modifiers, SkyBlockItem item, StatisticSourceType sourceType) {
         if (item == null || item.isAir()
-            || (item.hasComponent(ConstantStatisticsComponent.class)
+            || (hasConstantStatistics(item)
             && sourceType != StatisticSourceType.ACCESSORY_BAG)) return;
         String parent = item.getDisplayName();
         Material material = item.getMaterial();
@@ -561,35 +568,12 @@ public class PlayerStatistics {
     }
 
     public void updateAccessoryStatistics() {
-        List<ItemType> usedAccessories = new ArrayList<>();
-        ItemStatistics total = ItemStatistics.builder().build();
-        for (ItemStack itemStack : player.getInventory().getItemStacks()) {
-            if (SkyBlockItem.isSkyBlockItem(itemStack)) {
-                SkyBlockItem item = new SkyBlockItem(itemStack);
-                if (!(item.hasComponent(ConstantStatisticsComponent.class))) continue;
-                if (usedAccessories.contains(item.getAttributeHandler().getPotentialType())) continue;
-
-                usedAccessories.add(item.getAttributeHandler().getPotentialType());
-                total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
-                        calculateExtraItemStatisticsToAdd(
-                            item,
-                            null,
-                            null
-                        )));
-            }
-        }
-        for (SkyBlockItem item : player.getAccessoryBag().getAllAccessories()) {
-            if (item == null) continue;
-            if (!(item.hasComponent(ConstantStatisticsComponent.class))) continue;
-            if (usedAccessories.contains(item.getAttributeHandler().getPotentialType())) continue;
-
-            usedAccessories.add(item.getAttributeHandler().getPotentialType());
+        int accessoryPower = player.getMagicalPower();
+        ItemStatistics total = ItemStatistics.add(tuningStatistics(accessoryPower),
+                player.getAccessoryPowers().getSelected().statistics(accessoryPower));
+        for (SkyBlockItem item : player.getEffectiveAccessories()) {
             total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
-                    calculateExtraItemStatisticsToAdd(
-                        item,
-                        null,
-                        null
-            )));
+                    calculateExtraItemStatisticsToAdd(item, null, null)));
         }
         accessoryStatistics = total;
     }

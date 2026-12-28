@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -26,7 +27,6 @@ import net.minestom.server.tag.Tag;
 import net.swofty.commons.skyblock.PlayerShopData;
 import net.swofty.commons.skyblock.SkyBlockPlayerProfiles;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -54,7 +54,7 @@ import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockGardenHandle;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
-import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.item.components.AbiphoneComponent;
 import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
@@ -88,7 +88,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Getter
@@ -334,34 +333,30 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return getTalismans().stream().anyMatch(talisman1 -> talisman1 == talisman);
     }
 
+    /** The accessories that have an effect, of those in the inventory and in the Accessory Bag. */
+    public List<SkyBlockItem> getEffectiveAccessories() {
+        return AccessoryPower.effective(Stream.concat(getAccessoryBag().getAllAccessories().stream(),
+                Stream.of(getAllInventoryItems())).toList());
+    }
+
     public List<ItemType> getTalismans() {
-        List<ItemType> inInventory = Stream.of(getAllInventoryItems())
-                .filter(item -> item.hasComponent(AccessoryComponent.class))
+        return getEffectiveAccessories().stream()
                 .map(item -> item.getAttributeHandler().getPotentialType()).toList();
-
-        List<ItemType> inAccessoryBag = getAccessoryBag().getAllAccessories().stream()
-                .filter(item -> item.hasComponent(AccessoryComponent.class))
-                .map(item -> item.getAttributeHandler().getPotentialType()).toList();
-
-        return Stream.concat(inInventory.stream(), inAccessoryBag.stream()).collect(Collectors.toList());
     }
 
     public Integer getMagicalPower() {
+        return AccessoryPower.total(getAccessoryBag().getAllAccessories(), getAbiphoneContacts(), isInsideDungeon());
+    }
 
-        int magicalPower = 0;
+    public int getAbiphoneContacts() {
+        return Stream.of(getAllInventoryItems())
+                .filter(item -> item.hasComponent(AbiphoneComponent.class))
+                .mapToInt(item -> item.getAttributeHandler().getAbiphoneNPCs().size()).max().orElse(0);
+    }
 
-        for (SkyBlockItem accessory : getAccessoryBag().getUniqueAccessories()) {
-            Rarity taliRarity = accessory.getAttributeHandler().getRarity();
-            switch (taliRarity) {
-                case COMMON -> magicalPower += 3;
-                case UNCOMMON -> magicalPower += 5;
-                case RARE -> magicalPower += 8;
-                case EPIC -> magicalPower += 12;
-                case LEGENDARY -> magicalPower += 16;
-                case MYTHIC -> magicalPower += 22;
-            }
-        }
-        return magicalPower;
+    public boolean isInsideDungeon() {
+        return HypixelConst.getTypeLoader() != null
+                && HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_DUNGEON;
     }
 
     public void setMuseumData(DatapointMuseum.MuseumData data) {
@@ -688,6 +683,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     /** Adds server-specific sidebar lines, e.g. the state of a dungeon run. */
     public void appendSidebar(TextBody.Section section) {
+    }
+
+    public DatapointAccessoryPowers.AccessoryPowers getAccessoryPowers() {
+        return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ACCESSORY_POWERS, DatapointAccessoryPowers.class).getValue();
     }
 
     public DatapointAccessoryBag.PlayerAccessoryBag getAccessoryBag() {
