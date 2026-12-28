@@ -52,8 +52,10 @@ class BazaarPayoutTest {
     @BeforeEach
     void createPlayer() {
         player = new TestPlayer();
-        PlayerDataService.store(SkyBlockDomain.KEY, player.getUuid(),
-                SkyBlockDataHandler.initUserWithDefaultData(player.getUuid(), UUID.randomUUID()));
+        SkyBlockDataHandler handler = SkyBlockDataHandler.initUserWithDefaultData(player.getUuid(), UUID.randomUUID());
+        // Without an owner nothing is written through to Redis
+        for (SkyBlockDataHandler.Data data : SkyBlockDataHandler.Data.values()) handler.get(data).setUser(null);
+        PlayerDataService.store(SkyBlockDomain.KEY, player.getUuid(), handler);
     }
 
     @AfterEach

@@ -1,5 +1,6 @@
 package net.swofty.service.auction;
 
+import com.mongodb.client.model.ReplaceOptions;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.mongodb.client.model.Filters;
@@ -30,17 +31,22 @@ public class AuctionsCacheService {
         // If not in cache, fetch from MongoDB and store in cache
         List<Document> documents = getDocuments(categoryFilter);
 
-        documents.forEach(document -> {
-            if (document.getLong("end") < System.currentTimeMillis()) {
-                AuctionInactiveDatabase.collection.insertOne(document);
-                AuctionActiveDatabase.collection.deleteOne(Filters.eq("_id", document.getString("_id")));
+        long now = System.currentTimeMillis();
+        List<Document> running = new ArrayList<>();
+        for (Document document : documents) {
+            if (document.getLong("end") >= now) {
+                running.add(document);
+                continue;
             }
-        });
+            var query = Filters.eq("_id", document.getString("_id"));
+            AuctionInactiveDatabase.collection.replaceOne(query, document, new ReplaceOptions().upsert(true));
+            AuctionActiveDatabase.collection.deleteOne(query);
+        }
 
         result = switch (filter) {
-            case SHOW_ALL -> documents;
-            case AUCTIONS_ONLY -> documents.stream().filter(document -> document.getBoolean("bin").equals(false)).toList();
-            case BIN_ONLY -> documents.stream().filter(document -> document.getBoolean("bin").equals(true)).toList();
+            case SHOW_ALL -> running;
+            case AUCTIONS_ONLY -> running.stream().filter(document -> document.getBoolean("bin").equals(false)).toList();
+            case BIN_ONLY -> running.stream().filter(document -> document.getBoolean("bin").equals(true)).toList();
         };
 
         cache.put(categoryFilter + "-" + filter, result);

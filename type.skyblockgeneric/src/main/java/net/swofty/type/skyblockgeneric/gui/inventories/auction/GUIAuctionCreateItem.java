@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.auction;
 
+import net.swofty.type.skyblockgeneric.auction.AuctionRules;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.Inventory;
@@ -9,11 +10,9 @@ import net.minestom.server.item.Material;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.protocol.objects.auctions.AuctionAddItemProtocol;
-import net.swofty.commons.skyblock.auctions.AuctionCategories;
 import net.swofty.commons.skyblock.auctions.AuctionItem;
 import net.swofty.commons.text.Text;
 import net.swofty.proxyapi.ProxyService;
-import net.swofty.type.generic.data.datapoints.DatapointDouble;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.RefreshingGUI;
@@ -23,14 +22,11 @@ import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAuctionEscrow;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointUUIDList;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.AuctionCategoryComponent;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 public class GUIAuctionCreateItem extends HypixelInventoryGUI implements RefreshingGUI {
     private final HypixelInventoryGUI previousGUI;
@@ -133,47 +129,42 @@ public class GUIAuctionCreateItem extends HypixelInventoryGUI implements Refresh
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                ProxyService auctionService = new ProxyService(ServiceType.AUCTION_HOUSE);
+                SkyBlockItem escrowed = escrow.getItem();
+                if (escrowed == null) return;
+                long price = escrow.getPrice();
+                long duration = escrow.getDuration();
+                boolean bin = escrow.isBin();
+                long fee = AuctionRules.getCreationFee(price, duration, bin);
+                if (player.getCoins() < fee) {
+                    player.sendMessage(Text.key("gui_auction.create.not_enough_coins"));
+                    return;
+                }
+                player.removeCoins(fee);
+                escrow.setItem(null);
+                player.closeInventory();
+                player.sendMessage(Text.key("gui_auction.create.escrow_message"));
 
-                auctionService.isOnline().thenAccept((response) -> {
-                    if (escrow.getItem() == null || !response)
-                        return;
-
-                    long fee = (long) ((escrow.getPrice() * 0.05) + ((double) escrow.getDuration() / 180000));
-                    DatapointDouble coins = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.COINS, DatapointDouble.class);
-                    if (coins.getValue() < fee) {
-                        player.sendMessage(Text.key("gui_auction.create.not_enough_coins"));
-                        return;
-                    }
-                    coins.setValue(coins.getValue() - fee);
-
-                    player.closeInventory();
-
-                    player.sendMessage(Text.key("gui_auction.create.escrow_message"));
-
-                    AuctionItem item = new AuctionItem(escrow.getItem().toUnderstandable(), player.getUuid(), escrow.getDuration() + System.currentTimeMillis(),
-                            escrow.isBin(), escrow.getPrice());
-                    Text itemName = escrow.getItem().getDisplayNameText();
-
-                    AuctionCategories category = AuctionCategories.TOOLS;
-                    if (escrow.getItem().hasComponent(AuctionCategoryComponent.class))
-                        category = escrow.getItem().getComponent(AuctionCategoryComponent.class).getCategory();
-
-                    player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ESCROW, DatapointAuctionEscrow.class).clearEscrow();
-                    player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_OWNED, DatapointUUIDList.class).getValue().add(item.getUuid());
-
-                    player.sendMessage(Text.key("gui_auction.create.setup_message"));
-
-                    AuctionAddItemProtocol.AuctionAddItemMessage message =
-                            new AuctionAddItemProtocol.AuctionAddItemMessage(item, category);
-                    CompletableFuture<AuctionAddItemProtocol.AuctionAddItemResponse> future =
-                            auctionService.handleRequest(message);
-                    future.thenAccept(addResponse -> {
-                        UUID auctionUUID = addResponse.uuid();
-                        player.sendMessage(Text.key("gui_auction.create.started_message", itemName));
-                        player.sendMessage(Text.key("gui_auction.create.started_id", auctionUUID.toString()));
-                    });
-                });
+                AuctionItem item = new AuctionItem(escrowed.toUnderstandable(), player.getUuid(),
+                        duration + System.currentTimeMillis(), bin, price);
+                player.sendMessage(Text.key("gui_auction.create.setup_message"));
+                new ProxyService(ServiceType.AUCTION_HOUSE).handleRequest(new AuctionAddItemProtocol(),
+                                new AuctionAddItemProtocol.AuctionAddItemMessage(item, AuctionRules.getCategory(escrowed)))
+                        .whenComplete((response, error) -> {
+                            if (error != null) {
+                                player.addCoins(fee);
+                                player.addAndUpdateItem(escrowed);
+                                player.sendMessage(Text.key("gui_auction.create.offline_message"));
+                                return;
+                            }
+                            DatapointUUIDList owned = player.getSkyblockDataHandler()
+                                    .get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_OWNED, DatapointUUIDList.class);
+                            owned.setValue(new ArrayList<>(owned.getValue()) {{
+                                add(item.getUuid());
+                            }});
+                            player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ESCROW, DatapointAuctionEscrow.class).clearEscrow();
+                            player.sendMessage(Text.key("gui_auction.create.started_message", escrowed.getDisplayNameText()));
+                            player.sendMessage(Text.key("gui_auction.create.started_id", item.getUuid().toString()));
+                        });
             }
 
             @Override
@@ -190,7 +181,7 @@ public class GUIAuctionCreateItem extends HypixelInventoryGUI implements Refresh
                             StringUtility.getAuctionSetupFormattedTime(escrow.getDuration()),
                             escrow.isBin() ? Text.key("gui_auction.create.price_bin_label") : Text.key("gui_auction.create.price_normal_label"),
                             StringUtility.commaify(escrow.getPrice()),
-                            (escrow.getPrice() * 0.05) + (escrow.getDuration() / 180000)));
+                            AuctionRules.getCreationFee(escrow.getPrice(), escrow.getDuration(), escrow.isBin())));
                 }
             }
         });
@@ -207,6 +198,10 @@ public class GUIAuctionCreateItem extends HypixelInventoryGUI implements Refresh
                 }
                 if (val <= 50) {
                     player.sendMessage(Text.key("gui_auction.create.price_too_low"));
+                    return GUIAuctionCreateItem.this;
+                }
+                if (val > Integer.MAX_VALUE) {
+                    player.sendMessage(Text.key("gui_auction.create.number_parse_error"));
                     return GUIAuctionCreateItem.this;
                 }
                 escrow.setPrice(val);
@@ -226,7 +221,9 @@ public class GUIAuctionCreateItem extends HypixelInventoryGUI implements Refresh
                     lore.addAll(Text.keyLines("gui_auction.create.price_normal.lore"));
                 }
                 lore.add(Text.literal(" "));
-                lore.add(Text.key("gui_auction.create.price_extra_fee", escrow.getPrice() * 0.05));
+                lore.add(Text.key("gui_auction.create.price_extra_fee",
+                        (long) (escrow.getPrice() * AuctionRules.getPriceFeeRate(escrow.getPrice(), escrow.isBin())),
+                        AuctionRules.getPriceFeeRate(escrow.getPrice(), escrow.isBin()) * 100));
                 lore.add(Text.literal(" "));
                 lore.add(Text.key("gui_auction.create.price_click"));
 
@@ -270,6 +267,10 @@ public class GUIAuctionCreateItem extends HypixelInventoryGUI implements Refresh
         }
 
         e.setCancelled(true);
+        if (item.getAttributeHandler().getSoulBoundData() != null) {
+            ((HypixelPlayer) e.getPlayer()).sendMessage(Text.key("gui_auction.create.soulbound"));
+            return;
+        }
         escrow.setItem(item);
         e.getPlayer().getInventory().setItemStack(e.getSlot(), ItemStack.AIR);
         new GUIAuctionCreateItem(previousGUI).open(getPlayer());

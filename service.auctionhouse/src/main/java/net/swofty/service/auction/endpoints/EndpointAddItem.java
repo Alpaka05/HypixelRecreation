@@ -1,8 +1,9 @@
 package net.swofty.service.auction.endpoints;
 
+import com.mongodb.client.model.ReplaceOptions;
+import com.mongodb.client.model.Filters;
 import net.swofty.commons.skyblock.auctions.AuctionCategories;
 import net.swofty.commons.skyblock.auctions.AuctionItem;
-import net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem;
 import net.swofty.commons.protocol.objects.auctions.AuctionAddItemProtocol;
 import net.swofty.service.auction.AuctionActiveDatabase;
 import net.swofty.commons.redis.RedisMessageHandler;
@@ -23,23 +24,12 @@ public class EndpointAddItem implements RedisMessageHandler<
     @Override
     public AuctionAddItemProtocol.AuctionAddItemResponse handle(AuctionAddItemProtocol.AuctionAddItemMessage messageObject, RedisMessageContext context) {
         AuctionItem auctionItem = messageObject.item();
-        UnderstandableSkyBlockItem item = auctionItem.getItem();
-        item.getAttribute("item_type").setValue("HYPERION");
-
         AuctionCategories category = messageObject.category();
         Document document = auctionItem.toDocument();
         document.put("category", category.name());
 
-        Thread.startVirtualThread(() -> {
-            if (AuctionActiveDatabase.collection.find(new Document("_id", document.get("_id"))).first() != null) {
-                AuctionActiveDatabase.collection.replaceOne(
-                        new Document("_id", document.get("_id")),
-                        document
-                );
-            } else {
-                AuctionActiveDatabase.collection.insertOne(document);
-            }
-        });
+        AuctionActiveDatabase.collection.replaceOne(Filters.eq("_id", document.get("_id")), document,
+                new ReplaceOptions().upsert(true));
 
         return new AuctionAddItemProtocol.AuctionAddItemResponse(UUID.fromString((String) document.get("_id")), true, null);
     }

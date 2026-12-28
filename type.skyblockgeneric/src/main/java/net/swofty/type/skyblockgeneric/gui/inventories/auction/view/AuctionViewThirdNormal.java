@@ -1,19 +1,16 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.auction.view;
 
+import net.swofty.commons.protocol.objects.auctions.AuctionBidProtocol.AuctionBidResponse;
+import net.swofty.type.skyblockgeneric.auction.AuctionRules;
+import net.swofty.type.skyblockgeneric.auction.AuctionBidder;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.ServiceType;
 import net.swofty.commons.StringUtility;
-import net.swofty.commons.protocol.objects.auctions.AuctionAddItemProtocol;
-import net.swofty.commons.protocol.objects.auctions.AuctionFetchItemProtocol;
-import net.swofty.commons.skyblock.auctions.AuctionCategories;
 import net.swofty.commons.skyblock.auctions.AuctionItem;
 import net.swofty.commons.text.Text;
 import net.swofty.proxyapi.ProxyPlayer;
 import net.swofty.proxyapi.ProxyPlayerSet;
-import net.swofty.proxyapi.ProxyService;
-import net.swofty.type.generic.data.datapoints.DatapointDouble;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
@@ -24,7 +21,6 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointUUIDList;
 import net.swofty.type.skyblockgeneric.data.monogdb.CoopDatabase;
 import net.swofty.type.skyblockgeneric.gui.inventories.auction.GUIAuctionViewItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.AuctionCategoryComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.*;
@@ -32,16 +28,8 @@ import java.util.*;
 public class AuctionViewThirdNormal implements AuctionView {
     @Override
     public void open(GUIAuctionViewItem gui, AuctionItem item, SkyBlockPlayer player) {
-        AuctionItem.Bid highestBid = item.getBids().stream().max(Comparator.comparingLong(AuctionItem.Bid::value)).orElse(null);
-        if (highestBid == null) {
-            if (gui.bidAmount == 0)
-                gui.bidAmount = item.getStartingPrice();
-            gui.minimumBidAmount = item.getStartingPrice();
-        } else {
-            if (gui.bidAmount == 0)
-                gui.bidAmount = highestBid.value() + 1;
-            gui.minimumBidAmount = highestBid.value() + 1;
-        }
+        gui.minimumBidAmount = item.getMinimumBid();
+        if (gui.bidAmount == 0) gui.bidAmount = gui.minimumBidAmount;
 
         gui.set(new GUIItem(33) {
             @Override
@@ -70,7 +58,6 @@ public class AuctionViewThirdNormal implements AuctionView {
 
         if (System.currentTimeMillis() > item.getEndTime()) {
             DatapointUUIDList activeBids = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_BIDS, DatapointUUIDList.class);
-            DatapointUUIDList inactiveBids = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_INACTIVE_BIDS, DatapointUUIDList.class);
 
             AuctionItem.Bid winningBid = item.getBids().stream().max(Comparator.comparingLong(AuctionItem.Bid::value)).orElse(null);
             AuctionItem.Bid highestBidMadeByPlayer = item.getBids().stream().filter(bid -> bid.uuid().equals(player.getUuid())).max(Comparator.comparingLong(AuctionItem.Bid::value)).orElse(null);
@@ -81,14 +68,8 @@ public class AuctionViewThirdNormal implements AuctionView {
                         public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                             SkyBlockPlayer player = (SkyBlockPlayer) p;
                             player.sendMessage(Text.key("gui_auction.view_third_normal.claiming_bid_coins"));
-                            DatapointDouble coins = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.COINS, DatapointDouble.class);
-                            coins.setValue(coins.getValue() + highestBidMadeByPlayer.value());
-                            activeBids.setValue(new ArrayList<>(activeBids.getValue()) {{
-                                remove(item.getUuid());
-                            }});
-                            inactiveBids.setValue(new ArrayList<>(inactiveBids.getValue()) {{
-                                add(item.getUuid());
-                            }});
+                            if (!AuctionRules.claimBid(player, item.getUuid())) return;
+                            player.addCoins(highestBidMadeByPlayer.value());
 
                             player.sendMessage(Text.key("gui_auction.view_third_normal.coins_returned", highestBidMadeByPlayer.value()));
                             player.closeInventory();
@@ -119,13 +100,7 @@ public class AuctionViewThirdNormal implements AuctionView {
                         public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                             SkyBlockPlayer player = (SkyBlockPlayer) p;
                             player.sendMessage(Text.key("gui_auction.view_third_normal.claiming_item"));
-                            activeBids.setValue(new ArrayList<>(activeBids.getValue()) {{
-                                remove(item.getUuid());
-                            }});
-                            inactiveBids.setValue(new ArrayList<>(inactiveBids.getValue()) {{
-                                add(item.getUuid());
-                            }});
-
+                            if (!AuctionRules.claimBid(player, item.getUuid())) return;
                             player.addAndUpdateItem(item.getItem());
 
                             player.sendMessage(Text.key("gui_auction.view_third_normal.claimed_item"));
@@ -189,8 +164,7 @@ public class AuctionViewThirdNormal implements AuctionView {
                     return;
                 }
 
-                DatapointDouble coins = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.COINS, DatapointDouble.class);
-                if (coins.getValue() < gui.bidAmount) {
+                if (player.getCoins() < gui.bidAmount - item.getHighestBidOf(player.getUuid())) {
                     player.sendMessage(Text.key("gui_auction.view_third_normal.not_enough_coins"));
                     return;
                 }
@@ -201,79 +175,42 @@ public class AuctionViewThirdNormal implements AuctionView {
                     return;
                 }
 
-                player.sendMessage(Text.key("gui_auction.view_third_normal.escrow_message"));
-                coins.setValue(coins.getValue() - gui.bidAmount);
                 player.closeInventory();
-
-                AuctionCategories category;
-                if (new SkyBlockItem(item.getItem()).hasComponent(AuctionCategoryComponent.class))
-                    category = new SkyBlockItem(item.getItem()).getComponent(AuctionCategoryComponent.class).getCategory();
-                else {
-                    category = AuctionCategories.TOOLS;
-                }
-
-                CoopDatabase.Coop originatorCoop = CoopDatabase.getFromMember(item.getOriginator());
-                CoopDatabase.Coop purchaserCoop = CoopDatabase.getFromMember(player.getUuid());
-                if (originatorCoop != null && purchaserCoop != null && originatorCoop.isSameAs(purchaserCoop)) {
-                    player.sendMessage(Text.key("gui_auction.view_third_normal.same_coop"));
-                    player.sendMessage(Text.key("gui_auction.view_third_normal.returning_escrow"));
-                    coins.setValue(coins.getValue() + gui.bidAmount);
-                    return;
-                }
-
-                player.sendMessage(Text.key("gui_auction.view_third_normal.processing_bid"));
+                long amount = gui.bidAmount;
                 Thread.startVirtualThread(() -> {
-                    AuctionFetchItemProtocol.AuctionFetchItemResponse itemResponse = (AuctionFetchItemProtocol.AuctionFetchItemResponse) new ProxyService(ServiceType.AUCTION_HOUSE).handleRequest(
-                            new AuctionFetchItemProtocol.AuctionFetchItemMessage(item.getUuid())
-                    ).join();
-
-                    AuctionItem item = itemResponse.item();
-                    AuctionItem.Bid highestBid = item.getBids().stream().max(Comparator.comparingLong(AuctionItem.Bid::value)).orElse(null);
-
-                    if (highestBid != null && highestBid.value() >= gui.bidAmount) {
-                        player.sendMessage(Text.key("gui_auction.view_third_normal.bid_changed"));
-                        player.sendMessage(Text.key("gui_auction.view_third_normal.returning_escrow"));
-                        coins.setValue(coins.getValue() + gui.bidAmount);
+                    CoopDatabase.Coop originatorCoop = CoopDatabase.getFromMember(item.getOriginator());
+                    CoopDatabase.Coop purchaserCoop = CoopDatabase.getFromMember(player.getUuid());
+                    if (originatorCoop != null && purchaserCoop != null && originatorCoop.isSameAs(purchaserCoop)) {
+                        player.sendMessage(Text.key("gui_auction.view_third_normal.same_coop"));
                         return;
                     }
 
-                    if (item.getEndTime() + 5000 < System.currentTimeMillis()) {
-                        player.sendMessage(Text.key("gui_auction.view_third_normal.auction_ended_error"));
+                    player.sendMessage(Text.key("gui_auction.view_third_normal.escrow_message"));
+                    player.sendMessage(Text.key("gui_auction.view_third_normal.processing_bid"));
+                    AuctionBidResponse response = AuctionBidder.bid(player, item, amount);
+                    if (response.result() != AuctionItem.BidResult.ACCEPTED) {
+                        player.sendMessage(Text.key(response.result() == AuctionItem.BidResult.TOO_LOW
+                                ? "gui_auction.view_third_normal.bid_changed" : "gui_auction.view_third_normal.auction_ended_error"));
                         player.sendMessage(Text.key("gui_auction.view_third_normal.returning_escrow"));
-                        coins.setValue(coins.getValue() + gui.bidAmount);
                         return;
                     }
+                    AuctionItem item = response.item();
 
-                    item.setBids(new ArrayList<>(item.getBids()) {{
-                        add(new AuctionItem.Bid(System.currentTimeMillis(), player.getUuid(), gui.bidAmount));
-                    }});
-                    item.setEndTime(item.getEndTime() + 120000);
-
-                    AuctionAddItemProtocol.AuctionAddItemMessage message =
-                            new AuctionAddItemProtocol.AuctionAddItemMessage(
-                                    item, category);
-                    new ProxyService(ServiceType.AUCTION_HOUSE).handleRequest(message).join();
-
-                    player.sendMessage(Text.key("gui_auction.view_third_normal.bid_placed", gui.bidAmount));
+                    player.sendMessage(Text.key("gui_auction.view_third_normal.bid_placed", amount));
                     new GUIAuctionViewItem(gui.auctionID, gui.previousGUI).open(player);
-
-                    DatapointUUIDList activeBids = player.getSkyblockDataHandler().get(net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler.Data.AUCTION_ACTIVE_BIDS, DatapointUUIDList.class);
-                    activeBids.setValue(new ArrayList<>(activeBids.getValue()) {{
-                        add(item.getUuid());
-                    }});
 
                     List<UUID> alertsSentOutTo = new ArrayList<>();
                     new ProxyPlayerSet(item.getBids().stream().map(AuctionItem.Bid::uuid).toList()).asProxyPlayers().forEach(proxyPlayer -> {
                         if (proxyPlayer.isOnline().join()) {
                             long playersBid = item.getBids().stream().filter(bid -> bid.uuid().equals(proxyPlayer.uuid())).mapToLong(AuctionItem.Bid::value).max().orElse(0);
 
-                            if (playersBid < gui.bidAmount && !alertsSentOutTo.contains(proxyPlayer.uuid())) {
+                            if (playersBid < amount && !alertsSentOutTo.contains(proxyPlayer.uuid())) {
                                 alertsSentOutTo.add(proxyPlayer.uuid());
                                 proxyPlayer.sendMessage(Text.of("<click:run:'/ahview {0}'>{1}</click>",
                                     gui.auctionID.toString(),
                                     Text.key("gui_auction.view_third_normal.outbid_notification",
                                         player.getFullDisplayName(),
-                                        gui.bidAmount - playersBid,
+                                        amount - playersBid,
                                         Text.literal(new SkyBlockItem(item.getItem()).getDisplayName()))));
                             }
                         }
@@ -285,7 +222,7 @@ public class AuctionViewThirdNormal implements AuctionView {
                             gui.auctionID.toString(),
                             Text.key("gui_auction.view_third_normal.owner_bid_notification",
                                 player.getFullDisplayName(),
-                                gui.bidAmount,
+                                amount,
                                 Text.literal(new SkyBlockItem(item.getItem()).getDisplayName()))));
                     }
                 });
