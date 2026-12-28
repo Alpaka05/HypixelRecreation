@@ -1,0 +1,1189 @@
+items:
+  - id: BIG_BRAIN_TALISMAN
+    material: PLAYER_HEAD
+    name: "Big Brain Talisman"
+    rarity: COMMON
+    default_statistics:
+      intelligence: 1
+    lore:
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Big Brain Talisman"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 70ea5a46c0986cde38e9691a3b7b7190ca28e88c03ca4e7b65b2eb3d431c1e3a
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: BLUERTOOTH_RING
+    material: PLAYER_HEAD
+    name: "Bluertooth Ring"
+    rarity: EPIC
+    default_statistics:
+      intelligence: -2
+      speed: -3
+    lore:
+      - "<7>Adds <c>+2 Damage <7>to your weapon if"
+      - "<7>there are at least <a>6 <7>players on this"
+      - "<7>island."
+      - ""
+      - "<7>Adds <c>+4 Damage <7>to the bonus of"
+      - "<7>the <6>Blazetekk™ Ham Radio<7>."
+      - ""
+      - "<8><o>Though it may not be bluer visually,"
+      - "<8><o>it is in spirit."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bluertooth Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 9702ddc0ef0d1710ab8b17eb910707ac537ed3309ee07a2b1b0f27847b07bc9b
+  - id: BLUETOOTH_RING
+    material: PLAYER_HEAD
+    name: "Bluetooth Ring"
+    rarity: RARE
+    default_statistics:
+      intelligence: -1
+      speed: -2
+    lore:
+      - "<7>Adds <c>+1 Damage <7>to your weapon if"
+      - "<7>there are at least <a>6 <7>players on this"
+      - "<7>island."
+      - ""
+      - "<7>Adds <c>+3 Damage <7>to the bonus of"
+      - "<7>the <6>Blazetekk™ Ham Radio<7>."
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bluetooth Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: efffdb4f75e1678ecfaa5f42a32f11e1cc087946f4857463ae6647cc3e0079e2
+  - id: COMBO_MANIA_TALISMAN
+    material: PLAYER_HEAD
+    name: "Combo Mania"
+    rarity: UNCOMMON
+    lore:
+      - "<6>Ability: Combo Mania"
+      - "<7>Combos in the <a>Time Chamber <7>take <a>+0.5"
+      - "<a>seconds <7>to expire."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Combo Mania"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 53ff55f1b8b28231cee3653c9481409d22c5978aedf9a247011c3160c2b36d29
+  - id: CRUX_TALISMAN_1
+    material: PLAYER_HEAD
+    name: "Crux Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Rift Time: <a>+10s"
+      - ""
+      - "<7>Defeat shies to gain <a>+5 Rift Time <7>and <6>+5"
+      - "<6>Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crux Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 7b2254dbbf52c388557849108e93dcc5a9b3b7fa47e64f4ca063dfaa1a302c60
+  - id: CRUX_TALISMAN_2
+    material: PLAYER_HEAD
+    name: "Crux Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Rift Time: <a>+20s"
+      - "<7>Intelligence: <b>+2"
+      - ""
+      - "<7>Defeat crux mobs to gain <a>+5 Rift Time <7>and"
+      - "<6>+5 Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crux Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: bb5cb2c4a028ba71b9c96bde14eef4370623a3252e2545d40e2f4dfa9b154efc
+  - id: CRUX_TALISMAN_3
+    material: PLAYER_HEAD
+    name: "Crux Artifact"
+    rarity: RARE
+    lore:
+      - "<7>Rift Time: <a>+35s"
+      - "<7>Intelligence: <b>+5"
+      - ""
+      - "<7>Defeat crux mobs to gain <a>+5 Rift Time <7>and"
+      - "<6>+5 Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crux Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 54d663451f350a366e674bb0d9f71fe922c11ff1bb8e583d05d237938afd0c88
+  - id: CRUX_TALISMAN_4
+    material: PLAYER_HEAD
+    name: "Crux Relic"
+    rarity: EPIC
+    lore:
+      - "<7>Rift Time: <a>+55s"
+      - "<7>Intelligence: <b>+7"
+      - ""
+      - "<7>Defeat crux mobs to gain <a>+5 Rift Time <7>and"
+      - "<6>+5 Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crux Relic"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 5dab2ff9f2b5e2d3692226f638eb9e6764a45b43ba0278c5e0bd8d74942c572d
+  - id: CRUX_TALISMAN_5
+    material: PLAYER_HEAD
+    name: "Crux Heirloom"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Rift Time: <a>+70s"
+      - "<7>Intelligence: <b>+10"
+      - "<7>Speed: <f>+1"
+      - ""
+      - "<7>Defeat crux mobs to gain <a>+5 Rift Time <7>and"
+      - "<6>+5 Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crux Heirloom"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 21f5074db86b669376e71dd8fe70716f73e0e84f955879a4682ef5fa1ea82d2d
+  - id: CRUX_TALISMAN_6
+    material: PLAYER_HEAD
+    name: "Crux Chronomicon"
+    rarity: MYTHIC
+    lore:
+      - "<7>Rift Time: <a>+100s"
+      - "<7>Intelligence: <b>+15"
+      - "<7>Speed: <f>+2"
+      - ""
+      - "<7>Defeat crux mobs to gain <a>+5 Rift Time <7>and"
+      - "<6>+5 Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crux Chronomicon"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: d3ad5579f6a71591e615cc551301d24e4432c0a17dd4a4fc4dddff0d27641dc6
+  - id: CRUX_TALISMAN_7
+    material: PLAYER_HEAD
+    name: "Celestial Starstone"
+    rarity: DIVINE
+    lore:
+      - "<7>Rift Time: <a>+130s"
+      - "<7>Intelligence: <b>+20"
+      - "<7>Speed: <f>+3"
+      - ""
+      - "<7>Defeat crux mobs to gain <a>+5 Rift Time <7>and"
+      - "<6>+5 Crux Fortune <7>per kill milestone."
+      - "<8>Crux Fortune boosts the chance for"
+      - "<8>bonus crux drops."
+      - ""
+      - "<7>Kill Milestones"
+      - "  <2>- Shy<7>: <e>0<7>/<a>10 <7>kills"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Celestial Starstone"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: cedf4ba5829220e2977629880305b2e54e66eba491c7e2f1254524522c8ba012
+  - id: DEFECTIVE_MONITOR
+    material: PLAYER_HEAD
+    name: "Defective Monitor"
+    rarity: EPIC
+    lore:
+      - "<7>Rift Time: <a>+60s"
+      - "<7>Intelligence: <b>+6"
+      - ""
+      - "<8><o>Obtained from a Kloon who doesn't"
+      - "<8><o>seem too stable."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Defective Monitor"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: c01a9ca310fb96e6c0aaa3ea1d0585f2f41765d6aa99703bf861f2e769d24dc5
+  - id: FUTURE_CALORIES
+    material: PLAYER_HEAD
+    name: "Future Calories Talisman"
+    rarity: COMMON
+    default_statistics:
+      tracking: 0.5
+    lore:
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Future Calories Talisman"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: eae9540c5690d545434d66ac9a20b12ad020d5e3f0fb5272b2397bbaed6961e0
+  - id: GARLIC_FLAVORED_GUMMY_BEAR
+    material: PLAYER_HEAD
+    name: "Perma-Jelled Garlic-Flavored Re-Heated Gummy Polar Bear"
+    rarity: EPIC
+    lore:
+      - "<7>Gain <3>+5 Combat Exp <7>from mob kills in"
+      - "<7>the <d>Rift<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Perma-Jelled Garlic-Flavored Re-Heated Gummy Polar Bear"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: cb0d1628e42bdfa54d02ea664f2ca9e32a71c0e84aa21db1d32924d3f5e3d352
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=vampire level=3"
+  - id: HARMONIOUS_SURGERY_TOOLKIT
+    material: PLAYER_HEAD
+    name: "Harmonious Surgery Toolkit"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Rift Time: <a>+10s"
+      - "<7>Speed: <f>+2"
+      - ""
+      - "<7>If you touch a larva which another"
+      - "<7>player touched, you both gain <f>+1"
+      - "<f>Larva Silk <7>once it is harvested."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Harmonious Surgery Toolkit"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 76790daa4d42c8fdf83f9e8e96e0c04d3b1ccae0bf1d90a3302d26559921ac26
+  - id: HOCUS_POCUS_CIPHER
+    material: PLAYER_HEAD
+    name: "Hocus-Pocus Cipher"
+    rarity: EPIC
+    lore:
+      - "<7>While in the rift:"
+      - " <a>+65 Rift Time"
+      - " <b>+5 Intelligence"
+      - " <b>+5 Mana Regen"
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Hocus-Pocus Cipher"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: db6975af70724d6a44fd5946e60b2717737dfdb545b4dab1893351a9c9dd183c
+  - id: IQ_POINT
+    material: PLAYER_HEAD
+    name: "IQ Point"
+    rarity: COMMON
+    lore:
+      - "<7>Increases your total <b>Intelligence"
+      - "<7>by <a>1%<7>."
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "IQ Point"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: fbc34fe027faaab44909c54acf9a9afcf450f228473169c409f609ee28ef0d94
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: MINIATURIZED_TUBULATOR
+    material: PLAYER_HEAD
+    name: "Miniaturized Tubulator"
+    rarity: UNCOMMON
+    default_statistics:
+      health: 1
+    lore:
+      - "<8><o>Don't hate the player, hate the game."
+      - "<8><o>- Ice T"
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Miniaturized Tubulator"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: bdc7913229cb2e898071b0c2bc8f13bd8dba69dbdccaf4d1da643ab726b925af
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: ORGAN_DONOR_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Organ Donor Artifact"
+    rarity: RARE
+    default_statistics:
+      cold_resistance: 1.5
+    lore:
+      - "<7>Sends out a <6>Ding <7>when within <a>20"
+      - "<a>blocks <7>of an unlooted <b>Frozen Corpse<7>!"
+      - ""
+      - "<8><o>It's an opt-out system, after all."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Organ Donor Artifact"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 5ce15516b2fb471c035577a3515eeba4a2e35762bfc2b9754b9699e4c48704cc
+      - id: SELLABLE
+        value: 10000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: ORGAN_DONOR_RING
+    material: PLAYER_HEAD
+    name: "Organ Donor Ring"
+    rarity: UNCOMMON
+    default_statistics:
+      cold_resistance: 1
+    lore:
+      - "<7>Sends out a <6>Ding <7>when within <a>20"
+      - "<a>blocks <7>of an unlooted <b>Frozen Corpse<7>!"
+      - ""
+      - "<8><o>It's an opt-out system, after all."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Organ Donor Ring"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 63c1b03b6902b97f4ceeaa6b83bd4780f2e4cf157cd6fbccf30272cbebe97a9b
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: ORGAN_DONOR_TALISMAN
+    material: PLAYER_HEAD
+    name: "Organ Donor Talisman"
+    rarity: COMMON
+    default_statistics:
+      cold_resistance: 0.5
+    lore:
+      - "<7>Sends out a <6>Ding <7>when within <a>20"
+      - "<a>blocks <7>of an unlooted <b>Frozen Corpse<7>!"
+      - ""
+      - "<8><o>It's an opt-out system, after all."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Organ Donor Talisman"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: ae7007064c35d03389d230aad3f7284eae00817f9cd2f7d5fa88567eaff458b0
+      - id: SELLABLE
+        value: 800
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: OXIDIZED_POCKET_LIGHTNING_ROD
+    material: PAPER
+    name: "Oxidized Pocket Lightning Rod"
+    rarity: EPIC
+    lore:
+      - "<7>Island <b>Weather <7>is <a>20% <7>more effective"
+      - "<7>on you."
+      - ""
+      - "<7>Talk to <e>Professor Wynd <7>in the <b>Hub <7>to"
+      - "<7>learn more about island <b>Weather<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Oxidized Pocket Lightning Rod"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/oxidized_pocket_lightning_rod
+  - id: PANDORAS_BOX
+    material: PLAYER_HEAD
+    name: "Pandora's Box"
+    rarity: COMMON
+    lore:
+      - "<7>Every <a>2 <7>challenges you complete"
+      - "<7>adds <c>+1 Health <7>and <c>+1 Strength<7>."
+      - ""
+      - "<b>Complete 3 challenges for the next"
+      - "<b>rarity upgrade!"
+      - ""
+      - "<7>Completed Challenges: <a>0<8>/20"
+      - ""
+      - "<e>Right-click to open Pandora's Box!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Pandora's Box"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: fe246925cbd4c05279b9c8dcf7c2fdfc9baf9b1424aa35e501533ebb98e00522
+  - id: PERSONAL_COMPACTOR_COMBAT_4000
+    material: DROPPER
+    name: "Personal Combat Compactor 4000"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically compacts various"
+      - "<c>Combat <7>items that are in your Sacks."
+      - "<8>Keeps 25% of Sack capacity uncompacted!"
+      - "<8>Does not grant Carpentry XP!"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Personal Combat Compactor 4000"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_SPIDER_EYE
+                amount: 1
+            result:
+              type: PERSONAL_COMPACTOR_COMBAT_4000
+              amount: 1
+  - id: PERSONAL_COMPACTOR_FARMING_4000
+    material: DROPPER
+    name: "Personal Farming Compactor 4000"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically compacts various"
+      - "<a>Farming <7>items that are in your Sacks."
+      - "<8>Keeps 25% of Sack capacity uncompacted!"
+      - "<8>Does not grant Carpentry XP!"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Personal Farming Compactor 4000"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_CARROT
+                amount: 1
+            result:
+              type: PERSONAL_COMPACTOR_FARMING_4000
+              amount: 1
+  - id: PERSONAL_COMPACTOR_FISHING_4000
+    material: DROPPER
+    name: "Personal Fishing Compactor 4000"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically compacts various"
+      - "<b>Fishing <7>items that are in your Sacks."
+      - "<8>Keeps 25% of Sack capacity uncompacted!"
+      - "<8>Does not grant Carpentry XP!"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Personal Fishing Compactor 4000"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_CLAY_BALL
+                amount: 1
+            result:
+              type: PERSONAL_COMPACTOR_FISHING_4000
+              amount: 1
+  - id: PERSONAL_COMPACTOR_FORAGING_4000
+    material: DROPPER
+    name: "Personal Foraging Compactor 4000"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically compacts various"
+      - "<2>Foraging <7>items that are in your"
+      - "<7>Sacks."
+      - "<8>Keeps 25% of Sack capacity uncompacted!"
+      - "<8>Does not grant Carpentry XP!"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Personal Foraging Compactor 4000"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_SPRUCE_LOG
+                amount: 1
+            result:
+              type: PERSONAL_COMPACTOR_FORAGING_4000
+              amount: 1
+  - id: PERSONAL_COMPACTOR_HUSBANDRY_4000
+    material: DROPPER
+    name: "Personal Husbandry Compactor 4000"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically compacts various"
+      - "<f>Husbandry <7>items that are in your"
+      - "<7>Sacks."
+      - "<8>Keeps 25% of Sack capacity uncompacted!"
+      - "<8>Does not grant Carpentry XP!"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Personal Husbandry Compactor 4000"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_LEATHER
+                amount: 1
+            result:
+              type: PERSONAL_COMPACTOR_HUSBANDRY_4000
+              amount: 1
+  - id: PERSONAL_COMPACTOR_MINING_4000
+    material: DROPPER
+    name: "Personal Mining Compactor 4000"
+    rarity: COMMON
+    lore:
+      - "<7>Automatically compacts various <6>Mining"
+      - "<7>items that are in your Sacks."
+      - "<8>Keeps 25% of Sack capacity uncompacted!"
+      - "<8>Does not grant Carpentry XP!"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Personal Mining Compactor 4000"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_REDSTONE
+                amount: 1
+            result:
+              type: PERSONAL_COMPACTOR_MINING_4000
+              amount: 1
+  - id: PHD_GRIMOIRE
+    material: PLAYER_HEAD
+    name: "PhD's Grimoire"
+    rarity: EPIC
+    default_statistics:
+      trophy_fish_chance: 4
+    lore:
+      - "<7>Grants <b>+4 Magic Find <7>on <a>Animal"
+      - "<7>mobs."
+      - ""
+      - "<8><o>A brilliant treatise documenting the"
+      - "<8><o>physiognomy of various frog"
+      - "<8><o>species, their impact on surrounding"
+      - "<8><o>wildlife, and...tears in the fabric of"
+      - "<8><o>reality beyond our conception? What?"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "PhD's Grimoire"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 8442ce78095e80476d15ee3c7c0b631f7f734fa2d0592ca1e6bf8edb8930143c
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "Master Frog Collector"
+  - id: POCKET_LIGHTNING_ROD
+    material: PAPER
+    name: "Pocket Lightning Rod"
+    rarity: COMMON
+    lore:
+      - "<7>Island <b>Weather <7>is <a>5% <7>more effective"
+      - "<7>on you."
+      - ""
+      - "<7>Talk to <e>Professor Wynd <7>in the <b>Hub <7>to"
+      - "<7>learn more about island <b>Weather<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Pocket Lightning Rod"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/pocket_lightning_rod
+  - id: PUNCHCARD_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Punchcard Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Rift Time: <a>+30s"
+      - ""
+      - "<6>Ability: Punch in! <e><l>LEFT CLICK"
+      - "<7>Punch another player while this is in"
+      - "<7>your inventory to both regain <a>+25"
+      - "<a>Rift Time<7>."
+      - "<8>Usable once per player per rift visit"
+      - "<8>up to 20 players."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Punchcard Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 843a4a8fa79f8d1621d5ea490b9e0217962f90594eda89675fc13b29d5290474
+  - id: RIFT_PRISM
+    material: PLAYER_HEAD
+    name: "Rift Prism"
+    rarity: RARE
+    lore:
+      - "<7>Allows you to join the <d>Rift Dimension"
+      - "<7>for <a>FREE<7>."
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Rift Prism"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 7caa5bf1bede9a27a0d0b985f77e8b9730d5db3eda952dfe3f1a31b87d5efec8
+  - id: RING_OF_BROKEN_LOVE
+    material: PLAYER_HEAD
+    name: "Ring of Broken Love"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Rift Time: <a>+80s"
+      - ""
+      - "<8><o>This time around, fate really got in"
+      - "<8><o>the way of love."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Ring of Broken Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 740e7c016a83c7c5806b8eff0fa12f273c036a18e5066bded280fa6bede7cc9d
+  - id: RING_OF_ETERNAL_LOVE
+    material: PLAYER_HEAD
+    name: "Ring of Eternal Love"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Rift Time: <a>+80s"
+      - ""
+      - "<7>Ramero and Joliet's love transcends"
+      - "<7>the boundaries of time, space, and"
+      - "<7>fate itself."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Ring of Eternal Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: c4b3e1f67fcb881d598ce18056cb9eb6cb66af0111f2a5eb68e1e3550c6c3881
+  - id: RUNEBOOK
+    material: PLAYER_HEAD
+    name: "Runebook"
+    rarity: COMMON
+    lore:
+      - "<7>Tracks a counter for each <5>Runic"
+      - "<7>mob killed while in your accessory"
+      - "<7>bag or inventory."
+      - ""
+      - "<7>Increase rarity and gain <3>+1☯"
+      - "<3>Runecrafting Wisdom <7>for each digit"
+      - "<7>on the counter. <8>(Max 4 digits)"
+      - ""
+      - "<7>Counter: <c>None yet!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Runebook"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: b05cd67221faa4b91f6847157398787f1b00365ba2b4a7a62ea2f63270401489
+      - id: SELLABLE
+        value: 10000
+  - id: SAFETY_BADGE
+    material: PLAYER_HEAD
+    name: "Safety Badge"
+    rarity: COMMON
+    default_statistics:
+      defense: 3
+      intelligence: 1
+    lore:
+      - "<8><o>The holder of this badge is a"
+      - "<8><o>certified Safety Advocate!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Safety Badge"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: a017ad88a7547b04f0d2c7c82f38419321694f46e8335aabab365dc13092e237
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: SATELITE
+    material: PLAYER_HEAD
+    name: "Satelite"
+    rarity: LEGENDARY
+    lore:
+      - "<6>Ability: Bullet Time"
+      - "<7>Slow down the loss of <a>Rift Time <7>by"
+      - "<a>20% <7>in elevated areas."
+      - ""
+      - "<8><o>High altitude, slow attitude. The"
+      - "<8><o>procrastinator's dream stone."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Satelite"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8dcbe854b0386dc389f75f8714b2922acd2421951001cfaba4a81ab67e338b99
+  - id: SHENS_REGALIA
+    material: PLAYER_HEAD
+    name: "Shen's Regalia"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Grants access to the  <6>Regalia"
+      - "<6>Room <7>underneath the  <6>Auction"
+      - "<6>House<7>."
+      - ""
+      - "<8><o>According to rumors, Shen himself"
+      - "<8><o>has been crafting special items for"
+      - "<8><o>sale to SkyBlock's richest players."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Shen's Regalia"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 9c7fb6f414ff0eb6bf5797acb3b3af354ca3af95ceb8f3418125f6b805419f39
+  - id: STUDENT_STUDIES
+    material: PLAYER_HEAD
+    name: "Student's Studies"
+    rarity: UNCOMMON
+    default_statistics:
+      trophy_fish_chance: 2
+    lore:
+      - "<7>Grants <b>+2 Magic Find <7>on <a>Animal"
+      - "<7>mobs."
+      - ""
+      - "<8><o>A hastily-written infodump explaining"
+      - "<8><o>the key differences between various"
+      - "<8><o>frog species. It uses the wrong"
+      - "<8><o>citation style and is thus deemed"
+      - "<8><o>worthless, regardless of the"
+      - "<8><o>information contained within."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Student's Studies"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: af45289c8b1346fb2644e08c0c56f096f011291f1904dd2e526109dcf09f1c50
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "Adept Frog Collector"
+  - id: TEST_BUCKET_PLEASE_IGNORE
+    material: PLAYER_HEAD
+    name: "Test Bucket Please Ignore"
+    rarity: UNCOMMON
+    default_statistics:
+      true_defense: 0.5
+    lore:
+      - "<7>Was it all a test?"
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Test Bucket Please Ignore"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 21432fd4c8f85c809a81b761014c7add2bd9a46532467a5f672e6bbd5ca7a0bc
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: TINY_DANCER
+    material: PLAYER_HEAD
+    name: "Tiny Dancer"
+    rarity: UNCOMMON
+    default_statistics:
+      critical_damage: 1
+    lore:
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Tiny Dancer"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 511f693f7fbac57eca8a311933b7ded17561695d7ffb8e9a62f04b924a4d52df
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: TORRHUS_ARTIFACT
+    material: PAPER
+    name: "Torrhus Artifact"
+    rarity: RARE
+    default_statistics:
+      helix_fortune: 15
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Torrhus Artifact"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/torrhus/torrhus_artifact
+      - id: SELLABLE
+        value: 30000
+  - id: TORRHUS_RING
+    material: PAPER
+    name: "Torrhus Ring"
+    rarity: UNCOMMON
+    default_statistics:
+      helix_fortune: 10
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Torrhus Ring"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/torrhus/torrhus_ring
+      - id: SELLABLE
+        value: 20000
+  - id: TORRHUS_TALISMAN
+    material: PAPER
+    name: "Torrhus Talisman"
+    rarity: COMMON
+    default_statistics:
+      helix_fortune: 5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Torrhus Talisman"
+      - id: ACCESSORY
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/torrhus/torrhus_talisman
+      - id: SELLABLE
+        value: 10000
+  - id: TRAPPER_CREST
+    material: PLAYER_HEAD
+    name: "Trapper Crest"
+    rarity: COMMON
+    lore:
+      - "<7>Earn <5>x1.1 Pelts <7>from tracker quests."
+      - ""
+      - "<7>Collect <5>100 Pelts <7>to upgrade this"
+      - "<7>accessory to <a><l>UNCOMMON<7>."
+      - ""
+      - "<7>Collected: <5>0 pelts"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Trapper Crest"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 3ae0da20c8598e91f322b6e8a7b0ee2c81f1b61e74386c437e75f446ffccc5e
+  - id: TWO_IQ_POINT
+    material: PLAYER_HEAD
+    name: "Two IQ Points"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants <b>+2%  Intelligence<7>."
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Two IQ Points"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 151c534719e6f8937e2c9c45c601cd5ae7e06ffd7f4463659c043179029504ea
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: IQ_POINT
+                amount: 1
+            result:
+              type: TWO_IQ_POINT
+              amount: 1
+  - id: VAMPIRE_DENTIST_RELIC
+    material: PLAYER_HEAD
+    name: "Vampire Dentist Relic"
+    rarity: LEGENDARY
+    default_statistics:
+      health_regeneration: 5
+      vitality: 1
+    lore:
+      - "<7>Apply a natural regen tick when you"
+      - "<7>deal <c>Melee Damage<7>."
+      - "<8>Cooldown: <a>20s"
+      - ""
+      - "<5>X Rift-Transferable X"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Vampire Dentist Relic"
+      - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 9d06d9a04a5a7720614e934c75c6b651f0ebabea3a7461f1c74105c7a2a0e672
+      - id: SELLABLE
+        value: 80000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=vampire level=5"
+  - id: VOTER_BADGE
+    material: PLAYER_HEAD
+    name: "Voter's Badge"
+    rarity: COMMON
+    lore:
+      - "<7>Grants <a>+3 Votes <7>in <d>Mayor Elections<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Voter's Badge"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 1f88702bd5bce0293f30411ff43c72dfe2f756d7852fa25606e0fe50ee08ce87
+      - id: SELLABLE
+        value: 1000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: VOTER_BADGE_SUPREME
+    material: PLAYER_HEAD
+    name: "Supreme Voter's Badge"
+    rarity: EPIC
+    lore:
+      - "<7>Grants <a>+12 Votes <7>in <d>Mayor Elections<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Supreme Voter's Badge"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 433cbf75ff40d1bfc8146528ca3e1bdac3d670ac77ee1c8d98af174ca19feb19
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: VOTER_BADGE_VIP
+    material: PLAYER_HEAD
+    name: "VIP Voter's Badge"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants <a>+6 Votes <7>in <d>Mayor Elections<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "VIP Voter's Badge"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 92ace792c26e79a1c624fa0daf547a028ca59cb63ce187c2477610868f5748fa
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: WARDING_TRINKET
+    material: PLAYER_HEAD
+    name: "Warding Trinket"
+    rarity: EPIC
+    lore:
+      - "<7>Rift Time: <a>+40s"
+      - "<7>Intelligence: <b>+5"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Warding Trinket"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: f84c6595a35453e3c6758286efc6b62e745f908e89453e6493c1d90ecb21f8dd
+  - id: WEATHERED_POCKET_LIGHTNING_ROD
+    material: PAPER
+    name: "Weathered Pocket Lightning Rod"
+    rarity: RARE
+    lore:
+      - "<7>Island <b>Weather <7>is <a>15% <7>more effective"
+      - "<7>on you."
+      - ""
+      - "<7>Talk to <e>Professor Wynd <7>in the <b>Hub <7>to"
+      - "<7>learn more about island <b>Weather<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Weathered Pocket Lightning Rod"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/weathered_pocket_lightning_rod
+  - id: WEDDING_RING_0
+    material: GOLD_NUGGET
+    name: "Shiny Yellow Rock"
+    rarity: COMMON
+    lore:
+      - "<7>Grants a 1 in 1,000,000,000,000"
+      - "<7>chance to deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Shiny Yellow Rock"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: WEDDING_RING_1
+    material: GOLD_NUGGET
+    name: "Yellow Rock of Love"
+    rarity: COMMON
+    lore:
+      - "<7>Grants a 1 in 100,000,000,000"
+      - "<7>chance to deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Yellow Rock of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: WEDDING_RING_3
+    material: PLAYER_HEAD
+    name: "Rubbish Ring of Love"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants a 1 in 1,000,000,000 chance"
+      - "<7>to deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Rubbish Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8690c18e2b8780c927fd121d5a36196a53a72c670a89d785deedee3155024b2a
+  - id: WEDDING_RING_5
+    material: PLAYER_HEAD
+    name: "Refined Ring of Love"
+    rarity: RARE
+    lore:
+      - "<7>Grants a 1 in 1,000,000 chance to"
+      - "<7>deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Refined Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8690c18e2b8780c927fd121d5a36196a53a72c670a89d785deedee3155024b2a
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true

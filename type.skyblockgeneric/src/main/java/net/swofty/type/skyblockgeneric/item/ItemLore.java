@@ -117,7 +117,6 @@ public class ItemLore {
 		fillReforgeBonus(lore);
 		fillRecipes(lore);
 		fillReforgeable(lore);
-		fillRequirements(lore);
 		fillSoulbound(lore);
 		fillRequirements(lore);
 		fillStatsWhenShot(lore);
