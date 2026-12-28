@@ -56,6 +56,18 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: VANQUISHED_BLAZE_BELT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_BOOTS
   - amount: 50000
     rewards:
     - type: XP
@@ -118,6 +130,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIDER_BOOTS
   - amount: 50000
     rewards:
     - type: XP
@@ -219,6 +234,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SKELETON_HAT
   - amount: 1000
     rewards:
     - type: XP
@@ -245,6 +263,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SKELETON_HELMET
   - amount: 50000
     rewards:
     - type: XP
@@ -423,6 +444,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CREEPER_LEGGINGS
   - amount: 50000
     rewards:
     - type: XP
@@ -488,6 +512,18 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: WHIPPED_MAGMA_CREAM
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ARMOR_OF_MAGMA_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ARMOR_OF_MAGMA_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ARMOR_OF_MAGMA_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ARMOR_OF_MAGMA_BOOTS
 - itemType: ROTTEN_FLESH
   rewards:
   - amount: 50
@@ -527,6 +563,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: SMALL_COMBAT_SACK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_HAT
   - amount: 5000
     rewards:
     - type: XP
@@ -551,6 +590,15 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_BOOTS
   - amount: 50000
     rewards:
     - type: XP

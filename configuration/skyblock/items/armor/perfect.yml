@@ -1,13 +1,35 @@
 items:
   - id: PERFECT_HELMET_1
     material: DIAMOND_HELMET
-    name: Perfect Helmet
+    name: Perfect Helmet - Tier I
     rarity: RARE
     default_statistics:
       defense: 110
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 512000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -28,13 +50,35 @@ items:
               amount: 1
   - id: PERFECT_CHESTPLATE_1
     material: DIAMOND_CHESTPLATE
-    name: Perfect Chestplate
+    name: Perfect Chestplate - Tier I
     rarity: RARE
     default_statistics:
       defense: 160
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 819200
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -56,13 +100,35 @@ items:
               amount: 1
   - id: PERFECT_LEGGINGS_1
     material: DIAMOND_LEGGINGS
-    name: Perfect Leggings
+    name: Perfect Leggings - Tier I
     rarity: RARE
     default_statistics:
       defense: 140
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 716800
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -84,13 +150,35 @@ items:
               amount: 1
   - id: PERFECT_BOOTS_1
     material: DIAMOND_BOOTS
-    name: Perfect Boots
+    name: Perfect Boots - Tier I
     rarity: RARE
     default_statistics:
       defense: 90
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 409600
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -109,3 +197,2459 @@ items:
             result:
               type: PERFECT_BOOTS_1
               amount: 1
+  - id: PERFECT_HELMET_2
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier II
+    rarity: RARE
+    default_statistics:
+      defense: 130
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 921600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_1
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_2
+              amount: 1
+  - id: PERFECT_CHESTPLATE_2
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier II
+    rarity: RARE
+    default_statistics:
+      defense: 180
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 1228800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_1
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_2
+              amount: 1
+  - id: PERFECT_LEGGINGS_2
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier II
+    rarity: RARE
+    default_statistics:
+      defense: 160
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 1126400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_1
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_2
+              amount: 1
+  - id: PERFECT_BOOTS_2
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier II
+    rarity: RARE
+    default_statistics:
+      defense: 110
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 819200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_1
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_2
+              amount: 1
+  - id: PERFECT_HELMET_3
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier III
+    rarity: RARE
+    default_statistics:
+      defense: 150
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 1331200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_2
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_3
+              amount: 1
+  - id: PERFECT_CHESTPLATE_3
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier III
+    rarity: RARE
+    default_statistics:
+      defense: 200
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 1638400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_2
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_3
+              amount: 1
+  - id: PERFECT_LEGGINGS_3
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier III
+    rarity: RARE
+    default_statistics:
+      defense: 180
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 1536000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_2
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_3
+              amount: 1
+  - id: PERFECT_BOOTS_3
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier III
+    rarity: RARE
+    default_statistics:
+      defense: 130
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 1228800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_2
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_3
+              amount: 1
+  - id: PERFECT_HELMET_4
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier IV
+    rarity: EPIC
+    default_statistics:
+      defense: 170
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 1740800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_3
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_4
+              amount: 1
+  - id: PERFECT_CHESTPLATE_4
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier IV
+    rarity: EPIC
+    default_statistics:
+      defense: 220
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 2048000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_3
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_4
+              amount: 1
+  - id: PERFECT_LEGGINGS_4
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier IV
+    rarity: EPIC
+    default_statistics:
+      defense: 200
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 1945600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_3
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_4
+              amount: 1
+  - id: PERFECT_BOOTS_4
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier IV
+    rarity: EPIC
+    default_statistics:
+      defense: 150
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 1638400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_3
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_4
+              amount: 1
+  - id: PERFECT_HELMET_5
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier V
+    rarity: EPIC
+    default_statistics:
+      defense: 190
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 2150400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_4
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_5
+              amount: 1
+  - id: PERFECT_CHESTPLATE_5
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier V
+    rarity: EPIC
+    default_statistics:
+      defense: 240
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 2457600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_4
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_5
+              amount: 1
+  - id: PERFECT_LEGGINGS_5
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier V
+    rarity: EPIC
+    default_statistics:
+      defense: 220
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 2355200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_4
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_5
+              amount: 1
+  - id: PERFECT_BOOTS_5
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier V
+    rarity: EPIC
+    default_statistics:
+      defense: 170
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 2048000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_4
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_5
+              amount: 1
+  - id: PERFECT_HELMET_6
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier VI
+    rarity: EPIC
+    default_statistics:
+      defense: 210
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 2560000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_5
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_6
+              amount: 1
+  - id: PERFECT_CHESTPLATE_6
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier VI
+    rarity: EPIC
+    default_statistics:
+      defense: 260
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 2867200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_5
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_6
+              amount: 1
+  - id: PERFECT_LEGGINGS_6
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier VI
+    rarity: EPIC
+    default_statistics:
+      defense: 240
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 2764800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_5
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_6
+              amount: 1
+  - id: PERFECT_BOOTS_6
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier VI
+    rarity: EPIC
+    default_statistics:
+      defense: 190
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 2457600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_5
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_6
+              amount: 1
+  - id: PERFECT_HELMET_7
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier VII
+    rarity: EPIC
+    default_statistics:
+      defense: 230
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 2969600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_6
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_7
+              amount: 1
+  - id: PERFECT_CHESTPLATE_7
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier VII
+    rarity: EPIC
+    default_statistics:
+      defense: 280
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 3276800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_6
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_7
+              amount: 1
+  - id: PERFECT_LEGGINGS_7
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier VII
+    rarity: EPIC
+    default_statistics:
+      defense: 260
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 3174400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_6
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_7
+              amount: 1
+  - id: PERFECT_BOOTS_7
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier VII
+    rarity: EPIC
+    default_statistics:
+      defense: 210
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 2867200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_6
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_7
+              amount: 1
+  - id: PERFECT_HELMET_8
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier VIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 250
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 3379200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_7
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_8
+              amount: 1
+  - id: PERFECT_CHESTPLATE_8
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier VIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 300
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 3686400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_7
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_8
+              amount: 1
+  - id: PERFECT_LEGGINGS_8
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier VIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 280
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 3584000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_7
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_8
+              amount: 1
+  - id: PERFECT_BOOTS_8
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier VIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 230
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 3276800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_7
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_8
+              amount: 1
+  - id: PERFECT_HELMET_9
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier IX
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 270
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 3788800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_8
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_9
+              amount: 1
+  - id: PERFECT_CHESTPLATE_9
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier IX
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 320
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 4096000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_8
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_9
+              amount: 1
+  - id: PERFECT_LEGGINGS_9
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier IX
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 300
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 3993600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_8
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_9
+              amount: 1
+  - id: PERFECT_BOOTS_9
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier IX
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 250
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 3686400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_8
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_9
+              amount: 1
+  - id: PERFECT_HELMET_10
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier X
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 290
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 4198400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_9
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_10
+              amount: 1
+  - id: PERFECT_CHESTPLATE_10
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier X
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 340
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 4505600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_9
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_10
+              amount: 1
+  - id: PERFECT_LEGGINGS_10
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier X
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 320
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 4403200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_9
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_10
+              amount: 1
+  - id: PERFECT_BOOTS_10
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier X
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 270
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 4096000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_9
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_10
+              amount: 1
+  - id: PERFECT_HELMET_11
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier XI
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 310
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 4608000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_10
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_11
+              amount: 1
+  - id: PERFECT_CHESTPLATE_11
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier XI
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 360
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 4915200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_10
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_11
+              amount: 1
+  - id: PERFECT_LEGGINGS_11
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier XI
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 340
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 4812800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_10
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_11
+              amount: 1
+  - id: PERFECT_BOOTS_11
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier XI
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 290
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 4505600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_10
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_11
+              amount: 1
+  - id: PERFECT_HELMET_12
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier XII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 330
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 5017600
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_HELMET_11
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_HELMET_12
+              amount: 1
+  - id: PERFECT_CHESTPLATE_12
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier XII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 380
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 5324800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_CHESTPLATE_11
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_CHESTPLATE_12
+              amount: 1
+  - id: PERFECT_LEGGINGS_12
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier XII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 360
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 5222400
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_LEGGINGS_11
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_LEGGINGS_12
+              amount: 1
+  - id: PERFECT_BOOTS_12
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier XII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 310
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 4915200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: PERFECT_BOOTS_11
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PERFECT_BOOTS_12
+              amount: 1
+  - id: PERFECT_HELMET_13
+    material: DIAMOND_HELMET
+    name: Perfect Helmet - Tier XIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 350
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 150}]
+      - id: SELLABLE
+        value: 5017600
+  - id: PERFECT_CHESTPLATE_13
+    material: DIAMOND_CHESTPLATE
+    name: Perfect Chestplate - Tier XIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 400
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 180}]
+      - id: SELLABLE
+        value: 5324800
+  - id: PERFECT_LEGGINGS_13
+    material: DIAMOND_LEGGINGS
+    name: Perfect Leggings - Tier XIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 380
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 160}]
+      - id: SELLABLE
+        value: 5222400
+  - id: PERFECT_BOOTS_13
+    material: DIAMOND_BOOTS
+    name: Perfect Boots - Tier XIII
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 330
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+          - gemstone: AMETHYST
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 140}]
+      - id: SELLABLE
+        value: 4915200

@@ -9,3 +9,31 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '17'
+        g: '115'
+        b: '145'
+      - id: SELLABLE
+        value: 1200
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - ABA
+              - BBB
+            ingredients:
+              A:
+                type: PRISMARINE_SHARD
+                amount: 64
+              B:
+                type: PRISMARINE_CRYSTALS
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: GUARDIAN_CHESTPLATE
+              amount: 1

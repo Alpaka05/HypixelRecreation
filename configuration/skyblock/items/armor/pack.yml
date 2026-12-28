@@ -2,40 +2,157 @@ items:
   - id: HELMET_OF_THE_PACK
     material: LEATHER_HELMET
     name: Helmet of the Pack
-    rarity: EPIC
+    rarity: RARE
     default_statistics:
-      defense: 65
-      health: 70
+      health: 200
+      critical_damage: 5
+      intelligence: 75
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '255'
+        b: '255'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_HELMET
+                amount: 1
+            result:
+              type: HELMET_OF_THE_PACK
+              amount: 1
   - id: CHESTPLATE_OF_THE_PACK
     material: LEATHER_CHESTPLATE
     name: Chestplate of the Pack
-    rarity: EPIC
+    rarity: RARE
     default_statistics:
-      defense: 95
-      health: 100
+      health: 300
+      critical_damage: 5
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_CHESTPLATE
+                amount: 1
+            result:
+              type: CHESTPLATE_OF_THE_PACK
+              amount: 1
   - id: LEGGINGS_OF_THE_PACK
     material: IRON_LEGGINGS
     name: Leggings of the Pack
-    rarity: EPIC
+    rarity: RARE
     default_statistics:
-      defense: 75
-      health: 80
+      health: 200
+      critical_damage: 5
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_LEGGINGS
+                amount: 1
+            result:
+              type: LEGGINGS_OF_THE_PACK
+              amount: 1
   - id: BOOTS_OF_THE_PACK
     material: IRON_BOOTS
     name: Boots of the Pack
-    rarity: EPIC
+    rarity: RARE
     default_statistics:
-      defense: 45
-      health: 50
+      health: 100
+      critical_damage: 5
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_BOOTS
+                amount: 1
+            result:
+              type: BOOTS_OF_THE_PACK
+              amount: 1

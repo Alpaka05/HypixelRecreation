@@ -1,0 +1,171 @@
+items:
+  - id: SHADOW_ASSASSIN_HELMET
+    material: PLAYER_HEAD
+    name: Shadow Assassin Helmet
+    rarity: EPIC
+    default_statistics:
+      speed: 7
+      defense: 70
+      health: 160
+      strength: 25
+      critical_damage: 25
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: a1aa14de9c158d3513949c85cabb9e37848b984ec3fb5b44a3219f4fb58a00da
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+      - id: SELLABLE
+        value: 5000
+  - id: SHADOW_ASSASSIN_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Shadow Assassin Chestplate
+    rarity: EPIC
+    default_statistics:
+      speed: 7
+      defense: 110
+      health: 240
+      strength: 25
+      critical_damage: 25
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 35}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+  - id: SHADOW_ASSASSIN_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Shadow Assassin Leggings
+    rarity: EPIC
+    default_statistics:
+      speed: 7
+      defense: 95
+      health: 210
+      strength: 25
+      critical_damage: 25
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 120}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+      - id: SELLABLE
+        value: 5000
+  - id: SHADOW_ASSASSIN_BOOTS
+    material: LEATHER_BOOTS
+    name: Shadow Assassin Boots
+    rarity: EPIC
+    default_statistics:
+      speed: 7
+      defense: 55
+      health: 125
+      strength: 25
+      critical_damage: 25
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+      - id: SELLABLE
+        value: 5000

@@ -1,0 +1,137 @@
+items:
+  - id: BOUNCY_HELMET
+    material: LEATHER_HELMET
+    name: Bouncy Helmet
+    rarity: RARE
+    default_statistics:
+      health: 65
+      critical_chance: 5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '173'
+        g: '255'
+        b: '47'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: BOUNCY_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Bouncy Chestplate
+    rarity: RARE
+    default_statistics:
+      health: 120
+      critical_chance: 5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '173'
+        g: '255'
+        b: '47'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: BOUNCY_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Bouncy Leggings
+    rarity: RARE
+    default_statistics:
+      health: 105
+      critical_chance: 5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '173'
+        g: '255'
+        b: '47'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: BOUNCY_BOOTS
+    material: LEATHER_BOOTS
+    name: Bouncy Boots
+    rarity: RARE
+    default_statistics:
+      health: 55
+      critical_chance: 5
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '173'
+        g: '255'
+        b: '47'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1

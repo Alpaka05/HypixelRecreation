@@ -11,6 +11,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '27'
+        g: '27'
+        b: '27'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -48,6 +66,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '27'
+        g: '27'
+        b: '27'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -85,6 +121,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '27'
+        g: '27'
+        b: '27'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

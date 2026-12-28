@@ -1,0 +1,159 @@
+items:
+  - id: ADAPTIVE_HELMET
+    material: PLAYER_HEAD
+    name: Adaptive Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 50
+      health: 110
+      strength: 15
+      intelligence: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 16f0d34aaa714377983701c1bbe9b3f6e7b30cb38571bc0a2fd7541d7edb1637
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+      - id: SELLABLE
+        value: 20000
+  - id: ADAPTIVE_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Adaptive Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 85
+      health: 170
+      strength: 15
+      intelligence: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '191'
+        g: '188'
+        b: '178'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+      - id: SELLABLE
+        value: 20000
+  - id: ADAPTIVE_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Adaptive Leggings
+    rarity: EPIC
+    default_statistics:
+      defense: 65
+      health: 145
+      strength: 15
+      intelligence: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '191'
+        g: '188'
+        b: '178'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+      - id: SELLABLE
+        value: 20000
+  - id: ADAPTIVE_BOOTS
+    material: LEATHER_BOOTS
+    name: Adaptive Boots
+    rarity: EPIC
+    default_statistics:
+      defense: 45
+      health: 90
+      strength: 15
+      intelligence: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '191'
+        g: '188'
+        b: '178'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+      - id: SELLABLE
+        value: 20000

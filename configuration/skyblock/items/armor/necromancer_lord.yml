@@ -1,0 +1,179 @@
+items:
+  - id: NECROMANCER_LORD_HELMET
+    material: PLAYER_HEAD
+    name: Necromancer Lord Helmet
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 160
+      health: 200
+      intelligence: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 7dade8bae567a0670fbeb025e63506a06e4010ef6644ff7b556bdf93d2608954
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 120}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+      - id: SELLABLE
+        value: 5000
+      - id: NOT_FINISHED_YET
+  - id: NECROMANCER_LORD_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Necromancer Lord Chestplate
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 250
+      health: 300
+      intelligence: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 70}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 450}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 750}]
+      - id: SELLABLE
+        value: 5000
+      - id: NOT_FINISHED_YET
+  - id: NECROMANCER_LORD_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Necromancer Lord Leggings
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 220
+      health: 250
+      intelligence: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '55'
+        g: '1'
+        b: '71'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 35}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: NOT_FINISHED_YET
+  - id: NECROMANCER_LORD_BOOTS
+    material: LEATHER_BOOTS
+    name: Necromancer Lord Boots
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 150
+      health: 180
+      intelligence: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '64'
+        g: '3'
+        b: '82'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 120}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+      - id: SELLABLE
+        value: 5000
+      - id: NOT_FINISHED_YET

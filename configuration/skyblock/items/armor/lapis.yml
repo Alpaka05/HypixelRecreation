@@ -1,97 +1,189 @@
 items:
   - id: LAPIS_ARMOR_HELMET
     material: SEA_LANTERN
-    name: Lapis Armor Helmet
+    name: Lapis Helmet
     rarity: UNCOMMON
     default_statistics:
       defense: 25
       mining_speed: 20
-      mining_fortune: 2
+      mining_fortune: 10
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Lapis Armor Helmet
       - id: STANDARD_ITEM
         standard_item_type: HELMET
-      - id: LEATHER_COLOR
-        r: '122'
-        g: '121'
-        b: '100'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: MINING
+            level: 5
       - id: SELLABLE
-        value: 1000
-      - id: TRACKED_UNIQUE
+        value: 410
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_HELMET
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_HELMET
+              amount: 1
   - id: LAPIS_ARMOR_CHESTPLATE
     material: LEATHER_CHESTPLATE
-    name: Lapis Armor Chestplate
+    name: Lapis Chestplate
     rarity: UNCOMMON
     default_statistics:
       defense: 40
       mining_speed: 20
-      mining_fortune: 2
+      mining_fortune: 10
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Lapis Armor Chestplate
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: LEATHER_COLOR
         r: '0'
         g: '0'
         b: '255'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: MINING
+            level: 5
       - id: SELLABLE
-        value: 2000
-      - id: TRACKED_UNIQUE
+        value: 464
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_CHESTPLATE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_CHESTPLATE
+              amount: 1
   - id: LAPIS_ARMOR_LEGGINGS
     material: LEATHER_LEGGINGS
-    name: Lapis Armor Leggings
+    name: Lapis Leggings
     rarity: UNCOMMON
     default_statistics:
       defense: 35
       mining_speed: 20
-      mining_fortune: 2
+      mining_fortune: 10
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Lapis Armor Leggings
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: LEATHER_COLOR
         r: '0'
         g: '0'
         b: '255'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: MINING
+            level: 5
       - id: SELLABLE
-        value: 1750
-      - id: TRACKED_UNIQUE
+        value: 446
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_LEGGINGS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_LEGGINGS
+              amount: 1
   - id: LAPIS_ARMOR_BOOTS
     material: LEATHER_BOOTS
-    name: Lapis Armor Boots
+    name: Lapis Boots
     rarity: UNCOMMON
     default_statistics:
       defense: 20
       mining_speed: 20
-      mining_fortune: 2
+      mining_fortune: 10
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Lapis Armor Boots
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: LEATHER_COLOR
         r: '0'
         g: '0'
         b: '255'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: MINING
+            level: 5
       - id: SELLABLE
-        value: 1000
-      - id: TRACKED_UNIQUE
+        value: 392
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - OAO
+              - ABA
+              - OAO
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_BOOTS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_BOOTS
+              amount: 1

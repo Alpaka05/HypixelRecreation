@@ -10,6 +10,31 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 3285950fd67858e76c439b0b5b87c69a6c52a4df936e224d843b14c22565949e
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 5000
+            items:
+              - FINE_RUBY_GEM:1
+          - gemstone: RUBY
+            coins: 20000
+            items:
+              - FINE_RUBY_GEM:4
+          - gemstone: RUBY
+            coins: 50000
+            items:
+              - FINE_RUBY_GEM:16
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -17,7 +42,7 @@ items:
             recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - DCD
+              - CDC
               - ABA
             ingredients:
               A:
@@ -27,16 +52,14 @@ items:
                 type: ENCHANTED_GOLD_INGOT
                 amount: 32
               C:
-                type: HELMET_OF_THE_PACK
-                amount: 1
-              D:
                 type: ENCHANTED_FIG_LOG
                 amount: 32
+              D:
+                type: HELMET_OF_THE_PACK
+                amount: 1
             result:
               type: MASTIFF_HELMET
               amount: 1
-      - id: SKULL_HEAD
-        texture: 3285950fd67858e76c439b0b5b87c69a6c52a4df936e224d843b14c22565949e
   - id: MASTIFF_CHESTPLATE
     material: GOLDEN_CHESTPLATE
     name: Mastiff Chestplate
@@ -47,6 +70,29 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 5000
+            items:
+              - FINE_RUBY_GEM:1
+          - gemstone: RUBY
+            coins: 20000
+            items:
+              - FINE_RUBY_GEM:4
+          - gemstone: RUBY
+            coins: 50000
+            items:
+              - FINE_RUBY_GEM:16
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -54,7 +100,7 @@ items:
             recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - DCD
+              - CDC
               - ABA
             ingredients:
               A:
@@ -64,11 +110,11 @@ items:
                 type: ENCHANTED_GOLD_INGOT
                 amount: 32
               C:
-                type: CHESTPLATE_OF_THE_PACK
-                amount: 1
-              D:
                 type: ENCHANTED_FIG_LOG
                 amount: 32
+              D:
+                type: CHESTPLATE_OF_THE_PACK
+                amount: 1
             result:
               type: MASTIFF_CHESTPLATE
               amount: 1
@@ -82,6 +128,29 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 5000
+            items:
+              - FINE_RUBY_GEM:1
+          - gemstone: RUBY
+            coins: 20000
+            items:
+              - FINE_RUBY_GEM:4
+          - gemstone: RUBY
+            coins: 50000
+            items:
+              - FINE_RUBY_GEM:16
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -89,7 +158,7 @@ items:
             recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - DCD
+              - CDC
               - ABA
             ingredients:
               A:
@@ -99,11 +168,11 @@ items:
                 type: ENCHANTED_DIAMOND
                 amount: 32
               C:
-                type: LEGGINGS_OF_THE_PACK
-                amount: 1
-              D:
                 type: ENCHANTED_FIG_LOG
                 amount: 32
+              D:
+                type: LEGGINGS_OF_THE_PACK
+                amount: 1
             result:
               type: MASTIFF_LEGGINGS
               amount: 1
@@ -118,6 +187,29 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: RUBY
+            coins: 5000
+            items:
+              - FINE_RUBY_GEM:1
+          - gemstone: RUBY
+            coins: 20000
+            items:
+              - FINE_RUBY_GEM:4
+          - gemstone: RUBY
+            coins: 50000
+            items:
+              - FINE_RUBY_GEM:16
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -125,7 +217,7 @@ items:
             recipe-type: SVEN_PACKMASTER
             pattern:
               - ABA
-              - DCD
+              - CDC
               - ABA
             ingredients:
               A:
@@ -135,11 +227,11 @@ items:
                 type: ENCHANTED_DIAMOND
                 amount: 32
               C:
-                type: BOOTS_OF_THE_PACK
-                amount: 1
-              D:
                 type: ENCHANTED_FIG_LOG
                 amount: 32
+              D:
+                type: BOOTS_OF_THE_PACK
+                amount: 1
             result:
               type: MASTIFF_BOOTS
               amount: 1

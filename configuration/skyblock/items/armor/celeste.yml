@@ -14,16 +14,21 @@ items:
         r: '255'
         g: '142'
         b: '182'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 4
       - id: SELLABLE
-        value: 2000.0
+        value: 2000
   - id: CELESTE_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Celeste Chestplate
     rarity: UNCOMMON
     default_statistics:
-      health: 25.0
-      defense: 25.0
-      intelligence: 60.0
+      health: 25
+      defense: 25
+      intelligence: 60
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
@@ -31,16 +36,21 @@ items:
         r: '255'
         g: '142'
         b: '222'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 4
       - id: SELLABLE
-        value: 4000.0
+        value: 4000
   - id: CELESTE_HELMET
     material: LEATHER_HELMET
     name: Celeste Helmet
     rarity: UNCOMMON
     default_statistics:
-      health: 15.0
-      defense: 15.0
-      intelligence: 30.0
+      health: 15
+      defense: 15
+      intelligence: 30
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
@@ -48,16 +58,21 @@ items:
         r: '212'
         g: '142'
         b: '242'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 4
       - id: SELLABLE
-        value: 2500.0
+        value: 2500
   - id: CELESTE_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Celeste Leggings
     rarity: UNCOMMON
     default_statistics:
-      health: 20.0
-      defense: 20.0
-      intelligence: 40.0
+      health: 20
+      defense: 20
+      intelligence: 40
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
@@ -65,5 +80,10 @@ items:
         r: '255'
         g: '142'
         b: '202'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 4
       - id: SELLABLE
-        value: 3500.0
+        value: 3500

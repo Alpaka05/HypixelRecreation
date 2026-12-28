@@ -33,32 +33,52 @@ items:
       defense: 7
   - id: MINER_ARMOR_HELMET
     rarity: RARE
-    material: IRON_HELMET
+    material: DIAMOND_HELMET
     name: Miner Helmet
     default_statistics:
       defense: 15
       mining_speed: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SELLABLE
+        value: 2000
   - id: MINER_ARMOR_CHESTPLATE
     rarity: RARE
-    material: IRON_CHESTPLATE
+    material: DIAMOND_CHESTPLATE
     name: Miner Chestplate
     default_statistics:
       defense: 15
       mining_speed: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: SELLABLE
+        value: 4000
   - id: MINER_ARMOR_LEGGINGS
     rarity: RARE
-    material: IRON_LEGGINGS
+    material: DIAMOND_LEGGINGS
     name: Miner Leggings
     default_statistics:
       defense: 15
       mining_speed: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: SELLABLE
+        value: 3000
   - id: MINER_ARMOR_BOOTS
     rarity: RARE
-    material: IRON_BOOTS
+    material: DIAMOND_BOOTS
     name: Miner Boots
     default_statistics:
       defense: 15
       mining_speed: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: SELLABLE
+        value: 2000
   - id: MINERS_OUTFIT_HELMET
     rarity: UNCOMMON
     material: LEATHER_HELMET

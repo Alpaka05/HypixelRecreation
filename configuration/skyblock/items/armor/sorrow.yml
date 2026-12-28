@@ -4,13 +4,36 @@ items:
     name: Sorrow Helmet
     rarity: LEGENDARY
     default_statistics:
-      magic_find: 5
       mining_fortune: 20
       true_defense: 50
       mining_speed: 50
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+            coins: 0
+          - gemstone: JADE
+            coins: 100000
+            items:
+              - FINE_JADE_GEM:20
+          - gemstone: UNIVERSAL
+            coins: 250000
+            items:
+              - FINE_JADE_GEM:20
+              - FINE_AMBER_GEM:20
+              - FINE_TOPAZ_GEM:20
+              - FINE_RUBY_GEM:20
+              - FINE_AMETHYST_GEM:20
+              - FINE_SAPPHIRE_GEM:20
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 75000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -34,13 +57,36 @@ items:
     name: Sorrow Chestplate
     rarity: LEGENDARY
     default_statistics:
-      magic_find: 5
       mining_fortune: 20
       true_defense: 80
       mining_speed: 50
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+            coins: 0
+          - gemstone: JADE
+            coins: 100000
+            items:
+              - FINE_JADE_GEM:20
+          - gemstone: UNIVERSAL
+            coins: 250000
+            items:
+              - FINE_JADE_GEM:20
+              - FINE_AMBER_GEM:20
+              - FINE_TOPAZ_GEM:20
+              - FINE_RUBY_GEM:20
+              - FINE_AMETHYST_GEM:20
+              - FINE_SAPPHIRE_GEM:20
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 120000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -65,13 +111,36 @@ items:
     name: Sorrow Leggings
     rarity: LEGENDARY
     default_statistics:
-      magic_find: 5
       mining_fortune: 20
       true_defense: 70
       mining_speed: 50
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+            coins: 0
+          - gemstone: JADE
+            coins: 100000
+            items:
+              - FINE_JADE_GEM:20
+          - gemstone: UNIVERSAL
+            coins: 250000
+            items:
+              - FINE_JADE_GEM:20
+              - FINE_AMBER_GEM:20
+              - FINE_TOPAZ_GEM:20
+              - FINE_RUBY_GEM:20
+              - FINE_AMETHYST_GEM:20
+              - FINE_SAPPHIRE_GEM:20
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 105000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -96,13 +165,36 @@ items:
     name: Sorrow Boots
     rarity: LEGENDARY
     default_statistics:
-      magic_find: 5
       mining_fortune: 20
       true_defense: 40
       mining_speed: 50
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 5
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+            coins: 0
+          - gemstone: JADE
+            coins: 100000
+            items:
+              - FINE_JADE_GEM:20
+          - gemstone: UNIVERSAL
+            coins: 250000
+            items:
+              - FINE_JADE_GEM:20
+              - FINE_AMBER_GEM:20
+              - FINE_TOPAZ_GEM:20
+              - FINE_RUBY_GEM:20
+              - FINE_AMETHYST_GEM:20
+              - FINE_SAPPHIRE_GEM:20
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 60000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

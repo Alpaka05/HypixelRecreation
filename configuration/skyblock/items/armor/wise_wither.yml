@@ -1,7 +1,7 @@
 items:
   - id: WISE_WITHER_HELMET
     material: PLAYER_HEAD
-    name: Storm's Helmet
+    name: "Storm's Helmet"
     rarity: LEGENDARY
     default_statistics:
       defense: 80
@@ -10,11 +10,63 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: DUNGEON_ITEM
       - id: SKULL_HEAD
         texture: f83159c5bb7d80454d2d646b15774b7116aabcb3af5b6777a27573fc45f7854f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+            coins: 250000
+            items:
+              - FLAWLESS_SAPPHIRE_GEM:4
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_LASER
+                amount: 1
+              B:
+                type: WITHER_HELMET
+                amount: 1
+            result:
+              type: WISE_WITHER_HELMET
+              amount: 1
   - id: WISE_WITHER_CHESTPLATE
     material: LEATHER_CHESTPLATE
-    name: Storm's Chestplate
+    name: "Storm's Chestplate"
     rarity: LEGENDARY
     default_statistics:
       defense: 120
@@ -23,9 +75,65 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '23'
+        g: '147'
+        b: '196'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+            coins: 250000
+            items:
+              - FLAWLESS_SAPPHIRE_GEM:4
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 1000}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_LASER
+                amount: 1
+              B:
+                type: WITHER_CHESTPLATE
+                amount: 1
+            result:
+              type: WISE_WITHER_CHESTPLATE
+              amount: 1
   - id: WISE_WITHER_LEGGINGS
     material: LEATHER_LEGGINGS
-    name: Storm's Leggings
+    name: "Storm's Leggings"
     rarity: LEGENDARY
     default_statistics:
       defense: 105
@@ -34,9 +142,65 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '23'
+        g: '168'
+        b: '196'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+            coins: 250000
+            items:
+              - FLAWLESS_SAPPHIRE_GEM:4
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 700}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_LASER
+                amount: 1
+              B:
+                type: WITHER_LEGGINGS
+                amount: 1
+            result:
+              type: WISE_WITHER_LEGGINGS
+              amount: 1
   - id: WISE_WITHER_BOOTS
     material: LEATHER_BOOTS
-    name: Storm's Boots
+    name: "Storm's Boots"
     rarity: LEGENDARY
     default_statistics:
       defense: 65
@@ -45,3 +209,59 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '28'
+        g: '212'
+        b: '228'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: SAPPHIRE
+            coins: 250000
+            items:
+              - FLAWLESS_SAPPHIRE_GEM:4
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_LASER
+                amount: 1
+              B:
+                type: WITHER_BOOTS
+                amount: 1
+            result:
+              type: WISE_WITHER_BOOTS
+              amount: 1

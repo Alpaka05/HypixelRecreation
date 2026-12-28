@@ -10,8 +10,28 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: DUNGEON_ITEM
       - id: SKULL_HEAD
         texture: 691129409789589ae1b43e1d828c06fc9a213b78348a68b7313bdd401d7485cc
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
   - id: WITHER_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Wither Chestplate
@@ -23,6 +43,30 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 1000}]
+      - id: SELLABLE
+        value: 5000
   - id: WITHER_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Wither Leggings
@@ -34,6 +78,30 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 700}]
+      - id: SELLABLE
+        value: 5000
   - id: WITHER_BOOTS
     material: LEATHER_BOOTS
     name: Wither Boots
@@ -45,3 +113,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000

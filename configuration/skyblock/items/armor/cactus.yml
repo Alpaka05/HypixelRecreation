@@ -9,6 +9,17 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 5
+      - id: SELLABLE
+        value: 3
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -37,6 +48,17 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 5
+      - id: SELLABLE
+        value: 4
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -66,6 +88,17 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 5
+      - id: SELLABLE
+        value: 3
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -95,6 +128,17 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 5
+      - id: SELLABLE
+        value: 2
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -104,11 +148,11 @@ items:
               - AOA
               - AOA
             ingredients:
-              O:
-                type: AIR
-                amount: 1
               A:
                 type: CACTUS
+                amount: 1
+              O:
+                type: AIR
                 amount: 1
             result:
               type: CACTUS_BOOTS

@@ -1,7 +1,7 @@
 items:
   - id: TANK_WITHER_HELMET
     material: PLAYER_HEAD
-    name: Goldor's Helmet
+    name: "Goldor's Helmet"
     rarity: LEGENDARY
     default_statistics:
       defense: 180
@@ -10,11 +10,64 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: DUNGEON_ITEM
       - id: SKULL_HEAD
         texture: d4923e28a187fe6af2278b7394ef253a96331fa2dc0731879c780bfee244228a
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 250000
+            items:
+              - FLAWLESS_RUBY_GEM:2
+              - FLAWLESS_AMETHYST_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BOULDER
+                amount: 1
+              B:
+                type: WITHER_HELMET
+                amount: 1
+            result:
+              type: TANK_WITHER_HELMET
+              amount: 1
   - id: TANK_WITHER_CHESTPLATE
     material: LEATHER_CHESTPLATE
-    name: Goldor's Chestplate
+    name: "Goldor's Chestplate"
     rarity: LEGENDARY
     default_statistics:
       defense: 275
@@ -23,9 +76,66 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '69'
+        g: '65'
+        b: '60'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 250000
+            items:
+              - FLAWLESS_RUBY_GEM:2
+              - FLAWLESS_AMETHYST_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 1000}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BOULDER
+                amount: 1
+              B:
+                type: WITHER_CHESTPLATE
+                amount: 1
+            result:
+              type: TANK_WITHER_CHESTPLATE
+              amount: 1
   - id: TANK_WITHER_LEGGINGS
     material: LEATHER_LEGGINGS
-    name: Goldor's Leggings
+    name: "Goldor's Leggings"
     rarity: LEGENDARY
     default_statistics:
       defense: 240
@@ -34,9 +144,66 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '101'
+        g: '96'
+        b: '90'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 250000
+            items:
+              - FLAWLESS_RUBY_GEM:2
+              - FLAWLESS_AMETHYST_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 700}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BOULDER
+                amount: 1
+              B:
+                type: WITHER_LEGGINGS
+                amount: 1
+            result:
+              type: TANK_WITHER_LEGGINGS
+              amount: 1
   - id: TANK_WITHER_BOOTS
     material: LEATHER_BOOTS
-    name: Goldor's Boots
+    name: "Goldor's Boots"
     rarity: LEGENDARY
     default_statistics:
       defense: 165
@@ -45,3 +212,60 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '136'
+        g: '131'
+        b: '126'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: DEFENSIVE
+            coins: 250000
+            items:
+              - FLAWLESS_RUBY_GEM:2
+              - FLAWLESS_AMETHYST_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BOULDER
+                amount: 1
+              B:
+                type: WITHER_BOOTS
+                amount: 1
+            result:
+              type: TANK_WITHER_BOOTS
+              amount: 1

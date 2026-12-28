@@ -18,14 +18,20 @@ items:
     material: PLAYER_HEAD
     name: Enderman Mask
     rarity: UNCOMMON
-    components:
-      - id: SKULL_HEAD
-        texture: 5bc4c2cb99f647217baa7c19d74ee1f0257cfdfc1befab4304d3455d466e841
     default_statistics:
       defense: 1
       health: 1
       strength: 1
       intelligence: -99
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 5bc4c2cb99f647217baa7c19d74ee1f0257cfdfc1befab4304d3455d466e841
+      - id: SELLABLE
+        value: 10
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
   - id: NOPE_THE_FISH
     material: COD
     name: Nope the Fish
@@ -99,3 +105,22 @@ items:
     material: PLAYER_HEAD
     name: Superior Dragon Fragment
     rarity: RARE
+  - id: HOLY_DRAGON_FRAGMENT
+    material: PAPER
+    name: Holy Dragon Fragment
+    rarity: EPIC
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/holy_dragon_fragment
+      - id: SELLABLE
+        value: 2500
+  - id: CRYSTAL_FRAGMENT
+    material: QUARTZ
+    name: Crystal Fragment
+    rarity: EPIC
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/crystal_fragment
+      - id: SELLABLE
+        value: 500
+      - id: ENCHANTED

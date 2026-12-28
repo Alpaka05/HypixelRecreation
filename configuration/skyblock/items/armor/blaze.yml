@@ -10,13 +10,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 531b2183392ebcffe217a983c96a573cf90dd58687d18fd63036ccc59eb2f47d
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 576000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: COMBAT
             pattern:
-              - AAA
               - AAA
               - AOA
             ingredients:
@@ -29,8 +43,6 @@ items:
             result:
               type: BLAZE_HELMET
               amount: 1
-      - id: SKULL_HEAD
-        texture: 531b2183392ebcffe217a983c96a573cf90dd58687d18fd63036ccc59eb2f47d
   - id: BLAZE_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Blaze Chestplate
@@ -42,6 +54,23 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '247'
+        g: '218'
+        b: '51'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 921600
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -72,6 +101,23 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '247'
+        g: '218'
+        b: '51'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 806400
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -102,13 +148,29 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '247'
+        g: '218'
+        b: '51'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:20
+      - id: SELLABLE
+        value: 460800
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: COMBAT
             pattern:
-              - AOA
               - AOA
               - AOA
             ingredients:

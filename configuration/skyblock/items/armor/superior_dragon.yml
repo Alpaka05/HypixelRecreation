@@ -16,6 +16,52 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 1e0329f42192ee7c1a0c704f82dbbbe7c00fbfa3f020c1067a208630b991b988
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 20
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 300}]
+      - id: SELLABLE
+        value: 200000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SUPERIOR_DRAGON_HELMET
+              amount: 1
   - id: SUPERIOR_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Superior Dragon Chestplate
@@ -31,6 +77,57 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '242'
+        g: '223'
+        b: '17'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 20
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 60}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 160}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 240}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 360}]
+      - id: SELLABLE
+        value: 200000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SUPERIOR_DRAGON_CHESTPLATE
+              amount: 1
   - id: SUPERIOR_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Superior Dragon Leggings
@@ -46,6 +143,57 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '242'
+        g: '223'
+        b: '17'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 20
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 80}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 130}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 220}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 320}]
+      - id: SELLABLE
+        value: 200000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SUPERIOR_DRAGON_LEGGINGS
+              amount: 1
   - id: SUPERIOR_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Superior Dragon Boots
@@ -61,3 +209,53 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '242'
+        g: '93'
+        b: '24'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 20
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:5
+              - FINE_SAPPHIRE_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_AMETHYST_GEM:5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 180}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 280}]
+      - id: SELLABLE
+        value: 200000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SUPERIOR_DRAGON_BOOTS
+              amount: 1

@@ -92,7 +92,7 @@ slayers:
       - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { HEALTH: 2 }, bossMagicFind: 1, recipes: [RED_CLAW_RING, SHAMAN_SWORD, MANA_FLUX_POWER_ORB, SVEN_MINION] }
       - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 1 }, bossMagicFind: 1, recipes: [WEIRD_TUBA, RED_CLAW_ARTIFACT, MASTIFF_HELMET, MASTIFF_CHESTPLATE, MASTIFF_LEGGINGS, MASTIFF_BOOTS] }
       - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { HEALTH: 3 }, bossMagicFind: 1, recipes: [OVERFLUX_POWER_ORB, POOCH_SWORD, WOLF_REPELLENT] }
-      - { level: 7, requiredXp: 100000, title: King Hunter, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, bossMagicFind: 1 }
+      - { level: 7, requiredXp: 100000, title: King Hunter, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, bossMagicFind: 1, recipes: [WOLFHOUND_HELMET, WOLFHOUND_CHESTPLATE, WOLFHOUND_LEGGINGS, WOLFHOUND_BOOTS] }
       - { level: 8, requiredXp: 400000, title: Pack Leader, skyblockXp: 150, stats: { SPEED: 1 }, bossMagicFind: 1, recipes: [PLASMAFLUX_POWER_ORB] }
       - { level: 9, requiredXp: 1000000, title: Alpha Wolf, skyblockXp: 150, stats: { HEALTH: 5 }, bossMagicFind: 2 }
     tiers:

@@ -1,7 +1,7 @@
 items:
   - id: SPEED_WITHER_HELMET
     material: PLAYER_HEAD
-    name: Maxor's Helmet
+    name: "Maxor's Helmet"
     rarity: LEGENDARY
     default_statistics:
       speed: 30
@@ -12,11 +12,66 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: DUNGEON_ITEM
       - id: SKULL_HEAD
         texture: dbfb0ed5959190d415e726a15f2984007a67a5fd4ea5671d0d676f9f641b5bac
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BIGFOOT
+                amount: 1
+              B:
+                type: WITHER_HELMET
+                amount: 1
+            result:
+              type: SPEED_WITHER_HELMET
+              amount: 1
   - id: SPEED_WITHER_CHESTPLATE
     material: LEATHER_CHESTPLATE
-    name: Maxor's Chestplate
+    name: "Maxor's Chestplate"
     rarity: LEGENDARY
     default_statistics:
       speed: 30
@@ -27,9 +82,68 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '74'
+        g: '20'
+        b: '183'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 1000}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BIGFOOT
+                amount: 1
+              B:
+                type: WITHER_CHESTPLATE
+                amount: 1
+            result:
+              type: SPEED_WITHER_CHESTPLATE
+              amount: 1
   - id: SPEED_WITHER_LEGGINGS
     material: LEATHER_LEGGINGS
-    name: Maxor's Leggings
+    name: "Maxor's Leggings"
     rarity: LEGENDARY
     default_statistics:
       speed: 30
@@ -40,9 +154,68 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '93'
+        g: '47'
+        b: '185'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 700}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BIGFOOT
+                amount: 1
+              B:
+                type: WITHER_LEGGINGS
+                amount: 1
+            result:
+              type: SPEED_WITHER_LEGGINGS
+              amount: 1
   - id: SPEED_WITHER_BOOTS
     material: LEATHER_BOOTS
-    name: Maxor's Boots
+    name: "Maxor's Boots"
     rarity: LEGENDARY
     default_statistics:
       speed: 30
@@ -53,3 +226,62 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '137'
+        g: '105'
+        b: '200'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_AMETHYST_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 350}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 500}]
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: GIANT_FRAGMENT_BIGFOOT
+                amount: 1
+              B:
+                type: WITHER_BOOTS
+                amount: 1
+            result:
+              type: SPEED_WITHER_BOOTS
+              amount: 1

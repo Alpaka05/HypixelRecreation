@@ -1,0 +1,273 @@
+items:
+  - id: HEAVY_HELMET
+    material: LEATHER_HELMET
+    name: Heavy Helmet
+    rarity: RARE
+    default_statistics:
+      speed: -5
+      defense: 62
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '255'
+        b: '255'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 2
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: HEAVY_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Heavy Chestplate
+    rarity: RARE
+    default_statistics:
+      speed: -5
+      defense: 112
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '130'
+        g: '130'
+        b: '130'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 2
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: HEAVY_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Heavy Leggings
+    rarity: RARE
+    default_statistics:
+      speed: -5
+      defense: 92
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '130'
+        g: '130'
+        b: '130'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 2
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: HEAVY_BOOTS
+    material: LEATHER_BOOTS
+    name: Heavy Boots
+    rarity: RARE
+    default_statistics:
+      speed: -5
+      defense: 57
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '255'
+        b: '255'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 2
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: SUPER_HEAVY_HELMET
+    material: LEATHER_HELMET
+    name: Super Heavy Helmet
+    rarity: EPIC
+    default_statistics:
+      speed: -10
+      defense: 70
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '230'
+        g: '230'
+        b: '230'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SUPER_HEAVY_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Super Heavy Chestplate
+    rarity: EPIC
+    default_statistics:
+      speed: -10
+      defense: 112
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '90'
+        g: '100'
+        b: '100'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SUPER_HEAVY_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Super Heavy Leggings
+    rarity: EPIC
+    default_statistics:
+      speed: -10
+      defense: 98
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '90'
+        g: '100'
+        b: '100'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SUPER_HEAVY_BOOTS
+    material: LEATHER_BOOTS
+    name: Super Heavy Boots
+    rarity: EPIC
+    default_statistics:
+      speed: -10
+      defense: 63
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '230'
+        g: '230'
+        b: '230'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1

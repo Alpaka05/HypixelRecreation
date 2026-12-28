@@ -249,6 +249,18 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: EXPERIENCE_DISCOUNT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LAPIS_ARMOR_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LAPIS_ARMOR_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LAPIS_ARMOR_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LAPIS_ARMOR_BOOTS
   - amount: 2000
     rewards:
     - type: XP
@@ -388,6 +400,18 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: CRITICAL_DISCOUNT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_BOOTS
   - amount: 5000
     rewards:
     - type: XP
@@ -414,6 +438,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERFECT_HELMET_1
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERFECT_CHESTPLATE_1
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERFECT_LEGGINGS_1
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERFECT_BOOTS_1
 - itemType: EMERALD
   rewards:
   - amount: 50
@@ -473,6 +509,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_ARMOR_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_ARMOR_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_ARMOR_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_ARMOR_BOOTS
 - itemType: END_STONE
   rewards:
   - amount: 50
@@ -853,6 +901,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_BOOTS
   - amount: 250000
     rewards:
     - type: XP
@@ -909,6 +969,18 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_IRON_INGOT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GOLEM_ARMOR_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GOLEM_ARMOR_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GOLEM_ARMOR_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GOLEM_ARMOR_BOOTS
   - amount: 2500
     rewards:
     - type: XP
@@ -1016,6 +1088,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MITHRIL_COAT
   - amount: 500000
     rewards:
     - type: XP

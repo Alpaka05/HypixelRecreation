@@ -83,24 +83,36 @@ items:
     material: PLAYER_HEAD
     name: "Recombobulator 3000"
   - id: BONZO_MASK
-    rarity: RARE
     material: PLAYER_HEAD
-    name: "Bonzos Mask"
+    name: "Bonzo's Mask"
+    rarity: RARE
     default_statistics:
       health: 100
       defense: 100
       intelligence: 100
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Bonzo's Mask
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 12716ecbf5b8da00b05f316ec6af61e8bd02805b21eb8e440151468dc656549c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
             dungeon: CATACOMBS
             tier: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
   - id: BALLOON_SNAKE
     rarity: RARE
     material: PLAYER_HEAD
@@ -127,3 +139,60 @@ items:
         display_name: Necromancer's Brooch
       - id: SELLABLE
         value: 1.0
+  - id: GIANT_FRAGMENT_LASER
+    material: PAPER
+    name: "L.A.S.R.'s Eye"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>The eye is mightier than the sword."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/lasr_eye
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM
+  - id: GIANT_FRAGMENT_DIAMOND
+    material: PAPER
+    name: "Diamante's Handle"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>The hilt of the largest sword known to humankind."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/diamantes_handle
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM
+  - id: GIANT_FRAGMENT_BIGFOOT
+    material: LEAD
+    name: "Bigfoot's Bola"
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>Hard to throw, even harder to catch."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/bigfoots_bola
+      - id: SELLABLE
+        value: 50000
+      - id: ENCHANTED
+      - id: DUNGEON_ITEM
+  - id: GIANT_FRAGMENT_BOULDER
+    material: PAPER
+    name: Jolly Pink Rock
+    rarity: EPIC
+    lore:
+      - "<8>Precursor Relic"
+      - ""
+      - "<7>The hottest shade of pink ever worn by a Giant."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/jolly_pink_rock
+      - id: SELLABLE
+        value: 50000
+      - id: DUNGEON_ITEM

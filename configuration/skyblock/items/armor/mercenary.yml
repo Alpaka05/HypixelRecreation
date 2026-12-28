@@ -14,44 +14,64 @@ items:
         r: '224'
         g: '252'
         b: '247'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 8
       - id: SELLABLE
-        value: 5000.0
+        value: 5000
   - id: MERCENARY_CHESTPLATE
     material: IRON_CHESTPLATE
     name: Mercenary Chestplate
     rarity: RARE
     default_statistics:
-      health: 70.0
-      defense: 70.0
-      strength: 10.0
+      health: 70
+      defense: 70
+      strength: 10
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 8
       - id: SELLABLE
-        value: 20000.0
+        value: 20000
   - id: MERCENARY_HELMET
     material: IRON_HELMET
     name: Mercenary Helmet
     rarity: RARE
     default_statistics:
-      health: 40.0
-      defense: 40.0
-      strength: 10.0
+      health: 40
+      defense: 40
+      strength: 10
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 8
       - id: SELLABLE
-        value: 10000.0
+        value: 10000
   - id: MERCENARY_LEGGINGS
     material: CHAINMAIL_LEGGINGS
     name: Mercenary Leggings
     rarity: RARE
     default_statistics:
-      health: 60.0
-      defense: 60.0
-      strength: 10.0
+      health: 60
+      defense: 60
+      strength: 10
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 8
       - id: SELLABLE
-        value: 15000.0
+        value: 15000
