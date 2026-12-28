@@ -30,7 +30,8 @@ public class BazaarBuyProtocol extends RedisProtocol
 
     }
 
-    public record BazaarBuyMessage(String itemName, int amount, double price, UUID playerUUID, UUID profileUUID) {}
+    public record BazaarBuyMessage(String itemName, int amount, double price, UUID playerUUID, UUID profileUUID,
+                                   UUID orderId, boolean instant, double taxRate, int orderLimit) {}
 
     public record BazaarBuyResponse(boolean success, @Nullable String error) {}
 }

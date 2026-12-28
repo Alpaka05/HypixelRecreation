@@ -31,6 +31,10 @@ public record OrderExpiredBazaarTransaction(
 
     @Override
     public BazaarTransaction fromJSON(JSONObject json) {
+        return read(json);
+    }
+
+    public static OrderExpiredBazaarTransaction read(JSONObject json) {
         return new OrderExpiredBazaarTransaction(
                 UUID.fromString(json.getString("orderId")),
                 json.getString("itemName"),

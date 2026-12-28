@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
+import net.swofty.commons.skyblock.bazaar.OrderExpiredBazaarTransaction;
+import net.swofty.commons.skyblock.bazaar.SuccessfulBazaarTransaction;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,6 +11,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -122,13 +125,19 @@ public class DatapointCompletedBazaarTransactions extends SkyBlockDatapoint<Data
     @AllArgsConstructor
     @NoArgsConstructor
     public static class PlayerCompletedBazaarTransactions {
+        private static final Duration CLAIMED_RETENTION = Duration.ofDays(7);
+
         private List<CompletedBazaarTransaction> transactions = new ArrayList<>();
 
         /**
          * Add a new completed transaction (unclaimed by default)
+         *
+         * @return false if the transaction was already added before
          */
-        public void addTransaction(CompletedBazaarTransaction transaction) {
-            transactions.add(transaction);
+        public synchronized boolean addTransaction(CompletedBazaarTransaction transaction) {
+            if (getTransactionById(transaction.getId()) != null) return false;
+            removeClaimedTransactionsOlderThan(Instant.now().minus(CLAIMED_RETENTION));
+            return transactions.add(transaction);
         }
 
         /**
@@ -217,97 +226,36 @@ public class DatapointCompletedBazaarTransactions extends SkyBlockDatapoint<Data
         private Instant timestamp;
         private boolean claimed;
 
-        /**
-         * Create a successful buy transaction
-         */
-        public static CompletedBazaarTransaction createBuyTransaction(
-                String itemName, double quantity, double actualPrice, double originalBid, UUID orderId
-        ) {
-            double priceImprovement = (originalBid - actualPrice) * quantity;
-            return new CompletedBazaarTransaction(
-                    UUID.randomUUID().toString(),
-                    TransactionType.BUY_COMPLETED,
-                    itemName,
-                    quantity,
-                    actualPrice,
-                    priceImprovement, // Store price improvement
-                    originalBid,
-                    orderId,
-                    Instant.now(),
-                    false
-            );
+        public static CompletedBazaarTransaction buy(String id, SuccessfulBazaarTransaction trade) {
+            return new CompletedBazaarTransaction(id, TransactionType.BUY_COMPLETED, trade.itemName(), trade.quantity(),
+                    trade.actualPricePerUnit(), trade.priceImprovement(), trade.originalBuyerBid(), trade.buyerOrderId(),
+                    Instant.now(), false);
         }
 
-        public static CompletedBazaarTransaction createRefundTransaction(
-                String itemName, double refundAmount, String reason, UUID orderId
-        ) {
-            return new CompletedBazaarTransaction(
-                    UUID.randomUUID().toString(),
-                    TransactionType.REFUND,
-                    itemName,
-                    0, // No quantity for pure refunds
-                    0, // No per-unit price
-                    refundAmount,
-                    0, // No original bid
-                    orderId,
-                    Instant.now(),
-                    false
-            );
+        public static CompletedBazaarTransaction sell(String id, SuccessfulBazaarTransaction trade) {
+            return new CompletedBazaarTransaction(id, TransactionType.SELL_COMPLETED, trade.itemName(), trade.quantity(),
+                    trade.actualPricePerUnit(), trade.taxTaken(), 0, trade.sellerOrderId(), Instant.now(), false);
         }
 
-        /**
-         * Create a successful sell transaction
-         */
-        public static CompletedBazaarTransaction createSellTransaction(
-                String itemName, double quantity, double pricePerUnit, double taxTaken, UUID orderId
-        ) {
-            return new CompletedBazaarTransaction(
-                    UUID.randomUUID().toString(),
-                    TransactionType.SELL_COMPLETED,
-                    itemName,
-                    quantity,
-                    pricePerUnit,
-                    taxTaken,          // Tax stored in secondaryAmount
-                    0,                 // No original bid for sell orders
-                    orderId,           // Related order ID needed for sells
-                    Instant.now(),
-                    false
-            );
+        public static CompletedBazaarTransaction expired(String id, OrderExpiredBazaarTransaction order) {
+            boolean buy = "BUY".equals(order.side());
+            return new CompletedBazaarTransaction(id,
+                    buy ? TransactionType.BUY_ORDER_EXPIRED : TransactionType.SELL_ORDER_EXPIRED,
+                    order.itemName(), order.remainingQty(), order.originalPricePaid(),
+                    buy ? order.originalPricePaid() * order.remainingQty() : 0,
+                    buy ? order.originalPricePaid() : 0, order.orderId(), Instant.now(), false);
         }
 
-        public static CompletedBazaarTransaction createExpiredBuyOrder(
-                String itemName, double quantity, double originalPricePerUnit, UUID orderId
-        ) {
-            double totalRefund = originalPricePerUnit * quantity;
-            return new CompletedBazaarTransaction(
-                    UUID.randomUUID().toString(),
-                    TransactionType.BUY_ORDER_EXPIRED,
-                    itemName,
-                    quantity,
-                    originalPricePerUnit, // Store original price per unit for display
-                    totalRefund,          // Total refund amount in secondaryAmount
-                    originalPricePerUnit, // Store original bid price
-                    orderId,              // Link to the expired order
-                    Instant.now(),
-                    false
-            );
+        public double getClaimableCoins() {
+            return switch (type) {
+                case SELL_COMPLETED -> pricePerUnit * quantity - secondaryAmount;
+                case BUY_COMPLETED, BUY_ORDER_EXPIRED, REFUND -> secondaryAmount;
+                case SELL_ORDER_EXPIRED -> 0;
+            };
         }
 
-        public static CompletedBazaarTransaction createExpiredSellOrder(
-                String itemName, double quantity, UUID orderId
-        ) {
-            return new CompletedBazaarTransaction(
-                    UUID.randomUUID().toString(),
-                    TransactionType.SELL_ORDER_EXPIRED,
-                    itemName,
-                    quantity,
-                    0.0,                  // No price for returned items
-                    0.0,                  // No secondary amount
-                    0.0,                  // No original bid
-                    orderId,              // Link to the expired order
-                    Instant.now(),
-                    false
-            );
+        public int getClaimableItems() {
+            return givesItems() ? (int) quantity : 0;
         }
 
         /**

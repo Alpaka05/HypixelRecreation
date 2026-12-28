@@ -5,7 +5,7 @@ import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.bazaar.BazaarProduct;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -24,14 +24,14 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
 
     private final boolean isBuy;
     private final boolean isInstant;    // NEW: instant-buy vs limit-order
-    private final ItemType itemType;
+    private final BazaarProduct product;
     private final int maxAmount;
     private final double unitPrice;     // for instant this includes fee; for limit this is bestAsk or bestBid
     private CompletableFuture<Integer> future;
 
     public GUIBazaarOrderAmountSelection(
             HypixelInventoryGUI previous,
-            ItemType itemType,
+            BazaarProduct product,
             boolean isBuy,
             boolean isInstant,
             int maxAmount,
@@ -39,12 +39,13 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
     ) {
         super(Text.key(isInstant
                         ? (isBuy ? "gui_bazaar.amount_selection.title_instant_buy" : "gui_bazaar.amount_selection.title_instant_sell")
-                        : (isBuy ? "gui_bazaar.amount_selection.title_buy" : "gui_bazaar.amount_selection.title_sell")),
+                        : (isBuy ? "gui_bazaar.amount_selection.title_buy" : "gui_bazaar.amount_selection.title_sell"),
+                        product.displayName()),
                 InventoryType.CHEST_4_ROW);
 
         this.isBuy = isBuy;
         this.isInstant = isInstant;
-        this.itemType = itemType;
+        this.product = product;
         this.maxAmount = maxAmount;
         this.unitPrice = unitPrice;
 
@@ -67,23 +68,23 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
     }
 
     private void buildInstantUI(SkyBlockPlayer p) {
-        // exactly the 4 buttons you already liked (One, Stack, All, Custom)
-        addButton(9, 1, "One", "Buy one unit", 1, p);
-        addButton(11, Math.min(64, maxAmount), "Stack",
-                "Buy a stack!", Math.min(64, maxAmount), p);
-        addButton(13, maxAmount, "All", "Fill my inventory!", maxAmount, p);
+        String verb = isBuy ? "Buy " : "Sell ";
+        addButton(9, 1, "One", verb + "one unit", 1, p);
+        addButton(11, Math.min(64, maxAmount), "Stack", verb + "a stack!", Math.min(64, maxAmount), p);
+        addButton(13, maxAmount, "All", isBuy ? "Fill my inventory!" : "Sell everything!", maxAmount, p);
         addCustom(15);
     }
 
     private void buildLimitUI(SkyBlockPlayer p) {
-        // matches your screenshots: “Buy a stack!”, “Buy a big stack!”, “Buy a thousand!”, “Custom Amount”
-        int small  = Math.min(64, maxAmount);
-        int medium = Math.min(160, maxAmount);
-        int large  = Math.min(1024,maxAmount);
+        boolean stackable = product.maxStackSize() > 1;
+        int small = Math.min(stackable ? 64 : 1, maxAmount);
+        int medium = Math.min(stackable ? 160 : 4, maxAmount);
+        int large = Math.min(stackable ? 1024 : 64, maxAmount);
 
-        addLimitButton(9, small, "Buy a stack!",      "Amount: " + small + "×", p);
-        addLimitButton(11, medium, "Buy a big stack!","Amount: " + medium + "×", p);
-        addLimitButton(13, large, "Buy a thousand!",  "Amount: " + large + "×", p);
+        String verb = isBuy ? "Buy " : "Sell ";
+        addLimitButton(9, small, verb + (stackable ? "a stack!" : "one!"), "Amount: " + small + "×", p);
+        addLimitButton(11, medium, verb + (stackable ? "a big stack!" : "four!"), "Amount: " + medium + "×", p);
+        addLimitButton(13, large, verb + (stackable ? "a thousand!" : "a lot!"), "Amount: " + large + "×", p);
         addCustom(15);
     }
 
@@ -109,11 +110,8 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
                 lore.add(Text.key(isBuy
                         ? "gui_bazaar.amount_selection.click_buy"
                         : "gui_bazaar.amount_selection.click_sell"));
-                return ItemStacks.item(
-                        itemType.material, qty,
-                        Text.of(isBuy ? "<a>{}" : "<6>{}", title),
-                        lore
-                );
+                return ItemStacks.lore(ItemStacks.customName(product.display().amount(Math.clamp(qty, 1, 64)),
+                        Text.of(isBuy ? "<a>{}" : "<6>{}", title)), lore);
             }
         });
     }
@@ -124,7 +122,6 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
                 future.complete(qty);
-                // *don’distance* close—so your price‐selection GUI will open next
             }
 
             @Override
@@ -135,12 +132,8 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
                 lore.add(Text.key("gui_bazaar.amount_selection.per_unit", F.format(unitPrice)));
                 lore.add(Text.literal(" "));
                 lore.add(Text.key("gui_bazaar.amount_selection.limit_click"));
-                return ItemStacks.item(
-                        slot == 13 ? Material.CHEST : itemType.material,
-                        qty,
-                        Text.of("<b>{}", title),
-                        lore
-                );
+                return ItemStacks.lore(ItemStacks.customName(product.display().amount(Math.clamp(qty, 1, 64)),
+                        Text.of("<b>{}", title)), lore);
             }
         });
     }
@@ -187,6 +180,7 @@ public class GUIBazaarOrderAmountSelection extends HypixelInventoryGUI {
 
     @Override
     public void onClose(InventoryCloseEvent e, CloseReason reason) {
+        if (reason == CloseReason.SIGN_OPENED) return;
         if (!future.isDone()) future.complete(0);
     }
 

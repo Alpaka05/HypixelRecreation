@@ -27,5 +27,5 @@ public class BazaarCancelProtocol extends RedisProtocol<
 
     public record CancelMessage(UUID orderId, UUID playerUuid, UUID profileUuid) {}
 
-    public record CancelResponse(boolean success, @Nullable String error) {}
+    public record CancelResponse(boolean success, boolean knownOrder, @Nullable String error) {}
 }

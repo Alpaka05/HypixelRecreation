@@ -6,22 +6,35 @@ import net.swofty.commons.protocol.objects.bazaar.BazaarCancelProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarGetItemProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarGetPendingOrdersProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarGetPendingTransactionsProtocol;
+import net.swofty.commons.protocol.objects.bazaar.BazaarGetPendingTransactionsProtocol.PendingTransactionInfo;
+import net.swofty.commons.protocol.objects.bazaar.BazaarGetPricesProtocol;
+import net.swofty.commons.protocol.objects.bazaar.BazaarGetPricesProtocol.Prices;
 import net.swofty.commons.protocol.objects.bazaar.BazaarProcessPendingTransactionsProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarSellProtocol;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.proxyapi.ProxyService;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCompletedBazaarTransactions.CompletedBazaarTransaction;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.json.JSONObject;
+import org.tinylog.Logger;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class BazaarConnector {
     private final SkyBlockPlayer player;
     private final ProxyService bazaarService;
+    private final Set<UUID> settledOrders = ConcurrentHashMap.newKeySet();
+    private static final double INSTANT_BUY_TOLERANCE = 1.04;
+    private static final double BASE_TAX_RATE = 0.0125;
+    private static final int BASE_ORDER_LIMIT = 14;
     private static final DecimalFormat FORMATTER = new DecimalFormat("#,###.##");
 
     public BazaarConnector(SkyBlockPlayer player) {
@@ -34,13 +47,8 @@ public class BazaarConnector {
     }
 
     public CompletableFuture<List<BazaarOrder>> getPendingOrders() {
-        var message = new BazaarGetPendingOrdersProtocol.BazaarGetPendingOrdersMessage(
-                player.getUuid(),
-                getPlayerProfileUUID()
-        );
-
-        return bazaarService.<BazaarGetPendingOrdersProtocol.BazaarGetPendingOrdersMessage,
-                        BazaarGetPendingOrdersProtocol.BazaarGetPendingOrdersResponse>handleRequest(message)
+        return bazaarService.handleRequest(new BazaarGetPendingOrdersProtocol(),
+                        new BazaarGetPendingOrdersProtocol.BazaarGetPendingOrdersMessage(player.getUuid(), getPlayerProfileUUID()))
                 .thenApply(response -> response.orders().stream()
                         .map(order -> new BazaarOrder(
                                 order.orderId(),
@@ -53,51 +61,40 @@ public class BazaarConnector {
                         .toList());
     }
 
+    /**
+     * Whatever is left of the order is paid out as soon as the service has closed it.
+     */
     public CompletableFuture<Boolean> cancelOrder(UUID orderId) {
-        var message = new BazaarCancelProtocol.CancelMessage(
-                orderId,
-                player.getUuid(),
-                getPlayerProfileUUID()
-        );
-
-        return bazaarService.<BazaarCancelProtocol.CancelMessage,
-                        BazaarCancelProtocol.CancelResponse>handleRequest(message)
-                .thenApply(response -> response.success());
+        settledOrders.add(orderId);
+        return requestCancel(orderId)
+                .thenCompose(response -> processAllPendingTransactions().thenApply(_ -> response.success()));
     }
 
-    public CompletableFuture<BazaarItemData> getItemData(ItemType itemType) {
-        var message = new BazaarGetItemProtocol.BazaarGetItemMessage(itemType.name());
+    private CompletableFuture<BazaarCancelProtocol.CancelResponse> requestCancel(UUID orderId) {
+        return bazaarService.handleRequest(new BazaarCancelProtocol(),
+                new BazaarCancelProtocol.CancelMessage(orderId, player.getUuid(), getPlayerProfileUUID()));
+    }
 
-        return bazaarService.<BazaarGetItemProtocol.BazaarGetItemMessage,
-                        BazaarGetItemProtocol.BazaarGetItemResponse>handleRequest(message)
-                .thenApply(response -> {
-                    var buyOrders = response.buyOrders().stream()
-                            .map(order -> new MarketOrder(
-                                    order.playerUUID(),
-                                    order.profileUUID(),
-                                    order.price(),
-                                    order.amount()
-                            ))
-                            .toList();
+    public CompletableFuture<Map<String, Prices>> getPrices() {
+        return bazaarService.handleRequest(new BazaarGetPricesProtocol(), new BazaarGetPricesProtocol.BazaarGetPricesMessage())
+                .thenApply(BazaarGetPricesProtocol.BazaarGetPricesResponse::prices);
+    }
 
-                    var sellOrders = response.sellOrders().stream()
-                            .map(order -> new MarketOrder(
-                                    order.playerUUID(),
-                                    order.profileUUID(),
-                                    order.price(),
-                                    order.amount()
-                            ))
-                            .toList();
-
-                    return new BazaarItemData(response.itemName(), buyOrders, sellOrders);
-                });
+    public CompletableFuture<BazaarItemData> getItemData(BazaarProduct product) {
+        return bazaarService.handleRequest(new BazaarGetItemProtocol(), new BazaarGetItemProtocol.BazaarGetItemMessage(product.id()))
+                .thenApply(response -> new BazaarItemData(response.itemName(),
+                        response.buyOrders().stream().map(MarketOrder::of).toList(),
+                        response.sellOrders().stream().map(MarketOrder::of).toList()));
     }
 
     public CompletableFuture<BazaarStatistics> getItemStatistics(ItemType itemType) {
-        return getItemData(itemType).thenApply(data -> {
-            var buyStats = calculateBuyStatistics(data.buyOrders());
-            var sellStats = calculateSellStatistics(data.sellOrders());
+        return getItemStatistics(BazaarProduct.of(itemType));
+    }
 
+    public CompletableFuture<BazaarStatistics> getItemStatistics(BazaarProduct product) {
+        return getItemData(product).thenApply(data -> {
+            var buyStats = calculateStatistics(data.buyOrders());
+            var sellStats = calculateStatistics(data.sellOrders());
             return new BazaarStatistics(
                     buyStats.highestPrice(),
                     buyStats.lowestPrice(),
@@ -109,257 +106,190 @@ public class BazaarConnector {
         });
     }
 
-    public CompletableFuture<BazaarResult> createBuyOrder(ItemType itemType, double pricePerUnit, int quantity) {
-        var message = new BazaarBuyProtocol.BazaarBuyMessage(
-                itemType.name(),
-                quantity,
-                pricePerUnit,
-                player.getUuid(),
-                getPlayerProfileUUID()
-        );
-
-        return bazaarService.<BazaarBuyProtocol.BazaarBuyMessage,
-                        BazaarBuyProtocol.BazaarBuyResponse>handleRequest(message)
-                .thenApply(response -> new BazaarResult(
-                        response.success(),
-                        response.success() ? "Buy order created!" : "Failed to create buy order"
-                ));
+    public CompletableFuture<BazaarResult> createBuyOrder(BazaarProduct product, double pricePerUnit, int quantity) {
+        return buy(product, pricePerUnit, quantity, false);
     }
 
-    public CompletableFuture<BazaarResult> createSellOrder(ItemType itemType, double pricePerUnit, int quantity) {
-        var message = new BazaarSellProtocol.BazaarSellMessage(
-                itemType.name(),
-                player.getUuid(),
-                getPlayerProfileUUID(),
-                pricePerUnit,
-                quantity
-        );
-
-        return bazaarService.<BazaarSellProtocol.BazaarSellMessage,
-                        BazaarSellProtocol.BazaarSellResponse>handleRequest(message)
-                .thenApply(response -> new BazaarResult(
-                        response.success(),
-                        response.success() ? "Sell order created!" : "Failed to create sell order"
-                ));
+    public CompletableFuture<BazaarResult> createSellOrder(BazaarProduct product, double pricePerUnit, int quantity) {
+        if (!product.take(player, quantity)) {
+            return failed("You don't have enough " + product.displayName() + "!");
+        }
+        return sell(product, pricePerUnit, quantity, false, () -> product.give(player, quantity));
     }
 
     public CompletableFuture<BazaarResult> instantBuy(ItemType itemType, int quantity) {
-        return getItemStatistics(itemType).thenCompose(stats -> {
-            if (stats.bestAsk() <= 0) {
-                return CompletableFuture.completedFuture(
-                        new BazaarResult(false, "No sell offers available!")
-                );
+        return instantBuy(BazaarProduct.of(itemType), quantity);
+    }
+
+    public CompletableFuture<BazaarResult> instantBuy(BazaarProduct product, int quantity) {
+        return getItemData(product).thenCompose(data -> {
+            double worstPrice = priceForQuantity(data, quantity);
+            if (worstPrice <= 0) return failed("No sell offers available!");
+            if (quantity > product.maximumFitting(player)) return failed("Not enough inventory space!");
+            return buy(product, worstPrice * INSTANT_BUY_TOLERANCE, quantity, true);
+        });
+    }
+
+    /**
+     * @return the price of the last offer an instant buy of that size would reach, 0 without offers
+     */
+    public double priceForQuantity(BazaarItemData data, int quantity) {
+        double price = 0;
+        double left = quantity;
+        for (MarketOrder offer : data.sellOrders()) {
+            if (left <= 0) break;
+            if (offer.playerUUID().equals(player.getUuid())) continue;
+            price = offer.price();
+            left -= offer.amount();
+        }
+        return price;
+    }
+
+    public CompletableFuture<BazaarResult> instantSell(BazaarProduct product, int quantity) {
+        return getItemData(product).thenCompose(data -> {
+            if (!data.hasBuyOrders()) return failed("No buy orders available!");
+            if (!product.take(player, quantity)) return failed("You don't have enough " + product.displayName() + "!");
+            return sell(product, 0, quantity, true, () -> product.give(player, quantity));
+        });
+    }
+
+    public CompletableFuture<BazaarResult> instantSellFromSacks(BazaarProduct product, int quantity) {
+        if (player.getSackItems().getAmount(product.itemType()) < quantity) return failed("Your sacks changed!");
+        player.getSackItems().decrease(product.itemType(), quantity);
+        return sell(product, 0, quantity, true, () -> player.getSackItems().increase(product.itemType(), quantity));
+    }
+
+    private CompletableFuture<BazaarResult> buy(BazaarProduct product, double price, int quantity, boolean instant) {
+        double cost = price * quantity;
+        if (cost > player.getCoins()) return failed("Need " + FORMATTER.format(cost) + " coins!");
+        player.removeCoins(cost);
+
+        UUID orderId = UUID.randomUUID();
+        var message = new BazaarBuyProtocol.BazaarBuyMessage(product.id(), quantity, price, player.getUuid(),
+                getPlayerProfileUUID(), orderId, instant, getTaxRate(), getOrderLimit());
+        return submit(orderId, instant, bazaarService.handleRequest(new BazaarBuyProtocol(), message)
+                .thenApply(response -> response.success() ? null : response.error()), () -> player.addCoins(cost));
+    }
+
+    private CompletableFuture<BazaarResult> sell(BazaarProduct product, double price, int quantity, boolean instant,
+                                                 Runnable refund) {
+        UUID orderId = UUID.randomUUID();
+        var message = new BazaarSellProtocol.BazaarSellMessage(product.id(), quantity, price, player.getUuid(),
+                getPlayerProfileUUID(), orderId, instant, getTaxRate(), getOrderLimit());
+        return submit(orderId, instant, bazaarService.handleRequest(new BazaarSellProtocol(), message)
+                .thenApply(response -> response.success() ? null : response.error()), refund);
+    }
+
+    private CompletableFuture<BazaarResult> submit(UUID orderId, boolean instant, CompletableFuture<String> request,
+                                                   Runnable refund) {
+        if (instant) settledOrders.add(orderId);
+        return request.exceptionally(_ -> "The Bazaar did not respond!").thenCompose(error -> {
+            if (error == null) {
+                return processAllPendingTransactions().thenApply(_ -> new BazaarResult(true, "Order placed!"));
             }
-
-            double priceWithFee = stats.bestAsk() * 1.04;
-            double totalCost = priceWithFee * quantity;
-
-            if (totalCost > player.getCoins()) {
-                return CompletableFuture.completedFuture(
-                        new BazaarResult(false, "Need " + FORMATTER.format(totalCost) + " coins!")
-                );
-            }
-
-            int maxSpace = player.maxItemFit(itemType);
-            if (quantity > maxSpace) {
-                return CompletableFuture.completedFuture(
-                        new BazaarResult(false, "Not enough inventory space!")
-                );
-            }
-
-            player.removeCoins(totalCost);
-
-            return createBuyOrder(itemType, priceWithFee, quantity)
-                    .thenApply(result -> {
-                        player.getBazaarConnector().processAllPendingTransactions();
-                        return result;
+            settledOrders.add(orderId);
+            return requestCancel(orderId)
+                    .thenApply(BazaarCancelProtocol.CancelResponse::knownOrder)
+                    .exceptionally(_ -> false)
+                    .thenCompose(known -> {
+                        if (!known) refund.run();
+                        return processAllPendingTransactions().thenApply(_ -> new BazaarResult(false, error));
                     });
         });
     }
 
-    public CompletableFuture<BazaarResult> instantSell(ItemType itemType) {
-        int availableAmount = player.getAmountInInventory(itemType);
-        if (availableAmount <= 0) {
-            return CompletableFuture.completedFuture(
-                    new BazaarResult(false, "You don't have any " + itemType.getDisplayName() + "!")
-            );
-        }
+    private static CompletableFuture<BazaarResult> failed(String message) {
+        return CompletableFuture.completedFuture(new BazaarResult(false, message));
+    }
 
-        return getItemStatistics(itemType).thenCompose(stats -> {
-            if (stats.bestBid() <= 0) {
-                return CompletableFuture.completedFuture(
-                        new BazaarResult(false, "No buy orders available!")
-                );
-            }
+    public double getTaxRate() {
+        return BASE_TAX_RATE;
+    }
 
-            var takenItems = player.takeItem(itemType, availableAmount);
-            if (takenItems == null) {
-                return CompletableFuture.completedFuture(
-                        new BazaarResult(false, "Failed to remove items from inventory!")
-                );
-            }
-
-            return createSellOrder(itemType, stats.bestBid(), availableAmount)
-                    .thenApply(result -> {
-                        player.getBazaarConnector().processAllPendingTransactions();
-                        return result;
-                    });
-        });
+    public int getOrderLimit() {
+        return BASE_ORDER_LIMIT;
     }
 
     public CompletableFuture<Boolean> isOnline() {
         return bazaarService.isOnline();
     }
 
-    public CompletableFuture<List<PendingTransaction>> getPendingTransactions() {
-        var message = new BazaarGetPendingTransactionsProtocol.BazaarGetPendingTransactionsMessage(
-                player.getUuid(),
-                getPlayerProfileUUID()
-        );
-
-        return bazaarService.<BazaarGetPendingTransactionsProtocol.BazaarGetPendingTransactionsMessage,
-                        BazaarGetPendingTransactionsProtocol.BazaarGetPendingTransactionsResponse>handleRequest(message)
-                .thenApply(response -> response.transactions().stream()
-                        .map(txInfo -> new PendingTransaction(
-                                txInfo.id(),
-                                txInfo.transactionType(),
-                                new org.json.JSONObject(txInfo.transactionData()),
-                                txInfo.createdAt()
-                        ))
-                        .collect(Collectors.toList()));
+    public CompletableFuture<Void> processAllPendingTransactions() {
+        return bazaarService.handleRequest(new BazaarGetPendingTransactionsProtocol(),
+                        new BazaarGetPendingTransactionsProtocol.BazaarGetPendingTransactionsMessage(player.getUuid(), getPlayerProfileUUID()))
+                .thenCompose(response -> {
+                    List<String> received = receive(response.transactions());
+                    if (received.isEmpty()) return CompletableFuture.completedFuture(null);
+                    return bazaarService.handleRequest(new BazaarProcessPendingTransactionsProtocol(),
+                                    new BazaarProcessPendingTransactionsProtocol.BazaarProcessPendingTransactionsMessage(
+                                            player.getUuid(), getPlayerProfileUUID(), received))
+                            .<Void>thenApply(_ -> null);
+                })
+                .exceptionally(exception -> {
+                    Logger.debug(exception, "Could not collect bazaar transactions of {}", player.getUsername());
+                    return null;
+                });
     }
 
-    public CompletableFuture<TransactionProcessResult> processPendingTransactions(List<String> transactionIds) {
-        var message = new BazaarProcessPendingTransactionsProtocol.BazaarProcessPendingTransactionsMessage(
-                player.getUuid(),
-                getPlayerProfileUUID(),
-                transactionIds
-        );
-
-        return bazaarService.<BazaarProcessPendingTransactionsProtocol.BazaarProcessPendingTransactionsMessage,
-                        BazaarProcessPendingTransactionsProtocol.BazaarProcessPendingTransactionsResponse>handleRequest(message)
-                .thenApply(response -> new TransactionProcessResult(
-                        response.processedCount(),
-                        response.failedCount(),
-                        response.successfulTransactionIds(),
-                        response.failedTransactionIds()
-                ));
-    }
-
-    public CompletableFuture<TransactionProcessResult> processAllPendingTransactions() {
-        // Non-blocking service availability check
-        return isOnline().thenCompose(online -> {
-            if (!online) {
-                return CompletableFuture.completedFuture(new TransactionProcessResult(0, 0, List.of(), List.of()));
-            }
-
-            return getPendingTransactions().thenCompose(transactions -> {
-                if (transactions == null || transactions.isEmpty()) {
-                    return CompletableFuture.completedFuture(new TransactionProcessResult(0, 0, List.of(), List.of()));
-                }
-
-                return processTransactions(transactions);
-            });
-        });
-    }
-
-    private CompletableFuture<TransactionProcessResult> processTransactions(List<PendingTransaction> transactions) {
-
-            player.sendMessage("<6>[Bazaar] <7>Processing {} pending transaction{}...",
-                    transactions.size(), transactions.size() == 1 ? "" : "s");
-
-            List<String> successfulIds = new ArrayList<>();
-            List<String> failedIds = new ArrayList<>();
-
-            for (PendingTransaction tx : transactions) {
-                try {
-                    boolean processed = BazaarAwarder.processPendingTransaction(
-                            player,
-                            tx.transactionType(),
-                            tx.transactionData()
-                    );
-
-                    if (processed) {
-                        successfulIds.add(tx.id());
-                    } else {
-                        failedIds.add(tx.id());
-                    }
-                } catch (Exception e) {
-                    org.tinylog.Logger.error(e, "Failed to process pending transaction {}", tx.id());
-                    failedIds.add(tx.id());
-                }
-            }
-
-            CompletableFuture<TransactionProcessResult> result;
-            if (!successfulIds.isEmpty()) {
-                result = processPendingTransactions(successfulIds)
-                        .thenApply(dbResult -> new TransactionProcessResult(
-                                successfulIds.size(),
-                                failedIds.size(),
-                                successfulIds,
-                                failedIds
-                        ));
+    /**
+     * The service hands out a transaction until it is acknowledged, so its id decides whether it is new.
+     */
+    private List<String> receive(List<PendingTransactionInfo> pending) {
+        List<String> received = new ArrayList<>();
+        Map<UUID, List<CompletedBazaarTransaction>> settled = new LinkedHashMap<>();
+        for (PendingTransactionInfo info : pending) {
+            var transaction = BazaarAwarder.read(player, info.id(), info.transactionType(), new JSONObject(info.transactionData()));
+            if (transaction == null) continue;
+            received.add(info.id());
+            if (!BazaarAwarder.getTransactions(player).addTransaction(transaction)) continue;
+            if (settledOrders.contains(transaction.getRelatedOrderId())) {
+                settled.computeIfAbsent(transaction.getRelatedOrderId(), _ -> new ArrayList<>()).add(transaction);
             } else {
-                result = CompletableFuture.completedFuture(
-                        new TransactionProcessResult(0, failedIds.size(), List.of(), failedIds)
-                );
+                BazaarAwarder.announce(player, transaction);
             }
+        }
+        settled.values().forEach(this::settle);
+        return received;
+    }
 
-            return result.thenApply(finalResult -> {
-                if (finalResult.isFullySuccessful()) {
-                    player.sendMessage("<6>[Bazaar] <a>All pending transactions processed successfully!");
-                } else if (finalResult.hasFailures()) {
-                    player.sendMessage("<6>[Bazaar] <e>Processed {} transaction{}, {} failed.",
-                            finalResult.processedCount(), finalResult.processedCount() == 1 ? "" : "s",
-                            finalResult.failedCount());
-                } else if (finalResult.processedCount() > 0) {
-                    player.sendMessage("<6>[Bazaar] <a>Processed {} pending transaction{}!",
-                            finalResult.processedCount(), finalResult.processedCount() == 1 ? "" : "s");
+    private void settle(List<CompletedBazaarTransaction> transactions) {
+        BazaarProduct product = BazaarProduct.byId(transactions.getFirst().getItemName());
+        String name = product == null ? transactions.getFirst().getItemName() : product.displayName();
+        int bought = 0;
+        int sold = 0;
+        int returned = 0;
+        double spent = 0;
+        double earned = 0;
+        double refunded = 0;
+        for (CompletedBazaarTransaction transaction : transactions) {
+            int quantity = (int) transaction.getQuantity();
+            switch (transaction.getType()) {
+                case BUY_COMPLETED -> {
+                    bought += quantity;
+                    spent += quantity * transaction.getPricePerUnit();
                 }
-                return finalResult;
-            });
+                case SELL_COMPLETED -> {
+                    sold += quantity;
+                    earned += transaction.getClaimableCoins();
+                }
+                case SELL_ORDER_EXPIRED -> returned += quantity;
+                case BUY_ORDER_EXPIRED -> refunded += transaction.getClaimableCoins();
+                case REFUND -> {
+                }
+            }
+        }
+        BazaarAwarder.claim(player, transactions);
+        if (bought > 0) player.sendMessage("<6>[Bazaar] <7>Bought <a>{:,}<7>x {} <7>for <6>{} coins<7>!", bought, name, FORMATTER.format(spent));
+        if (sold > 0) player.sendMessage("<6>[Bazaar] <7>Sold <a>{:,}<7>x {} <7>for <6>{} coins<7>!", sold, name, FORMATTER.format(earned));
+        if (returned > 0) player.sendMessage("<6>[Bazaar] <7>Refunded <a>{:,}<7>x {}<7>!", returned, name);
+        if (refunded > 0) player.sendMessage("<6>[Bazaar] <7>Refunded <6>{} coins<7>!", FORMATTER.format(refunded));
+        player.playSuccessSound();
     }
 
-    private OrderStatistics calculateBuyStatistics(List<MarketOrder> buyOrders) {
-        if (buyOrders.isEmpty()) {
-            return new OrderStatistics(0, 0, 0);
-        }
-
-        // Single-pass calculation for better performance
-        double total = 0;
-        double highest = Double.MIN_VALUE;
-        double lowest = Double.MAX_VALUE;
-
-        for (MarketOrder order : buyOrders) {
-            double price = order.price();
-            total += price;
-            if (price > highest) highest = price;
-            if (price < lowest) lowest = price;
-        }
-
-        double average = total / buyOrders.size();
-        return new OrderStatistics(highest, lowest, average);
-    }
-
-    private OrderStatistics calculateSellStatistics(List<MarketOrder> sellOrders) {
-        if (sellOrders.isEmpty()) {
-            return new OrderStatistics(0, 0, 0);
-        }
-
-        // Single-pass calculation for better performance
-        double total = 0;
-        double highest = Double.MIN_VALUE;
-        double lowest = Double.MAX_VALUE;
-
-        for (MarketOrder order : sellOrders) {
-            double price = order.price();
-            total += price;
-            if (price > highest) highest = price;
-            if (price < lowest) lowest = price;
-        }
-
-        double average = total / sellOrders.size();
-        return new OrderStatistics(highest, lowest, average);
+    private static OrderStatistics calculateStatistics(List<MarketOrder> orders) {
+        var prices = orders.stream().mapToDouble(MarketOrder::price).summaryStatistics();
+        return prices.getCount() == 0 ? new OrderStatistics(0, 0, 0)
+                : new OrderStatistics(prices.getMax(), prices.getMin(), prices.getAverage());
     }
 
     public enum OrderSide {
@@ -374,12 +304,8 @@ public class BazaarConnector {
             double amount,
             UUID profileUUID
     ) {
-        public ItemType getItemType() {
-            try {
-                return ItemType.valueOf(itemName);
-            } catch (IllegalArgumentException e) {
-                return null;
-            }
+        public BazaarProduct getProduct() {
+            return BazaarProduct.byId(itemName);
         }
 
         public double getTotalValue() {
@@ -392,19 +318,19 @@ public class BazaarConnector {
             UUID profileUUID,
             double price,
             double amount
-    ) {}
+    ) {
+        private static MarketOrder of(BazaarGetItemProtocol.OrderRecord order) {
+            return new MarketOrder(order.playerUUID(), order.profileUUID(), order.price(), order.amount());
+        }
+    }
 
     public record BazaarItemData(
             String itemName,
             List<MarketOrder> buyOrders,
             List<MarketOrder> sellOrders
     ) {
-        public ItemType getItemType() {
-            try {
-                return ItemType.valueOf(itemName);
-            } catch (IllegalArgumentException e) {
-                return null;
-            }
+        public BazaarProduct getProduct() {
+            return BazaarProduct.byId(itemName);
         }
 
         public boolean hasBuyOrders() {
@@ -429,57 +355,6 @@ public class BazaarConnector {
             boolean success,
             String message
     ) {}
-
-    public record PendingTransaction(
-            String id,
-            String transactionType,
-            org.json.JSONObject transactionData,
-            java.time.Instant createdAt
-    ) {
-        public boolean isSuccessfulTransaction() {
-            return "SuccessfulBazaarTransaction".equals(transactionType);
-        }
-
-        public boolean isExpiredOrderTransaction() {
-            return "OrderExpiredBazaarTransaction".equals(transactionType);
-        }
-
-        public String getDescription() {
-            try {
-                if (isSuccessfulTransaction()) {
-                    String itemName = transactionData.getString("itemName");
-                    double quantity = transactionData.getDouble("quantity");
-                    double price = transactionData.getDouble("pricePerUnit");
-                    return String.format("Trade completed: %.0fx %s at %.2f coins each",
-                            quantity, itemName, price);
-                } else if (isExpiredOrderTransaction()) {
-                    String itemName = transactionData.getString("itemName");
-                    String side = transactionData.getString("side");
-                    double quantity = transactionData.getDouble("remainingQty");
-                    return String.format("%s order expired: %.0fx %s",
-                            side, quantity, itemName);
-                }
-            } catch (Exception e) {
-                // Fall back to generic description if parsing fails
-            }
-            return "Pending " + transactionType;
-        }
-    }
-
-    public record TransactionProcessResult(
-            int processedCount,
-            int failedCount,
-            List<String> successfulTransactionIds,
-            List<String> failedTransactionIds
-    ) {
-        public boolean hasFailures() {
-            return failedCount > 0;
-        }
-
-        public boolean isFullySuccessful() {
-            return failedCount == 0 && processedCount > 0;
-        }
-    }
 
     private record OrderStatistics(
             double highestPrice,

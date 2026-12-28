@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric;
 
+import net.swofty.type.skyblockgeneric.bazaar.BazaarRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetAbilityRegistry;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -194,6 +195,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         FishingRegistry.loadAll();
         TreasureRegistry.loadAll();
         SlayerRegistry.loadAll();
+        BazaarRegistry.loadAll();
 
         /**
          * Register commands

@@ -1,17 +1,15 @@
 package net.swofty.type.skyblockgeneric.bazaar;
 
-import net.swofty.commons.skyblock.item.ItemType;
-
 import java.util.List;
+import java.util.stream.Stream;
 
-public class BazaarItemSet {
-    public List<ItemType> items;
-    public ItemType displayMaterial;
-    public String displayName;
+public record BazaarItemSet(String displayName, List<BazaarProduct> products, List<BazaarItemSet> groups) {
 
-    public BazaarItemSet(ItemType displayMaterial, String displayName, ItemType... items) {
-        this.displayMaterial = displayMaterial;
-        this.displayName = displayName;
-        this.items = List.of(items);
+    public BazaarProduct icon() {
+        return products.isEmpty() ? groups.getFirst().icon() : products.getFirst();
+    }
+
+    public Stream<BazaarProduct> allProducts() {
+        return Stream.concat(products.stream(), groups.stream().flatMap(BazaarItemSet::allProducts));
     }
 }

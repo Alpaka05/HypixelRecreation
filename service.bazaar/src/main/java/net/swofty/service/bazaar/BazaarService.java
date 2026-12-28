@@ -14,10 +14,7 @@ public class BazaarService implements SkyBlockService {
         // requests, otherwise early messages hit a null OrderDatabase and NPE.
         OrderDatabase.connect(ConfigProvider.settings().getMongodb());
 
-        // Initialize the bazaar market (loads existing orders)
-        BazaarMarket.get();
-        // load persisted orders
-        OrderRepository.loadAll();
+        BazaarMarket.get().start();
 
         SkyBlockService.init(new BazaarService());
     }

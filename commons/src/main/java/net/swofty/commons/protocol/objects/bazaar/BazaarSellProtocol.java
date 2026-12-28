@@ -25,7 +25,8 @@ public class BazaarSellProtocol extends RedisProtocol<
         return RETURN_SERIALIZER;
     }
 
-    public record BazaarSellMessage(String itemName, UUID playerUUID, UUID profileUUID, Double price, int amount) {}
+    public record BazaarSellMessage(String itemName, int amount, double price, UUID playerUUID, UUID profileUUID,
+                                   UUID orderId, boolean instant, double taxRate, int orderLimit) {}
 
     public record BazaarSellResponse(boolean success, @Nullable String error) {}
 }

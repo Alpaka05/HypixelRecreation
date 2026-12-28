@@ -42,6 +42,10 @@ public record SuccessfulBazaarTransaction(
 
     @Override
     public BazaarTransaction fromJSON(JSONObject json) {
+        return read(json);
+    }
+
+    public static SuccessfulBazaarTransaction read(JSONObject json) {
         return new SuccessfulBazaarTransaction(
                 json.getString("itemName"),
                 UUID.fromString(json.getString("buyer")),

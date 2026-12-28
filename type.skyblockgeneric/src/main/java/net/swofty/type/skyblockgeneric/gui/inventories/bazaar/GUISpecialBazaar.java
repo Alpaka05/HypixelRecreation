@@ -78,9 +78,12 @@ public class GUISpecialBazaar extends StatelessView {
 
                     player.getBazaarConnector().instantBuy(ItemType.BOOSTER_COOKIE, 1)
                             .thenAccept(result -> {
+                                if (result.success()) {
+                                    player.closeInventory();
+                                    return;
+                                }
                                 player.sendMessage(Text.key("gui_bazaar.item.bazaar_result_prefix")
-                                        .append(result.success() ? "<a> {}" : "<c> {}", result.message()));
-                                if (result.success()) player.closeInventory();
+                                        .append("<c> {}", result.message()));
                             });
                 });
     }

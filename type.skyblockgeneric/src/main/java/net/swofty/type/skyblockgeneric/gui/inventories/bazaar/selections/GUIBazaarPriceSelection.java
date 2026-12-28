@@ -7,7 +7,7 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.ServiceType;
-import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.bazaar.BazaarProduct;
 import net.swofty.commons.text.Text;
 import net.swofty.proxyapi.ProxyService;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
@@ -25,20 +25,20 @@ import java.util.concurrent.CompletableFuture;
 public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements RefreshingGUI {
     private CompletableFuture<Double> future = new CompletableFuture<>();
     private final boolean isSellOrder;
-    private final ItemType itemTypeLinker;
-    private final Double lowestPrice;
-    private final Double highestPrice;
+    private final BazaarProduct product;
+    private final Double bestBid;
+    private final Double bestAsk;
     private final Integer amount;
 
 
     public GUIBazaarPriceSelection(HypixelInventoryGUI previousGUI, Integer amount,
-                                   Double lowestPrice, Double highestPrice,
-                                   ItemType itemTypeLinker, boolean isSellOrder) {
+                                   Double bestBid, Double bestAsk,
+                                   BazaarProduct product, boolean isSellOrder) {
         super(Text.key(isSellOrder ? "gui_bazaar.price_selection.title_sell" : "gui_bazaar.price_selection.title_buy"), InventoryType.CHEST_4_ROW);
 
-        this.lowestPrice = lowestPrice;
-        this.highestPrice = highestPrice;
-        this.itemTypeLinker = itemTypeLinker;
+        this.bestBid = bestBid;
+        this.bestAsk = bestAsk;
+        this.product = product;
         this.isSellOrder = isSellOrder;
         this.amount = amount;
 
@@ -51,9 +51,9 @@ public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements Refr
         open(player);
 
         Thread.startVirtualThread(() -> {
-            double spread = highestPrice - lowestPrice;
-            double spreadPrice = isSellOrder ? highestPrice - (spread / 10) : lowestPrice + (spread / 10);
-            set(new GUIClickableItem(14) {
+            double spread = bestAsk - bestBid;
+            double spreadPrice = isSellOrder ? bestAsk - spread / 10 : bestBid + spread / 10;
+            if (bestBid > 0 && bestAsk > 0) set(new GUIClickableItem(14) {
                 @Override
                 public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                     SkyBlockPlayer player = (SkyBlockPlayer) p;
@@ -70,9 +70,9 @@ public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements Refr
                                             ? "gui_bazaar.price_selection.offer_setup_sell"
                                             : "gui_bazaar.price_selection.offer_setup_buy"),
                                     Text.literal(" "),
-                                    Text.key("gui_bazaar.price_selection.lowest_price", lowestPrice),
-                                    Text.key("gui_bazaar.price_selection.highest_price", highestPrice),
-                                    Text.key("gui_bazaar.price_selection.spread", highestPrice, lowestPrice, spread),
+                                    Text.key("gui_bazaar.price_selection.lowest_price", bestBid),
+                                    Text.key("gui_bazaar.price_selection.highest_price", bestAsk),
+                                    Text.key("gui_bazaar.price_selection.spread", bestAsk, bestBid, spread),
                                     Text.literal(" "),
                                     Text.key(isSellOrder
                                             ? "gui_bazaar.price_selection.selling_amount"
@@ -86,8 +86,9 @@ public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements Refr
             });
 
 
-            double incrementedOffer = isSellOrder ? lowestPrice - 0.1 : highestPrice + 0.1;
-            set(new GUIClickableItem(12) {
+            double bestOffer = isSellOrder ? bestAsk : bestBid;
+            double incrementedOffer = isSellOrder ? bestAsk - 0.1 : bestBid + 0.1;
+            if (incrementedOffer > 0 && bestOffer > 0) set(new GUIClickableItem(12) {
                 @Override
                 public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                     SkyBlockPlayer player = (SkyBlockPlayer) p;
@@ -119,8 +120,7 @@ public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements Refr
                 }
             });
 
-            double bestOffer = isSellOrder ? highestPrice : lowestPrice;
-            set(new GUIClickableItem(10) {
+            if (bestOffer > 0) set(new GUIClickableItem(10) {
                 @Override
                 public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                     SkyBlockPlayer player = (SkyBlockPlayer) p;
@@ -144,8 +144,8 @@ public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements Refr
                     lore.add(Text.key("gui_bazaar.price_selection.total", bestOffer * amount));
                     lore.add(Text.literal(" "));
                     lore.add(Text.key("gui_bazaar.price_selection.click_to_use"));
-                    return ItemStacks.item(itemTypeLinker.material, 1,
-                            Text.key("gui_bazaar.price_selection.same_as_best"), lore);
+                    return ItemStacks.lore(ItemStacks.customName(product.display(),
+                            Text.key("gui_bazaar.price_selection.same_as_best")), lore);
                 }
             });
             set(new GUIQueryItem(16) {
@@ -153,7 +153,7 @@ public class GUIBazaarPriceSelection extends HypixelInventoryGUI implements Refr
                 public HypixelInventoryGUI onQueryFinish(String query, HypixelPlayer player) {
                     try {
                         double price = Double.parseDouble(query);
-                        if (price <= 0) {
+                        if (!(price > 0) || !Double.isFinite(price)) {
                             throw new NumberFormatException();
                         }
                         future.complete(price);
