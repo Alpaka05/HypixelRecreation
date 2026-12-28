@@ -1,6 +1,5 @@
 package net.swofty.type.crimsonisle.kuudra;
 
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.crimsonisle.kuudra.KuudraLoot.Kind;
 import net.swofty.type.crimsonisle.kuudra.KuudraLoot.Reward;
@@ -29,10 +28,8 @@ class KuudraLootTest {
     void everyTierRollsItsOwnTable() {
         for (KuudraTier tier : KuudraTier.values()) {
             List<List<Reward>> chests = IntStream.range(0, ROLLS).mapToObj(_ -> KuudraLoot.rollPaid(tier, 0, random)).toList();
-            for (List<Reward> chest : chests) {
-                chest.stream().filter(reward -> reward.kind() == Kind.ITEM).forEach(reward -> ItemType.valueOf(reward.id()));
-                chest.forEach(Reward::text);
-            }
+            // Every distinct reward has to exist and to have a name.
+            chests.stream().flatMap(List::stream).distinct().forEach(Reward::text);
             double helmets = chests.stream().filter(chest -> chest.getFirst().id().equals("CRIMSON_HELMET")).count() * 100D / ROLLS;
             assertEquals(new double[]{4.31, 4.06, 3.43, 3.09, 2.95}[tier.ordinal()], helmets, 0.6, tier.name());
             assertEquals(tier.compareTo(KuudraTier.BURNING) >= 0,
