@@ -1,79 +1,61 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import lombok.NonNull;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.KillEventEnchant;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class EnchantmentVampirism implements Ench, EnchFromTable, KillEventEnchant {
-
-    public static final double[] HEAL_PERCENTAGES = new double[]{0.01, 0.02, 0.03, 0.04, 0.05, 0.06};
+    private static final long COOLDOWN_MILLISECONDS = 500;
+    private static final Map<UUID, Long> COOLDOWNS = new ConcurrentHashMap<>();
 
     @Override
     public String getDescription(int level) {
-        double healPercent = HEAL_PERCENTAGES[level - 1] * 100;
-        return "Heals for <a>" + healPercent + "%<7> of your missing health whenever you kill an enemy.";
+        return "Heal <c>" + level * 5 + "❤ <7>every time you kill a mob. <8>(0.5s Cooldown).";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 20,
-                2, 25,
-                3, 30,
-                4, 40,
-                5, 50,
-                6, 200
-        ));
-
-        if (player.hasCustomCollectionAward(CustomCollectionAward.VAMPIRISM_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new ApplyLevels(levels);
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.of(20, 25, 30, 40, 50, 200)
+                .discounted(player, CustomCollectionAward.VAMPIRISM_DISCOUNT);
     }
 
     @Override
-    public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON,
-                EnchantItemGroups.GAUNTLET, EnchantItemGroups.LONG_SWORD);
+    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
+        return getLevelsToApply(player).upTo(5);
     }
 
-
     @Override
-    public int getRequiredBookshelfPower() {
+    public int getRequiredEnchantingLevel() {
         return 15;
     }
 
     @Override
-    public TableLevels getLevelsFromTableToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 1,
-                2, 2,
-                3, 3,
-                4, 4,
-                5, 5
-        ));
+    public List<EnchantItemGroups> getGroups() {
+        return EnchantItemGroups.MELEE_WEAPONS;
+    }
 
-        return new TableLevels(levels);
+    @Override
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Spooky Festival", 6, 6),
+                new EnchantmentSource("Bazaar", 6, 6));
     }
 
     @Override
     public void onMobKilled(SkyBlockPlayer player, SkyBlockMob killedMob, int level) {
-        if (level < 1 || level > 6) return;
-
-        double healPercent = HEAL_PERCENTAGES[level - 1];
-        float missingHealth = player.getMaxHealth() - player.getHealth();
-        float healAmount = (float) (missingHealth * healPercent);
-        float newHealth = Math.min(player.getHealth() + healAmount, player.getMaxHealth());
-        player.setHealth(newHealth);
+        long now = System.currentTimeMillis();
+        if (now < COOLDOWNS.getOrDefault(player.getUuid(), 0L)) return;
+        COOLDOWNS.put(player.getUuid(), now + COOLDOWN_MILLISECONDS);
+        player.heal(level * 5F);
     }
 }

@@ -34,7 +34,7 @@ public class EndpointGetAuctionState implements RedisMessageHandler<
                 auction.getAuctionId(),
                 auction.getPhase(),
                 auction.getCurrentRound(),
-                auction.getCurrentItem() != null ? auction.getCurrentItem().name() : null,
+                auction.getCurrentItem(),
                 auction.getCurrentBid(),
                 auction.getHighestBidderId(),
                 auction.getHighestBidderName(),

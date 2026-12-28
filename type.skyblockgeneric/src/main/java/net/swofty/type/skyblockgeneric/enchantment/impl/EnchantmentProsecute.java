@@ -1,99 +1,68 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
-import net.minestom.server.entity.attribute.Attribute;
+import lombok.NonNull;
 import net.minestom.server.entity.LivingEntity;
+import net.minestom.server.entity.attribute.Attribute;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class EnchantmentProsecute implements Ench, EnchFromTable, EventBasedEnchant, ConflictingEnch {
-
-    public static final double[] DAMAGE_BONUSES = new double[]{0.001, 0.002, 0.003, 0.004, 0.007, 0.01};
+    private static final double[] BONUSES = {0.1, 0.2, 0.3, 0.4, 0.7, 1};
 
     @Override
     public String getDescription(int level) {
-        double damagePercent = DAMAGE_BONUSES[level - 1] * 100;
-        return "Increases damage dealt by <a>" + damagePercent + "%<7> for each percent of health your target has.";
+        return "Increases damage dealt by <a>" + Ench.format(BONUSES[level - 1])
+                + "% <7>for each percent of health your target has.";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 20,
-                2, 25,
-                3, 30,
-                4, 40,
-                5, 50,
-                6, 200
-        ));
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.of(20, 25, 30, 40, 50, 200)
+                .discounted(player, CustomCollectionAward.PROSECUTE_DISCOUNT);
+    }
 
-        if (player.hasCustomCollectionAward(CustomCollectionAward.PROSECUTE_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
+    @Override
+    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
+        return getLevelsToApply(player).upTo(5);
+    }
 
-        return new ApplyLevels(levels);
+    @Override
+    public int getRequiredEnchantingLevel() {
+        return 25;
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON,
-                EnchantItemGroups.GAUNTLET, EnchantItemGroups.LONG_SWORD);
+        return EnchantItemGroups.MELEE_WEAPONS;
     }
 
     @Override
-    public TableLevels getLevelsFromTableToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 20,
-                2, 25,
-                3, 30,
-                4, 40,
-                5, 50
-        ));
-
-        return new TableLevels(levels);
-    }
-
-    @Override
-    public int getRequiredBookshelfPower() {
-        return 12;
-    }
-
-    @Override
-    public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
-        if (causer == null || receiver == null) {
-            return ItemStatistics.empty();
-        }
-
-        double targetMaxHealth = receiver.getAttributeValue(Attribute.MAX_HEALTH);
-        double targetCurrentHealth = receiver.getHealth();
-
-        if (targetMaxHealth <= 0) {
-            return ItemStatistics.empty();
-        }
-
-        double healthPercentage = targetCurrentHealth / targetMaxHealth * 100;
-
-        double damageBonusPerPercent = DAMAGE_BONUSES[level - 1] * 100;
-        double totalDamageBonus = healthPercentage * damageBonusPerPercent;
-
-        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, totalDamageBonus).build();
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Dark Auction", 6, 6),
+                new EnchantmentSource("Experiments", 6, 6),
+                new EnchantmentSource("Bazaar", 6, 6));
     }
 
     @Override
     public List<EnchantmentType> getConflictingEnchantments() {
         return List.of(EnchantmentType.EXECUTE);
     }
-}
 
+    @Override
+    public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
+        double healthPercent = receiver.getHealth() / receiver.getAttributeValue(Attribute.MAX_HEALTH) * 100;
+        return ItemStatistics.builder()
+                .withAdditivePercentage(ItemStatistic.DAMAGE, healthPercent * BONUSES[level - 1]).build();
+    }
+}

@@ -59,8 +59,7 @@ public final class CentauriItemMaximizer {
             if (current != null && current.level() >= maximumLevel) continue;
             if (current == null && (type.isUltimate() || conflictsWithPresent(item, type))) continue;
 
-            item.getAttributeHandler().removeEnchantment(type);
-            item.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(type, maximumLevel));
+            item.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(type, maximumLevel));
             applied++;
         }
         return applied;

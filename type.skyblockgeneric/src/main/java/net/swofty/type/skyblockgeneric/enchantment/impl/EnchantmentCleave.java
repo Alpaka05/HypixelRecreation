@@ -1,12 +1,12 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
-import net.minestom.server.coordinate.Pos;
-import net.minestom.server.entity.Entity;
+import lombok.NonNull;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
@@ -15,102 +15,64 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
 import net.swofty.type.skyblockgeneric.utility.HitType;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class EnchantmentCleave implements Ench, EnchFromTable, DamageEventEnchant {
-
-    public static final double[] DAMAGE_PERCENTAGES = new double[]{0.05, 0.10, 0.15, 0.20, 0.25, 0.30};
-
-    public static final double[] RADIUS = new double[]{3.5, 4.0, 4.5, 5.0, 5.5, 6.0};
+    private static final int MAXIMUM_TARGETS = 12;
 
     @Override
     public String getDescription(int level) {
-        int damagePercent = (int) (DAMAGE_PERCENTAGES[level - 1] * 100);
-        double radius = RADIUS[level - 1];
-        return "Deals <a>" + damagePercent + "%<7> of your damage to other monsters within <a>" + radius + " blocks<7>.";
+        return "Deals <a>" + level * 5 + "% <7>of your damage dealt to other monsters within <a>"
+                + Ench.format(radius(level)) + " <7>blocks of the target.";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 10,
-                2, 20,
-                3, 30,
-                4, 40,
-                5, 50,
-                6, 200
-        ));
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.of(10, 20, 30, 40, 50, 200)
+                .discounted(player, CustomCollectionAward.CLEAVE_DISCOUNT);
+    }
 
-        if (player.hasCustomCollectionAward(CustomCollectionAward.CLEAVE_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
+    @Override
+    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
+        return getLevelsToApply(player).upTo(5);
+    }
 
-        return new ApplyLevels(levels);
+    @Override
+    public int getRequiredEnchantingLevel() {
+        return 4;
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON, 
-                EnchantItemGroups.GAUNTLET, EnchantItemGroups.LONG_SWORD);
+        return EnchantItemGroups.MELEE_WEAPONS;
     }
 
     @Override
-    public TableLevels getLevelsFromTableToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 10,
-                2, 20,
-                3, 30,
-                4, 40,
-                5, 50
-        ));
-
-        if (player.hasCustomCollectionAward(CustomCollectionAward.CLEAVE_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new TableLevels(levels);
-    }
-
-    @Override
-    public int getRequiredBookshelfPower() {
-        return 3;
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Experiments", 6, 6),
+                new EnchantmentSource("Bazaar", 6, 6));
     }
 
     @Override
     public void onDamageDealt(SkyBlockPlayer player, LivingEntity target, double damageDealt, int level) {
-        if (level < 1 || level > 6) return;
+        float damage = (float) (damageDealt * level * 0.05);
+        if (damage <= 0 || target.getInstance() == null) return;
 
-        Pos targetPos = target.getPosition();
-        double radius = RADIUS[level - 1];
-        double damagePercentage = DAMAGE_PERCENTAGES[level - 1];
-        double cleaveDamage = damageDealt * damagePercentage;
+        target.getInstance().getNearbyEntities(target.getPosition(), radius(level)).stream()
+                .filter(entity -> entity != target && entity instanceof SkyBlockMob mob && !mob.isDead()
+                        && entity.getEntityType() != EntityType.VILLAGER)
+                .limit(MAXIMUM_TARGETS)
+                .map(SkyBlockMob.class::cast)
+                .toList()
+                .forEach(mob -> {
+                    mob.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, player, player,
+                            player.getPosition(), damage)));
+                    new DamageIndicator().damage(damage).pos(mob.getPosition()).critical(false).display(mob.getInstance());
+                });
+    }
 
-        if (cleaveDamage <= 0) return;
-
-        List<Entity> nearbyEntities = new ArrayList<>(target.getInstance().getNearbyEntities(targetPos, radius));
-
-        for (Entity entity : nearbyEntities) {
-
-            if (entity.equals(target)) continue;
-
-            if (!(entity instanceof SkyBlockMob nearbyEntity)) continue;
-            if (entity.getEntityType() == EntityType.PLAYER) continue;
-            if (entity.getEntityType() == EntityType.VILLAGER) continue;
-
-            nearbyEntity.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, player, player, player.getPosition(), (float) cleaveDamage)));
-
-            new DamageIndicator()
-                    .damage((float) cleaveDamage)
-                    .pos(nearbyEntity.getPosition())
-                    .critical(false)
-                    .display(nearbyEntity.getInstance());
-
-        }
+    private static double radius(int level) {
+        return 3 + level * 0.5;
     }
 }
-

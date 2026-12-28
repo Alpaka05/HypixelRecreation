@@ -37,6 +37,26 @@ items:
               amount: 1
               enchantment: HABANERO_TACTICS
               enchantment-level: 4
+          - type: SHAPED
+            recipe-type: COMBAT
+            requirements:
+              - {type: COLLECTION, collection: CHILI_PEPPER, amount: 20000, message: "<c>You need Chili Pepper Collection IX!"}
+            pattern:
+              - ABA
+              - " B "
+              - " B "
+            ingredients:
+              A:
+                type: CHILI_PEPPER
+                amount: 16
+              B:
+                type: KUUDRA_TEETH
+                amount: 1
+            result:
+              type: ENCHANTED_BOOK
+              amount: 1
+              enchantment: TABASCO
+              enchantment-level: 2
   - id: HOT_POTATO_BOOK
     material: book
     name: "Hot Potato Book"

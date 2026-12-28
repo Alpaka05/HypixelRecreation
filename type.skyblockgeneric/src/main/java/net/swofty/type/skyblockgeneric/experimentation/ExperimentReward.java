@@ -59,7 +59,7 @@ public enum ExperimentReward implements RNGMeterReward {
     GRAVITY_VI("<9>Gravity VI", EnchantmentType.GRAVITY, 6, 500_000),
     GOLDEN_BOUNTY("<6>Golden Bounty", ItemType.GOLDEN_BOUNTY, 500_000),
     SEVERED_HAND("<6>Severed Hand", ItemType.SEVERED_HAND, 500_000),
-    CRITICAL_VII("<5>Critical VII", EnchantmentType.CRITICAL, 7, 500_000),
+    CRITICAL_VII("<6>Pointy Eye", ItemType.POINTY_EYE, 500_000),
     VIBRANT_CORAL("<6>Vibrant Coral", ItemType.VIBRANT_CORAL, 500_000),
     SNIPE_IV("<f>Snipe IV", EnchantmentType.SNIPE, 4, 500_000),
     LIFE_STEAL_V("<a>Life Steal V", EnchantmentType.LIFE_STEAL, 5, 500_000),

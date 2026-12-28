@@ -47,7 +47,8 @@ public abstract class UltimateEnchantment implements Ench {
         return costs.lastKey();
     }
 
-    public int getMaximumCombinedLevel(@NonNull SkyBlockPlayer player) {
+    @Override
+    public int getMaximumCombinedLevel() {
         return getHighestLevel();
     }
 

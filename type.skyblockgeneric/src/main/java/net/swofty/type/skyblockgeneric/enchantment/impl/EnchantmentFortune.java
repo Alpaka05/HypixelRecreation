@@ -74,4 +74,9 @@ public class EnchantmentFortune implements Ench, EnchFromTable, ConflictingEnch 
     public List<EnchantmentType> getConflictingEnchantments() {
         return List.of(EnchantmentType.SILK_TOUCH);
     }
+
+    @Override
+    public int getMaximumCombinedLevel() {
+        return 3;
+    }
 }

@@ -38,9 +38,14 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.debuff.FireAspectDebuff;
 import net.swofty.type.skyblockgeneric.enchantment.debuff.ThunderboltTracker;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentChampion;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
+import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.MobPlayerSkin;
@@ -330,11 +335,29 @@ public abstract class SkyBlockMob extends EntityCreature {
     protected void rewardKill(SkyBlockPlayer player) {
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
-        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount(),
-                getSkillCategory() == SkillCategories.COMBAT
-                        ? BlazeDaggers.combatWisdom(new SkyBlockItem(player.getItemInMainHand()), getMobTypes())
-                        + EndermanKatana.combatWisdom(player, this) : 0, this);
+        awardSkillExperience(player);
         player.playSound(Sound.sound(Key.key("entity." + getEntityType().name().toLowerCase().replace("minecraft:", "") + ".death"), Sound.Source.PLAYER, 1f, 1f), Sound.Emitter.self());
+    }
+
+    protected void awardSkillExperience(SkyBlockPlayer player) {
+        SkillCategories skill = getSkillCategory();
+        double experienceBefore = player.getSkills().getRaw(skill);
+        player.getSkills().increase(player, skill, (double) getOtherLoot().getSkillXPAmount(), bonusWisdom(player), this);
+        if (skill == SkillCategories.COMBAT && new SkyBlockItem(player.getItemInMainHand())
+                .getAttributeHandler().hasEnchantment(EnchantmentType.CHAMPION)) {
+            long gained = Math.round(player.getSkills().getRaw(skill) - experienceBefore);
+            player.updateItem(PlayerItemOrigin.MAIN_HAND,
+                    item -> item.getAttributeHandler().addStackingProgress(EnchantmentType.CHAMPION, gained));
+        }
+    }
+
+    /** Skill wisdom that only counts for killing this mob. */
+    protected double bonusWisdom(SkyBlockPlayer player) {
+        if (getSkillCategory() != SkillCategories.COMBAT) return 0;
+        SkyBlockItem weapon = new SkyBlockItem(player.getItemInMainHand());
+        SkyBlockEnchantment champion = weapon.getAttributeHandler().getEnchantment(EnchantmentType.CHAMPION);
+        return BlazeDaggers.combatWisdom(weapon, getMobTypes()) + EndermanKatana.combatWisdom(player, this)
+                + (champion == null ? 0 : EnchantmentChampion.combatWisdom(champion.level()));
     }
 
     /** Who gets the main drops: the killer, unless the mob belongs to someone. */
@@ -372,7 +395,7 @@ public abstract class SkyBlockMob extends EntityCreature {
     }
 
     protected SkyBlockItem createLoot(SkyBlockLootTable.LootRecord drop) {
-        return new SkyBlockItem(drop.getItemType(), drop.getAmount());
+        return drop.createItem(drop.getAmount());
     }
 
     protected void awardDrops(SkyBlockPlayer player, @Nullable SkyBlockLootTable table, boolean shared) {
@@ -399,7 +422,7 @@ public abstract class SkyBlockMob extends EntityCreature {
             SkyBlockItem loot = createLoot(record);
             loot.setAmount(amount);
             player.giveLoot(loot, amount, getPosition());
-            record.getRarity().announcement().announce(player, record.getItemType().getDisplayName());
+            record.getRarity().announcement().announce(player, record.getDisplayName());
         }
     }
 
@@ -522,6 +545,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         mobs.remove(this);
         removeNameTags();
         ThunderboltTracker.cleanupMobCounters(getUuid());
+        FireAspectDebuff.extinguish(getUuid());
         super.remove();
     }
 

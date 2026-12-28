@@ -97,6 +97,9 @@ public enum EnchantmentType {
     FLOWSTATE(EnchantmentFlowstate.class),
     FIRST_IMPRESSION(EnchantmentFirstImpression.class),
     SUNSET(EnchantmentSunset.class),
+    CHAMPION(EnchantmentChampion.class),
+    DIVINE_GIFT(EnchantmentDivineGift.class),
+    PYROCLASM(EnchantmentPyroclasm.class),
     ;
 
     private final Class<? extends Ench> clazz;
@@ -134,7 +137,12 @@ public enum EnchantmentType {
     }
 
     public String getName() {
-        if (this == BOBBIN_TIME) return "Bobbin' Time";
-        return StringUtility.toNormalCase(this.name());
+        return switch (this) {
+            case BOBBIN_TIME -> "Bobbin' Time";
+            case BANE_OF_ARTHROPODS -> "Bane of Arthropods";
+            case LUCK_OF_THE_SEA -> "Luck of the Sea";
+            case TRIPLE_STRIKE -> "Triple-Strike";
+            default -> StringUtility.toNormalCase(this.name());
+        };
     }
 }

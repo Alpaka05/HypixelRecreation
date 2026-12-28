@@ -16,7 +16,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class AnvilCombineRegistry {
     private static final Map<String, AnvilCombineHandler> REGISTERED_HANDLERS = new HashMap<>();
@@ -73,7 +72,9 @@ public class AnvilCombineRegistry {
         registerEnchantmentUpgrade("SEVERED_PINCER", EnchantmentType.FRAIL,
                 6, 7, Set.of(EnchantItemGroups.FISHING_ROD));
         registerEnchantmentUpgrade("ENSNARED_SNAIL", EnchantmentType.BANE_OF_ARTHROPODS,
-                6, 7, Set.of(EnchantItemGroups.SWORD, EnchantItemGroups.LONG_SWORD));
+                6, 7, weaponGroups());
+        registerEnchantmentUpgrade("POINTY_EYE", EnchantmentType.CRITICAL,
+                6, 7, weaponGroups());
         registerEnchantmentUpgrade("SEVERED_HAND", EnchantmentType.SMITE,
                 6, 7, weaponGroups());
         registerEnchantmentUpgrade("GOLD_BOTTLE_CAP", EnchantmentType.LUCK_OF_THE_SEA,
@@ -81,7 +82,7 @@ public class AnvilCombineRegistry {
         registerEnchantmentUpgrade("CHAIN_OF_THE_END_TIMES", EnchantmentType.CHARM,
                 5, 6, Set.of(EnchantItemGroups.FISHING_ROD));
         registerEnchantmentUpgrade("FATEFUL_STINGER", EnchantmentType.VENOMOUS,
-                6, 7, Set.of(EnchantItemGroups.SWORD, EnchantItemGroups.LONG_SWORD));
+                6, 7, weaponGroups());
         registerEnchantmentUpgrade("OCTOPUS_TENDRIL", EnchantmentType.SPIKED_HOOK,
                 6, 7, Set.of(EnchantItemGroups.FISHING_ROD));
         registerEnchantmentUpgrade("END_STONE_IDOL", EnchantmentType.ENDER_SLAYER,
@@ -94,42 +95,23 @@ public class AnvilCombineRegistry {
                         upgradeItem.getAttributeHandler().addEnchantment(UltimateEnchantments.combine(upgradeItem, sacrificeItem));
                         return;
                     }
-
-                    // Remove existing enchantments
-                    List<SkyBlockEnchantment> enchantments = sacrificeItem.getAttributeHandler().getEnchantments().toList();
-                    enchantments.forEach(enchantment -> upgradeItem.getAttributeHandler().removeEnchantment(enchantment.type()));
-
-                    // Add new enchantments
-                    enchantments.forEach(enchantment -> {
-                        upgradeItem.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(
-                                enchantment.type(),
-                                enchantment.level()));
-                    });
+                    EnchantedBookCombiner.combine(upgradeItem, sacrificeItem)
+                            .forEach(upgradeItem.getAttributeHandler()::applyEnchantment);
                 },
-                ((player, upgradeItem, sacrificeItem) -> {
+                (player, upgradeItem, sacrificeItem) -> {
                     if (UltimateEnchantments.isUltimateBook(sacrificeItem)) {
                         return UltimateEnchantments.canCombine(player, upgradeItem, sacrificeItem);
                     }
-                    if (upgradeItem.hasComponent(EnchantableComponent.class)) {
-                        EnchantableComponent enchantable = upgradeItem.getComponent(EnchantableComponent.class);
-                        List<SkyBlockEnchantment> enchantments = sacrificeItem.getAttributeHandler().getEnchantments().toList();
-                        Set<EnchantItemGroups> sourceTypes = enchantments.stream()
-                                .flatMap(enchantment -> enchantment.type().getEnch().getGroups().stream()).collect(Collectors.toSet());
-
-                        List<EnchantItemGroups> applicableTypes = enchantable.getEnchantItemGroups();
-                        return sourceTypes.stream().anyMatch(applicableTypes::contains);
-                    }
-                    return false;
-                }),
+                    List<SkyBlockEnchantment> combined = EnchantedBookCombiner.combine(upgradeItem, sacrificeItem);
+                    return !combined.isEmpty() && (EnchantedBookCombiner.isBook(upgradeItem)
+                            || combined.stream().allMatch(enchantment -> enchantment.isUsableBy(player)));
+                },
                 (SkyBlockItem upgradeItem, SkyBlockItem sacrificeItem, SkyBlockPlayer player) -> {
                     if (UltimateEnchantments.isUltimateBook(sacrificeItem)) {
                         SkyBlockEnchantment result = UltimateEnchantments.combine(upgradeItem, sacrificeItem);
                         return result.type().getApplyCost(result.level(), player);
                     }
-                    List<SkyBlockEnchantment> enchantments = sacrificeItem.getAttributeHandler().getEnchantments().toList();
-                    return enchantments.stream()
-                            .mapToInt(enchant -> enchant.type().getApplyCost(enchant.level(), player))
-                            .sum();
+                    return EnchantedBookCombiner.getCost(upgradeItem, sacrificeItem, player);
                 }
         ));
     }
@@ -155,8 +137,7 @@ public class AnvilCombineRegistry {
     }
 
     private static Set<EnchantItemGroups> weaponGroups() {
-        return Set.of(EnchantItemGroups.SWORD, EnchantItemGroups.LONG_SWORD,
-                EnchantItemGroups.FISHING_WEAPON, EnchantItemGroups.GAUNTLET);
+        return Set.copyOf(EnchantItemGroups.MELEE_WEAPONS);
     }
 
     public static void register(String id, AnvilCombineHandler handler) {

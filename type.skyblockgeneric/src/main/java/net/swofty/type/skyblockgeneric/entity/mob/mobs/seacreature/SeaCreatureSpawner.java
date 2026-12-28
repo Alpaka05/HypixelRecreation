@@ -92,9 +92,11 @@ public final class SeaCreatureSpawner {
                 SeaCreatureProfile liltad = WaterSeaCreatures.liltad(new AtomicInteger(gangSize));
                 for (int member = 0; member < gangSize; member++) {
                     caught = add(liltad, angler.getUuid(), member == 0, instance, position);
+                    caught.setRodSlot(angler.getHeldSlot());
                 }
             } else {
                 caught = add(profile, angler.getUuid(), true, instance, position);
+                caught.setRodSlot(angler.getHeldSlot());
             }
             angler.getPetData().dispatch(new PetEvent.SeaCreatureSpawned(angler, null, caught));
         }

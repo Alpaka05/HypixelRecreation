@@ -3,11 +3,14 @@ package net.swofty.type.skyblockgeneric.loottable;
 import net.kyori.adventure.key.Key;
 import net.swofty.commons.loot.LootPool;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.jetbrains.annotations.Nullable;
 
 public final class MobLootTable extends SkyBlockLootTable {
     private final List<Pool> pools;
@@ -29,7 +32,7 @@ public final class MobLootTable extends SkyBlockLootTable {
     public List<LootRecord> getLootTable() {
         Map<ItemType, LootRecord> records = new LinkedHashMap<>();
         pools.stream().flatMap(pool -> pool.drops().stream()).forEach(drop -> records.putIfAbsent(
-                drop.itemType(), new LootRecord(drop.itemType(), drop.minimum(), drop.chancePercent(), drop.rarity())));
+                drop.itemType(), drop.toRecord(drop.minimum())));
         return List.copyOf(records.values());
     }
 
@@ -45,12 +48,9 @@ public final class MobLootTable extends SkyBlockLootTable {
                 pool.mode(),
                 1,
                 pool.emptyWeight(),
-                pool.drops().stream().map(drop -> new LootRecord(
-                        drop.itemType(),
-                        makeAmountBetween(drop.minimum(), drop.maximum()),
-                        drop.chancePercent(),
-                        drop.rarity()
-                )).toList()
+                pool.drops().stream()
+                        .map(drop -> drop.toRecord(makeAmountBetween(drop.minimum(), drop.maximum())))
+                        .toList()
         )).toList();
     }
 
@@ -74,12 +74,24 @@ public final class MobLootTable extends SkyBlockLootTable {
     }
 
     public record Drop(ItemType itemType, int minimum, int maximum, double chancePercent,
-                       BestiaryDropRarity rarity) {
+                       BestiaryDropRarity rarity, @Nullable SkyBlockEnchantment enchantment) {
         public Drop {
             if (minimum < 0 || maximum < minimum) throw new IllegalArgumentException("Invalid drop amount range");
             if (!Double.isFinite(chancePercent) || chancePercent < 0 || chancePercent > 100) {
                 throw new IllegalArgumentException("Drop chance must be between 0 and 100");
             }
+        }
+
+        public Drop(ItemType itemType, int minimum, int maximum, double chancePercent, BestiaryDropRarity rarity) {
+            this(itemType, minimum, maximum, chancePercent, rarity, null);
+        }
+
+        public static Drop enchantedBook(EnchantmentType type, int level, double chancePercent, BestiaryDropRarity rarity) {
+            return new Drop(ItemType.ENCHANTED_BOOK, 1, 1, chancePercent, rarity, new SkyBlockEnchantment(type, level));
+        }
+
+        private LootRecord toRecord(int amount) {
+            return new LootRecord(itemType, amount, chancePercent, rarity, player -> true, enchantment);
         }
 
         public Drop(ItemType itemType, int amount, double chancePercent, BestiaryDropRarity rarity) {

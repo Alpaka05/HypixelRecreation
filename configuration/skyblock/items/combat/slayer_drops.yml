@@ -99,7 +99,18 @@ items:
     material: PAPER
     name: "Pointy Eye"
     rarity: LEGENDARY
+    lore:
+      - When applied to a sword, increases
+      - its <9>Critical <7>level by <a>1<7>!
+      - <8>Can be applied once.
+      - <8>Requires Critical VI!
+      - ''
+      - <8><o>With eyes like this, you could stab
+      - <8><o>your enemies by simply looking at
+      - <8><o>them!
     components:
+      - id: ANVIL_COMBINABLE
+        handler_id: POINTY_EYE
       - id: SELLABLE
         value: 1000000.0
       - id: ITEM_MODEL

@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.custom.loot;
 
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentScavenger;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -9,6 +10,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.user.PlayerEnchantmentHandler;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class CoinDropHandler implements HypixelEventClass {
@@ -28,8 +30,9 @@ public class CoinDropHandler implements HypixelEventClass {
         int baseCoins = mob.getOtherLoot().getCoinAmount();
 
         //Scavenger Enchant (additive)
-        EnchantmentScavenger enchantmentScavenger = new EnchantmentScavenger();
-        int scavengedCoins = enchantmentScavenger.getScavengedCoins(event);
+        PlayerEnchantmentHandler.EnchantmentHandlerResponse scavenger = player.getEnchantmentHandler()
+                .getItemWithHighestLevelOf(EnchantmentType.SCAVENGER, PlayerEnchantmentHandler.EnchantedItemSource.HAND);
+        int scavengedCoins = scavenger == null ? 0 : EnchantmentScavenger.coinsFor(scavenger.level(), mob.getLevel());
 
         //Bestiary Boost (multiplicative)
         float bestiaryBoost = 1;

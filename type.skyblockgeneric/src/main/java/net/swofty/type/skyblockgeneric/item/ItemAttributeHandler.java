@@ -15,6 +15,8 @@ import net.swofty.type.skyblockgeneric.abiphone.AbiphoneRegistry;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.StackingEnchant;
 import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.minion.MinionRegistry;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -239,7 +241,20 @@ public class ItemAttributeHandler {
     }
 
     public Rarity getRarity() {
-        return ((ItemAttributeRarity) item.getAttribute("rarity")).getValue();
+        Rarity rarity = ((ItemAttributeRarity) item.getAttribute("rarity")).getValue();
+        return rarity == Rarity.COMMON && getPotentialType() == ItemType.ENCHANTED_BOOK ? getBookRarity() : rarity;
+    }
+
+    private Rarity getBookRarity() {
+        int level = getEnchantments().mapToInt(SkyBlockEnchantment::level).max().orElse(1);
+        return switch (level) {
+            case 1, 2, 3, 4 -> Rarity.COMMON;
+            case 5 -> Rarity.UNCOMMON;
+            case 6 -> Rarity.RARE;
+            case 7 -> Rarity.EPIC;
+            case 8 -> Rarity.LEGENDARY;
+            default -> Rarity.MYTHIC;
+        };
     }
 
     public @Nullable String getUniqueTrackedID() {
@@ -360,6 +375,38 @@ public class ItemAttributeHandler {
         UltimateEnchantments.removeDisplaced(this, enchantment.type());
         ((ItemAttributeEnchantments) item.getAttribute("enchantments")).getValue()
                 .addEnchantment(enchantment.toUnderstandable());
+    }
+
+    /** Replaces the item's level of this enchantment and drops every enchantment that conflicts with it. */
+    public void applyEnchantment(SkyBlockEnchantment enchantment) {
+        removeEnchantment(enchantment.type());
+        if (enchantment.type().getEnch() instanceof ConflictingEnch conflicting) {
+            conflicting.getConflictingEnchantments().forEach(this::removeEnchantment);
+        }
+        addEnchantment(enchantment);
+    }
+
+    public long getStackingProgress(EnchantmentType type) {
+        if (type == EnchantmentType.EXPERTISE) return getFishingExpertiseKills();
+        return ((ItemAttributeStackingProgress) item.getAttribute("stacking_enchantment_progress")).getValue()
+                .getOrDefault(type.name(), 0L);
+    }
+
+    /** Counts towards a stacking enchantment of this item and raises its level once enough is reached. */
+    public void addStackingProgress(EnchantmentType type, long amount) {
+        SkyBlockEnchantment enchantment = getEnchantment(type);
+        if (enchantment == null || !(type.getEnch() instanceof StackingEnchant stacking)) return;
+
+        long progress = getStackingProgress(type) + amount;
+        if (type == EnchantmentType.EXPERTISE) {
+            setFishingExpertiseKills(progress);
+        } else {
+            ((ItemAttributeStackingProgress) item.getAttribute("stacking_enchantment_progress")).getValue()
+                    .put(type.name(), progress);
+        }
+
+        int level = stacking.levelFor(progress);
+        if (level > enchantment.level()) applyEnchantment(new SkyBlockEnchantment(type, level));
     }
 
     /**

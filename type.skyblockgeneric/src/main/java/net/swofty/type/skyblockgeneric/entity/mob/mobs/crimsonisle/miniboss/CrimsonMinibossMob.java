@@ -143,7 +143,7 @@ public abstract class CrimsonMinibossMob extends BestiaryMob {
 
     protected void reward(SkyBlockPlayer player) {
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
-        player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount());
+        awardSkillExperience(player);
 
         DatapointLong essence = player.getSkyblockDataHandler()
                 .get(SkyBlockDataHandler.Data.CRIMSON_ESSENCE, DatapointLong.class);
@@ -154,7 +154,7 @@ public abstract class CrimsonMinibossMob extends BestiaryMob {
                 CrimsonMinibossLoot.usesMagicFind(record.getItemType()) ? List.of(LootAffector.MAGIC_FIND) : List.of());
         for (SkyBlockLootTable.LootRecord drop : drops) {
             player.giveLoot(createLoot(drop), drop.getAmount(), getPosition());
-            drop.getRarity().announcement().announce(player, drop.getItemType().getDisplayName());
+            drop.getRarity().announcement().announce(player, drop.getDisplayName());
         }
     }
 

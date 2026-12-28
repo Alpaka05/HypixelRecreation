@@ -35,7 +35,8 @@ public class PlayerKilledSkyBlockMobEvent implements PlayerInstanceEvent {
         Stream.concat(Stream.of(mainHandItem), Arrays.stream(player.getArmor()))
                 .flatMap(item -> item.getAttributeHandler().getEnchantments())
                 .forEach(enchantment -> {
-                    if (enchantment.type().getEnch() instanceof KillEventEnchant killEventEnchant) {
+                    if (enchantment.type().getEnch() instanceof KillEventEnchant killEventEnchant
+                            && enchantment.isUsableBy(player)) {
                         killEventEnchant.onMobKilled(player, killedMob, enchantment.level());
                     }
                 });

@@ -20,6 +20,7 @@ import net.swofty.commons.text.TextBody;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.StackingEnchant;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodLoreBuilder;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
@@ -257,55 +258,61 @@ public class ItemLore {
 	}
 
 	private static void fillEnchantments(LoreText lore) {
-		SkyBlockItem item = lore.item();
-		if (!item.hasComponent(EnchantableComponent.class)) return;
-		if (!item.getComponent(EnchantableComponent.class).showEnchantLores()) return;
-
-		List<SkyBlockEnchantment> enchantments = item.getAttributeHandler().getEnchantments()
-				.sorted(Comparator.comparing(enchantment -> !enchantment.type().isUltimate())).toList();
-		if (enchantments.isEmpty()) return;
-
+		List<Text> lines = enchantmentLines(lore.item(), lore.viewer());
+		if (lines.isEmpty()) return;
 		TextBody.Section section = lore.section(LoreText.Sections.ENCHANTS);
-		if (enchantments.size() >= 4) {
-			fillCompactEnchantments(section, enchantments);
-			return;
-		}
-
-		SkyBlockPlayer viewer = lore.viewer();
-		for (SkyBlockEnchantment enchantment : enchantments) {
-			section.line(enchantmentTitle(enchantment));
-			if (viewer == null) continue;
-
-			Text.of("<7><wrap:34>{}</wrap>",
-							Text.parseLenient(enchantment.type().getDescription(enchantment.level(), viewer)))
-					.lines().forEach(section::line);
-		}
+		lines.forEach(section::line);
 	}
 
-	private static void fillCompactEnchantments(TextBody.Section section, List<SkyBlockEnchantment> enchantments) {
-		Text separator = Text.of("<7>, ");
+	public static List<Text> enchantmentLines(SkyBlockItem item, @Nullable SkyBlockPlayer viewer) {
+		if (!item.hasComponent(EnchantableComponent.class)) return List.of();
+		if (!item.getComponent(EnchantableComponent.class).showEnchantLores()) return List.of();
+		List<SkyBlockEnchantment> enchantments = item.getAttributeHandler().getEnchantments()
+				.sorted(Comparator.comparing((SkyBlockEnchantment enchantment) -> !enchantment.type().isUltimate())
+						.thenComparing(enchantment -> enchantment.type().getName())).toList();
+		if (enchantments.size() >= 4) return compactEnchantmentLines(enchantments, viewer);
+
+		List<Text> lines = new ArrayList<>();
+		for (SkyBlockEnchantment enchantment : enchantments) {
+			lines.add(enchantmentTitle(enchantment, viewer).append(stackingProgress(item, enchantment)));
+			if (viewer == null) continue;
+			lines.addAll(Text.of("<7><wrap:34>{}</wrap>",
+					Text.parseLenient(enchantment.type().getDescription(enchantment.level(), viewer))).lines());
+		}
+		return lines;
+	}
+
+	private static List<Text> compactEnchantmentLines(List<SkyBlockEnchantment> enchantments, @Nullable SkyBlockPlayer viewer) {
+		Text separator = Text.of("<9>, ");
+		List<Text> lines = new ArrayList<>();
 		List<Text> current = new ArrayList<>();
 		int length = 0;
-
 		for (SkyBlockEnchantment enchantment : enchantments) {
-			Text name = enchantmentTitle(enchantment);
+			Text name = enchantmentTitle(enchantment, viewer);
 			int nameLength = name.plain().length();
-
 			if (!current.isEmpty() && length + 2 + nameLength > 34) {
-				section.line(Text.join(separator, current));
+				lines.add(Text.join(separator, current));
 				current = new ArrayList<>();
 				length = 0;
 			}
-
 			length += current.isEmpty() ? nameLength : nameLength + 2;
 			current.add(name);
 		}
-
-		if (!current.isEmpty()) section.line(Text.join(separator, current));
+		lines.add(Text.join(separator, current));
+		return lines;
 	}
 
-	private static Text enchantmentTitle(SkyBlockEnchantment enchantment) {
-		return Text.of(enchantment.type().isUltimate() ? "<d><l>{} {:roman}" : "<9>{} {:roman}", Text.parseLenient(enchantment.type().getName()), enchantment.level());
+	/** Enchantments the viewer's Enchanting level is too low for are greyed out. */
+	private static Text enchantmentTitle(SkyBlockEnchantment enchantment, @Nullable SkyBlockPlayer viewer) {
+		boolean usable = viewer == null || enchantment.isUsableBy(viewer);
+		String color = !usable ? "<7>" : enchantment.type().isUltimate() ? "<d><l>" : "<9>";
+		return Text.of(color + "{} {:roman}", enchantment.type().getName(), enchantment.level());
+	}
+
+	private static Text stackingProgress(SkyBlockItem item, SkyBlockEnchantment enchantment) {
+		return enchantment.type().getEnch() instanceof StackingEnchant
+				? Text.of(" <8>{:,}", item.getAttributeHandler().getStackingProgress(enchantment.type()))
+				: Text.empty();
 	}
 
 	private static void fillRune(LoreText lore) {

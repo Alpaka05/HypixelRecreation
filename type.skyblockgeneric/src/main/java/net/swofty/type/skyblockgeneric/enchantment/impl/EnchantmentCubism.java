@@ -1,81 +1,61 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
-import net.minestom.server.entity.LivingEntity;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
-import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import lombok.NonNull;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
-import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.MobTypeDamageEnchantment;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
-public class EnchantmentCubism implements Ench, EnchFromTable, EventBasedEnchant {
-
-    public static final double[] DAMAGE_MULTIPLIERS = new double[]{5.0, 10.0, 15.0, 20.0, 30.0, 40.0};
+public class EnchantmentCubism implements Ench, EnchFromTable, MobTypeDamageEnchantment {
+    private static final double[] BONUSES = {5, 10, 15, 20, 30, 40};
 
     @Override
     public String getDescription(int level) {
-        return "Increases damage dealt to " + MobType.CUBIC.getFullDisplayName().serialize() + "<7> mobs by <a>" + DAMAGE_MULTIPLIERS[level - 1] + "%<7>.";
+        return "Increases damage dealt to " + MobType.CUBIC.getFullDisplayName().serialize() + " <7>mobs by <a>" + Ench.format(BONUSES[level - 1]) + "%<7>.";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                4, 40,
-                5, 50,
-                6, 200
-        ));
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.of(10, 20, 30, 40, 50, 200)
+                .discounted(player, CustomCollectionAward.CUBISM_DISCOUNT);
+    }
 
-        if (player.hasCustomCollectionAward(CustomCollectionAward.CUBISM_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
+    @Override
+    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
+        return getLevelsToApply(player).upTo(5);
+    }
 
-        return new ApplyLevels(levels);
+    @Override
+    public int getRequiredEnchantingLevel() {
+        return 3;
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON,
-                EnchantItemGroups.GAUNTLET, EnchantItemGroups.LONG_SWORD,
-                EnchantItemGroups.BOW);
+        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON, EnchantItemGroups.LONG_SWORD,
+                EnchantItemGroups.GAUNTLET, EnchantItemGroups.BOW);
     }
 
     @Override
-    public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
-        if (receiver instanceof SkyBlockMob skyBlockMob && skyBlockMob.getMobTypes().contains(MobType.CUBIC)) {
-            return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, DAMAGE_MULTIPLIERS[level - 1]).build();
-        }
-
-        return ItemStatistics.empty();
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Experiments", 6, 6),
+                new EnchantmentSource("Bazaar", 6, 6));
     }
 
     @Override
-    public TableLevels getLevelsFromTableToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 10,
-                2, 20,
-                3, 30,
-                4, 40,
-                5, 50
-        ));
-
-        if (player.hasCustomCollectionAward(CustomCollectionAward.CUBISM_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new TableLevels(levels);
+    public Set<MobType> affectedMobTypes() {
+        return Set.of(MobType.CUBIC);
     }
 
     @Override
-    public int getRequiredBookshelfPower() {
-        return 3;
+    public double[] damageBonuses() {
+        return BONUSES;
     }
 }
