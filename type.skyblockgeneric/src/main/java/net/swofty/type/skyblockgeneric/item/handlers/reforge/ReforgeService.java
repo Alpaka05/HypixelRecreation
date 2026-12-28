@@ -57,12 +57,16 @@ public final class ReforgeService {
                 && item.getComponent(StandardItemComponent.class).getType().name().equals(reforge.getApplicableSlot());
     }
 
+    public static boolean meetsRequirement(SkyBlockPlayer player, ReforgeStoneComponent stone) {
+        return player.getSkills().getCurrentLevel(SkillCategories.MINING) >= stone.getMiningLevel();
+    }
+
     /**
      * Charges the coins of a reforge stone after checking its Mining requirement. The caller consumes the stone and
      * sets the reforge if this returns true.
      */
     public static boolean payStone(SkyBlockPlayer player, ReforgeStoneComponent stone) {
-        if (player.getSkills().getCurrentLevel(SkillCategories.MINING) < stone.getMiningLevel()) {
+        if (!meetsRequirement(player, stone)) {
             player.sendMessage("<c>You do not meet this item's {} requirement!", "Mining " + stone.getMiningLevel());
             return false;
         }

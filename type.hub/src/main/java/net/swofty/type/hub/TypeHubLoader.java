@@ -30,6 +30,7 @@ import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.tab.TablistManager;
 import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.hub.darkauction.DarkAuctionDisplay;
+import net.swofty.type.hub.npcs.NPCTheHandler;
 import net.swofty.type.hub.util.HubMap;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.calendar.CalendarEvent;
@@ -161,6 +162,8 @@ public class TypeHubLoader implements SkyBlockTypeLoader {
         WarpPortal.create(HypixelConst.getInstanceContainer(), new BlockVec(0, 49, 47), Component.text("Community Center"), new Pos(9.5, 79, 12.5, 90, 0));
 
 		Furniture.load("hexatorum");
+		new InteractionEntity(2.4f, 2f, (player, _) -> NPCTheHandler.useTheHex((SkyBlockPlayer) player))
+			.setInstance(HypixelConst.getInstanceContainer(), new Pos(38.5, 72, 1.5));
 		Furniture.load("rune_table");
 		Furniture.load("big_arrows"); // the things above the house in Combat Settlement
 		Furniture.load("pufferfish", new Pos(115.5, 70, -30.5));

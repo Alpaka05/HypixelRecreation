@@ -132,6 +132,43 @@ public class BazaarConnector {
         });
     }
 
+    public CompletableFuture<BazaarResult> instantBuy(ItemType itemType, int quantity, double maximumPrice) {
+        BazaarProduct product = BazaarProduct.of(itemType);
+        if (quantity > product.maximumFitting(player)) return failed("Not enough inventory space!");
+        return buy(product, maximumPrice, quantity, true);
+    }
+
+    /** Buys several items into the inventory, stops at the first failure and completes on the player's thread. */
+    public CompletableFuture<BazaarResult> instantBuyAll(Map<ItemType, Integer> quantities, Map<ItemType, Double> maximumPrices) {
+        CompletableFuture<BazaarResult> purchases = CompletableFuture.completedFuture(new BazaarResult(true, ""));
+        for (Map.Entry<ItemType, Integer> entry : quantities.entrySet()) {
+            purchases = purchases.thenCompose(result -> result.success()
+                    ? instantBuy(entry.getKey(), entry.getValue(), maximumPrices.get(entry.getKey()))
+                    : CompletableFuture.completedFuture(result));
+        }
+        CompletableFuture<BazaarResult> finished = new CompletableFuture<>();
+        purchases.exceptionally(exception -> {
+            Logger.error(exception, "Failed to buy {} for {}", quantities, player.getUuid());
+            return new BazaarResult(false, "The Bazaar did not respond!");
+        }).thenAccept(result -> player.scheduler().scheduleNextTick(() -> finished.complete(result)));
+        return finished;
+    }
+
+    public boolean isTraded(ItemType itemType) {
+        return BazaarRegistry.getProduct(itemType.name()) != null;
+    }
+
+    /** The most an instant buy costs per unit and how many units other players offer up to that price. */
+    public CompletableFuture<InstantBuyOffer> getInstantBuyOffer(ItemType itemType) {
+        return getItemData(BazaarProduct.of(itemType)).thenApply(data -> {
+            List<MarketOrder> offers = data.sellOrders().stream()
+                    .filter(order -> !order.playerUUID().equals(player.getUuid())).toList();
+            double price = INSTANT_BUY_TOLERANCE * offers.stream().mapToDouble(MarketOrder::price).min().orElse(0);
+            double supply = offers.stream().filter(order -> order.price() <= price).mapToDouble(MarketOrder::amount).sum();
+            return new InstantBuyOffer(price, supply);
+        });
+    }
+
     /**
      * @return the price of the last offer an instant buy of that size would reach, 0 without offers
      */
@@ -353,6 +390,8 @@ public class BazaarConnector {
             double worstAsk,
             double averageAsk
     ) {}
+
+    public record InstantBuyOffer(double pricePerUnit, double supply) {}
 
     public record BazaarResult(
             boolean success,

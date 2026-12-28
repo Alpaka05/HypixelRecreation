@@ -41,7 +41,7 @@ public record PlayerEnchantmentHandler(SkyBlockPlayer player) {
     /** Pays for enchanting an item, which is what the Enchanting skill grows from. */
     public void spendLevels(int levels) {
         if (levels <= 0) return;
-        player.setLevel(player.getLevel() - levels);
+        player.removeLevels(levels);
         player.getSkills().increase(player, SkillCategories.ENCHANTING, 3.5 * Math.pow(levels, 1.5));
     }
 

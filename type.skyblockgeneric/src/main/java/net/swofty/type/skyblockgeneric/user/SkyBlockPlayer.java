@@ -818,7 +818,9 @@ public class SkyBlockPlayer extends HypixelPlayer {
         ItemType type = item.getAttributeHandler().getPotentialType();
         int maxStackSize = item.getMaterial().maxStackSize();
 
-        boolean isStackable = maxStackSize > 1;
+        // The material stash only stores amounts, so an item that was modified has to go to the item stash.
+        boolean isStackable = maxStackSize > 1
+                && (type == null || item.isSimilar(new SkyBlockItem(type, item.getAmount())));
         String stashType;
 
         if (isStackable) {
@@ -1206,26 +1208,32 @@ public class SkyBlockPlayer extends HypixelPlayer {
             level = (int) (18.0555 + Math.sqrt((2.0 / 9.0) * (value - 752.9861)));
         }
 
-        // Calculate total experience required to reach this level
-        long expAtCurrentLevel;
-        int expToNextLevel;
-
-        if (level <= 16) {
-            expAtCurrentLevel = (long) level * level + 6L * level;
-            expToNextLevel = 2 * level + 7;
-        } else if (level <= 31) {
-            expAtCurrentLevel = (long) (2.5 * level * level - 40.5 * level + 360);
-            expToNextLevel = 5 * level - 38;
-        } else {
-            expAtCurrentLevel = (long) (4.5 * level * level - 162.5 * level + 2220);
-            expToNextLevel = 9 * level - 158;
-        }
-
-        long expIntoLevel = value - expAtCurrentLevel;
+        int expToNextLevel = experienceToNextLevel(level);
+        long expIntoLevel = value - experienceAtLevel(level);
         progressToNext = expToNextLevel > 0 ? (float) expIntoLevel / expToNextLevel : 0f;
 
         setLevel(level);
         setExp(progressToNext);
+    }
+
+    private static long experienceAtLevel(int level) {
+        if (level <= 16) return (long) level * level + 6L * level;
+        if (level <= 31) return (long) (2.5 * level * level - 40.5 * level + 360);
+        return (long) (4.5 * level * level - 162.5 * level + 2220);
+    }
+
+    private static int experienceToNextLevel(int level) {
+        if (level <= 16) return 2 * level + 7;
+        if (level <= 31) return 5 * level - 38;
+        return 9 * level - 158;
+    }
+
+    /** Spends whole levels and lowers the stored experience with them, so that they do not come back with the next orb. */
+    public void removeLevels(int levels) {
+        int level = Math.max(0, getLevel() - levels);
+        long experience = experienceAtLevel(level) + (long) (getExp() * experienceToNextLevel(level));
+        getSkyblockDataHandler().get(SkyBlockDataHandler.Data.EXPERIENCE, DatapointLong.class).setValue(experience);
+        setLevel(level);
     }
 
     public void addExperience(long value) {

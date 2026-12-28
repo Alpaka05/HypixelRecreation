@@ -327,23 +327,7 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
                     if (e.getClickedItem().material() == Material.GRAY_DYE)
                         return;
 
-                    String itemName = StringUtility.toNormalCase(type.name());
-
-                    if (player.getLevel() < levelCost) {
-                        player.sendMessage(Text.key("gui_enchantment.insufficient_levels_message"));
-                        return;
-                    }
-
-                    if (finalHasLevel < finalLevel) {
-                        item.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(selected, finalLevel));
-                        player.sendMessage(Text.key("gui_enchantment.enchanted_message", itemName, selected.getName(), StringUtility.getAsRomanNumeral(finalLevel)));
-                    } else {
-                        item.getAttributeHandler().removeEnchantment(selected);
-                        player.sendMessage(Text.key("gui_enchantment.removed_message", selected.getName(), itemName));
-                    }
-                    player.getEnchantmentHandler().spendLevels(levelCost);
-
-                    updateFromItem(item, selected);
+                    if (enchant(player, item, selected, finalLevel, levelCost)) updateFromItem(item, selected);
                 }
             });
         }
@@ -361,6 +345,28 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
         });
 
         updateItemStacks(getInventory(), getPlayer());
+    }
+
+    /** Applies an enchantment, or takes it off if the item already has that level. Both cost the experience levels. */
+    public static boolean enchant(SkyBlockPlayer player, SkyBlockItem item, EnchantmentType selected, int level, int levelCost) {
+        ItemAttributeHandler handler = item.getAttributeHandler();
+        String itemName = StringUtility.toNormalCase(handler.getTypeAsString());
+
+        if (player.getLevel() < levelCost) {
+            player.sendMessage(Text.key("gui_enchantment.insufficient_levels_message"));
+            return false;
+        }
+
+        SkyBlockEnchantment present = handler.getEnchantment(selected);
+        if (present == null || present.level() < level) {
+            handler.applyEnchantment(new SkyBlockEnchantment(selected, level));
+            player.sendMessage(Text.key("gui_enchantment.enchanted_message", itemName, selected.getName(), StringUtility.getAsRomanNumeral(level)));
+        } else {
+            handler.removeEnchantment(selected);
+            player.sendMessage(Text.key("gui_enchantment.removed_message", selected.getName(), itemName));
+        }
+        player.getEnchantmentHandler().spendLevels(levelCost);
+        return true;
     }
 
     @Override
