@@ -3,16 +3,13 @@ package net.swofty.type.skyblockgeneric.enchantment.impl;
 import lombok.NonNull;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
-import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-public class EnchantmentLuck implements Ench, EnchFromTable {
-    public static final int[] MULTIPLIERS = new int[]{5, 10, 15, 20, 25, 30, 35};
+public class EnchantmentLuck implements Ench {
+    public static final int[] MULTIPLIERS = {5, 10, 15, 20, 25, 30, 35};
 
     @Override
     public String getDescription(int level) {
@@ -21,49 +18,17 @@ public class EnchantmentLuck implements Ench, EnchFromTable {
 
     @Override
     public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                4, 36,
-                5, 45,
-                6, 58,
-                7, 179
-        ));
+        return ApplyLevels.of(10, 20, 30, 40, 50, 75, 200)
+                .discounted(player, CustomCollectionAward.LUCK_DISCOUNT);
+    }
 
-        if (player.hasCustomCollectionAward(CustomCollectionAward.LUCK_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new ApplyLevels(levels);
+    @Override
+    public int getRequiredEnchantingLevel() {
+        return 3;
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(
-                EnchantItemGroups.SWORD,
-                EnchantItemGroups.LONG_SWORD,
-                EnchantItemGroups.GAUNTLET,
-                EnchantItemGroups.FISHING_WEAPON
-        );
-    }
-
-    @Override
-    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 10,
-                2, 20,
-                3, 30,
-                4, 40,
-                5, 50
-        ));
-
-        if (player.hasCustomCollectionAward(CustomCollectionAward.LUCK_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new TableLevels(levels);
-    }
-
-    @Override
-    public int getRequiredBookshelfPower() {
-        return 3;
+        return EnchantItemGroups.MELEE_WEAPONS;
     }
 }

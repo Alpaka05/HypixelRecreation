@@ -96,7 +96,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         ArmorSetEffectDispatcher.onMeleeHit(player, mob);
 
         for (SkyBlockEnchantment enchantment : mainHandItem.getAttributeHandler().getEnchantments().toList()) {
-            if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant) {
+            if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant
+                    && enchantment.isUsableBy(player)) {
                 damageEventEnchant.onDamageDealt(player, targetLivingEntity, damageValue, enchantment.level());
             }
         }

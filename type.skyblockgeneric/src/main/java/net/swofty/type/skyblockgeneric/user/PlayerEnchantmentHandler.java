@@ -4,6 +4,7 @@ import net.minestom.server.entity.PlayerHand;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -19,7 +20,7 @@ public record PlayerEnchantmentHandler(SkyBlockPlayer player) {
         for (EnchantedItemSource source : sources) {
             for (SkyBlockItem item : source.items.apply(player)) {
                 SkyBlockEnchantment enchantment = item.getAttributeHandler().getEnchantment(type);
-                if (enchantment == null) continue;
+                if (enchantment == null || !enchantment.isUsableBy(player)) continue;
 
                 int level = enchantment.level();
                 if (level > highestLevel) {
@@ -31,6 +32,13 @@ public record PlayerEnchantmentHandler(SkyBlockPlayer player) {
         }
 
         return highest == null ? null : new EnchantmentHandlerResponse(highest, highestLevel, usedSource);
+    }
+
+    /** Pays for enchanting an item, which is what the Enchanting skill grows from. */
+    public void spendLevels(int levels) {
+        if (levels <= 0) return;
+        player.setLevel(player.getLevel() - levels);
+        player.getSkills().increase(player, SkillCategories.ENCHANTING, 3.5 * Math.pow(levels, 1.5));
     }
 
     public record EnchantmentHandlerResponse(SkyBlockItem item, int level, EnchantedItemSource usedSource) { }

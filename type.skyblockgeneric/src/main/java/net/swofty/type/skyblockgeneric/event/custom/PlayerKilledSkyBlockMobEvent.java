@@ -31,7 +31,8 @@ public class PlayerKilledSkyBlockMobEvent implements PlayerInstanceEvent {
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(player.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
 
         for (SkyBlockEnchantment enchantment : mainHandItem.getAttributeHandler().getEnchantments().toList()) {
-            if (enchantment.type().getEnch() instanceof KillEventEnchant killEventEnchant) {
+            if (enchantment.type().getEnch() instanceof KillEventEnchant killEventEnchant
+                    && enchantment.isUsableBy(player)) {
                 killEventEnchant.onMobKilled(player, killedMob, enchantment.level());
             }
         }

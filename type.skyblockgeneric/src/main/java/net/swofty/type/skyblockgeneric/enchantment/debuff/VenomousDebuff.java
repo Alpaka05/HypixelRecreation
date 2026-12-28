@@ -13,13 +13,14 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class VenomousDebuff {
-    public static final double[] SPEED_REDUCTION_PERCENTAGES = new double[]{0.05, 0.10, 0.15, 0.20, 0.25, 0.30};
+    public static final double[] SPEED_REDUCTIONS = new double[]{2, 4, 6, 8, 12, 15, 20};
+    public static final double[] DAMAGE_PERCENTAGES = new double[]{0.2, 0.4, 0.6, 0.8, 1.2, 1.6, 2};
     private static final int MAX_STACKS = 40;
     private static final int DURATION_SECONDS = 5;
     private static final Map<UUID, VenomousEffect> activeEffects = new ConcurrentHashMap<>();
 
     public static void applyVenomous(SkyBlockPlayer player, SkyBlockMob mob, double damageDealt, int level) {
-        if (level < 1 || level > 6) return;
+        if (level < 1 || level > 7) return;
 
         UUID mobId = mob.getUuid();
 
@@ -36,7 +37,7 @@ public class VenomousDebuff {
     }
 
     private static void applySpeedReduction(SkyBlockMob mob, int level) {
-        double speedReduction = SPEED_REDUCTION_PERCENTAGES[level - 1];
+        double speedReduction = SPEED_REDUCTIONS[level - 1] / 100;
 
         // Apply Catacombs nerf (-80% effect in Catacombs)
         // TODO: Check if in Catacombs and apply speedReduction *= 0.2;
@@ -100,7 +101,7 @@ public class VenomousDebuff {
                     if (age >= DURATION_SECONDS) {
                         iterator.remove();
                     } else {
-                        double damagePercent = stack.damageDealt * 0.003 * stack.level;
+                        double damagePercent = stack.damageDealt * DAMAGE_PERCENTAGES[stack.level - 1] / 100;
                         totalDamage += damagePercent;
                     }
                 }

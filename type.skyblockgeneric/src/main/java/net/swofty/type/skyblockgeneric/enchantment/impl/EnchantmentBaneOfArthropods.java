@@ -1,81 +1,56 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
-import net.minestom.server.entity.LivingEntity;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
-import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import lombok.NonNull;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
-import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.MobTypeDamageEnchantment;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
-public class EnchantmentBaneOfArthropods implements Ench, EnchFromTable, EventBasedEnchant {
-
-    public static final double[] DAMAGE_MULTIPLIERS = new double[]{5.0, 10.0, 15.0, 20.0, 30.0, 40.0, 50.0};
+public class EnchantmentBaneOfArthropods implements Ench, EnchFromTable, MobTypeDamageEnchantment {
+    private static final double[] BONUSES = {5, 10, 15, 20, 30, 40, 50};
 
     @Override
     public String getDescription(int level) {
-        return "Increases damage dealt to " + MobType.ARTHROPOD.getFullDisplayName().serialize() + "<7> mobs by <a>" + DAMAGE_MULTIPLIERS[level - 1] + "%<7>.";
+        return "Increases damage dealt to " + MobType.ARTHROPOD.getFullDisplayName().serialize() + " <7>mobs by <a>" + Ench.format(BONUSES[level - 1]) + "%<7>.";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                4, 25,
-                5, 30,
-                6, 100,
-                7, 200
-        ));
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.of(10, 15, 20, 25, 30, 100, 200)
+                .discounted(player, CustomCollectionAward.BANE_OF_ARTHROPODS_DISCOUNT);
+    }
 
-        if (player.hasCustomCollectionAward(CustomCollectionAward.BANE_OF_ARTHROPODS_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new ApplyLevels(levels);
+    @Override
+    public TableLevels getLevelsFromTableToApply(@NonNull SkyBlockPlayer player) {
+        return getLevelsToApply(player).upTo(5);
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON,
-                EnchantItemGroups.GAUNTLET, EnchantItemGroups.LONG_SWORD);
+        return EnchantItemGroups.MELEE_WEAPONS;
     }
 
     @Override
-    public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
-        if (receiver instanceof SkyBlockMob skyBlockMob && skyBlockMob.getMobTypes().contains(MobType.ARTHROPOD)) {
-            return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, DAMAGE_MULTIPLIERS[level - 1]).build();
-        }
-
-        return ItemStatistics.empty();
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Tarantula Broodfather", 6, 6),
+                new EnchantmentSource("Bazaar", 6, 6),
+                new EnchantmentSource("Ensnared Snail", 7, 7));
     }
 
     @Override
-    public TableLevels getLevelsFromTableToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                1, 10,
-                2, 15,
-                3, 20,
-                4, 25,
-                5, 30
-        ));
-
-        if (player.hasCustomCollectionAward(CustomCollectionAward.BANE_OF_ARTHROPODS_DISCOUNT)) {
-            levels.replaceAll((k, v) -> (int) (v * 0.75));
-        }
-
-        return new TableLevels(levels);
+    public Set<MobType> affectedMobTypes() {
+        return Set.of(MobType.ARTHROPOD);
     }
 
     @Override
-    public int getRequiredBookshelfPower() {
-        return 0;
+    public double[] damageBonuses() {
+        return BONUSES;
     }
 }

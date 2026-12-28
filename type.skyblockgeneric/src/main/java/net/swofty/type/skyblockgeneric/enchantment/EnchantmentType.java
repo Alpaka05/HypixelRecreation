@@ -73,6 +73,9 @@ public enum EnchantmentType {
     RESPITE(EnchantmentRespite.class),
     SNIPE(EnchantmentSnipe.class),
     TRIPLE_STRIKE(EnchantmentTripleStrike.class),
+    CHAMPION(EnchantmentChampion.class),
+    DIVINE_GIFT(EnchantmentDivineGift.class),
+    PYROCLASM(EnchantmentPyroclasm.class),
     ;
 
     private final Class<? extends Ench> clazz;
@@ -106,6 +109,11 @@ public enum EnchantmentType {
     }
 
     public String getName() {
-        return StringUtility.toNormalCase(this.name());
+        return switch (this) {
+            case BANE_OF_ARTHROPODS -> "Bane of Arthropods";
+            case LUCK_OF_THE_SEA -> "Luck of the Sea";
+            case TRIPLE_STRIKE -> "Triple-Strike";
+            default -> StringUtility.toNormalCase(this.name());
+        };
     }
 }

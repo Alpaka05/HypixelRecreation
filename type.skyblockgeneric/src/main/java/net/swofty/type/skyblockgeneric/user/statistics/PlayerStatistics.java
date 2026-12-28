@@ -203,7 +203,7 @@ public class PlayerStatistics {
             if (item == null) continue;
 
             for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
-                if (enchantment.type() != enchantmentType) continue;
+                if (enchantment.type() != enchantmentType || !enchantment.isUsableBy(player)) continue;
 
                 int level = enchantment.level();
                 enchantLevels.merge(level, 1, Integer::sum);
@@ -443,6 +443,7 @@ public class PlayerStatistics {
         addModifier(modifiers, "Gemstones", getGemstoneStatistics(item, ItemStatistics.empty()),
             sourceType, StatisticModifierType.GEMSTONE, parent, material, texture);
         for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
+            if (!enchantment.isUsableBy(player)) continue;
             String name = enchantment.type().getName() + " " + StringUtility.getAsRomanNumeral(enchantment.level());
             addModifier(modifiers, name, enchantment.type().getEnch().getStatistics(enchantment.level()),
                 sourceType, StatisticModifierType.ENCHANTMENT, parent, material, texture);
@@ -633,6 +634,7 @@ public class PlayerStatistics {
     private ItemStatistics getEnchantStatistics(SkyBlockItem item, ItemStatistics statistics,
                                                 SkyBlockPlayer causer, LivingEntity enemy) {
         for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
+            if (!enchantment.isUsableBy(player)) continue;
             ItemStatistics enchantmentStatistics = enchantment.type().getEnch().getStatistics(enchantment.level()).clone();
             statistics = ItemStatistics.add(statistics, enchantmentStatistics);
 

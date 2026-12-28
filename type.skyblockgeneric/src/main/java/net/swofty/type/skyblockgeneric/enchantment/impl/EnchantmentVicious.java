@@ -1,46 +1,51 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import lombok.NonNull;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentSource;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class EnchantmentVicious implements Ench {
-
-    public static final int[] FEROCITY_BONUSES = new int[]{3, 4, 5};
-
     @Override
     public String getDescription(int level) {
-        int ferocityBonus = FEROCITY_BONUSES[level - 3];
-        return "Grants <a>+" + ferocityBonus + " ⫽Ferocity<7>.";
+        return "Grants <a>+" + level + " <stat:ferocity><7>.";
     }
 
     @Override
-    public ApplyLevels getLevelsToApply(@NotNull SkyBlockPlayer player) {
-        HashMap<Integer, Integer> levels = new HashMap<>(Map.of(
-                3, 60,
-                4, 80,
-                5, 100
-        ));
+    public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
+        return ApplyLevels.startingAt(3, 60, 80, 100);
+    }
 
-        return new ApplyLevels(levels);
+    @Override
+    public int getMaximumCombinedLevel() {
+        return 5;
+    }
+
+    @Override
+    public int getRequiredEnchantingLevel() {
+        return 26;
     }
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON,
-                EnchantItemGroups.LONG_SWORD, EnchantItemGroups.GAUNTLET, EnchantItemGroups.BOW);
+        return List.of(EnchantItemGroups.SWORD, EnchantItemGroups.FISHING_WEAPON, EnchantItemGroups.LONG_SWORD,
+                EnchantItemGroups.GAUNTLET, EnchantItemGroups.BOW);
+    }
+
+    @Override
+    public List<EnchantmentSource> getSourcesBesidesTable() {
+        return List.of(new EnchantmentSource("Barbarian Duke X", 3, 3),
+                new EnchantmentSource("Dark Auction", 5, 5),
+                new EnchantmentSource("Bazaar", 3, 5));
     }
 
     @Override
     public ItemStatistics getStatistics(int level) {
-        int ferocityBonus = FEROCITY_BONUSES[level - 3];
-        return ItemStatistics.builder().withBase(ItemStatistic.FEROCITY, (double) ferocityBonus).build();
+        return ItemStatistics.builder().withBase(ItemStatistic.FEROCITY, (double) level).build();
     }
 }
