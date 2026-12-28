@@ -5,7 +5,6 @@ import net.swofty.type.skyblockgeneric.minion.MinionOfflineProduction;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecycleContext;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecyclePhase;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecycleStep;
-import org.bson.Document;
 import org.tinylog.Logger;
 
 import java.util.Map;
@@ -23,12 +22,9 @@ public class MinionLoadStep implements IslandLifecycleStep {
 
     @Override
     public void run(IslandLifecycleContext context) {
-        Document document = context.island().getDatabase().getDocument();
-        Map<String, Object> rawData = document == null ? null : (Map<String, Object>) document.get("minions");
-
-        IslandMinionData minionData = rawData == null
-                ? new IslandMinionData(context.island())
-                : IslandMinionData.deserialize(rawData, context.island());
+        // Islands saved before the minions were structured hold them as plain text, which counts as no minions.
+        Map<String, Object> rawData = (Map<String, Object>) context.island().getDatabase().get("minions", Map.of());
+        IslandMinionData minionData = IslandMinionData.deserialize(rawData, context.island());
 
         context.island().setMinionData(minionData);
 

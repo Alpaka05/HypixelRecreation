@@ -68,7 +68,7 @@ public class ItemLore {
 		if (item.hasComponent(FishingRodMetadataComponent.class)) {
 			FishingRodLoreBuilder.FishingRodLore rodLore = FishingRodLoreBuilder.build(item, player);
 			if (rodLore != null) {
-				applyFishingRodLore(item, player, rodLore);
+				applyFishingRodLore(item, player, displayName, rarity, rodLore);
 				return;
 			}
 		}
@@ -105,19 +105,19 @@ public class ItemLore {
 
 		this.stack = ItemStacks.lines(stack.builder(), lore.render())
 				.amount(item.getAmount())
-				.set(DataComponents.CUSTOM_NAME, starredName(item, reforgedName(item, displayName)).asComponent()
-						.color(rarity.getColor()).decoration(TextDecoration.ITALIC, false))
+				.set(DataComponents.CUSTOM_NAME, name(item, displayName, rarity))
 				.build();
 	}
 
-	private void applyFishingRodLore(SkyBlockItem item, @Nullable SkyBlockPlayer player,
-									 FishingRodLoreBuilder.FishingRodLore rodLore) {
+	private void applyFishingRodLore(SkyBlockItem item, @Nullable SkyBlockPlayer player, Text displayName,
+									 Rarity rarity, FishingRodLoreBuilder.FishingRodLore rodLore) {
 		LoreText lore = new LoreText(item, player);
 		TextBody.Section section = lore.section(LoreText.Sections.ABSOLUTE);
 		rodLore.lore().forEach(line -> section.line(Text.parseLenient(line)));
 
-		this.stack = ItemStacks.name(ItemStacks.lines(stack.builder(), lore.render()),
-				Text.parseLenient(rodLore.displayName())).build();
+		this.stack = ItemStacks.lines(stack.builder(), lore.render())
+				.set(DataComponents.CUSTOM_NAME, name(item, displayName, rarity))
+				.build();
 	}
 
 	private void applyAbsoluteLore(SkyBlockItem item, @Nullable SkyBlockPlayer player, LoreConfig loreConfig) {
@@ -519,6 +519,11 @@ public class ItemLore {
 	private static Text getConfiguredOrMaterialName(SkyBlockItem item, Material material) {
 		String name = item.getConfig() == null ? null : item.getConfig().getName();
 		return name == null ? Text.of("{}", Component.translatable(material)) : Text.parseLenient(name);
+	}
+
+	private static Component name(SkyBlockItem item, Text displayName, Rarity rarity) {
+		return starredName(item, reforgedName(item, displayName)).asComponent()
+				.color(rarity.getColor()).decoration(TextDecoration.ITALIC, false);
 	}
 
 	private static Text reforgedName(SkyBlockItem item, Text displayName) {

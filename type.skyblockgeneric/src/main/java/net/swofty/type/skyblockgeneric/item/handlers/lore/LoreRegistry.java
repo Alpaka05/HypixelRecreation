@@ -63,10 +63,7 @@ public class LoreRegistry {
                 var lore = FishingRodLoreBuilder.build(item, player);
                 return lore == null ? List.of() : lore.lore();
             },
-            (item, player) -> {
-                var lore = FishingRodLoreBuilder.build(item, player);
-                return lore == null ? item.getDisplayName() : lore.displayName();
-            }
+            null
         ));
         register("MIDAS_SWORD", new LoreConfig((item, player) -> {
             List<String> lore = new ArrayList<>();

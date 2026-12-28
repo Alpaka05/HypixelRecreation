@@ -80,7 +80,7 @@ public final class FishingRodLoreBuilder {
         }
 
         lore.add(rarityLine(item.getAttributeHandler().getRarity()));
-        return new FishingRodLore(item.getDisplayName(), lore);
+        return new FishingRodLore(lore);
     }
 
     private static String rarityLine(Rarity rarity) {
@@ -111,6 +111,6 @@ public final class FishingRodLoreBuilder {
         return StringUtility.decimalify(value, 1);
     }
 
-    public record FishingRodLore(String displayName, List<String> lore) {
+    public record FishingRodLore(List<String> lore) {
     }
 }
