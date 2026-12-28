@@ -1,0 +1,25 @@
+name: "Greater Spook"
+prefix: "Greater Spook"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+  - "EQUIPMENT"
+applicableItems:
+  - "GREAT_SPOOK_HELMET"
+  - "GREAT_SPOOK_CHESTPLATE"
+  - "GREAT_SPOOK_LEGGINGS"
+  - "GREAT_SPOOK_BOOTS"
+  - "GREAT_SPOOK_BELT"
+  - "GREAT_SPOOK_CLOAK"
+  - "GREAT_SPOOK_NECKLACE"
+  - "GREAT_SPOOK_GLOVES"
+
+statistics:
+  FEAR:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

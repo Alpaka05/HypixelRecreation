@@ -1,0 +1,26 @@
+name: "Royal"
+prefix: "Royal"
+blacksmith: false
+applicableTypes:
+  - "EQUIPMENT"
+bonus:
+  - "<7>Earn <2>+15% ᠅ Mithril Powder <7>from"
+  - "<b>Mining Events <7>in the <2>Dwarven Mines<7>."
+
+statistics:
+  MINING_SPEED:
+    common: 4
+    uncommon: 6
+    rare: 8
+    epic: 10
+    legendary: 14
+    mythic: 18
+    divine: 25
+  MINING_FORTUNE:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 2
+    legendary: 3
+    mythic: 3
+    divine: 4

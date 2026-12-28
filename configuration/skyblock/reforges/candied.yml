@@ -1,0 +1,26 @@
+name: "Candied"
+prefix: "Candied"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+bonus:
+  - "<7>Mobs are <a>1%<7> more likely to drop"
+  - "<7>candy during the <6>Spooky Festival<7>."
+
+statistics:
+  HEALTH:
+    common: 1
+    uncommon: 2
+    rare: 4
+    epic: 6
+    legendary: 8
+    mythic: 10
+    divine: 12
+  DEFENSE:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 3
+    legendary: 4
+    mythic: 5
+    divine: 6

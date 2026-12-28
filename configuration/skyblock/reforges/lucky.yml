@@ -1,0 +1,26 @@
+name: "Lucky"
+prefix: "Lucky"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+bonus:
+  - "<6>Treasure <7>catches are <a>7% <7>more likely"
+  - "<7>to be <d><l>OUTSTANDING."
+
+statistics:
+  FISHING_SPEED:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7
+  TREASURE_CHANCE:
+    common: 0.1
+    uncommon: 0.2
+    rare: 0.3
+    epic: 0.4
+    legendary: 0.5
+    mythic: 0.6
+    divine: 0.7

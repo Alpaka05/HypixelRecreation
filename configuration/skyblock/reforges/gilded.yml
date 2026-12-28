@@ -1,0 +1,24 @@
+name: "Gilded"
+prefix: "Gilded"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+applicableItems:
+  - "MIDAS_SWORD"
+  - "MIDAS_STAFF"
+  - "STARRED_MIDAS_STAFF"
+  - "STARRED_MIDAS_SWORD"
+bonus:
+  - "<7>Killing a mob has a rare chance to"
+  - "<7>grant <6>Coins <7>to a nearby player."
+
+statistics:
+  DAMAGE:
+    legendary: 75
+    mythic: 90
+  STRENGTH:
+    legendary: 75
+    mythic: 90
+  ABILITY_DAMAGE:
+    legendary: 8
+    mythic: 10

@@ -5,11 +5,21 @@ applicableTypes:
 
 statistics:
   HEALTH:
-    expression: "{level} + 2"
-
+    common: 2
+    uncommon: 3
+    rare: 4
+    epic: 5
+    legendary: 5
+    mythic: 7
+    divine: 9
   DEFENSE:
-    expression: "{level} + 2"
-
+    common: 2
+    uncommon: 3
+    rare: 4
+    epic: 5
+    legendary: 6
+    mythic: 7
+    divine: 9
   CRITICAL_CHANCE:
     common: 1
     uncommon: 1
@@ -17,3 +27,4 @@ statistics:
     epic: 2
     legendary: 3
     mythic: 4
+    divine: 5

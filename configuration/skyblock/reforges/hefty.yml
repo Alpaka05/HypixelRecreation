@@ -11,10 +11,7 @@ statistics:
     epic: 15
     legendary: 20
     mythic: 25
-
-  SPEED:
-    expression: "-1"
-
+    divine: 30
   CRITICAL_DAMAGE:
     common: -2
     uncommon: -2
@@ -22,3 +19,12 @@ statistics:
     epic: -3
     legendary: -4
     mythic: -5
+    divine: -6
+  SPEED:
+    common: -1
+    uncommon: -1
+    rare: -1
+    epic: -1
+    legendary: -1
+    mythic: -1
+    divine: -1

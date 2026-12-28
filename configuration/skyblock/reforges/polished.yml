@@ -1,0 +1,23 @@
+name: "Polished"
+prefix: "Polished"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+
+statistics:
+  DEFENSE:
+    common: 3
+    uncommon: 6
+    rare: 9
+    epic: 12
+    legendary: 15
+    mythic: 18
+    divine: 21
+  TRUE_DEFENSE:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+    mythic: 6
+    divine: 7

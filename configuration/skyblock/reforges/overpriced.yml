@@ -1,0 +1,23 @@
+name: "Overpriced"
+prefix: "Overpriced"
+blacksmith: false
+applicableTypes:
+  - "HOES"
+
+statistics:
+  OVERBLOOM:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 5
+    legendary: 7
+    mythic: 9
+    divine: 12
+  FARMING_FORTUNE:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 20
+    legendary: 25
+    mythic: 30
+    divine: 35

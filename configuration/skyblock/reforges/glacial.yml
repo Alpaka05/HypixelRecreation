@@ -1,0 +1,18 @@
+name: "Glacial"
+prefix: "Glacial"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Grants <6>+2 Mining Fortune <7>for"
+  - "<7>every <b>1❄ Cold <7>you have."
+
+statistics:
+  MINING_FORTUNE:
+    common: 3
+    uncommon: 6
+    rare: 9
+    epic: 13
+    legendary: 16
+    mythic: 20
+    divine: 25

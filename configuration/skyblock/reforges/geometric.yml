@@ -1,0 +1,31 @@
+name: "Geometric"
+prefix: "Geometric"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+applicableItems:
+  - "FROGGLES"
+  - "SILVER_FROGGLES"
+  - "GOLDEN_FROGGLES"
+  - "DIAMOND_FROGGLES"
+bonus:
+  - "<7>Gain a <a>+5%<7> chance to catch a bonus"
+  - "<6>Trophy <7>while fishing in a <d>Wormhole<f>."
+
+statistics:
+  FISHING_SPEED:
+    common: 0.5
+    uncommon: 1
+    rare: 1.5
+    epic: 2
+    legendary: 3
+    mythic: 4
+    divine: 5
+  TROPHY_FISH_CHANCE:
+    common: 0.5
+    uncommon: 1
+    rare: 1.5
+    epic: 2
+    legendary: 3
+    mythic: 4
+    divine: 5

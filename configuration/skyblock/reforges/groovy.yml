@@ -1,0 +1,15 @@
+name: "Groovy"
+prefix: "Groovy"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+
+statistics:
+  FORAGING_FORTUNE:
+    common: 2
+    uncommon: 3
+    rare: 4
+    epic: 5
+    legendary: 6
+    mythic: 7
+    divine: 8

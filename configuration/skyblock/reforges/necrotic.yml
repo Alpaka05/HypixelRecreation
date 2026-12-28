@@ -1,0 +1,15 @@
+name: "Necrotic"
+prefix: "Necrotic"
+blacksmith: false
+applicableTypes:
+  - "ARMOR"
+
+statistics:
+  INTELLIGENCE:
+    common: 30
+    uncommon: 60
+    rare: 90
+    epic: 120
+    legendary: 150
+    mythic: 200
+    divine: 250

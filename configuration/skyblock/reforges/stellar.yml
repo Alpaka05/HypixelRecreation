@@ -1,0 +1,27 @@
+name: "Stellar"
+prefix: "Stellar"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Earn <2>+20% ᠅ Mithril Powder <7>and"
+  - "<6>+75 Mining Fortune <7>when mining"
+  - "<7>near <5>Fallen Stars<7>."
+
+statistics:
+  MINING_SPEED:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 25
+    legendary: 40
+    mythic: 55
+    divine: 70
+  MINING_FORTUNE:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 20
+    legendary: 25
+    mythic: 35
+    divine: 50

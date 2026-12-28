@@ -1,0 +1,19 @@
+name: "Refined"
+prefix: "Refined"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>You have a <a>0.25% <7>chance to find"
+  - "<7>enchanted forms of items when mining"
+  - "<6>Ores<7>."
+
+statistics:
+  MINING_WISDOM:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 6
+    mythic: 8
+    divine: 10

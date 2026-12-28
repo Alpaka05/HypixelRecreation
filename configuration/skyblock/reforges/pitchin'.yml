@@ -1,0 +1,23 @@
+name: "Pitchin'"
+prefix: "Pitchin'"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+
+statistics:
+  FISHING_SPEED:
+    common: 1
+    uncommon: 2
+    rare: 4
+    epic: 6
+    legendary: 8
+    mythic: 10
+    divine: 12
+  SEA_CREATURE_CHANCE:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 3
+    legendary: 4
+    mythic: 5
+    divine: 6

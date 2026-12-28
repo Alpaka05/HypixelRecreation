@@ -1,0 +1,18 @@
+name: "Salty"
+prefix: "Salty"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+bonus:
+  - "<7>This gives <a>x2 stats <7>while on"
+  - "<c>Jerry's Workshop<7>."
+
+statistics:
+  SEA_CREATURE_CHANCE:
+    common: 0.5
+    uncommon: 1
+    rare: 1.5
+    epic: 2
+    legendary: 3
+    mythic: 4
+    divine: 5

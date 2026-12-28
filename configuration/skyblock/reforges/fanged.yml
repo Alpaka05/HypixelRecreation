@@ -1,0 +1,42 @@
+name: "Fanged"
+prefix: "Fanged"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+bonus:
+  - "<7>Every <c>7th <7>melee hit on a mob deals"
+  - "<c>+100% Damage<7>."
+
+statistics:
+  STRENGTH:
+    common: 30
+    uncommon: 35
+    rare: 40
+    epic: 50
+    legendary: 60
+    mythic: 65
+    divine: 75
+  CRITICAL_CHANCE:
+    common: 3
+    uncommon: 4
+    rare: 5
+    epic: 7
+    legendary: 8
+    mythic: 10
+    divine: 12
+  BONUS_ATTACK_SPEED:
+    common: 2
+    uncommon: 3
+    rare: 4
+    epic: 6
+    legendary: 9
+    mythic: 10
+    divine: 12
+  VITALITY:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 3
+    legendary: 4
+    mythic: 5
+    divine: 12

@@ -11,15 +11,7 @@ statistics:
     epic: 3
     legendary: 4
     mythic: 5
-
-  SPEED:
-    common: 1
-    uncommon: 1
-    rare: 2
-    epic: 2
-    legendary: 2
-    mythic: 2
-
+    divine: 6
   INTELLIGENCE:
     common: 5
     uncommon: 6
@@ -27,3 +19,12 @@ statistics:
     epic: 9
     legendary: 12
     mythic: 15
+    divine: 18
+  SPEED:
+    common: 1
+    uncommon: 1
+    rare: 2
+    epic: 2
+    legendary: 2
+    mythic: 2
+    divine: 2

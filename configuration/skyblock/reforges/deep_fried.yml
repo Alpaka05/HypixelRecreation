@@ -1,0 +1,18 @@
+name: "Deep Fried"
+prefix: "Deep Fried"
+blacksmith: false
+applicableTypes:
+  - "HOES"
+bonus:
+  - "<7>Find Seasonings <a>25% <7>more often"
+  - "<7>during the <e>Feast<7>."
+
+statistics:
+  FARMING_FORTUNE:
+    common: 3
+    uncommon: 6
+    rare: 10
+    epic: 15
+    legendary: 20
+    mythic: 25
+    divine: 30

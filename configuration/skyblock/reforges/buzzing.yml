@@ -1,0 +1,18 @@
+name: "Buzzing"
+prefix: "Buzzing"
+blacksmith: false
+applicableTypes:
+  - "VACUUMS"
+bonus:
+  - "<7>This item deals <c>x2 Damage <7>towards"
+  - "<2>Pests<7>."
+
+statistics:
+  FARMING_FORTUNE:
+    common: 2
+    uncommon: 3
+    rare: 5
+    epic: 7
+    legendary: 9
+    mythic: 11
+    divine: 13

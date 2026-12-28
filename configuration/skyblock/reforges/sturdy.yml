@@ -4,14 +4,6 @@ applicableTypes:
   - "PICKAXES"
 
 statistics:
-  MINING_SPEED:
-    common: 3
-    uncommon: 6
-    rare: 9
-    epic: 12
-    legendary: 15
-    mythic: 20
-
   DEFENSE:
     common: 3
     uncommon: 6
@@ -19,3 +11,12 @@ statistics:
     epic: 12
     legendary: 15
     mythic: 20
+    divine: 25
+  MINING_SPEED:
+    common: 3
+    uncommon: 6
+    rare: 9
+    epic: 12
+    legendary: 15
+    mythic: 20
+    divine: 25

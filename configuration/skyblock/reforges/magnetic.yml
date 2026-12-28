@@ -1,0 +1,17 @@
+name: "Magnetic"
+prefix: "Magnetic"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Earn <a>+100% XP Orbs <7>from mining."
+
+statistics:
+  MINING_SPEED:
+    common: 10
+    uncommon: 20
+    rare: 30
+    epic: 40
+    legendary: 50
+    mythic: 75
+    divine: 100

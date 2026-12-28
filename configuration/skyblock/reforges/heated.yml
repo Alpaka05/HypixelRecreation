@@ -1,0 +1,26 @@
+name: "Heated"
+prefix: "Heated"
+blacksmith: false
+applicableTypes:
+  - "PICKAXES"
+bonus:
+  - "<7>Grants <6>+1 Mining Fortune <7>and <6>+4"
+  - "<6>Mining Speed <7>per <c>1♨ Heat <7>you have."
+
+statistics:
+  MINING_SPEED:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 25
+    legendary: 40
+    mythic: 55
+    divine: 70
+  MINING_FORTUNE:
+    common: 3
+    uncommon: 6
+    rare: 9
+    epic: 13
+    legendary: 16
+    mythic: 20
+    divine: 25

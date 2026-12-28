@@ -1,0 +1,37 @@
+name: "Chomp"
+prefix: "Chomp"
+blacksmith: false
+applicableTypes:
+  - "FISHING_RODS"
+bonus:
+  - "<7>Each unique <c>Lava Sea Creature"
+  - "<7>killed with this rod in your inventory"
+  - "<7>reduces their <c>Health <7>when fished"
+  - "<7>by <a>1%<7>."
+  - "<8>Capped at -20% health."
+
+statistics:
+  STRENGTH:
+    common: 5
+    uncommon: 10
+    rare: 17
+    epic: 25
+    legendary: 35
+    mythic: 50
+    divine: 70
+  CRITICAL_CHANCE:
+    common: 5
+    uncommon: 10
+    rare: 17
+    epic: 25
+    legendary: 35
+    mythic: 50
+    divine: 70
+  FISHING_SPEED:
+    common: 2
+    uncommon: 3
+    rare: 5
+    epic: 7
+    legendary: 9
+    mythic: 11
+    divine: 13

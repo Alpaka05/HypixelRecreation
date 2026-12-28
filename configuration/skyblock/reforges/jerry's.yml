@@ -1,0 +1,34 @@
+name: "Jerry's"
+prefix: "Jerry's"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+applicableItems:
+  - "ASPECT_OF_THE_JERRY"
+  - "ASPECT_OF_THE_JERRY_SIGNATURE"
+
+statistics:
+  STRENGTH:
+    common: 25
+    uncommon: 25
+    rare: 25
+    epic: 25
+    legendary: 25
+    mythic: 25
+    divine: 25
+  CRITICAL_CHANCE:
+    common: 10
+    uncommon: 10
+    rare: 10
+    epic: 10
+    legendary: 10
+    mythic: 10
+    divine: 10
+  CRITICAL_DAMAGE:
+    common: 50
+    uncommon: 50
+    rare: 50
+    epic: 50
+    legendary: 50
+    mythic: 50
+    divine: 50

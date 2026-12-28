@@ -1,0 +1,26 @@
+name: "Fabled"
+prefix: "Fabled"
+blacksmith: false
+applicableTypes:
+  - "SWORDS"
+bonus:
+  - "<9>Crits <7>have a chance to deal up to"
+  - "<c>+15% <7>more <c>Damage<7>."
+
+statistics:
+  STRENGTH:
+    common: 30
+    uncommon: 35
+    rare: 40
+    epic: 50
+    legendary: 60
+    mythic: 75
+    divine: 90
+  CRITICAL_DAMAGE:
+    common: 15
+    uncommon: 20
+    rare: 25
+    epic: 32
+    legendary: 40
+    mythic: 50
+    divine: 65

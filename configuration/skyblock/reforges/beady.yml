@@ -1,0 +1,26 @@
+name: "Beady"
+prefix: "Beady"
+blacksmith: false
+applicableTypes:
+  - "VACUUMS"
+bonus:
+  - "<7>Grants <6>+100 Farming Fortune"
+  - "<7>towards <2>Pests<7>."
+
+statistics:
+  DAMAGE:
+    common: 5
+    uncommon: 10
+    rare: 15
+    epic: 20
+    legendary: 25
+    mythic: 30
+    divine: 35
+  INTELLIGENCE:
+    common: 10
+    uncommon: 20
+    rare: 30
+    epic: 40
+    legendary: 50
+    mythic: 60
+    divine: 70
