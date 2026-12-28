@@ -38,20 +38,6 @@ items:
           - type: SKILL
             skill: FISHING
             level: 36
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 50000
-            items:
-              - FINE_JASPER_GEM:1
-          - gemstone: COMBAT
-            coins: 100000
-            items:
-              - FINE_JASPER_GEM:4
-          - gemstone: AQUAMARINE
-            coins: 50000
-            items:
-              - FINE_AQUAMARINE_GEM:1
       - id: UPGRADES
         levels:
           - level: 1
@@ -133,20 +119,6 @@ items:
           - type: SKILL
             skill: FISHING
             level: 36
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 50000
-            items:
-              - FINE_JASPER_GEM:1
-          - gemstone: COMBAT
-            coins: 100000
-            items:
-              - FINE_JASPER_GEM:4
-          - gemstone: AQUAMARINE
-            coins: 50000
-            items:
-              - FINE_AQUAMARINE_GEM:1
       - id: UPGRADES
         levels:
           - level: 1
@@ -229,20 +201,6 @@ items:
           - type: SKILL
             skill: FISHING
             level: 36
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 50000
-            items:
-              - FINE_JASPER_GEM:1
-          - gemstone: COMBAT
-            coins: 100000
-            items:
-              - FINE_JASPER_GEM:4
-          - gemstone: AQUAMARINE
-            coins: 50000
-            items:
-              - FINE_AQUAMARINE_GEM:1
       - id: UPGRADES
         levels:
           - level: 1
@@ -325,20 +283,6 @@ items:
           - type: SKILL
             skill: FISHING
             level: 36
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 50000
-            items:
-              - FINE_JASPER_GEM:1
-          - gemstone: COMBAT
-            coins: 100000
-            items:
-              - FINE_JASPER_GEM:4
-          - gemstone: AQUAMARINE
-            coins: 50000
-            items:
-              - FINE_AQUAMARINE_GEM:1
       - id: UPGRADES
         levels:
           - level: 1

@@ -24,10 +24,6 @@ items:
           - type: SKILL
             skill: COMBAT
             level: 22
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 0
       - id: UPGRADES
         levels:
           - level: 1
@@ -91,10 +87,6 @@ items:
           - type: SKILL
             skill: COMBAT
             level: 22
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 0
       - id: UPGRADES
         levels:
           - level: 1
@@ -159,10 +151,6 @@ items:
           - type: SKILL
             skill: COMBAT
             level: 22
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 0
       - id: UPGRADES
         levels:
           - level: 1
@@ -227,10 +215,6 @@ items:
           - type: SKILL
             skill: COMBAT
             level: 22
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: COMBAT
-            coins: 0
       - id: UPGRADES
         levels:
           - level: 1
