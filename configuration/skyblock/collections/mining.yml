@@ -396,6 +396,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: DIAMOND_SPREADING
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CROSSGUARD_POLISH
   - amount: 10000
     rewards:
     - type: XP
@@ -442,6 +445,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_EMERALD
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SLIMERALD
   - amount: 5000
     rewards:
     - type: XP
@@ -746,6 +752,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_REDSTONE_LAMP
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SHINY_PRISM
   - amount: 25000
     rewards:
     - type: XP

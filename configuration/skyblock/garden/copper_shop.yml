@@ -9,6 +9,8 @@ categories:
     - LOTUS_BELT
     - LOTUS_NECKLACE
     - LOTUS_CLOAK
+    - SKYMART_BROCHURE
+    - LARGE_WALNUT
   farming_tools:
     - BASIC_GARDENING_HOE
     - ADVANCED_GARDENING_HOE
@@ -105,3 +107,11 @@ skymart:
     display_name: Bamboo Barn Skin
     category: barn_skins
     copper: 7500
+  - id: SKYMART_BROCHURE
+    display_name: SkyMart Brochure
+    category: farming_essentials
+    copper: 100
+  - id: LARGE_WALNUT
+    display_name: Large Walnut
+    category: farming_essentials
+    copper: 150

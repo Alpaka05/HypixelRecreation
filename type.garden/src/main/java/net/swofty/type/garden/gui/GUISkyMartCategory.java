@@ -10,6 +10,8 @@ import net.swofty.type.generic.gui.v2.StatelessView;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -112,6 +114,8 @@ public class GUISkyMartCategory extends StatelessView {
     }
 
     private boolean isRepeatable(String id) {
-        return id.endsWith("_GARDEN_CHIP");
+        ItemType type = ItemType.get(id);
+        return id.endsWith("_GARDEN_CHIP")
+            || type != null && new SkyBlockItem(type).hasComponent(ReforgeStoneComponent.class);
     }
 }

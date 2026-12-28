@@ -48,6 +48,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_BLAZE_ROD
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_WAX
   - amount: 25000
     rewards:
     - type: XP
@@ -361,6 +364,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: METEOR_SHARD
   - amount: 25000
     rewards:
     - type: XP
@@ -472,6 +478,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SEARING_STONE
   - amount: 25000
     rewards:
     - type: XP
