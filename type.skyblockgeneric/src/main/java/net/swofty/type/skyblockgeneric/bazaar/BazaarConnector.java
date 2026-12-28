@@ -250,6 +250,7 @@ public class BazaarConnector {
                 BazaarAwarder.announce(player, transaction);
             }
         }
+        if (!received.isEmpty()) BazaarAwarder.save(player);
         settled.values().forEach(this::settle);
         return received;
     }

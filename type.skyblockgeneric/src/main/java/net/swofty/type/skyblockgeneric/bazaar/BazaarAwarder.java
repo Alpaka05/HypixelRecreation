@@ -28,10 +28,18 @@ public class BazaarAwarder {
     }
 
     public static PlayerCompletedBazaarTransactions getTransactions(SkyBlockPlayer player) {
+        return datapoint(player).getValue();
+    }
+
+    static void save(SkyBlockPlayer player) {
+        datapoint(player).setValue(getTransactions(player));
+    }
+
+    private static DatapointCompletedBazaarTransactions datapoint(SkyBlockPlayer player) {
         return player.getSkyblockDataHandler().get(
                 SkyBlockDataHandler.Data.COMPLETED_BAZAAR_TRANSACTIONS,
                 DatapointCompletedBazaarTransactions.class
-        ).getValue();
+        );
     }
 
     /**
@@ -87,6 +95,7 @@ public class BazaarAwarder {
                 items += given;
                 itemsLeft += owed - given;
             }
+            save(player);
         }
         return new Claim(coins, items, itemsLeft);
     }
