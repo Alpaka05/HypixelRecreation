@@ -90,9 +90,10 @@ public final class HexOffers {
             if (sacrifice.hasComponent(ReforgeStoneComponent.class) && !canReforge(item)) continue;
             AnvilCombinableComponent component = sacrifice.getComponent(AnvilCombinableComponent.class);
             boolean applicable = component.canApply(player, item, sacrifice);
-            if (!applicable && !component.canApply(player, pristine, sacrifice)) continue;
+            boolean potatoBook = isPotatoBookOf(item, sacrifice);
+            if (!applicable && !potatoBook && !component.canApply(player, pristine, sacrifice)) continue;
 
-            boolean applied = isPotatoBookOf(item, sacrifice) ? !applicable : changesNothing(component, item, sacrifice);
+            boolean applied = potatoBook ? isUsedUp(item, sacrifice.getItemType()) : changesNothing(component, item, sacrifice);
             if (applicable || applied) combinations.add(new Combination(sacrifice, applied));
         }
         return combinations;
@@ -107,6 +108,11 @@ public final class HexOffers {
     private static boolean isPotatoBookOf(SkyBlockItem item, SkyBlockItem book) {
         return item.hasComponent(HotPotatoableComponent.class)
                 && item.getComponent(HotPotatoableComponent.class).canApply(book.getItemType());
+    }
+
+    private static boolean isUsedUp(SkyBlockItem item, ItemType potatoBook) {
+        return item.getAttributeHandler().getHotPotatoBookData().getAmount(potatoBook)
+                >= item.getComponent(HotPotatoableComponent.class).getMax(potatoBook);
     }
 
     /** How the main menu sums up an anvil upgrade: a counter for potato books, a mark for everything else. */

@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
+import java.io.File;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import java.lang.reflect.Field;
 import java.net.InetSocketAddress;
@@ -65,6 +67,7 @@ class AccessoryEffectsTest {
     static void initialize() throws Exception {
         MinecraftServer.init();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
+        AccessoryRegistry.load(new File("../configuration/skyblock/accessories.yml"));
         for (String file : List.of("accessories", "combat/slayer_drops.yml", "compactedItems.yml", "miscellaneous/end.yml")) {
             for (var yaml : file.endsWith(".yml") ? List.of(ITEMS.resolve(file).toFile())
                     : YamlFileUtils.getYamlFiles(ITEMS.resolve(file).toFile())) {

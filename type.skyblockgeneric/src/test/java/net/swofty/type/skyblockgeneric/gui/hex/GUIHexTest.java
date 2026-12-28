@@ -124,7 +124,7 @@ class GUIHexTest {
         ((Map<String, Reforge>) reforges.get(null)).put("hextest", new Reforge("hextest", "Hextest", "Hextest",
                 Set.of(ReforgeType.SWORDS, ReforgeType.ARMOR), (statistics, _) -> statistics));
         ItemConfigParser.parseItem(Map.of("id", TRADED_STONE.name(), "material", "bone", "name", "Test Stone", "rarity", "UNCOMMON",
-                "components", List.of(Map.of("id", "REFORGE_STONE", "reforge", "hextest", "legendary_cost", 1000))));
+                "components", List.of(Map.of("id", "REFORGE_STONE", "reforge", "hextest", "cost", 1000))));
     }
 
     @AfterAll
@@ -459,7 +459,7 @@ class GUIHexTest {
         click("Random Basic Reforge");
 
         assertNotNull(shown().getAttributeHandler().getReforge());
-        assertEquals(1000, player.getCoins());
+        assertEquals(5000, player.getCoins());
     }
 
     @Test
