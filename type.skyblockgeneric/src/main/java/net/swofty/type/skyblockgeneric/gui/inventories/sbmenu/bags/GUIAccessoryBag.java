@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bags;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
@@ -140,7 +142,7 @@ public class GUIAccessoryBag implements StatefulView<GUIAccessoryBag.AccessoryBa
                 totalSlots = Math.max(totalSlots, SLOTS_PER_UPGRADE.get(entry));
             }
         }
-        return totalSlots;
+        return totalSlots + 2 * CommunityUpgrades.getLevel(player, CommunityUpgrade.ACCESSORY_BAG);
     }
 
     private CustomCollectionAward getUpgradeNeededForSlotIndex(int slotIndex) {

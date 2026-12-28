@@ -1,5 +1,6 @@
 package net.swofty.type.hub.gui.elizabeth;
 
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
 import net.kyori.adventure.inventory.Book;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -89,9 +90,10 @@ public class GUIFIRESales extends HypixelInventoryGUI {
                         <7>Bits: <b>{:,}
                         <8>Earn from Booster Cookies!
 
-                        <7>Fame Rank: <e>
+                        <7>Fame Rank: <e>{}
                         <8>Rank up by spending gems & bits!
-                        <e>Click to get link!""", player.getGems(), player.getBits()));
+                        <e>Click to get link!""", player.getGems(), player.getBits(),
+                        CommunityShop.getRank(player).getDisplayName()));
             }
         });
         updateItemStacks(getInventory(), getPlayer());

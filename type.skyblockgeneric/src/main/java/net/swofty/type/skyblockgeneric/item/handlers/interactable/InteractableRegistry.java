@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.item.ItemStack;
@@ -43,6 +44,10 @@ public class InteractableRegistry {
         registerBaitBox("LEGENDARY", ItemType.LIGHT_BAIT);
         registerBaitBox("MYTHIC", ItemType.MYTHIC_BAIT);
         registerBaitBox("WHALE", ItemType.WHALE_BAIT);
+        register("BOOSTER_COOKIE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+            (player, item) -> new GUIBoosterCookie().open(player)).build());
+        register("REAPER_PEPPER_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+            (player, item) -> ReaperPepper.eat(player)).build());
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());

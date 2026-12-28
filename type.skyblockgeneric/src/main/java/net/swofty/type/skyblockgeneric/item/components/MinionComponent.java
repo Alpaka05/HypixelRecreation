@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
+import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
+import java.util.Map;
+import java.util.HashMap;
 import lombok.Getter;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
@@ -27,6 +30,15 @@ public class MinionComponent extends SkyBlockItemComponent {
 
     public MinionComponent(String minionType, String baseItem,
                            boolean isByDefaultCraftable, List<MinionIngredient> ingredients) {
+        this(minionType, baseItem, isByDefaultCraftable, ingredients, Map.of());
+    }
+
+    /**
+     * @param grids nine ingredients for every tier that is not simply surrounded by one material, MINION:8 is the
+     *              minion itself at tier 8
+     */
+    public MinionComponent(String minionType, String baseItem, boolean isByDefaultCraftable,
+                           List<MinionIngredient> ingredients, Map<Integer, List<String>> grids) {
         this.minionRegistry = MinionRegistry.valueOf(minionType);
         this.baseItem = ItemType.get(baseItem);
 
@@ -64,6 +76,11 @@ public class MinionComponent extends SkyBlockItemComponent {
             SkyBlockItem item = new SkyBlockItem(getMinionRegistry().getItemType());
             item.getAttributeHandler().setMinionData(new ItemAttributeMinionData.MinionData(tier.tier(), 0));
 
+            if (grids.containsKey(tier.tier())) {
+                toReturn.add(gridRecipe(item, grids.get(tier.tier())));
+                return;
+            }
+
             ShapedRecipe recipe = new ShapedRecipe(
                     SkyBlockRecipe.RecipeType.MINION,
                     item,
@@ -84,6 +101,29 @@ public class MinionComponent extends SkyBlockItemComponent {
         });
 
         addInheritedComponent(new CraftableComponent(toReturn.toArray(new SkyBlockRecipe[0]), isByDefaultCraftable));
+    }
+
+    private ShapedRecipe gridRecipe(SkyBlockItem result, List<String> grid) {
+        Map<Character, ItemQuantifiable> ingredients = new HashMap<>();
+        Map<Character, Integer> minionTiers = new HashMap<>();
+        for (int slot = 0; slot < grid.size(); slot++) {
+            char symbol = (char) ('A' + slot);
+            String[] ingredient = grid.get(slot).split(":");
+            int number = Integer.parseInt(ingredient[1]);
+            if (ingredient[0].equals("MINION")) {
+                SkyBlockItem minion = new SkyBlockItem(getMinionRegistry().getItemType());
+                minion.getAttributeHandler().setMinionData(new ItemAttributeMinionData.MinionData(number, 0));
+                ingredients.put(symbol, new ItemQuantifiable(minion, 1));
+                minionTiers.put(symbol, number);
+            } else {
+                ingredients.put(symbol, new ItemQuantifiable(ItemType.valueOf(ingredient[0]), number));
+            }
+        }
+
+        ShapedRecipe recipe = new ShapedRecipe(SkyBlockRecipe.RecipeType.MINION, result, ingredients, List.of("ABC", "DEF", "GHI"));
+        minionTiers.forEach((symbol, tier) -> recipe.addExtraRequirement(symbol,
+                minion -> minion.getAttributeHandler().getMinionData().tier() == tier));
+        return recipe;
     }
 
     public static List<String> getLore(SkyBlockItem item, int percentageSpeed) {

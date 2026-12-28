@@ -208,7 +208,11 @@ slayers:
       - { item: LAVATEARS_RUNE, level: 2, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
       - { item: MANA_DISINTEGRATOR, level: 2, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
       - { item: SCORCHED_BOOKS, level: 2, tiers: { II: { amount: "1", chance: 1 }, III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
-      - { item: GABAGOOL_DISTILLATE, level: 3, tiers: { II: { amount: "4", chance: 5 }, III: { amount: "16", chance: 5 }, IV: { amount: "32", chance: 5 } } }
+      - { item: BLAZE_ROD_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: GLOWSTONE_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: MAGMA_CREAM_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: NETHER_WART_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 5.08 }, III: { amount: "6-10", chance: 4.86 }, IV: { amount: "16-24", chance: 4.57 } } }
+      - { item: GABAGOOL_DISTILLATE, level: 3, tiers: { II: { amount: "2", chance: 2.82 }, III: { amount: "6-10", chance: 2.7 }, IV: { amount: "16-24", chance: 2.54 } } }
       - { item: KELVIN_INVERTER, level: 3, tiers: { II: { amount: "1", chance: 2.5 }, III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }
       - { item: SHARD_INFERNO_DEMONLORD, level: 3, tiers: { II: { amount: "1", chance: 2 }, III: { amount: "1", chance: 2 }, IV: { amount: "1", chance: 2 } } }
       - { item: SCORCHED_POWER_CRYSTAL, level: 4, tiers: { III: { amount: "1", chance: 2.5 }, IV: { amount: "1", chance: 2.5 } } }

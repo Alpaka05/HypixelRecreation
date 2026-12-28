@@ -1,5 +1,10 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu;
 
+import net.swofty.commons.StringUtility;
+import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
+import net.swofty.type.skyblockgeneric.community.FameRank;
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
@@ -30,24 +35,28 @@ public class GUIBoosterCookie extends StatelessView {
         SkyBlockDataHandler handler = player.getSkyblockDataHandler();
         int gems = handler.get(SkyBlockDataHandler.Data.GEMS, DatapointInteger.class).getValue();
 
+        FameRank rank = CommunityShop.getRank(player);
+        long fame = CommunityShop.getFame(player);
+
         layout.slot(11, ItemStacks.item(Material.DIAMOND, """
                 <b>Bits
                 <7>Bits are earned from booster
                 <7>cookies and spent in the community
                 <7>shop for unique items.
 
-                <7>Bits Purse: <b>0
+                <7>Bits Purse: <b>{:,}
 
-                <7>Bits Available: <b>0<3>/0
+                <7>Bits Available: <b>{:,}
                 <8>Eligible to farm while you have
                 <8>the cookie buff.
 
-                <7>Bits Multiplier: <b>1x
-                <7>Per <6>Cookie<7>: <b>+4,800 bits <7>available
+                <7>Bits Multiplier: <b>{}x
+                <7>Per <6>Cookie<7>: <b>+{:,} bits <7>available
 
                 <8>Your Fame Rank's bit multiplier
                 <8>applies on the bits from every
-                <8>cookie you've ever eaten!"""));
+                <8>cookie you've ever eaten!""", player.getBits(), BoosterCookies.getAvailable(player), rank.getBitsMultiplier(),
+                Math.round(BoosterCookies.BITS_PER_COOKIE * rank.getBitsMultiplier())));
         layout.slot(13, ItemStacks.item(Material.COOKIE, """
                 <6>Booster Cookie
                 <7>Acquire Booster Cookies from the
@@ -74,8 +83,7 @@ public class GUIBoosterCookie extends StatelessView {
                 <8>‣ <7>Allows consuming <9>Mixins <7>directly from your inventory
                 <8>‣ <7>Call <3>Abiphone Contacts <7>with <b>/call
 
-                <c>You do not currently have a
-                <c>Booster Cookie active!
+                {}
 
                 <7>Cost
                 <a>325 SkyBlock Gems
@@ -83,26 +91,29 @@ public class GUIBoosterCookie extends StatelessView {
                 <7>You have: <a>{} Gems
 
                 <c>You cannot afford this!
-                <e>Click to get store info!""", gems));
+                <e>Click to get store info!""", player.isBoosterCookieActive()
+                        ? Text.of("<7>Duration: <b>{}", StringUtility.formatTimeLeft(player.getBoosterCookieExpirationDate() - System.currentTimeMillis()))
+                        : Text.of("<c>You do not currently have a Booster Cookie active!"), gems));
         layout.slot(15, ItemStacks.item(Material.GOLDEN_HELMET, """
                 <e>Fame Rank
                 <7>Earn fame by <6>contributing to city
                 <6>projects <7>and spending <b>Bits <7>& <a>Gems
                 <7>with Elizabeth.
 
-                <7>Your rank: <e>New player
-                <7>Bits Multiplier: <b>1x
-                <7>Election Votes: <a>1
+                <7>Your rank: <e>{}
+                <7>Bits Multiplier: <b>{}x
+                <7>Election Votes: <a>{}
                 <8>The election is run every SkyBlock
                 <8>year.
 
-                <7>Your total: <e>10,850 Fame
+                <7>Your total: <e>{:,} Fame
 
-                <7>Next rank: <b>Settler
-                <6><l><m>           <f><l><m>         <r> <e>10,850<6>/<e>20k
+                {}
                 <8>You earn 1 fame per bit and
                 <8>200 per gem spent in the
-                <8>community shop."""));
+                <8>community shop.""", rank.getDisplayName(), rank.getBitsMultiplier(), rank.getElectionVotes(), fame,
+                rank.next() == null ? Text.of("<a>Highest rank reached!")
+                        : Text.of("<7>Next rank: <b>{} <e>{:,}<6>/<e>{:short}", rank.next().getDisplayName(), fame, rank.next().getRequiredFame())));
         layout.slot(28, ItemStacks.head("3b11fb90db7f57beb435954013b1c7ef776c6bd96cbf3308aa8ebac29591ebbd", """
                 <d>The Hex
                 <7>Access <d>The Hex <7>from anywhere in

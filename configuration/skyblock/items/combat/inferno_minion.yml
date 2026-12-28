@@ -1,0 +1,715 @@
+items:
+  - id: CRUDE_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Crude Gabagool"
+    rarity: UNCOMMON
+    components:
+      - id: SKULL_HEAD
+        texture: "7e6564bbfa749c9e0ef3ac2a3f2110139a55944841d10735cf900d1e29039418"
+  - id: VERY_CRUDE_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Very Crude Gabagool"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "7717933c40fbf936aa9288513efe19bda4601efc0e4ecad2e023b0c1d28444b"
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "AAA"
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: CRUDE_GABAGOOL
+                amount: 24
+            result:
+              type: VERY_CRUDE_GABAGOOL
+              amount: 1
+  - id: FUEL_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Fuel Gabagool"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "b000aad6388ca47cb6f6cfc88d785671bd4780a850106ef47f2a8a2c3f35b3b1"
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: CRUDE_GABAGOOL
+                amount: 3
+              B:
+                type: SULPHURIC_COAL
+                amount: 1
+            result:
+              type: FUEL_GABAGOOL
+              amount: 1
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: SULPHURIC_COAL
+                amount: 1
+              B:
+                type: VERY_CRUDE_GABAGOOL
+                amount: 1
+            result:
+              type: FUEL_GABAGOOL
+              amount: 8
+  - id: HEAVY_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Heavy Gabagool"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: "704e0ac81e608c5605b505d4e9cd6e75397332c912c1ff8f79afe170f38b7a78"
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: FUEL_GABAGOOL
+                amount: 3
+              B:
+                type: SULPHURIC_COAL
+                amount: 1
+            result:
+              type: HEAVY_GABAGOOL
+              amount: 1
+  - id: HYPERGOLIC_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Hypergolic Gabagool"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "244489c2432efa89e56411178e60ddde43a654974ad45d13996d48594deea399"
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: HEAVY_GABAGOOL
+                amount: 3
+              B:
+                type: SULPHURIC_COAL
+                amount: 1
+            result:
+              type: HYPERGOLIC_GABAGOOL
+              amount: 1
+  - id: SULPHURIC_COAL
+    material: PLAYER_HEAD
+    name: "Sulphuric Coal"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "b33afd57ea16bc66eeb456a8a7c1234678d595a96046cad336c4fdc81f0dfdf5"
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: CHILI_PEPPER
+                amount: 1
+              B:
+                type: ENCHANTED_COAL
+                amount: 3
+              C:
+                type: ENCHANTED_SULPHUR
+                amount: 1
+            result:
+              type: SULPHURIC_COAL
+              amount: 12
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_COAL
+                amount: 3
+              B:
+                type: ENCHANTED_SULPHUR
+                amount: 1
+            result:
+              type: SULPHURIC_COAL
+              amount: 4
+  - id: INFERNO_APEX
+    material: PLAYER_HEAD
+    name: "Inferno Apex"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "ed78cc391affb80b2b35eb7364ff762d38424c07e724b99396dee921fbbc9cf"
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: INFERNO_VERTEX
+                amount: 16
+              B:
+                type: MOLTEN_POWDER
+                amount: 16
+              C:
+                type: HYPERGOLIC_IONIZED_CERAMICS
+                amount: 16
+            result:
+              type: INFERNO_APEX
+              amount: 1
+  - id: REAPER_PEPPER
+    material: PLAYER_HEAD
+    name: "Reaper Pepper"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "b5d617b4ce45705240bd48f5ba50e25ca8375290a212acc5f3039c2ed8178606"
+      - id: INTERACTABLE
+        handler_id: REAPER_PEPPER_INTERACT
+  - id: GABAGOOL_THE_FISH
+    material: SALMON
+    name: "Gabagool the Fish"
+    rarity: SPECIAL
+    components:
+      - id: TRACKED_UNIQUE
+  - id: CAPSAICIN_EYEDROPS_NO_CHARGES
+    material: PLAYER_HEAD
+    name: "Capsaicin Eyedrops"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "c5928c2785027e7bc49fb96ff4801a673d2a59ef30b561f9f2452146b45de899"
+  - id: INFERNO_FUEL_CRUDE_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 10
+        specialty: CRUDE_GABAGOOL
+        minimum: 1
+        maximum: 1
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: GABAGOOL_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: FUEL_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_FUEL_CRUDE_GABAGOOL
+              amount: 1
+  - id: INFERNO_FUEL_BLAZE_ROD
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 10
+        specialty: BLAZE_ROD
+        minimum: 1
+        maximum: 1
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: BLAZE_ROD_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: FUEL_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_FUEL_BLAZE_ROD
+              amount: 1
+  - id: INFERNO_FUEL_MAGMA_CREAM
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 10
+        specialty: MAGMA_CREAM
+        minimum: 1
+        maximum: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: MAGMA_CREAM_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: FUEL_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_FUEL_MAGMA_CREAM
+              amount: 1
+  - id: INFERNO_FUEL_GLOWSTONE_DUST
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 10
+        specialty: GLOWSTONE_DUST
+        minimum: 2
+        maximum: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: GLOWSTONE_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: FUEL_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_FUEL_GLOWSTONE_DUST
+              amount: 1
+  - id: INFERNO_FUEL_NETHER_STALK
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 10
+        specialty: NETHER_WART
+        minimum: 3
+        maximum: 7
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: NETHER_WART_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: FUEL_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_FUEL_NETHER_STALK
+              amount: 1
+  - id: INFERNO_HEAVY_CRUDE_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 15
+        specialty: CRUDE_GABAGOOL
+        minimum: 1
+        maximum: 1
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: GABAGOOL_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HEAVY_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HEAVY_CRUDE_GABAGOOL
+              amount: 1
+  - id: INFERNO_HEAVY_BLAZE_ROD
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 15
+        specialty: BLAZE_ROD
+        minimum: 1
+        maximum: 1
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: BLAZE_ROD_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HEAVY_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HEAVY_BLAZE_ROD
+              amount: 1
+  - id: INFERNO_HEAVY_MAGMA_CREAM
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 15
+        specialty: MAGMA_CREAM
+        minimum: 1
+        maximum: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: MAGMA_CREAM_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HEAVY_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HEAVY_MAGMA_CREAM
+              amount: 1
+  - id: INFERNO_HEAVY_GLOWSTONE_DUST
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 15
+        specialty: GLOWSTONE_DUST
+        minimum: 2
+        maximum: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: GLOWSTONE_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HEAVY_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HEAVY_GLOWSTONE_DUST
+              amount: 1
+  - id: INFERNO_HEAVY_NETHER_STALK
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 15
+        specialty: NETHER_WART
+        minimum: 3
+        maximum: 7
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: NETHER_WART_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HEAVY_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HEAVY_NETHER_STALK
+              amount: 1
+  - id: INFERNO_HYPERGOLIC_CRUDE_GABAGOOL
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 20
+        specialty: CRUDE_GABAGOOL
+        minimum: 1
+        maximum: 1
+        hypergolic: true
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: GABAGOOL_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HYPERGOLIC_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HYPERGOLIC_CRUDE_GABAGOOL
+              amount: 1
+  - id: INFERNO_HYPERGOLIC_BLAZE_ROD
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 20
+        specialty: BLAZE_ROD
+        minimum: 1
+        maximum: 1
+        hypergolic: true
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: BLAZE_ROD_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HYPERGOLIC_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HYPERGOLIC_BLAZE_ROD
+              amount: 1
+  - id: INFERNO_HYPERGOLIC_MAGMA_CREAM
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 20
+        specialty: MAGMA_CREAM
+        minimum: 1
+        maximum: 3
+        hypergolic: true
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: MAGMA_CREAM_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HYPERGOLIC_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HYPERGOLIC_MAGMA_CREAM
+              amount: 1
+  - id: INFERNO_HYPERGOLIC_GLOWSTONE_DUST
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 20
+        specialty: GLOWSTONE_DUST
+        minimum: 2
+        maximum: 3
+        hypergolic: true
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: GLOWSTONE_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HYPERGOLIC_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HYPERGOLIC_GLOWSTONE_DUST
+              amount: 1
+  - id: INFERNO_HYPERGOLIC_NETHER_STALK
+    material: PLAYER_HEAD
+    name: "Inferno Minion Fuel"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: "602a1169309f05ef2f061b1fa0fe225f29d73a24f8f07ccc2a705deeaca069d1"
+      - id: INFERNO_FUEL
+        speed_multiplier: 20
+        specialty: NETHER_WART
+        minimum: 3
+        maximum: 7
+        hypergolic: true
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: NETHER_WART_DISTILLATE
+                amount: 1
+              B:
+                type: INFERNO_FUEL_BLOCK
+                amount: 1
+              C:
+                type: HYPERGOLIC_GABAGOOL
+                amount: 1
+            result:
+              type: INFERNO_HYPERGOLIC_NETHER_STALK
+              amount: 1

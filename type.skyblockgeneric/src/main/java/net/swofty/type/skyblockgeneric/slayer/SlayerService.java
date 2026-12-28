@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.slayer;
 
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -370,9 +371,7 @@ public final class SlayerService {
             save(player, data);
 
             player.sendMessage("  <6><l>NICE! SLAYER BOSS SLAIN!");
-            if (player.isBoosterCookieActive()) {
-                player.addBits(quest.tier().bits());
-            }
+            BoosterCookies.earn(player, quest.tier().bits());
             heal(player, quest.tier(), SlayerRewards.level(data, quest.type()));
 
             if (!data.isAutoSlayer() || SlayerRewards.bonusLevel(data) < SlayerRewards.AUTO_SLAYER_LEVEL) {

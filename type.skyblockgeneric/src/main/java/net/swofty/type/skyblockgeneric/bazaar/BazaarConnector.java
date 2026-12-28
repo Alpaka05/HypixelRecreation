@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.bazaar;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.protocol.objects.bazaar.BazaarBuyProtocol;
 import net.swofty.commons.protocol.objects.bazaar.BazaarCancelProtocol;
@@ -203,11 +205,11 @@ public class BazaarConnector {
     }
 
     public double getTaxRate() {
-        return BASE_TAX_RATE;
+        return BASE_TAX_RATE - 0.00125 * CommunityUpgrades.getLevel(player, CommunityUpgrade.BAZAAR_FLIPPER);
     }
 
     public int getOrderLimit() {
-        return BASE_ORDER_LIMIT;
+        return BASE_ORDER_LIMIT + 7 * CommunityUpgrades.getLevel(player, CommunityUpgrade.BAZAAR_FLIPPER);
     }
 
     public CompletableFuture<Boolean> isOnline() {

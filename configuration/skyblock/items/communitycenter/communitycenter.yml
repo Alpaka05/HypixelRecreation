@@ -37,7 +37,6 @@ items:
       - id: DISABLE_ANIMATION
         disabled_animations:
           - EAT
-      - id: NOT_FINISHED_YET
   - id: BUILDERS_WAND
     material: blaze_rod
     name: "Builders Wand"
@@ -91,7 +90,6 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 28a1884ee3f8a6e66692a91ed763cb78d9f2017706d8b42a9263b417b2d715d2
-      - id: NOT_FINISHED_YET
   - id: MATRIARCHS_PERFUME
     material: rabbit_stew
     name: "Matriarchs Perfume"

@@ -1,5 +1,9 @@
 package net.swofty.type.hub.npcs;
 
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.generic.data.datapoints.DatapointBoolean;
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
@@ -48,10 +52,21 @@ public class NPCElizabeth extends HypixelNPC {
         if (isInDialogue(player)) return;
         SkyBlockLevelRequirement lvl = player.getSkyBlockExperience().getLevel();
         if (lvl.asInt() >= 3) {
+            giveFreeCookie(player);
             new GUIBitsShop().open(player);
             return;
         }
         setDialogue(player, "hello");
+    }
+
+    private static void giveFreeCookie(SkyBlockPlayer player) {
+        DatapointBoolean claimed = player.getSkyblockDataHandler()
+                .get(SkyBlockDataHandler.Data.FREE_COOKIE_CLAIMED, DatapointBoolean.class);
+        if (claimed.getValue()) return;
+        claimed.setValue(true);
+        SkyBlockItem cookie = new SkyBlockItem(ItemType.BOOSTER_COOKIE);
+        cookie.getAttributeHandler().setSoulBound(false);
+        player.addAndUpdateItem(cookie);
     }
 
     @Override

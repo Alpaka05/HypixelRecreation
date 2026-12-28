@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.skyblockgeneric.item.handlers.interactable.ReaperPepper;
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import java.util.function.Predicate;
 import lombok.Getter;
 import lombok.NonNull;
@@ -265,6 +267,8 @@ public class PlayerStatistics {
         DatapointSkills.PlayerSkills skills = player.getSkills();
         spare = ItemStatistics.add(spare, skills.getSkillStatistics());
         spare = ItemStatistics.add(spare, SlayerRewards.statistics(player.getSlayerData()));
+        spare = ItemStatistics.add(spare, BoosterCookies.getStatistics(player));
+        spare = ItemStatistics.add(spare, ReaperPepper.getStatistics(player));
 
         DatapointSkyBlockExperience.PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
         for (int i = 1; i <= experience.getLevel().asInt(); i++) {
@@ -498,6 +502,11 @@ public class PlayerStatistics {
 
         addModifier(modifiers, "Slayer LVLs", SlayerRewards.statistics(player.getSlayerData()),
             StatisticSourceType.SLAYER, StatisticModifierType.PROGRESSION, null, Material.ROTTEN_FLESH, null);
+
+        addModifier(modifiers, "Reaper Pepper", ReaperPepper.getStatistics(player),
+            StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.PROGRESSION, null, Material.RED_DYE, null);
+        addModifier(modifiers, "Community Center", BoosterCookies.getStatistics(player),
+            StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.BUFF, null, Material.COOKIE, null);
 
         ItemStatistics fairySouls = ItemStatistics.builder().withBase(ItemStatistic.HEALTH,
             (double) player.getFairySouls().getExchangedFairySouls().size() * 2D).build();

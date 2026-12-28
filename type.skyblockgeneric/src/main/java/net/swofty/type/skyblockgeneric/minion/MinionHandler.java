@@ -75,6 +75,7 @@ public record MinionHandler(Scheduler scheduler) {
                 .mapToDouble(player -> player.getPetData().dispatch(new PetEvent.MinionSpeed(
                         player, null, islandMinion.getMinion().getItemType(), 0)).percentage())
                 .max().orElse(0);
+        islandMinion.collectCeramics();
         long timeBetweenActions = islandMinion.getMillisBetweenActions(islandMinion.getSpeedPercentage() + petSpeedPercentage);
 
         if (!instance.isChunkLoaded(minionEntity.getPosition().chunkX(), minionEntity.getPosition().chunkZ())) return;

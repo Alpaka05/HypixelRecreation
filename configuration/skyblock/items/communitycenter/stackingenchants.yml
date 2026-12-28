@@ -34,3 +34,10 @@ items:
     components:
       - id: ENCHANTED
       - id: NOT_FINISHED_YET
+  - id: TOXOPHILITE
+    material: enchanted_book
+    name: "Toxophilite"
+    rarity: COMMON
+    components:
+      - id: ENCHANTED
+      - id: NOT_FINISHED_YET

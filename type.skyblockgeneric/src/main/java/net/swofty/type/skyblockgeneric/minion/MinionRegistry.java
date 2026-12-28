@@ -60,6 +60,7 @@ public enum MinionRegistry {
     SHEEP(MinionSheep.class, ItemType.SHEEP_MINION),
 
     BLAZE(MinionBlaze.class, ItemType.BLAZE_MINION),
+    INFERNO(MinionInferno.class, ItemType.INFERNO_MINION),
     CAVE_SPIDER(MinionCaveSpider.class, ItemType.CAVE_SPIDER_MINION),
     CREEPER(MinionCreeper.class, ItemType.CREEPER_MINION),
     ENDERMAN(MinionEnderman.class, ItemType.ENDERMAN_MINION),

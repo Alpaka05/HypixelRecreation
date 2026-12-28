@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric;
 
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import net.swofty.type.skyblockgeneric.bazaar.BazaarRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetAbilityRegistry;
 import com.mongodb.ConnectionString;
@@ -364,6 +365,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         // Start repeaters
         SkyBlockScoreboard.start();
         net.swofty.type.skyblockgeneric.slayer.SlayerService.start();
+        BoosterCookies.start();
         StashReminder.start(MinecraftServer.getSchedulerManager());
         PlayerHolograms.updateAll(MinecraftServer.getSchedulerManager());
 

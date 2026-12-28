@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user.island;
 
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.coordinate.Point;
@@ -46,7 +48,8 @@ import java.util.concurrent.locks.LockSupport;
 
 @Getter
 public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
-    private static final WorldBuildLimits BUILD_LIMITS = new WorldBuildLimits(-80, 80, -80, 80);
+    private static final int BASE_RADIUS = 80;
+    private static final int RADIUS_PER_UPGRADE = 4;
     private static final Map<UUID, SkyBlockIsland> loadedIslands = new ConcurrentHashMap<>();
     private static final long ENTRY_GRACE_MILLIS = 30_000L;
     private static final long SAVE_RETRY_MILLIS = 60_000L;
@@ -54,6 +57,7 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
     private static final long WRITE_RETRY_MILLIS = 5_000L;
     private static final AtomicBoolean shutdownHookRegistered = new AtomicBoolean();
 
+    private volatile WorldBuildLimits buildLimits = new WorldBuildLimits(-BASE_RADIUS, BASE_RADIUS, -BASE_RADIUS, BASE_RADIUS);
     private final IslandDatabase database;
     private final CoopDatabase.Coop coop;
     private final UUID islandID;
@@ -82,7 +86,7 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
     private final SkyBlockEditableWorldHandle guestHandle = new SkyBlockEditableWorldHandle() {
         @Override
         public WorldBuildLimits getBuildLimits() {
-            return BUILD_LIMITS;
+            return buildLimits;
         }
 
         @Override
@@ -98,7 +102,12 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
 
     @Override
     public WorldBuildLimits getBuildLimits() {
-        return BUILD_LIMITS;
+        return buildLimits;
+    }
+
+    public void updateSize(SkyBlockPlayer member) {
+        int radius = BASE_RADIUS + RADIUS_PER_UPGRADE * CommunityUpgrades.getLevel(member, CommunityUpgrade.ISLAND_SIZE);
+        buildLimits = new WorldBuildLimits(-radius, radius, -radius, radius);
     }
 
     public List<SkyBlockPlayer> getGuests() {

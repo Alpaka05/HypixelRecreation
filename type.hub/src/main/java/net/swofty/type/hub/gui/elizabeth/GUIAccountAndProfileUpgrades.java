@@ -1,5 +1,10 @@
 package net.swofty.type.hub.gui.elizabeth;
 
+import net.swofty.commons.text.Text;
+import net.swofty.commons.StringUtility;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
 import net.kyori.adventure.inventory.Book;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -17,6 +22,9 @@ import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
 
     public GUIAccountAndProfileUpgrades() {
@@ -29,6 +37,9 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
     private final int[] tabSlots = {
             1, 2, 3, 4, 5, 7
     };
+    private static final int[] PROFILE_SLOTS = {21, 22, 23};
+    private static final int[] ACCOUNT_SLOTS = {30, 31, 32};
+
     public enum ShopCategorys {
         CITY_PROJECTS(new GUICityProjects(), Material.GOLDEN_HORSE_ARMOR, false, """
                 <a>City Projects
@@ -135,6 +146,8 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
                 }
             });
         }
+        showUpgrades(CommunityUpgrade.Scope.PROFILE, PROFILE_SLOTS);
+        showUpgrades(CommunityUpgrade.Scope.ACCOUNT, ACCOUNT_SLOTS);
         set(new GUIClickableItem(49) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
@@ -161,13 +174,88 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
                         <7>Bits: <b>{:,}
                         <8>Earn from Booster Cookies!
 
-                        <7>Fame Rank: <e>
+                        <7>Fame Rank: <e>{}
                         <8>Rank up by spending gems & bits!
-                        <e>Click to get link!""", player.getGems(), player.getBits()));
+                        <e>Click to get link!""", player.getGems(), player.getBits(),
+                        CommunityShop.getRank(player).getDisplayName()));
             }
         });
         updateItemStacks(getInventory(), getPlayer());
     }
+    private void showUpgrades(CommunityUpgrade.Scope scope, int[] slots) {
+        int index = 0;
+        for (CommunityUpgrade upgrade : CommunityUpgrade.values()) {
+            if (upgrade.getScope() == scope) set(upgradeItem(slots[index++], upgrade));
+        }
+    }
+
+    private GUIClickableItem upgradeItem(int slot, CommunityUpgrade upgrade) {
+        return new GUIClickableItem(slot) {
+            @Override
+            public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                SkyBlockPlayer player = (SkyBlockPlayer) p;
+                long now = System.currentTimeMillis();
+                CommunityUpgrade.Tier next = CommunityUpgrades.getNextTier(player, upgrade);
+                if (next == null) return;
+
+                long readyAt = CommunityUpgrades.getReadyAt(player, upgrade);
+                boolean changed;
+                if (readyAt == 0) {
+                    if (CommunityUpgrades.getUnderway(player, upgrade.getScope()) != null) {
+                        player.sendMessage("<c>You already have an upgrade underway!");
+                        return;
+                    }
+                    changed = CommunityUpgrades.start(player, upgrade, now);
+                } else {
+                    changed = readyAt <= now ? CommunityUpgrades.claim(player, upgrade, now) : CommunityUpgrades.skip(player, upgrade, now);
+                }
+                if (!changed) {
+                    player.sendMessage("<c>You don't have enough Gems!");
+                    return;
+                }
+                player.playSuccessSound();
+                new GUIAccountAndProfileUpgrades().open(player);
+            }
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                SkyBlockPlayer player = (SkyBlockPlayer) p;
+                long now = System.currentTimeMillis();
+                int level = CommunityUpgrades.getLevel(player, upgrade);
+                long readyAt = CommunityUpgrades.getReadyAt(player, upgrade);
+                CommunityUpgrade.Tier next = CommunityUpgrades.getNextTier(player, upgrade);
+
+                List<Text> lore = new ArrayList<>();
+                lore.add(Text.of("<8>{} Upgrade", StringUtility.toNormalCase(upgrade.getScope().name())));
+                lore.add(Text.literal(" "));
+                lore.addAll(Text.of("<7><wrap:32>{}</wrap>", upgrade.getDescription()).lines());
+                lore.add(Text.literal(" "));
+                if (level > 0) lore.add(Text.of("<7>Current: <a>{}", upgrade.getEffect().apply(level)));
+                if (next == null) {
+                    lore.add(Text.of("<a><l>MAXED OUT!"));
+                } else {
+                    lore.add(Text.of("<7>Next tier: <a>{}", upgrade.getEffect().apply(level + 1)));
+                    lore.add(Text.literal(" "));
+                    if (readyAt == 0) {
+                        lore.add(Text.of("<7>Cost: {}", Text.parse(next.gems() == 0 ? "<a>FREE" : "<a>" + next.gems() + " Gems")));
+                        lore.add(Text.of("<7>Duration: <b>{}d", next.days()));
+                        lore.add(Text.literal(" "));
+                        lore.add(Text.of("<e>Click to start upgrade!"));
+                    } else if (readyAt <= now) {
+                        lore.add(Text.of("<e>Click to claim!"));
+                    } else {
+                        lore.add(Text.of("<7>Time left: <b>{}", StringUtility.formatTimeLeft(readyAt - now)));
+                        lore.add(Text.of("<7>Skip cost: <a>{} Gems", CommunityUpgrades.getSkipPrice(player, upgrade, now)));
+                        lore.add(Text.literal(" "));
+                        lore.add(Text.of("<e>Click to skip!"));
+                    }
+                }
+                return ItemStacks.item(upgrade.getIcon(), Math.max(1, level),
+                        Text.of("<a>{} {}", upgrade.getDisplayName(), level == 0 ? "" : StringUtility.getAsRomanNumeral(level)), lore);
+            }
+        };
+    }
+
     @Override
     public boolean allowHotkeying() {
         return false;

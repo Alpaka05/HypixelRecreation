@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.gui.inventories;
 
+import net.swofty.type.skyblockgeneric.minion.MinionRegistry;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.Inventory;
@@ -92,9 +93,7 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
 
                 player.sendMessage(Text.key("gui_minion.pickup_message",
                         player.getSkyBlockIsland().getMinionData().getMinions().size(),
-                        player.getSkyblockDataHandler().get(
-                                SkyBlockDataHandler.Data.MINION_DATA,
-                                DatapointMinionData.class).getValue().getSlots()));
+                        player.getMinionSlots()));
             }
 
             @Override
@@ -212,6 +211,7 @@ public class GUIMinion extends HypixelInventoryGUI implements RefreshingGUI {
     }
 
     private @Nullable SkyBlockRecipe<?> getUpgradeRecipe() {
+        if (minion.getMinion() == MinionRegistry.INFERNO) return null;
         return SkyBlockRecipe.getFromType(minion.getMinion().getItemType()).stream()
                 .filter(recipe -> recipe.getResult().getAttributeHandler().getMinionData().tier() == minion.getTier() + 1)
                 .findFirst().orElse(null);

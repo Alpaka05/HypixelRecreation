@@ -1,5 +1,9 @@
 package net.swofty.type.skyblockgeneric.minion.extension.extensions;
 
+import net.swofty.type.skyblockgeneric.minion.MinionRegistry;
+import net.swofty.type.skyblockgeneric.item.components.InfernoFuelComponent;
+import lombok.Setter;
+import lombok.Getter;
 import lombok.NonNull;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.click.Click;
@@ -27,6 +31,9 @@ public class MinionFuelExtension extends MinionExtension {
 
     private long insertionTime = 0;
     private int count = 0;
+    @Getter
+    @Setter
+    private int ceramics;
 
     public MinionFuelExtension(@Nullable ItemType itemTypeLinker, @Nullable Object data) {
         super(itemTypeLinker, data);
@@ -50,7 +57,10 @@ public class MinionFuelExtension extends MinionExtension {
         long consumed = Math.max(0, now - insertionTime) / duration;
         if (consumed == 0) return count > 0;
 
-        count -= (int) Math.min(consumed, count);
+        int burnt = (int) Math.min(consumed, count);
+        InfernoFuelComponent infernoFuel = InfernoFuelComponent.of(getItemTypePassedIn());
+        if (infernoFuel != null && infernoFuel.isHypergolic()) ceramics += burnt;
+        count -= burnt;
         if (count == 0) {
             setItemTypePassedIn(null);
             return false;
@@ -101,7 +111,9 @@ public class MinionFuelExtension extends MinionExtension {
                     SkyBlockItem fuelItem = new SkyBlockItem(p.getInventory().getCursorItem());
                     e.setCancelled(true);
 
-                    if (fuelItem.hasComponent(MinionFuelComponent.class)) {
+                    if (isWrongMinion(minion, fuelItem)) {
+                        player.sendMessage("<c>This fuel can only be used in Inferno Minions.");
+                    } else if (fuelItem.hasComponent(MinionFuelComponent.class)) {
                         insertFromCursor(player, fuelItem);
                     } else {
                         player.sendMessage("<c>This item is not a valid Minion Fuel item.");
@@ -144,6 +156,9 @@ public class MinionFuelExtension extends MinionExtension {
                 } else if (!fuelItem.hasComponent(MinionFuelComponent.class)) {
                     player.sendMessage("<c>You can only put fuel in this slot.");
                     return;
+                } else if (isWrongMinion(minion, fuelItem)) {
+                    player.sendMessage("<c>This fuel can only be used in Inferno Minions.");
+                    return;
                 } else {
                     if (getItemTypePassedIn() != null
                             && getItemTypePassedIn() != fuelItem.getAttributeHandler().getPotentialType()) {
@@ -178,6 +193,10 @@ public class MinionFuelExtension extends MinionExtension {
                 return ItemStacks.appendLore(itemBuilder, additionalLore);
             }
         };
+    }
+
+    private static boolean isWrongMinion(IslandMinionData.IslandMinion minion, SkyBlockItem fuelItem) {
+        return fuelItem.hasComponent(InfernoFuelComponent.class) && minion.getMinion() != MinionRegistry.INFERNO;
     }
 
     private void insertFromCursor(SkyBlockPlayer player, SkyBlockItem fuelItem) {

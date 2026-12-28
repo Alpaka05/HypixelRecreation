@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -1050,6 +1053,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     public void setBoosterCookieExpirationDate(long timestamp) {
         getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BOOSTER_COOKIE_EXPIRATION_DATE, DatapointLong.class).setValue(timestamp);
+    }
+
+    public int getMinionSlots() {
+        return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.MINION_DATA, DatapointMinionData.class).getValue().getSlots()
+                + CommunityUpgrades.getLevel(this, CommunityUpgrade.MINION_SLOTS);
     }
 
     public boolean isBoosterCookieActive() {

@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.gui.inventories;
 
+import net.swofty.type.skyblockgeneric.community.BoosterCookies;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.Inventory;
@@ -42,16 +45,10 @@ public class GUIBoosterCookie extends HypixelInventoryGUI {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                long time;
-                if (player.getBoosterCookieExpirationDate() - System.currentTimeMillis() > System.currentTimeMillis()) {
-                    time = player.getBoosterCookieExpirationDate() - System.currentTimeMillis() + System.currentTimeMillis();
-                } else {
-                    time = System.currentTimeMillis();
-                }
-                time += 345600000; //4d
-                player.setBoosterCookieExpirationDate(time);
-                player.addBits(4000);
-                player.setItemInMainHand(ItemStack.AIR);
+                ItemStack held = player.getItemInMainHand();
+                if (new SkyBlockItem(held).getAttributeHandler().getPotentialType() != ItemType.BOOSTER_COOKIE) return;
+                player.setItemInMainHand(held.consume(1));
+                BoosterCookies.consume(player, System.currentTimeMillis());
                 player.closeInventory();
             }
 

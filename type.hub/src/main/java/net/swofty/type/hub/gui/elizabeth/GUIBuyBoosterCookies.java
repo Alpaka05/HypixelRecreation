@@ -1,5 +1,6 @@
 package net.swofty.type.hub.gui.elizabeth;
 
+import net.swofty.type.skyblockgeneric.community.CommunityShop;
 import net.kyori.adventure.inventory.Book;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -114,9 +115,8 @@ public class GUIBuyBoosterCookies extends HypixelInventoryGUI {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                if (player.getGems() >= cookieCost) {
+                if (CommunityShop.spendGems(player, cookieCost)) {
                     player.addAndUpdateItem(ItemType.BOOSTER_COOKIE);
-                    player.removeGems(cookieCost);
                     new GUIBuyBoosterCookies().open(player);
                 } else {
                     player.openBook(book);
@@ -136,9 +136,8 @@ public class GUIBuyBoosterCookies extends HypixelInventoryGUI {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                if (player.getGems() >= totalCookiePrice) {
+                if (CommunityShop.spendGems(player, totalCookiePrice)) {
                     player.addAndUpdateItem(ItemType.BOOSTER_COOKIE, boosterCookieAmount);
-                    player.removeGems(totalCookiePrice);
                     new GUIBuyBoosterCookies().open(player);
                 } else {
                     player.openBook(book);
@@ -158,9 +157,8 @@ public class GUIBuyBoosterCookies extends HypixelInventoryGUI {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
-                if (player.getGems() >= totalCookiePrice) {
+                if (CommunityShop.spendGems(player, totalCookiePrice)) {
                     player.addAndUpdateItem(ItemType.BOOSTER_COOKIE, boosterCookieAmount);
-                    player.removeGems(totalCookiePrice);
                     new GUIBuyBoosterCookies().open(player);
                 } else {
                     player.openBook(book);
@@ -192,9 +190,10 @@ public class GUIBuyBoosterCookies extends HypixelInventoryGUI {
                         <7>Bits: <b>{:,}
                         <8>Earn from Booster Cookies!
 
-                        <7>Fame Rank: <e>
+                        <7>Fame Rank: <e>{}
                         <8>Rank up by spending gems & bits!
-                        <e>Click to get link!""", player.getGems(), player.getBits()));
+                        <e>Click to get link!""", player.getGems(), player.getBits(),
+                        CommunityShop.getRank(player).getDisplayName()));
             }
         });
         updateItemStacks(getInventory(), getPlayer());
