@@ -12,6 +12,22 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 1f4f65d8a49eb5187218908cde43c589d113942ebc43c5d12eea7c81f359c769
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: LUSH_BERBERIS
+                amount: 64
+            result:
+              type: LUSH_TALISMAN
+              amount: 1
 
   - id: LUSH_RING
     material: PLAYER_HEAD
@@ -26,6 +42,25 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b34bd06e200478e453cd1ebcae047ae77a12bc30018313c2da49c2b068a695af
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_LUSH_BERBERIS
+                amount: 8
+              B:
+                type: LUSH_TALISMAN
+                amount: 1
+            result:
+              type: LUSH_RING
+              amount: 1
 
   - id: LUSH_ARTIFACT
     material: PLAYER_HEAD
@@ -41,3 +76,22 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 39a9ce70dc163f3f069fc895860234cc9371ed693cbfa6e0eb4b48a9fe588c19
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_LUSH_BERBERIS
+                amount: 64
+              B:
+                type: LUSH_RING
+                amount: 1
+            result:
+              type: LUSH_ARTIFACT
+              amount: 1

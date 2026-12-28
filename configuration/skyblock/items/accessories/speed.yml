@@ -115,3 +115,25 @@ items:
         texture: 2a2c87ae5fa03345df42c12dfc957177c67c69e1400ebef7005eb13b58be6759
       - id: SELLABLE
         value: 1400000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_SUGAR_CANE
+                amount: 64
+              B:
+                type: CANE_KNOT
+                amount: 16
+              C:
+                type: SPEED_ARTIFACT
+                amount: 1
+            result:
+              type: SPEED_RELIC
+              amount: 1

@@ -14,6 +14,22 @@ items:
         texture: 4038b3fabec7e8bb9ee83f03d9284af72abe3d4a204f6220673292086b5619af
       - id: SELLABLE
         value: 100
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AA "
+              - "AA "
+              - "   "
+            ingredients:
+              A:
+                type: EMPERORS_SKULL
+                amount: 1
+            result:
+              type: EMPEROR_TALISMAN
+              amount: 1
 
   - id: EMPEROR_RING
     material: PLAYER_HEAD

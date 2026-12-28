@@ -14,6 +14,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_talisman
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "B B"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_HELIX_LOG
+                amount: 1
+              B:
+                type: ENCHANTED_RUBY_VEILSHROOM
+                amount: 1
+            result:
+              type: ACCRETION_TALISMAN
+              amount: 1
 
   - id: ACCRETION_RING
     material: PAPER
@@ -30,6 +49,28 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_ring
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "BCB"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_HELIX_LOG
+                amount: 8
+              B:
+                type: ENCHANTED_RUBY_VEILSHROOM
+                amount: 8
+              C:
+                type: ACCRETION_TALISMAN
+                amount: 1
+            result:
+              type: ACCRETION_RING
+              amount: 1
 
   - id: ACCRETION_ARTIFACT
     material: PAPER
@@ -46,3 +87,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_artifact
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - " A "
+              - "BCB"
+              - " A "
+            ingredients:
+              A:
+                type: HELIXIS
+                amount: 8
+              B:
+                type: VEILSHROOM_BUNCH
+                amount: 1
+              C:
+                type: ACCRETION_RING
+                amount: 1
+            result:
+              type: ACCRETION_ARTIFACT
+              amount: 1

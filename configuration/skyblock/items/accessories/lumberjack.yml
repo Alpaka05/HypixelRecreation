@@ -14,6 +14,22 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/lumberjack/lumberjack_talisman
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_HELIX_LOG
+                amount: 1
+            result:
+              type: LUMBERJACK_TALISMAN
+              amount: 1
 
   - id: LUMBERJACK_RING
     material: PAPER
@@ -30,6 +46,28 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/lumberjack/lumberjack_ring
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: TENDER_WOOD
+                amount: 16
+              B:
+                type: ENCHANTED_HELIX_LOG
+                amount: 16
+              C:
+                type: LUMBERJACK_TALISMAN
+                amount: 1
+            result:
+              type: LUMBERJACK_RING
+              amount: 1
 
   - id: LUMBERJACK_ARTIFACT
     material: PAPER
@@ -46,3 +84,25 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/lumberjack/lumberjack_artifact
       - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: VINESAP
+                amount: 32
+              B:
+                type: HELIXIS
+                amount: 1
+              C:
+                type: LUMBERJACK_RING
+                amount: 1
+            result:
+              type: LUMBERJACK_ARTIFACT
+              amount: 1

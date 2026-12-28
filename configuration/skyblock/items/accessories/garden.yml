@@ -91,6 +91,25 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: e1add7231c97e77a169be764a41f981cc9f542aa8c6a1336d8be2d817211bbfd
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: CONDENSED_FERMENTO
+                amount: 1
+              B:
+                type: SQUASH_RING
+                amount: 1
+            result:
+              type: FERMENTO_ARTIFACT
+              amount: 1
 
   - id: HELIANTHUS_RELIC
     material: PLAYER_HEAD
@@ -105,3 +124,22 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 2e6c711f74f92bcbe486ec7e67810a16f0d1eaaac39b80d7a650cd81d611a2e7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: CONDENSED_HELIANTHUS
+                amount: 1
+              B:
+                type: FERMENTO_ARTIFACT
+                amount: 1
+            result:
+              type: HELIANTHUS_RELIC
+              amount: 1
