@@ -21,6 +21,7 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.entity.RelativeFlags;
+import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.event.inventory.InventoryCloseEvent;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
@@ -53,6 +54,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.*;
 import net.swofty.type.skyblockgeneric.data.monogdb.CoopDatabase;
 import net.swofty.type.generic.entity.drop.ItemDrops;
+import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.event.actions.player.ActionPlayerChangeHypixelMenuDisplay;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
@@ -67,8 +69,11 @@ import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.components.AbiphoneComponent;
 import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
+import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
@@ -117,6 +122,9 @@ public class SkyBlockPlayer extends HypixelPlayer {
     private float overflowMana;
     private float vitality = 100;
     private boolean vitalityDiscovered = false;
+    /** Until when nothing can hurt this player, after an item saved their life. */
+    @Setter
+    private volatile long immuneUntil;
     @Setter
     private boolean inLaunchpad = false;
     @Setter
@@ -324,11 +332,13 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public @Nullable SkyBlockItem getAndConsumeArrow() {
+        boolean consume = !ArmorSetContext.getWornItems(this).contains(ItemType.SKELETON_MASTER_CHESTPLATE);
         // Check Inventory first
         for (int i = 0; i < 36; i++) {
             ItemStack stack = getInventory().getItemStack(i);
             SkyBlockItem item = new SkyBlockItem(stack);
             if (item.hasComponent(ArrowComponent.class)) {
+                if (!consume) return item;
                 if (item.getAmount() > 1) {
                     item.setAmount(item.getAmount() - 1);
                     getInventory().setItemStack(i, PlayerItemUpdater.playerUpdate(this, item.getItemStack()).build());
@@ -345,6 +355,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
         DatapointQuiver.PlayerQuiver quiver = getQuiver();
         SkyBlockItem item = quiver.getFirstItemInQuiver();
         if (item == null) return null;
+        if (!consume) return item;
 
         if (item.getAmount() > 1) {
             item.setAmount(item.getAmount() - 1);
@@ -497,12 +508,29 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public @Nullable ArmorSetRegistry getArmorSet() {
-        ItemType helmet = new SkyBlockItem(getHelmet()).getAttributeHandler().getPotentialType();
-        ItemType chestplate = new SkyBlockItem(getChestplate()).getAttributeHandler().getPotentialType();
-        ItemType leggings = new SkyBlockItem(getLeggings()).getAttributeHandler().getPotentialType();
-        ItemType boots = new SkyBlockItem(getBoots()).getAttributeHandler().getPotentialType();
+        return ArmorSetRegistry.getArmorSet(usableType(getBoots()), usableType(getLeggings()),
+                usableType(getChestplate()), usableType(getHelmet()));
+    }
 
-        return ArmorSetRegistry.getArmorSet(boots, leggings, chestplate, helmet);
+    private @Nullable ItemType usableType(ItemStack piece) {
+        SkyBlockItem item = new SkyBlockItem(piece);
+        return ItemRequirementsComponent.canUse(item, this) ? item.getAttributeHandler().getPotentialType() : null;
+    }
+
+    /** Whether this player is dead inside a dungeon run and only watches it. */
+    public boolean isGhost() {
+        return false;
+    }
+
+    /** The dungeon run this player is in, null outside of the Catacombs. */
+    public @Nullable DungeonRun getDungeonRun() {
+        return null;
+    }
+
+    @Override
+    public void takeKnockback(float strength, double x, double z) {
+        double multiplier = ArmorSetEffectDispatcher.getKnockbackMultiplier(this);
+        if (multiplier > 0) super.takeKnockback((float) (strength * multiplier), x, z);
     }
 
     public int getRuneLevel() {
@@ -936,6 +964,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     @Override
     public boolean damage(@NotNull Damage damage) {
+        if (System.currentTimeMillis() < immuneUntil) return false;
         damage.setAmount(ArmorEnchantments.reduceEnvironmentalDamage(this, damage));
         boolean damaged = super.damage(damage);
         if (damaged && damage.getAttacker() instanceof SkyBlockMob mob) {
@@ -1211,6 +1240,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     @Override
     public void kill() {
+        if (ArmorSetEffectDispatcher.preventDeath(this)) return;
         setHealth(Math.max(1, getMaxHealth()));
         net.swofty.type.skyblockgeneric.slayer.SlayerService.handlePlayerDeath(this);
         teleport(HypixelConst.getTypeLoader().getLoaderValues().spawnPosition().apply(getOriginServer()));
@@ -1224,7 +1254,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
         if (HypixelConst.isIslandServer()) return;
 
-        if (!isBoosterCookieActive() && !getPetData().hasActiveAbility(EternalCoinsAbility.class)) {
+        if (!isBoosterCookieActive() && !getPetData().hasActiveAbility(EternalCoinsAbility.class)
+                && getArmorSet() != ArmorSetRegistry.EMERALD) {
             double loss = getCoins() / 2 * EnchantmentBank.lostShare(this);
             double remainingLoss = PiggyBank.absorbDeath(this, loss);
             if (remainingLoss == loss) sendMessage("<c>You died and lost {:.1} coins!", loss);

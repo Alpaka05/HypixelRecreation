@@ -6,15 +6,19 @@ items:
     default_statistics:
       health: 20
     components:
-      - id: NOT_FINISHED_YET
-      - id: SELLABLE
-        value: 10.0
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: LEATHER_COLOR
         r: '255'
         g: '0'
         b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 7
+      - id: SELLABLE
+        value: 10
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -38,18 +42,22 @@ items:
     name: Mushroom Chestplate
     rarity: COMMON
     default_statistics:
-      health: 10.0
-      defense: 10.0
+      health: 10
+      defense: 10
     components:
-      - id: NOT_FINISHED_YET
-      - id: SELLABLE
-        value: 16.0
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: LEATHER_COLOR
         r: '255'
         g: '0'
         b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 7
+      - id: SELLABLE
+        value: 16
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -74,18 +82,22 @@ items:
     name: Mushroom Leggings
     rarity: COMMON
     default_statistics:
-      health: 10.0
-      defense: 5.0
+      health: 10
+      defense: 5
     components:
-      - id: NOT_FINISHED_YET
-      - id: SELLABLE
-        value: 14.0
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: LEATHER_COLOR
         r: '255'
         g: '0'
         b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 7
+      - id: SELLABLE
+        value: 14
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -110,17 +122,21 @@ items:
     name: Mushroom Boots
     rarity: COMMON
     default_statistics:
-      health: 15.0
+      health: 15
     components:
-      - id: NOT_FINISHED_YET
-      - id: SELLABLE
-        value: 8.0
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: LEATHER_COLOR
         r: '255'
         g: '0'
         b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FARMING
+            level: 7
+      - id: SELLABLE
+        value: 8
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

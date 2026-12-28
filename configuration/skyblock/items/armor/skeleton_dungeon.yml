@@ -1,0 +1,711 @@
+items:
+  - id: SKELETON_GRUNT_HELMET
+    material: LEATHER_HELMET
+    name: Skeleton Grunt Helmet
+    rarity: RARE
+    default_statistics:
+      defense: 33
+      health: 14
+      critical_damage: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '225'
+        g: '235'
+        b: '52'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_GRUNT_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Skeleton Grunt Chestplate
+    rarity: RARE
+    default_statistics:
+      defense: 38
+      health: 33
+      critical_damage: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '225'
+        g: '235'
+        b: '52'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_GRUNT_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Skeleton Grunt Leggings
+    rarity: RARE
+    default_statistics:
+      defense: 44
+      health: 22
+      critical_damage: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '225'
+        g: '235'
+        b: '52'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_GRUNT_BOOTS
+    material: LEATHER_BOOTS
+    name: Skeleton Grunt Boots
+    rarity: RARE
+    default_statistics:
+      defense: 20
+      health: 23
+      critical_damage: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '225'
+        g: '235'
+        b: '52'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_SOLDIER_HELMET
+    material: LEATHER_HELMET
+    name: Skeleton Soldier Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 26
+      health: 16
+      critical_damage: 16
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '188'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_SOLDIER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Skeleton Soldier Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 42
+      health: 26
+      critical_damage: 17
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '188'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_SOLDIER_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Skeleton Soldier Leggings
+    rarity: EPIC
+    default_statistics:
+      defense: 38
+      health: 24
+      critical_damage: 17
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '188'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_SOLDIER_BOOTS
+    material: LEATHER_BOOTS
+    name: Skeleton Soldier Boots
+    rarity: EPIC
+    default_statistics:
+      defense: 22
+      health: 14
+      critical_damage: 17
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '188'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_MASTER_HELMET
+    material: LEATHER_HELMET
+    name: Skeleton Master Helmet
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 26
+      health: 16
+      critical_damage: 22
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '107'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_MASTER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Skeleton Master Chestplate
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 42
+      health: 26
+      critical_damage: 22
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '107'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_MASTER_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Skeleton Master Leggings
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 38
+      health: 24
+      critical_damage: 22
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '107'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_MASTER_BOOTS
+    material: LEATHER_BOOTS
+    name: Skeleton Master Boots
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 22
+      health: 14
+      critical_damage: 22
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '107'
+        b: '11'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 12
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_LORD_HELMET
+    material: GOLDEN_HELMET
+    name: Skeleton Lord Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 32
+      health: 16
+      critical_damage: 19
+      critical_chance: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_LORD_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Skeleton Lord Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 52
+      health: 26
+      critical_damage: 19
+      critical_chance: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '38'
+        g: '129'
+        b: '5'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_LORD_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Skeleton Lord Leggings
+    rarity: EPIC
+    default_statistics:
+      defense: 48
+      health: 24
+      critical_damage: 19
+      critical_chance: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '38'
+        g: '129'
+        b: '5'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETON_LORD_BOOTS
+    material: LEATHER_BOOTS
+    name: Skeleton Lord Boots
+    rarity: EPIC
+    default_statistics:
+      defense: 28
+      health: 14
+      critical_damage: 19
+      critical_chance: 1
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '38'
+        g: '129'
+        b: '5'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: SKELETOR_HELMET
+    material: PLAYER_HEAD
+    name: Skeletor Helmet
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 25
+      health: 15
+      critical_damage: 20
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 89d074ad9b9971879eb325bddff3675f7224856bd6d569fc8d483c133d73005d
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 5000
+  - id: SKELETOR_CHESTPLATE
+    material: CHAINMAIL_CHESTPLATE
+    name: Skeletor Chestplate
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 40
+      health: 25
+      critical_damage: 20
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '145'
+        g: '143'
+        b: '137'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 5000
+  - id: SKELETOR_LEGGINGS
+    material: CHAINMAIL_LEGGINGS
+    name: Skeletor Leggings
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 36
+      health: 22
+      critical_damage: 20
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '145'
+        g: '143'
+        b: '137'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 5000
+  - id: SKELETOR_BOOTS
+    material: CHAINMAIL_BOOTS
+    name: Skeletor Boots
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 20
+      health: 13
+      critical_damage: 20
+      critical_chance: 2
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '145'
+        g: '143'
+        b: '137'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 5000

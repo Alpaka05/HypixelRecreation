@@ -9,6 +9,12 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '147'
+        b: '0'
+      - id: SELLABLE
+        value: 38000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -38,6 +44,12 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '147'
+        b: '0'
+      - id: SELLABLE
+        value: 61000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -67,6 +79,12 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '147'
+        b: '0'
+      - id: SELLABLE
+        value: 53000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -96,6 +114,12 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '147'
+        b: '0'
+      - id: SELLABLE
+        value: 30000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.set.effects;
 
+import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -36,8 +37,8 @@ public final class MagmaLordLordsBlessingEffect extends ArmorSetEffect {
     }
 
     @Override
-    public ItemStatistics getStatisticsAgainst(ArmorSetContext context, SkyBlockMob mob) {
-        return mob.getMobTypes().contains(MobType.MAGMATIC)
+    public ItemStatistics getStatisticsAgainst(ArmorSetContext context, LivingEntity enemy) {
+        return enemy instanceof SkyBlockMob mob && mob.getMobTypes().contains(MobType.MAGMATIC)
                 ? baseStatistic(MAGIC_FIND, magicFind(context)) : ItemStatistics.empty();
     }
 

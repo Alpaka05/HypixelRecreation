@@ -1,0 +1,681 @@
+items:
+  - id: ROTTEN_HELMET
+    material: LEATHER_HELMET
+    name: Rotten Helmet
+    rarity: RARE
+    default_statistics:
+      health: 70
+      strength: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '158'
+        g: '112'
+        b: '3'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: ROTTEN_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Rotten Chestplate
+    rarity: RARE
+    default_statistics:
+      health: 125
+      strength: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '1'
+        g: '125'
+        b: '49'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: ROTTEN_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Rotten Leggings
+    rarity: RARE
+    default_statistics:
+      health: 110
+      strength: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '1'
+        g: '125'
+        b: '49'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: ROTTEN_BOOTS
+    material: LEATHER_BOOTS
+    name: Rotten Boots
+    rarity: RARE
+    default_statistics:
+      health: 60
+      strength: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '158'
+        g: '112'
+        b: '3'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_SOLDIER_HELMET
+    material: LEATHER_HELMET
+    name: Zombie Soldier Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 43
+      health: 21
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '208'
+        g: '127'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_SOLDIER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Zombie Soldier Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 81
+      health: 43
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '208'
+        g: '127'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_SOLDIER_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Zombie Soldier Leggings
+    rarity: EPIC
+    default_statistics:
+      defense: 71
+      health: 34
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '208'
+        g: '127'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_SOLDIER_BOOTS
+    material: LEATHER_BOOTS
+    name: Zombie Soldier Boots
+    rarity: EPIC
+    default_statistics:
+      defense: 36
+      health: 17
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '208'
+        g: '127'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 9
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 240}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_KNIGHT_HELMET
+    material: GOLDEN_HELMET
+    name: Zombie Knight Helmet
+    rarity: EPIC
+    default_statistics:
+      speed: 5
+      defense: 54
+      strength: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 14
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 320}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_KNIGHT_CHESTPLATE
+    material: GOLDEN_CHESTPLATE
+    name: Zombie Knight Chestplate
+    rarity: EPIC
+    default_statistics:
+      speed: 5
+      defense: 96
+      strength: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 14
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 320}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_KNIGHT_LEGGINGS
+    material: GOLDEN_LEGGINGS
+    name: Zombie Knight Leggings
+    rarity: EPIC
+    default_statistics:
+      speed: 5
+      defense: 85
+      strength: 15
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 14
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 320}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_KNIGHT_BOOTS
+    material: GOLDEN_BOOTS
+    name: Zombie Knight Boots
+    rarity: EPIC
+    default_statistics:
+      speed: 5
+      defense: 46
+      strength: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 14
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 320}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_COMMANDER_HELMET
+    material: LEATHER_HELMET
+    name: Zombie Commander Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 22
+      health: 39
+      strength: 8
+      intelligence: 4
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '213'
+        g: '18'
+        b: '48'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 18
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_COMMANDER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Zombie Commander Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 35
+      health: 59
+      strength: 8
+      intelligence: 4
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '213'
+        g: '18'
+        b: '48'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 18
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_COMMANDER_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Zombie Commander Leggings
+    rarity: EPIC
+    default_statistics:
+      defense: 30
+      health: 51
+      strength: 8
+      intelligence: 4
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '213'
+        g: '18'
+        b: '48'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 18
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_COMMANDER_BOOTS
+    material: LEATHER_BOOTS
+    name: Zombie Commander Boots
+    rarity: EPIC
+    default_statistics:
+      defense: 17
+      health: 32
+      strength: 8
+      intelligence: 4
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '213'
+        g: '18'
+        b: '48'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 18
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_LORD_HELMET
+    material: GOLDEN_HELMET
+    name: Zombie Lord Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 25
+      health: 56
+      strength: 7
+      intelligence: 7
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_LORD_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Zombie Lord Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 39
+      health: 85
+      strength: 7
+      intelligence: 7
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '155'
+        g: '1'
+        b: '193'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_LORD_LEGGINGS
+    material: LEATHER_LEGGINGS
+    name: Zombie Lord Leggings
+    rarity: EPIC
+    default_statistics:
+      defense: 33
+      health: 73
+      strength: 7
+      intelligence: 7
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: LEGGINGS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '155'
+        g: '1'
+        b: '193'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1
+  - id: ZOMBIE_LORD_BOOTS
+    material: LEATHER_BOOTS
+    name: Zombie Lord Boots
+    rarity: EPIC
+    default_statistics:
+      defense: 19
+      health: 45
+      strength: 7
+      intelligence: 7
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BOOTS
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '155'
+        g: '1'
+        b: '193'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 25
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+      - id: SELLABLE
+        value: 1

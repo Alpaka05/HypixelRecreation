@@ -1,13 +1,15 @@
 items:
   - id: EMERALD_ARMOR_HELMET
-    material: LEATHER_HELMET
-    name: Emerald Armor Helmet
+    material: EMERALD_BLOCK
+    name: Emerald Helmet
     rarity: EPIC
     default_statistics:
-      defense: 50
+      defense: 100
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SELLABLE
+        value: 384000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -28,13 +30,19 @@ items:
               amount: 1
   - id: EMERALD_ARMOR_CHESTPLATE
     material: LEATHER_CHESTPLATE
-    name: Emerald Armor Chestplate
+    name: Emerald Chestplate
     rarity: EPIC
     default_statistics:
-      defense: 100
+      defense: 200
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: SELLABLE
+        value: 615000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -56,13 +64,19 @@ items:
               amount: 1
   - id: EMERALD_ARMOR_LEGGINGS
     material: LEATHER_LEGGINGS
-    name: Emerald Armor Leggings
+    name: Emerald Leggings
     rarity: EPIC
     default_statistics:
-      defense: 75
+      defense: 150
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: SELLABLE
+        value: 540000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -84,13 +98,19 @@ items:
               amount: 1
   - id: EMERALD_ARMOR_BOOTS
     material: LEATHER_BOOTS
-    name: Emerald Armor Boots
+    name: Emerald Boots
     rarity: EPIC
     default_statistics:
-      defense: 45
+      defense: 90
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '255'
+        b: '0'
+      - id: SELLABLE
+        value: 310000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.hub.gui.GUIShopOphelia;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 
@@ -42,7 +43,7 @@ public class NPCOphelia extends HypixelNPC{
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        e.player().notImplemented();
+        e.player().openView(new GUIShopOphelia());
     }
 
 }

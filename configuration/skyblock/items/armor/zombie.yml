@@ -9,6 +9,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+      - id: SELLABLE
+        value: 250000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -22,11 +36,11 @@ items:
               A:
                 type: ENCHANTED_ROTTEN_FLESH
                 amount: 1
-              O:
-                type: AIR
-                amount: 1
               B:
                 type: ZOMBIE_HEART
+                amount: 1
+              O:
+                type: AIR
                 amount: 1
             result:
               type: ZOMBIE_CHESTPLATE
@@ -41,6 +55,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 120}]
+      - id: SELLABLE
+        value: 185000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -73,6 +101,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 35}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 100}]
+      - id: SELLABLE
+        value: 120000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -85,11 +127,11 @@ items:
               A:
                 type: ENCHANTED_ROTTEN_FLESH
                 amount: 1
-              O:
-                type: AIR
-                amount: 1
               B:
                 type: ZOMBIE_HEART
+                amount: 1
+              O:
+                type: AIR
                 amount: 1
             result:
               type: ZOMBIE_BOOTS

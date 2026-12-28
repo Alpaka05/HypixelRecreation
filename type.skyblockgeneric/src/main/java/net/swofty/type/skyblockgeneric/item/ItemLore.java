@@ -488,10 +488,16 @@ public class ItemLore {
 				int activePieces = effect.getRequiredItems().isEmpty()
 						? context.wornPieces()
 						: (int) effect.getRequiredItems().stream().filter(wornItems::contains).count();
+				List<String> description = effect.getDescription(context, item);
+				if (description.isEmpty()) continue;
 				if (!first) section.line(Text.empty());
 				first = false;
-				section.line(Text.key("items.lore.armor_bonus", effect.getType().getDisplayName(), effect.getName(), activePieces, requiredPieces));
-				effect.getDescription(context, item).forEach(line -> section.line(Text.parseLenient("<gray>" + line)));
+				if (requiredPieces > 1) {
+					section.line(Text.key("items.lore.armor_bonus", effect.getType().getDisplayName(), effect.getName(), activePieces, requiredPieces));
+				} else if (!effect.getName().isEmpty()) {
+					section.line(Text.key("items.lore.armor_piece_bonus", effect.getType().getDisplayName(), effect.getName()));
+				}
+				description.forEach(line -> section.line(Text.parseLenient("<gray>" + line)));
 			}
 		}
 	}

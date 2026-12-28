@@ -28,7 +28,7 @@ public enum CentauriItemCategory {
     EQUIPMENT("Equipment", Material.LEATHER_HORSE_ARMOR, item -> isReforgedAs(item, ReforgeType.EQUIPMENT)),
     SWORDS("Swords", Material.DIAMOND_SWORD, item -> isMeleeWeapon(item) && !isSpecialWeapon(item)),
     BOWS("Bows", Material.BOW, item -> isReforgedAs(item, ReforgeType.BOWS), BowComponent.class, ShortBowComponent.class),
-    OTHER_WEAPONS("Wands & Other Weapons", Material.BLAZE_ROD, CentauriItemCategory::isMeleeWeapon,
+    OTHER_WEAPONS("Wands & Other Weapons", Material.BLAZE_ROD, item -> isMeleeWeapon(item) || idContainsWord(item, "WAND_OF"),
             ArrowComponent.class),
     TOOLS("Tools", Material.GOLDEN_PICKAXE, item -> isReforgedAs(item,
             ReforgeType.PICKAXES, ReforgeType.AXES, ReforgeType.HOES, ReforgeType.VACUUMS)

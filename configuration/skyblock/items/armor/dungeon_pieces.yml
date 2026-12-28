@@ -1,0 +1,427 @@
+items:
+  - id: STARRED_BONZO_MASK
+    material: PLAYER_HEAD
+    name: "Bonzo's Mask"
+    rarity: RARE
+    default_statistics:
+      defense: 100
+      health: 125
+      intelligence: 150
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 12716ecbf5b8da00b05f316ec6af61e8bd02805b21eb8e440151468dc656549c
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: BONZO_FRAGMENT
+                amount: 1
+              B:
+                type: BONZO_MASK
+                amount: 1
+            result:
+              type: STARRED_BONZO_MASK
+              amount: 1
+  - id: SPIRIT_MASK
+    material: PLAYER_HEAD
+    name: Spirit Mask
+    rarity: EPIC
+    default_statistics:
+      speed: 15
+      defense: 50
+      health: 100
+      intelligence: 20
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 9bbe721d7ad8ab965f08cbec0b834f779b5197f79da4aea3d13d253ece9dec2
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 15
+          - type: DUNGEON_TIER
+            dungeon: MASTER_CATACOMBS
+            tier: 4
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 200}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+      - id: SELLABLE
+        value: 20000
+  - id: DARK_GOGGLES
+    material: PLAYER_HEAD
+    name: Dark Goggles
+    rarity: RARE
+    default_statistics:
+      ability_damage: 25
+      intelligence: 150
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 29319525825f1f30727eb940d3a06426bc4cec07fbd80af5cd146e3eb3879f68
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: SHADOW_GOGGLES
+    material: PLAYER_HEAD
+    name: Shadow Goggles
+    rarity: EPIC
+    default_statistics:
+      ability_damage: 35
+      intelligence: 200
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: c465a847e114ef62e7833cbfb2fe5de5764bab5f10af125fd2d316238268279f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+  - id: WITHER_GOGGLES
+    material: PLAYER_HEAD
+    name: Wither Goggles
+    rarity: EPIC
+    default_statistics:
+      ability_damage: 45
+      intelligence: 300
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 37ceb8f0758e2d8ac49de6f977603c7bfc23fd82a8574810a45f5e97c6436d79
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 80}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]
+  - id: MENDER_HELMET
+    material: PLAYER_HEAD
+    name: Mender Helmet
+    rarity: RARE
+    default_statistics:
+      health: 80
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 13301950a1e80cdfee82cfca4cb0d8aeea712fe3331ccd7e1e55722230bd43ff
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: MENDER_FEDORA
+    material: PLAYER_HEAD
+    name: Mender Fedora
+    rarity: EPIC
+    default_statistics:
+      health: 220
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 52d0e7b60fadf9b0805aa866ed7bd2980abea0812db2b7150752a71fbf2e20ef
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 150}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+  - id: MENDER_CROWN
+    material: PLAYER_HEAD
+    name: Mender Crown
+    rarity: EPIC
+    default_statistics:
+      health: 270
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 6c7e1070d12581bd48e80f59054e92412e453a627ed2988b3a5a35fd5c708e0d
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 150}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+  - id: STONE_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Stone Chestplate
+    rarity: RARE
+    default_statistics:
+      defense: 130
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '217'
+        g: '217'
+        b: '217'
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: METAL_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Metal Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 230
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '217'
+        g: '217'
+        b: '217'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 150}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+      - id: SELLABLE
+        value: 1
+  - id: STEEL_CHESTPLATE
+    material: LEATHER_CHESTPLATE
+    name: Steel Chestplate
+    rarity: EPIC
+    default_statistics:
+      defense: 330
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: DUNGEON_ITEM
+      - id: LEATHER_COLOR
+        r: '217'
+        g: '217'
+        b: '217'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 150}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+  - id: SNIPER_HELMET
+    material: PLAYER_HEAD
+    name: Sniper Helmet
+    rarity: EPIC
+    default_statistics:
+      defense: 10
+      health: 100
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: b18c071f080dba50a62a6263ff724edc157ce4fb4883cceff2491d5bbde830c1
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_SKILL
+            dungeon: CATACOMBS
+            level: 8
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 80}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 160}]
+      - id: SELLABLE
+        value: 1
+  - id: PRECURSOR_EYE
+    material: PLAYER_HEAD
+    name: Precursor Eye
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 222
+      health: 222
+      intelligence: 222
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 72c0683b2019ca3d3947273e394bfca1b4d71b61b67b39474c2d6d73a9b67508
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 50000
+            items:
+              - FINE_RUBY_GEM:20
+          - gemstone: AMETHYST
+            coins: 100000
+            items:
+              - FINE_AMETHYST_GEM:40
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 300}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 1200}]
+      - id: SELLABLE
+        value: 1000
+      - id: NOT_FINISHED_YET

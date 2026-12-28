@@ -9,19 +9,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
-      - id: LEATHER_COLOR
-        r: '80'
-        g: '0'
-        b: '120'
+      - id: SKULL_HEAD
+        texture: f715ca0f742544ae3ca104297578c2ed700ea3a54980413512f5e7a0bc06729a
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
       - id: SELLABLE
-        value: 10000
-      - id: TRACKED_UNIQUE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
-      - id: SKULL_HEAD
-        texture: f715ca0f742544ae3ca104297578c2ed700ea3a54980413512f5e7a0bc06729a
   - id: END_CHESTPLATE
     material: CHAINMAIL_CHESTPLATE
     name: Ender Chestplate
@@ -32,13 +34,15 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
-      - id: LEATHER_COLOR
-        r: '80'
-        g: '0'
-        b: '120'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
       - id: SELLABLE
-        value: 10000
-      - id: TRACKED_UNIQUE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
@@ -53,13 +57,15 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
-      - id: LEATHER_COLOR
-        r: '80'
-        g: '0'
-        b: '120'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
       - id: SELLABLE
-        value: 10000
-      - id: TRACKED_UNIQUE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
@@ -74,13 +80,15 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
-      - id: LEATHER_COLOR
-        r: '80'
-        g: '0'
-        b: '120'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
       - id: SELLABLE
-        value: 10000
-      - id: TRACKED_UNIQUE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
       - id: MUSEUM
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
@@ -94,6 +102,14 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '0'
+        g: '0'
+        b: '0'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 14
       - id: SELLABLE
-        value: 10000
-      - id: TRACKED_UNIQUE
+        value: 5000

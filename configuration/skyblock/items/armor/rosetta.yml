@@ -1,53 +1,45 @@
 items:
   - id: ROSETTA_BOOTS
     material: DIAMOND_BOOTS
-    name: Rosetta's Boots
+    name: "Rosetta's Boots"
     rarity: UNCOMMON
     default_statistics:
       defense: 20
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Rosetta's Boots
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: SELLABLE
-        value: 480.0
+        value: 480
   - id: ROSETTA_CHESTPLATE
     material: DIAMOND_CHESTPLATE
-    name: Rosetta's Chestplate
+    name: "Rosetta's Chestplate"
     rarity: UNCOMMON
     default_statistics:
-      defense: 40.0
+      defense: 40
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Rosetta's Chestplate
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: SELLABLE
-        value: 660.0
+        value: 660
   - id: ROSETTA_HELMET
     material: DIAMOND_HELMET
-    name: Rosetta's Helmet
+    name: "Rosetta's Helmet"
     rarity: UNCOMMON
     default_statistics:
-      defense: 20.0
+      defense: 20
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Rosetta's Helmet
       - id: SELLABLE
-        value: 525.0
+        value: 525
   - id: ROSETTA_LEGGINGS
     material: DIAMOND_LEGGINGS
-    name: Rosetta's Leggings
+    name: "Rosetta's Leggings"
     rarity: UNCOMMON
     default_statistics:
-      defense: 30.0
+      defense: 30
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Rosetta's Leggings
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: SELLABLE
-        value: 600.0
+        value: 600

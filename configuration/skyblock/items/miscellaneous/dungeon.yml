@@ -180,24 +180,36 @@ items:
       - id: SKULL_HEAD
         texture: 57ccd36dc8f72adcb1f8c8e61ee82cd96ead140cf2a16a1366be9b5a8e3cc3fc
   - id: BONZO_MASK
-    rarity: RARE
     material: PLAYER_HEAD
-    name: "Bonzos Mask"
+    name: "Bonzo's Mask"
+    rarity: RARE
     default_statistics:
       health: 100
       defense: 100
       intelligence: 100
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Bonzo's Mask
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 12716ecbf5b8da00b05f316ec6af61e8bd02805b21eb8e440151468dc656549c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
             dungeon: CATACOMBS
             tier: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
   - id: BALLOON_SNAKE
     material: PAPER
     name: "Balloon Snake"

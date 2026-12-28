@@ -12,6 +12,7 @@ import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import org.jetbrains.annotations.Nullable;
@@ -83,6 +84,7 @@ public final class AttackService {
         if (target instanceof SlayerBossMob boss) effectiveFerocity *= boss.getAbility().ferocityMultiplier();
         int extraHits = calculateExtraHits(effectiveFerocity, ThreadLocalRandom.current().nextDouble(100D));
 
+        if (extraHits > 0) ArmorSetEffectDispatcher.onFerocity(attacker, target);
         for (int hit = 0; hit < extraHits; hit++) {
             int delay = EXTRA_HIT_DELAY_TICKS * (hit + 1);
             MinecraftServer.getSchedulerManager().scheduleTask(

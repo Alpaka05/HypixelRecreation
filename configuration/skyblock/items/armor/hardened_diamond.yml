@@ -8,6 +8,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 15}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+      - id: SELLABLE
+        value: 3200
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -35,6 +49,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 15}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+      - id: SELLABLE
+        value: 5120
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -63,6 +91,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 15}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+      - id: SELLABLE
+        value: 4480
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -91,6 +133,20 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 15}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 20}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 25}]
+      - id: SELLABLE
+        value: 2560
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

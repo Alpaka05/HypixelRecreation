@@ -18,6 +18,43 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 99cc8ba26793218f6f6491947a1837fd52878701f33f76bbe2883a45aba8ab8f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 125}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 150}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+            ingredients:
+              A:
+                type: HOLY_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: HOLY_DRAGON_HELMET
+              amount: 1
   - id: HOLY_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Holy Dragon Chestplate
@@ -35,6 +72,48 @@ items:
               - FINE_RUBY_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '71'
+        g: '209'
+        b: '71'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 70}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 110}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 150}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 190}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 230}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: HOLY_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: HOLY_DRAGON_CHESTPLATE
+              amount: 1
   - id: HOLY_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Holy Dragon Leggings
@@ -52,6 +131,48 @@ items:
               - FINE_RUBY_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '71'
+        g: '209'
+        b: '71'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 60}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 90}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 120}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 150}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 180}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: HOLY_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: HOLY_DRAGON_LEGGINGS
+              amount: 1
   - id: HOLY_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Holy Dragon Boots
@@ -69,3 +190,44 @@ items:
               - FINE_RUBY_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '71'
+        g: '209'
+        b: '71'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 100}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 125}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 150}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: HOLY_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: HOLY_DRAGON_BOOTS
+              amount: 1

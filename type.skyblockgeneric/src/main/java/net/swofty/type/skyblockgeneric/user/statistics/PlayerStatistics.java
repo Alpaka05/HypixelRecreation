@@ -166,21 +166,11 @@ public class PlayerStatistics {
             total = ItemStatistics.add(total, itemStatistics(item, causer, enemy));
         }
 		List<ArmorSetRegistry> wornSets = getWornArmorSets();
-		if (player.getArmorSet() == ArmorSetRegistry.ENDER
-					&& player.getRegion() != null
-					&& switch (player.getRegion().getType()) {
-                        case THE_END, THE_END_NEST, VOID_SEPULTURE, DRAGONS_NEST -> true;
-						default -> false;
-					}) {
-				total = ItemStatistics.multiply(total, 2);
-			}
 		for (ArmorSetRegistry armorSetRegistry : wornSets) {
 			ArmorSet armorSet = armorSetRegistry.create();
 			total = ItemStatistics.add(total, armorSet.getStatistics(player));
 		}
-        if (enemy instanceof SkyBlockMob mob) {
-            total = ItemStatistics.add(total, ArmorSetEffectDispatcher.statisticsAgainst(player, mob));
-        }
+        if (enemy != null) total = ItemStatistics.add(total, ArmorSetEffectDispatcher.getStatisticsAgainst(player, enemy));
         return total;
     }
 
@@ -343,7 +333,7 @@ public class PlayerStatistics {
         for (ArmorSetRegistry registry : getWornArmorSets()) {
             ArmorSetContext context = ArmorSetContext.of(registry, player);
             for (ArmorSetEffect effect : registry.getEffects()) {
-                if (effect.isActive(context)) total = effect.convertStatistics(total);
+                if (effect.isActive(context)) total = effect.convertStatistics(context, total);
             }
         }
         return total;
@@ -452,8 +442,7 @@ public class PlayerStatistics {
     }
 
 	private List<ArmorSetRegistry> getWornArmorSets() {
-		Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
-		return Arrays.stream(ArmorSetRegistry.values()).filter(set -> set.getWornPieceCount(wornItems) > 0).toList();
+		return ArmorSetRegistry.getWornSets(ArmorSetContext.getWornItems(player));
 	}
 
     /**
@@ -943,7 +932,9 @@ public class PlayerStatistics {
 
     private static void updateMovementSpeed(SkyBlockPlayer player, ItemStatistics statistics) {
         if (player.isSpeedManaged()) return;
-        double speed = statistics.getOverall(ItemStatistic.SPEED);
+        double speed = Math.min(statistics.getBase(ItemStatistic.SPEED) * statistics.getAdditive(ItemStatistic.SPEED)
+                * statistics.getMultiplicative(ItemStatistic.SPEED),
+                ItemStatistic.SPEED.getCap() + ArmorSetEffectDispatcher.getSpeedCapBonus(player));
         player.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue((float) (speed / 1000));
     }
 

@@ -9,6 +9,11 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 4
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -22,11 +27,11 @@ items:
               A:
                 type: ENCHANTED_DIAMOND
                 amount: 32
-              O:
-                type: AIR
-                amount: 1
               B:
                 type: REVENANT_VISCERA
+                amount: 1
+              O:
+                type: AIR
                 amount: 1
             result:
               type: REVENANT_CHESTPLATE
@@ -41,6 +46,11 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 4
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -73,6 +83,11 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 4
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -85,11 +100,11 @@ items:
               A:
                 type: ENCHANTED_DIAMOND
                 amount: 32
-              O:
-                type: AIR
-                amount: 1
               B:
                 type: REVENANT_VISCERA
+                amount: 1
+              O:
+                type: AIR
                 amount: 1
             result:
               type: REVENANT_BOOTS

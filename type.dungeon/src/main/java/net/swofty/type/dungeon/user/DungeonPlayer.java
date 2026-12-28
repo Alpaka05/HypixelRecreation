@@ -12,6 +12,9 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.TextBody;
 import net.swofty.type.dungeon.run.CatacombsGame;
+import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
+import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -19,7 +22,7 @@ import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -34,7 +37,6 @@ public class DungeonPlayer extends SkyBlockPlayer {
     private volatile @Nullable CatacombsGame game;
     private volatile boolean ghost;
     private volatile long maskReadyAt;
-    private volatile long immuneUntil;
 
     public DungeonPlayer(@NotNull GameProfile gameProfile, @NotNull PlayerConnection playerConnection) {
         super(gameProfile, playerConnection);
@@ -46,14 +48,21 @@ public class DungeonPlayer extends SkyBlockPlayer {
     }
 
     @Override
+    public @Nullable DungeonRun getDungeonRun() {
+        CatacombsGame current = game;
+        return current == null ? null : current.getDungeonRun();
+    }
+
+    @Override
     public boolean damage(@NotNull Damage damage) {
         CatacombsGame current = game;
-        if (ghost || current == null || !current.isRunning() || System.currentTimeMillis() < immuneUntil) return false;
+        if (ghost || current == null || !current.isRunning()) return false;
         return super.damage(damage);
     }
 
     @Override
     public void kill() {
+        if (!ghost && ArmorSetEffectDispatcher.preventDeath(this)) return;
         setHealth(getMaxHealth());
         CatacombsGame current = game;
         if (current != null && !savedByMask()) current.onDeath(this);
@@ -62,10 +71,11 @@ public class DungeonPlayer extends SkyBlockPlayer {
     /** Bonzo's Mask: survive a deadly hit with full health, briefly immune and stronger. */
     private boolean savedByMask() {
         long now = System.currentTimeMillis();
-        if (ghost || now < maskReadyAt || Arrays.stream(getArmor()).noneMatch(item -> item != null
-                && item.getAttributeHandler().getPotentialType() == ItemType.BONZO_MASK)) return false;
+        Set<ItemType> wornItems = ArmorSetContext.getWornItems(this);
+        if (ghost || now < maskReadyAt || !wornItems.contains(ItemType.BONZO_MASK)
+                && !wornItems.contains(ItemType.STARRED_BONZO_MASK)) return false;
         maskReadyAt = now + MASK_COOLDOWN_MS - MASK_COOLDOWN_REDUCTION_MS * getDungeonData().catacombsLevel();
-        immuneUntil = now + MASK_EFFECT_MS;
+        setImmuneUntil(now + MASK_EFFECT_MS);
         getStatistics().boostStatistic(TemporaryStatistic.builder()
                 .withStatistics(ItemStatistics.builder().withBase(ItemStatistic.STRENGTH, 20D).build())
                 .withExpirationInMs(MASK_EFFECT_MS)

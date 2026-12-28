@@ -43,13 +43,13 @@ public record ArmorSetContext(
         return new ArmorSetContext(registry, player, wornItems, registry.getWornPieceCount(wornItems));
     }
 
+    /** The worn pieces the player meets the requirements of; the others give neither statistics nor bonuses. */
     public static Set<ItemType> getWornItems(SkyBlockPlayer player) {
         Set<ItemType> wornItems = EnumSet.noneOf(ItemType.class);
         for (SkyBlockItem item : player.getArmor()) {
-            if (item == null) continue;
+            if (item == null || !ItemRequirementsComponent.canUse(item, player)) continue;
             ItemType itemType = item.getAttributeHandler().getPotentialType();
             if (itemType == null) continue;
-            if (KuudraTier.isKuudraArmor(itemType) && !ItemRequirementsComponent.canUse(item, player)) continue;
             wornItems.add(itemType);
         }
         wornItems.addAll(CrimsonEquipment.getWorn(player));

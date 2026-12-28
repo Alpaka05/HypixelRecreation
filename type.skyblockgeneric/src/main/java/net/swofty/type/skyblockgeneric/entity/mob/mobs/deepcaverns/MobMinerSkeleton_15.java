@@ -83,11 +83,11 @@ public class MobMinerSkeleton_15 extends BestiaryMob implements RegionPopulator 
                         new MobLootTable.Drop(ItemType.BONE, 3, 100, BestiaryDropRarity.COMMON),
                         new MobLootTable.Drop(ItemType.EXP_SHARE_CORE, 1, 0.01, BestiaryDropRarity.RNGESUS),
                         new MobLootTable.Drop(ItemType.BONE_DYE, 1, 0.000033, BestiaryDropRarity.RNGESUS)),
-                MobLootTable.Pool.weighted("diamond_tank", 0.96,
-                        new MobLootTable.Drop(ItemType.MINER_ARMOR_BOOTS, 1, 1, BestiaryDropRarity.RARE),
-                        new MobLootTable.Drop(ItemType.MINER_ARMOR_LEGGINGS, 1, 1, BestiaryDropRarity.RARE),
-                        new MobLootTable.Drop(ItemType.MINER_ARMOR_CHESTPLATE, 1, 1, BestiaryDropRarity.RARE),
-                        new MobLootTable.Drop(ItemType.MINER_ARMOR_HELMET, 1, 1, BestiaryDropRarity.RARE)));
+                MobLootTable.Pool.weighted("diamond_tank", 0.9,
+                        new MobLootTable.Drop(ItemType.MINER_ARMOR_BOOTS, 1, 2.5, BestiaryDropRarity.RARE),
+                        new MobLootTable.Drop(ItemType.MINER_ARMOR_LEGGINGS, 1, 2.5, BestiaryDropRarity.RARE),
+                        new MobLootTable.Drop(ItemType.MINER_ARMOR_CHESTPLATE, 1, 2.5, BestiaryDropRarity.RARE),
+                        new MobLootTable.Drop(ItemType.MINER_ARMOR_HELMET, 1, 2.5, BestiaryDropRarity.RARE)));
 	}
 
 	@Override

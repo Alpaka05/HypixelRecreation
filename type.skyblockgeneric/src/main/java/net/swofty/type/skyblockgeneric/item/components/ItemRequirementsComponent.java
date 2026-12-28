@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.item.components;
 import net.swofty.commons.text.Text;
 import lombok.Getter;
 import net.swofty.commons.StringUtility;
+import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
@@ -80,6 +81,10 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
                         || SlayerService.slayerLevel(player, slayer) >= level;
             }
             if (type == Type.KUUDRA) return KuudraTier.valueOf(category).isCompletedBy(player);
+            if (type == Type.DUNGEON_SKILL) return player.getDungeonData().catacombsLevel() >= level;
+            if (type == Type.DUNGEON_TIER) {
+                return category.equals("CATACOMBS") && player.getDungeonData().completions(CatacombsFloor.byNumber(level)) > 0;
+            }
             if (type != Type.SKILL) return true;
             try {
                 SkillCategories skill = SkillCategories.valueOf(category);
@@ -103,8 +108,9 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
         public String display() {
             return switch (type) {
                 case SKILL -> category.substring(0, 1) + category.substring(1).toLowerCase() + " " + level;
-                case DUNGEON_SKILL -> category + " level " + level;
-                case DUNGEON_TIER -> category + " floor " + level + " completion";
+                case DUNGEON_SKILL -> "Catacombs Skill " + level;
+                case DUNGEON_TIER -> (category.equals("CATACOMBS") ? "" : "Master Mode ")
+                        + "The Catacombs Floor " + StringUtility.getAsRomanNumeral(level) + " Completion";
                 case SLAYER -> SlayerType.valueOf(category).categoryName() + " Slayer " + level;
                 case HEART_OF_THE_MOUNTAIN -> "Heart of the Mountain Tier " + level;
                 case KUUDRA -> "Kuudra " + StringUtility.toNormalCase(category) + " Tier Completion";

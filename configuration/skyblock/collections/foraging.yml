@@ -16,11 +16,6 @@ collections:
     - type: XP
       data:
         xp: 4
-  - amount: 250
-    rewards:
-    - type: XP
-      data:
-        xp: 4
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: LEAFLET_HELMET
@@ -33,6 +28,11 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: LEAFLET_BOOTS
+  - amount: 250
+    rewards:
+    - type: XP
+      data:
+        xp: 4
   - amount: 500
     rewards:
     - type: XP
@@ -349,6 +349,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_BOOTS
   - amount: 10000
     rewards:
     - type: XP

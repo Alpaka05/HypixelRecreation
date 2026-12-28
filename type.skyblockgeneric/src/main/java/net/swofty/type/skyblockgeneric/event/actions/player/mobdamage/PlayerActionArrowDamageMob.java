@@ -81,7 +81,8 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         if (ammunition != null) playerStats = ItemStatistics.add(playerStats, ammunition);
 
         Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics(), mob);
-        double damage = (hit.getKey() + EnchantmentSoulEater.consume(shooter, mob, hit.getValue())) * multiplier;
+        double damage = (hit.getKey() + EnchantmentSoulEater.consume(shooter, mob, hit.getValue())) * multiplier
+                * ArmorSetEffectDispatcher.getArrowDamageMultiplier(shooter, mob);
         if (mob instanceof SlayerBossMob boss) {
             damage *= boss.getAbility().arrowDamageMultiplier(new SkyBlockItem(shooter.getItemInMainHand()));
         }

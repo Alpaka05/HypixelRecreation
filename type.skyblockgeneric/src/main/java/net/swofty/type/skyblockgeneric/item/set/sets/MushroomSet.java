@@ -19,9 +19,7 @@ public class MushroomSet implements ArmorSet, SetEvents {
     public ArrayList<String> getDescription() {
         return new ArrayList<>(List.of(
                 "<7>Grants the wearer permanent <a>Night",
-                "<a>Vision <7>while worn. During the night,",
-                "the stats of the armor pieces are",
-                "<a>tripled<7>."
+                "<a>Vision <7>while worn."
         ));
     }
 

@@ -3,9 +3,11 @@ package net.swofty.type.skyblockgeneric.item.updater;
 import lombok.Getter;
 import net.minestom.server.color.Color;
 import net.minestom.server.component.DataComponents;
+import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.entity.PlayerSkin;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.minestom.server.item.component.Equippable;
 import net.minestom.server.item.component.PotionContents;
 import net.minestom.server.network.player.ResolvableProfile;
 import net.minestom.server.potion.PotionType;
@@ -21,6 +23,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.EnchantedComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemModelComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
+import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.TrackedUniqueComponent;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import org.json.JSONObject;
@@ -31,6 +34,9 @@ import java.util.UUID;
 
 @Getter
 public class NonPlayerItemUpdater {
+    private static final Equippable HELMET_SLOT = new Equippable(EquipmentSlot.HELMET, Equippable.DEFAULT_EQUIP_SOUND,
+            null, null, null, false, false, false, false, false, Equippable.DEFAULT_SHEARING_SOUND);
+
     private final SkyBlockItem item;
     private final ItemStack.Builder stack;
 
@@ -51,6 +57,15 @@ public class NonPlayerItemUpdater {
 
     public NonPlayerItemUpdater(ItemStack.Builder item) {
         this(item.build());
+    }
+
+    /** The client only lets blocks like Oak Leaves into the helmet slot when the item says so itself. */
+    static void makeWearable(SkyBlockItem item, Material material, ItemStack.Builder stack) {
+        if (item.hasComponent(StandardItemComponent.class)
+                && item.getComponent(StandardItemComponent.class).getType() == StandardItemComponent.StandardItemType.HELMET
+                && !material.prototype().has(DataComponents.EQUIPPABLE)) {
+            stack.set(DataComponents.EQUIPPABLE, HELMET_SLOT);
+        }
     }
 
     public ItemStack.Builder getUpdatedItem() {
@@ -94,6 +109,8 @@ public class NonPlayerItemUpdater {
 
             stack.set(DataComponents.PROFILE, new ResolvableProfile(new PlayerSkin(texturesEncoded, null)));
         }
+
+        makeWearable(item, baseMaterial, stack);
 
         if (item.hasComponent(ItemModelComponent.class)) {
             stack.set(DataComponents.ITEM_MODEL, item.getComponent(ItemModelComponent.class).getItemModel());

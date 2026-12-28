@@ -1,7 +1,7 @@
 items:
   - id: SPIDER_BOOTS
     material: IRON_BOOTS
-    name: Spider's Boots
+    name: "Spider's Boots"
     rarity: RARE
     default_statistics:
       speed: 5
@@ -10,3 +10,35 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 15}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 20}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 25}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 30}]
+      - id: SELLABLE
+        value: 74000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: ENCHANTED_STRING
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SPIDER_BOOTS
+              amount: 1

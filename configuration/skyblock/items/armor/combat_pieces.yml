@@ -1,0 +1,176 @@
+items:
+  - id: ZOMBIE_HAT
+    material: ZOMBIE_HEAD
+    name: Zombie Hat
+    rarity: COMMON
+    default_statistics:
+      defense: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+      - id: SELLABLE
+        value: 8
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: ROTTEN_FLESH
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: ZOMBIE_HAT
+              amount: 1
+  - id: SKELETON_HAT
+    material: SKELETON_SKULL
+    name: Skeleton Hat
+    rarity: COMMON
+    default_statistics:
+      speed: 2
+      intelligence: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 50}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+      - id: SELLABLE
+        value: 8
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+              - AAA
+            ingredients:
+              A:
+                type: BONE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SKELETON_HAT
+              amount: 1
+  - id: MITHRIL_COAT
+    material: CHAINMAIL_CHESTPLATE
+    name: Mithril Coat
+    rarity: EPIC
+    default_statistics:
+      speed: 15
+      defense: 125
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CHESTPLATE
+      - id: SELLABLE
+        value: 25000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_MITHRIL
+                amount: 4
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MITHRIL_COAT
+              amount: 1
+  - id: VAMPIRE_MASK
+    material: PLAYER_HEAD
+    name: Vampire Mask
+    rarity: RARE
+    default_statistics:
+      defense: 111
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 8d44756e0b4ece8d746296a3d5e297e1415f4ba17647ffe228385383d161a9
+      - id: SELLABLE
+        value: 10
+  - id: WITCH_MASK
+    material: PLAYER_HEAD
+    name: Witch Mask
+    rarity: RARE
+    default_statistics:
+      defense: 111
+      health: 66
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 11c8bf446092e279e2c9fe3bc8d02e9c6c43e1e40de56f51aaf1c4fd44003724
+  - id: VAMPIRE_WITCH_MASK
+    material: PLAYER_HEAD
+    name: Vampire Witch Mask
+    rarity: EPIC
+    default_statistics:
+      defense: 222
+      health: 132
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 6cfccc10953eeb73300b7bfcafcd3fd641ae739558662f625667a2e9d33cde74
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - ACA
+            ingredients:
+              A:
+                type: ECTOPLASM
+                amount: 1
+              B:
+                type: WITCH_MASK
+                amount: 1
+              C:
+                type: VAMPIRE_MASK
+                amount: 1
+            result:
+              type: VAMPIRE_WITCH_MASK
+              amount: 1

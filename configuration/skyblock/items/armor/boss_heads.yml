@@ -1,0 +1,707 @@
+items:
+  - id: GOLD_BONZO_HEAD
+    material: PLAYER_HEAD
+    name: Golden Bonzo Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 10
+      health: 20
+      strength: 5
+    lore:
+      - "<7>Obtained from killing <c>Bonzo <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor I<7>."
+      - ""
+      - "<8>Involved in the dark arts due to his"
+      - "<8>parents' insistence. Originally worked"
+      - "<8>as a Circus clown."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 15e75eae869bf0c298ee48790a62c2d6140790bd481b1de89b768d52f28c74a9
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: GOLD_SCARF_HEAD
+    material: PLAYER_HEAD
+    name: Golden Scarf Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 15
+      health: 30
+      strength: 10
+    lore:
+      - "<7>Obtained from killing <c>Scarf <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor II<7>."
+      - ""
+      - "<8>First of his class. His teacher said"
+      - "<8>he will do \"great things\"."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 612f90a2a66d7f937cf9fb15c7d8aef97d38f562bd9678b24f4c904b65bcc60c
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 2
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: GOLD_PROFESSOR_HEAD
+    material: PLAYER_HEAD
+    name: Golden Professor Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 20
+      health: 40
+      strength: 10
+    lore:
+      - "<7>Obtained from killing <c>The Professor"
+      - "<7>in <c>The Catacombs <7>lots of times."
+      - "<7>Grants <a>2x <7>stats on <c>The Catacombs"
+      - "<c>Floor III<7>."
+      - ""
+      - "<8>Despite his great technique, he failed"
+      - "<8>the Masters exam three times. Works"
+      - "<8>from 8 to 5. Cares about his"
+      - "<8>students."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 68ca03d78d157df34e8c42881ff57ea89818367e40e288da7f8b41cca5c1d406
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 3
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: GOLD_THORN_HEAD
+    material: PLAYER_HEAD
+    name: Golden Thorn Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 25
+      health: 50
+      strength: 15
+    lore:
+      - "<7>Obtained from killing <c>Thorn <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor IV<7>."
+      - ""
+      - "<8>Powerful Necromancer that"
+      - "<8>specializes in animals. Calls himself a"
+      - "<8>vegetarian, go figure."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: a40168e7f7bccd19b5a1ede9a196b41c57c91985ec723bcf4220967525582158
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 4
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: GOLD_LIVID_HEAD
+    material: PLAYER_HEAD
+    name: Golden Livid Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 30
+      health: 60
+      strength: 15
+    lore:
+      - "<7>Obtained from killing <c>Livid <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor V<7>."
+      - ""
+      - "<8>Strongly believes he will become the"
+      - "<8>Lord one day. Subject of mockeries,"
+      - "<8>even from his disciples."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 62512ac6cc5d8c7ae3dddeee2c429d4a2d6a8341bde056e18e5ae21011bbe643
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: GOLD_SADAN_HEAD
+    material: PLAYER_HEAD
+    name: Golden Sadan Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 35
+      health: 70
+      strength: 15
+    lore:
+      - "<7>Obtained from killing <c>Sadan <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor VI<7>."
+      - ""
+      - "<8>Necromancy was always strong in his"
+      - "<8>family. Says he once beat a Wither in"
+      - "<8>a duel. Likes to brag."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 5766a0d21d261c878763ca8264cd2dd0b17ecfac342411db07886b078e6cb013
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: GOLD_NECRON_HEAD
+    material: PLAYER_HEAD
+    name: Golden Necron Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 40
+      health: 80
+      strength: 15
+    lore:
+      - "<7>Obtained from killing <c>Maxor, Storm,"
+      - "<c>Goldor, and Necron <7>in <c>The Catacombs"
+      - "<7>lots of times. Grants <a>2x <7>stats on <c>The"
+      - "<c>Catacombs Floor VII<7>."
+      - ""
+      - "<8>Disciples of the Wither King. Inherited"
+      - "<8>the Catacombs eons ago. Never"
+      - "<8>defeated, feared by anything living"
+      - "<8>AND dead."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 1669e0b41da4fd58f625bfd140bb5b24f84d56ede6658b68f124478042cdafe6
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: GOLD, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: DIAMOND_BONZO_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Bonzo Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 20
+      health: 50
+      strength: 10
+    lore:
+      - "<7>Obtained from killing <c>Bonzo <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor I<7>."
+      - ""
+      - "<8>Involved in the dark arts due to his"
+      - "<8>parents' insistence. Originally worked"
+      - "<8>as a Circus clown."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 2ae201b06f10b5b4eb0130ecd7d59fac7e4e013bbd4f5d5d0463580fb0549a8b
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: Bonzo Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_BONZO_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_BONZO_HEAD
+              amount: 1
+  - id: DIAMOND_SCARF_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Scarf Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 30
+      health: 70
+      strength: 15
+    lore:
+      - "<7>Obtained from killing <c>Scarf <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor II<7>."
+      - ""
+      - "<8>First of his class. His teacher said"
+      - "<8>he will do \"great things\"."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 4da5ca2f6800516a63d25878eb7a713e80d63b62f9f6cab3f31097f9494b6121
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: Scarf Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_SCARF_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_SCARF_HEAD
+              amount: 1
+  - id: DIAMOND_PROFESSOR_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Professor Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 40
+      health: 100
+      strength: 20
+    lore:
+      - "<7>Obtained from killing <c>The Professor"
+      - "<7>in <c>The Catacombs <7>lots of times."
+      - "<7>Grants <a>2x <7>stats on <c>The Catacombs"
+      - "<c>Floor III<7>."
+      - ""
+      - "<8>Despite his great technique, he failed"
+      - "<8>the Masters exam three times. Works"
+      - "<8>from 8 to 5. Cares about his"
+      - "<8>students."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: b23c3ad8c4410145095280779293cc1e7904b6fce93d70378ac5f32032ba1d86
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: The Professor Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_PROFESSOR_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_PROFESSOR_HEAD
+              amount: 1
+  - id: DIAMOND_THORN_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Thorn Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 50
+      health: 130
+      strength: 25
+    lore:
+      - "<7>Obtained from killing <c>Thorn <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor IV<7>."
+      - ""
+      - "<8>Powerful Necromancer that"
+      - "<8>specializes in animals. Calls himself a"
+      - "<8>vegetarian, go figure."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 383a1ffadcc6ccc54905f2a79b963a339bb9e0b0bcea428252a17f01e317bec0
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: Thorn Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_THORN_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_THORN_HEAD
+              amount: 1
+  - id: DIAMOND_LIVID_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Livid Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 60
+      health: 160
+      strength: 30
+    lore:
+      - "<7>Obtained from killing <c>Livid <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor V<7>."
+      - ""
+      - "<8>Strongly believes he will become the"
+      - "<8>Lord one day. Subject of mockeries,"
+      - "<8>even from his disciples."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 9268e36505f1312384eb36ed477f4c2053576c60058fd26bede24d90cb4cf7bf
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: Livid Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_LIVID_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_LIVID_HEAD
+              amount: 1
+  - id: DIAMOND_SADAN_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Sadan Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 70
+      health: 190
+      strength: 35
+    lore:
+      - "<7>Obtained from killing <c>Sadan <7>in <c>The"
+      - "<c>Catacombs <7>lots of times. Grants <a>2x"
+      - "<7>stats on <c>The Catacombs Floor VI<7>."
+      - ""
+      - "<8>Necromancy was always strong in his"
+      - "<8>family. Says he once beat a Wither in"
+      - "<8>a duel. Likes to brag."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 3c63c4f7f8f5b8c5fe1bac9a708e5a62ccd04970072aab5e323b1b7d4004f4a2
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: Sadan Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_SADAN_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_SADAN_HEAD
+              amount: 1
+  - id: DIAMOND_NECRON_HEAD
+    material: PLAYER_HEAD
+    name: Diamond Necron Head
+    rarity: SPECIAL
+    default_statistics:
+      defense: 80
+      health: 220
+      strength: 40
+    lore:
+      - "<7>Obtained from killing <c>Maxor, Storm,"
+      - "<c>Goldor, and Necron <7>in <c>The Catacombs"
+      - "<7>lots of times. Grants <a>2x <7>stats on <c>The"
+      - "<c>Catacombs Floor VII<7>."
+      - ""
+      - "<8>Disciples of the Wither King. Inherited"
+      - "<8>the Catacombs eons ago. Never"
+      - "<8>defeated, feared by anything living"
+      - "<8>AND dead."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 8b115cdc45fd84f21fba7ac0f2bc77bc3b6302be670842f6e11f66eb557f13ee
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: Necron Collection 7
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 75}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DIAMOND, amount: 500}]
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: ENCHANTED_DIAMOND_BLOCK
+                amount: 1
+              B:
+                type: GOLD_NECRON_HEAD
+                amount: 1
+            result:
+              type: DIAMOND_NECRON_HEAD
+              amount: 1

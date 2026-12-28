@@ -10,6 +10,22 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: ce4606c6d973a999aec1687c7e075f7d37db8185e88b844507f16b3e2b3eb690
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 500}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+      - id: SELLABLE
+        value: 1000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -28,8 +44,6 @@ items:
             result:
               type: WEREWOLF_HELMET
               amount: 1
-      - id: SKULL_HEAD
-        texture: ce4606c6d973a999aec1687c7e075f7d37db8185e88b844507f16b3e2b3eb690
   - id: WEREWOLF_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Werewolf Chestplate
@@ -41,6 +55,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '29'
+        g: '17'
+        b: '5'
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 800}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 1000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 1200}]
+      - id: SELLABLE
+        value: 1000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -71,6 +103,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '29'
+        g: '17'
+        b: '5'
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 450}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 750}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 900}]
+      - id: SELLABLE
+        value: 1000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -101,6 +151,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '29'
+        g: '17'
+        b: '5'
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 300}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 500}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+      - id: SELLABLE
+        value: 1000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

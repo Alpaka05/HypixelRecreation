@@ -1,7 +1,7 @@
 items:
   - id: LEAFLET_HELMET
     material: OAK_LEAVES
-    name: Leaflet Helmet
+    name: Leaflet Hat
     rarity: COMMON
     default_statistics:
       foraging_fortune: 3
@@ -10,9 +10,7 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SELLABLE
-        value: 2.0
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Leaflet Hat
+        value: 2
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -33,11 +31,11 @@ items:
               amount: 1
   - id: LEAFLET_CHESTPLATE
     material: LEATHER_CHESTPLATE
-    name: Leaflet Chestplate
+    name: Leaflet Tunic
     rarity: COMMON
     default_statistics:
-      health: 80.0
-      foraging_fortune: 3.0
+      health: 80
+      foraging_fortune: 3
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
@@ -46,9 +44,7 @@ items:
         g: '204'
         b: '77'
       - id: SELLABLE
-        value: 4.0
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Leaflet Tunic
+        value: 4
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -70,11 +66,11 @@ items:
               amount: 1
   - id: LEAFLET_LEGGINGS
     material: LEATHER_LEGGINGS
-    name: Leaflet Leggings
+    name: Leaflet Pants
     rarity: COMMON
     default_statistics:
-      health: 20.0
-      foraging_fortune: 3.0
+      health: 20
+      foraging_fortune: 3
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
@@ -83,9 +79,7 @@ items:
         g: '204'
         b: '77'
       - id: SELLABLE
-        value: 3.0
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Leaflet Pants
+        value: 3
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -107,11 +101,11 @@ items:
               amount: 1
   - id: LEAFLET_BOOTS
     material: LEATHER_BOOTS
-    name: Leaflet Boots
+    name: Leaflet Sandals
     rarity: COMMON
     default_statistics:
-      health: 25.0
-      foraging_fortune: 3.0
+      health: 25
+      foraging_fortune: 3
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
@@ -120,9 +114,7 @@ items:
         g: '204'
         b: '77'
       - id: SELLABLE
-        value: 2.0
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Leaflet Sandals
+        value: 2
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

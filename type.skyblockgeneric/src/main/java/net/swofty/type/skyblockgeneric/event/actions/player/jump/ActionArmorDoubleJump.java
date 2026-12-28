@@ -21,10 +21,11 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Double Jump of the Tarantula and Primordial Boots. The client only reports a second jump in mid-air
+ * Double Jump of Spider's, Tarantula and Primordial Boots. The client only reports a second jump in mid-air
  * as an attempt to fly, so wearers may fly until they try to.
  */
 public class ActionArmorDoubleJump implements HypixelEventClass {
+    private static final RegisteredAbility SPIDER = doubleJump(50);
     private static final RegisteredAbility TARANTULA = doubleJump(40);
     private static final RegisteredAbility PRIMORDIAL = doubleJump(20);
 
@@ -70,8 +71,12 @@ public class ActionArmorDoubleJump implements HypixelEventClass {
 
     private static @Nullable RegisteredAbility abilityOf(ItemStack boots) {
         ItemType type = new SkyBlockItem(boots).getAttributeHandler().getPotentialType();
-        if (type == ItemType.TARANTULA_BOOTS) return TARANTULA;
-        return type == ItemType.PRIMORDIAL_BOOTS ? PRIMORDIAL : null;
+        return switch (type) {
+            case SPIDER_BOOTS -> SPIDER;
+            case TARANTULA_BOOTS -> TARANTULA;
+            case PRIMORDIAL_BOOTS -> PRIMORDIAL;
+            case null, default -> null;
+        };
     }
 
     private static RegisteredAbility doubleJump(int mana) {

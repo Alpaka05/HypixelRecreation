@@ -23,6 +23,27 @@ items:
               - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 70310b55eed958fee8ffaaf718467167deb1a7c9046d67b25887b596925636bb
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: ICE, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: ICE, amount: 15}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: ICE, amount: 25}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: ICE, amount: 35}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: ICE, amount: 60}]
+      - id: SELLABLE
+        value: 576000
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -42,8 +63,6 @@ items:
             result:
               type: FROZEN_BLAZE_HELMET
               amount: 1
-      - id: SKULL_HEAD
-        texture: 70310b55eed958fee8ffaaf718467167deb1a7c9046d67b25887b596925636bb
   - id: FROZEN_BLAZE_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Frozen Blaze Chestplate
@@ -68,6 +87,29 @@ items:
               - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '160'
+        g: '218'
+        b: '239'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: ICE, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: ICE, amount: 25}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: ICE, amount: 35}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: ICE, amount: 45}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: ICE, amount: 70}]
+      - id: SELLABLE
+        value: 921600
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -111,6 +153,29 @@ items:
               - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '160'
+        g: '218'
+        b: '239'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: ICE, amount: 15}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: ICE, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: ICE, amount: 30}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: ICE, amount: 40}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: ICE, amount: 65}]
+      - id: SELLABLE
+        value: 806400
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -154,6 +219,29 @@ items:
               - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '160'
+        g: '218'
+        b: '239'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: ICE, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: ICE, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: ICE, amount: 20}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: ICE, amount: 30}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: ICE, amount: 55}]
+      - id: SELLABLE
+        value: 460800
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

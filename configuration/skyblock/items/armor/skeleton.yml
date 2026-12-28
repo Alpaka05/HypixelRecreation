@@ -1,10 +1,42 @@
 items:
   - id: SKELETON_HELMET
     material: IRON_HELMET
-    name: Skeleton's Helmet
+    name: "Skeleton's Helmet"
     rarity: RARE
     default_statistics:
       defense: 75
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 45}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 75}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 90}]
+      - id: SELLABLE
+        value: 51000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+            ingredients:
+              A:
+                type: ENCHANTED_BONE
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SKELETON_HELMET
+              amount: 1

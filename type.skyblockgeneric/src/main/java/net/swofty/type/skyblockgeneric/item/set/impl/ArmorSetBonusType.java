@@ -4,6 +4,7 @@ public enum ArmorSetBonusType {
     FULL_SET("Full Set Bonus"),
     TIERED("Tiered Bonus"),
     PIECE("Piece Bonus"),
+    EXTRA("Extra Bonus"),
     ABILITY("Ability");
 
     private final String displayName;

@@ -17,6 +17,43 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 1f1a1ccbb024ed1d28471bc4b3c28d093277161a3871d2699d68e5d2c387964
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 50}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 150}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PROTECTOR_DRAGON_HELMET
+              amount: 1
   - id: PROTECTOR_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Protector Dragon Chestplate
@@ -33,6 +70,48 @@ items:
               - FINE_AMETHYST_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '153'
+        g: '151'
+        b: '139'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 80}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 120}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 180}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PROTECTOR_DRAGON_CHESTPLATE
+              amount: 1
   - id: PROTECTOR_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Protector Dragon Leggings
@@ -49,6 +128,48 @@ items:
               - FINE_AMETHYST_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '153'
+        g: '151'
+        b: '139'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 65}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 110}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 160}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AAA
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PROTECTOR_DRAGON_LEGGINGS
+              amount: 1
   - id: PROTECTOR_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Protector Dragon Boots
@@ -65,3 +186,44 @@ items:
               - FINE_AMETHYST_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '153'
+        g: '151'
+        b: '139'
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 16
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 30}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 40}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 90}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: DRAGON, amount: 140}]
+      - id: SELLABLE
+        value: 100000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - AOA
+              - AOA
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: PROTECTOR_DRAGON_BOOTS
+              amount: 1

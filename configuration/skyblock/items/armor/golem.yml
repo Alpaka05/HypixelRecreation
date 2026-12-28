@@ -1,7 +1,7 @@
 items:
   - id: GOLEM_ARMOR_HELMET
-    material: IRON_HELMET
-    name: Golem Armor Helmet
+    material: PLAYER_HEAD
+    name: Golem Helmet
     rarity: RARE
     default_statistics:
       defense: 45
@@ -9,6 +9,10 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 89091d79ea0f59ef7ef94d7bba6e5f17f2f7d4572c44f90f76c4819a714
+      - id: SELLABLE
+        value: 1200
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -16,12 +20,11 @@ items:
             recipe-type: COMBAT
             pattern:
               - AAA
-              - AAA
               - AOA
             ingredients:
               A:
                 type: ENCHANTED_IRON_INGOT
-                amount: 10
+                amount: 1
               O:
                 type: AIR
                 amount: 1
@@ -30,7 +33,7 @@ items:
               amount: 1
   - id: GOLEM_ARMOR_CHESTPLATE
     material: IRON_CHESTPLATE
-    name: Golem Armor Chestplate
+    name: Golem Chestplate
     rarity: RARE
     default_statistics:
       defense: 90
@@ -38,6 +41,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: SELLABLE
+        value: 1920
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -50,7 +55,7 @@ items:
             ingredients:
               A:
                 type: ENCHANTED_IRON_INGOT
-                amount: 10
+                amount: 1
               O:
                 type: AIR
                 amount: 1
@@ -59,7 +64,7 @@ items:
               amount: 1
   - id: GOLEM_ARMOR_LEGGINGS
     material: IRON_LEGGINGS
-    name: Golem Armor Leggings
+    name: Golem Leggings
     rarity: RARE
     default_statistics:
       defense: 75
@@ -67,6 +72,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: SELLABLE
+        value: 1680
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -79,7 +86,7 @@ items:
             ingredients:
               A:
                 type: ENCHANTED_IRON_INGOT
-                amount: 10
+                amount: 1
               O:
                 type: AIR
                 amount: 1
@@ -88,7 +95,7 @@ items:
               amount: 1
   - id: GOLEM_ARMOR_BOOTS
     material: IRON_BOOTS
-    name: Golem Armor Boots
+    name: Golem Boots
     rarity: RARE
     default_statistics:
       defense: 40
@@ -96,6 +103,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: SELLABLE
+        value: 960
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -104,11 +113,10 @@ items:
             pattern:
               - AOA
               - AOA
-              - AOA
             ingredients:
               A:
                 type: ENCHANTED_IRON_INGOT
-                amount: 10
+                amount: 1
               O:
                 type: AIR
                 amount: 1

@@ -1,19 +1,38 @@
 items:
   - id: CRYSTALLIZED_HEART
-    material: player_head
-    name: "Crystallized Heart"
+    material: PLAYER_HEAD
+    name: Crystallized Heart
     rarity: RARE
     default_statistics:
-      health: 50.0
-      defense: 10.0
-      intelligence: 50.0
+      health: 50
+      defense: 10
+      intelligence: 50
+      vitality: 40
+      mending: 40
     components:
-      - id: SKULL_HEAD
-        texture: 87dfb7c1ee4de31f54931eac5c657c145e4fa7fa09e3f52b1788a682b65ac75
-      - id: TRACKED_UNIQUE
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 87dfb7c1ee4de31f54931eac5c657c145e4fa7fa09e3f52b1788a682b65ac75
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 3
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 45}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 75}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 90}]
       - id: DEFAULT_CRAFTABLE
+        default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: REVENANT_HORROR
@@ -31,7 +50,6 @@ items:
             result:
               type: CRYSTALLIZED_HEART
               amount: 1
-      - id: NOT_FINISHED_YET
   - id: REAPER_FALCHION
     material: diamond_sword
     name: "Reaper Falchion"
@@ -82,22 +100,47 @@ items:
             items:
               - FINE_JASPER_GEM:20
   - id: REAPER_MASK
-    material: player_head
-    name: "Reaper Mask"
+    material: PLAYER_HEAD
+    name: Reaper Mask
     rarity: LEGENDARY
     default_statistics:
-      health: 150.0
-      defense: 100.0
-      intelligence: 100.0
-      vitality: 60.0
-      mending: 60.0
-    lore:
-      - While wearing, <a>Zombie Armor
-      - triggers on all hits.
+      health: 150
+      defense: 100
+      intelligence: 100
+      vitality: 60
+      mending: 60
     components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 1fc0184473fe882d2895ce7cbc8197bd40ff70bf10d3745de97b6c2a9c5fc78f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: SAPPHIRE
+            coins: 50000
+            items:
+              - FINE_SAPPHIRE_GEM:20
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 800}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 1000}]
       - id: DEFAULT_CRAFTABLE
+        default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: REVENANT_HORROR
@@ -124,16 +167,7 @@ items:
             result:
               type: REAPER_MASK
               amount: 1
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: RUBY
-          - gemstone: SAPPHIRE
-            coins: 50000
-            items:
-              - FINE_SAPPHIRE_GEM:20
       - id: TRACKED_UNIQUE
-      - id: STANDARD_ITEM
-        standard_item_type: HELMET
   - id: REAPER_SCYTHE
     material: diamond_hoe
     name: "Reaper Scythe"
@@ -217,18 +251,43 @@ items:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/revenant_falchion
   - id: REVIVED_HEART
-    material: player_head
-    name: "Revived Heart"
+    material: PLAYER_HEAD
+    name: Revived Heart
     rarity: EPIC
     default_statistics:
-      health: 100.0
-      defense: 35.0
-      intelligence: 100.0
+      health: 100
+      defense: 35
+      intelligence: 100
+      vitality: 50
+      mending: 50
     components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 4a61b4f8b070e4bc30a86b2290db6e57e2681c44e0250d1906a89adb8fc455b1
-      - id: TRACKED_UNIQUE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 30}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 45}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 75}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 90}]
       - id: DEFAULT_CRAFTABLE
+        default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: REVENANT_HORROR
@@ -246,23 +305,25 @@ items:
             result:
               type: REVIVED_HEART
               amount: 1
-      - id: STANDARD_ITEM
-        standard_item_type: HELMET
-      - id: GEMSTONE
-        gemstone_slots:
-          - gemstone: RUBY
-      - id: NOT_FINISHED_YET
   - id: WARDEN_HELMET
-    material: player_head
-    name: "Warden Helmet"
+    material: PLAYER_HEAD
+    name: Warden Helmet
     rarity: LEGENDARY
     default_statistics:
-      health: 300.0
-      defense: 100.0
+      health: 300
+      defense: 100
     components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: e5eb0bd85aaddf0d29ed082eac03fcade43d0ee803b0e8162add28a6379fb54e
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 8
       - id: DEFAULT_CRAFTABLE
+        default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: REVENANT_HORROR
@@ -286,9 +347,6 @@ items:
               type: WARDEN_HELMET
               amount: 1
       - id: TRACKED_UNIQUE
-      - id: STANDARD_ITEM
-        standard_item_type: HELMET
-      - id: NOT_FINISHED_YET
   - id: VOODOO_DOLL
     material: PUFFERFISH
     name: "Voodoo Doll"

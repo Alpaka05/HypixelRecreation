@@ -1,10 +1,14 @@
 package net.swofty.type.skyblockgeneric.item.set.impl;
 
+import net.minestom.server.entity.LivingEntity;
+import net.swofty.commons.ServerType;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
+import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.generic.HypixelTypeLoader;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -46,8 +50,8 @@ public abstract class ArmorSetEffect {
         return ItemStatistics.empty();
     }
 
-    /** Statistics that only count against {@code mob}, on top of {@link #getStatistics}. */
-    public ItemStatistics getStatisticsAgainst(ArmorSetContext context, SkyBlockMob mob) {
+    /** Bonuses that only count in a fight with {@code enemy}. */
+    public ItemStatistics getStatisticsAgainst(ArmorSetContext context, LivingEntity enemy) {
         return ItemStatistics.empty();
     }
 
@@ -77,6 +81,10 @@ public abstract class ArmorSetEffect {
         return total;
     }
 
+    public ItemStatistics convertStatistics(ArmorSetContext context, ItemStatistics total) {
+        return convertStatistics(total);
+    }
+
     public void onMobKill(ArmorSetContext context, SkyBlockMob mob) {
     }
 
@@ -84,6 +92,32 @@ public abstract class ArmorSetEffect {
     }
 
     public void onSneak(ArmorSetContext context) {
+    }
+
+    public void onSecond(ArmorSetContext context) {
+    }
+
+    public void onFerocity(ArmorSetContext context, SkyBlockMob mob) {
+    }
+
+    public void onTeleport(ArmorSetContext context) {
+    }
+
+    /** Called instead of dying, returns whether the wearer survives. */
+    public boolean preventDeath(ArmorSetContext context) {
+        return false;
+    }
+
+    public double getKnockbackResistance(ArmorSetContext context) {
+        return 0;
+    }
+
+    public double getSpeedCapBonus(ArmorSetContext context) {
+        return 0;
+    }
+
+    public double getArrowDamageMultiplier(ArmorSetContext context, SkyBlockMob mob) {
+        return 1;
     }
 
     public double getArrowSpeedMultiplier(ArmorSetContext context) {
@@ -103,6 +137,17 @@ public abstract class ArmorSetEffect {
     }
 
     public void onUnequip(SkyBlockPlayer player) {
+    }
+
+    /** What the worn pieces of the set grant themselves, with their reforges, gemstones and enchantments. */
+    protected static ItemStatistics armorStatistics(ArmorSetContext context) {
+        return context.player().getStatistics().wornArmorStatistics(piece ->
+                context.wornItems().contains(piece) && context.registry().getItemTypes().contains(piece));
+    }
+
+    protected static boolean isOn(ServerType... servers) {
+        HypixelTypeLoader loader = HypixelConst.getTypeLoader();
+        return loader != null && List.of(servers).contains(loader.getType());
     }
 
     protected ItemStatistics baseStatistic(ItemStatistic statistic, double value) {

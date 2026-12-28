@@ -11,6 +11,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
+import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 
 import java.util.Collections;
 import java.util.Set;
@@ -27,7 +28,8 @@ public class DragonRageAbility extends RegisteredAbility {
                 (_, _) -> "<7>All Monsters in front of you take <c>12,000 <7>damage. Hit monsters take large knockback.",
                 AbilityActivation.RIGHT_CLICK, 0, new AbilityManaCost(100),
                 (player, _, _, _) -> {
-                    double damage = AbilityDamage.initial(player, DAMAGE, SCALING);
+                    double damage = AbilityDamage.initial(player, DAMAGE, SCALING)
+                            * (player.getArmorSet() == ArmorSetRegistry.SUPERIOR_DRAGON ? 1.5 : 1);
                     for (SkyBlockMob mob : AbilityDamage.mobsInCone(player, LENGTH, ANGLE)) {
                         if (mob instanceof SlayerBossMob || !Collections.disjoint(UNAFFECTED, mob.getMobTypes())) continue;
                         AbilityDamage.hit(player, mob, damage);

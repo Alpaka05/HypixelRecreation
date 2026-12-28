@@ -16,7 +16,7 @@ public final class MercenaryDeathTaxEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Killing a level 10 or higher enemy grants 5 Coins and heals 20 Health.");
+        return List.of("Earn <6>+5 coins <7>and heal <c>20❤ <7>each kill.", "<8>Only against level 10+ mobs!");
     }
 
     @Override
