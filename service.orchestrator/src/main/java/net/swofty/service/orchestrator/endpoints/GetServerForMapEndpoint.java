@@ -33,6 +33,7 @@ public class GetServerForMapEndpoint implements RedisMessageHandler
 			case MURDER_MYSTERY_GAME -> handleMurderMystery(body);
 			case SKYWARS_GAME -> handleSkywars(body);
 			case RAVENGARD_DUNGEON -> handleRavengardDungeon(body);
+			case SKYBLOCK_DUNGEON -> instantiateDungeon(ServerType.SKYBLOCK_DUNGEON, body.mode(), body.map());
 			default -> new GetServerForMapProtocol.GetServerForMapResponse(null, null, true, null);
 		};
 	}
@@ -129,9 +130,18 @@ public class GetServerForMapEndpoint implements RedisMessageHandler
 				}
 			}
 
-			OrchestratorCache.GameServerState server = OrchestratorCache.pickServerForNewGame(ServerType.RAVENGARD_DUNGEON);
-			Logger.info("[matchmaking] RAVENGARD_DUNGEON mode='{}' -> server={}",
-					mode, server == null ? "NONE" : server.shortName());
+			return instantiateDungeon(ServerType.RAVENGARD_DUNGEON, mode, body.map());
+		} catch (Exception e) {
+			Logger.error(e, "Failed to allocate Ravengard dungeon");
+			return new GetServerForMapProtocol.GetServerForMapResponse(null, null, true, e.getMessage());
+		}
+	}
+
+	private static GetServerForMapProtocol.GetServerForMapResponse instantiateDungeon(ServerType type, String mode, String map) {
+		try {
+			OrchestratorCache.GameServerState server = OrchestratorCache.pickServerForNewGame(type);
+			Logger.info("[matchmaking] {} mode='{}' -> server={}",
+					type, mode, server == null ? "NONE" : server.shortName());
 			if (server == null) {
 				return new GetServerForMapProtocol.GetServerForMapResponse(null, null, true, "No dungeon servers online");
 			}
@@ -139,7 +149,7 @@ public class GetServerForMapEndpoint implements RedisMessageHandler
 			CompletableFuture<InstantiateGamePushProtocol.Response> responseFuture = RedisClient.requestServerFromService(
 					server.uuid(),
 					new InstantiateGamePushProtocol(),
-					new InstantiateGamePushProtocol.Request(mode, body.map()));
+					new InstantiateGamePushProtocol.Request(mode, map));
 			InstantiateGamePushProtocol.Response response = responseFuture.get(15, java.util.concurrent.TimeUnit.SECONDS);
 			if (response != null && response.success()) {
 				return new GetServerForMapProtocol.GetServerForMapResponse(
@@ -148,7 +158,7 @@ public class GetServerForMapEndpoint implements RedisMessageHandler
 			return new GetServerForMapProtocol.GetServerForMapResponse(null, null, true,
 					response == null ? "No response from dungeon server" : response.error());
 		} catch (Exception e) {
-			Logger.error(e, "Failed to allocate Ravengard dungeon");
+			Logger.error(e, "Failed to allocate {} instance", type);
 			return new GetServerForMapProtocol.GetServerForMapResponse(null, null, true, e.getMessage());
 		}
 	}

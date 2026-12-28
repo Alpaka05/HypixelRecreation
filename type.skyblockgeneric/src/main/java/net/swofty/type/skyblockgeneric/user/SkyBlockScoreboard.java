@@ -180,6 +180,7 @@ public class SkyBlockScoreboard {
                     && net.swofty.type.skyblockgeneric.slayer.SlayerService.appendSidebar(player, slayer);
                 slayer.when(() -> slayerShown);
 
+                player.appendSidebar(body.section("server"));
                 body.section("footer").line(BLANK).line(Text.key("scoreboard.common.footer"));
 
                 scoreboard.update(player, Text.of("  {}", getSidebarName(skyblockName, false, l)), body);

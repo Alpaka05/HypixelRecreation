@@ -29,6 +29,7 @@ import net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
+import net.swofty.commons.text.TextBody;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.data.HypixelDataHandler;
 import net.swofty.type.generic.data.datapoints.*;
@@ -634,6 +635,18 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     public DatapointSlayer.SlayerData getSlayerData() {
         return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SLAYER, DatapointSlayer.class).getValue();
+    }
+
+    public DatapointDungeons.DungeonData getDungeonData() {
+        return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.DUNGEONS, DatapointDungeons.class).getValue();
+    }
+
+    public void setDungeonData(DatapointDungeons.DungeonData data) {
+        getSkyblockDataHandler().get(SkyBlockDataHandler.Data.DUNGEONS, DatapointDungeons.class).setValue(data);
+    }
+
+    /** Adds server-specific sidebar lines, e.g. the state of a dungeon run. */
+    public void appendSidebar(TextBody.Section section) {
     }
 
     public DatapointAccessoryBag.PlayerAccessoryBag getAccessoryBag() {

@@ -21,6 +21,7 @@ repositories {
 
 dependencies {
     implementation(project(":commons"))
+    implementation(project(":dungeons"))
     implementation(project(":packer"))
     implementation(project(":proxy.api"))
     implementation(project(":type.generic"))
