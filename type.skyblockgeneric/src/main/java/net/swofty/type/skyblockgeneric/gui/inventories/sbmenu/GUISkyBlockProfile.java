@@ -22,6 +22,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockInventory;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 
@@ -164,6 +165,16 @@ public class GUISkyBlockProfile extends StatelessView {
         }, (click, c) -> {
             //c.player().openView(new GUIPets())
         });
+
+        layout.slot(50, (s, c) -> ItemStacks.item(Material.POTION, """
+                        <a>Active Effects
+                        <7>View and manage all of your
+                        <7>active potion effects.
+
+                        <7>Currently Active: <e>{}
+
+                        <e>Click to view!""", ActiveEffectService.active((SkyBlockPlayer) c.player()).listed().size()),
+                (click, c) -> c.push(new GUIActiveEffects(false)));
 
         // Combat Stats
         layout.slot(14, (s, c) -> {

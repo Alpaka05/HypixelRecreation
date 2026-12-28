@@ -13,6 +13,7 @@ import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
 import net.swofty.type.skyblockgeneric.utility.HitType;
@@ -86,7 +87,8 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
         if (!(target instanceof SkyBlockMob)) return;
 
         UUID targetId = target.getUuid();
-        int durationSeconds = DURATION_SECONDS[level - 1];
+        int durationSeconds = (int) (DURATION_SECONDS[level - 1] * ActiveEffectService.fireDurationMultiplier(player)
+                + Math.random());
         double damagePercentage = DAMAGE_PERCENTAGES[level - 1];
         double fireDamagePerSecond = damageDealt * damagePercentage;
 

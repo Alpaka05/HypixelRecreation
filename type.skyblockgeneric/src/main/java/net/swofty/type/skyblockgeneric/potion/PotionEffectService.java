@@ -1,120 +1,59 @@
 package net.swofty.type.skyblockgeneric.potion;
 
-import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
-import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePotionData;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
+import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePotionData.PotionData;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
-import net.swofty.type.skyblockgeneric.potion.handler.PotionEffectHandler;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
-/**
- * Service for applying potion effects to players and mobs.
- * Delegates to effect-specific handlers for actual application logic.
- */
+/** Applies the potions that are drunk or splashed. What they do is up to the handler of their effect. */
 public class PotionEffectService {
 
-    /**
-     * Apply a potion effect to a player who drinks it
-     * @param player The player drinking the potion
-     * @param potionData The potion's data
-     */
-    public static void applyToPlayer(SkyBlockPlayer player, ItemAttributePotionData.PotionData potionData) {
-        if (potionData == null) return;
+    public static void applyToPlayer(SkyBlockPlayer player, PotionData potionData) {
+        ActiveEffect effect = effect(potionData, player.getSkills().getCurrentLevel(SkillCategories.ALCHEMY));
+        if (effect == null) return;
 
-        PotionEffectType effectType = PotionEffectType.fromName(potionData.getEffectType());
-        if (effectType == null) return;
-
-        int level = potionData.getLevel();
-
-        // Get Alchemy skill level for duration bonus
-        DatapointSkills.PlayerSkills skills = player.getSkills();
-        int alchemyLevel = skills.getCurrentLevel(SkillCategories.ALCHEMY);
-        long durationMs = player.getPetData().dispatch(new PetEvent.PotionDuration(
-                player, null, effectType, potionData.getFinalDurationMs(alchemyLevel))).durationMs();
-
-        // Delegate to handler
-        PotionEffectHandler handler = effectType.getHandler();
-        handler.applyToPlayer(player, level, durationMs);
-
-        // Send feedback message
-        sendPotionMessage(player, effectType, level, durationMs);
+        effect = effect.withRemaining(player.getPetData().dispatch(
+                new PetEvent.PotionDuration(player, null, effect.type(), effect.remainingMs())).durationMs());
+        effect.type().getHandler().applyToPlayer(player, effect);
+        sendPotionMessage(player, effect);
     }
 
-    /**
-     * Apply a splash potion effect to a player
-     * @param player The player affected
-     * @param potionData The potion's data
-     * @param alchemyLevel The Alchemy level of the player who threw the potion
-     * @param distance Distance from splash center
-     */
-    public static void applySplashToPlayer(SkyBlockPlayer player, ItemAttributePotionData.PotionData potionData,
-                                           int alchemyLevel, double distance) {
-        if (potionData == null) return;
-
-        PotionEffectType effectType = PotionEffectType.fromName(potionData.getEffectType());
-        if (effectType == null) return;
-
-        PotionEffectHandler handler = effectType.getHandler();
-
-        // Check if this effect can affect other players
-        if (!handler.affectsOtherPlayers()) return;
-
-        int level = potionData.getLevel();
-        long baseDurationMs = potionData.getFinalDurationMs(alchemyLevel);
-
-        // Delegate to handler (handler handles distance modifier)
-        handler.applySplashToPlayer(player, level, baseDurationMs, distance);
+    public static void applySplashToPlayer(SkyBlockPlayer player, PotionData potionData, int alchemyLevel, double distance) {
+        ActiveEffect effect = effect(potionData, alchemyLevel);
+        if (effect == null || !effect.type().getHandler().affectsOtherPlayers()) return;
+        effect.type().getHandler().applySplashToPlayer(player, effect, distance);
     }
 
-    /**
-     * Apply a splash potion effect to a mob
-     * @param mob The mob affected
-     * @param potionData The potion's data
-     * @param alchemyLevel The Alchemy level of the player who threw the potion
-     * @param distance Distance from splash center
-     */
-    public static void applySplashToMob(SkyBlockMob mob, ItemAttributePotionData.PotionData potionData,
-                                        int alchemyLevel, double distance) {
-        if (potionData == null || mob == null) return;
-
-        PotionEffectType effectType = PotionEffectType.fromName(potionData.getEffectType());
-        if (effectType == null) return;
-
-        PotionEffectHandler handler = effectType.getHandler();
-
-        // Check if this effect affects mobs
-        if (!handler.affectsMobs()) return;
-
-        int level = potionData.getLevel();
-        long baseDurationMs = potionData.getFinalDurationMs(alchemyLevel);
-
-        // Delegate to handler
-        handler.applyToMob(mob, level, baseDurationMs, distance);
+    public static void applySplashToMob(SkyBlockMob mob, PotionData potionData, int alchemyLevel, double distance) {
+        ActiveEffect effect = effect(potionData, alchemyLevel);
+        if (mob == null || effect == null || !effect.type().getHandler().affectsMobs()) return;
+        effect.type().getHandler().applyToMob(mob, effect, distance);
     }
 
-    /**
-     * Send feedback message to player about the potion they drank
-     */
-    private static void sendPotionMessage(SkyBlockPlayer player, PotionEffectType effectType, int level, long durationMs) {
-        String effectName = effectType.getLevelDisplay(level);
-        String colorToken = effectType.getCategory().getColorToken();
+    private static @Nullable ActiveEffect effect(@Nullable PotionData potionData, int alchemyLevel) {
+        if (potionData == null) return null;
+        PotionEffectType type = PotionEffectType.fromName(potionData.getEffectType());
+        return type == null ? null : new ActiveEffect(type, potionData.getLevel(),
+                Brew.fromName(potionData.getBrew()), potionData.getFinalDurationMs(alchemyLevel));
+    }
 
-        if (effectType.getCategory() == PotionEffectCategory.INSTANT) {
-            player.sendMessage("<color:'{}'>You drank a {} Potion!", colorToken, effectName);
+    private static void sendPotionMessage(SkyBlockPlayer player, ActiveEffect effect) {
+        String name = effect.type().getLevelDisplay(effect.level());
+        String colorToken = effect.type().getCategory().getColorToken();
+        if (effect.type().getCategory() == PotionEffectCategory.INSTANT) {
+            player.sendMessage("<color:'{}'>You drank a {} Potion!", colorToken, name);
         } else {
-            int totalSeconds = (int) (durationMs / 1000);
-            int minutes = totalSeconds / 60;
-            int seconds = totalSeconds % 60;
-
-            String durationStr;
-            if (minutes > 0) {
-                durationStr = minutes + ":" + String.format("%02d", seconds);
-            } else {
-                durationStr = seconds + "s";
-            }
-
-            player.sendMessage("<color:'{}'>You drank a {} Potion! <7>({})", colorToken, effectName, durationStr);
+            player.sendMessage("<color:'{}'>You drank a {} Potion! <7>({})", colorToken, name,
+                    formatClock(effect.remainingMs()));
         }
+    }
+
+    /** 5:00, or 1:00:00 from an hour on. */
+    public static String formatClock(long milliseconds) {
+        long seconds = milliseconds / 1000;
+        return seconds >= 3600 ? "%d:%02d:%02d".formatted(seconds / 3600, seconds / 60 % 60, seconds % 60)
+                : "%d:%02d".formatted(seconds / 60, seconds % 60);
     }
 }

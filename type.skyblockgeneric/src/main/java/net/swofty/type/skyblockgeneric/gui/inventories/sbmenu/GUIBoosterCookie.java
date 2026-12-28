@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu;
 
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
+import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
@@ -11,6 +12,11 @@ import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.bazaar.BazaarCategories;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIAnvil;
+import net.swofty.type.skyblockgeneric.gui.inventories.auction.GUIAuctionHouse;
+import net.swofty.type.skyblockgeneric.gui.inventories.bazaar.GUIBazaar;
+import net.swofty.type.skyblockgeneric.user.BoosterCookie;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class GUIBoosterCookie extends StatelessView {
@@ -28,6 +34,8 @@ public class GUIBoosterCookie extends StatelessView {
 
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
         SkyBlockDataHandler handler = player.getSkyblockDataHandler();
+        boolean active = player.isBoosterCookieActive();
+        Text requirement = Text.of(active ? "<e>Click to check it out!" : "<c>Requires Cookie Buff!");
         int gems = handler.get(SkyBlockDataHandler.Data.GEMS, DatapointInteger.class).getValue();
 
         layout.slot(11, ItemStacks.item(Material.DIAMOND, """
@@ -36,9 +44,9 @@ public class GUIBoosterCookie extends StatelessView {
                 <7>cookies and spent in the community
                 <7>shop for unique items.
 
-                <7>Bits Purse: <b>0
+                <7>Bits Purse: <b>{:,}
 
-                <7>Bits Available: <b>0<3>/0
+                <7>Bits Available: <b>{:,}
                 <8>Eligible to farm while you have
                 <8>the cookie buff.
 
@@ -47,7 +55,7 @@ public class GUIBoosterCookie extends StatelessView {
 
                 <8>Your Fame Rank's bit multiplier
                 <8>applies on the bits from every
-                <8>cookie you've ever eaten!"""));
+                <8>cookie you've ever eaten!""", player.getBits(), BoosterCookie.bitsAvailable(player)));
         layout.slot(13, ItemStacks.item(Material.COOKIE, """
                 <6>Booster Cookie
                 <7>Acquire Booster Cookies from the
@@ -56,7 +64,7 @@ public class GUIBoosterCookie extends StatelessView {
                 <d>Cookie Buff:
                 <8>‣ <7>Ability to gain <b>Bits<7>!
                 <8>‣ <3>+25☯ <7>on all <3>Wisdom <7>stats
-                <8>‣ <b>+15✯ <7>Magic Find
+                <8>‣ <b>+10✯ <7>Magic Find
                 <8>‣ <7>Keep <6>coins <7>on death
                 <8>‣ <e>Permafly <7>on private islands and gardens
                 <8>‣ <7>Quick access to some menus using their
@@ -74,8 +82,7 @@ public class GUIBoosterCookie extends StatelessView {
                 <8>‣ <7>Allows consuming <9>Mixins <7>directly from your inventory
                 <8>‣ <7>Call <3>Abiphone Contacts <7>with <b>/call
 
-                <c>You do not currently have a
-                <c>Booster Cookie active!
+                {}
 
                 <7>Cost
                 <a>325 SkyBlock Gems
@@ -83,7 +90,9 @@ public class GUIBoosterCookie extends StatelessView {
                 <7>You have: <a>{} Gems
 
                 <c>You cannot afford this!
-                <e>Click to get store info!""", gems));
+                <e>Click to get store info!""", active
+                ? Text.of("<7>Duration: <a>{}", formatDays(player.getBoosterCookieExpirationDate() - System.currentTimeMillis()))
+                : Text.of("<c>You do not currently have a Booster Cookie active!"), gems));
         layout.slot(15, ItemStacks.item(Material.GOLDEN_HELMET, """
                 <e>Fame Rank
                 <7>Earn fame by <6>contributing to city
@@ -129,13 +138,17 @@ public class GUIBoosterCookie extends StatelessView {
 
                 <8>Also accessible via /anvil
 
-                <c>Requires Cookie Buff!"""));
+                {}""", requirement), (_, c) -> {
+            if (active) new GUIAnvil().open(player);
+        });
         layout.slot(32, ItemStacks.item(Material.POTION, """
                 <a>Toggle Potion Effects
                 <7>Choose which of your potion effects
                 <7>are applied to you.
 
-                <c>Requires Cookie Buff!"""));
+                {}""", requirement), (_, c) -> {
+            if (active) c.push(new GUIActiveEffects(true));
+        });
         layout.slot(33, ItemStacks.item(Material.GOLDEN_HORSE_ARMOR, """
                 <6>Auction House
                 <7>Access the Auction House menu from
@@ -143,7 +156,9 @@ public class GUIBoosterCookie extends StatelessView {
 
                 <8>Also accessible via /auctions
 
-                <c>Requires Cookie Buff!"""));
+                {}""", requirement), (_, c) -> {
+            if (active) new GUIAuctionHouse().open(player);
+        });
         layout.slot(34, ItemStacks.head("c232e3820897429157619b0ee099fec0628f602fff12b695de54aef11d923ad7", """
                 <6>Bazaar
                 <7>Access the Bazaar from anywhere in
@@ -151,7 +166,9 @@ public class GUIBoosterCookie extends StatelessView {
 
                 <8>Also accessible via /bazaar
 
-                <c>Requires Cookie Buff!"""));
+                {}""", requirement), (_, c) -> {
+            if (active) new GUIBazaar(BazaarCategories.FARMING).open(player);
+        });
 
         layout.slot(50, ItemStacks.item(Material.EMERALD, """
                 <a>SkyBlock Gems
@@ -167,5 +184,10 @@ public class GUIBoosterCookie extends StatelessView {
                 <8>webstore at <b>store.hypixel.net<8>!
 
                 <e>Click to get link!""", gems));
+    }
+
+    private static String formatDays(long milliseconds) {
+        long hours = milliseconds / 3_600_000;
+        return hours / 24 + "d " + hours % 24 + "h";
     }
 }

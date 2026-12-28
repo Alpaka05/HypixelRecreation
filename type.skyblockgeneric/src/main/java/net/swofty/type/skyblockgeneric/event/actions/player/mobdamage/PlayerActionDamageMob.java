@@ -28,6 +28,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.slayer.zombie.ZombieSlayerWeapon;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -82,6 +83,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         mob.recordHit(player.getUuid());
         ArmorSetEffectDispatcher.onMobHit(player, mob, damageAmount, SetHitType.MELEE);
         CrimsonEquipment.onMeleeHit(player, mob);
+        ActiveEffectService.onHit(player, mob);
         WeaponPassives.afterMeleeHit(player, heldItem, mob, damageAmount, critical);
 
 

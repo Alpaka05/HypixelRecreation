@@ -50,7 +50,7 @@ items:
     components:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: JUMP
+        effect: JUMP_BOOST
         effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 12
@@ -63,8 +63,8 @@ items:
     components:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: INSTANT_HEALTH
-        effect_duration: 0
+        effect: HEALING
+        effect_duration: 5
         effect_amplifier: 0
         alchemy_xp: 10
       - id: DEFAULT_CRAFTABLE
@@ -94,7 +94,7 @@ items:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
         effect: POISON
-        effect_duration: 45
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 10
       - id: SELLABLE
@@ -179,28 +179,36 @@ items:
     material: player_head
     name: "Bitter Ice Tea"
     rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Buffs the <b>✎ Mana <7>and <b>Experience"
+      - "<7>values of potions by <a>+20%<7>."
     components:
-      - id: DECORATION_HEAD
-        texture: e6f4e84795c16daa3df79538f2eb7a9db6bc2488f21533133b266a5ff9d2b1f1
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: Bitter Iced Tea
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: 6686bcf808b9a4024a2c9a87a674e8d9c957593c8bf7897c1c9fee19c445be18
   - id: BLACK_COFFEE
     material: player_head
     name: "Black Coffee"
     rarity: UNCOMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Adds <f>+12 Speed <7>to potions with"
+      - "<7>that stat."
     components:
-      - id: DECORATION_HEAD
-        texture: 194221a0de936bac5ce895f2acad19c64795c18ce5555b971594205bd3ec
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: Black Coffee
-      - id: NOT_FINISHED_YET
       - id: SELLABLE
         value: 50.0
       - id: SKULL_HEAD
@@ -209,28 +217,36 @@ items:
     material: player_head
     name: "Cheap Coffee"
     rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Adds <f>+5 Speed <7>to potions with"
+      - "<7>that stat."
     components:
-      - id: DECORATION_HEAD
-        texture: 194221a0de936bac5ce895f2acad19c64795c18ce5555b971594205bd3ec
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: Cheap Coffee
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: a88b212ba4d8ffd300fb5056e45aa4dc25de587e09606d68f87b91b7315ee4d9
   - id: DECENT_COFFEE
     material: player_head
     name: "Decent Coffee"
     rarity: UNCOMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Adds <f>+8 Speed <7>to potions with"
+      - "<7>that stat."
     components:
-      - id: DECORATION_HEAD
-        texture: 7ea0f7757185be9df5b2fc9d85d40642ea4fdb4515f314da18f59c696e5be9
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: Decent Coffee
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: 7ea0f7757185be9df5b2fc9d85d40642ea4fdb4515f314da18f59c696e5be9
   - id: END_PORTAL_FUMES
@@ -249,100 +265,170 @@ items:
     material: player_head
     name: "Gabagoey Mixin"
     rarity: RARE
+    lore:
+      - "<7>Mixins provide a buff that can be"
+      - "<7>added to <c>God Potions <7>in a brewing"
+      - "<7>stand and lasts for the full duration."
+      - ""
+      - "<7>Increases your <f>True Defense <7>by"
+      - "<a>5%<7>."
+      - ""
+      - "<7>The duration of Mixins can be stacked!"
+      - ""
+      - "<e>Right-click to consume!"
+      - "<8>(Requires active Booster Cookie)"
     components:
-      - id: DECORATION_HEAD
-        texture: 41e813a3a380e3eb201c24b9661f6edb39bdf42a88989f81a90f771997d6f5cd
       - id: EXTRA_UNDER_NAME
         display: Brewing Ingredient
       - id: CUSTOM_DISPLAY_NAME
         display_name: Gabagoey Mixin
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: 41e813a3a380e3eb201c24b9661f6edb39bdf42a88989f81a90f771997d6f5cd
+      - id: INTERACTABLE
+        handler_id: MIXIN_INTERACT
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=blaze level=8
   - id: KNOCKOFF_COLA
     material: player_head
     name: "Knockoff Cola"
     rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Buffs the <c>Strength <7>value of"
+      - "<7>potions by <a>+5%<7>."
     components:
-      - id: DECORATION_HEAD
-        texture: c14befd4d3797a8a6ab53ceedebab3c12b7b1f03440bf0085010025c35717628
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: "KnockOff\u2122 Cola"
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: c14befd4d3797a8a6ab53ceedebab3c12b7b1f03440bf0085010025c35717628
   - id: PULPOUS_ORANGE_JUICE
     material: player_head
     name: "Pulpous Orange Juice"
     rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Buffs the <c>Health <7>value of"
+      - "<7>potions by <a>+5%<7>."
     components:
-      - id: DECORATION_HEAD
-        texture: 61b35f7077ecf98ef3eba0f35d93a9813030f9b8b8e426aeb68dab38f1116
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: Pulpous Orange Juice
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: 61b35f7077ecf98ef3eba0f35d93a9813030f9b8b8e426aeb68dab38f1116
   - id: SPIDER_EGG_MIXIN
     material: player_head
     name: "Spider Egg Mixin"
     rarity: RARE
+    lore:
+      - "<7>Mixins provide a buff that can be"
+      - "<7>added to <c>God Potions <7>in a brewing"
+      - "<7>stand and lasts for the full duration."
+      - ""
+      - "<7>Gain <9>+15 Crit Damage<7>!"
+      - ""
+      - "<7>The duration of Mixins can be stacked!"
+      - ""
+      - "<e>Right-click to consume!"
+      - "<8>(Requires active Booster Cookie)"
     components:
-      - id: DECORATION_HEAD
-        texture: a5ac5e39ea511af1e7ab1c5956d1615f7ebb6f226a4ed3394c6a0b4c6a6d106f
       - id: EXTRA_UNDER_NAME
         display: Brewing Ingredient
       - id: CUSTOM_DISPLAY_NAME
         display_name: Spider Egg Mixin
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: a5ac5e39ea511af1e7ab1c5956d1615f7ebb6f226a4ed3394c6a0b4c6a6d106f
+      - id: INTERACTABLE
+        handler_id: MIXIN_INTERACT
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=spider level=8
   - id: TEPID_GREEN_TEA
     material: player_head
     name: "Tepid Green Tea"
     rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Buffs the <a>Defense <7>value of"
+      - "<7>potions by <a>+10%<7>."
     components:
-      - id: DECORATION_HEAD
-        texture: d2168dfc513c31b1e1c2d853e8169015381c8378eee224ae6dbb1e12485e9a98
       - id: EXTRA_UNDER_NAME
         display: Basic Brew
       - id: CUSTOM_DISPLAY_NAME
         display_name: Tepid Green Tea
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: d2168dfc513c31b1e1c2d853e8169015381c8378eee224ae6dbb1e12485e9a98
   - id: WOLF_FUR_MIXIN
     material: player_head
     name: "Wolf Fur Mixin"
     rarity: RARE
+    lore:
+      - "<7>Mixins provide a buff that can be"
+      - "<7>added to <c>God Potions <7>in a brewing"
+      - "<7>stand and lasts for the full duration."
+      - ""
+      - "<7>Grants <b>+5 Magic Find <7>on <4>Slayer"
+      - "<4>Bosses<7>."
+      - ""
+      - "<7>The duration of Mixins can be stacked!"
+      - ""
+      - "<e>Right-click to consume!"
+      - "<8>(Requires active Booster Cookie)"
     components:
-      - id: DECORATION_HEAD
-        texture: 595231147189ac4b9f53487ce35ba0205bf377f3986c0e5ceb942e77f1c39cc
       - id: EXTRA_UNDER_NAME
         display: Brewing Ingredient
       - id: CUSTOM_DISPLAY_NAME
         display_name: Wolf Fur Mixin
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: 595231147189ac4b9f53487ce35ba0205bf377f3986c0e5ceb942e77f1c39cc
+      - id: INTERACTABLE
+        handler_id: MIXIN_INTERACT
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=wolf level=8
   - id: ZOMBIE_BRAIN_MIXIN
     material: player_head
     name: "Zombie Brain Mixin"
     rarity: RARE
+    lore:
+      - "<7>Mixins provide a buff that can be"
+      - "<7>added to <c>God Potions <7>in a brewing"
+      - "<7>stand and lasts for the full duration."
+      - ""
+      - "<7>Gain <c>+10 Ferocity<7>!"
+      - ""
+      - "<7>The duration of Mixins can be stacked!"
+      - ""
+      - "<e>Right-click to consume!"
+      - "<8>(Requires active Booster Cookie)"
     components:
-      - id: DECORATION_HEAD
-        texture: dcedb2f4c97016cae7b89e4c6d6978d22ac3476c815c5a09a6792450dd918b6c
       - id: EXTRA_UNDER_NAME
         display: Brewing Ingredient
       - id: CUSTOM_DISPLAY_NAME
         display_name: Zombie Brain Mixin
-      - id: NOT_FINISHED_YET
       - id: SKULL_HEAD
         texture: fb51318039dd1998fda9a935c32590ffebb66abb7f0008e9568c7fae316a2bf4
+      - id: INTERACTABLE
+        handler_id: MIXIN_INTERACT
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=zombie level=8
   - id: BLAZE_ROD_DISTILLATE
     rarity: RARE
     material: PLAYER_HEAD
@@ -373,3 +459,95 @@ items:
     rarity: RARE
     material: PLAYER_HEAD
     name: "Nether Wart Distillate"
+  - id: TUTTI_FRUTTI_POISON
+    material: PLAYER_HEAD
+    name: "Tutti-Frutti Flavored Poison"
+    rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Adds <c>+5% <7>to the damage of"
+      - "<7>Archery Potions."
+    components:
+      - id: SKULL_HEAD
+        texture: 459ab57c91c1cc6638e1662eee319ca2b0ab1bbdc2807d680401d5fc6e1e986c
+      - id: EXTRA_UNDER_NAME
+        display: Basic Brew
+  - id: DR_PAPER
+    material: PLAYER_HEAD
+    name: "Dctr. Paper"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Adds <6>+75 Absorption <7>to potions"
+      - "<7>with that stat."
+    components:
+      - id: SKULL_HEAD
+        texture: 7066bf60450226a4be3c2c7c2678bed32288091b8043b9f9b2064fcde5fda5bb
+      - id: EXTRA_UNDER_NAME
+        display: Basic Brew
+  - id: SLAYER_ENERGY_DRINK
+    material: PLAYER_HEAD
+    name: "Slayer© Energy Drink"
+    rarity: COMMON
+    lore:
+      - "<7>Use this item in place of an"
+      - "<7>Awkward Potion for certain"
+      - "<7>potions."
+      - ""
+      - "<7>Adds <a>+5 Defense <7>to potions with"
+      - "<7>that stat."
+    components:
+      - id: SKULL_HEAD
+        texture: d89ddce131201267b027452766bfb27d21d68328d6c0b23ab4951884f6a5ffbe
+      - id: EXTRA_UNDER_NAME
+        display: Basic Brew
+  - id: REHEATED_GUMMY_POLAR_BEAR
+    material: PLAYER_HEAD
+    name: "Re-heated Gummy Polar Bear"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants the <a>Smoldering Polarization"
+      - "<7>effect. <8>Consuming multiple stacks the"
+      - "<8>duration."
+      - ""
+      - "<a>Smoldering Polarization I <f>(1:00:00)"
+      - "<7>Grants <3>+10☯ Combat Wisdom <7>against"
+      - "<7>Blazes and pacifies nearby Blazes"
+      - "<7>while fighting <4>Inferno Demonlord<7>."
+      - ""
+      - "<e>Right-click to consume!"
+    components:
+      - id: SKULL_HEAD
+        texture: 4306587ec38c2446d389a581e0691556fa58fce0a02d0846d23fd68e3656a249
+      - id: EXTRA_UNDER_NAME
+        display: Consumable
+      - id: INTERACTABLE
+        handler_id: GUMMY_POLAR_BEAR_INTERACT
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - CSC
+              - SBS
+              - CSC
+            ingredients:
+              C:
+                type: CHILI_PEPPER
+                amount: 1
+              S:
+                type: ENCHANTED_SLIME_BALL
+                amount: 1
+              B:
+                type: ENCHANTED_SNOW_BLOCK
+                amount: 4
+            result:
+              type: REHEATED_GUMMY_POLAR_BEAR
+              amount: 1

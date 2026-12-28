@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.block;
 
 import net.swofty.type.skyblockgeneric.block.blocks.BlockBrewingStand;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockCenturyCake;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockChest;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockDecoration;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockExperimentationTable;
@@ -14,6 +15,7 @@ public enum BlockType {
     BREWING_STAND(BlockBrewingStand.class),
     EXPERIMENTATION_TABLE(BlockExperimentationTable.class),
     ENCHANTMENT_TABLE(BlockEnchantmentTable.class),
+    CENTURY_CAKE(BlockCenturyCake.class),
     MINION_STORAGE(BlockMinionStorage.class),
     ;
 

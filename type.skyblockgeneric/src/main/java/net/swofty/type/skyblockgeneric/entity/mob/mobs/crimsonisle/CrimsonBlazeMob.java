@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle;
 
 import java.util.List;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
@@ -14,6 +15,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.ai.RandomRegionStrollGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.RegionPopulator;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.blaze.SmolderingPolarization;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /**
@@ -54,8 +56,15 @@ public abstract class CrimsonBlazeMob extends BestiaryMob implements RegionPopul
     @Override
     public List<TargetSelector> getTargetSelectors() {
         return List.of(
-            new LastEntityDamagerTarget(this, 16),
-            new ClosestEntityRegionTarget(this, 12, entity -> entity instanceof SkyBlockPlayer, homeRegion())
+            new LastEntityDamagerTarget(this, 16) {
+                @Override
+                public Entity findTarget() {
+                    Entity target = super.findTarget();
+                    return SmolderingPolarization.pacifies(CrimsonBlazeMob.this, target) ? null : target;
+                }
+            },
+            new ClosestEntityRegionTarget(this, 12, entity -> entity instanceof SkyBlockPlayer
+                && !SmolderingPolarization.pacifies(this, entity), homeRegion())
         );
     }
 

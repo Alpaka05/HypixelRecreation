@@ -19,6 +19,7 @@ public final class AttributeEffectService {
 
     public static ItemStatistics statistics(SkyBlockPlayer player) {
         DatapointHunting.HuntingData data = player.getHuntingData();
+        if (data.getSyphoned().isEmpty()) return ItemStatistics.empty();
         ItemStatistics result = ItemStatistics.empty();
         for (AttributeDefinition definition : AttributeRegistry.values()) {
             int level = data.level(definition.id());

@@ -94,3 +94,31 @@ items:
             result:
               type: INFERNO_VERTEX
               amount: 1
+  - id: INFERNO_APEX
+    material: PLAYER_HEAD
+    name: "Inferno Apex"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: ed78cc391affb80b2b35eb7364ff762d38424c07e724b99396dee921fbbc9cf
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - VPV
+              - PHP
+              - VPV
+            ingredients:
+              V:
+                type: INFERNO_VERTEX
+                amount: 16
+              P:
+                type: MOLTEN_POWDER
+                amount: 16
+              H:
+                type: HYPERGOLIC_IONIZED_CERAMICS
+                amount: 16
+            result:
+              type: INFERNO_APEX
+              amount: 1

@@ -8,281 +8,164 @@ import net.minestom.server.potion.PotionType;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
-import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.potion.handler.DebuffHandler;
 import net.swofty.type.skyblockgeneric.potion.handler.InstantDamageHandler;
 import net.swofty.type.skyblockgeneric.potion.handler.InstantHealingHandler;
 import net.swofty.type.skyblockgeneric.potion.handler.NoOpHandler;
 import net.swofty.type.skyblockgeneric.potion.handler.PotionEffectHandler;
 import net.swofty.type.skyblockgeneric.potion.handler.StatBuffHandler;
-import net.swofty.type.skyblockgeneric.potion.handler.UtilityEffectHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 
 @Getter
 public enum PotionEffectType {
     // === BUFF POTIONS ===
-    SPEED("Speed", PotionEffectCategory.BUFF, 8, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.SPEED, 5.0 * level) // +5 to +40 Speed
-                    .build(),
-            PotionEffect.SPEED),
+    SPEED("Speed", PotionEffectCategory.BUFF, 8, 180, level -> stat(ItemStatistic.SPEED, 5 * level), null),
 
     STRENGTH("Strength", PotionEffectCategory.BUFF, 8, 180,
-            level -> {
-                // Level 1-3: +5 per level, Level 4+: scales up to 75
-                double strength = level <= 3 ? 5.0 * level : 15.0 + (level - 3) * 10.0;
-                return ItemStatistics.builder()
-                        .withBase(ItemStatistic.STRENGTH, Math.min(strength, 75.0))
-                        .build();
-            },
-            PotionEffect.STRENGTH),
+            level -> stat(ItemStatistic.STRENGTH, at(level, 5, 12.5, 20, 30, 40, 50, 60, 75)), null),
 
     CRITICAL("Critical", PotionEffectCategory.BUFF, 4, 180,
             level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.CRITICAL_CHANCE, 10.0 + (level - 1) * 5.0) // +10 to +25% Crit Chance
-                    .withBase(ItemStatistic.CRITICAL_DAMAGE, 10.0 + (level - 1) * 10.0) // +10 to +40% Crit Damage
+                    .withBase(ItemStatistic.CRITICAL_CHANCE, 5.0 + 5 * level)
+                    .withBase(ItemStatistic.CRITICAL_DAMAGE, 10.0 * level)
                     .build(),
             null),
 
     HASTE("Haste", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.MINING_SPEED, 50.0 * level) // +50 to +200 Mining Speed
-                    .build(),
-            PotionEffect.HASTE),
+            level -> stat(ItemStatistic.MINING_SPEED, 50 * level), PotionEffect.HASTE),
 
     REGENERATION("Regeneration", PotionEffectCategory.BUFF, 9, 45,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.HEALTH_REGENERATION, 5.0 + (level - 1) * 5.0) // +5 to +45 Health Regen
-                    .build(),
-            PotionEffect.REGENERATION),
+            level -> stat(ItemStatistic.HEALTH_REGENERATION, at(level, 2.5, 5, 7.5, 10, 12.5, 15, 20, 25, 30)), null),
 
     RESISTANCE("Resistance", PotionEffectCategory.BUFF, 8, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.DEFENSE, 5.0 + (level - 1) * 7.5) // +5 to +60 Defense
-                    .build(),
-            PotionEffect.RESISTANCE),
+            level -> stat(ItemStatistic.DEFENSE, at(level, 5, 10, 15, 20, 30, 40, 50, 60)), null),
 
-    MANA("Mana", PotionEffectCategory.BUFF, 8, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.INTELLIGENCE, (double) level) // +1 to +8 Mana per second (tracked separately)
-                    .build(),
-            null),
+    MANA("Mana", PotionEffectCategory.BUFF, 8, 180, level -> ItemStatistics.empty(), null),
 
-    ABSORPTION("Absorption", PotionEffectCategory.BUFF, 8, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.HEALTH, 20.0 + (level - 1) * 40.0) // +20 to +300 Absorption HP
-                    .build(),
-            PotionEffect.ABSORPTION),
+    ABSORPTION("Absorption", PotionEffectCategory.BUFF, 8, 180, level -> ItemStatistics.empty(), null),
 
-    ARCHERY("Archery", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withMultiplicativePercentage(ItemStatistic.DAMAGE, 12.5 * level) // +12.5% to +50% bow damage
-                    .build(),
-            null),
+    ARCHERY("Archery", PotionEffectCategory.BUFF, 4, 180, level -> ItemStatistics.empty(), null),
 
-    SPELUNKER("Spelunker", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.MINING_FORTUNE, 5.0 + (level - 1) * 6.67) // +5 to +25 Mining Fortune
-                    .build(),
-            null),
+    SPELUNKER("Spelunker", PotionEffectCategory.BUFF, 5, 180,
+            level -> stat(ItemStatistic.MINING_FORTUNE, 5 * level), null),
 
     MAGIC_FIND("Magic Find", PotionEffectCategory.BUFF, 4, 180,
-            level -> {
-                // +10, +25, +50, +75 Magic Find
-                double[] values = {10.0, 25.0, 50.0, 75.0};
-                return ItemStatistics.builder()
-                        .withBase(ItemStatistic.MAGIC_FIND, values[Math.min(level - 1, 3)])
-                        .build();
-            },
-            null),
+            level -> stat(ItemStatistic.MAGIC_FIND, 2.5 * level), null),
 
-    PET_LUCK("Pet Luck", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.PET_LUCK, 5.0 * level) // +5 to +20 Pet Luck
-                    .build(),
-            null),
+    PET_LUCK("Pet Luck", PotionEffectCategory.BUFF, 4, 180, level -> stat(ItemStatistic.PET_LUCK, 5 * level), null),
 
     TRUE_RESISTANCE("True Resistance", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.TRUE_DEFENSE, 5.0 * level) // +5 to +20 True Defense
-                    .build(),
-            null),
+            level -> stat(ItemStatistic.TRUE_DEFENSE, 5 * level), null),
 
     SPIRIT("Spirit", PotionEffectCategory.BUFF, 4, 180,
             level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.SPEED, 10.0 * level) // +10 to +40 Speed
-                    .withBase(ItemStatistic.CRITICAL_DAMAGE, 10.0 * level) // +10 to +40 Crit Damage
+                    .withBase(ItemStatistic.SPEED, 10.0 * level)
+                    .withBase(ItemStatistic.CRITICAL_DAMAGE, 10.0 * level)
                     .build(),
             null),
 
-    ADRENALINE("Adrenaline", PotionEffectCategory.BUFF, 8, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.HEALTH, 20.0 + (level - 1) * 40.0) // +20 to +300 Absorption
-                    .withBase(ItemStatistic.SPEED, 5.0 * level) // +5 to +40 Speed
-                    .build(),
-            null),
+    ADRENALINE("Adrenaline", PotionEffectCategory.BUFF, 8, 180, level -> stat(ItemStatistic.SPEED, 5 * level), null),
 
-    AGILITY("Agility", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.SPEED, 10.0 * level) // +10 to +40 Speed
-                    // Dodge chance handled separately
-                    .build(),
-            null),
+    AGILITY("Agility", PotionEffectCategory.BUFF, 4, 180, level -> stat(ItemStatistic.SPEED, 10 * level), null),
 
-    DODGE("Dodge", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder().build(), // 10-40% dodge chance, handled by combat system
-            null),
+    DODGE("Dodge", PotionEffectCategory.BUFF, 4, 180, level -> ItemStatistics.empty(), null),
 
-    EXPERIENCE("Experience", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder().build(), // +5-20% XP gain, handled separately
-            null),
+    EXPERIENCE("Experience", PotionEffectCategory.BUFF, 4, 180, level -> ItemStatistics.empty(), null),
 
-    BURNING("Burning", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder().build(), // +5-20% fire duration, handled separately
-            null),
+    BURNING("Burning", PotionEffectCategory.BUFF, 4, 180, level -> ItemStatistics.empty(), null),
 
     RABBIT("Rabbit", PotionEffectCategory.BUFF, 6, 180,
+            level -> stat(ItemStatistic.SPEED, 10 * level), PotionEffect.JUMP_BOOST),
+
+    KNOCKBACK("Knockback", PotionEffectCategory.BUFF, 4, 180, level -> ItemStatistics.empty(), null),
+
+    STUN("Stun", PotionEffectCategory.BUFF, 4, 180, level -> ItemStatistics.empty(), null),
+
+    HEALING("Healing", PotionEffectCategory.BUFF, 9, 5, level -> ItemStatistics.empty(), null),
+
+    DUNGEON("Dungeon", PotionEffectCategory.BUFF, 7, 2400, PotionEffectType::dungeonStatistics, null),
+
+    JERRY_CANDY("Jerry Candy", PotionEffectCategory.BUFF, 1, 1200,
             level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.SPEED, 10.0 * level) // +10 to +60 Speed
+                    .withBase(ItemStatistic.HEALTH, 100.0)
+                    .withBase(ItemStatistic.STRENGTH, 20.0)
+                    .withBase(ItemStatistic.FEROCITY, 2.0)
+                    .withBase(ItemStatistic.INTELLIGENCE, 100.0)
                     .build(),
-            PotionEffect.JUMP_BOOST),
-
-    KNOCKBACK("Knockback", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder().build(), // +20-80% knockback, handled separately
             null),
 
-    STUN("Stun", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder().build(), // 10-40% stun chance, handled separately
+    WISPS_ICE_FLAVORED_WATER("Wisp's Ice-Flavored Water", PotionEffectCategory.BUFF, 1, 300,
+            level -> ItemStatistics.builder()
+                    .withBase(ItemStatistic.HEALTH_REGENERATION, 10.0)
+                    .withBase(ItemStatistic.TRUE_DEFENSE, 25.0)
+                    .build(),
             null),
+
+    SMOLDERING_POLARIZATION("Smoldering Polarization", PotionEffectCategory.BUFF, 1, 3600,
+            level -> ItemStatistics.empty(), null),
 
     // === INSTANT POTIONS ===
-    HEALING("Healing", PotionEffectCategory.INSTANT, 8, 0,
-            level -> ItemStatistics.builder().build(), // Instant heal handled separately
-            PotionEffect.INSTANT_HEALTH),
+    DAMAGE("Damage", PotionEffectCategory.INSTANT, 8, 0, level -> ItemStatistics.empty(), PotionEffect.INSTANT_DAMAGE),
 
-    DAMAGE("Harming", PotionEffectCategory.INSTANT, 8, 0,
-            level -> ItemStatistics.builder().build(), // Instant damage handled separately
-            PotionEffect.INSTANT_DAMAGE),
-
-    STAMINA("Stamina", PotionEffectCategory.INSTANT, 4, 0,
-            level -> ItemStatistics.builder().build(), // Instant heal + mana handled separately
-            null),
+    STAMINA("Stamina", PotionEffectCategory.INSTANT, 4, 0, level -> ItemStatistics.empty(), null),
 
     // === DEBUFF POTIONS ===
-    POISON("Poison", PotionEffectCategory.DEBUFF, 4, 45,
-            level -> ItemStatistics.builder().build(), // Damage over time, handled separately
-            PotionEffect.POISON),
+    POISON("Poison", PotionEffectCategory.DEBUFF, 4, 180, level -> ItemStatistics.empty(), PotionEffect.POISON),
 
-    WEAKNESS("Weakness", PotionEffectCategory.DEBUFF, 8, 90,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.DAMAGE, -5.0 - (level - 1) * 6.25) // -5 to -50 Damage
-                    .build(),
-            PotionEffect.WEAKNESS),
+    WEAKNESS("Weakness", PotionEffectCategory.DEBUFF, 8, 180,
+            level -> stat(ItemStatistic.DAMAGE, -at(level, 5, 10, 15, 20, 25, 30, 40, 50)), PotionEffect.WEAKNESS),
 
-    SLOWNESS("Slowness", PotionEffectCategory.DEBUFF, 8, 90,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.SPEED, -5.0 * level) // -5 to -40 Speed
-                    .build(),
-            PotionEffect.SLOWNESS),
+    SLOWNESS("Slowness", PotionEffectCategory.DEBUFF, 8, 180,
+            level -> stat(ItemStatistic.SPEED, -at(level, 20, 40, 75, 99, 150, 240, 380, 500)), PotionEffect.SLOWNESS),
 
-    BLINDNESS("Blindness", PotionEffectCategory.DEBUFF, 3, 45,
-            level -> ItemStatistics.builder().build(),
-            PotionEffect.BLINDNESS),
+    BLINDNESS("Blindness", PotionEffectCategory.DEBUFF, 3, 3, level -> ItemStatistics.empty(), PotionEffect.BLINDNESS),
 
-    VENOMOUS("Venomous", PotionEffectCategory.DEBUFF, 4, 45,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.SPEED, -5.0 * level) // -5 to -20 Speed
-                    .build(),
-            null),
+    VENOMOUS("Venomous", PotionEffectCategory.DEBUFF, 4, 180, level -> stat(ItemStatistic.SPEED, -5 * level), null),
 
-    WOUNDED("Wounded", PotionEffectCategory.DEBUFF, 4, 45,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.HEALTH_REGENERATION, -25.0 * level) // -25 to -100% healing
-                    .build(),
-            null),
+    WOUNDED("Wounded", PotionEffectCategory.DEBUFF, 4, 180, level -> ItemStatistics.empty(), null),
 
     // === UTILITY POTIONS ===
     FIRE_RESISTANCE("Fire Resistance", PotionEffectCategory.UTILITY, 1, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.HEAT_RESISTANCE, 10.0) // 10% reduced fire/lava damage
-                    .build(),
-            PotionEffect.FIRE_RESISTANCE),
+            level -> stat(ItemStatistic.HEAT_RESISTANCE, 10), PotionEffect.FIRE_RESISTANCE),
 
     NIGHT_VISION("Night Vision", PotionEffectCategory.UTILITY, 1, 180,
-            level -> ItemStatistics.builder().build(),
-            PotionEffect.NIGHT_VISION),
+            level -> ItemStatistics.empty(), PotionEffect.NIGHT_VISION),
 
     WATER_BREATHING("Water Breathing", PotionEffectCategory.UTILITY, 6, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.RESPIRATION, 15.0 + (level - 1) * 17.0) // 15-100% no drowning
-                    .build(),
-            PotionEffect.WATER_BREATHING),
+            level -> stat(ItemStatistic.RESPIRATION, at(level, 15, 30, 45, 60, 80, 100)), PotionEffect.WATER_BREATHING),
 
     JUMP_BOOST("Jump Boost", PotionEffectCategory.UTILITY, 4, 180,
-            level -> ItemStatistics.builder().build(), // Jump height handled by Minestom effect
-            PotionEffect.JUMP_BOOST),
+            level -> ItemStatistics.empty(), PotionEffect.JUMP_BOOST),
 
     INVISIBILITY("Invisibility", PotionEffectCategory.UTILITY, 1, 180,
-            level -> ItemStatistics.builder().build(),
-            PotionEffect.INVISIBILITY),
+            level -> ItemStatistics.empty(), PotionEffect.INVISIBILITY),
 
     // === WISDOM POTIONS ===
-    ALCHEMY_XP_BOOST("Alchemy XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.ALCHEMY_WISDOM, 5.0 + (level - 1) * 7.5) // +5 to +20 Alchemy Wisdom
-                    .build(),
-            null),
-
-    COMBAT_XP_BOOST("Combat XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.COMBAT_WISDOM, 5.0 + (level - 1) * 7.5)
-                    .build(),
-            null),
-
-    ENCHANTING_XP_BOOST("Enchanting XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.ENCHANTING_WISDOM, 5.0 + (level - 1) * 7.5)
-                    .build(),
-            null),
-
-    FARMING_XP_BOOST("Farming XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.FARMING_WISDOM, 5.0 + (level - 1) * 7.5)
-                    .build(),
-            null),
-
-    FISHING_XP_BOOST("Fishing XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.FISHING_WISDOM, 5.0 + (level - 1) * 7.5)
-                    .build(),
-            null),
-
-    FORAGING_XP_BOOST("Foraging XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.FORAGING_WISDOM, 5.0 + (level - 1) * 7.5)
-                    .build(),
-            null),
-
-    MINING_XP_BOOST("Mining XP Boost", PotionEffectCategory.BUFF, 3, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.MINING_WISDOM, 5.0 + (level - 1) * 7.5)
-                    .build(),
-            null),
+    ALCHEMY_XP_BOOST("Alchemy XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.ALCHEMY_WISDOM, level), null),
+    COMBAT_XP_BOOST("Combat XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.COMBAT_WISDOM, level), null),
+    ENCHANTING_XP_BOOST("Enchanting XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.ENCHANTING_WISDOM, level), null),
+    FARMING_XP_BOOST("Farming XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.FARMING_WISDOM, level), null),
+    FISHING_XP_BOOST("Fishing XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.FISHING_WISDOM, level), null),
+    FORAGING_XP_BOOST("Foraging XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.FORAGING_WISDOM, level), null),
+    MINING_XP_BOOST("Mining XP Boost", PotionEffectCategory.BUFF, 3, 720,
+            level -> wisdom(ItemStatistic.MINING_WISDOM, level), null),
 
     // === SPECIAL POTIONS ===
     COLD_RESISTANCE("Cold Resistance", PotionEffectCategory.BUFF, 4, 180,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.COLD_RESISTANCE, 2.5 * level) // +2.5 to +10 Cold Resistance
-                    .build(),
-            null),
+            level -> stat(ItemStatistic.COLD_RESISTANCE, 2.5 * level), null),
 
-    HARVEST_HARBINGER("Harvest Harbinger", PotionEffectCategory.BUFF, 5, 1800,
-            level -> ItemStatistics.builder()
-                    .withBase(ItemStatistic.FARMING_FORTUNE, 50.0) // +50 Farming Fortune (level 5 only)
-                    .build(),
-            null),
+    HARVEST_HARBINGER("Harvest Harbinger", PotionEffectCategory.BUFF, 5, 1500,
+            level -> stat(ItemStatistic.FARMING_FORTUNE, 50), null),
 
     // === BASE POTIONS ===
     AWKWARD("Awkward", PotionEffectCategory.BASE, 1, 0,
@@ -319,6 +202,35 @@ public enum PotionEffectType {
         this.minestomEffect = minestomEffect;
     }
 
+    private static ItemStatistics stat(ItemStatistic statistic, double amount) {
+        return ItemStatistics.builder().withBase(statistic, amount).build();
+    }
+
+    private static ItemStatistics wisdom(ItemStatistic statistic, int level) {
+        return stat(statistic, at(level, 5, 10, 20));
+    }
+
+    private static double at(int level, double... values) {
+        return values[Math.clamp(level, 1, values.length) - 1];
+    }
+
+    /** What a Dungeon Potion of this level is made of. */
+    public static List<ActiveEffect> dungeonParts(int level) {
+        List<ActiveEffect> parts = new ArrayList<>(List.of(
+                new ActiveEffect(REGENERATION, (int) at(level, 1, 2, 3, 3, 3, 4, 4)),
+                new ActiveEffect(STRENGTH, (int) at(level, 3, 3, 3, 4, 4, 4, 5)),
+                new ActiveEffect(CRITICAL, (int) at(level, 1, 1, 2, 2, 3, 3, 3)),
+                new ActiveEffect(SPEED, (int) at(level, 1, 2, 2, 2, 2, 3, 3)),
+                new ActiveEffect(RESISTANCE, (int) at(level, 1, 1, 2, 3, 4, 4, 5))));
+        if (level >= 4) parts.add(new ActiveEffect(ARCHERY, (int) at(level - 3, 1, 2, 3, 3)));
+        return parts;
+    }
+
+    private static ItemStatistics dungeonStatistics(int level) {
+        return dungeonParts(level).stream().map(ActiveEffect::statistics)
+                .reduce(ItemStatistics.empty(), ItemStatistics::add);
+    }
+
     /**
      * Get the ItemStatistics for this potion effect at a given level
      */
@@ -346,41 +258,7 @@ public enum PotionEffectType {
      * Get the description for this effect at the given level
      */
     public String getDescription(int level) {
-        ItemStatistics stats = getStatistics(level);
-        return switch (this) {
-            case SPEED -> Text.of("Increases <a>Speed <7>by <a>{}<7>.", stats.getOverall(ItemStatistic.SPEED).intValue()).serialize();
-            case STRENGTH -> Text.of("Increases <c>Strength <7>by <c>{}<7>.", stats.getOverall(ItemStatistic.STRENGTH).intValue()).serialize();
-            case CRITICAL -> Text.of("Grants <9>+{}% Crit Chance <7>and <9>+{}% Crit Damage<7>.",
-                    stats.getOverall(ItemStatistic.CRITICAL_CHANCE).intValue(),
-                    stats.getOverall(ItemStatistic.CRITICAL_DAMAGE).intValue()).serialize();
-            case HASTE -> Text.of("Increases <6>Mining Speed <7>by <6>{}<7>.", stats.getOverall(ItemStatistic.MINING_SPEED).intValue()).serialize();
-            case REGENERATION -> Text.of("Increases <c>Health Regen <7>by <c>{}<7>.", stats.getOverall(ItemStatistic.HEALTH_REGENERATION).intValue()).serialize();
-            case RESISTANCE -> Text.of("Increases <a>Defense <7>by <a>{}<7>.", stats.getOverall(ItemStatistic.DEFENSE).intValue()).serialize();
-            case MANA -> Text.of("Regenerate <b>{} Mana <7>per second.", level).serialize();
-            case ABSORPTION -> Text.of("Grants <6>{} Absorption Hearts<7>.", stats.getOverall(ItemStatistic.HEALTH).intValue()).serialize();
-            case ARCHERY -> Text.of("Increases <c>Bow Damage <7>by <c>{}%<7>.", (int) (12.5 * level)).serialize();
-            case SPELUNKER -> Text.of("Increases <6>Mining Fortune <7>by <6>{}<7>.", stats.getOverall(ItemStatistic.MINING_FORTUNE).intValue()).serialize();
-            case MAGIC_FIND -> Text.of("Increases <b>Magic Find <7>by <b>{}<7>.", stats.getOverall(ItemStatistic.MAGIC_FIND).intValue()).serialize();
-            case PET_LUCK -> Text.of("Increases <d>Pet Luck <7>by <d>{}<7>.", stats.getOverall(ItemStatistic.PET_LUCK).intValue()).serialize();
-            case TRUE_RESISTANCE -> Text.of("Increases <f>True Defense <7>by <f>{}<7>.", stats.getOverall(ItemStatistic.TRUE_DEFENSE).intValue()).serialize();
-            case HEALING -> Text.of("Instantly heals <c>{} Health<7>.", (int) getInstantHealAmount(level)).serialize();
-            case DAMAGE -> Text.of("Deals <c>{} damage <7>to enemies.", (int) getInstantDamageAmount(level)).serialize();
-            case STAMINA -> Text.of("Instantly restores <c>{} Health <7>and <b>{} Mana<7>.",
-                    (int) getStaminaHealAmount(level), (int) getStaminaManaBoost(level)).serialize();
-            case POISON -> Text.of("Deals <2>{} damage <7>per second.", (int) getPoisonDamagePerSecond(level)).serialize();
-            case WEAKNESS -> Text.of("Decreases <c>Damage <7>by <c>{}<7>.", Math.abs(stats.getOverall(ItemStatistic.DAMAGE).intValue())).serialize();
-            case SLOWNESS -> Text.of("Decreases <a>Speed <7>by <c>{}<7>.", Math.abs(stats.getOverall(ItemStatistic.SPEED).intValue())).serialize();
-            case FIRE_RESISTANCE -> "Reduces fire and lava damage.";
-            case NIGHT_VISION -> "Allows you to see in the dark.";
-            case WATER_BREATHING -> "Allows you to breathe underwater.";
-            case JUMP_BOOST -> "Increases jump height.";
-            case INVISIBILITY -> "Makes you invisible to mobs.";
-            case SPIRIT -> Text.of("Increases <c>Crit Damage <7>by <c>{}<7>.", stats.getOverall(ItemStatistic.CRITICAL_DAMAGE).intValue()).serialize();
-            case DODGE, AGILITY -> Text.of("Grants <a>{}% <7>chance to dodge attacks.", (int) getDodgeChance(level)).serialize();
-            case STUN -> Text.of("Grants <e>{}% <7>chance to stun enemies.", (int) getStunChance(level)).serialize();
-            case AWKWARD, THICK, MUNDANE, WATER -> "No effect.";
-            default -> "";
-        };
+        return new ActiveEffect(this, level).description();
     }
 
     /**
@@ -390,65 +268,87 @@ public enum PotionEffectType {
         return minestomEffect != null;
     }
 
-    /**
-     * Get the instant healing amount for healing potions
-     */
-    public double getInstantHealAmount(int level) {
-        if (this != HEALING) return 0;
-        // +20 HP per level, up to 160 at level 8
-        return 20.0 * level;
+    /** Health per second: Healing lasts five seconds, or as long as the God Potion that includes it. */
+    public double getHealingPerSecond(int level) {
+        return this == HEALING ? 5.0 * level : 0;
     }
 
-    /**
-     * Get the instant damage amount for damage potions
-     */
     public double getInstantDamageAmount(int level) {
-        if (this != DAMAGE) return 0;
-        // 20 damage per level, up to 160 at level 8
-        return 20.0 * level;
+        return this == DAMAGE ? at(level, 20, 50, 100, 150, 200, 300, 400, 500) : 0;
     }
 
-    /**
-     * Get the poison damage per second
-     */
     public double getPoisonDamagePerSecond(int level) {
-        if (this != POISON) return 0;
-        // 10 + 12.5 per level above 1
-        return 10.0 + (level - 1) * 12.5;
+        return switch (this) {
+            case POISON -> at(level, 10, 20, 40, 60);
+            case VENOMOUS -> 5.0 * level;
+            default -> 0;
+        };
     }
 
-    /**
-     * Get the stamina potion heal amount
-     */
     public double getStaminaHealAmount(int level) {
-        if (this != STAMINA) return 0;
-        // 150 + 121.67 per level
-        return 150.0 + (level - 1) * 121.67;
+        return this == STAMINA ? at(level, 150, 215, 315, 515) : 0;
     }
 
-    /**
-     * Get the stamina potion mana boost
-     */
     public double getStaminaManaBoost(int level) {
-        if (this != STAMINA) return 0;
-        // 50 + 50 per level
-        return 50.0 * level;
+        return this == STAMINA ? 50.0 * level : 0;
     }
 
-    /**
-     * Get the dodge chance percentage for dodge/agility potions
-     */
     public double getDodgeChance(int level) {
-        if (this != DODGE && this != AGILITY) return 0;
-        return 10.0 * level; // 10-40%
+        return this == DODGE || this == AGILITY ? 10.0 * level : 0;
     }
 
-    /**
-     * Get the stun chance percentage for stun potions
-     */
     public double getStunChance(int level) {
-        if (this != STUN) return 0;
-        return 10.0 * level; // 10-40%
+        return this == STUN ? 10.0 * level : 0;
+    }
+
+    public double getAbsorption(int level) {
+        return this == ABSORPTION || this == ADRENALINE ? at(level, 20, 40, 60, 80, 100, 150, 200, 300) : 0;
+    }
+
+    public double getManaPerSecond(int level) {
+        return this == MANA ? level : 0;
+    }
+
+    public double getBowDamagePercent(int level) {
+        return switch (this) {
+            case ARCHERY -> at(level, 12.5, 25, 50, 75);
+            case DUNGEON -> dungeonParts(level).stream().mapToDouble(ActiveEffect::bowDamagePercent).sum();
+            default -> 0;
+        };
+    }
+
+    public double getHealingReductionPercent(int level) {
+        return this == WOUNDED ? 25.0 * level : 0;
+    }
+
+    /** Seconds at the given level; the Skill XP boosts and the first Dungeon Potion deviate from the base. */
+    public int getBaseDuration(int level) {
+        return switch (this) {
+            case DUNGEON -> level == 1 ? baseSecondsDuration / 2 : baseSecondsDuration;
+            default -> isSkillBoost() ? baseSecondsDuration * Math.min(level, maxLevel) : baseSecondsDuration;
+        };
+    }
+
+    public boolean isSkillBoost() {
+        return switch (this) {
+            case ALCHEMY_XP_BOOST, COMBAT_XP_BOOST, ENCHANTING_XP_BOOST, FARMING_XP_BOOST, FISHING_XP_BOOST,
+                 FORAGING_XP_BOOST, MINING_XP_BOOST -> true;
+            default -> false;
+        };
+    }
+
+    /** Healing IX, Regeneration IX and Spelunker V only exist in the God Potion. */
+    public int getMaxBrewLevel() {
+        return switch (this) {
+            case HEALING, REGENERATION -> 8;
+            case SPELUNKER -> 4;
+            default -> maxLevel;
+        };
+    }
+
+    /** Amplifier of the vanilla effect; Rabbit gains a level of Jump Boost every other level. */
+    public byte getVanillaAmplifier(int level) {
+        return (byte) (this == RABBIT ? (level - 1) / 2 : level - 1);
     }
 
     /**
@@ -462,8 +362,7 @@ public enum PotionEffectType {
         normalizedName = switch (normalizedName) {
             case "INSTANT_HEALTH" -> "HEALING";
             case "INSTANT_DAMAGE", "HARMING" -> "DAMAGE";
-            case "JUMP" -> "JUMP_BOOST";
-            case "SLOWNESS" -> "SLOWNESS";
+            case "JUMP", "LEAPING" -> "JUMP_BOOST";
             case "SWIFTNESS" -> "SPEED";
             default -> normalizedName;
         };
@@ -486,7 +385,7 @@ public enum PotionEffectType {
      */
     public boolean affectsMobs() {
         return switch (this) {
-            case HEALING, DAMAGE, POISON, WEAKNESS, SLOWNESS, STUN -> true;
+            case HEALING, DAMAGE, POISON, WEAKNESS, SLOWNESS, STUN, VENOMOUS -> true;
             default -> false;
         };
     }
@@ -511,8 +410,6 @@ public enum PotionEffectType {
             // Debuffs
             case POISON, WEAKNESS, SLOWNESS, BLINDNESS, VENOMOUS, WOUNDED -> new DebuffHandler(this);
 
-            // Utility effects
-            case FIRE_RESISTANCE, NIGHT_VISION, WATER_BREATHING, JUMP_BOOST, INVISIBILITY -> new UtilityEffectHandler(this);
 
             // Base potions (no effect)
             case AWKWARD, THICK, MUNDANE, WATER -> NoOpHandler.INSTANCE;
@@ -586,6 +483,10 @@ public enum PotionEffectType {
             case HEALING -> new Color(248, 36, 35); // Red (instant health)
             case DAMAGE -> new Color(67, 10, 9); // Dark red (harming)
             case STAMINA -> new Color(255, 128, 0); // Orange
+            case DUNGEON -> new Color(248, 36, 35);
+            case JERRY_CANDY -> new Color(85, 255, 85);
+            case WISPS_ICE_FLAVORED_WATER -> new Color(46, 82, 153);
+            case SMOLDERING_POLARIZATION -> new Color(255, 100, 0);
 
             // Debuffs - darker/muted colors
             case POISON -> new Color(78, 147, 49); // Green

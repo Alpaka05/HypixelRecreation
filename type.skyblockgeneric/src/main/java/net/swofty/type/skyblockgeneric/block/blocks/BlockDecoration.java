@@ -21,7 +21,7 @@ import net.swofty.type.generic.utility.BlockUtility;
 
 public class BlockDecoration implements CustomSkyBlockBlock, BlockPlaceable, BlockBreakable {
 
-    private final Tag<String> ITEM_TYPE_TAG = Tag.String("item_type");
+    protected static final Tag<String> ITEM_TYPE_TAG = Tag.String("item_type");
 
     @Override
     public @NonNull Block getDisplayMaterial() {

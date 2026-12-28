@@ -75,7 +75,7 @@ items:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
         effect: WEAKNESS
-        effect_duration: 90
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 10
   - id: GUNPOWDER
@@ -105,8 +105,8 @@ items:
         value: 5.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: SLIME_BREW
-        effect_duration: 0
+        effect: KNOCKBACK
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 10
   - id: SLIME_BLOCK

@@ -1,0 +1,304 @@
+items:
+  - id: RADIANT_POWER_ORB
+    material: PLAYER_HEAD
+    name: "Radiant Power Orb"
+    rarity: UNCOMMON
+    components:
+      - id: SKULL_HEAD
+        texture: c94d0a068ea50a9de2cef23a92bca4b3678d12ca8a1815d13beac94dfd557125
+      - id: ABILITY
+        abilities:
+          - DEPLOY_RADIANT_POWER_ORB
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=wolf level=2
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            requirements:
+              - type: SLAYER
+                slayer: SVEN_PACKMASTER
+                level: 2
+                message: "<7>You must have <c>Wolf Slayer 2"
+            pattern:
+              - "TTT"
+              - "TET"
+              - "TTT"
+            ingredients:
+              T:
+                type: WOLF_TOOTH
+                amount: 2
+              E:
+                type: ENCHANTED_EMERALD
+                amount: 8
+            result:
+              type: RADIANT_POWER_ORB
+              amount: 1
+  - id: MANA_FLUX_POWER_ORB
+    material: PLAYER_HEAD
+    name: "Mana Flux Power Orb"
+    rarity: RARE
+    components:
+      - id: SKULL_HEAD
+        texture: 82ada1c7fcc8cf35defeb944a4f8ffa9a9d260560fc7f5f5826de8085435967c
+      - id: ABILITY
+        abilities:
+          - DEPLOY_MANA_FLUX_POWER_ORB
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=wolf level=4
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            requirements:
+              - type: SLAYER
+                slayer: SVEN_PACKMASTER
+                level: 4
+                message: "<7>You must have <c>Wolf Slayer 4"
+            pattern:
+              - "LGL"
+              - "GRG"
+              - "LGL"
+            ingredients:
+              L:
+                type: ENCHANTED_LAPIS_LAZULI_BLOCK
+                amount: 1
+              G:
+                type: GOLDEN_TOOTH
+                amount: 4
+              R:
+                type: RADIANT_POWER_ORB
+                amount: 1
+            result:
+              type: MANA_FLUX_POWER_ORB
+              amount: 1
+  - id: OVERFLUX_POWER_ORB
+    material: PLAYER_HEAD
+    name: "Overflux Power Orb"
+    rarity: EPIC
+    components:
+      - id: SKULL_HEAD
+        texture: 20de5e8974940375934d32f71c91ad2d5728d38e51647dcc8f39206c099a54c2
+      - id: ABILITY
+        abilities:
+          - DEPLOY_OVERFLUX_POWER_ORB
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=wolf level=6
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            requirements:
+              - type: SLAYER
+                slayer: SVEN_PACKMASTER
+                level: 6
+                message: "<7>You must have <c>Wolf Slayer 6"
+            pattern:
+              - "GCG"
+              - "RMR"
+              - "GRG"
+            ingredients:
+              G:
+                type: GOLDEN_TOOTH
+                amount: 32
+              C:
+                type: OVERFLUX_CAPACITOR
+                amount: 1
+              R:
+                type: ENCHANTED_REDSTONE_BLOCK
+                amount: 8
+              M:
+                type: MANA_FLUX_POWER_ORB
+                amount: 1
+            result:
+              type: OVERFLUX_POWER_ORB
+              amount: 1
+  - id: PLASMAFLUX_POWER_ORB
+    material: PLAYER_HEAD
+    name: "Plasmaflux Power Orb"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: 83ed4ce23933e66e04df16070644f7599eeb55307f7eafe8d92f40fb3520863c
+      - id: ABILITY
+        abilities:
+          - DEPLOY_PLASMAFLUX_POWER_ORB
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=wolf level=7
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            requirements:
+              - type: SLAYER
+                slayer: SVEN_PACKMASTER
+                level: 8
+                message: "<7>You must have <c>Wolf Slayer 8"
+            pattern:
+              - "ONO"
+              - "GPG"
+              - "OGO"
+            ingredients:
+              O:
+                type: ENCHANTED_OBSIDIAN
+                amount: 64
+              N:
+                type: PLASMA_NUCLEUS
+                amount: 1
+              G:
+                type: GOLDEN_TOOTH
+                amount: 24
+              P:
+                type: OVERFLUX_POWER_ORB
+                amount: 1
+            result:
+              type: PLASMAFLUX_POWER_ORB
+              amount: 1
+  - id: WARNING_FLARE
+    material: FIREWORK_ROCKET
+    name: "Warning Flare"
+    rarity: UNCOMMON
+    components:
+      - id: ENCHANTED
+      - id: ABILITY
+        abilities:
+          - DEPLOY_WARNING_FLARE
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=blaze level=3
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 3
+                message: "<7>You must have <c>Blaze Slayer 3"
+            pattern:
+              - " S "
+              - " M "
+              - " M "
+            ingredients:
+              S:
+                type: ENCHANTED_SULPHUR
+                amount: 16
+              M:
+                type: MOLTEN_POWDER
+                amount: 8
+            result:
+              type: WARNING_FLARE
+              amount: 1
+  - id: ALERT_FLARE
+    material: FIREWORK_ROCKET
+    name: "Alert Flare"
+    rarity: RARE
+    components:
+      - id: ENCHANTED
+      - id: ABILITY
+        abilities:
+          - DEPLOY_ALERT_FLARE
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=blaze level=6
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 6
+                message: "<7>You must have <c>Blaze Slayer 6"
+            pattern:
+              - " SV"
+              - " M "
+              - "VW "
+            ingredients:
+              S:
+                type: ENCHANTED_SULPHUR
+                amount: 32
+              V:
+                type: INFERNO_VERTEX
+                amount: 8
+              M:
+                type: MOLTEN_POWDER
+                amount: 64
+              W:
+                type: WARNING_FLARE
+                amount: 1
+            result:
+              type: ALERT_FLARE
+              amount: 1
+  - id: SOS_FLARE
+    material: FIREWORK_ROCKET
+    name: "SOS Flare"
+    rarity: EPIC
+    components:
+      - id: ENCHANTED
+      - id: ABILITY
+        abilities:
+          - DEPLOY_SOS_FLARE
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: slayer_boss_type=blaze level=7
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 7
+                message: "<7>You must have <c>Blaze Slayer 7"
+            pattern:
+              - "VSA"
+              - "M M"
+              - "PFV"
+            ingredients:
+              V:
+                type: INFERNO_VERTEX
+                amount: 8
+              S:
+                type: ENCHANTED_SULPHUR
+                amount: 32
+              A:
+                type: INFERNO_APEX
+                amount: 1
+              M:
+                type: MOLTEN_POWDER
+                amount: 64
+              P:
+                type: WILSON_ENGINEERING_PLANS
+                amount: 1
+              F:
+                type: ALERT_FLARE
+                amount: 1
+            result:
+              type: SOS_FLARE
+              amount: 1

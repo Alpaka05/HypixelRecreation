@@ -444,6 +444,22 @@ public class ItemAttributeHandler {
         return ((ItemAttributeNewYearCakeYear) item.getAttribute("new-year-cake-year")).getValue();
     }
 
+    public List<Integer> getCakeBag() {
+        return ((ItemAttributeCakeBag) item.getAttribute("new_year_cake_bag")).getValue();
+    }
+
+    public void setCakeBag(List<Integer> years) {
+        ((ItemAttributeCakeBag) item.getAttribute("new_year_cake_bag")).setValue(List.copyOf(years));
+    }
+
+    public List<String> getMixins() {
+        return ((ItemAttributeMixins) item.getAttribute("mixins")).getValue();
+    }
+
+    public void setMixins(List<String> mixins) {
+        ((ItemAttributeMixins) item.getAttribute("mixins")).setValue(List.copyOf(mixins));
+    }
+
     public void setNewYearCakeYear(int year) {
         ((ItemAttributeNewYearCakeYear) item.getAttribute("new-year-cake-year")).setValue(year);
     }
@@ -527,7 +543,9 @@ public class ItemAttributeHandler {
     }
 
     public @Nullable ItemAttributePotionData.PotionData getPotionData() {
-        return ((ItemAttributePotionData) item.getAttribute("potion_data")).getValue();
+        ItemAttributePotionData.PotionData data = ((ItemAttributePotionData) item.getAttribute("potion_data")).getValue();
+        if (data != null || !item.hasComponent(PotionDataComponent.class)) return data;
+        return item.getComponent(PotionDataComponent.class).toPotionData();
     }
 
     public void setPotionData(ItemAttributePotionData.PotionData data) {

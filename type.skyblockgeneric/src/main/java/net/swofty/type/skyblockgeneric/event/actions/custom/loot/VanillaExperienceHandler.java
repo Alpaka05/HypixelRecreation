@@ -13,6 +13,7 @@ import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentExperience;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class VanillaExperienceHandler implements HypixelEventClass {
@@ -48,7 +49,8 @@ public class VanillaExperienceHandler implements HypixelEventClass {
             }
         }
 
-        xpOrbsDropped = Math.round((baseXpOrbs) * bestiaryBoost * experienceEnchBoost);
+        xpOrbsDropped = Math.round((baseXpOrbs) * bestiaryBoost * experienceEnchBoost
+                * ActiveEffectService.experienceOrbMultiplier(player));
 
         player.addExperience(xpOrbsDropped);
     }

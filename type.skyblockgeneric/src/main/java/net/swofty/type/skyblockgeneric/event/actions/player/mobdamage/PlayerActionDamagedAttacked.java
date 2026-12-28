@@ -18,6 +18,8 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.effects.ZombieProjectileAbsorptionEffect;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
+import net.swofty.type.skyblockgeneric.slayer.blaze.SmolderingPolarization;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
@@ -44,6 +46,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
     public static void damagePlayer(SkyBlockMob mob, SkyBlockPlayer player, boolean melee) {
         if (mob.getLastAttack() + mob.damageCooldown() > System.currentTimeMillis()) return;
         mob.setLastAttack(System.currentTimeMillis());
+        if (SmolderingPolarization.pacifies(mob, player) || ActiveEffectService.dodges(player)) return;
 
         hit(mob, player, mob.getStatistics(), melee);
 

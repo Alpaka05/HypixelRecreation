@@ -41,7 +41,10 @@ public class ItemAttributePotionData extends ItemAttribute<ItemAttributePotionDa
             boolean isSplash = parts.length > 3 && Boolean.parseBoolean(parts[3]);
             boolean isExtended = parts.length > 4 && Boolean.parseBoolean(parts[4]);
 
-            return new PotionData(effectType, level, baseDurationSeconds, isSplash, isExtended);
+            String brew = parts.length > 5 && !parts[5].isEmpty() ? parts[5] : null;
+            boolean boosted = parts.length > 6 && Boolean.parseBoolean(parts[6]);
+
+            return new PotionData(effectType, level, baseDurationSeconds, isSplash, isExtended, brew, boosted);
         } catch (NumberFormatException e) {
             return null;
         }
@@ -55,7 +58,9 @@ public class ItemAttributePotionData extends ItemAttribute<ItemAttributePotionDa
                data.level + ":" +
                data.baseDurationSeconds + ":" +
                data.isSplash + ":" +
-               data.isExtended;
+               data.isExtended +
+               (data.brew == null && !data.boosted ? ""
+                       : ":" + (data.brew == null ? "" : data.brew) + ":" + data.boosted);
     }
 
     @Getter
@@ -68,6 +73,13 @@ public class ItemAttributePotionData extends ItemAttribute<ItemAttributePotionDa
         private int baseDurationSeconds; // Base duration before Alchemy/splash modifiers
         private boolean isSplash;
         private boolean isExtended;
+        private @Nullable String brew;
+        /** Whether a glowstone ingredient has already raised the level; only one counts. */
+        private boolean boosted;
+
+        public PotionData(String effectType, int level, int baseDurationSeconds, boolean isSplash, boolean isExtended) {
+            this(effectType, level, baseDurationSeconds, isSplash, isExtended, null, false);
+        }
 
         /**
          * Create a simple potion data with default flags
@@ -156,21 +168,21 @@ public class ItemAttributePotionData extends ItemAttribute<ItemAttributePotionDa
          * Create a copy with updated level
          */
         public PotionData withLevel(int newLevel) {
-            return new PotionData(effectType, newLevel, baseDurationSeconds, isSplash, isExtended);
+            return new PotionData(effectType, newLevel, baseDurationSeconds, isSplash, isExtended, brew, boosted);
         }
 
         /**
          * Create a copy with updated duration
          */
         public PotionData withDuration(int newDurationSeconds) {
-            return new PotionData(effectType, level, newDurationSeconds, isSplash, isExtended);
+            return new PotionData(effectType, level, newDurationSeconds, isSplash, isExtended, brew, boosted);
         }
 
         /**
          * Create a copy as splash potion
          */
         public PotionData asSplash(boolean preserveDuration) {
-            return new PotionData(effectType, level, baseDurationSeconds, true, preserveDuration);
+            return new PotionData(effectType, level, baseDurationSeconds, true, preserveDuration, brew, boosted);
         }
 
         /**

@@ -9,7 +9,10 @@ import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BoxOfJunk;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUINewYearCakeBag;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.GUISkyBlockMenu;
+import net.swofty.type.skyblockgeneric.potion.Consumables;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.utility.JerryInformation;
 
@@ -85,6 +88,14 @@ public class InteractableRegistry {
                     skyBlockItem.setAmount(0);
                 })
         ).build());
+        register("GOD_POTION_INTERACT", InteractableItemConfig.builder().rightClickHandler(Consumables::drinkGodPotion).build());
+        register("MIXIN_INTERACT", InteractableItemConfig.builder().rightClickHandler(Consumables::drinkMixin).build());
+        register("GUMMY_POLAR_BEAR_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> Consumables.eatGummyBear(player)).build());
+        register("BOOSTER_COOKIE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> new GUIBoosterCookie().open(player)).build());
+        register("NEW_YEAR_CAKE_BAG_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> new GUINewYearCakeBag(player.getHeldSlot()).open(player)).build());
         register("GRAPPLING_HOOK_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler((player, _) -> GrapplingHook.use(player)).build());
         register("MOVE_SAM_INTERACT", InteractableItemConfig.builder().rightClickHandler(

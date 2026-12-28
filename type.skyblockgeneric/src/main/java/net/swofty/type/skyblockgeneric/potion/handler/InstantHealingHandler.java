@@ -4,13 +4,12 @@ import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-/**
- * Handler for instant healing potions.
- * Heals players, damages undead mobs.
- */
+/** Healing, which works for a few seconds, and Stamina, which works at once. Both hurt the undead. */
 public class InstantHealingHandler implements PotionEffectHandler {
     private final PotionEffectType effectType;
 
@@ -18,36 +17,26 @@ public class InstantHealingHandler implements PotionEffectHandler {
         this.effectType = effectType;
     }
 
-    private double healAmount(int level) {
-        return effectType == PotionEffectType.STAMINA
-                ? effectType.getStaminaHealAmount(level) : effectType.getInstantHealAmount(level);
-    }
-
     @Override
-    public void applyToPlayer(SkyBlockPlayer player, int level, long durationMs) {
-        double healAmount = healAmount(level);
-        float currentHealth = player.getHealth();
-        float maxHealth = player.getMaxHealth();
-        player.setHealth(Math.min(maxHealth, currentHealth + (float) healAmount));
-        if (effectType == PotionEffectType.STAMINA) {
-            player.setMana((float) Math.min(player.getMaxMana(), player.getMana() + effectType.getStaminaManaBoost(level)));
+    public void applyToPlayer(SkyBlockPlayer player, ActiveEffect effect) {
+        if (effectType == PotionEffectType.HEALING) {
+            ActiveEffectService.apply(player, effect);
+            return;
         }
-        player.sendMessage("<c>+{} ❤", (int) healAmount);
+        player.heal((float) effect.staminaHealth());
+        player.setMana((float) Math.min(player.getMaxMana(), player.getMana() + effect.staminaMana()));
     }
 
     @Override
-    public void applyToMob(SkyBlockMob mob, int level, long durationMs, double distance) {
-        double healAmount = healAmount(level);
-        double modifier = getDistanceModifier(distance);
-        healAmount *= modifier;
+    public void applyToMob(SkyBlockMob mob, ActiveEffect effect, double distance) {
+        double healAmount = (effectType == PotionEffectType.STAMINA ? effect.staminaHealth()
+                : effect.healingPerSecond() * effectType.getBaseSecondsDuration()) * getDistanceModifier(distance);
 
         if (isUndeadMob(mob)) {
-            // Healing damages undead
             mob.damage(new Damage(DamageType.MAGIC, null, null, null, (float) healAmount));
         } else {
             float maxHealth = (float) mob.getAttributeValue(Attribute.MAX_HEALTH);
-            float newHealth = Math.min(maxHealth, mob.getHealth() + (float) healAmount);
-            mob.setHealth(newHealth);
+            mob.setHealth(Math.min(maxHealth, mob.getHealth() + (float) healAmount));
         }
     }
 

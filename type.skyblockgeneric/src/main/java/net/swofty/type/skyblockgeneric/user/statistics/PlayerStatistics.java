@@ -62,6 +62,8 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.levels.unlocks.SkyBlockLevelStatisticUnlock;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.SkyBlockProgressMission;
+import net.swofty.type.skyblockgeneric.deployable.Deployables;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skill.SkillCategory;
@@ -312,6 +314,7 @@ public class PlayerStatistics {
         base = ItemStatistics.add(base, mainHandStatistics(causer, enemy));
         base = ItemStatistics.add(base, spareStatistics());
         base = ItemStatistics.add(base, getTemporaryStatistics());
+        base = ItemStatistics.add(base, PlayerBuffs.statistics(player, enemy));
         base = ItemStatistics.add(base, accessoryStatistics);
         base = ItemStatistics.add(base, AttributeEffectService.statistics(player));
         base = ItemStatistics.add(base, HotmPerks.statistics(player));
@@ -506,6 +509,8 @@ public class PlayerStatistics {
     }
 
     private void addTemporaryModifiers(List<StatisticModifier> modifiers) {
+        PlayerBuffs.sources(player).forEach((name, statistics) -> addModifier(modifiers, name, statistics,
+                StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.BUFF, null, Material.POTION, null));
         synchronized (temporaryStatistics) {
             temporaryStatistics.removeIf(stat -> stat.getExpiration() < System.currentTimeMillis());
             for (TemporaryStatistic temporary : temporaryStatistics) {
@@ -930,7 +935,7 @@ public class PlayerStatistics {
 
                     RegenerationValueUpdateEvent event = new RegenerationValueUpdateEvent(player, healthToIncreaseBy);
                     SkyBlockValueEvent.callValueUpdateEvent(event);
-                    healthToIncreaseBy = (float) event.getValue();
+                    healthToIncreaseBy = (float) event.getValue() * (float) ActiveEffectService.healingMultiplier(player);
 
                     player.setHealth(Math.min(maxHealth, player.getHealth() + healthToIncreaseBy));
                 }
@@ -1000,7 +1005,8 @@ public class PlayerStatistics {
                 if (player.getMana() <= player.getMaxMana()) {
                     float manaPool = player.getMaxMana();
                     float manaRegeneration = (float) (manaPool / 50
-                            * (1 + player.getStatistics().getManaRegenerationPercentBonus()));
+                            * (1 + player.getStatistics().getManaRegenerationPercentBonus()
+                            + Deployables.manaRegeneration(player)));
                     SkyBlockItem pet = player.getPetData().getEnabledPet();
                     PetEvent.ManaRegen manaRegenEvent = player.getPetData()
                             .dispatch(new PetEvent.ManaRegen(player, pet, manaRegeneration));

@@ -442,6 +442,19 @@ public abstract sealed class PetEvent {
         }
     }
 
+    /** When the player drinks a God Potion, which no other duration boost applies to. */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class GodPotionDuration extends PetEvent {
+        @Setter
+        private long durationMs;
+
+        public GodPotionDuration(SkyBlockPlayer player, SkyBlockItem pet, long durationMs) {
+            super(player, pet);
+            this.durationMs = durationMs;
+        }
+    }
+
     /**
      * when the player starts to brew potions
      */

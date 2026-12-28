@@ -13,13 +13,301 @@ items:
     name: "New Year Cake Bag"
     rarity: UNCOMMON
     lore:
-      - "<7>Holds <d>New Year Cake<7>. Each"
-      - "<7>unique New Year Cake within this"
-      - "<7>bag grants <a>+1 <c>❤ Health<7>."
+      - "<7>Holds <c>New Year Cakes<7>. Each unique"
+      - "<c>New Year Cake <7>within this bag grants"
+      - "<c>+1 Health<7>."
+      - ""
+      - "<e>Right-click to open!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: New Year Cake Bag
       - id: ACCESSORY
       - id: SKULL_HEAD
         texture: "cde7cdeb9713a6f9cfedaaddcffb355721911f49f2fa1cf1189b949e2f0d5b28"
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: NEW_YEAR_CAKE_BAG_INTERACT
+  - id: EPOCH_CAKE_PINK
+    material: PLAYER_HEAD
+    name: "Crab-Colored Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<c>+10 Health <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 21185676416653bf70603c723ff7a48e080db649a8ce5d65b461bf654874935a
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_GREEN
+    material: PLAYER_HEAD
+    name: "Pet Rock Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<a>+3 Defense <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: ba7bfa80a85e707eedf945b88905942f5f7795ea5264d692a22e707fc577a88b
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_RED
+    material: PLAYER_HEAD
+    name: "Fruit Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<c>+2 Strength <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 50f144fd4d7c89e03f35d7efe41d39783968235916a009e4d0f882ec2c8e6eb7
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_YELLOW
+    material: PLAYER_HEAD
+    name: "Potato-Style Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<f>+10 Speed <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: e25588999b674b399a1980a25d9ca323639d033e3f85040c1de7ffb428bca095
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_AQUA
+    material: PLAYER_HEAD
+    name: "Barry Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<b>+5 Intelligence <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 5eff0904d5ec691dd8e38d1f63d38bef0492013ece93d32af90dc0320116c597
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_BLUE
+    material: PLAYER_HEAD
+    name: "Sea Emperor Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<3>+1 Sea Creature Chance <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: e12a28e69da5e43ce8fdecc6a823c92fff84719e0147caac71c5c8d99da5781c
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_BLACK
+    material: PLAYER_HEAD
+    name: "Century Cake of the Next Dungeon Floor"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<b>+1 Magic Find <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 64592746cc35672ee29bb3a153d74f7a5d0e5fe8612729a34fad252fe7904283
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_ORANGE
+    material: PLAYER_HEAD
+    name: "Latest Update Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<c>+2 Ferocity <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: f58cd2750884471c0836343343ec6e188229da054ef3671013ae8d43d6b02548
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_PURPLE
+    material: PLAYER_HEAD
+    name: "Streamer's Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<d>+1 Pet Luck <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 25d9243c61e2c3e1e0f9931843cadbd0dff4a646225ef54c557979cf39bb2057
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_BROWN
+    material: PLAYER_HEAD
+    name: "Chocolate Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<6>+5 Farming Fortune <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: b237cdfd7d3f20e0f5b697a20c85324fbb7bcd409e653337ccd5a9ce8ccafc1d
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_WHITE
+    material: PLAYER_HEAD
+    name: "Cloudy Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<6>+5 Foraging Fortune <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: ba0a5b510a8d824ff4910ca5b2698aa3d030f837810e8d7f0bbca8cf06ce2023
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_CYAN
+    material: PLAYER_HEAD
+    name: "Century Cake of Hype"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<6>+5 Mining Fortune <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: fb7cfbb6af700e49bfdb60236920c522084bb808ab612474fb1f83ea410d5484
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_DARK_GREEN
+    material: PLAYER_HEAD
+    name: "Undead Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<4>+1 Vitality <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: c3830d235c9de703946864c281f42f9d45647691ee353fbbb0722717706b8bda
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_GRAY
+    material: PLAYER_HEAD
+    name: "Not-a-lie Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<f>+1 True Defense <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: d40f9299508387618cfad6db35c9f6d807c49337d333d6ec3b13d9e87d0d488f
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_SILVER
+    material: PLAYER_HEAD
+    name: "Corpse-Flavored Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<b>+1 Cold Resistance <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 498c88dafe133e797f2994acc053b3926e9291d0b7093598b39d272c7c94a366
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_SEVEN_SEAS
+    material: PLAYER_HEAD
+    name: "Century Cake of the Seven Seas"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<6>+1 Treasure Chance <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 63d220f235f284fcc5fdc45ddd9f97d66604da2a6ad41ab894a63fde8b7e4995
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_STARBORN
+    material: PLAYER_HEAD
+    name: "Starborn Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<d>+1 Hunter Fortune <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: f0939cc98cee20d84889ca0dcbc83e35df70c3c98245bf2e6e6f6a3ad284cc7e
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_EXPIRED
+    material: PLAYER_HEAD
+    name: "Long-Expired Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<2>+5 Sweep <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 4545c6bfd773024511e235e12f6a2a2ede060cb8dbba95e1fc245c16010676ab
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
+  - id: EPOCH_CAKE_HEPHAESTUS
+    material: PLAYER_HEAD
+    name: "Hephaestus' Century Cake"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Invite your friends to share a slice"
+      - "<7>of cake! Eating this cake grants"
+      - "<d>+1 Tracking <7>for 48 hours."
+    components:
+      - id: SKULL_HEAD
+        texture: 3b8a3e22d97c031a3f2f87c85f831b4abfa47358d3249cac043abe999f549ab6
+      - id: EXTRA_UNDER_NAME
+        display: Furniture
+      - id: PLACEABLE
+        block_type: CENTURY_CAKE
