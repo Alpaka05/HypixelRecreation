@@ -30,6 +30,7 @@ import net.swofty.proxyapi.ProxyService;
 import net.swofty.spark.Spark;
 import net.swofty.type.generic.*;
 import net.swofty.type.generic.i18n.HypixelTranslator;
+import net.swofty.type.generic.world.HypixelWorldLoader;
 import net.swofty.type.ravengardgeneric.RavengardGenericLoader;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import org.reflections.Reflections;
@@ -59,6 +60,8 @@ public class Hypixel {
     @SneakyThrows
     static void main(String[] args) {
         System.setProperty("minestom.automatic-component-translation", "true");
+        // Clients ask for as many chunks as they can handle in 7ms per tick, which stretches a warp over seconds.
+        System.setProperty("minestom.chunk-queue.multiplier", "4");
         if (args.length == 0 || !ServerType.isServerType(args[0])) {
             Logger.error("Please specify a server type.");
             Arrays.stream(ServerType.values()).forEach(serverType -> Logger.error(serverType.name()));
@@ -228,6 +231,11 @@ public class Hypixel {
 
             acquireServerName(serverType, maxPlayers, options);
             checkProxyConnected();
+
+            if (typeLoader.getMainInstance() != null) {
+                HypixelWorldLoader.prepare(HypixelConst.getInstanceContainer(),
+                        typeLoader.getLoaderValues().spawnPosition().apply(serverType));
+            }
 
             // Initialize anticheat
             if (ConfigProvider.settings().getIntegrations().isAnticheat()) {
