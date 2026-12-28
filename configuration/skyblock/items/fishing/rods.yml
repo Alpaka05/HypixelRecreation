@@ -26,6 +26,12 @@ items:
       FISHING_SPEED: 90
       SEA_CREATURE_CHANCE: 4
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: FISHING_ROD_METADATA
         medium: WATER
         required_fishing_level: 15
@@ -62,6 +68,12 @@ items:
       FISHING_SPEED: 105
       SEA_CREATURE_CHANCE: 6
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: FISHING_ROD_METADATA
         medium: WATER
         required_fishing_level: 20
@@ -98,6 +110,16 @@ items:
       FISHING_SPEED: 80
       SEA_CREATURE_CHANCE: 8
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 100000
+            items:
+              - FINE_AQUAMARINE_GEM:4
       - id: FISHING_ROD_METADATA
         medium: WATER
         required_fishing_level: 24
@@ -162,6 +184,9 @@ items:
       FISHING_SPEED: 10
       TROPHY_FISH_CHANCE: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
         medium: LAVA
@@ -178,6 +203,12 @@ items:
       FISHING_SPEED: 50
       SEA_CREATURE_CHANCE: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
         medium: LAVA
@@ -197,6 +228,12 @@ items:
       SEA_CREATURE_CHANCE: 10
       TROPHY_FISH_CHANCE: 15
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
         medium: LAVA
@@ -235,6 +272,12 @@ items:
       SEA_CREATURE_CHANCE: 15
       TROPHY_FISH_CHANCE: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
         medium: LAVA
@@ -273,6 +316,16 @@ items:
       SEA_CREATURE_CHANCE: 20
       TROPHY_FISH_CHANCE: 25
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 100000
+            items:
+              - FINE_AQUAMARINE_GEM:4
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
         medium: LAVA

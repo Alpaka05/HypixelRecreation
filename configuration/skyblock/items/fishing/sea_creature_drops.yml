@@ -70,6 +70,9 @@ items:
       defense: 100
       sea_creature_chance: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SELLABLE
@@ -84,6 +87,9 @@ items:
       health: 100
       sea_creature_chance: 1
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: LEATHER_COLOR
@@ -145,6 +151,20 @@ items:
       defense: 100
       sea_creature_chance: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SELLABLE

@@ -10,6 +10,17 @@ items:
       mining_speed: 25
       heat_resistance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -41,6 +52,17 @@ items:
       mining_speed: 25
       heat_resistance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -73,6 +95,17 @@ items:
       mining_speed: 25
       heat_resistance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -105,6 +138,17 @@ items:
       mining_speed: 25
       heat_resistance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

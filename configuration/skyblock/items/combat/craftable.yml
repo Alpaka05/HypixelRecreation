@@ -127,7 +127,6 @@ items:
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: RUBY
-            coins: 50000
           - gemstone: SAPPHIRE
             coins: 50000
             items:
@@ -247,7 +246,6 @@ items:
       - id: GEMSTONE
         gemstone_slots:
           - gemstone: RUBY
-            coins: 50000
       - id: NOT_FINISHED_YET
   - id: WARDEN_HELMET
     material: player_head

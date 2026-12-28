@@ -10,6 +10,16 @@ items:
       defense: 40
       bonus_pest_chance: 17.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: PERIDOT
+            coins: 50000
+            items:
+              - FINE_PERIDOT_GEM:20
+          - gemstone: PERIDOT
+            coins: 100000
+            items:
+              - FINE_PERIDOT_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -25,6 +35,16 @@ items:
       defense: 40
       bonus_pest_chance: 17.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: PERIDOT
+            coins: 50000
+            items:
+              - FINE_PERIDOT_GEM:20
+          - gemstone: PERIDOT
+            coins: 100000
+            items:
+              - FINE_PERIDOT_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: FERMENTO_LEGGINGS
@@ -38,6 +58,16 @@ items:
       defense: 40
       bonus_pest_chance: 17.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: PERIDOT
+            coins: 50000
+            items:
+              - FINE_PERIDOT_GEM:20
+          - gemstone: PERIDOT
+            coins: 100000
+            items:
+              - FINE_PERIDOT_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: FERMENTO_BOOTS
@@ -51,5 +81,15 @@ items:
       defense: 40
       bonus_pest_chance: 17.5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: PERIDOT
+            coins: 50000
+            items:
+              - FINE_PERIDOT_GEM:20
+          - gemstone: PERIDOT
+            coins: 100000
+            items:
+              - FINE_PERIDOT_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

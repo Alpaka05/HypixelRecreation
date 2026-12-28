@@ -6,6 +6,11 @@ items:
     default_statistics:
       defense: 110
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -33,6 +38,11 @@ items:
     default_statistics:
       defense: 160
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -61,6 +71,11 @@ items:
     default_statistics:
       defense: 140
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -89,6 +104,11 @@ items:
     default_statistics:
       defense: 90
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
+          - gemstone: AMETHYST
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

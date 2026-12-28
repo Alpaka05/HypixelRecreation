@@ -10,6 +10,12 @@ items:
       pressure_resistance: 15
       respiration: 3
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -50,6 +56,12 @@ items:
       pressure_resistance: 15
       respiration: 3
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -88,6 +100,12 @@ items:
       pressure_resistance: 15
       respiration: 3
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -126,6 +144,12 @@ items:
       pressure_resistance: 15
       respiration: 3
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

@@ -9,6 +9,16 @@ items:
       sea_creature_chance: 3
       critical_damage: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -23,6 +33,16 @@ items:
       sea_creature_chance: 3
       strength: 25
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: MOOGMA_LEGGINGS
@@ -35,6 +55,16 @@ items:
       sea_creature_chance: 3
       critical_damage: 15
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: SLUG_BOOTS
@@ -47,5 +77,15 @@ items:
       sea_creature_chance: 3
       strength: 20
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

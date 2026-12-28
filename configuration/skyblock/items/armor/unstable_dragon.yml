@@ -10,6 +10,13 @@ items:
       critical_chance: 5
       intelligence: 25
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:10
+              - FINE_SAPPHIRE_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -24,6 +31,13 @@ items:
       critical_damage: 15
       critical_chance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:10
+              - FINE_SAPPHIRE_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: UNSTABLE_DRAGON_LEGGINGS
@@ -36,6 +50,13 @@ items:
       critical_damage: 15
       critical_chance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:10
+              - FINE_SAPPHIRE_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: UNSTABLE_DRAGON_BOOTS
@@ -48,5 +69,12 @@ items:
       critical_damage: 15
       critical_chance: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:10
+              - FINE_SAPPHIRE_GEM:10
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
