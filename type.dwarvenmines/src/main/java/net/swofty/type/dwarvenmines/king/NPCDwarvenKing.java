@@ -1,4 +1,4 @@
-package net.swofty.type.dwarvenmines.npcs;
+package net.swofty.type.dwarvenmines.king;
 
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.dwarvenmines.gui.GUICommisions;
@@ -6,14 +6,21 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-public class NPCKingName extends HypixelNPC {
+public class NPCDwarvenKing extends HypixelNPC {
+	private final DwarvenKing king;
 
-	public NPCKingName() {
+	public NPCDwarvenKing(DwarvenKing king) {
 		super(new HumanConfiguration() {
 			@Override
+			public boolean visible(HypixelPlayer player) {
+				return DwarvenKing.reigning() == king;
+			}
+
+			@Override
 			public String[] holograms(HypixelPlayer player) {
-				return new String[]{"<6><l>King Name", "<e><l>CLICK"};
+				return new String[]{"<6><l>" + king.getDisplayName(), "<e><l>CLICK"};
 			}
 
 			@Override
@@ -36,10 +43,12 @@ public class NPCKingName extends HypixelNPC {
 				return true;
 			}
 		});
+		this.king = king;
 	}
 
 	@Override
 	public void onClick(NPCInteractEvent event) {
+		king.meet((SkyBlockPlayer) event.player());
 		new GUICommisions().open(event.player());
 	}
 }
