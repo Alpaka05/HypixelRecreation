@@ -18,6 +18,7 @@ import net.swofty.type.garden.config.GardenConfigRegistry;
 import net.swofty.type.garden.config.GardenPlotDefinition;
 import net.swofty.type.garden.user.SkyBlockGarden;
 import net.swofty.type.garden.visitor.GardenBarnRuntime;
+import net.swofty.type.garden.visitor.VoterBadges;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.gui.inventory.ItemStackCreator;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
@@ -239,6 +240,7 @@ public final class GardenGuiSupport {
             net.swofty.type.garden.GardenServices.milestones().advanceVisitorMilestone(player, "UNIQUE_SERVED", 1);
         }
         net.swofty.type.garden.GardenServices.milestones().advanceVisitorMilestone(player, "OFFERS_ACCEPTED", 1);
+        VoterBadges.onOfferAccepted(player, visitorId);
 
         player.playSuccessSound();
         GardenBarnRuntime.requestImmediateSync(player);

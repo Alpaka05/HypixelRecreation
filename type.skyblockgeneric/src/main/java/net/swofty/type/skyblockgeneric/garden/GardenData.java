@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.garden;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -210,6 +213,9 @@ public final class GardenData {
         private Map<String, Integer> visitCounts = new HashMap<>();
         private Map<String, Integer> servedCounts = new HashMap<>();
         private Set<String> logbookEntries = new LinkedHashSet<>();
+        @Getter
+        @Setter
+        private Set<String> charmedVisitors = new LinkedHashSet<>();
         private long nextArrivalAt = 0;
         private long lastProcessedAt = 0;
         private long lastFarmingActivityAt = 0;

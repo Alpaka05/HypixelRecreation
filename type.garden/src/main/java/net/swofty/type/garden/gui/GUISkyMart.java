@@ -68,7 +68,7 @@ public class GUISkyMart extends StatelessView {
             "§7Got pests? We got you.",
             "",
             "§eClick to view!"
-        ));
+        ), (click, c) -> c.push(new GUISkyMartCategory("pests", "Pests")));
 
         Components.back(layout, 30, ctx);
     }

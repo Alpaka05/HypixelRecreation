@@ -66,6 +66,12 @@ public class GUISkyMartCategory extends StatelessView {
                     return;
                 }
 
+                long coins = GardenConfigRegistry.getLong(entry, "coins", 0L);
+                if (player.getCoins() < coins) {
+                    player.sendMessage("§cYou don't have enough coins!");
+                    return;
+                }
+
                 ItemType itemType = ItemType.get(id);
                 if (id.endsWith("_BARN_SKIN")) {
                     GardenGuiSupport.core(player).setCopper(copper - price);
@@ -87,6 +93,7 @@ public class GUISkyMartCategory extends StatelessView {
                 }
 
                 GardenGuiSupport.core(player).setCopper(copper - price);
+                if (coins > 0) player.removeCoins(coins);
                 player.addAndUpdateItem(book != null ? book : new SkyBlockItem(itemType));
                 if (!repeatable) {
                     GardenGuiSupport.core(player).getSkyMartPurchases().add(id);
@@ -101,6 +108,7 @@ public class GUISkyMartCategory extends StatelessView {
         String id = GardenConfigRegistry.getString(entry, "id", "");
         String name = GardenConfigRegistry.getString(entry, "display_name", StringUtility.toNormalCase(id));
         long price = GardenConfigRegistry.getLong(entry, "copper", 0L);
+        long coins = GardenConfigRegistry.getLong(entry, "coins", 0L);
         boolean book = enchantedBook(entry) != null;
         boolean repeatable = book || isRepeatable(id);
         boolean owned = GardenGuiSupport.core(player).getSkyMartPurchases().contains(id);
@@ -108,7 +116,7 @@ public class GUISkyMartCategory extends StatelessView {
 
         List<String> lore = new ArrayList<>(List.of(
             "§7Cost",
-            "§c" + StringUtility.commaify(price) + " Copper"
+            coins > 0 ? "§6" + StringUtility.commaify(coins) + " Coins" : "§c" + StringUtility.commaify(price) + " Copper"
         ));
         ItemType upgradesFrom = ItemType.get(GardenConfigRegistry.getString(entry, "upgrades_from", ""));
         if (upgradesFrom != null) lore.add("§7" + upgradesFrom.getDisplayName());
@@ -136,7 +144,7 @@ public class GUISkyMartCategory extends StatelessView {
 
     private boolean isRepeatable(String id) {
         ItemType type = ItemType.get(id);
-        return id.endsWith("_GARDEN_CHIP") || id.startsWith("COPPER_")
+        return id.endsWith("_GARDEN_CHIP") || id.endsWith("_VACUUM") || id.startsWith("COPPER_")
             || type != null && new SkyBlockItem(type).hasComponent(ReforgeStoneComponent.class);
     }
 }

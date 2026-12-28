@@ -115,11 +115,11 @@ items:
       - ""
       - "<d>Charmed Visitors <7>can give better"
       - "<7>rewards next time they visit!"
-      - ""
-      - "<7>Vinyls: <a>0<8>/5"
-      - ""
-      - "<e>Right-click to open!"
     components:
+      - id: INTERACTABLE
+        handler_id: VINYL_SET_INTERACT
+      - id: LORE_UPDATE
+        handler_id: VINYL_SET
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:

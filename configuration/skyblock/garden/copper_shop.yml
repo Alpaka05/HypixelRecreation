@@ -28,8 +28,31 @@ categories:
     - HIVE_BARN_SKIN
     - CASTLE_BARN_SKIN
   greenhouse_skins: [ ]
-  pests: [ ]
+  pests:
+    - SKYMART_VACUUM
+    - SKYMART_TURBO_VACUUM
+    - SKYMART_HYPER_VACUUM
+    - INFINI_VACUUM
 skymart:
+  - id: SKYMART_VACUUM
+    display_name: SkyMart Vacuum
+    category: pests
+    coins: 5000
+  - id: SKYMART_TURBO_VACUUM
+    display_name: SkyMart Turbo Vacuum
+    category: pests
+    copper: 200
+    upgrades_from: SKYMART_VACUUM
+  - id: SKYMART_HYPER_VACUUM
+    display_name: SkyMart Hyper Vacuum
+    category: pests
+    copper: 500
+    upgrades_from: SKYMART_TURBO_VACUUM
+  - id: INFINI_VACUUM
+    display_name: InfiniVacuum™
+    category: pests
+    copper: 1000
+    upgrades_from: SKYMART_HYPER_VACUUM
   - id: GARDEN_SCYTHE
     display_name: Garden Scythe
     category: farming_essentials

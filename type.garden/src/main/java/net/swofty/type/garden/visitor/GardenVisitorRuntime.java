@@ -223,6 +223,10 @@ public final class GardenVisitorRuntime {
             guaranteedRewards.addAll(GardenServices.visitors().getConfiguredRewards(firstVisitOverride, "rewards"));
         }
 
+        if (visitors.getCharmedVisitors().remove(visitorId)) {
+            guaranteedRewards.add(GardenServices.visitors().parseReward("VISITORS_GRATITUDE"));
+        }
+
         List<GardenData.GardenRewardState> bonusRewards = rollBonusRewards(rarity);
 
         GardenData.GardenVisitorState state = new GardenData.GardenVisitorState();
