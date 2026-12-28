@@ -20,7 +20,7 @@ import java.util.function.Predicate;
  */
 public abstract class CrimsonVillager extends CrimsonNpc {
     private static final String GREETING = "greeting";
-    private static final String[] REFUSALS = {
+    protected static final String[] REFUSALS = {
             "You seem suspicious.",
             "Sorry, I can't talk to you right now.",
             "Please stop bothering me."

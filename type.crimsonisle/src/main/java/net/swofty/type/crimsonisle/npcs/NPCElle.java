@@ -6,6 +6,8 @@ import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.entity.npc.NPCOption;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonFaction;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionBringElleItems;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionExploreCrimsonIsle;
@@ -13,6 +15,7 @@ import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionRetur
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionTalkToElle;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionTalkToVillagers;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -124,13 +127,42 @@ public class NPCElle extends CrimsonNpc {
     private void talkAboutFactions(SkyBlockPlayer player) {
         MissionData missions = player.getMissionData();
         if (missions.isCurrentlyActive(MissionReturnToElle.ID)) {
-            setDialogue(player, "villagers-done");
             missions.endMission(MissionReturnToElle.ID);
+            setDialogue(player, "villagers-done").thenRun(() -> askForFaction(player));
+        } else if (missions.hasCompleted(MissionReturnToElle.ID)) {
+            if (CrimsonIsleService.getData(player).getFaction() == null) {
+                askForFaction(player);
+            } else {
+                offerSwitch(player);
+            }
         } else if (missions.isCurrentlyActive(MissionTalkToVillagers.ID)) {
             setRandomDialogue(player, "villagers-", 3);
         } else {
             setDialogue(player, "villagers-0");
         }
+    }
+
+    private void askForFaction(SkyBlockPlayer player) {
+        setDialogue(player, "choose").thenRun(() -> NPCOption.sendOption(player, "elle_choose_faction", false, List.of(
+                option("barbarians", NamedTextColor.RED, "BARBARIANS", () -> join(player, null, CrimsonFaction.BARBARIAN)),
+                option("mages", NamedTextColor.DARK_PURPLE, "MAGES", () -> join(player, null, CrimsonFaction.MAGE)))));
+    }
+
+    private void offerSwitch(SkyBlockPlayer player) {
+        CrimsonFaction faction = CrimsonIsleService.getData(player).getFaction();
+        setDialogue(player, "switch").thenRun(() -> NPCOption.sendOption(player, "elle_switch_faction", false, List.of(
+                option("yes", NamedTextColor.GREEN, "YES", () -> join(player, faction, faction.opposite())),
+                option("no", NamedTextColor.RED, "NO", () -> setDialogue(player, "stay")))));
+    }
+
+    private void join(SkyBlockPlayer player, @Nullable CrimsonFaction expected, CrimsonFaction chosen) {
+        if (isInDialogue(player) || CrimsonIsleService.getData(player).getFaction() != expected) return;
+        setDialogue(player, (expected == null ? "chose-" : "switch-") + chosen.name())
+                .thenRun(() -> CrimsonIsleService.joinFaction(player, chosen));
+    }
+
+    private static NPCOption.Option option(String key, NamedTextColor color, String name, Runnable action) {
+        return new NPCOption.Option(key, color, true, name, _ -> action.run());
     }
 
     @Override
@@ -203,7 +235,24 @@ public class NPCElle extends CrimsonNpc {
                 dialogue("villagers-done",
                         "So you talked to a few villagers from both factions? Nice.",
                         "I hope you know which faction you want to join. But don't worry, you'll be able to change factions if you want.",
-                        "However, changing factions usually means that you become unfriendly with your current faction.")
+                        "However, changing factions usually means that you become unfriendly with your current faction."),
+                dialogue("choose",
+                        "Anyways, which faction did you choose?"),
+                dialogue("chose-MAGE",
+                        "Hum, so you chose the Mage Faction then."),
+                dialogue("chose-BARBARIAN",
+                        "You want to join the Barbarian Faction, hum.",
+                        "What a strange choice."),
+                dialogue("switch",
+                        "How do you like your Faction?",
+                        "If you want to swap Factions let me know, it really isn't that hard.",
+                        "Do you want to change your Faction?"),
+                dialogue("switch-MAGE",
+                        "So you want to join the Mage Faction then..."),
+                dialogue("switch-BARBARIAN",
+                        "So you want to join the Barbarian Faction then..."),
+                dialogue("stay",
+                        "Great!")
         };
     }
 

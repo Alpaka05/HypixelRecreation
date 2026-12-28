@@ -131,7 +131,8 @@ class VoidgloomSeraphFightTest {
     @Test
     void headIsDestroyedByHalfASecondOfLookingAtIt() {
         spawn(SlayerTier.III, 50_000_000, 7_650);
-        Entity viewer = spectator(new Pos(0.5, 40, 0.5));
+        // The head must stay inside one chunk: teleporting into another one finishes asynchronously.
+        Entity viewer = spectator(new Pos(8.5, 40, 8.5));
         NukekubiFixation head = new NukekubiFixation(instance, boss.getPosition(), viewer.getPosition());
         assertEquals(1, heads());
 

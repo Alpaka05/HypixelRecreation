@@ -1,0 +1,100 @@
+items:
+  - id: SPORE_HARVESTER
+    material: IRON_AXE
+    name: "Spore Harvester"
+    rarity: UNCOMMON
+    lore:
+      - A magically imbued axe used by
+      - <5>Mages <7>to carefully harvest <a>Brown
+      - <a>Mushrooms <7>in the <c>Crimson Isle<7>.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Spore Harvester
+  - id: THORNLEAF_SCYTHE
+    material: IRON_HOE
+    name: "Thornleaf Scythe"
+    rarity: UNCOMMON
+    lore:
+      - A crudely sharpened implement used
+      - by the <c>Barbarians <7>to harvest <a>Red
+      - <a>Thornleaf<7>.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Thornleaf Scythe
+  - id: NETHER_STAR
+    material: NETHER_STAR
+    name: "Nether Star"
+    rarity: LEGENDARY
+    components:
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: KUUDRA_TIER_KEY
+    material: PLAYER_HEAD
+    name: "Kuudra Key"
+    rarity: RARE
+    lore:
+      - Used to unlock the reward chest in
+      - the Basic Tier of the Kuudra fight.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Kuudra Key
+      - id: SKULL_HEAD
+        texture: bfd3e71838c0e76f890213120b4ce7449577736604338a8d28b4c86db2547e71
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: KUUDRA_HOT_TIER_KEY
+    material: PLAYER_HEAD
+    name: "Hot Kuudra Key"
+    rarity: EPIC
+    lore:
+      - Used to unlock the reward chest in
+      - the Hot Tier of the Kuudra fight.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Hot Kuudra Key
+      - id: SKULL_HEAD
+        texture: c0259e8964c3deb95b1233bb2dc82c986177e63ae36c11265cb385180bb91cc0
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: KUUDRA_BURNING_TIER_KEY
+    material: PLAYER_HEAD
+    name: "Burning Kuudra Key"
+    rarity: EPIC
+    lore:
+      - Used to unlock the reward chest in
+      - the Burning Tier of the Kuudra fight.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Burning Kuudra Key
+      - id: SKULL_HEAD
+        texture: 330f6f6e63b245f839e3ccdce5a5f22056201d0274411dfe5d94bbe449c4ece
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: KUUDRA_FIERY_TIER_KEY
+    material: PLAYER_HEAD
+    name: "Fiery Kuudra Key"
+    rarity: EPIC
+    lore:
+      - Used to unlock the reward chest in
+      - the Fiery Tier of the Kuudra fight.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Fiery Kuudra Key
+      - id: SKULL_HEAD
+        texture: bd854393bbf9444542502582d4b5a23cc73896506e2fc739d545bc35bc7b1c06
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+  - id: KUUDRA_INFERNAL_TIER_KEY
+    material: PLAYER_HEAD
+    name: "Infernal Kuudra Key"
+    rarity: LEGENDARY
+    lore:
+      - Used to unlock the reward chest in
+      - the Infernal Tier of the Kuudra fight.
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Infernal Kuudra Key
+      - id: SKULL_HEAD
+        texture: 82ee25414aa7efb4a2b4901c6e33e5eaa705a6ab212ebebfd6a4de984125c7a0
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true

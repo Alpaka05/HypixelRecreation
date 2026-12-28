@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.fishing.catches;
 import net.swofty.commons.skyblock.PackSprite;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
@@ -104,6 +105,7 @@ public sealed interface CatchPayload {
             player.getSkyblockDataHandler()
                     .get(SkyBlockDataHandler.Data.TROPHY_FISH, DatapointTrophyFish.class)
                     .setValue(data);
+            CrimsonIsleService.onTrophyFishCaught(player, fish.id());
 
             for (TrophyTier reached : TrophyTier.values()) {
                 if (reached.compareTo(tier) > 0) break;

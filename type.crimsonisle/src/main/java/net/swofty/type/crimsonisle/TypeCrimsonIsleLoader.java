@@ -11,6 +11,10 @@ import net.swofty.commons.ServiceType;
 import net.swofty.commons.redis.RedisMessageHandler;
 import net.swofty.type.crimsonisle.npcs.CrimsonVillager;
 import net.swofty.type.crimsonisle.npcs.NPCElle;
+import net.swofty.type.crimsonisle.dojo.DojoManager;
+import net.swofty.type.crimsonisle.faction.RescueMission;
+import net.swofty.type.crimsonisle.faction.TownBoard;
+import net.swofty.type.crimsonisle.npcs.faction.RescueGuard;
 import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.SkyBlockTypeLoader;
@@ -48,6 +52,9 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
         BlazingVolcano.start(HypixelConst.getInstanceContainer());
         MinecraftServer.getSchedulerManager().scheduleTask(TypeCrimsonIsleLoader::markWantedVillagers,
                 TaskSchedule.seconds(1), TaskSchedule.seconds(1));
+        TownBoard.spawnAll(HypixelConst.getInstanceContainer());
+        RescueMission.initialize();
+        DojoManager.initialize();
     }
 
     private static void markWantedVillagers() {
@@ -105,6 +112,7 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
                 HypixelNPC.class
         ).toList());
         npcs.addAll(NPCElle.createAll());
+        npcs.addAll(RescueGuard.createAll());
         return npcs;
     }
 

@@ -18,6 +18,7 @@ public class ActionUseBow implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(PlayerCancelItemUseEvent event) {
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
+        if (player.isInChallenge()) return;
         SkyBlockItem item = new SkyBlockItem(event.getItemStack());
 
         if (item.getItemStack().material() != Material.BOW) return;

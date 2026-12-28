@@ -299,7 +299,7 @@ class CatacombsRunTest {
                 }
 
                 @Override
-                public void increase(SkyBlockPlayer player, SkillCategories category, Double value) {
+                public void increase(SkyBlockPlayer player, SkillCategories category, Double value, double bonusWisdom) {
                 }
             };
         }

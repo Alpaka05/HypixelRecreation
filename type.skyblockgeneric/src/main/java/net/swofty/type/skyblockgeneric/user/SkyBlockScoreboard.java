@@ -32,14 +32,22 @@ import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiPredicate;
 
 public class SkyBlockScoreboard {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("MM/dd/yy");
     private static final Text BLANK = Text.literal(" ");
     private static final HypixelScoreboard scoreboard = new HypixelScoreboard();
+    private static final List<BiPredicate<SkyBlockPlayer, TextBody.Section>> AREA_SECTIONS = new CopyOnWriteArrayList<>();
     private static Integer skyblockName = 0;
+
+    public static void registerAreaSection(BiPredicate<SkyBlockPlayer, TextBody.Section> section) {
+        AREA_SECTIONS.add(section);
+    }
 
     public static void start() {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
@@ -190,6 +198,10 @@ public class SkyBlockScoreboard {
                 slayer.when(() -> slayerShown);
 
                 player.appendSidebar(body.section("server"));
+                TextBody.Section area = body.section("area");
+                boolean areaShown = AREA_SECTIONS.stream().anyMatch(section -> section.test(player, area));
+                area.when(() -> areaShown);
+
                 body.section("footer").line(BLANK).line(Text.key("scoreboard.common.footer"));
 
                 scoreboard.update(player, Text.of("  {}", getSidebarName(skyblockName, false, l)), body);

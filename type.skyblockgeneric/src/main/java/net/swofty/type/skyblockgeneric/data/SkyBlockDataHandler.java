@@ -24,6 +24,7 @@ import net.swofty.type.generic.data.mongodb.ProfilesDatabase;
 import net.swofty.type.generic.data.mongodb.UserDatabase;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryBag;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointArcheryPractice;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAuctionEscrow;
@@ -664,6 +665,9 @@ public class SkyBlockDataHandler extends DataHandler {
 
         GARDEN_PERSONAL("garden_personal", false, false, false,
                 DatapointGardenPersonal.class, new DatapointGardenPersonal("garden_personal")),
+
+        CRIMSON_ISLE("crimson_isle", false, false, false,
+                DatapointCrimsonIsle.class, new DatapointCrimsonIsle("crimson_isle")),
 
         STASH("stash", false, false, false,
                 DatapointStash.class, new DatapointStash("stash")),

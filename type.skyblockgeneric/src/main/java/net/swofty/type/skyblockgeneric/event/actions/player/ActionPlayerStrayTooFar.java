@@ -25,7 +25,7 @@ public class ActionPlayerStrayTooFar implements HypixelEventClass {
 
         if (player.getRank().isEqualOrHigherThan(Rank.STAFF)) return;
 
-        if (region != null) {
+        if (region != null || player.isInChallenge()) {
             startedStray.remove(player.getUuid());
             return;
         }

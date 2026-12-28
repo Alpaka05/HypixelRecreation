@@ -4,6 +4,7 @@ import lombok.NonNull;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
+import net.swofty.type.skyblockgeneric.crimson.ReputationTier;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapter;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -115,6 +116,11 @@ public class SkyBlockLevelCause {
                 if (reward.skyblockXp() <= 0) continue;
                 CAUSES.put(slayerKey(slayer.type(), reward.level()), new SlayerLevelCause(reward.skyblockXp()));
             }
+        }
+
+        // Register all Crimson Isle reputation tiers
+        for (ReputationTier tier : ReputationTier.values()) {
+            CAUSES.put("crimson-reputation-" + tier.name(), new CrimsonReputationLevelCause(tier));
         }
 
         // Register all Museum rewards
