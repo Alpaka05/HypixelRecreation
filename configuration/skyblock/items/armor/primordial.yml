@@ -9,6 +9,15 @@ items:
       intelligence: 100
       critical_damage: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -23,6 +32,15 @@ items:
       intelligence: 110
       critical_damage: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: PRIMORDIAL_LEGGINGS
@@ -35,6 +53,15 @@ items:
       intelligence: 105
       critical_damage: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: PRIMORDIAL_BOOTS
@@ -48,5 +75,14 @@ items:
       intelligence: 75
       critical_damage: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

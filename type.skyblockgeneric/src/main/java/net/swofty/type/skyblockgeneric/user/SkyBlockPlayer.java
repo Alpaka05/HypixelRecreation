@@ -963,7 +963,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             double speed = this.getStatistics().allStatistics().getOverall(handler.getSpeedStatistic());
             speed += HotmPerks.blockMiningSpeed(HotmService.activeTree(this), block);
             speed = getPetData().dispatch(new PetEvent.BlockMining(this, null, block, speed)).miningSpeed();
-            double time = MiningFormulas.breakTicks(handler.getStrength(), speed, !block.isOre() && !block.isDwarvenMetal());
+            double time = MiningFormulas.breakTicks(handler.getStrength(), speed, !block.isOre() && !block.isDwarvenMetal() && !block.isGemstone());
             ValueUpdateEvent event = new MiningValueUpdateEvent(this, time, item);
             SkyBlockValueEvent.callValueUpdateEvent(event);
             time = (double) event.getValue();

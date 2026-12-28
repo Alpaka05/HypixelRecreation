@@ -15,6 +15,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.event.custom.CollectionUpdateEvent;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
+import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.user.SkyBlockActionBar;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -32,8 +33,14 @@ public class ActionCollectionAdd implements HypixelEventClass {
             ItemType type = drop.getAttributeHandler().getPotentialType();
             if (type == null) continue;
 
-            int oldAmount = player.getCollection().get(type);
             int dropAmount = drop.getAmount();
+            Gemstone gemstone = Gemstone.getFromItemType(type);
+            if (gemstone != null) {
+                dropAmount *= gemstone.getQuality(type).getRoughEquivalent();
+                type = Gemstone.COLLECTION;
+            }
+
+            int oldAmount = player.getCollection().get(type);
             player.getCollection().increase(type, dropAmount);
 
             player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.COLLECTION, DatapointCollection.class).setValue(

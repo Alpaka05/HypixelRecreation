@@ -9,6 +9,12 @@ items:
       foraging_fortune: 30
       sweep: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: CITRINE
+            coins: 50000
+            items:
+              - FINE_CITRINE_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: DEFAULT_CRAFTABLE
@@ -44,6 +50,12 @@ items:
       foraging_fortune: 30
       sweep: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: CITRINE
+            coins: 50000
+            items:
+              - FINE_CITRINE_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -75,6 +87,12 @@ items:
       foraging_fortune: 30
       sweep: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: CITRINE
+            coins: 50000
+            items:
+              - FINE_CITRINE_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -109,6 +127,12 @@ items:
       foraging_fortune: 30
       sweep: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: CITRINE
+            coins: 50000
+            items:
+              - FINE_CITRINE_GEM:20
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

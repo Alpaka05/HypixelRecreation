@@ -10,6 +10,17 @@ items:
       mining_fortune: 20
       heat_resistance: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: UNIVERSAL
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: HELMET
   - id: ARMOR_OF_YOG_CHESTPLATE
@@ -23,6 +34,17 @@ items:
       mining_fortune: 20
       heat_resistance: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: UNIVERSAL
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: ARMOR_OF_YOG_LEGGINGS
@@ -36,6 +58,17 @@ items:
       mining_fortune: 20
       heat_resistance: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: UNIVERSAL
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: ARMOR_OF_YOG_BOOTS
@@ -49,5 +82,16 @@ items:
       mining_fortune: 20
       heat_resistance: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: UNIVERSAL
+          - gemstone: AMBER
+            coins: 5000
+            items:
+              - FINE_AMBER_GEM:1
+          - gemstone: JADE
+            coins: 20000
+            items:
+              - FINE_JADE_GEM:4
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

@@ -10,6 +10,13 @@ items:
       mining_speed: 10
       mining_fortune: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+          - gemstone: JADE
+            coins: 5000
+            items:
+              - FINE_JADE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
   - id: GLACITE_CHESTPLATE
@@ -23,6 +30,13 @@ items:
       mining_speed: 10
       mining_fortune: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+          - gemstone: JADE
+            coins: 5000
+            items:
+              - FINE_JADE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: GLACITE_LEGGINGS
@@ -36,6 +50,13 @@ items:
       mining_speed: 10
       mining_fortune: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+          - gemstone: JADE
+            coins: 5000
+            items:
+              - FINE_JADE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: GLACITE_BOOTS
@@ -49,5 +70,12 @@ items:
       mining_speed: 10
       mining_fortune: 5
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AMBER
+          - gemstone: JADE
+            coins: 5000
+            items:
+              - FINE_JADE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

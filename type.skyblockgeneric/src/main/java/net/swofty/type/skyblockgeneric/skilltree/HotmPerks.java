@@ -85,6 +85,7 @@ public final class HotmPerks {
      * Mining Speed that only counts for the block being mined.
      */
     public static double blockMiningSpeed(SkillTreeState tree, MineableBlock block) {
+        if (block.isGemstone()) return scaled(tree, "professional", 50, 5);
         return block.isDwarvenMetal() ? level(tree, "strong_arm") * 5D : 0;
     }
 

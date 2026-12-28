@@ -9,6 +9,9 @@ items:
       intelligence: 70
       speed: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -22,6 +25,9 @@ items:
       health: 130
       intelligence: 120
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: SHIMMERING_LIGHT_TROUSERS
@@ -33,6 +39,9 @@ items:
       health: 120
       intelligence: 100
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: SHIMMERING_LIGHT_SLIPPERS
@@ -44,5 +53,8 @@ items:
       health: 70
       intelligence: 60
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

@@ -10,6 +10,19 @@ items:
       critical_damage: 30
       intelligence: 30
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -25,6 +38,19 @@ items:
       critical_damage: 30
       intelligence: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: POWER_WITHER_LEGGINGS
@@ -38,6 +64,19 @@ items:
       critical_damage: 30
       intelligence: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: POWER_WITHER_BOOTS
@@ -51,5 +90,18 @@ items:
       critical_damage: 30
       intelligence: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: JASPER
+            coins: 250000
+            items:
+              - FLAWLESS_JASPER_GEM:2
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

@@ -10,6 +10,16 @@ items:
       respiration: 5
       sea_creature_chance: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 250000
+            items:
+              - FINE_AQUAMARINE_GEM:40
+          - gemstone: CITRINE
+            coins: 250000
+            items:
+              - FINE_CITRINE_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -25,6 +35,16 @@ items:
       respiration: 5
       sea_creature_chance: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 250000
+            items:
+              - FINE_AQUAMARINE_GEM:40
+          - gemstone: CITRINE
+            coins: 250000
+            items:
+              - FINE_CITRINE_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: ABYSSAL_LEGGINGS
@@ -38,6 +58,16 @@ items:
       respiration: 5
       sea_creature_chance: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 250000
+            items:
+              - FINE_AQUAMARINE_GEM:40
+          - gemstone: CITRINE
+            coins: 250000
+            items:
+              - FINE_CITRINE_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: ABYSSAL_BOOTS
@@ -51,5 +81,15 @@ items:
       respiration: 5
       sea_creature_chance: 2
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: AQUAMARINE
+            coins: 250000
+            items:
+              - FINE_AQUAMARINE_GEM:40
+          - gemstone: CITRINE
+            coins: 250000
+            items:
+              - FINE_CITRINE_GEM:40
       - id: STANDARD_ITEM
         standard_item_type: BOOTS

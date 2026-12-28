@@ -9,6 +9,15 @@ items:
       strength: 25
       intelligence: 250
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: DEFAULT_CRAFTABLE
@@ -46,6 +55,15 @@ items:
       strength: 25
       intelligence: 250
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: DEFAULT_CRAFTABLE
@@ -83,6 +101,15 @@ items:
       strength: 25
       intelligence: 250
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_AMETHYST_GEM:5
+              - FINE_JASPER_GEM:5
+              - FINE_RUBY_GEM:5
+              - FINE_SAPPHIRE_GEM:5
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: DEFAULT_CRAFTABLE

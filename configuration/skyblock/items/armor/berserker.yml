@@ -7,6 +7,9 @@ items:
       strength: 35
       critical_damage: 35
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -76,6 +79,9 @@ items:
       strength: 60
       critical_damage: 60
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
       - id: LEATHER_COLOR
@@ -148,6 +154,9 @@ items:
       strength: 50
       critical_damage: 50
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
       - id: LEATHER_COLOR
@@ -220,6 +229,9 @@ items:
       strength: 25
       critical_damage: 25
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
       - id: LEATHER_COLOR

@@ -23,6 +23,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_ONYX_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: BLACK_STAINED_GLASS
@@ -30,6 +36,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -58,6 +67,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_AQUAMARINE_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: BLUE_STAINED_GLASS
@@ -65,6 +80,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -93,6 +111,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_CITRINE_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: BROWN_STAINED_GLASS
@@ -100,6 +124,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -198,6 +225,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_PERIDOT_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: GREEN_STAINED_GLASS
@@ -205,6 +238,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -233,6 +269,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_SAPPHIRE_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: LIGHT_BLUE_STAINED_GLASS
@@ -240,6 +282,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -303,6 +348,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_JADE_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: LIME_STAINED_GLASS
@@ -310,6 +361,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -373,6 +427,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_AMBER_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: ORANGE_STAINED_GLASS
@@ -380,6 +440,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -443,6 +506,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_AMETHYST_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: PURPLE_STAINED_GLASS
@@ -450,6 +519,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -478,6 +550,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_RUBY_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: RED_STAINED_GLASS
@@ -485,6 +563,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -513,6 +594,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_CRIMSON_ISLE
+            drops:
+              - item: ROUGH_OPAL_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: WHITE_STAINED_GLASS
@@ -520,6 +607,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0
@@ -548,6 +638,12 @@ items:
       - id: CUSTOM_DROP
         rules:
           - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: ROUGH_TOPAZ_GEM
+                chance: 1
+                amount: 3-5
+          - conditions:
               silk_touch: true
             drops:
               - item: YELLOW_STAINED_GLASS
@@ -555,6 +651,9 @@ items:
                 amount: 1
           - conditions:
             drops: [ ]
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 70.0
       - id: PLACEABLE
       - id: SELLABLE
         value: 3.0

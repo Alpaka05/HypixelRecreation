@@ -10,6 +10,22 @@ items:
       critical_damage: 45
       intelligence: 15
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: HELMET
       - id: SKULL_HEAD
@@ -25,6 +41,22 @@ items:
       critical_damage: 45
       intelligence: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
   - id: SPEED_WITHER_LEGGINGS
@@ -38,6 +70,22 @@ items:
       critical_damage: 45
       intelligence: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
   - id: SPEED_WITHER_BOOTS
@@ -51,5 +99,21 @@ items:
       critical_damage: 45
       intelligence: 10
     components:
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
+          - gemstone: COMBAT
+            coins: 250000
+            items:
+              - FLAWLESS_AMETHYST_GEM:1
+              - FLAWLESS_JASPER_GEM:1
+              - FLAWLESS_RUBY_GEM:1
+              - FLAWLESS_SAPPHIRE_GEM:1
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
