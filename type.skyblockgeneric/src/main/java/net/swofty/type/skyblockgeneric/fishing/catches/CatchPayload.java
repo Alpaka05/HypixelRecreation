@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.fishing.catches;
 
+import net.swofty.commons.skyblock.PackSprite;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -7,6 +8,10 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 import net.swofty.type.skyblockgeneric.fishing.FishingService;
+import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
+import net.swofty.type.skyblockgeneric.levels.causes.TrophyFishLevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -79,22 +84,39 @@ public sealed interface CatchPayload {
         }
     }
 
-    record TrophyFish(String definitionId, TrophyTier tier, String itemId, double skillXp) implements CatchPayload {
-        @Override public String summary() { return "trophy " + tier.name() + " " + definitionId; }
+    record TrophyFish(TrophyFishDefinition fish, TrophyTier tier) implements CatchPayload {
+        private static final int GOLD_BITS = 15;
+        private static final int DIAMOND_BITS = 30;
+
+        @Override public double skillXp() { return 300; }
+        @Override public String summary() { return "trophy " + tier.name() + " " + fish.id(); }
 
         @Override
         public void apply(CatchAwardContext ctx) {
-            ItemType type = ItemType.valueOf(itemId);
-            ctx.player().addAndUpdateItem(type, 1);
+            SkyBlockPlayer player = ctx.player();
+            ItemType type = fish.itemType(tier);
+            if (player.canInsertItemIntoSacks(type, 1)) {
+                player.getSackItems().increase(type, 1);
+            } else {
+                player.addAndUpdateItem(type);
+            }
 
-            DatapointTrophyFish.TrophyFishData data = ctx.player().getTrophyFishData();
-            data.getProgress(definitionId).increment(tier.name());
-            ctx.player().getSkyblockDataHandler()
+            DatapointTrophyFish.TrophyFishData data = player.getTrophyFishData();
+            data.getProgress(fish.id()).increment(tier.name());
+            player.getSkyblockDataHandler()
                     .get(SkyBlockDataHandler.Data.TROPHY_FISH, DatapointTrophyFish.class)
                     .setValue(data);
 
-            ctx.player().sendMessage("<b><l>TROPHY FISH! </l><7>You reeled in a <color:{0}>{1} <a>{2}<7>!",
-                    tier.colour(), tier.displayName(), definitionId);
+            for (TrophyTier reached : TrophyTier.values()) {
+                if (reached.compareTo(tier) > 0) break;
+                SkyBlockLevelCauseAbstr cause = SkyBlockLevelCause.getCause(TrophyFishLevelCause.key(fish.id(), reached));
+                if (cause != null) player.getSkyBlockExperience().addExperience(cause);
+            }
+            if (tier == TrophyTier.GOLD) player.addBits(GOLD_BITS);
+            if (tier == TrophyTier.DIAMOND) player.addBits(DIAMOND_BITS);
+
+            player.sendMessage("<6>{} <l>TROPHY FISH! </l><f>You caught {} <color:{}><l>{}</l><f>!",
+                    PackSprite.STAT_TROPHY_CHANCE.getSprite(), fish.coloredName(), tier.colour(), tier.name());
         }
     }
 

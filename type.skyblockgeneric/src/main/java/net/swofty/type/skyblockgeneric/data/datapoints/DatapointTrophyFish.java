@@ -6,10 +6,15 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.swofty.commons.protocol.Serializer;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
+import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
+import net.swofty.type.skyblockgeneric.fishing.trophy.TrophyFisherRank;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class DatapointTrophyFish extends SkyBlockDatapoint<DatapointTrophyFish.TrophyFishData> {
     private static final Serializer<TrophyFishData> serializer = new Serializer<>() {
@@ -29,6 +34,7 @@ public class DatapointTrophyFish extends SkyBlockDatapoint<DatapointTrophyFish.T
                 fishObject.put(fishId, progressObject);
             });
             object.put("fish", fishObject);
+            object.put("claimedRanks", new JSONArray(value.getClaimedRanks()));
             return object.toString();
         }
 
@@ -40,6 +46,10 @@ public class DatapointTrophyFish extends SkyBlockDatapoint<DatapointTrophyFish.T
             }
 
             JSONObject object = new JSONObject(json);
+            JSONArray claimedRanks = object.optJSONArray("claimedRanks");
+            if (claimedRanks != null) {
+                claimedRanks.forEach(rank -> data.getClaimedRanks().add(TrophyFisherRank.valueOf((String) rank)));
+            }
             JSONObject fishObject = object.optJSONObject("fish");
             if (fishObject == null) {
                 return data;
@@ -73,7 +83,9 @@ public class DatapointTrophyFish extends SkyBlockDatapoint<DatapointTrophyFish.T
                     progress.getCatchesSinceGoldPity(),
                     progress.getCatchesSinceDiamondPity()
                 )));
-            return new TrophyFishData(fish);
+            Set<TrophyFisherRank> claimedRanks = EnumSet.noneOf(TrophyFisherRank.class);
+            claimedRanks.addAll(value.getClaimedRanks());
+            return new TrophyFishData(fish, claimedRanks);
         }
     };
 
@@ -91,6 +103,11 @@ public class DatapointTrophyFish extends SkyBlockDatapoint<DatapointTrophyFish.T
     @AllArgsConstructor
     public static class TrophyFishData {
         private Map<String, FishProgress> fish = new HashMap<>();
+        private Set<TrophyFisherRank> claimedRanks = EnumSet.noneOf(TrophyFisherRank.class);
+
+        public boolean hasClaimed(TrophyFisherRank rank) {
+            return claimedRanks.contains(rank);
+        }
 
         public FishProgress getProgress(String fishId) {
             return fish.computeIfAbsent(fishId, ignored -> new FishProgress());
@@ -130,6 +147,15 @@ public class DatapointTrophyFish extends SkyBlockDatapoint<DatapointTrophyFish.T
                 catchesSinceDiamondPity++;
             }
             totalCatches++;
+        }
+
+        public int count(TrophyTier tier) {
+            return switch (tier) {
+                case BRONZE -> bronze;
+                case SILVER -> silver;
+                case GOLD -> gold;
+                case DIAMOND -> diamond;
+            };
         }
 
         public boolean hasTier(String tier) {

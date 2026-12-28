@@ -13,18 +13,15 @@ import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.fishing.FishingContext;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchPayload;
-import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingTableDefinition;
 import net.swofty.type.skyblockgeneric.fishing.registry.SeaCreatureDefinition;
-import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
 import net.swofty.type.skyblockgeneric.fishing.tag.FishingTag;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,106 +37,15 @@ public final class FishingLootResolver {
             return questCatch.get();
         }
 
-        Optional<CatchPayload> seaCreature = tryResolveSeaCreature(context);
-        Optional<CatchPayload> trophyFish = tryResolveTrophyFish(context);
-        if (seaCreature.isPresent() && trophyFish.isPresent()) {
-            return new CatchPayload.Multi(List.of(seaCreature.get(), trophyFish.get()));
+        if (context.medium() == FishingMedium.LAVA) {
+            return LavaCatchResolver.resolve(context);
         }
+
+        Optional<CatchPayload> seaCreature = tryResolveSeaCreature(context);
         if (seaCreature.isPresent()) {
             return seaCreature.get();
         }
-        if (trophyFish.isPresent()) {
-            return trophyFish.get();
-        }
         return resolveItem(context);
-    }
-
-    private static Optional<CatchPayload> tryResolveTrophyFish(FishingContext context) {
-        if (context.medium() != FishingMedium.LAVA) {
-            return Optional.empty();
-        }
-
-        double bonus = getTotalStatistic(context, ItemStatistic.TROPHY_FISH_CHANCE);
-        if (context.bait() != null) {
-            bonus += context.bait().getTrophyFishChanceBonus();
-        }
-
-        List<TrophyFishDefinition> eligible = new ArrayList<>();
-        for (TrophyFishDefinition definition : FishingRegistry.getTrophyFish()) {
-            if (!isEligibleForTrophyFish(context, definition)) {
-                continue;
-            }
-            eligible.add(definition);
-        }
-
-        eligible.sort(Comparator.comparingDouble(TrophyFishDefinition::catchChance).thenComparing(TrophyFishDefinition::id));
-        double trophyBonus = bonus;
-        List<LootEntry<FishingContext, TrophyFishDefinition>> entries = eligible.stream()
-                .map(definition -> new LootEntry<FishingContext, TrophyFishDefinition>(key("trophy/" + definition.id()), definition,
-                        effectiveTrophyChance(context, definition, trophyBonus) / 100D))
-                .toList();
-        Optional<TrophyFishDefinition> selected = new LootTable<FishingContext, TrophyFishDefinition>(
-                key("trophy_fish"), List.of(new LootPool<>(key("species"), LootPool.Mode.FIRST_SUCCESS, entries)))
-                .roll(context).stream().map(LootRoll::value).findFirst();
-        if (selected.isEmpty()) return Optional.empty();
-
-        TrophyFishDefinition definition = selected.get();
-        TrophyTier tier = rollTrophyTier(context, definition);
-        String itemId = switch (tier) {
-            case DIAMOND -> definition.diamondItemId();
-            case GOLD -> definition.goldItemId();
-            case SILVER -> definition.silverItemId();
-            case BRONZE -> definition.bronzeItemId();
-        };
-        return itemId == null ? Optional.empty()
-                : Optional.of(new CatchPayload.TrophyFish(definition.id(), tier, itemId, 300.0D));
-    }
-
-    private static boolean isEligibleForTrophyFish(FishingContext context, TrophyFishDefinition definition) {
-        if (!definition.regions().isEmpty() && (context.regionId() == null || !definition.regions().contains(context.regionId()))) {
-            return false;
-        }
-        if (context.player().getSkills().getCurrentLevel(net.swofty.type.skyblockgeneric.skill.SkillCategories.FISHING) < definition.requiredFishingLevel()) {
-            return false;
-        }
-        if (context.castDurationMs() < definition.minimumCastTimeMs()) {
-            return false;
-        }
-        if (definition.requiredRodId() != null && !definition.requiredRodId().equals(context.rod().getAttributeHandler().getPotentialType().name())) {
-            return false;
-        }
-        if (definition.requiredBaitId() != null && (context.bait() == null || !definition.requiredBaitId().equals(context.bait().getItemId()))) {
-            return false;
-        }
-        if (definition.requiresStarterRodWithoutEnchantments()
-            && (!"STARTER_LAVA_ROD".equals(context.rod().getAttributeHandler().getPotentialType().name())
-            || context.rod().getAttributeHandler().getEnchantments().findAny().isPresent())) {
-            return false;
-        }
-        if (definition.minimumMana() != null && context.player().getMaxMana() < definition.minimumMana()) {
-            return false;
-        }
-        if (definition.minimumBobberDepth() != null && context.player().getPosition().y() - context.hookPosition().y() < definition.minimumBobberDepth()) {
-            return false;
-        }
-        if (definition.maximumPlayerDistance() != null && context.player().getPosition().distance(context.hookPosition()) > definition.maximumPlayerDistance()) {
-            return false;
-        }
-        return true;
-    }
-
-    private static double effectiveTrophyChance(FishingContext context, TrophyFishDefinition definition, double bonus) {
-        if (!definition.specialGoldenFish()) {
-            if ("MANA_RAY".equals(definition.id())) {
-                return (context.player().getMaxMana() / 1000.0D) * (1.0D + bonus / 100.0D);
-            }
-            return definition.catchChance() * (1.0D + bonus / 100.0D);
-        }
-        long duration = context.castDurationMs();
-        if (duration < 480_000L) {
-            return 0.0D;
-        }
-        return Math.min(100.0D, ((duration - 480_000L) / 240_000.0D) * 100.0D);
     }
 
     private static Optional<CatchPayload> tryResolveQuestCatch(FishingContext context) {
@@ -164,33 +70,6 @@ public final class FishingLootResolver {
             15.0D,
             "You fished up a Rusty Ship Engine!"
         ));
-    }
-
-    private static TrophyTier rollTrophyTier(FishingContext context, TrophyFishDefinition definition) {
-        var progress = context.player().getTrophyFishData().getProgress(definition.id());
-        if (progress.getTotalCatches() + 1 >= 600 && !progress.hasTier(TrophyTier.DIAMOND.name())) {
-            return TrophyTier.DIAMOND;
-        }
-        if (progress.getTotalCatches() + 1 >= 100 && !progress.hasTier(TrophyTier.GOLD.name())) {
-            return TrophyTier.GOLD;
-        }
-
-        double charmBonus = 0.0D;
-        var charm = context.rod().getAttributeHandler().getEnchantment(net.swofty.type.skyblockgeneric.enchantment.EnchantmentType.CHARM);
-        if (charm != null) {
-            charmBonus = charm.level() * 2.0D;
-        }
-
-        double multiplier = 1 + charmBonus / 100D;
-        List<LootEntry<FishingContext, TrophyTier>> entries = List.of(
-                new LootEntry<>(key("tier/diamond"), TrophyTier.DIAMOND, 0.002D * multiplier),
-                new LootEntry<>(key("tier/gold"), TrophyTier.GOLD, 0.02D * multiplier),
-                new LootEntry<>(key("tier/silver"), TrophyTier.SILVER, 0.25D * multiplier),
-                new LootEntry<>(key("tier/bronze"), TrophyTier.BRONZE, 1)
-        );
-        return new LootTable<FishingContext, TrophyTier>(key("trophy_tier"), List.of(
-                new LootPool<>(key("tier"), LootPool.Mode.FIRST_SUCCESS, entries)
-        )).roll(context).getFirst().value();
     }
 
     private static Optional<CatchPayload> tryResolveSeaCreature(FishingContext context) {
@@ -226,7 +105,7 @@ public final class FishingLootResolver {
         return Optional.of(rollDoubleHook(context) ? payload.withDoubleHook() : payload);
     }
 
-    private static CatchPayload resolveItem(FishingContext context) {
+    static CatchPayload resolveItem(FishingContext context) {
         Optional<FishingTableDefinition> tableOpt = findTable(context);
         if (tableOpt.isEmpty()) return DEFAULT_CATCH;
         FishingTableDefinition table = tableOpt.get();
@@ -258,10 +137,10 @@ public final class FishingLootResolver {
         return new LootTable<Void, FishingTableDefinition.LootEntry>(key("items"), List.of(
                 new LootPool<>(key("items"), LootPool.Mode.WEIGHTED, entries)
         )).roll(null).stream().map(LootRoll::value).findFirst()
-                .map(entry -> new CatchPayload.Item(entry.itemId(), entry.amount(), entry.skillXp(), fromTreasure));
+                .map(entry -> new CatchPayload.Item(entry.itemId(), entry.rollAmount(), entry.skillXp(), fromTreasure));
     }
 
-    private static Optional<FishingTableDefinition> findTable(FishingContext context) {
+    static Optional<FishingTableDefinition> findTable(FishingContext context) {
         FishingTableDefinition fallback = null;
         for (FishingTableDefinition definition : FishingRegistry.getTables()) {
             if (!definition.mediums().isEmpty() && !definition.mediums().contains(context.medium())) {
@@ -285,12 +164,12 @@ public final class FishingLootResolver {
         return chance > 0 && rollChance("double_hook", chance);
     }
 
-    private static boolean rollChance(String id, double percent) {
+    static boolean rollChance(String id, double percent) {
         return LootTable.rollSingle(key(id), Boolean.TRUE,
                 Math.clamp(percent / 100D, 0, 1)).isPresent();
     }
 
-    private static Key key(String value) {
+    static Key key(String value) {
         return Key.key("skyblock", "fishing/" + value.toLowerCase());
     }
 

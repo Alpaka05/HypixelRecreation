@@ -132,11 +132,11 @@ items:
     name: "Magma Rod"
     rarity: RARE
     default_statistics:
-      DAMAGE: 150
-      STRENGTH: 120
+      DAMAGE: 175
+      STRENGTH: 175
       FISHING_SPEED: 40
-      SEA_CREATURE_CHANCE: 6
-      TROPHY_FISH_CHANCE: 10
+      SEA_CREATURE_CHANCE: 10
+      TROPHY_FISH_CHANCE: 15
     components:
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
@@ -146,16 +146,35 @@ items:
         value: 8000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod/magma_rod
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "  S"
+              - " SF"
+              - "S F"
+            ingredients:
+              S:
+                type: STICK
+                amount: 1
+              F:
+                type: SILVER_MAGMAFISH
+                amount: 5
+            result:
+              type: MAGMA_ROD
+              amount: 1
   - id: INFERNO_ROD
     material: FISHING_ROD
     name: "Inferno Rod"
     rarity: EPIC
     default_statistics:
-      DAMAGE: 210
-      STRENGTH: 150
-      FISHING_SPEED: 60
-      SEA_CREATURE_CHANCE: 10
-      TROPHY_FISH_CHANCE: 15
+      DAMAGE: 200
+      STRENGTH: 200
+      FISHING_SPEED: 50
+      SEA_CREATURE_CHANCE: 15
+      TROPHY_FISH_CHANCE: 20
     components:
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
@@ -165,6 +184,25 @@ items:
         value: 1028000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod/inferno_rod
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "GGG"
+              - "GRG"
+              - "GGG"
+            ingredients:
+              G:
+                type: GOLD_MAGMAFISH
+                amount: 2
+              R:
+                type: MAGMA_ROD
+                amount: 1
+            result:
+              type: INFERNO_ROD
+              amount: 1
   - id: HELLFIRE_ROD
     material: FISHING_ROD
     name: "Hellfire Rod"
@@ -173,8 +211,8 @@ items:
       DAMAGE: 225
       STRENGTH: 225
       FISHING_SPEED: 60
-      SEA_CREATURE_CHANCE: 14
-      TROPHY_FISH_CHANCE: 20
+      SEA_CREATURE_CHANCE: 20
+      TROPHY_FISH_CHANCE: 25
     components:
       - id: FISHING_ROD_METADATA
         subtitle: Lava Rod
@@ -184,6 +222,41 @@ items:
         value: 5634000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/rod/hellfire_rod
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "GGG"
+              - "GRG"
+              - "GGG"
+            ingredients:
+              G:
+                type: GOLD_MAGMAFISH
+                amount: 10
+              R:
+                type: INFERNO_ROD
+                amount: 1
+            result:
+              type: HELLFIRE_ROD
+              amount: 1
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - " D "
+              - "DRD"
+              - " D "
+            ingredients:
+              D:
+                type: DIAMOND_MAGMAFISH
+                amount: 1
+              R:
+                type: INFERNO_ROD
+                amount: 1
+            result:
+              type: HELLFIRE_ROD
+              amount: 1
   - id: CHUM_ROD
     material: FISHING_ROD
     name: "Chum Rod"

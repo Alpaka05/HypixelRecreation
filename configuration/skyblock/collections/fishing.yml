@@ -237,6 +237,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MAGMA_ROD
   - amount: 5000
     rewards:
     - type: XP
@@ -257,6 +260,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: INFERNO_ROD
   - amount: 75000
     rewards:
     - type: XP
@@ -277,6 +283,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HELLFIRE_ROD
 - itemType: PRISMARINE_CRYSTALS
   rewards:
   - amount: 10

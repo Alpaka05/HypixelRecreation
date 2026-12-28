@@ -12,6 +12,7 @@ import net.swofty.commons.redis.RedisMessageHandler;
 import net.swofty.type.crimsonisle.npcs.CrimsonVillager;
 import net.swofty.type.crimsonisle.npcs.NPCElle;
 import net.swofty.type.generic.tab.AreaServerModule;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.SkyBlockTypeLoader;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -19,6 +20,7 @@ import net.swofty.type.generic.tab.TablistManager;
 import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionTalkToVillagers;
+import net.swofty.type.skyblockgeneric.fishing.lava.BlazingVolcano;
 import net.swofty.type.skyblockgeneric.tabmodules.AccountInformationModule;
 import net.swofty.type.skyblockgeneric.tabmodules.SkyBlockPlayersOnlineModule;
 import org.jetbrains.annotations.Nullable;
@@ -43,6 +45,7 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
 
     @Override
     public void afterInitialize(MinecraftServer server) {
+        BlazingVolcano.start(HypixelConst.getInstanceContainer());
         MinecraftServer.getSchedulerManager().scheduleTask(TypeCrimsonIsleLoader::markWantedVillagers,
                 TaskSchedule.seconds(1), TaskSchedule.seconds(1));
     }

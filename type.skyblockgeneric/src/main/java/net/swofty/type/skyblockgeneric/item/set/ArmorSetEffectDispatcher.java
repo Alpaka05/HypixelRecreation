@@ -4,6 +4,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.set.effects.HollowSpiritEffect;
+import net.swofty.type.skyblockgeneric.item.set.effects.SeaCreaturePeaceTreatyEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
@@ -107,6 +108,17 @@ public final class ArmorSetEffectDispatcher {
                 if (effect.isActive(context)) action.accept(context, effect);
             }
         }
+    }
+
+    public static boolean preventsSeaCreatures(SkyBlockPlayer player) {
+        Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
+        for (ArmorSetRegistry registry : ArmorSetRegistry.values()) {
+            ArmorSetContext context = context(registry, player, wornItems);
+            for (ArmorSetEffect effect : registry.getEffects()) {
+                if (effect instanceof SeaCreaturePeaceTreatyEffect && effect.isActive(context)) return true;
+            }
+        }
+        return false;
     }
 
     private static ArmorSetContext context(ArmorSetRegistry registry, SkyBlockPlayer player, Set<ItemType> wornItems) {

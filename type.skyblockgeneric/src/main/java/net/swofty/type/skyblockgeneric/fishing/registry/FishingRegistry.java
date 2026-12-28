@@ -12,10 +12,12 @@ import java.util.List;
 import java.util.Map;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.YamlFileUtils;
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.fishing.hotspot.HotspotDefinition;
+import net.swofty.type.skyblockgeneric.fishing.trophy.TrophyFisherRank;
 import org.jetbrains.annotations.Nullable;
 import org.tinylog.Logger;
 
@@ -29,20 +31,24 @@ public final class FishingRegistry {
     private static final Map<String, HotspotDefinition> HOTSPOTS = new LinkedHashMap<>();
 
     public static void loadAll() {
+        loadAll(FISHING_DIR);
+    }
+
+    public static void loadAll(File directory) {
         TABLES.clear();
         TROPHY_FISH.clear();
         SEA_CREATURES.clear();
         HOTSPOTS.clear();
 
-        if (!YamlFileUtils.ensureDirectoryExists(FISHING_DIR)) {
+        if (!YamlFileUtils.ensureDirectoryExists(directory)) {
             throw new IllegalStateException("Unable to create fishing configuration directory");
         }
 
         try {
-            loadTables(new File(FISHING_DIR, "tables.yml"));
-            loadTrophyFish(new File(FISHING_DIR, "trophy_fish.yml"));
-            loadSeaCreatures(new File(FISHING_DIR, "sea_creatures.yml"));
-            loadHotspots(new File(FISHING_DIR, "hotspots.yml"));
+            loadTables(new File(directory, "tables.yml"));
+            loadTrophyFish(new File(directory, "trophy_fish.yml"));
+            loadSeaCreatures(new File(directory, "sea_creatures.yml"));
+            loadHotspots(new File(directory, "hotspots.yml"));
         } catch (Exception exception) {
             Logger.error(exception, "Failed to load fishing configuration");
         }
@@ -108,6 +114,10 @@ public final class FishingRegistry {
             TROPHY_FISH.put(id, new TrophyFishDefinition(
                 id,
                 string(entry, "displayName"),
+                Rarity.valueOf(string(entry, "rarity")),
+                nullableString(entry, "hint"),
+                string(entry, "description"),
+                ((List<Number>) entry.get("fillet")).stream().map(Number::intValue).toList(),
                 doubleValue(entry, "catchChance", 0.0D),
                 stringList(entry.get("regions")),
                 intValue(entry, "requiredFishingLevel", 0),
@@ -117,12 +127,15 @@ public final class FishingRegistry {
                 nullableDouble(entry.get("minimumMana")),
                 nullableDouble(entry.get("minimumBobberDepth")),
                 nullableDouble(entry.get("maximumPlayerDistance")),
+                nullableDouble(entry.get("sulphurOreRadius")),
+                nullableDouble(entry.get("geyserRadius")),
+                booleanValue(entry, "requiresRecentEruption", false),
                 booleanValue(entry, "requiresStarterRodWithoutEnchantments", false),
                 booleanValue(entry, "specialGoldenFish", false),
-                nullableString(entry, "bronzeItemId"),
-                nullableString(entry, "silverItemId"),
-                nullableString(entry, "goldItemId"),
-                nullableString(entry, "diamondItemId")
+                string(entry, "bronzeItemId"),
+                string(entry, "silverItemId"),
+                string(entry, "goldItemId"),
+                string(entry, "diamondItemId")
             ));
         }
     }
@@ -141,6 +154,7 @@ public final class FishingRegistry {
                 id,
                 intValue(entry, "requiredFishingLevel", 0),
                 doubleValue(entry, "skillXp", 0.0D),
+                entry.containsKey("requiredTrophyRank") ? TrophyFisherRank.valueOf(string(entry, "requiredTrophyRank")) : null,
                 net.swofty.type.skyblockgeneric.fishing.tag.FishingTagRegistry.resolve(stringList(entry.get("tags")))
             ));
         }
@@ -373,6 +387,7 @@ public final class FishingRegistry {
                 string(entry, "itemId"),
                 doubleValue(entry, "chance", 0.0D),
                 intValue(entry, "amount", 1),
+                intValue(entry, "maxAmount", intValue(entry, "amount", 1)),
                 doubleValue(entry, "skillXp", 0.0D)
             ));
         }

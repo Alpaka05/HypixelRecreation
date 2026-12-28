@@ -1,32 +1,4 @@
 items:
-  - id: BEZOS
-    rarity: RARE
-    material: GOLD_NUGGET
-    name: "Bezos"
-    components:
-      - id: SELLABLE
-        value: 200.0
-  - id: BLAZE_ASHES
-    rarity: UNCOMMON
-    material: GUNPOWDER
-    name: "Blaze Ashes"
-    lore:
-      - <7><o>Blazes are ephemeral creatures,
-      - <7><o>constantly consuming themselves.
-      - <7><o>Their ashes are said to bring good
-      - <7><o>fortune.
-    components:
-      - id: SELLABLE
-        value: 50.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/blaze_ashes
-  - id: BURNING_EYE
-    rarity: UNCOMMON
-    material: SPIDER_EYE
-    name: "Burning Eye"
-    components:
-      - id: SELLABLE
-        value: 1000.0
   - id: CORRUPTED_NETHER_STAR
     rarity: LEGENDARY
     material: NETHER_STAR
@@ -41,33 +13,6 @@ items:
     components:
       - id: SELLABLE
         value: 200.0
-  - id: KADA_LEAD
-    rarity: UNCOMMON
-    material: LEAD
-    name: "Kada Lead"
-    components:
-      - id: SELLABLE
-        value: 50.0
-  - id: MAGMA_CHUNK
-    rarity: UNCOMMON
-    material: MAGMA_BLOCK
-    name: "Magma Chunk"
-    lore:
-      - <7><o>"If Magma Cream is the cement,
-      - <7><o>Magma Chunks are the bricks."
-      - <7><o>-Magma Cream local expert.
-    components:
-      - id: SELLABLE
-        value: 50.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/magma_chunk
-  - id: MAGMAG
-    rarity: UNCOMMON
-    material: MAGMA_CREAM
-    name: "Magmag"
-    components:
-      - id: SELLABLE
-        value: 50.0
   - id: MATCH_STICKS
     rarity: RARE
     material: STICK
@@ -85,18 +30,6 @@ items:
     components:
       - id: SELLABLE
         value: 1000.0
-  - id: MUTATED_BLAZE_ASHES
-    rarity: RARE
-    material: GUNPOWDER
-    name: "Mutated Blaze Ashes"
-    lore:
-      - <7><o>Blazes are ephemeral creatures,
-      - <7><o>constantly consuming themselves.
-      - <7><o>Their ashes are said to bring good
-      - <7><o>fortune.
-    components:
-      - id: SELLABLE
-        value: 200.0
   - id: NETHERRACK_LOOKING_SUNSHADE
     rarity: COMMON
     material: NETHERRACK
@@ -108,18 +41,6 @@ items:
       - id: ACCESSORY
       - id: SELLABLE
         value: 10000.0
-  - id: SPECTRE_DUST
-    rarity: UNCOMMON
-    material: GLOWSTONE_DUST
-    name: "Spectre Dust"
-    lore:
-      - <7><o>A famous wizard used a wand made
-      - <7><o>out of these.
-    components:
-      - id: SELLABLE
-        value: 50.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/spectre_dust
   - id: TENTACLE_MEAT
     rarity: RARE
     material: MUTTON
@@ -127,10 +48,3 @@ items:
     components:
       - id: SELLABLE
         value: 200.0
-  - id: WITHER_SOUL
-    rarity: UNCOMMON
-    material: SOUL_SAND
-    name: "Wither Soul"
-    components:
-      - id: SELLABLE
-        value: 50.0

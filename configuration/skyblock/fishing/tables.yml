@@ -70,19 +70,19 @@ tables:
     mediums:
       - LAVA
     items:
-      - itemId: MAGMAFISH
-        chance: 100
-        amount: 1
-        skillXp: 10
-    treasures:
-      - itemId: MAGMAFISH
-        chance: 100
-        amount: 2
-        skillXp: 15
+      - itemId: NETHERRACK
+        chance: 80
+        amount: 16
+        maxAmount: 32
+        skillXp: 25
+      - itemId: COAL
+        chance: 20
+        amount: 16
+        maxAmount: 32
+        skillXp: 120
+    treasures: [ ]
     junk: [ ]
-    seaCreatures:
-      - seaCreatureId: LAVA_BLAZE
-        chance: 5
+    seaCreatures: [ ]
   - id: BAYOU_WATERS
     regions:
       - BACKWATER_BAYOU
@@ -175,14 +175,141 @@ tables:
   - id: CRIMSON_ISLE_LAVA
     regions:
       - CRIMSON_ISLE
+      - AURAS_LAB
+      - BARBARIAN_OUTPOST
+      - BELLY_OF_THE_BEAST
       - BLAZING_VOLCANO
+      - BURNING_DESERT
+      - COURTYARD
+      - CRIMSON_FIELDS
+      - DOJO
+      - DRAGONTAIL
+      - DRAGONTAIL_AUCTION_HOUSE
+      - DRAGONTAIL_BANK
+      - DRAGONTAIL_BAZAAR
+      - DRAGONTAIL_BLACKSMITH
+      - DRAGONTAIL_TOWNSQUARE
+      - CHIEFS_HUT
+      - MINION_SHOP
+      - FORGOTTEN_SKULL
+      - MAGE_OUTPOST
+      - MAGMA_CHAMBER
+      - MATRIARCHS_LAIR
+      - MYSTIC_MARSH
+      - ODGERS_HUT
+      - PLHLEGBLAST_POOL
+      - RUINS_OF_ASHFANG
+      - SCARLETON
+      - SCARLETON_AUCTION_HOUSE
+      - SCARLETON_BANK
+      - SCARLETON_BAZAAR
+      - SCARLETON_BLACKSMITH
+      - SCARLETON_MINION_SHOP
+      - SCARLETON_PLAZA
+      - CATHEDRAL
+      - SCARLETON_COMMUNITY_CENTER
+      - THRONE_ROOM
+      - MAGE_COUNCIL
+      - IGRUPANS_HOUSE
+      - IGRUPANS_CHICKEN_COOP
+      - SMOLDERING_TOMB
+      - STRONGHOLD
+      - THE_BASTION
+      - THE_DUKEDOM
+      - THE_WASTELAND
     mediums:
       - LAVA
     items:
       - itemId: MAGMAFISH
-        chance: 100
+        chance: 10
+        amount: 2
+        maxAmount: 4
+        skillXp: 25
+      - itemId: MAGMA_CREAM
+        chance: 6
+        amount: 16
+        maxAmount: 32
+        skillXp: 35
+      - itemId: GLOWSTONE_DUST
+        chance: 6
+        amount: 16
+        maxAmount: 32
+        skillXp: 25
+      - itemId: QUARTZ
+        chance: 6
+        amount: 16
+        maxAmount: 32
+        skillXp: 25
+      - itemId: RED_SAND
+        chance: 4
+        amount: 16
+        maxAmount: 32
+        skillXp: 25
+      - itemId: MYCELIUM
+        chance: 4
+        amount: 16
+        maxAmount: 32
+        skillXp: 25
+      - itemId: NETHERRACK
+        chance: 2
+        amount: 32
+        maxAmount: 64
+        skillXp: 25
+      - itemId: BURNING_EYE
+        chance: 2
         amount: 1
-        skillXp: 10
+        skillXp: 25
+      - itemId: WITHER_SOUL
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: SPECTRE_DUST
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: BLAZE_ASHES
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: MUTATED_BLAZE_ASHES
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: MAGMA_CHUNK
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: BEZOS
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: DIGESTED_MUSHROOMS
+        chance: 2
+        amount: 1
+        skillXp: 25
+      - itemId: BLAZE_ROD
+        chance: 1.5
+        amount: 4
+        maxAmount: 8
+        skillXp: 50
+      - itemId: SULPHUR
+        chance: 1
+        amount: 2
+        maxAmount: 4
+        skillXp: 50
+      - itemId: KADA_LEAD
+        chance: 1
+        amount: 1
+        skillXp: 25
+      - itemId: MAGMAG
+        chance: 1
+        amount: 1
+        skillXp: 25
+      - itemId: COAL
+        chance: 0.5
+        amount: 32
+        maxAmount: 64
+        skillXp: 120
     treasures:
       - itemId: MAGMAFISH
         chance: 75
@@ -193,14 +320,37 @@ tables:
         amount: 2
         skillXp: 15
     junk: [ ]
+    # Lava pools roll Sea Creature Chance once, so these chances are Sea Creature Weights.
     seaCreatures:
-      - seaCreatureId: LAVA_BLAZE
-        chance: 3
+      - seaCreatureId: MAGMA_SLUG
+        chance: 1600
+      - seaCreatureId: MOOGMA
+        chance: 1200
+      - seaCreatureId: LAVA_LEECH
+        chance: 600
+      - seaCreatureId: PYROCLASTIC_WORM
+        chance: 400
+      - seaCreatureId: LAVA_FLAME
+        chance: 360
+      - seaCreatureId: FIRE_EEL
+        chance: 280
+      - seaCreatureId: TAURUS
+        chance: 160
+      - seaCreatureId: THUNDER
+        chance: 40
+      - seaCreatureId: LORD_JAWBUS
+        chance: 8
+      - seaCreatureId: PLHLEGBLAST
+        chance: 0
       - seaCreatureId: FRIED_CHICKEN
-        chance: 2
+        chance: 5000
+      - seaCreatureId: VOLCANIC_SNAIL
+        chance: 2875
       - seaCreatureId: FIREPROOF_WITCH
-        chance: 2
+        chance: 1500
+      - seaCreatureId: MAGMA_PILLAR
+        chance: 500
       - seaCreatureId: FIERY_SCUTTLER
-        chance: 1
+        chance: 100
       - seaCreatureId: RAGNAROK
-        chance: 1
+        chance: 25

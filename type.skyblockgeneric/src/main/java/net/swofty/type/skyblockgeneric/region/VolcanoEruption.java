@@ -23,11 +23,21 @@ public final class VolcanoEruption {
         return isErupting(now - STARTED_AT, INTERVAL, SEED);
     }
 
+    /** When the current or latest eruption ends, or 0 if the volcano has not erupted yet. */
+    public static long latestEruptionEnd(long now) {
+        long end = latestEruptionEnd(now - STARTED_AT, INTERVAL, SEED);
+        return end == 0 ? 0 : STARTED_AT + end;
+    }
+
     static boolean isErupting(long uptime, long interval, long seed) {
+        return uptime < latestEruptionEnd(uptime, interval, seed);
+    }
+
+    static long latestEruptionEnd(long uptime, long interval, long seed) {
         long eruption = uptime / interval;
-        if (eruption < 1) return false;
+        if (eruption < 1) return 0;
         double roll = new Random(seed + eruption).nextDouble() * 100;
-        return uptime % interval < durationMinutes(roll) * MINUTE;
+        return eruption * interval + durationMinutes(roll) * MINUTE;
     }
 
     static int durationMinutes(double roll) {

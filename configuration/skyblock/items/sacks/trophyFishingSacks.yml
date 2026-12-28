@@ -1,0 +1,77 @@
+items:
+  - id: BRONZE_TROPHY_FISHING_SACK
+    material: player_head
+    name: "Bronze Trophy Fishing Sack"
+    rarity: UNCOMMON
+    lore:
+      - "<6>Trophy fish <7>pickups of <8><l>BRONZE</l>"
+      - "<7>quality go directly into your sacks."
+      - ""
+      - "<7>Capacity: <e>512 per fish"
+      - "<8>Sacks sum their capacity."
+      - ""
+      - "<e>Right Click to open sack!"
+    components:
+      - id: SKULL_HEAD
+        texture: 87cd36e09d7c48f71b9c8809cde5c9bb60a36b3193f32b493125e3595fd757da
+      - id: SACK
+        valid_items:
+          - BRONZE_SULPHUR_SKITTER
+          - BRONZE_OBFUSCATED_1
+          - BRONZE_STEAMING_HOT_FLOUNDER
+          - BRONZE_GUSHER
+          - BRONZE_BLOBFISH
+          - BRONZE_OBFUSCATED_2
+          - BRONZE_SLUGFISH
+          - BRONZE_FLYFISH
+          - BRONZE_OBFUSCATED_3
+          - BRONZE_LAVAHORSE
+          - BRONZE_MANA_RAY
+          - BRONZE_VOLCANIC_STONEFISH
+          - BRONZE_VANILLE
+          - BRONZE_SKELETON_FISH
+          - BRONZE_MOLDFIN
+          - BRONZE_SOUL_FISH
+          - BRONZE_KARATE_FISH
+          - BRONZE_GOLDEN_FISH
+        max_capacity: 512
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+  - id: SILVER_TROPHY_FISHING_SACK
+    material: player_head
+    name: "Silver Trophy Fishing Sack"
+    rarity: RARE
+    lore:
+      - "<6>Trophy fish <7>pickups of <7><l>SILVER</l>"
+      - "<7>quality go directly into your sacks."
+      - ""
+      - "<7>Capacity: <e>512 per fish"
+      - "<8>Sacks sum their capacity."
+      - ""
+      - "<e>Right Click to open sack!"
+    components:
+      - id: SKULL_HEAD
+        texture: 325f027a4a2bc2df53154e0baf917470207b8139c80f487ed9dada7033c592d5
+      - id: SACK
+        valid_items:
+          - SILVER_SULPHUR_SKITTER
+          - SILVER_OBFUSCATED_1
+          - SILVER_STEAMING_HOT_FLOUNDER
+          - SILVER_GUSHER
+          - SILVER_BLOBFISH
+          - SILVER_OBFUSCATED_2
+          - SILVER_SLUGFISH
+          - SILVER_FLYFISH
+          - SILVER_OBFUSCATED_3
+          - SILVER_LAVAHORSE
+          - SILVER_MANA_RAY
+          - SILVER_VOLCANIC_STONEFISH
+          - SILVER_VANILLE
+          - SILVER_SKELETON_FISH
+          - SILVER_MOLDFIN
+          - SILVER_SOUL_FISH
+          - SILVER_KARATE_FISH
+          - SILVER_GOLDEN_FISH
+        max_capacity: 512
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false

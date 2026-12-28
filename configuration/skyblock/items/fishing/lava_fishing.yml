@@ -1,0 +1,298 @@
+items:
+  - id: BURNING_EYE
+    material: PAPER
+    name: "Burning Eye"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Probably the single most regrettable"
+      - "<7>effect of Sulphur on the island's"
+      - "<7>fauna. You can't kill a spider with"
+      - "<7>fire if it's already burning."
+    components:
+      - id: SELLABLE
+        value: 1000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/burning_eye
+  - id: WITHER_SOUL
+    material: PAPER
+    name: "Wither Soul"
+    rarity: UNCOMMON
+    lore:
+      - "<7>You can still hear their cries from"
+      - "<7>the other side."
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/wither_soul
+  - id: SPECTRE_DUST
+    material: PAPER
+    name: "Spectre Dust"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A famous Wizard used a wand made out"
+      - "<7>of these."
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/spectre_dust
+  - id: BLAZE_ASHES
+    material: PAPER
+    name: "Blaze Ashes"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Blazes are ephemeral creatures,"
+      - "<7>constantly consuming themselves."
+      - "<7>Their ashes are said to bring good"
+      - "<7>fortune."
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/blaze_ashes
+  - id: MUTATED_BLAZE_ASHES
+    material: PAPER
+    name: "Mutated Blaze Ashes"
+    rarity: RARE
+    lore:
+      - "<7>Blazes are ephemeral creatures,"
+      - "<7>constantly consuming themselves."
+      - "<7>Their ashes are said to bring good"
+      - "<7>fortune."
+    components:
+      - id: SELLABLE
+        value: 200.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/mutated_blaze_ashes
+  - id: MAGMA_CHUNK
+    material: PAPER
+    name: "Magma Chunk"
+    rarity: UNCOMMON
+    lore:
+      - "<7><o>\"If Magma Cream is the cement, Magma"
+      - "<7><o>Chunks are the bricks.\" - Magma Cube"
+      - "<7><o>local expert."
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magma_chunk
+  - id: BEZOS
+    material: PAPER
+    name: "Bezos"
+    rarity: RARE
+    lore:
+      - "<7>The surface is strangely cool and"
+      - "<7>smooth. Often used as a ball in many"
+      - "<7>sports due to its bouncy nature."
+    components:
+      - id: SELLABLE
+        value: 200.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/bezos
+  - id: KADA_LEAD
+    material: LEAD
+    name: "Kada Lead"
+    rarity: UNCOMMON
+    lore:
+      - "<7>The lead has to be exceedingly soft"
+      - "<7>due to the nature of the mount. The"
+      - "<7>chicken needs to be comfy."
+    components:
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/kada_lead
+  - id: MAGMAG
+    material: PAPER
+    name: "Magmag"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Used in love potions, and laxatives."
+    components:
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magmag
+  - id: MOOGMA_PELT
+    material: PAPER
+    name: "Moogma Pelt"
+    rarity: UNCOMMON
+    lore:
+      - "<7>The bottom of the volcano is filled"
+      - "<7>with it, Moogmas keep on moulting."
+      - "<7>It's a problem."
+    components:
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 50.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/moogma_pelt
+  - id: FLAMING_HEART
+    material: PAPER
+    name: "Flaming Heart"
+    rarity: RARE
+    lore:
+      - "<7>Burning passion."
+    components:
+      - id: SELLABLE
+        value: 200.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/flaming_heart
+  - id: ORB_OF_ENERGY
+    material: PAPER
+    name: "Orb of Energy"
+    rarity: RARE
+    lore:
+      - "<7>According to Professor Selta they"
+      - "<7>are 9V batteries and can supply"
+      - "<7>about 50mA of current. Professor"
+      - "<7>Selta is currently in a mental"
+      - "<7>asylum."
+    components:
+      - id: SELLABLE
+        value: 200.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/orb_of_energy
+  - id: HORN_OF_TAURUS
+    material: PAPER
+    name: "Horn of Taurus"
+    rarity: EPIC
+    lore:
+      - "<7>Popular among Piglins, often used as"
+      - "<7>a war charm."
+    components:
+      - id: SELLABLE
+        value: 500.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/horn_of_taurus
+  - id: THUNDER_SHARDS
+    material: PAPER
+    name: "Thunder Fragment"
+    rarity: EPIC
+    lore:
+      - "<7>Wear gloves when handling, and be"
+      - "<7>cautious around water pools."
+    components:
+      - id: SELLABLE
+        value: 50000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/thunder_fragment
+  - id: MAGMA_LORD_FRAGMENT
+    material: PAPER
+    name: "Magma Lord Fragment"
+    rarity: LEGENDARY
+    components:
+      - id: SELLABLE
+        value: 200000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magma_lord_fragment
+  - id: BOBBIN_SCRIPTURES
+    material: PAPER
+    name: "Bobbin' Scriptures"
+    rarity: RARE
+    lore:
+      - "<7>The sacred ways of bobbin', written"
+      - "<7>by a long-forgotten worshipper of"
+      - "<7>Kuudra."
+    components:
+      - id: SELLABLE
+        value: 250000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/bobbin_time/bobbin_scriptures
+  - id: RADIOACTIVE_VIAL
+    material: PLAYER_HEAD
+    name: "Radioactive Vial"
+    rarity: MYTHIC
+    components:
+      - id: SKULL_HEAD
+        texture: 9b574c03b1c8f52535f96a20a4176020bb280e0af52fc1285d3ecbd3517280c4
+      - id: SELLABLE
+        value: 5000000.0
+  - id: FRIED_FEATHER
+    material: PAPER
+    name: "Fried Feather"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A greasy feather, somehow still in"
+      - "<7>one piece despite having been doused"
+      - "<7>in boiling-hot lava."
+    components:
+      - id: SELLABLE
+        value: 1000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/fried_feather
+  - id: SEARED_ESCARGOT
+    material: PAPER
+    name: "Seared Escargot"
+    rarity: RARE
+    lore:
+      - "<7>All that remains of an especially"
+      - "<7>adventurous snail that ventured too"
+      - "<7>deep into the fiery depths."
+    components:
+      - id: SELLABLE
+        value: 25000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/seared_escargot
+  - id: SINGED_POWDER
+    material: PAPER
+    name: "Singed Powder"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Before she mastered this ingredient,"
+      - "<7>the Fireproof Witch was but a mere"
+      - "<7>witch."
+    components:
+      - id: SELLABLE
+        value: 1000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/singed_powder
+  - id: SCORCHED_CRAB_STICK
+    material: PAPER
+    name: "Scorched Crab Stick"
+    rarity: RARE
+    lore:
+      - "<7>Sometimes, well-done just isn't"
+      - "<7>enough."
+    components:
+      - id: SELLABLE
+        value: 25000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/scorched_crab_stick
+  - id: SCUTTLER_SHELL
+    material: PLAYER_HEAD
+    name: "Scuttler Shell"
+    rarity: MYTHIC
+    components:
+      - id: SKULL_HEAD
+        texture: 74c4857e7a1996825ce8ad3658b7188800d1bbc212fa2257c75530759dc687eb
+      - id: SELLABLE
+        value: 1000000.0
+  - id: BRIMSTONE_HANDLE
+    material: PAPER
+    name: "Brimstone Handle"
+    rarity: EPIC
+    lore:
+      - "<7>A splendid handle belonging to a"
+      - "<7>feared foe. In exchange for granting"
+      - "<7>them immense power, it saps the life"
+      - "<7>force from its wielder."
+    components:
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 25000.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/brimstone_handle
+  - id: DIAMOND_THE_FISH
+    material: COOKED_SALMON
+    name: "Diamond the Fish"
+    rarity: SPECIAL
+    lore:
+      - "<7>Shines bright like a fish."
+    components:
+      - id: ENCHANTED
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false

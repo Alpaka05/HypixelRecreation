@@ -1,19 +1,19 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.slug;
 
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
-import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
-import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SLUG, minimumRarity = Rarity.EPIC, order = 0,
-        implemented = false, notImplementedReason = "awaits dispatch(PetEvent.FishCaught) + a Crimson Isle region check + a Slugfish catch-timing pipeline")
+@PetAbilityRegistration(pet = PetHandler.SLUG, minimumRarity = Rarity.EPIC, order = 0)
 public final class SlowAndSteadyAbility implements PetAbility {
     private static final RarityValue<Double> CATCH_TIME_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.5, 0.5, 0.0, 0.0);
@@ -33,8 +33,10 @@ public final class SlowAndSteadyAbility implements PetAbility {
         );
     }
 
-    @PetEventHandler
-    public void onFishCaught(PetEvent.FishCaught event) {
-
+    public static double catchTimeReduction(SkyBlockPlayer player) {
+        SkyBlockItem pet = player.getPetData().getEnabledPet();
+        if (pet == null || pet.getAttributeHandler().getPotentialType() != ItemType.SLUG_PET) return 0;
+        int level = pet.getAttributeHandler().getPetData().getAsLevel(pet.getAttributeHandler().getRarity());
+        return CATCH_TIME_PER_LEVEL.getForRarity(pet.getAttributeHandler().getRarity()) * level / 100;
     }
 }

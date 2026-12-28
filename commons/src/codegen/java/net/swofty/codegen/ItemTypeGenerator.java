@@ -1,6 +1,9 @@
 package net.swofty.codegen;
 
+import com.palantir.javapoet.ArrayTypeName;
 import com.palantir.javapoet.ClassName;
+import com.palantir.javapoet.CodeBlock;
+import com.palantir.javapoet.FieldSpec;
 import com.palantir.javapoet.JavaFile;
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.TypeSpec;
@@ -19,6 +22,8 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 public class ItemTypeGenerator {
+    private static final int ITEMS_PER_METHOD = 500;
+
     static void main(String[] args) throws Exception {
         if (args.length < 2) {
             throw new IllegalArgumentException("Expected args: <inputDir> <outputDir>");
@@ -85,19 +90,7 @@ public class ItemTypeGenerator {
                 .addModifiers(Modifier.PUBLIC);
 
         for (ItemYaml item : items) {
-            String enumName = toEnumConstantName(item.id());
-            String rarityExpr = resolveRarity(item);
-
-            enumBuilder.addEnumConstant(
-                    enumName,
-                    TypeSpec.anonymousClassBuilder(
-                            "$T.$L, $T.$L",
-                            material,
-                            item.material().toUpperCase(),
-                            rarity,
-                            rarityExpr
-                    ).build()
-            );
+            enumBuilder.addEnumConstant(toEnumConstantName(item.id()));
         }
 
         // Fields
@@ -108,10 +101,8 @@ public class ItemTypeGenerator {
 
         // Constructor
         enumBuilder.addMethod(MethodSpec.constructorBuilder()
-                .addParameter(material, "material")
-                .addParameter(rarity, "rarity")
-                .addStatement("this.material = material")
-                .addStatement("this.rarity = rarity")
+                .addStatement("this.material = ItemTypeData.MATERIALS[ordinal()]")
+                .addStatement("this.rarity = ItemTypeData.RARITIES[ordinal()]")
                 .build()
         );
 
@@ -178,6 +169,39 @@ public class ItemTypeGenerator {
 
         Files.createDirectories(outputDir);
         JavaFile.builder("net.swofty.commons.skyblock.item", enumBuilder.build())
+                .addFileComment("AUTO-GENERATED FILE. DO NOT EDIT.")
+                .build()
+                .writeTo(outputDir);
+        generateData(items, material, rarity, outputDir);
+    }
+
+    /**
+     * A class initializer may hold 64 KB of bytecode. With material and rarity as constructor arguments the enum
+     * runs out at about 2,950 items, so they live in arrays that are filled by several methods.
+     */
+    private static void generateData(Collection<ItemYaml> items, ClassName material, ClassName rarity,
+                                     Path outputDir) throws IOException {
+        List<ItemYaml> ordered = List.copyOf(items);
+        TypeSpec.Builder data = TypeSpec.classBuilder("ItemTypeData").addModifiers(Modifier.FINAL)
+                .addField(FieldSpec.builder(ArrayTypeName.of(material), "MATERIALS", Modifier.STATIC, Modifier.FINAL)
+                        .initializer("new $T[$L]", material, ordered.size()).build())
+                .addField(FieldSpec.builder(ArrayTypeName.of(rarity), "RARITIES", Modifier.STATIC, Modifier.FINAL)
+                        .initializer("new $T[$L]", rarity, ordered.size()).build())
+                .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
+
+        CodeBlock.Builder initializer = CodeBlock.builder();
+        for (int start = 0; start < ordered.size(); start += ITEMS_PER_METHOD) {
+            String name = "fill" + start / ITEMS_PER_METHOD;
+            MethodSpec.Builder fill = MethodSpec.methodBuilder(name).addModifiers(Modifier.PRIVATE, Modifier.STATIC);
+            for (int i = start; i < Math.min(start + ITEMS_PER_METHOD, ordered.size()); i++) {
+                fill.addStatement("MATERIALS[$L] = $T.$L", i, material, ordered.get(i).material().toUpperCase());
+                fill.addStatement("RARITIES[$L] = $T.$L", i, rarity, resolveRarity(ordered.get(i)));
+            }
+            data.addMethod(fill.build());
+            initializer.addStatement("$L()", name);
+        }
+
+        JavaFile.builder("net.swofty.commons.skyblock.item", data.addStaticBlock(initializer.build()).build())
                 .addFileComment("AUTO-GENERATED FILE. DO NOT EDIT.")
                 .build()
                 .writeTo(outputDir);

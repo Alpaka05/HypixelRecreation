@@ -7,6 +7,9 @@ import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
+import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
+import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.levels.causes.*;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
@@ -87,6 +90,13 @@ public class SkyBlockLevelCause {
         // Register all Mission rewards
         for (String missionID : MissionData.getAllMissionIDs()) {
             CAUSES.put("mission-" + missionID, new MissionLevelCause(missionID));
+        }
+
+        // Register all Trophy Fish tiers
+        for (TrophyFishDefinition fish : FishingRegistry.getTrophyFish()) {
+            for (TrophyTier tier : TrophyTier.values()) {
+                CAUSES.put(TrophyFishLevelCause.key(fish.id(), tier), new TrophyFishLevelCause(tier));
+            }
         }
 
         // Register all Museum rewards

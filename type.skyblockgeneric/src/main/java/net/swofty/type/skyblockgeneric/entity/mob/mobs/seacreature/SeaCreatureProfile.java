@@ -1,12 +1,14 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
 import java.util.List;
+import java.util.function.Supplier;
 import net.minestom.server.entity.EntityType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Immutable, declarative description of a sea creature. The concrete mob
@@ -27,7 +29,10 @@ public record SeaCreatureProfile(
         int xpOrbs,
         List<MobType> mobTypes,
         SeaCreatureBehaviour behaviour,
-        SkyBlockLootTable lootTable
+        SkyBlockLootTable lootTable,
+        int coins,
+        @Nullable String spawnMessage,
+        Supplier<SeaCreatureAbility> ability
 ) {
 
     public ItemStatistics asBaseStatistics() {
@@ -39,7 +44,7 @@ public record SeaCreatureProfile(
     }
 
     public OtherLoot asOtherLoot() {
-        return new OtherLoot(fishingXpReward, 0, xpOrbs);
+        return new OtherLoot(fishingXpReward, coins, xpOrbs);
     }
 
     public static Builder builder(String id) {
@@ -60,6 +65,9 @@ public record SeaCreatureProfile(
         private List<MobType> mobTypes = List.of(MobType.AQUATIC);
         private SeaCreatureBehaviour behaviour = SeaCreatureBehaviour.passive(8);
         private SkyBlockLootTable lootTable = null;
+        private int coins = 0;
+        private String spawnMessage = null;
+        private Supplier<SeaCreatureAbility> ability = () -> SeaCreatureAbility.NONE;
 
         private Builder(String id) {
             this.id = id;
@@ -79,11 +87,16 @@ public record SeaCreatureProfile(
         public Builder behaviour(SeaCreatureBehaviour behaviour) { this.behaviour = behaviour; return this; }
         public Builder lootTable(SkyBlockLootTable lootTable) { this.lootTable = lootTable; return this; }
 
+        public Builder coins(int coins) { this.coins = coins; return this; }
+        public Builder spawnMessage(String spawnMessage) { this.spawnMessage = spawnMessage; return this; }
+        public Builder ability(Supplier<SeaCreatureAbility> ability) { this.ability = ability; return this; }
+
         public SeaCreatureProfile build() {
             return new SeaCreatureProfile(
                     id, displayName, level, entityType,
                     health, damage, speed, damageCooldownMs,
-                    fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable
+                    fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable,
+                    coins, spawnMessage, ability
             );
         }
     }
