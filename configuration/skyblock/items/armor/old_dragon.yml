@@ -11,6 +11,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 524c4da6ab27e9c93fbf49ea1b1fefaefbe2d4c0c8b222e2ff6b18179fb5addf
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: OLD_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: OLD_DRAGON_HELMET
+              amount: 1
   - id: OLD_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Old Dragon Chestplate
@@ -21,6 +36,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: OLD_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: OLD_DRAGON_CHESTPLATE
+              amount: 1
   - id: OLD_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Old Dragon Leggings
@@ -31,6 +61,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: OLD_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: OLD_DRAGON_LEGGINGS
+              amount: 1
   - id: OLD_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Old Dragon Boots
@@ -41,3 +86,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: OLD_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: OLD_DRAGON_BOOTS
+              amount: 1

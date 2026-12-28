@@ -14,6 +14,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 7b2991911f452ac341a8933b710e139900b3ef0f0307141a30260c623f029714
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_HELMET
+              amount: 1
   - id: REKINDLED_EMBER_CHESTPLATE
     material: CHAINMAIL_CHESTPLATE
     name: Rekindled Ember Chestplate
@@ -27,6 +42,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_CHESTPLATE
+              amount: 1
   - id: REKINDLED_EMBER_LEGGINGS
     material: CHAINMAIL_LEGGINGS
     name: Rekindled Ember Leggings
@@ -40,6 +70,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_LEGGINGS
+              amount: 1
   - id: REKINDLED_EMBER_BOOTS
     material: CHAINMAIL_BOOTS
     name: Rekindled Ember Boots
@@ -53,3 +98,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: REKINDLED_EMBER_FRAGMENT
+                amount: 1
+            result:
+              type: REKINDLED_EMBER_BOOTS
+              amount: 1

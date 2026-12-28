@@ -13,6 +13,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 4a93d2bf999a7fe052bf6795e0a0bc7555cc1e014c667fa86dc421cb186d5b67
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: THUNDER_SHARDS
+                amount: 1
+            result:
+              type: THUNDER_HELMET
+              amount: 1
   - id: THUNDER_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Thunder Chestplate
@@ -25,6 +40,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: THUNDER_SHARDS
+                amount: 1
+            result:
+              type: THUNDER_CHESTPLATE
+              amount: 1
   - id: THUNDER_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Thunder Leggings
@@ -37,6 +67,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: THUNDER_SHARDS
+                amount: 1
+            result:
+              type: THUNDER_LEGGINGS
+              amount: 1
   - id: THUNDER_BOOTS
     material: LEATHER_BOOTS
     name: Thunder Boots
@@ -49,3 +94,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "   "
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: THUNDER_SHARDS
+                amount: 1
+            result:
+              type: THUNDER_BOOTS
+              amount: 1

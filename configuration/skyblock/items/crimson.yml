@@ -6,6 +6,21 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 19b393eb6a5bd65d735aaa3b3cfa993b50f5e536d7a13b535514bd0740d63350
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: GOLD_MAGMAFISH
+                amount: 4
+            result:
+              type: DIAMOND_MAGMAFISH
+              amount: 1
   - id: FLAMES
     material: blaze_powder
     name: "Flames"
@@ -25,6 +40,21 @@ items:
         texture: 5324eda6af85e50f35180607341728ff90faea1465be57a6242c6dea63aa3f28
       - id: SELLABLE
         value: 128000.0
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: SILVER_MAGMAFISH
+                amount: 16
+            result:
+              type: GOLD_MAGMAFISH
+              amount: 1
   - id: MAGMAFISH
     material: player_head
     name: "Magmafish"
@@ -43,6 +73,21 @@ items:
         texture: 353e10c0712ff28d877b9cef990d613b21d843732663f4aac385dc7db97ac54a
       - id: SELLABLE
         value: 1600.0
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: MAGMAFISH
+                amount: 16
+            result:
+              type: SILVER_MAGMAFISH
+              amount: 1
   - id: LEATHER_CLOTH
     material: LEATHER
     name: "Leather Cloth"

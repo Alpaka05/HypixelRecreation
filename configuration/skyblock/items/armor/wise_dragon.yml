@@ -12,6 +12,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 5797c77ccee3c04c3deed770595ea83ea1e84c9a4629b753af5d351c0cc11a74
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: WISE_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: WISE_DRAGON_HELMET
+              amount: 1
   - id: WISE_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Wise Dragon Chestplate
@@ -23,6 +38,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: WISE_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: WISE_DRAGON_CHESTPLATE
+              amount: 1
   - id: WISE_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Wise Dragon Leggings
@@ -34,6 +64,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: WISE_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: WISE_DRAGON_LEGGINGS
+              amount: 1
   - id: WISE_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Wise Dragon Boots
@@ -45,3 +90,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: WISE_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: WISE_DRAGON_BOOTS
+              amount: 1

@@ -16,6 +16,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 1e0329f42192ee7c1a0c704f82dbbbe7c00fbfa3f020c1067a208630b991b988
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: SUPERIOR_DRAGON_HELMET
+              amount: 1
   - id: SUPERIOR_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Superior Dragon Chestplate
@@ -31,6 +46,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: SUPERIOR_DRAGON_CHESTPLATE
+              amount: 1
   - id: SUPERIOR_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Superior Dragon Leggings
@@ -46,6 +76,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: SUPERIOR_DRAGON_LEGGINGS
+              amount: 1
   - id: SUPERIOR_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Superior Dragon Boots
@@ -61,3 +106,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: SUPERIOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: SUPERIOR_DRAGON_BOOTS
+              amount: 1

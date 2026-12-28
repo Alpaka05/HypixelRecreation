@@ -9,6 +9,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_HELMET
+                amount: 1
+            result:
+              type: HELMET_OF_THE_PACK
+              amount: 1
   - id: CHESTPLATE_OF_THE_PACK
     material: LEATHER_CHESTPLATE
     name: Chestplate of the Pack
@@ -19,6 +40,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_CHESTPLATE
+                amount: 1
+            result:
+              type: CHESTPLATE_OF_THE_PACK
+              amount: 1
   - id: LEGGINGS_OF_THE_PACK
     material: IRON_LEGGINGS
     name: Leggings of the Pack
@@ -29,6 +71,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_LEGGINGS
+                amount: 1
+            result:
+              type: LEGGINGS_OF_THE_PACK
+              amount: 1
   - id: BOOTS_OF_THE_PACK
     material: IRON_BOOTS
     name: Boots of the Pack
@@ -39,3 +102,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_MUTTON
+                amount: 16
+              C:
+                type: GROWTH_BOOTS
+                amount: 1
+            result:
+              type: BOOTS_OF_THE_PACK
+              amount: 1

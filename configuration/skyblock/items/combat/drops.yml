@@ -165,6 +165,24 @@ items:
         value: 128.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/tarantula_silk
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: TARANTULA_WEB
+                amount: 32
+              B:
+                type: ENCHANTED_FLINT
+                amount: 32
+            result:
+              type: TARANTULA_SILK
+              amount: 1
   - id: TARANTULA_WEB
     rarity: UNCOMMON
     material: STRING
@@ -192,6 +210,24 @@ items:
     components:
       - id: SELLABLE
         value: 1000000.0
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "BAB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GRIFFIN_FEATHER
+                amount: 32
+              B:
+                type: SOUL_STRING
+                amount: 64
+            result:
+              type: BRAIDED_GRIFFIN_FEATHER
+              amount: 1
   - id: DAEDALUS_STICK
     rarity: LEGENDARY
     material: STICK
@@ -208,6 +244,24 @@ items:
         value: 128.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/wolf/golden_tooth
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: WOLF_TOOTH
+                amount: 32
+              B:
+                type: ENCHANTED_GOLD_INGOT
+                amount: 32
+            result:
+              type: GOLDEN_TOOTH
+              amount: 1
   - id: DIGESTED_MOSQUITO
     rarity: LEGENDARY
     material: ROTTEN_FLESH
@@ -280,6 +334,24 @@ items:
         value: 96000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/tessalated_ender_pearl
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "BBB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI_BLOCK
+                amount: 8
+              B:
+                type: ABSOLUTE_ENDER_PEARL
+                amount: 16
+            result:
+              type: TESSELLATED_ENDER_PEARL
+              amount: 1
   - id: MAGMA_URCHIN
     rarity: EPIC
     material: FIRE_CHARGE

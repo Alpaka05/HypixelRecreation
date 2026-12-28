@@ -11,6 +11,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 1f1a1ccbb024ed1d28471bc4b3c28d093277161a3871d2699d68e5d2c387964
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: PROTECTOR_DRAGON_HELMET
+              amount: 1
   - id: PROTECTOR_DRAGON_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Protector Dragon Chestplate
@@ -21,6 +36,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: PROTECTOR_DRAGON_CHESTPLATE
+              amount: 1
   - id: PROTECTOR_DRAGON_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Protector Dragon Leggings
@@ -31,6 +61,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: PROTECTOR_DRAGON_LEGGINGS
+              amount: 1
   - id: PROTECTOR_DRAGON_BOOTS
     material: LEATHER_BOOTS
     name: Protector Dragon Boots
@@ -41,3 +86,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: PROTECTOR_DRAGON_FRAGMENT
+                amount: 10
+            result:
+              type: PROTECTOR_DRAGON_BOOTS
+              amount: 1

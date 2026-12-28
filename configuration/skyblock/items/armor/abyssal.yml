@@ -14,6 +14,30 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 29c1fb923e363b02929de8207c8013ea3c7e4b3933047fc9ca2bb08b8dc07254
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ABA"
+            ingredients:
+              A:
+                type: GILL_MEMBRANE
+                amount: 64
+              B:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 16
+              C:
+                type: EMPERORS_SKULL
+                amount: 1
+              D:
+                type: DIVER_HELMET
+                amount: 1
+            result:
+              type: ABYSSAL_HELMET
+              amount: 1
   - id: ABYSSAL_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Abyssal Chestplate
@@ -27,6 +51,30 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ABA"
+            ingredients:
+              A:
+                type: GILL_MEMBRANE
+                amount: 64
+              B:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 16
+              C:
+                type: EMPERORS_SKULL
+                amount: 1
+              D:
+                type: DIVER_CHESTPLATE
+                amount: 1
+            result:
+              type: ABYSSAL_CHESTPLATE
+              amount: 1
   - id: ABYSSAL_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Abyssal Leggings
@@ -40,6 +88,30 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ABA"
+            ingredients:
+              A:
+                type: GILL_MEMBRANE
+                amount: 64
+              B:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 16
+              C:
+                type: EMPERORS_SKULL
+                amount: 1
+              D:
+                type: DIVER_LEGGINGS
+                amount: 1
+            result:
+              type: ABYSSAL_LEGGINGS
+              amount: 1
   - id: ABYSSAL_BOOTS
     material: LEATHER_BOOTS
     name: Abyssal Boots
@@ -53,3 +125,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ABA"
+            ingredients:
+              A:
+                type: GILL_MEMBRANE
+                amount: 64
+              B:
+                type: ENCHANTED_SEA_LUMIES
+                amount: 16
+              C:
+                type: EMPERORS_SKULL
+                amount: 1
+              D:
+                type: DIVER_BOOTS
+                amount: 1
+            result:
+              type: ABYSSAL_BOOTS
+              amount: 1

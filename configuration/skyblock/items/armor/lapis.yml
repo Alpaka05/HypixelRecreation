@@ -23,6 +23,24 @@ items:
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_HELMET
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_HELMET
+              amount: 1
   - id: LAPIS_ARMOR_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Lapis Armor Chestplate
@@ -47,6 +65,24 @@ items:
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_CHESTPLATE
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_CHESTPLATE
+              amount: 1
   - id: LAPIS_ARMOR_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Lapis Armor Leggings
@@ -71,6 +107,24 @@ items:
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_LEGGINGS
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_LEGGINGS
+              amount: 1
   - id: LAPIS_ARMOR_BOOTS
     material: LEATHER_BOOTS
     name: Lapis Armor Boots
@@ -95,3 +149,21 @@ items:
         museum_category: ARMOR_SETS
         game_stage: AMATEUR
         donation_xp: 3
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 1
+              B:
+                type: MINER_OUTFIT_BOOTS
+                amount: 1
+            result:
+              type: LAPIS_ARMOR_BOOTS
+              amount: 1

@@ -231,6 +231,40 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/rift/wands/aspect_of_the_leech_2
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "   "
+              - "ABA"
+              - "   "
+            ingredients:
+              A:
+                type: TRANSMISSION_TUNER
+                amount: 1
+              B:
+                type: ASPECT_OF_THE_LEECH_1
+                amount: 1
+            result:
+              type: ASPECT_OF_THE_LEECH_2
+              amount: 1
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "   "
+              - "ABA"
+              - "   "
+            ingredients:
+              A:
+                type: TRANSMISSION_TUNER
+                amount: 1
+              B:
+                type: ASPECT_OF_THE_LEECH_1
+                amount: 1
+            result:
+              type: ASPECT_OF_THE_LEECH_2
+              amount: 1
   - id: ASPECT_OF_THE_LEECH_3
     material: WOODEN_SHOVEL
     rarity: EPIC
@@ -942,6 +976,27 @@ items:
               - FINE_AMETHYST_GEM:40
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/community_center/mayor/diana/daedalus_blade
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 8
+              B:
+                type: DAEDALUS_STICK
+                amount: 1
+              C:
+                type: SWORD_OF_REVELATIONS
+                amount: 1
+            result:
+              type: DAEDALUS_AXE
+              amount: 1
   - id: DEATH_BOW
     material: BOW
     rarity: EPIC
@@ -976,6 +1031,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A  "
+              - "A  "
+              - "B  "
+            ingredients:
+              A:
+                type: DIAMOND
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: DIAMOND_SWORD
+              amount: 1
   - id: DRAGON_SHORTBOW
     material: BOW
     rarity: EPIC
@@ -1100,6 +1173,24 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/emerald_blade
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - " A "
+              - " B "
+            ingredients:
+              A:
+                type: ENCHANTED_EMERALD_BLOCK
+                amount: 1
+              B:
+                type: FANCY_SWORD
+                amount: 1
+            result:
+              type: EMERALD_BLADE
+              amount: 1
   - id: ENDER_BOW
     material: BOW
     rarity: RARE
@@ -1199,6 +1290,24 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/combat_3/weapons/end_sword
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - " A "
+              - " B "
+            ingredients:
+              A:
+                type: ENDER_PEARL
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: END_SWORD
+              amount: 1
   - id: ENRAGER
     material: IRON_SWORD
     name: "Enrager"
@@ -1678,6 +1787,21 @@ items:
               - FINE_JASPER_GEM:20
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/flower_of_truth
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - " A "
+              - " A "
+            ingredients:
+              A:
+                type: ANCIENT_ROSE
+                amount: 3
+            result:
+              type: FLOWER_OF_TRUTH
+              amount: 1
   - id: FLY_SWATTER
     material: PAPER
     name: "Fly Swatter"
@@ -1754,6 +1878,24 @@ items:
         texture:
           value: ewogICJ0aW1lc3RhbXAiIDogMTYxODUyMTY2MzY1NCwKICAicHJvZmlsZUlkIiA6ICIxZDUyMzNkMzg4NjI0YmFmYjAwZTMxNTBhN2FhM2E4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICIwMDAwMDAwMDAwMDAwMDBKIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzdiZjAxYzE5OGY2ZTE2OTY1ZTIzMDIzNWNkMjJhNWE5ZjRhNDBlNDA5NDEyMzQ0Nzg5NDhmZjlhNTZlNTE3NzUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
           signature: SOQb/wJC4uwWbZOKEdbt9k6yVTvofC/ax8qME9rSairtZhZe4vuA7iV+QVXi9rYP1ssh9gMCyeuIA7+jcQ1xwg4l+TUzZUUTV9zPz+lvKTKdQNFLHbfUWo452MTy3Gf79UbRQprkCBSgi8Tl4NPwlIVxFV7s+D+/agS4oga6skqvZDX5/lakZBVWeed6gJtgBOsRJQZWAolJrOK7nz1wLR2I5w4nWKZhuKsHa5Xe47OKwopEuGLH8ZH4hjovY77vszmjJ6g31dq92WnKKhwkifb9k520FYlwZcH1tbXf5h8RBqoT7dylBlMuQg3MaRqn3QMb1ZeU8Y/3On/VmWP8GGH/rv44MoBQ0bNlG9ZI3b2qhRF5lCVER2cRt2J2U2NNLFTL8AkcHNqWt8bVnlFIFPzhypdVRzUKi6xOtDVwQZmvlHUPnQUbH30Xkb99nducU0JNcQPIFIV1WDdEXKvM7541zVBl3tqQogUVqfHza+wzH3uQZUGqY2xmQA70HcQDby35d4ilQh++AMoqK/J97Z3QIde/znWEv2M3z9IF1no+GRmclq/bM4MAcdhN5PxsH60hOINwwVmQCtPV8spWQHYia5zM8nXuyOsEfKNQBLuJHUXirHKf3kiWiRbt5aTqtkUHh1k2DYpAiHViAlY2cpWHnwUByxiRTDAoDUEMaLw=
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: FLAWLESS_RUBY_GEM
+                amount: 1
+              B:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 16
+            result:
+              type: GEMSTONE_GAUNTLET
+              amount: 1
   - id: GENERALS_HOPE_OF_THE_RESISTANCE
     material: SUNFLOWER
     rarity: LEGENDARY
@@ -1774,6 +1916,27 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/great_spook/ghoul_buster
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - "BAB"
+              - " C "
+            ingredients:
+              A:
+                type: ECTOPLASM
+                amount: 16
+              B:
+                type: SPOOKY_SHARD
+                amount: 4
+              C:
+                type: PURPLE_CANDY
+                amount: 64
+            result:
+              type: GHOUL_BUSTER
+              amount: 1
   - id: GIANT_CLEAVER
     material: GOLDEN_SWORD
     rarity: LEGENDARY
@@ -1809,6 +1972,30 @@ items:
           - gemstone: SAPPHIRE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/glacial_scythe
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "ACA"
+              - "ADA"
+            ingredients:
+              A:
+                type: ENCHANTED_PACKED_ICE
+                amount: 32
+              B:
+                type: GLACIAL_FRAGMENT
+                amount: 40
+              C:
+                type: FROZEN_SCYTHE
+                amount: 1
+              D:
+                type: BLUE_ICE_HUNK
+                amount: 64
+            result:
+              type: GLACIAL_SCYTHE
+              amount: 1
   - id: GOLD_SWORD
     material: GOLDEN_SWORD
     rarity: COMMON
@@ -1817,6 +2004,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A  "
+              - "A  "
+              - "B  "
+            ingredients:
+              A:
+                type: GOLD_INGOT
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: GOLD_SWORD
+              amount: 1
   - id: GOLEM_SWORD
     material: IRON_SWORD
     rarity: RARE
@@ -2298,6 +2503,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A  "
+              - "A  "
+              - "B  "
+            ingredients:
+              A:
+                type: IRON_INGOT
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: IRON_SWORD
+              amount: 1
   - id: ITEM_SPIRIT_BOW
     material: BOW
     rarity: LEGENDARY
@@ -2652,6 +2875,30 @@ items:
             description: slayer_boss_type=spider level=7
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/weapons/mosquito_shortbow
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " AB"
+              - "C D"
+              - " AB"
+            ingredients:
+              A:
+                type: TARANTULA_CATALYST
+                amount: 1
+              B:
+                type: TARANTULA_SILK
+                amount: 64
+              C:
+                type: DIGESTED_MOSQUITO
+                amount: 1
+              D:
+                type: SCORPION_BOW
+                amount: 1
+            result:
+              type: MOSQUITO_BOW
+              amount: 1
   - id: MUSHROOM_COW_AXE
     material: STONE_AXE
     rarity: UNCOMMON
@@ -3116,6 +3363,27 @@ items:
             description: slayer_boss_type=zombie level=7
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/reaper_scythe
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABC"
+              - "  C"
+              - "  C"
+            ingredients:
+              A:
+                type: SCYTHE_BLADE
+                amount: 1
+              B:
+                type: REVENANT_VISCERA
+                amount: 64
+              C:
+                type: REAPER_SWORD
+                amount: 1
+            result:
+              type: REAPER_SCYTHE
+              amount: 1
   - id: REAPER_SWORD
     material: DIAMOND_SWORD
     rarity: EPIC
@@ -3143,6 +3411,27 @@ items:
               - FINE_JASPER_GEM:20
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/reaper_falchion
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - " B "
+              - " C "
+            ingredients:
+              A:
+                type: REVIVED_HEART
+                amount: 1
+              B:
+                type: REVENANT_CATALYST
+                amount: 1
+              C:
+                type: REVENANT_SWORD
+                amount: 1
+            result:
+              type: REAPER_SWORD
+              amount: 1
   - id: RECLUSE_FANG
     material: IRON_SWORD
     name: "Recluse Fang"
@@ -3206,6 +3495,27 @@ items:
             description: slayer_boss_type=zombie level=3
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/revenant_falchion
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - " B "
+              - " C "
+            ingredients:
+              A:
+                type: CRYSTALLIZED_HEART
+                amount: 1
+              B:
+                type: UNDEAD_CATALYST
+                amount: 1
+              C:
+                type: UNDEAD_SWORD
+                amount: 1
+            result:
+              type: REVENANT_SWORD
+              amount: 1
   - id: ROGUE_SWORD
     material: GOLDEN_SWORD
     name: "Rogue Sword"
@@ -3339,6 +3649,24 @@ items:
             description: slayer_boss_type=spider level=3
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/weapons/spider_shortbow
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " AB"
+              - "A B"
+              - " AB"
+            ingredients:
+              A:
+                type: SPIDER_CATALYST
+                amount: 1
+              B:
+                type: TARANTULA_WEB
+                amount: 1
+            result:
+              type: SCORPION_BOW
+              amount: 1
   - id: SCORPION_FOIL
     material: WOODEN_SWORD
     name: "Scorpion Foil"
@@ -3641,6 +3969,27 @@ items:
             description: slayer_boss_type=enderman level=6
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/sinseeker_scythe
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: NULL_ATOM
+                amount: 4
+              B:
+                type: NULL_OVOID
+                amount: 8
+              C:
+                type: SINFUL_DICE
+                amount: 1
+            result:
+              type: SINSEEKER_SCYTHE
+              amount: 1
   - id: SLIME_BOW
     material: BOW
     rarity: EPIC
@@ -3710,6 +4059,45 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABC"
+              - "DEF"
+              - "GHI"
+            ingredients:
+              A:
+                type: ENCHANTED_BIRCH_LOG
+                amount: 18
+              B:
+                type: SUMMONING_EYE
+                amount: 1
+              C:
+                type: NULL_OVOID
+                amount: 4
+              D:
+                type: NULL_OVOID
+                amount: 6
+              E:
+                type: ENCHANTED_BIRCH_LOG
+                amount: 14
+              F:
+                type: ENCHANTED_BIRCH_LOG
+                amount: 5
+              G:
+                type: NULL_OVOID
+                amount: 1
+              H:
+                type: ENCHANTED_BIRCH_LOG
+                amount: 11
+              I:
+                type: NULL_OVOID
+                amount: 2
+            result:
+              type: SOUL_ESOWARD
+              amount: 1
   - id: SOUL_WHIP
     material: FISHING_ROD
     rarity: EPIC
@@ -3735,6 +4123,24 @@ items:
               - FINE_JASPER_GEM:4
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/soul_whip
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "  A"
+              - " AB"
+              - "A B"
+            ingredients:
+              A:
+                type: ECTOPLASM
+                amount: 4
+              B:
+                type: SOUL_FRAGMENT
+                amount: 4
+            result:
+              type: SOUL_WHIP
+              amount: 1
   - id: SPIDER_QUEENS_STINGER
     material: BOW
     rarity: EPIC
@@ -3745,6 +4151,27 @@ items:
         standard_item_type: BOW
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/spider_queens_stinger
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " AB"
+              - "C B"
+              - " AB"
+            ingredients:
+              A:
+                type: ENCHANTED_DARK_OAK_LOG
+                amount: 6
+              B:
+                type: SOUL_STRING
+                amount: 16
+              C:
+                type: ENCHANTED_SPIDER_EYE
+                amount: 6
+            result:
+              type: SPIDER_QUEENS_STINGER
+              amount: 1
   - id: SPIDER_SWORD
     material: IRON_SWORD
     name: "Spider Sword"
@@ -3763,6 +4190,24 @@ items:
         standard_item_type: SWORD
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/spider_sword
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " A "
+              - " A "
+              - " B "
+            ingredients:
+              A:
+                type: SPIDER_EYE
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: SPIDER_SWORD
+              amount: 1
   - id: SPIRIT_SWORD
     material: IRON_SWORD
     rarity: EPIC
@@ -3940,6 +4385,24 @@ items:
               - FINE_SAPPHIRE_GEM:20
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/dungeons/bonzos_staff_fragged
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: BONZO_FRAGMENT
+                amount: 1
+              B:
+                type: BONZO_STAFF
+                amount: 1
+            result:
+              type: STARRED_BONZO_STAFF
+              amount: 1
   - id: STARRED_DAEDALUS_AXE
     material: GOLDEN_SWORD
     rarity: LEGENDARY
@@ -4218,6 +4681,27 @@ items:
               - FINE_AMETHYST_GEM:40
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/spider/weapons/sting
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: TARANTULA_SILK
+                amount: 64
+              B:
+                type: SHRIVELED_WASP
+                amount: 1
+              C:
+                type: SCORPION_FOIL
+                amount: 1
+            result:
+              type: STING
+              amount: 1
   - id: STINGER_BOW
     material: BOW
     rarity: RARE
@@ -4259,6 +4743,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A  "
+              - "A  "
+              - "B  "
+            ingredients:
+              A:
+                type: COBBLESTONE
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: STONE_SWORD
+              amount: 1
   - id: STRETCHING_STICKS
     material: STICK
     name: "Stretching Sticks"
@@ -4518,6 +5020,33 @@ items:
             description: slayer_boss_type=enderman level=7
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/terminator
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABC"
+              - "BDE"
+              - "ABC"
+            ingredients:
+              A:
+                type: TESSELLATED_ENDER_PEARL
+                amount: 4
+              B:
+                type: NULL_BLADE
+                amount: 1
+              C:
+                type: TARANTULA_SILK
+                amount: 64
+              D:
+                type: JUDGEMENT_CORE
+                amount: 1
+              E:
+                type: BRAIDED_GRIFFIN_FEATHER
+                amount: 4
+            result:
+              type: TERMINATOR
+              amount: 1
   - id: TEST_WAND_WEAPON
     material: STICK
     rarity: RARE
@@ -4658,6 +5187,46 @@ items:
         standard_item_type: BOW
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/venoms_touch
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " AB"
+              - "C B"
+              - " AB"
+            ingredients:
+              A:
+                type: ENCHANTED_RED_MUSHROOM
+                amount: 60
+              B:
+                type: SOUL_STRING
+                amount: 16
+              C:
+                type: ENCHANTED_SPIDER_EYE
+                amount: 10
+            result:
+              type: VENOMS_TOUCH
+              amount: 1
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " AB"
+              - "C B"
+              - " AB"
+            ingredients:
+              A:
+                type: ENCHANTED_BROWN_MUSHROOM
+                amount: 60
+              B:
+                type: SOUL_STRING
+                amount: 16
+              C:
+                type: ENCHANTED_SPIDER_EYE
+                amount: 16
+            result:
+              type: VENOMS_TOUCH
+              amount: 1
   - id: VOIDEDGE_KATANA
     material: BLAZE_ROD
     name: "Voidedge Katana"
@@ -5124,6 +5693,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: SWORD
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A  "
+              - "A  "
+              - "B  "
+            ingredients:
+              A:
+                type: OAK_PLANKS
+                amount: 1
+              B:
+                type: STICK
+                amount: 1
+            result:
+              type: WOOD_SWORD
+              amount: 1
   - id: WYLD_SWORD
     material: WOODEN_SWORD
     rarity: UNCOMMON
@@ -5159,6 +5746,27 @@ items:
               - FINE_JASPER_GEM:40
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/yeti_sword
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "ABA"
+              - "ACA"
+            ingredients:
+              A:
+                type: ENCHANTED_PACKED_ICE
+                amount: 64
+              B:
+                type: ENCHANTED_IRON_BLOCK
+                amount: 16
+              C:
+                type: TRUE_ICE
+                amount: 1
+            result:
+              type: YETI_SWORD
+              amount: 1
   - id: ZOMBIE_COMMANDER_WHIP
     material: FISHING_ROD
     rarity: EPIC

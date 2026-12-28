@@ -14,6 +14,21 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 77d91bac4755dbc968add75e6ec3979a74da30bcb4d2556e35a4635718ae7390
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+            result:
+              type: MAGMA_LORD_HELMET
+              amount: 1
   - id: MAGMA_LORD_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Magma Lord Chestplate
@@ -27,6 +42,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+            result:
+              type: MAGMA_LORD_CHESTPLATE
+              amount: 1
   - id: MAGMA_LORD_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Magma Lord Leggings
@@ -40,6 +70,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "A A"
+            ingredients:
+              A:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+            result:
+              type: MAGMA_LORD_LEGGINGS
+              amount: 1
   - id: MAGMA_LORD_BOOTS
     material: LEATHER_BOOTS
     name: Magma Lord Boots
@@ -53,3 +98,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+            result:
+              type: MAGMA_LORD_BOOTS
+              amount: 1

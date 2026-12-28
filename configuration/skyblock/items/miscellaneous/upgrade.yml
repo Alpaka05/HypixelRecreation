@@ -129,6 +129,24 @@ items:
         speed_increase: 20.0
       - id: ENCHANTED
       - id: TRACKED_UNIQUE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - " A "
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: TARANTULA_SILK
+                amount: 17
+              B:
+                type: FLY_SWATTER
+                amount: 1
+            result:
+              type: FLY_CATCHER
+              amount: 1
   - id: MINION_EXPANDER
     material: command_block
     name: "Minion Expander"
@@ -140,6 +158,24 @@ items:
       - id: TRACKED_UNIQUE
       - id: SELLABLE
         value: 4000.0
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_QUARTZ
+                amount: 2
+              B:
+                type: ENCHANTED_REDSTONE
+                amount: 2
+            result:
+              type: MINION_EXPANDER
+              amount: 1
   - id: SUPER_COMPACTOR_3000
     material: dispenser
     name: "Super Compactor 3000"

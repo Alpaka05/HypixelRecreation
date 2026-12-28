@@ -14,6 +14,30 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: e4bacb96734e244b9f7331d453e686fa2e32522a411aa568f960e741d74b3289
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "   "
+            ingredients:
+              A:
+                type: CROPIE
+                amount: 10
+              B:
+                type: ENCHANTED_HAY_BALE
+                amount: 8
+              C:
+                type: BOX_OF_SEEDS
+                amount: 3
+              D:
+                type: MELON_HELMET
+                amount: 1
+            result:
+              type: CROPIE_HELMET
+              amount: 1
   - id: CROPIE_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Cropie Chestplate
@@ -27,6 +51,33 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "EEE"
+            ingredients:
+              A:
+                type: CROPIE
+                amount: 10
+              B:
+                type: MELON_CHESTPLATE
+                amount: 1
+              C:
+                type: BOX_OF_SEEDS
+                amount: 3
+              D:
+                type: ENCHANTED_HAY_BALE
+                amount: 8
+              E:
+                type: ENCHANTED_BAKED_POTATO
+                amount: 15
+            result:
+              type: CROPIE_CHESTPLATE
+              amount: 1
   - id: CROPIE_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Cropie Leggings
@@ -40,6 +91,33 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "E E"
+            ingredients:
+              A:
+                type: CROPIE
+                amount: 10
+              B:
+                type: ENCHANTED_HAY_BALE
+                amount: 8
+              C:
+                type: BOX_OF_SEEDS
+                amount: 3
+              D:
+                type: MELON_LEGGINGS
+                amount: 1
+              E:
+                type: ENCHANTED_GOLDEN_CARROT
+                amount: 15
+            result:
+              type: CROPIE_LEGGINGS
+              amount: 1
   - id: CROPIE_BOOTS
     material: LEATHER_BOOTS
     name: Cropie Boots
@@ -53,3 +131,24 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "BCB"
+              - "   "
+            ingredients:
+              A:
+                type: CROPIE
+                amount: 10
+              B:
+                type: ENCHANTED_HAY_BALE
+                amount: 8
+              C:
+                type: MELON_BOOTS
+                amount: 1
+            result:
+              type: CROPIE_BOOTS
+              amount: 1

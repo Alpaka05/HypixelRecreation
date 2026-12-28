@@ -11,6 +11,27 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: fead3b51077eda3dea6f76f18b7ef089e289e87c002a6c8f92e6a340f9ae84a4
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "C C"
+              - "   "
+            ingredients:
+              A:
+                type: MAGMA_CHUNK
+                amount: 20
+              B:
+                type: BURNING_EYE
+                amount: 50
+              C:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+            result:
+              type: BERSERKER_HELMET
+              amount: 1
   - id: BERSERKER_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Berserker Chestplate
@@ -21,6 +42,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "ABA"
+              - "CAC"
+            ingredients:
+              A:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              B:
+                type: BURNING_EYE
+                amount: 50
+              C:
+                type: MAGMA_CHUNK
+                amount: 20
+            result:
+              type: BERSERKER_CHESTPLATE
+              amount: 1
   - id: BERSERKER_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Berserker Leggings
@@ -31,6 +73,27 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "C C"
+              - "A A"
+            ingredients:
+              A:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              B:
+                type: BURNING_EYE
+                amount: 50
+              C:
+                type: MAGMA_CHUNK
+                amount: 20
+            result:
+              type: BERSERKER_LEGGINGS
+              amount: 1
   - id: BERSERKER_BOOTS
     material: LEATHER_BOOTS
     name: Berserker Boots
@@ -41,3 +104,21 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "A A"
+              - "B B"
+              - "   "
+            ingredients:
+              A:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              B:
+                type: MAGMA_CHUNK
+                amount: 20
+            result:
+              type: BERSERKER_BOOTS
+              amount: 1

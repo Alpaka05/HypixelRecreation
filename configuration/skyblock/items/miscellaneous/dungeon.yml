@@ -49,6 +49,24 @@ items:
     components:
       - id: SKULL_HEAD
         texture: ca70e0206f6166048441dfe08e053a6017d914f35c6b1fb0f558c50574f970d0
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: NULL_OVOID
+                amount: 3
+              B:
+                type: REFINED_TITANIUM
+                amount: 16
+            result:
+              type: ETHERWARP_CONDUIT
+              amount: 1
   - id: ETHERWARP_MERGER
     rarity: EPIC
     material: PLAYER_HEAD
@@ -62,6 +80,31 @@ items:
     rarity: EPIC
     material: WRITTEN_BOOK
     name: "Gloomlock Grimoire"
+    components:
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: SLAYER
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "ABA"
+            ingredients:
+              A:
+                type: NULL_OVOID
+                amount: 4
+              B:
+                type: ENCHANTED_GUNPOWDER
+                amount: 64
+              C:
+                type: ENCHANTED_QUARTZ_BLOCK
+                amount: 4
+              D:
+                type: BOOK
+                amount: 1
+            result:
+              type: GLOOMLOCK_GRIMOIRE
+              amount: 1
   - id: TRANSMISSION_TUNER
     rarity: EPIC
     material: PLAYER_HEAD

@@ -8,3 +8,18 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: HELMET
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "A A"
+              - "   "
+            ingredients:
+              A:
+                type: ENCHANTED_BONE
+                amount: 64
+            result:
+              type: SKELETON_HELMET
+              amount: 1
