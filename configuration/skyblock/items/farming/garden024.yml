@@ -81,11 +81,20 @@ items:
 
   - id: BOOKWORMS_FAVORITE_BOOK
     material: book
+    name: "Bookworm's Favorite Book"
     rarity: RARE
+    lore:
+      - "<7>When applied to a vacuum, grants"
+      - "<c>+20 Damage<7>."
+      - " "
+      - "<7>This can be applied to a vacuum up"
+      - "<7>to <a>5 <7>times!"
     components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Bookworm's Favorite Book
       - id: NOT_FINISHED_YET
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: SELLABLE
+        value: 10000
 
   - id: WRIGGLING_LARVA
     material: string

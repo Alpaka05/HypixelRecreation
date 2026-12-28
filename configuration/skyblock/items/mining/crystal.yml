@@ -286,3 +286,32 @@ items:
         value: 50000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/corleonite
+  - id: SIL_EX
+    material: flint
+    name: "Silex"
+    rarity: EPIC
+    lore:
+      - "<7>When applied to a pickaxe or a drill,"
+      - "<7>increases its <9>Efficiency <7>level by <a>1<7>!"
+      - "<8>Can be applied up to Efficiency X."
+      - "<8>Requires Efficiency V!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: SIL_EX
+      - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - AAA
+              - AAA
+            ingredients:
+              A:
+                type: CONCENTRATED_STONE
+                amount: 1
+            result:
+              type: SIL_EX
+              amount: 1

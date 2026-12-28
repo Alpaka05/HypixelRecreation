@@ -49,15 +49,89 @@ items:
     components:
       - id: SKULL_HEAD
         texture: ca70e0206f6166048441dfe08e053a6017d914f35c6b1fb0f558c50574f970d0
+      - id: ABILITY
+        abilities:
+          - ETHER_TRANSMISSION_CONDUIT
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: VOIDGLOOM_SERAPH
+            level: 7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            requirements:
+              type: SLAYER
+              slayer: VOIDGLOOM_SERAPH
+              level: 7
+              fail-message: "<c>Requires Enderman Slayer 7!"
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: NULL_OVOID
+                amount: 3
+              B:
+                type: REFINED_TITANIUM
+                amount: 16
+            result:
+              type: ETHERWARP_CONDUIT
+              amount: 1
   - id: ETHERWARP_MERGER
     rarity: EPIC
     material: PLAYER_HEAD
     name: "Etherwarp Merger"
+    lore:
+      - "<7>Crafted by the Etherchemist and"
+      - "<7>dropped by the Voidgloom Seraph."
     components:
       - id: SELLABLE
-        value: 100000.0
+        value: 50000.0
       - id: SKULL_HEAD
         texture: 3e5314f4919691ccbf807743dae47ae45ac2e3ff08f79eecdd452fe602eff7f6
+      - id: RIGHT_CLICK_RECIPE
+        recipe_item: ETHERWARP_MERGER
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPELESS
+            recipe-type: VOIDGLOOM_SERAPH
+            requirements:
+              type: SLAYER
+              slayer: VOIDGLOOM_SERAPH
+              level: 7
+              fail-message: "<c>Requires Enderman Slayer 7!"
+            ingredients:
+              - type: ETHERWARP_MERGER
+                amount: 1
+              - type: ETHERWARP_CONDUIT
+                amount: 1
+              - type: ASPECT_OF_THE_END
+                amount: 1
+            result:
+              type: ASPECT_OF_THE_END
+              amount: 1
+          - type: SHAPELESS
+            recipe-type: VOIDGLOOM_SERAPH
+            requirements:
+              type: SLAYER
+              slayer: VOIDGLOOM_SERAPH
+              level: 7
+              fail-message: "<c>Requires Enderman Slayer 7!"
+            ingredients:
+              - type: ETHERWARP_MERGER
+                amount: 1
+              - type: ETHERWARP_CONDUIT
+                amount: 1
+              - type: ASPECT_OF_THE_VOID
+                amount: 1
+            result:
+              type: ASPECT_OF_THE_VOID
+              amount: 1
   - id: GLOOMLOCK_GRIMOIRE
     rarity: EPIC
     material: WRITTEN_BOOK
@@ -66,11 +140,18 @@ items:
     rarity: EPIC
     material: PLAYER_HEAD
     name: "Transmission Tuner"
+    lore:
+      - "<7>When applied to an item offering a"
+      - "<7>Transmission ability, its ability range"
+      - "<7>is increased by <d>+1<7>. Can be applied"
+      - "<7>up to <a>4 <7>times!"
     components:
       - id: SELLABLE
-        value: 45000.0
+        value: 10000.0
       - id: SKULL_HEAD
         texture: 52626178b84dbd394cf2409467210282e521032176db21b281fdc8ae9cbe2b2f
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
   - id: EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER
     rarity: LEGENDARY
     material: PLAYER_HEAD
@@ -79,9 +160,19 @@ items:
       - id: SKULL_HEAD
         texture: 1259231a946987ea53141789a09496f098d6ecac412a01e0a24c906a99fdbd9a
   - id: RECOMBOBULATOR_3000
-    rarity: LEGENDARY
     material: PLAYER_HEAD
     name: "Recombobulator 3000"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Permanently increases the rarity of"
+      - "<7>an item. Can only be applied to an"
+      - "<7>item once."
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: RECOMBOBULATOR
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 57ccd36dc8f72adcb1f8c8e61ee82cd96ead140cf2a16a1366be9b5a8e3cc3fc
   - id: BONZO_MASK
     rarity: RARE
     material: PLAYER_HEAD
@@ -127,3 +218,159 @@ items:
         display_name: Necromancer's Brooch
       - id: SELLABLE
         value: 1.0
+  - id: IMPLOSION_SCROLL
+    material: paper
+    name: "Implosion"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <6>Implosion Ability <7>when"
+      - "<7>combined with a <6>Necron's Blade"
+      - "<7>variant."
+      - " "
+      - "<6>Ability: Implosion <e><l>RIGHT CLICK"
+      - "<7>Deals <c>10,000 <7>damage to nearby"
+      - "<7>enemies."
+      - "<8>Mana Cost: <b>300"
+      - "<8>Cooldown: <a>10s"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: DUNGEON_ITEM
+      - id: EXTRA_RARITY
+        display: ABILITY SCROLL
+      - id: SELLABLE
+        value: 1
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+  - id: WITHER_SHIELD_SCROLL
+    material: paper
+    name: "Wither Shield"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <6>Wither Shield Ability <7>when"
+      - "<7>combined with a <6>Necron's Blade"
+      - "<7>variant."
+      - " "
+      - "<6>Ability: Wither Shield <e><l>RIGHT CLICK"
+      - "<7>Reduces damage taken by <c>10% <7>for <e>5"
+      - "<7>seconds. Also grants an absorption"
+      - "<7>shield that scales based on your"
+      - "<7>Catacombs Level."
+      - "<8>Mana Cost: <b>150"
+      - "<8>Vitality Cost: <4>50"
+      - "<8>Cooldown: <a>10s"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: DUNGEON_ITEM
+      - id: EXTRA_RARITY
+        display: ABILITY SCROLL
+      - id: SELLABLE
+        value: 1
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+  - id: SHADOW_WARP_SCROLL
+    material: paper
+    name: "Shadow Warp"
+    rarity: EPIC
+    lore:
+      - "<7>Applies the <6>Shadow Warp Ability <7>when"
+      - "<7>combined with a <6>Necron's Blade"
+      - "<7>variant."
+      - " "
+      - "<6>Ability: Shadow Warp <e><l>RIGHT CLICK"
+      - "<7>Creates a spatial distortion <e>10"
+      - "<7>blocks ahead of you that sucks all"
+      - "<7>enemies around it. Use this ability"
+      - "<7>again within <e>5 <7>seconds to detonate"
+      - "<7>the warp and deal <c>10,000 <7>damage"
+      - "<7>to enemies near it."
+      - "<8>Mana Cost: <b>300"
+      - "<8>Cooldown: <a>10s"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: ENCHANTED
+      - id: DUNGEON_ITEM
+      - id: EXTRA_RARITY
+        display: ABILITY SCROLL
+      - id: SELLABLE
+        value: 1
+      - id: ITEM_MODEL
+        item_model: minecraft:writable_book
+  - id: FIRST_MASTER_STAR
+    material: player_head
+    name: "First Master Star"
+    rarity: EPIC
+    lore:
+      - "<7>Imbue a <6>5✪<7> Dungeon Item with a"
+      - "<c>Master Star ➊<7>, increasing all stats"
+      - "<7>by an additional <a>+5%<7> in <c>Master Mode<7>!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 6136724745c8c9abc75cdf2205f2cd1d33e6bfefa415f995be76922912169ec9
+  - id: SECOND_MASTER_STAR
+    material: player_head
+    name: "Second Master Star"
+    rarity: EPIC
+    lore:
+      - "<7>Upgrade a Dungeon Item's <c>Master"
+      - "<c>Stars <7>from <c>➊<8>➜<c>➋<7>, increasing all"
+      - "<7>stats by an additional <a>+5%<7> in <c>Master"
+      - "<c>Mode<7>!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: ad9913a661c38f5f700b80798a8c485d332d78345b7671d0a248a84b2099bf4e
+  - id: THIRD_MASTER_STAR
+    material: player_head
+    name: "Third Master Star"
+    rarity: EPIC
+    lore:
+      - "<7>Upgrade a Dungeon Item's <c>Master"
+      - "<c>Stars <7>from <c>➋<8>➜<c>➌<7>, increasing all"
+      - "<7>stats by an additional <a>+5%<7> in <c>Master"
+      - "<c>Mode<7>!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: d71b954e89aed156f90fafce6dc7788ac76b6466cecca3a4f4ec1e463eb914a1
+  - id: FOURTH_MASTER_STAR
+    material: player_head
+    name: "Fourth Master Star"
+    rarity: EPIC
+    lore:
+      - "<7>Upgrade a Dungeon Item's <c>Master"
+      - "<c>Stars <7>from <c>➌<8>➜<c>➍<7>, increasing all"
+      - "<7>stats by an additional <a>+5%<7> in <c>Master"
+      - "<c>Mode<7>!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: d37a159687be36877d4e3b05f61bb598d8331c79108acc3c1af80f2253892bb2
+  - id: FIFTH_MASTER_STAR
+    material: player_head
+    name: "Fifth Master Star"
+    rarity: EPIC
+    lore:
+      - "<7>Upgrade a Dungeon Item's <c>Master"
+      - "<c>Stars <7>from <c>➍<8>➜<c>➎<7>, increasing all"
+      - "<7>stats by an additional <a>+5%<7> in <c>Master"
+      - "<c>Mode<7>!"
+    components:
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
+      - id: DUNGEON_ITEM
+      - id: SKULL_HEAD
+        texture: 71c8042527f81c8e293e2810113489f4394cc6efe15d1afac431571c73b62dc4

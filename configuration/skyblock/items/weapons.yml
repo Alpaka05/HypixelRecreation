@@ -277,7 +277,6 @@ items:
       - id: ABILITY
         abilities:
           - INSTANT_TRANSMISSION_VOID
-          - ETHER_TRANSMISSION
       - id: SELLABLE
         value: 56000
       - id: CUSTOM_DISPLAY_NAME
@@ -2187,9 +2186,6 @@ items:
       - Grants <c>+1 ❁ Damage <7>and <a>+2 <b>✎
       - <b>Intelligence <7>per <c>Catacombs <7>level.
     components:
-      - id: ABILITY
-        abilities:
-          - WITHER_IMPACT
       - id: MUSEUM
         museum_category: WEAPONS
       - id: TRACKED_UNIQUE

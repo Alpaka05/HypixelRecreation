@@ -643,6 +643,24 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RUBY_POWER_SCROLL
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SAPPHIRE_POWER_SCROLL
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: JASPER_POWER_SCROLL
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: AMETHYST_POWER_SCROLL
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: AMBER_POWER_SCROLL
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: OPAL_POWER_SCROLL
   - amount: 250000
     rewards:
     - type: XP
@@ -797,6 +815,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SIL_EX
 - itemType: ICE
   rewards:
   - amount: 50

@@ -232,11 +232,17 @@ items:
     rarity: RARE
     material: PLAYER_HEAD
     name: "Mana Disintegrator"
+    lore:
+      - "<7>Applies <9>ᛃ <7>on wands or deployables,"
+      - "<7>reducing their mana cost by <b>1%<7>. Can"
+      - "<7>be applied up to <a>10 <7>times."
     components:
       - id: SELLABLE
-        value: 1000.0
+        value: 2500.0
       - id: SKULL_HEAD
         texture: 61565c1c265f50398c0646a9b7d64289522c0b089091ba5a04f1d18baa860d85
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
   - id: KELVIN_INVERTER
     rarity: RARE
     material: PLAYER_HEAD
@@ -257,3 +263,11 @@ items:
     rarity: UNCOMMON
     material: IRON_SHOVEL
     name: "Promising Shovel"
+  - id: GOLD_ESSENCE
+    material: GOLD_NUGGET
+    name: "Gold Essence"
+    rarity: COMMON
+  - id: DIAMOND_ESSENCE
+    material: DIAMOND
+    name: "Diamond Essence"
+    rarity: COMMON
