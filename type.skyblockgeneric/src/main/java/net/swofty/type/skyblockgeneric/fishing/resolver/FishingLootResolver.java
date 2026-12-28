@@ -12,14 +12,16 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.skyblockgeneric.fishing.FishingContext;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
-import net.swofty.type.skyblockgeneric.fishing.FishingStatistics;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchPayload;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
+import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingTableDefinition;
 import net.swofty.type.skyblockgeneric.fishing.registry.SeaCreatureDefinition;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
+import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
 import net.swofty.type.skyblockgeneric.fishing.tag.FishingTag;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -279,7 +281,16 @@ public final class FishingLootResolver {
     }
 
     private static double getTotalStatistic(FishingContext context, ItemStatistic statistic) {
-        return FishingStatistics.total(context, statistic);
+        double total = context.player().getStatistics().allStatistics().getOverall(statistic)
+            + FishingRodPartService.getStatistics(context.rod()).getOverall(statistic);
+        total += context.hotspotBuffs().getOverall(statistic);
+        if (context.bait() != null) {
+            SkyBlockItem baitItem = FishingItemSupport.getItem(context.bait().getItemId());
+            if (baitItem != null) {
+                total += baitItem.getAttributeHandler().getStatistics().getOverall(statistic);
+            }
+        }
+        return total;
     }
 
     private static double getTagBonus(FishingContext context, List<FishingTag> tags) {
