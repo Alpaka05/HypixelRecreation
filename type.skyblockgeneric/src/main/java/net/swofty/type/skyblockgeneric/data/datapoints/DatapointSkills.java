@@ -104,7 +104,7 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
          * @return The raw experience points for the given category.
          */
         public Double getRaw(SkillCategories category) {
-            return skills.get(category);
+            return skills.getOrDefault(category, 0D);
         }
 
         /**

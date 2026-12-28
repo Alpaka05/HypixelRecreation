@@ -6,6 +6,7 @@ import net.swofty.commons.protocol.Serializer;
 import net.swofty.commons.protocol.serializers.UnderstandableSkyBlockItemSerializer;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.wardrobe.WardrobeService;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -23,6 +24,7 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
             for (EquipmentSet set : value.equipmentSets) equipmentSets.put(set.toJson());
             return new JSONObject()
                     .put("equipped", value.equipped)
+                    .put("equippedEquipmentSet", value.equippedEquipmentSet)
                     .put("loadouts", loadouts)
                     .put("equipmentSets", equipmentSets)
                     .put("hotmNames", new JSONArray(value.hotmNames))
@@ -40,6 +42,7 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
             if (serialized == null || serialized.isBlank()) return data;
             JSONObject json = new JSONObject(serialized);
             data.equipped = json.optInt("equipped", -1);
+            data.equippedEquipmentSet = json.optInt("equippedEquipmentSet", -1);
             JSONArray loadouts = json.optJSONArray("loadouts");
             if (loadouts != null) {
                 for (int i = 0; i < Math.min(LOADOUT_COUNT, loadouts.length()); i++) {
@@ -87,6 +90,7 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
         private String[] hotmNames = defaultNames("Heart of the Mountain");
         private String[] hotfNames = defaultNames("Heart of the Forest");
         private int equipped = -1;
+        private int equippedEquipmentSet = -1;
         private int activeHotmSlot;
         private int activeHotfSlot;
         private long lastHotmSwap;
@@ -108,9 +112,8 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
     @Setter
     public static class Loadout {
         private String name;
-        private SkyBlockItem[] armor = new SkyBlockItem[4];
-        private SkyBlockItem[] equipment = new SkyBlockItem[4];
         private int armorSet = -1;
+        private int equipmentSet = -1;
         private String petType;
         private int hotmSlot = -1;
         private int hotfSlot = -1;
@@ -120,17 +123,14 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
         }
 
         public boolean isEmpty() {
-            for (SkyBlockItem item : armor) if (present(item)) return false;
-            for (SkyBlockItem item : equipment) if (present(item)) return false;
-            return petType == null && hotmSlot < 0 && hotfSlot < 0;
+            return armorSet < 0 && equipmentSet < 0 && petType == null && hotmSlot < 0 && hotfSlot < 0;
         }
 
         private JSONObject toJson() {
             return new JSONObject()
                     .put("name", name)
-                    .put("armor", items(armor))
-                    .put("equipment", items(equipment))
                     .put("armorSet", armorSet)
+                    .put("equipmentSet", equipmentSet)
                     .put("petType", petType == null ? JSONObject.NULL : petType)
                     .put("hotmSlot", hotmSlot)
                     .put("hotfSlot", hotfSlot);
@@ -138,9 +138,8 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
 
         private static Loadout fromJson(JSONObject json, int index) {
             Loadout loadout = new Loadout(json.optString("name", "Loadout " + (index + 1)));
-            loadout.armor = readItems(json.optJSONArray("armor"), 4);
-            loadout.equipment = readItems(json.optJSONArray("equipment"), 4);
             loadout.armorSet = json.optInt("armorSet", -1);
+            loadout.equipmentSet = json.optInt("equipmentSet", -1);
             loadout.petType = json.isNull("petType") ? null : json.optString("petType", null);
             loadout.hotmSlot = json.optInt("hotmSlot", -1);
             loadout.hotfSlot = json.optInt("hotfSlot", -1);
@@ -154,7 +153,7 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
         private SkyBlockItem[] pieces = new SkyBlockItem[4];
 
         public boolean isEmpty() {
-            for (SkyBlockItem piece : pieces) if (present(piece)) return false;
+            for (SkyBlockItem piece : pieces) if (WardrobeService.present(piece)) return false;
             return true;
         }
 
@@ -169,14 +168,10 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
         }
     }
 
-    private static boolean present(SkyBlockItem item) {
-        return item != null && !item.isNA();
-    }
-
     private static JSONArray items(SkyBlockItem[] items) {
         JSONArray array = new JSONArray();
         for (SkyBlockItem item : items) {
-            array.put(present(item) ? item.toUnderstandable().serialize() : JSONObject.NULL);
+            array.put(WardrobeService.present(item) ? item.toUnderstandable().serialize() : JSONObject.NULL);
         }
         return array;
     }
@@ -186,7 +181,8 @@ public class DatapointLoadouts extends SkyBlockDatapoint<DatapointLoadouts.Loado
         if (array == null) return items;
         for (int i = 0; i < Math.min(size, array.length()); i++) {
             if (!array.isNull(i)) {
-                items[i] = new SkyBlockItem(new UnderstandableSkyBlockItemSerializer().deserialize(array.getString(i)));
+                SkyBlockItem item = new SkyBlockItem(new UnderstandableSkyBlockItemSerializer().deserialize(array.getString(i)));
+                if (WardrobeService.present(item)) items[i] = item;
             }
         }
         return items;

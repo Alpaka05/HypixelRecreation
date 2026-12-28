@@ -1,0 +1,65 @@
+items:
+  - id: ARACHNE_NECKLACE
+    material: PAPER
+    name: "Arachne's Necklace"
+    rarity: RARE
+    default_statistics:
+      defense: 5
+      health: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/arachne_necklace
+  - id: ARACHNE_CLOAK
+    material: PAPER
+    name: "Arachne's Cloak"
+    rarity: RARE
+    default_statistics:
+      defense: 5
+      health: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/arachne_cloak
+  - id: ARACHNE_BELT
+    material: PAPER
+    name: "Arachne's Belt"
+    rarity: RARE
+    default_statistics:
+      defense: 5
+      health: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/arachne_belt
+  - id: ARACHNE_GLOVES
+    material: PAPER
+    name: "Arachne's Gloves"
+    rarity: RARE
+    default_statistics:
+      defense: 5
+      health: 10
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/arachne_gloves

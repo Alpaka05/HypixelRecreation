@@ -34,7 +34,11 @@ public final class ArachneFaithfulEffect extends ArmorSetEffect {
         return switch (context.wornPieces()) {
             case 2 -> 5;
             case 3 -> 10;
-            default -> 20;
+            case 4 -> 20;
+            case 5 -> 35;
+            case 6 -> 50;
+            case 7 -> 70;
+            default -> 100;
         };
     }
 }

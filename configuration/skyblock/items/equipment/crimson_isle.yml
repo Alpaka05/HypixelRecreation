@@ -1160,3 +1160,358 @@ items:
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 70000}, {type: ITEM, item: HEAVY_PEARL, amount: 10}]
       - id: SALVAGEABLE
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
+  - id: MAGMA_LORD_GAUNTLET
+    material: PAPER
+    name: "Magma Lord Necklace"
+    rarity: LEGENDARY
+    default_statistics:
+      strength: 10
+      health: 45
+      ferocity: 2
+      sea_creature_chance: 2.5
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>15% <7>and"
+      - "<7>damage dealt is increased by <c>1.3x<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 93750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/magma_lord_gauntlet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 45
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "AOA"
+              - "OAO"
+            ingredients:
+              A:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MAGMA_LORD_GAUNTLET
+              amount: 1
+  - id: THUNDERBOLT_NECKLACE
+    material: PAPER
+    name: "Thunderbolt Necklace"
+    rarity: EPIC
+    default_statistics:
+      health: 40
+      defense: 30
+      sea_creature_chance: 1.5
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>5% <7>and"
+      - "<7>damage dealt is increased by <c>1.1x<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 75000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/thunder_armor/thunderbolt_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 36
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "AOA"
+              - "OAO"
+            ingredients:
+              A:
+                type: THUNDER_SHARDS
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: THUNDERBOLT_NECKLACE
+              amount: 1
+  - id: ANCIENT_CLOAK
+    material: PAPER
+    name: "Ancient Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 15
+      mining_fortune: 10
+    lore:
+      - "<7>Health-consuming abilities deal <a>10%"
+      - "<7>more damage."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 93750
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/ancient_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "AOA"
+              - "AOA"
+            ingredients:
+              A:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              B:
+                type: WITHER_SOUL
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: ANCIENT_CLOAK
+              amount: 1
+  - id: TERA_SHELL_NECKLACE
+    material: PAPER
+    name: "Tera Shell Necklace"
+    rarity: EPIC
+    default_statistics:
+      health: 80
+      defense: 30
+      intelligence: 20
+    lore:
+      - "<7>You can no longer catch <6>Trophies"
+      - "<7>while wearing this Necklace."
+      - ""
+      - "<8><o>Telling Trophy Fish to pound sand"
+      - "<8><o>somehow elicits their deepest,"
+      - "<8><o>darkest fears."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/tera_shell_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              B:
+                type: ENCHANTED_MYCELIUM_CUBE
+                amount: 1
+              C:
+                type: GAZING_PEARL
+                amount: 5
+            result:
+              type: TERA_SHELL_NECKLACE
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 3}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 16}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 16}, {type: ESSENCE, essence: CRIMSON, amount: 40}]
+          - level: 2
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 6}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 32}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 32}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 3
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 9}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 64}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 64}, {type: ESSENCE, essence: CRIMSON, amount: 120}]
+          - level: 4
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 12}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 128}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 128}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 5
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 15}, {type: ITEM, item: ENCHANTED_MYCELIUM, amount: 256}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 256}, {type: ESSENCE, essence: CRIMSON, amount: 200}]
+          - level: 6
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 18}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 300}]
+          - level: 7
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 21}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 4}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 8
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 24}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 6}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 6}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 9
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 27}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 8}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 10
+            requirements: [{type: ITEM, item: GAZING_PEARL, amount: 30}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 10}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+  - id: SYNTHESIZER_V1
+    material: PAPER
+    name: "Synthesizer v1"
+    rarity: EPIC
+    lore:
+      - "<7>Can synthesize X items increasing"
+      - "<7>the stats of this necklace."
+    components:
+      - id: INTERACTABLE
+        handler_id: SYNTHESIZER
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 3200
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/synthesizer_v1
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "AOA"
+              - "OAO"
+            ingredients:
+              A:
+                type: X
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SYNTHESIZER_V1
+              amount: 1
+  - id: SYNTHESIZER_V2
+    material: PAPER
+    name: "Synthesizer v2"
+    rarity: EPIC
+    lore:
+      - "<7>Can synthesize X and Y items"
+      - "<7>increasing the stats of this"
+      - "<7>necklace."
+    components:
+      - id: INTERACTABLE
+        handler_id: SYNTHESIZER
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 9280
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/synthesizer_v2
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: Y
+                amount: 64
+              B:
+                type: SYNTHESIZER_V1
+                amount: 1
+            result:
+              type: SYNTHESIZER_V2
+              amount: 1
+  - id: SYNTHESIZER_V3
+    material: PAPER
+    name: "Synthesizer v3"
+    rarity: EPIC
+    lore:
+      - "<7>Can synthesize X, Y, and Z items"
+      - "<7>increasing the stats of this"
+      - "<7>necklace."
+    components:
+      - id: INTERACTABLE
+        handler_id: SYNTHESIZER
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: SELLABLE
+        value: 17440
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/synthesizer_v3
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: Z
+                amount: 64
+              B:
+                type: SYNTHESIZER_V2
+                amount: 1
+            result:
+              type: SYNTHESIZER_V3
+              amount: 1
+  - id: X
+    material: PAPER
+    name: "X"
+    rarity: EPIC
+    lore:
+      - "<7>One Dimensional"
+    components:
+      - id: SELLABLE
+        value: 20
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/x
+  - id: Y
+    material: PAPER
+    name: "Y"
+    rarity: EPIC
+    lore:
+      - "<7>Two Dimensional"
+    components:
+      - id: SELLABLE
+        value: 30
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/y
+  - id: Z
+    material: PAPER
+    name: "Z"
+    rarity: EPIC
+    lore:
+      - "<7>Three Dimensional"
+    components:
+      - id: SELLABLE
+        value: 50
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/z

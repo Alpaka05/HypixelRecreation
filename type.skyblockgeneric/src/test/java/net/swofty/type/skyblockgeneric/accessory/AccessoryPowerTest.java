@@ -1,5 +1,9 @@
 package net.swofty.type.skyblockgeneric.accessory;
 
+import net.swofty.commons.ServerType;
+import java.lang.reflect.Proxy;
+import net.swofty.type.generic.HypixelTypeLoader;
+import net.swofty.type.generic.HypixelConst;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.item.ItemStack;
@@ -50,6 +54,9 @@ class AccessoryPowerTest {
     static void initialize() throws IOException {
         MinecraftServer.init();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
+        HypixelConst.setTypeLoader((HypixelTypeLoader) Proxy.newProxyInstance(AccessoryPowerTest.class.getClassLoader(),
+                new Class<?>[]{HypixelTypeLoader.class},
+                (_, method, _) -> method.getName().equals("getType") ? ServerType.SKYBLOCK_HUB : null));
         AccessoryRegistry.load(new File("../configuration/skyblock/accessories.yml"));
         List<File> files = new ArrayList<>(YamlFileUtils.getYamlFiles(new File("../configuration/skyblock/items/accessories")));
         files.add(new File("../configuration/skyblock/items/power_stones.yml"));

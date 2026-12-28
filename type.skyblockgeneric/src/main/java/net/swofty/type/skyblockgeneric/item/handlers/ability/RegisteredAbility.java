@@ -6,6 +6,7 @@ import net.minestom.server.coordinate.Point;
 import net.minestom.server.instance.block.BlockFace;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
+import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
@@ -183,7 +184,7 @@ public class RegisteredAbility {
         }
 
         private int effectiveCost(SkyBlockPlayer player) {
-            return effectiveManaCost(player, baseCost(player));
+            return effectiveManaCost(player, AttributeCombat.modifyManaCost(player, baseCost(player)));
         }
     }
 
@@ -247,7 +248,7 @@ public class RegisteredAbility {
         }
 
         private int effectiveCost(SkyBlockPlayer player) {
-            return effectiveManaCost(player, cost);
+            return effectiveManaCost(player, AttributeCombat.modifyManaCost(player, cost));
         }
     }
 

@@ -29,7 +29,7 @@ slayers:
       - { item: SHARD_REVENANT, level: 3, tiers: { III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 }, V: { amount: "1", chance: 1 } } }
       - { item: ENCHANTED_BOOK, enchantment: SMITE, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
       - { item: BEHEADED_HORROR, level: 5, tiers: { III: { amount: "1", chance: 0.1 }, IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
-      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: SHARD_PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
       - { item: SNAKE_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.15 }, V: { amount: "1", chance: 0.15 } } }
       - { item: FESTERING_MAGGOT, level: 6, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
       - { item: SCYTHE_BLADE, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
@@ -52,7 +52,7 @@ slayers:
       - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 2 }, recipes: [TARANTULA_MINION, SPIDER_SHORTBOW] }
       - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { CRITICAL_DAMAGE: 2 }, recipes: [SCORPION_FOIL, SPIDER_ARTIFACT, FLYCATCHER] }
       - { level: 7, requiredXp: 100000, title: Pest Control Genius, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, items: [SURVIVOR_CUBE], recipes: [MOSQUITO_SHORTBOW, MOSQUITO_PET, TARANTULA_RING, PRIMORDIAL_HELMET, PRIMORDIAL_CHESTPLATE, PRIMORDIAL_LEGGINGS, PRIMORDIAL_BOOTS, SHRIVELED_BRACELET] }
-      - { level: 8, requiredXp: 400000, title: Tarantula Exterminator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3, ALCHEMY_WISDOM: 5 }, recipes: [STING, SHRIVELED_CORNEA] }
+      - { level: 8, requiredXp: 400000, title: Tarantula Exterminator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3, ALCHEMY_WISDOM: 5 }, recipes: [STING, SHRIVELED_CORNEA, THE_PRIMORDIAL] }
       - { level: 9, requiredXp: 1000000, title: Spider Annihilator, skyblockXp: 150, stats: { CRITICAL_DAMAGE: 3 } }
     tiers:
       - { tier: I, cost: 2000, requiredCombatXp: 250, slayerXp: 5, bossLevel: 26, bossHealth: 2500, bossDamage: 40, bossSpeed: 120, tokenItem: TARANTULA_WEB, tokenDrops: 1, tokenDropsMax: 2, timeLimitSeconds: 180 }
@@ -69,7 +69,7 @@ slayers:
       - { item: ENCHANTED_BOOK, enchantment: BANE_OF_ARTHROPODS, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
       - { item: FLY_SWATTER, level: 5, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
       - { item: TARANTULA_TALISMAN, level: 6, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
-      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: SHARD_PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
       - { item: DARKNESS_WITHIN_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
       - { item: VIAL_OF_VENOM, level: 6, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
       - { item: DIGESTED_MOSQUITO, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
@@ -92,8 +92,8 @@ slayers:
       - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { HEALTH: 2 }, bossMagicFind: 1, recipes: [RED_CLAW_RING, SHAMAN_SWORD, MANA_FLUX_POWER_ORB, SVEN_MINION] }
       - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { CRITICAL_DAMAGE: 1 }, bossMagicFind: 1, recipes: [WEIRD_TUBA, RED_CLAW_ARTIFACT, MASTIFF_HELMET, MASTIFF_CHESTPLATE, MASTIFF_LEGGINGS, MASTIFF_BOOTS] }
       - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { HEALTH: 3 }, bossMagicFind: 1, recipes: [OVERFLUX_POWER_ORB, POOCH_SWORD, WOLF_REPELLENT] }
-      - { level: 7, requiredXp: 100000, title: King Hunter, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, bossMagicFind: 1 }
-      - { level: 8, requiredXp: 400000, title: Pack Leader, skyblockXp: 150, stats: { SPEED: 1 }, bossMagicFind: 1, recipes: [PLASMAFLUX_POWER_ORB] }
+      - { level: 7, requiredXp: 100000, title: King Hunter, skyblockXp: 125, stats: { CRITICAL_DAMAGE: 2 }, bossMagicFind: 1, recipes: [BLOOD_INJECTOR] }
+      - { level: 8, requiredXp: 400000, title: Pack Leader, skyblockXp: 150, stats: { SPEED: 1 }, bossMagicFind: 1, recipes: [PLASMAFLUX_POWER_ORB, VENGEFUL_MONARCH_GLOVES] }
       - { level: 9, requiredXp: 1000000, title: Alpha Wolf, skyblockXp: 150, stats: { HEALTH: 5 }, bossMagicFind: 2 }
     tiers:
       - { tier: I, cost: 2000, requiredCombatXp: 750, slayerXp: 5, bossLevel: 38, bossHealth: 10000, bossDamage: 200, bossSpeed: 130, tokenItem: WOLF_TOOTH, tokenDrops: 1, tokenDropsMax: 2, timeLimitSeconds: 240 }
@@ -110,7 +110,7 @@ slayers:
       - { item: ENCHANTED_BOOK, enchantment: BUTCHER, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 }, V: { amount: "1", chance: 0.25 } } }
       - { item: RED_CLAW_EGG, level: 5, tiers: { III: { amount: "1", chance: 0.2 }, IV: { amount: "1", chance: 0.2 }, V: { amount: "1", chance: 0.2 } } }
       - { item: SLAYENT_RING, level: 6, tiers: { III: { amount: "1", chance: 0.15 }, IV: { amount: "1", chance: 0.15 }, V: { amount: "1", chance: 0.15 } } }
-      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
+      - { item: SHARD_PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.2 } } }
       - { item: COUTURE_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.15 }, V: { amount: "1", chance: 0.15 } } }
       - { item: BOWL_OF_FRESH_AIR, level: 6, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
       - { item: GRIZZLY_SALMON, level: 7, tiers: { IV: { amount: "1", chance: 0.1 }, V: { amount: "1", chance: 0.1 } } }
@@ -158,7 +158,7 @@ slayers:
       - { item: ENCHANTED_BOOK, enchantment: SMARTY_PANTS, enchantmentLevel: 1, level: 5, tiers: { IV: { amount: "1", chance: 2 } } }
       - { item: END_RUNE, level: 5, tiers: { IV: { amount: "1", chance: 0.5 } } }
       - { item: HANDY_BLOOD_CHALICE, level: 5, tiers: { IV: { amount: "1", chance: 0.25 } } }
-      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 } } }
+      - { item: SHARD_PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 } } }
       - { item: SINFUL_DICE, level: 6, tiers: { IV: { amount: "1", chance: 0.25 } } }
       - { item: EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER, level: 6, tiers: { IV: { amount: "1", chance: 0.05 } } }
       - { item: ETHERWARP_MERGER, level: 7, tiers: { IV: { amount: "1", chance: 0.5 } } }
@@ -189,7 +189,7 @@ slayers:
       - { level: 1, requiredXp: 10, title: Noob, skyblockXp: 15, stats: { HEALTH: 3 }, recipes: [WISP_PET] }
       - { level: 2, requiredXp: 30, title: Novice, skyblockXp: 25, stats: { STRENGTH: 1 }, recipes: [MOLTEN_POWDER, FIREDUST_DAGGER, TWILIGHT_DAGGER] }
       - { level: 3, requiredXp: 250, title: Skilled, skyblockXp: 35, stats: { HEALTH: 4 }, recipes: [BURSTSTOPPER_TALISMAN, WARNING_FLARE, INFERNO_MINION] }
-      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { TRUE_DEFENSE: 1 }, recipes: [KINDLEBANE_DAGGER, MAWDREDGE_DAGGER, DEMONSLAYER_GAUNTLET, TELEPORTER_PILL] }
+      - { level: 4, requiredXp: 1500, title: Destroyer, skyblockXp: 50, stats: { TRUE_DEFENSE: 1 }, recipes: [KINDLEBANE_DAGGER, MAWDREDGE_DAGGER, DEMONLORD_GAUNTLET, TELEPORTER_PILL] }
       - { level: 5, requiredXp: 5000, title: Bulldozer, skyblockXp: 75, stats: { HEALTH: 5 }, recipes: [DESTRUCTION_CLOAK, TACTICAL_INSERTION] }
       - { level: 6, requiredXp: 20000, title: Savage, skyblockXp: 100, stats: { STRENGTH: 2 }, recipes: [PYROCHAOS_DAGGER, DEATHRIPPER_DAGGER, ALERT_FLARE] }
       - { level: 7, requiredXp: 100000, title: Hellsplitter, skyblockXp: 125, stats: { HEALTH: 6 }, recipes: [BURSTSTOPPER_ARTIFACT, ANNIHILATION_CLOAK, SOS_FLARE] }
@@ -215,7 +215,7 @@ slayers:
       - { item: ARCHFIEND_DICE, level: 4, tiers: { III: { amount: "1", chance: 1 }, IV: { amount: "1", chance: 1 } } }
       - { item: ENCHANTED_BOOK, enchantment: SMOLDERING, enchantmentLevel: 6, level: 4, tiers: { III: { amount: "1", chance: 0.25 }, IV: { amount: "1", chance: 0.25 } } }
       - { item: FINE_OPAL_GEM, level: 5, tiers: { IV: { amount: "1-2", chance: 2.5 } } }
-      - { item: PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 } } }
+      - { item: SHARD_PARAGON, level: 5, tiers: { IV: { amount: "1", chance: 0.1 } } }
       - { item: ENCHANTED_BOOK, enchantment: DUPLEX, enchantmentLevel: 1, level: 6, tiers: { IV: { amount: "1", chance: 2 } } }
       - { item: FIERY_BURST_RUNE, level: 6, tiers: { IV: { amount: "1", chance: 0.25 } } }
       - { item: HIGH_CLASS_ARCHFIEND_DICE, level: 7, tiers: { IV: { amount: "1", chance: 0.25 } } }

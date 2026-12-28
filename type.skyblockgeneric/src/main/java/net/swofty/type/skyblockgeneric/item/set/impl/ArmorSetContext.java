@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.item.set.impl;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -51,6 +52,7 @@ public record ArmorSetContext(
             if (KuudraTier.isKuudraArmor(itemType) && !ItemRequirementsComponent.canUse(item, player)) continue;
             wornItems.add(itemType);
         }
+        wornItems.addAll(CrimsonEquipment.getWorn(player));
         return wornItems;
     }
 

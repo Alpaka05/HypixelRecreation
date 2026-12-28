@@ -16,6 +16,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamagedByMobValueUpdateEvent;
+import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
@@ -65,7 +66,8 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         double baseDefense = playerStatistics.getOverall(ItemStatistic.DEFENSE);
         double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob)
                 + ArmorEnchantments.bonusDefense(player, mob, baseDefense, !melee)
-                + ReforgeBonuses.defenseAgainst(player, mob);
+                + ReforgeBonuses.defenseAgainst(player, mob)
+                + AttributeCombat.lifelineDefense(player, playerStatistics);
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));
         PlayerDamagedByMobValueUpdateEvent valueEvent = new PlayerDamagedByMobValueUpdateEvent(

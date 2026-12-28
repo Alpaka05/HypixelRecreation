@@ -9,6 +9,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomation;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.PiggyBank;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -518,7 +519,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             }
         }
 
-        return false;
+        return CrimsonEquipment.getWorn(this).contains(item.getAttributeHandler().getPotentialType());
     }
 
     public SkyBlockItem[] getArmor() {

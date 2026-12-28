@@ -45,6 +45,7 @@ public final class CrimsonEquipment {
     }
 
     public static Set<ItemType> getWorn(SkyBlockPlayer player) {
+        if (SkyBlockDataHandler.getUser(player) == null) return EnumSet.noneOf(ItemType.class);
         SkyBlockInventory inventory = inventory(player);
         Set<ItemType> worn = EnumSet.noneOf(ItemType.class);
         for (UnderstandableSkyBlockItem item : new UnderstandableSkyBlockItem[]{

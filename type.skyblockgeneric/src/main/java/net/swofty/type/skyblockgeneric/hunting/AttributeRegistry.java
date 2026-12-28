@@ -15,49 +15,59 @@ import java.util.*;
 import static net.swofty.type.skyblockgeneric.hunting.AttributeDefinition.*;
 
 public final class AttributeRegistry {
-    private static final Map<AttributeId, AttributeDefinition> BY_ID = load();
-    private static final List<AttributeDefinition> SORTED = BY_ID.values().stream()
-            .sorted(Comparator.comparingInt((AttributeDefinition value) -> value.rarity().ordinal())
-                    .thenComparingInt(AttributeDefinition::numericId)).toList();
+    private static volatile Map<AttributeId, AttributeDefinition> byId;
+    private static volatile List<AttributeDefinition> sorted;
 
     private AttributeRegistry() {
     }
 
     public static Collection<AttributeDefinition> values() {
-        return SORTED;
+        if (sorted == null) load(Path.of("./configuration/skyblock/shards.yml"));
+        return sorted;
+    }
+
+    private static Map<AttributeId, AttributeDefinition> byId() {
+        values();
+        return byId;
+    }
+
+    public static synchronized void load(Path path) {
+        byId = read(path);
+        sorted = byId.values().stream()
+                .sorted(Comparator.comparingInt((AttributeDefinition value) -> value.rarity().ordinal())
+                        .thenComparingInt(AttributeDefinition::numericId)).toList();
     }
 
     public static AttributeDefinition get(String id) {
         if (id == null) return null;
         try {
-            return BY_ID.get(AttributeId.parse(id));
+            return byId().get(AttributeId.parse(id));
         } catch (IllegalArgumentException ignored) {
             return null;
         }
     }
 
     public static AttributeDefinition get(AttributeId id) {
-        return BY_ID.get(id);
+        return byId().get(id);
     }
 
     public static Optional<AttributeDefinition> findByShard(String shard) {
         if (shard == null) return Optional.empty();
-        return SORTED.stream().filter(value -> value.shard().equalsIgnoreCase(shard) || value.shardName().equalsIgnoreCase(shard)).findFirst();
+        return values().stream().filter(value -> value.shard().equalsIgnoreCase(shard) || value.shardName().equalsIgnoreCase(shard)).findFirst();
     }
 
     public static List<AttributeDefinition> search(String query) {
         String normalized = query == null ? "" : query.toLowerCase(Locale.ROOT);
-        return SORTED.stream().filter(value -> String.join(" ", value.id().toString(), value.shard(), value.name(),
+        return values().stream().filter(value -> String.join(" ", value.id().toString(), value.shard(), value.name(),
                 value.family().name(), value.category().name(), value.skill().name()).toLowerCase(Locale.ROOT).contains(normalized)).toList();
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<AttributeId, AttributeDefinition> load() {
-        Path path = Path.of("./configuration/skyblock/shards.yml");
+    private static Map<AttributeId, AttributeDefinition> read(Path path) {
         try (InputStream stream = Files.newInputStream(path)) {
             Map<String, Object> root = new Yaml().load(stream);
             if (root == null) {
-                throw new IllegalStateException("Missing ./configuration/skyblock/shards.yml");
+                throw new IllegalStateException("Missing " + path);
             }
             Map<AttributeId, AttributeDefinition> result = new LinkedHashMap<>();
             for (Map<String, Object> value : (List<Map<String, Object>>) root.getOrDefault("shards", List.of())) {

@@ -3,9 +3,12 @@ package net.swofty.type.skyblockgeneric.hunting;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import net.minestom.server.entity.LivingEntity;
 
 public record AttributeDefinition(
         AttributeId id,
@@ -62,15 +65,20 @@ public record AttributeDefinition(
 
     public enum AttributeSkill {GLOBAL, COMBAT, FARMING, FISHING, MINING, FORAGING, ENCHANTING, HUNTING, TAMING, ALCHEMY}
 
-    public enum EffectType {STATISTIC_PER_LEVEL, PERCENTAGE_STATISTIC_PER_LEVEL, ABILITY_VALUE}
+    public enum EffectType {STATISTIC_PER_LEVEL, PERCENTAGE_STATISTIC_PER_LEVEL, DAMAGE_PER_LEVEL, ABILITY_VALUE}
 
-    public enum Condition {ALWAYS, DAY, NIGHT, FORAGING_ISLAND, FISHING_ISLAND, COMBAT_ISLAND, END}
+    public enum Condition {ALWAYS, DAY, NIGHT, FORAGING_ISLAND, FISHING_ISLAND, COMBAT_ISLAND, END, FROG_PET}
 
+    /** An effect with a mob type only counts against mobs of that type. */
     public record AttributeEffect(EffectType type, ItemStatistic statistic, double minimum, double maximum,
                                   Condition condition, MobType mobType, String key) {
         public double atLevel(int level) {
             if (level <= 1) return minimum;
             return minimum + (maximum - minimum) * (Math.min(level, 10) - 1) / 9D;
+        }
+
+        public boolean appliesTo(@Nullable LivingEntity enemy) {
+            return mobType == null || enemy instanceof SkyBlockMob mob && mob.getMobTypes().contains(mobType);
         }
     }
 

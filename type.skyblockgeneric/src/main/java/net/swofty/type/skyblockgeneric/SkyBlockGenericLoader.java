@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric;
 
 import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetAbilityRegistry;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -162,6 +163,11 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
          */
         ItemAttribute.registerItemAttributes();
         HuntrapService.initialize();
+        MinecraftServer.getSchedulerManager().submitTask(() -> {
+            long second = System.currentTimeMillis() / 1000;
+            ScheduleUtility.forEachIsolated("equipment", getLoadedPlayers(), player -> EquipmentEffects.tick(player, second));
+            return TaskSchedule.seconds(1);
+        });
         PlayerItemUpdater.updateLoop(MinecraftServer.getSchedulerManager());
         PetEntityImpl.updateTextureLoop(MinecraftServer.getSchedulerManager());
         PetAbilityRegistry.startPulseLoop(MinecraftServer.getSchedulerManager());

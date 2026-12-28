@@ -9,6 +9,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointLoadouts;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointWardrobe;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.skilltree.SkillTreeType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockInventory;
@@ -30,16 +31,13 @@ public final class LoadoutManager {
     }
 
     public static int unlockedLoadouts(SkyBlockPlayer player) {
-        return Math.min(DatapointLoadouts.LOADOUT_COUNT, WardrobeService.rankSlots(player.getRank()) + communitySlots(player));
+        return Math.min(DatapointLoadouts.LOADOUT_COUNT, WardrobeService.rankSlots(player.getRank())
+                + WardrobeService.data(player).getLoadoutSlots());
     }
 
     public static int unlockedEquipmentSets(SkyBlockPlayer player) {
-        return Math.min(DatapointLoadouts.EQUIPMENT_SET_COUNT, WardrobeService.rankSlots(player.getRank()) + communitySlots(player));
-    }
-
-    private static int communitySlots(SkyBlockPlayer player) {
-        return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.WARDROBE, DatapointWardrobe.class)
-                .getValue().getCommunitySlots();
+        return Math.min(DatapointLoadouts.EQUIPMENT_SET_COUNT, WardrobeService.equipmentRankSlots(player.getRank())
+                + WardrobeService.data(player).getEquipmentSlots());
     }
 
     public static boolean equip(SkyBlockPlayer player, int index) {
@@ -57,20 +55,8 @@ public final class LoadoutManager {
             return false;
         }
 
-        SkyBlockItem[] armor = resolvedArmor(player, loadout);
-        player.setHelmet(stack(armor[0]));
-        player.setChestplate(stack(armor[1]));
-        player.setLeggings(stack(armor[2]));
-        player.setBoots(stack(armor[3]));
-
-        SkyBlockInventory inventory = player.getSkyblockDataHandler()
-                .get(SkyBlockDataHandler.Data.INVENTORY, DatapointInventory.class).getValue();
-        SkyBlockItem[] equipment = loadout.getEquipment();
-        inventory.setNecklace(understandable(equipment[0]));
-        inventory.setCloak(understandable(equipment[1]));
-        inventory.setBelt(understandable(equipment[2]));
-        inventory.setGloves(understandable(equipment[3]));
-        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.INVENTORY, DatapointInventory.class).setValue(inventory);
+        if (loadout.getArmorSet() >= 0) WardrobeService.equip(player, loadout.getArmorSet());
+        if (loadout.getEquipmentSet() >= 0) equipEquipmentSet(player, loadout.getEquipmentSet());
 
         player.getPetData().deselectCurrent();
         if (loadout.getPetType() != null) {
@@ -93,6 +79,90 @@ public final class LoadoutManager {
         save(player);
         player.sendMessage("<a>Equipped {}!", loadout.getName());
         return true;
+    }
+
+    /**
+     * Moves the stored equipment of a set onto the player. The worn equipment returns to the set it came from, or to
+     * the inventory if it belongs to none, so the stored pieces of the equipped set are always empty.
+     */
+    public static boolean equipEquipmentSet(SkyBlockPlayer player, int slot) {
+        DatapointLoadouts.LoadoutsData data = data(player);
+        if (data.getEquippedEquipmentSet() == slot) return true;
+        DatapointLoadouts.EquipmentSet target = data.getEquipmentSets()[slot];
+        if (target.isEmpty()) {
+            if (data.getEquippedEquipmentSet() >= 0 || !wearsEquipment(player)) return false;
+            data.setEquippedEquipmentSet(slot);
+            save(player);
+            return true;
+        }
+
+        SkyBlockItem[] stored = target.getPieces();
+        for (SkyBlockItem piece : stored) {
+            if (WardrobeService.present(piece) && piece.hasComponent(ItemRequirementsComponent.class)
+                    && !piece.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return true;
+        }
+        target.setPieces(new SkyBlockItem[4]);
+        takeOffEquipment(player, data);
+        wearEquipment(player, stored);
+        data.setEquippedEquipmentSet(slot);
+        save(player);
+        return true;
+    }
+
+    public static void unequipEquipmentSet(SkyBlockPlayer player) {
+        DatapointLoadouts.LoadoutsData data = data(player);
+        if (data.getEquippedEquipmentSet() < 0) return;
+        takeOffEquipment(player, data);
+        save(player);
+    }
+
+    private static void takeOffEquipment(SkyBlockPlayer player, DatapointLoadouts.LoadoutsData data) {
+        SkyBlockItem[] worn = new SkyBlockItem[4];
+        for (int i = 0; i < worn.length; i++) {
+            SkyBlockItem piece = currentEquipment(player, i);
+            if (WardrobeService.present(piece)) worn[i] = piece;
+        }
+        wearEquipment(player, new SkyBlockItem[4]);
+        SkyBlockItem[] returned = worn;
+        if (data.getEquippedEquipmentSet() >= 0) {
+            DatapointLoadouts.EquipmentSet source = data.getEquipmentSets()[data.getEquippedEquipmentSet()];
+            returned = source.getPieces();
+            source.setPieces(worn);
+            data.setEquippedEquipmentSet(-1);
+        }
+        for (SkyBlockItem piece : returned) if (WardrobeService.present(piece)) player.addAndUpdateItem(piece);
+    }
+
+    private static void wearEquipment(SkyBlockPlayer player, SkyBlockItem[] pieces) {
+        DatapointInventory datapoint = player.getSkyblockDataHandler()
+                .get(SkyBlockDataHandler.Data.INVENTORY, DatapointInventory.class);
+        SkyBlockInventory inventory = datapoint.getValue();
+        inventory.setNecklace(understandable(pieces[0]));
+        inventory.setCloak(understandable(pieces[1]));
+        inventory.setBelt(understandable(pieces[2]));
+        inventory.setGloves(understandable(pieces[3]));
+        datapoint.setValue(inventory);
+    }
+
+    /** Puts a piece into its equipment slot and returns what was worn there, or null if it cannot be worn. */
+    public static SkyBlockItem equipPiece(SkyBlockPlayer player, SkyBlockItem item) {
+        for (int slot = 0; slot < 4; slot++) {
+            if (!acceptsEquipment(slot, item)) continue;
+            if (item.hasComponent(ItemRequirementsComponent.class)
+                    && !item.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return null;
+            SkyBlockItem[] worn = new SkyBlockItem[4];
+            for (int i = 0; i < worn.length; i++) worn[i] = currentEquipment(player, i);
+            SkyBlockItem previous = worn[slot];
+            worn[slot] = item;
+            wearEquipment(player, worn);
+            return previous;
+        }
+        return null;
+    }
+
+    private static boolean wearsEquipment(SkyBlockPlayer player) {
+        for (int i = 0; i < 4; i++) if (WardrobeService.present(currentEquipment(player, i))) return true;
+        return false;
     }
 
     public static boolean switchTree(SkyBlockPlayer player, SkillTreeType tree, int slot) {
@@ -174,25 +244,22 @@ public final class LoadoutManager {
 
     public static SkyBlockItem loadoutArmor(SkyBlockPlayer player, DatapointLoadouts.Loadout loadout, int component) {
         int setIndex = loadout.getArmorSet();
-        if (setIndex < 0 || setIndex >= 27) return loadout.getArmor()[component];
-        DatapointWardrobe.WardrobeData wardrobe = player.getSkyblockDataHandler()
-                .get(SkyBlockDataHandler.Data.WARDROBE, DatapointWardrobe.class).getValue();
+        if (setIndex < 0 || setIndex >= WardrobeService.SLOTS) return null;
+        DatapointWardrobe.WardrobeData wardrobe = WardrobeService.data(player);
         if (wardrobe.getEquippedSlot() == setIndex) return currentArmor(player, component);
         return wardrobe.getSets()[setIndex].getPieces()[component];
     }
 
-    private static SkyBlockItem[] resolvedArmor(SkyBlockPlayer player, DatapointLoadouts.Loadout loadout) {
-        SkyBlockItem[] armor = new SkyBlockItem[4];
-        for (int i = 0; i < armor.length; i++) armor[i] = loadoutArmor(player, loadout, i);
-        return armor;
-    }
-
-    private static ItemStack stack(SkyBlockItem item) {
-        return item == null || item.isNA() ? ItemStack.AIR : item.getItemStack();
+    public static SkyBlockItem loadoutEquipment(SkyBlockPlayer player, DatapointLoadouts.Loadout loadout, int component) {
+        int setIndex = loadout.getEquipmentSet();
+        if (setIndex < 0 || setIndex >= DatapointLoadouts.EQUIPMENT_SET_COUNT) return null;
+        DatapointLoadouts.LoadoutsData data = data(player);
+        if (data.getEquippedEquipmentSet() == setIndex) return currentEquipment(player, component);
+        return data.getEquipmentSets()[setIndex].getPieces()[component];
     }
 
     private static UnderstandableSkyBlockItem understandable(SkyBlockItem item) {
-        return (item == null || item.isNA() ? new SkyBlockItem(Material.AIR) : item).toUnderstandable();
+        return (WardrobeService.present(item) ? item : new SkyBlockItem(Material.AIR)).toUnderstandable();
     }
 
     public enum TreeType {

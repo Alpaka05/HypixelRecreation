@@ -1,49 +1,212 @@
 items:
   - id: ENDER_NECKLACE
-    material: PLAYER_HEAD
-    name: Ender Necklace
+    material: PAPER
+    name: "Ender Necklace"
     rarity: EPIC
     default_statistics:
       health: 15
       defense: 10
+    lore:
+      - "<7>All stats on this piece of equipment"
+      - "<7>are multiplied by <5>2x <7>while on the End"
+      - "<7>Island!"
     components:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
-      - id: SKULL_HEAD
-        texture: 36da7b957b82103b17140e71179114648a00291b05657c27d3f93d726e87e640
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
   - id: ENDER_CLOAK
-    material: PLAYER_HEAD
-    name: Ender Cloak
+    material: PAPER
+    name: "Ender Cloak"
     rarity: EPIC
     default_statistics:
       health: 15
       defense: 10
+    lore:
+      - "<7>All stats on this piece of equipment"
+      - "<7>are multiplied by <5>2x <7>while on the End"
+      - "<7>Island!"
     components:
       - id: STANDARD_ITEM
         standard_item_type: CLOAK
-      - id: SKULL_HEAD
-        texture: c778fb6f2e649c0adabf51ef45c7ce323fe1758f6dac4f8cd13add1e2af29ff6
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
   - id: ENDER_BELT
-    material: PLAYER_HEAD
-    name: Ender Belt
+    material: PAPER
+    name: "Ender Belt"
     rarity: EPIC
     default_statistics:
       health: 15
       defense: 10
+    lore:
+      - "<7>All stats on this piece of equipment"
+      - "<7>are multiplied by <5>2x <7>while on the End"
+      - "<7>Island!"
     components:
       - id: STANDARD_ITEM
         standard_item_type: BELT
-      - id: SKULL_HEAD
-        texture: 6032a016621e126870fa00c29c51d942afdba5a94a2327f264fe1a9409e455ae
+      - id: SELLABLE
+        value: 5000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
   - id: ENDER_GAUNTLET
-    material: PLAYER_HEAD
-    name: Ender Gauntlet
+    material: PAPER
+    name: "Ender Gauntlet"
     rarity: EPIC
     default_statistics:
       health: 15
       defense: 10
+    lore:
+      - "<7>All stats on this piece of equipment"
+      - "<7>are multiplied by <5>2x <7>while on the End"
+      - "<7>Island!"
     components:
       - id: STANDARD_ITEM
         standard_item_type: GLOVES
-      - id: SKULL_HEAD
-        texture: 22b8813fbd8a049d0e42a7799f8db69dfed9cdd44e7350caeec5f023c7151c2f
+      - id: SELLABLE
+        value: 10000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_gauntlet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 12
+  - id: DRAGONFADE_CLOAK
+    material: PAPER
+    name: "Dragonfade Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 30
+      defense: 5
+      strength: 5
+    lore:
+      - "<7>All stats on this piece of equipment"
+      - "<7>are multiplied by <5>3x <7>while on <d>The End<7>!"
+      - ""
+      - "<7>Multiplies damage dealt to <5>Dragons"
+      - "<7>by <c>1.01x<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/dragonfade_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 15
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "BCB"
+              - "BCB"
+            ingredients:
+              A:
+                type: RITUAL_RESIDUE
+                amount: 1
+              B:
+                type: MITE_GEL
+                amount: 16
+              C:
+                type: ABSOLUTE_ENDER_PEARL
+                amount: 16
+            result:
+              type: DRAGONFADE_CLOAK
+              amount: 1
+  - id: DRAGONFUSE_GLOVE
+    material: PAPER
+    name: "Dragonfuse Glove"
+    rarity: EPIC
+    default_statistics:
+      health: 30
+      defense: 5
+      critical_damage: 5
+    lore:
+      - "<7>While equipped, upgrades the <6>Aspect"
+      - "<6>of the Dragons <7>with:"
+      - " <c>+35❁ Damage"
+      - " <c>+50❁ Strength"
+      - " <d>Very reduced ability knockback"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/dragonfuse_glove
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 15
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BBB"
+              - "CCC"
+            ingredients:
+              A:
+                type: RITUAL_RESIDUE
+                amount: 2
+              B:
+                type: MITE_GEL
+                amount: 24
+              C:
+                type: ABSOLUTE_ENDER_PEARL
+                amount: 16
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: DRAGONFUSE_GLOVE
+              amount: 1
+  - id: RITUAL_RESIDUE
+    material: PAPER
+    name: "Ritual Residue"
+    rarity: EPIC
+    lore:
+      - "<8><o>It's all that's left from a draconic"
+      - "<8><o>sacrifice."
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/combat_3/ritual_residue

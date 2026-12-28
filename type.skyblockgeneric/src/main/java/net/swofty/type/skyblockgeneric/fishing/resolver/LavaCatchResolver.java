@@ -10,6 +10,7 @@ import net.swofty.commons.loot.LootEntry;
 import net.swofty.commons.loot.LootPool;
 import net.swofty.commons.loot.LootRoll;
 import net.swofty.commons.loot.LootTable;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
@@ -27,6 +28,7 @@ import net.swofty.type.skyblockgeneric.fishing.trophy.TrophyConditions;
 import net.swofty.type.skyblockgeneric.fishing.trophy.TrophyFishRolls;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.slug.SlowAndSteadyAbility;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.region.RegionType;
@@ -58,6 +60,8 @@ public class LavaCatchResolver {
     private static Optional<CatchPayload> rollTrophyFish(FishingContext context, ItemStatistics statistics) {
         if (HypixelConst.getTypeLoader().getType() != ServerType.SKYBLOCK_CRIMSON_ISLE) return Optional.empty();
         if (context.hook() != null && context.hook().isTreasureOnly()) return Optional.empty();
+
+        if (CrimsonEquipment.getWorn(context.player()).contains(ItemType.TERA_SHELL_NECKLACE)) return Optional.empty();
 
         double trophyChance = statistics.getOverall(ItemStatistic.TROPHY_FISH_CHANCE);
         if (context.bait() != null) trophyChance += context.bait().getTrophyFishChanceBonus();

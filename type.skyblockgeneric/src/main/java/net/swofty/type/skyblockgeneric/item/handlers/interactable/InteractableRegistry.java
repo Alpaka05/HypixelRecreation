@@ -11,6 +11,7 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIPersonalAutomation;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
+import net.swofty.type.skyblockgeneric.gui.inventories.GUISynthesizer;
 import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BoxOfJunk;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIEnrichmentSwapper;
@@ -40,6 +41,9 @@ public class InteractableRegistry {
         ).build());
         // Hypixel's Maddox Batphone: rings Maddox and opens his Slayer menu from anywhere. This is
         // how slayer quests are started away from the Hub, the Crimson Isle above all.
+        register("SYNTHESIZER", InteractableItemConfig.builder().rightClickHandler(
+                (player, item) -> player.openView(new GUISynthesizer(item))).build());
+
         register("MADDOX_BATPHONE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> net.swofty.type.skyblockgeneric.slayer.MaddoxPhone.call(player))
         ).build());

@@ -19,7 +19,10 @@ import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryPowers;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointWardrobe;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.wardrobe.WardrobeService;
+import net.swofty.type.skyblockgeneric.wardrobe.WardrobeUpgrade;
 
 public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
 
@@ -27,6 +30,7 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
         super("Community Shop", InventoryType.CHEST_6_ROW);
     }
 
+    private static final int[] UPGRADE_SLOTS = {29, 30, 31};
     private final int[] categoriesItemsSlots = {
             10, 11, 12, 13, 14, 16
     };
@@ -139,7 +143,7 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
                 }
             });
         }
-        set(new GUIClickableItem(31) {
+        set(new GUIClickableItem(32) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p;
@@ -153,6 +157,19 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
                 return accessoryBagUpgrade(((SkyBlockPlayer) p).getAccessoryPowers());
             }
         });
+        for (WardrobeUpgrade upgrade : WardrobeUpgrade.values()) {
+            set(new GUIClickableItem(UPGRADE_SLOTS[upgrade.ordinal()]) {
+                @Override
+                public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                    clickUpgrade((SkyBlockPlayer) p, upgrade);
+                }
+
+                @Override
+                public ItemStack.Builder getItem(HypixelPlayer p) {
+                    return upgradeItem((SkyBlockPlayer) p, upgrade);
+                }
+            });
+        }
         set(new GUIClickableItem(49) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
@@ -216,6 +233,59 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
                         <7>Current: <a>+{} slots
 
                         {}""", slots, status).lines());
+    }
+
+    private static void clickUpgrade(SkyBlockPlayer player, WardrobeUpgrade upgrade) {
+        DatapointWardrobe.WardrobeData data = WardrobeService.data(player);
+        long now = System.currentTimeMillis();
+        if (upgrade.isUnderway(data)) {
+            if (!upgrade.claim(player, now)) {
+                player.sendMessage("<c>This upgrade is still underway!");
+                return;
+            }
+            player.sendMessage("<a>You claimed the <d>{} <a>upgrade!", upgrade.getDisplayName());
+        } else if (upgrade.isMaxed(data)) {
+            return;
+        } else if (data.getUpgrade() != null) {
+            player.sendMessage("<c>You already have an account upgrade underway!");
+            return;
+        } else if (!upgrade.start(player, now)) {
+            player.sendMessage("<c>You don't have enough Gems!");
+            return;
+        } else {
+            player.sendMessage("<a>You started the <d>{} <a>upgrade!", upgrade.getDisplayName());
+        }
+        new GUIAccountAndProfileUpgrades().open(player);
+    }
+
+    private static ItemStack.Builder upgradeItem(SkyBlockPlayer player, WardrobeUpgrade upgrade) {
+        DatapointWardrobe.WardrobeData data = WardrobeService.data(player);
+        int unlocked = upgrade.unlocked(data);
+        boolean maxed = upgrade.isMaxed(data);
+        String status;
+        if (maxed) {
+            status = "<a>Maxed out!";
+        } else if (upgrade.isUnderway(data)) {
+            long remaining = data.getUpgradeFinishesAt() - System.currentTimeMillis();
+            status = remaining <= 0 ? "<e>Click to claim!"
+                    : "<7>Finishes in: <b>" + StringUtility.formatTimeLeft(remaining);
+        } else {
+            int cost = upgrade.nextCost(data);
+            status = "<7>Cost: <a>" + (cost == 0 ? "FREE!" : cost + " Gems") + "\n<8>Duration: 6d\n\n<e>Click to start upgrade!";
+        }
+        return ItemStacks.item(switch (upgrade) {
+            case ARMOR -> Material.LEATHER_CHESTPLATE;
+            case EQUIPMENT -> Material.BLACK_HARNESS;
+            case LOADOUT -> Material.BARREL;
+        }, """
+                <d>{} {}
+                <8>Account Upgrade
+
+                <7>Unlocked: <a>+{} slots
+                <7>Each tier: <a>+1 slot
+
+                """ + status, upgrade.getDisplayName(),
+                StringUtility.getAsRomanNumeral(maxed ? unlocked : unlocked + 1), unlocked);
     }
 
     @Override

@@ -19,6 +19,7 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
 import net.swofty.type.skyblockgeneric.skilltree.SkillTreeType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.wardrobe.WardrobeService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -117,7 +118,7 @@ public class GUILoadouts implements StatefulView<GUILoadouts.LoadoutsState> {
         for (int i = 0; i < 4; i++)
             lore.add(Text.of("<7>{}: {}", ARMOR_NAMES[i], name(LoadoutManager.loadoutArmor(player, loadout, i), equipped)));
         lore.add(Text.empty());
-        for (int i = 0; i < 4; i++) lore.add(Text.of("<7>{}: {}", EQUIPMENT_NAMES[i], name(loadout.getEquipment()[i], false)));
+        for (int i = 0; i < 4; i++) lore.add(Text.of("<7>{}: {}", EQUIPMENT_NAMES[i], name(LoadoutManager.loadoutEquipment(player, loadout, i), equipped)));
         lore.add(Text.empty());
         lore.add(Text.of("<7>Pet: {}", petName(player, loadout.getPetType())));
         lore.add(Text.of("<7>HOTM: {}", treeName(loadout.getHotmSlot(), data.getHotmNames())));
@@ -133,7 +134,7 @@ public class GUILoadouts implements StatefulView<GUILoadouts.LoadoutsState> {
             lore.add(Text.of("<c>before you can equip it!"));
         }
         SkyBlockItem helmet = LoadoutManager.loadoutArmor(player, loadout, 0);
-        if (helmet == null || helmet.isNA()) {
+        if (!WardrobeService.present(helmet)) {
             return ItemStacks.item(equipped ? Material.LIME_DYE : Material.GRAY_DYE, 1,
                     Text.of("<a>{}", loadout.getName()), lore);
         }
@@ -142,7 +143,7 @@ public class GUILoadouts implements StatefulView<GUILoadouts.LoadoutsState> {
     }
 
     static Text name(SkyBlockItem item, boolean equipped) {
-        if (item == null || item.isNA()) return equipped ? Text.of("<8>Empty") : Text.of("<8>None");
+        if (!WardrobeService.present(item)) return equipped ? Text.of("<8>Empty") : Text.of("<8>None");
         return Text.literal(item.getDisplayName());
     }
 
@@ -171,7 +172,7 @@ public class GUILoadouts implements StatefulView<GUILoadouts.LoadoutsState> {
 
     private static ItemStack.Builder currentEquipment(SkyBlockPlayer player, int component) {
         SkyBlockItem item = LoadoutManager.currentEquipment(player, component);
-        if (!item.isNA()) return PlayerItemUpdater.playerUpdate(player, item.getItemStack());
+        if (WardrobeService.present(item)) return PlayerItemUpdater.playerUpdate(player, item.getItemStack());
         List<Text> lore = new ArrayList<>();
         lore.add(Text.of("<8>> {}", component == 3 ? "Gloves" : EQUIPMENT_NAMES[component]));
         if (component == 3) lore.add(Text.of("<8>> Bracelet"));

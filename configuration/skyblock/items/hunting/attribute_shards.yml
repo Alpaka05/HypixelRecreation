@@ -1485,17 +1485,73 @@ items:
         texture: 645f2c0bbfe3b8b19b7452072db69a5f59da38ff61415545156e5701e1be756d
   - id: SHARD_THORN
     material: PLAYER_HEAD
-    rarity: LEGENDARY
+    rarity: EPIC
     components:
       - id: ATTRIBUTE_SHARD
-        shard_id: L48
+        shard_id: E57
       - id: SKULL_HEAD
         texture: 8b6a72138d69fbbd2fea3fa251cabd87152e4f1c97e5f986bf685571db3cc0
   - id: SHARD_SCARF
+    material: PLAYER_HEAD
+    rarity: EPIC
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: E54
+      - id: SKULL_HEAD
+        texture: 7de7bbbdf22bfe17980d4e20687e386f11d59ee1db6f8b4762391b79a5ac532d
+  - id: SHARD_HOWLING_SPIRIT
+    material: PLAYER_HEAD
+    rarity: COMMON
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: C6
+      - id: SKULL_HEAD
+        texture: f4cb7a6bf6c32c49f2589147e6f0f888e9e35875dd1ea2a8af379ca710589e6b
+  - id: SHARD_DUMPSTER_DIVER
+    material: PLAYER_HEAD
+    rarity: COMMON
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: C8
+      - id: SKULL_HEAD
+        texture: f5c5eb5ee072c06580986d12a029e28010c1290875534810c53140bc76dabfeb
+  - id: SHARD_WIKI_TIKI
+    material: PLAYER_HEAD
+    rarity: RARE
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: R62
+      - id: SKULL_HEAD
+        texture: f3c802e580bfefc18c4af94cceb82968b5b4aeab0d832346a633a7473a41dfac
+  - id: SHARD_PRIMORDIAL
+    material: PLAYER_HEAD
+    rarity: LEGENDARY
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: L45
+      - id: SKULL_HEAD
+        texture: 5c85ba89e5ad46a9b5a9f5c5e192c955c5ea31ea5422cc5a4b27b64793fe51cd
+  - id: SHARD_PACKMASTER
     material: PLAYER_HEAD
     rarity: LEGENDARY
     components:
       - id: ATTRIBUTE_SHARD
         shard_id: L51
       - id: SKULL_HEAD
-        texture: 7de7bbbdf22bfe17980d4e20687e386f11d59ee1db6f8b4762391b79a5ac532d
+        texture: e400dbacda893d4dcd6a1e74ff0dcd61b09163df26469db0a9f846732319dac0
+  - id: SHARD_PARAGON
+    material: PLAYER_HEAD
+    rarity: LEGENDARY
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: L54
+      - id: SKULL_HEAD
+        texture: 75b449420f3c1891bf663c0623f1210bbbe066866cdc4c8da1cd1f9cbfa1eee
+  - id: SHARD_WETWING
+    material: PLAYER_HEAD
+    rarity: UNCOMMON
+    components:
+      - id: ATTRIBUTE_SHARD
+        shard_id: U14
+      - id: SKULL_HEAD
+        texture: e4654095755fa5fb994e69d5661b0ca2286815b006f8d3d18933f2aa7ec44f56

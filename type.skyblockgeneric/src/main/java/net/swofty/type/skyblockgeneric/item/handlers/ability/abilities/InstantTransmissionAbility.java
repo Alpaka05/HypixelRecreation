@@ -13,6 +13,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.TeleportPath;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -67,6 +68,7 @@ public class InstantTransmissionAbility extends RegisteredAbility {
 
     /** Stops the player's momentum and keeps the direction they look in. */
     static void moveTo(SkyBlockPlayer player, BlockVec feet) {
+        EquipmentEffects.onTeleport(player);
         player.teleport(new Pos(feet.x() + 0.5, feet.y(), feet.z() + 0.5, 0, 0), null, RelativeFlags.VIEW);
     }
 }

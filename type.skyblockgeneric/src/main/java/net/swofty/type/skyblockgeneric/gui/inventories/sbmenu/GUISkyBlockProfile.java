@@ -19,6 +19,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.stats.GUIGatheringCategoryStats;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockInventory;
@@ -301,6 +302,8 @@ public class GUISkyBlockProfile extends StatelessView {
             StandardItemComponent.StandardItemType cursorType =
                 cursorItem.getComponent(StandardItemComponent.class).getType();
             if (Arrays.stream(allowedTypes).noneMatch(type -> type == cursorType)) return;
+            if (cursorItem.hasComponent(ItemRequirementsComponent.class)
+                && !cursorItem.getComponent(ItemRequirementsComponent.class).ensureCanUse(player)) return;
 
             setter.accept(inventory, cursorItem.toUnderstandable());
             c.inventory().setCursorItem(player, ItemStack.AIR);

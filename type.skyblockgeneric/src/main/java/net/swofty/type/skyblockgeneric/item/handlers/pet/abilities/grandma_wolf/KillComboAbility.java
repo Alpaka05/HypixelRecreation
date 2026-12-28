@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.grandma_wolf;
 
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -73,6 +76,19 @@ public final class KillComboAbility implements PetAbility {
                 "<a>30 Combo <8>(lasts " + d30 + "s)",
                 " <8>+<6>" + coins30 + " <7>coins per kill"
         );
+    }
+
+    /** The current combo of the player's Grandma Wolf, 0 without one. */
+    public static int combo(SkyBlockPlayer player) {
+        SkyBlockItem pet = player.getPetData().getEnabledPet();
+        if (pet == null || pet.getAttributeHandler().getPotentialType() != ItemType.GRANDMA_WOLF_PET) return 0;
+        Rarity rarity = pet.getAttributeHandler().getRarity();
+        int level = pet.getAttributeHandler().getPetData().getAsLevel(rarity);
+        return player.getPetData().getAbilities(pet).stream()
+                .filter(KillComboAbility.class::isInstance).map(KillComboAbility.class::cast)
+                .filter(ability -> System.currentTimeMillis() - ability.lastProc
+                        <= ability.activeDuration(rarity, level, ability.stacks))
+                .mapToInt(ability -> ability.stacks).findFirst().orElse(0);
     }
 
     private long activeDuration(Rarity rarity, int level, int stacks) {

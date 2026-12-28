@@ -133,6 +133,38 @@
       ]
     },
     {
+      "id": "C6",
+      "shard": "Howling Spirit",
+      "name": "Animal Resistance",
+      "rarity": "COMMON",
+      "category": "COMBAT",
+      "family": "OTHER",
+      "skill": "COMBAT",
+      "description": "Grants <sbstat:defense:+4> against Animal mobs",
+      "effects": [
+        {
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "DEFENSE",
+          "mob_type": "ANIMAL",
+          "minimum": 4,
+          "maximum": 40,
+          "condition": "ALWAYS"
+        }
+      ],
+      "sources": [
+        {
+          "type": "SALT",
+          "mobs": [
+            "howling_spirit",
+            "pack_spirit"
+          ]
+        },
+        {
+          "type": "BLACK_HOLE"
+        }
+      ]
+    },
+    {
       "id": "C7",
       "shard": "Phanflare",
       "name": "Moonglade Mastery",
@@ -159,6 +191,37 @@
         },
         {
           "type": "TREE_GIFT"
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "shard": "Dumpster Diver",
+      "name": "Aquatic Resistance",
+      "rarity": "COMMON",
+      "category": "WATER",
+      "family": "OTHER",
+      "skill": "COMBAT",
+      "description": "Grants <sbstat:defense:+4> against Aquatic mobs",
+      "effects": [
+        {
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "DEFENSE",
+          "mob_type": "AQUATIC",
+          "minimum": 4,
+          "maximum": 40,
+          "condition": "ALWAYS"
+        }
+      ],
+      "sources": [
+        {
+          "type": "SALT",
+          "mobs": [
+            "dumpster_diver"
+          ]
+        },
+        {
+          "type": "BLACK_HOLE"
         }
       ]
     },
@@ -227,7 +290,7 @@
           "statistic": "FISHING_SPEED",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS"
+          "condition": "FORAGING_ISLAND"
         }
       ],
       "sources": [
@@ -253,11 +316,11 @@
       "description": "Increase damage to Skeletal mobs by +3%",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "SKELETAL",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "C12"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -318,6 +381,7 @@
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "DEFENSE",
+          "mob_type": "ARTHROPOD",
           "minimum": 4,
           "maximum": 40,
           "condition": "ALWAYS"
@@ -405,6 +469,7 @@
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "DEFENSE",
+          "mob_type": "UNDEAD",
           "minimum": 4,
           "maximum": 40,
           "condition": "ALWAYS"
@@ -430,11 +495,11 @@
       "description": "Grants <sbstat:sweep:+5> towards Fig Trees",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "SWEEP",
+          "type": "ABILITY_VALUE",
           "minimum": 5,
           "maximum": 50,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "C19"
         }
       ],
       "sources": [ ]
@@ -450,11 +515,11 @@
       "description": "Grants <sbstat:sweep:+0.02> for each unique Common Attribute you own",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "SWEEP",
+          "type": "ABILITY_VALUE",
           "minimum": 0.02,
           "maximum": 0.2,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "C20"
         }
       ],
       "sources": [
@@ -485,6 +550,7 @@
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "DEFENSE",
+          "mob_type": "ENDER",
           "minimum": 4,
           "maximum": 40,
           "condition": "ALWAYS"
@@ -656,7 +722,7 @@
           "statistic": "STRENGTH",
           "minimum": 5,
           "maximum": 50,
-          "condition": "ALWAYS"
+          "condition": "FORAGING_ISLAND"
         }
       ],
       "sources": [
@@ -681,6 +747,7 @@
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "DEFENSE",
+          "mob_type": "INFERNAL",
           "minimum": 4,
           "maximum": 40,
           "condition": "ALWAYS"
@@ -689,7 +756,9 @@
       "sources": [
         {
           "type": "SALT",
-          "mobs": [ ]
+          "mobs": [
+            "bezal"
+          ]
         },
         {
           "type": "BLACK_HOLE"
@@ -734,14 +803,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "GLOBAL",
-      "description": "Grants +1 Heat Resistance",
+      "description": "Grants <sbstat:heat_resistance:+1>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "HEAT_RESISTANCE",
           "minimum": 1,
           "maximum": 10,
-          "condition": "ALWAYS",
-          "key": "C33"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -791,11 +860,11 @@
       "description": "Grants +2 Hunter Fortune towards Common Attributes",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "HUNTER_FORTUNE",
+          "type": "ABILITY_VALUE",
           "minimum": 2,
           "maximum": 20,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "C35"
         }
       ],
       "sources": [
@@ -812,21 +881,21 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "MINING",
-      "description": "Grants +3 <sbstat:mining_speed>",
+      "description": "Grants <sbstat:mining_speed:+3>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "MINING_SPEED",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "C36"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
         {
           "type": "SALT",
           "mobs": [
-            "miner_zombie"
+            "diamond_zombie"
           ]
         },
         {
@@ -847,6 +916,7 @@
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "DEFENSE",
+          "mob_type": "MYTHOLOGICAL",
           "minimum": 4,
           "maximum": 40,
           "condition": "ALWAYS"
@@ -1029,11 +1099,11 @@
       "description": "Grants +2 Hunter Fortune towards Uncommon Attributes",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "HUNTER_FORTUNE",
+          "type": "ABILITY_VALUE",
           "minimum": 2,
           "maximum": 20,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "U8"
         }
       ],
       "sources": [
@@ -1152,6 +1222,39 @@
       ]
     },
     {
+      "id": "U14",
+      "shard": "Wetwing",
+      "name": "Humanoid Ruler",
+      "rarity": "UNCOMMON",
+      "category": "WATER",
+      "family": "OTHER",
+      "skill": "COMBAT",
+      "description": "Grants +3% more Damage against Humanoid mobs",
+      "effects": [
+        {
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "HUMANOID",
+          "minimum": 3,
+          "maximum": 30,
+          "condition": "ALWAYS"
+        }
+      ],
+      "sources": [
+        {
+          "type": "TRAP"
+        },
+        {
+          "type": "SALT",
+          "mobs": [
+            "wetwing"
+          ]
+        },
+        {
+          "type": "BLACK_HOLE"
+        }
+      ]
+    },
+    {
       "id": "U15",
       "shard": "Seer",
       "name": "Dragon Shortbow Improvement",
@@ -1159,7 +1262,7 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Your Dragon Shortbow gains +2% more undefined Damage while in The End",
+      "description": "Your Dragon Shortbow gains +2% more Damage while in The End",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -1192,11 +1295,11 @@
       "description": "Grants +10 <sbstat:sweep> towards Mangrove Trees",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "SWEEP",
+          "type": "ABILITY_VALUE",
           "minimum": 10,
           "maximum": 100,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "U16"
         }
       ],
       "sources": [ ]
@@ -1293,7 +1396,7 @@
       "category": "FOREST",
       "family": "OTHER",
       "skill": "FARMING",
-      "description": "Your Vacuum deals +10% extra undefined Damage",
+      "description": "Your Vacuum deals +10% extra Damage",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -1341,14 +1444,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Undead mobs",
+      "description": "Grants +3% more Damage against Undead mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "UNDEAD",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "U24"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -1442,14 +1545,14 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Woodland mobs",
+      "description": "Grants +3% more Damage against Woodland mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "WOODLAND",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "U29"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -1475,7 +1578,7 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Deal +0.1% more undefined Damage per Grandma Wolf Pet combo. Max 50 combo",
+      "description": "Deal +0.1% more Damage per Grandma Wolf Pet combo. Max 50 combo",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -1565,14 +1668,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Arthropod mobs",
+      "description": "Grants +3% more Damage against Arthropod mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "ARTHROPOD",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "U33"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -1619,14 +1722,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Ender mobs",
+      "description": "Grants +3% more Damage against Ender mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "ENDER",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "U36"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -1649,14 +1752,14 @@
       "category": "WATER",
       "family": "OTHER",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Magmatic mobs",
+      "description": "Grants +3% more Damage against Magmatic mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "MAGMATIC",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "U38"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -1687,7 +1790,7 @@
           "statistic": "STRENGTH",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS"
+          "condition": "FROG_PET"
         }
       ],
       "sources": [
@@ -1913,7 +2016,7 @@
         {
           "type": "SALT",
           "mobs": [
-            "glacite_walker"
+            "ice_walker"
           ]
         },
         {
@@ -1929,7 +2032,7 @@
       "category": "FOREST",
       "family": "OTHER",
       "skill": "FORAGING",
-      "description": "The effects of Galatea s beacons are +10% stronger on you. Gain a +0.1% chance to find Signal Enhancers in Tree Gifts",
+      "description": "The effects of Galatea's beacons are +10% stronger on you. Gain a +0.1% chance to find Signal Enhancers in Tree Gifts",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -1952,11 +2055,11 @@
       "description": "Grants +1 Hunter Fortune towards Rare Attributes",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "HUNTER_FORTUNE",
+          "type": "ABILITY_VALUE",
           "minimum": 1,
           "maximum": 10,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "R8"
         }
       ],
       "sources": [
@@ -2115,19 +2218,20 @@
     {
       "id": "R18",
       "shard": "Drowned",
-      "name": "Humanoid Ruler",
+      "name": "Undead Fortune",
       "rarity": "RARE",
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Humanoid mobs",
+      "description": "Grants <sbstat:magic_find:+0.5> against Undead mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
-          "minimum": 3,
-          "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "R18"
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "MAGIC_FIND",
+          "mob_type": "UNDEAD",
+          "minimum": 0.5,
+          "maximum": 5,
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -2415,7 +2519,7 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "MINING",
-      "description": "undefined <sbstat:mining_speed> from events is increased by +10%",
+      "description": "<sbstat:mining_speed> from events is increased by +10%",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -2487,7 +2591,7 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "When under 20% maximum HP, your undefined Damage and undefined <sbstat:defense> increase by +2.5%",
+      "description": "When under 20% maximum HP, your Damage and <sbstat:defense> increase by +2.5%",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -2547,7 +2651,7 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "When you haven t been damaged in the last 5s or more, your mana costs are decreased by +1%",
+      "description": "When you haven't been damaged in the last 5s or more, your mana costs are decreased by +1%",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -2631,14 +2735,14 @@
       "category": "WATER",
       "family": "OTHER",
       "skill": "GLOBAL",
-      "description": "Grants +5 Pressure Resistance",
+      "description": "Grants <sbstat:pressure_resistance:+1>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
-          "minimum": 5,
-          "maximum": 50,
-          "condition": "ALWAYS",
-          "key": "R44"
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "PRESSURE_RESISTANCE",
+          "minimum": 1,
+          "maximum": 10,
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -2744,14 +2848,14 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "GLOBAL",
-      "description": "Grants +5 Respiration",
+      "description": "Grants <sbstat:respiration:+1>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
-          "minimum": 5,
-          "maximum": 50,
-          "condition": "ALWAYS",
-          "key": "R50"
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "RESPIRATION",
+          "minimum": 1,
+          "maximum": 10,
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -2867,13 +2971,14 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "FISHING",
-      "description": "Grants +1 <sbstat:magic_find> on Magmatic mobs",
+      "description": "Grants +0.5 <sbstat:magic_find> on Magmatic mobs",
       "effects": [
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "MAGIC_FIND",
-          "minimum": 1,
-          "maximum": 10,
+          "mob_type": "MAGMATIC",
+          "minimum": 0.5,
+          "maximum": 5,
           "condition": "ALWAYS"
         }
       ],
@@ -3004,6 +3109,37 @@
       "sources": [ ]
     },
     {
+      "id": "R62",
+      "shard": "Wiki Tiki",
+      "name": "Construct Fortune",
+      "rarity": "RARE",
+      "category": "WATER",
+      "family": "OTHER",
+      "skill": "COMBAT",
+      "description": "Grants <sbstat:magic_find:+0.5> against Construct mobs",
+      "effects": [
+        {
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "MAGIC_FIND",
+          "mob_type": "CONSTRUCT",
+          "minimum": 0.5,
+          "maximum": 5,
+          "condition": "ALWAYS"
+        }
+      ],
+      "sources": [
+        {
+          "type": "SALT",
+          "mobs": [
+            "wiki_tiki"
+          ]
+        },
+        {
+          "type": "BLACK_HOLE"
+        }
+      ]
+    },
+    {
       "id": "R63",
       "shard": "Minotaur",
       "name": "Mythological Fortune",
@@ -3016,6 +3152,7 @@
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "MAGIC_FIND",
+          "mob_type": "MYTHOLOGICAL",
           "minimum": 0.5,
           "maximum": 5,
           "condition": "ALWAYS"
@@ -3135,14 +3272,14 @@
       "category": "FOREST",
       "family": "OTHER",
       "skill": "FORAGING",
-      "description": "Grants +0.5 Foraging Wisdom",
+      "description": "Grants <sbstat:foraging_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "FORAGING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "E4"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -3162,11 +3299,11 @@
       "description": "Grants +1 Hunter Fortune towards Epic Attributes",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "HUNTER_FORTUNE",
+          "type": "ABILITY_VALUE",
           "minimum": 1,
           "maximum": 10,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "E5"
         }
       ],
       "sources": [
@@ -3372,7 +3509,7 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "MINING",
-      "description": "Each block you mine has a +1% chance to grant 1 extra undefined <sbstat:pristine> for that block",
+      "description": "Each block you mine has a +1% chance to grant 1 extra <sbstat:pristine> for that block",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -3453,14 +3590,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against Infernal mobs",
+      "description": "Grants +3% more Damage against Infernal mobs",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "DAMAGE_PER_LEVEL",
+          "mob_type": "INFERNAL",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS",
-          "key": "E18"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -3483,14 +3620,14 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "FISHING",
-      "description": "Grants +0.5 Fishing Wisdom",
+      "description": "Grants <sbstat:fishing_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "FISHING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "E20"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -3648,7 +3785,7 @@
       "category": "FOREST",
       "family": "OTHER",
       "skill": "TAMING",
-      "description": "Your pet s EXP Share grants +1% more EXP",
+      "description": "Your pet's EXP Share grants +1% more EXP",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -3764,14 +3901,14 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "COMBAT",
-      "description": "Grants +1 True <sbstat:defense>",
+      "description": "Grants <sbstat:true_defense:+1>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "TRUE_DEFENSE",
           "minimum": 1,
           "maximum": 10,
-          "condition": "ALWAYS",
-          "key": "E33"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -3825,14 +3962,14 @@
       "category": "WATER",
       "family": "OTHER",
       "skill": "HUNTING",
-      "description": "Grants +0.5 Hunting Wisdom",
+      "description": "Grants <sbstat:hunting_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "HUNTING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "E35"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -3849,14 +3986,14 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "MINING",
-      "description": "Grants +0.5 Mining Wisdom",
+      "description": "Grants <sbstat:mining_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "MINING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "E36"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -3873,14 +4010,14 @@
       "category": "FOREST",
       "family": "OTHER",
       "skill": "FARMING",
-      "description": "Grants +0.5 Farming Wisdom",
+      "description": "Grants <sbstat:farming_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "FARMING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "E37"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4146,7 +4283,7 @@
       "category": "WATER",
       "family": "OTHER",
       "skill": "HUNTING",
-      "description": "Your David s Cloak gains +1 True <sbstat:defense>",
+      "description": "Your David's Cloak gains +1 True <sbstat:defense>",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -4170,14 +4307,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Your undefined <sbstat:defense> is increased by +0.2%",
+      "description": "Your <sbstat:defense> is increased by +0.2%",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "PERCENTAGE_STATISTIC_PER_LEVEL",
+          "statistic": "DEFENSE",
           "minimum": 0.2,
           "maximum": 2,
-          "condition": "ALWAYS",
-          "key": "L9"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [ ]
@@ -4214,14 +4351,14 @@
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +0.5 Enchanting Wisdom",
+      "description": "Grants <sbstat:enchanting_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "ENCHANTING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "L12"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4289,14 +4426,14 @@
       "category": "COMBAT",
       "family": "DEMON",
       "skill": "GLOBAL",
-      "description": "Grants +2 <sbstat:vitality>",
+      "description": "Grants <sbstat:vitality:+1>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
-          "minimum": 2,
-          "maximum": 20,
-          "condition": "ALWAYS",
-          "key": "L15"
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "VITALITY",
+          "minimum": 1,
+          "maximum": 10,
+          "condition": "ALWAYS"
         }
       ],
       "sources": [ ]
@@ -4309,14 +4446,14 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Your undefined <sbstat:intelligence> is increased by +0.1%",
+      "description": "Your <sbstat:intelligence> is increased by +0.1%",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "PERCENTAGE_STATISTIC_PER_LEVEL",
+          "statistic": "INTELLIGENCE",
           "minimum": 0.1,
           "maximum": 1,
-          "condition": "ALWAYS",
-          "key": "L17"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4387,14 +4524,14 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Grants +1.25 <sbstat:health> Regen",
+      "description": "Grants <sbstat:health_regeneration:+1.25>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "HEALTH_REGENERATION",
           "minimum": 1.25,
           "maximum": 12.5,
-          "condition": "ALWAYS",
-          "key": "L23"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [ ]
@@ -4576,7 +4713,7 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "COMBAT",
-      "description": "Grants +3% more undefined Damage against bosses and mini-bosses",
+      "description": "Grants +3% more <sbstat:damage> against bosses and mini-bosses",
       "effects": [
         {
           "type": "ABILITY_VALUE",
@@ -4596,14 +4733,14 @@
       "category": "FOREST",
       "family": "OTHER",
       "skill": "TAMING",
-      "description": "Grants +0.5 Taming Wisdom",
+      "description": "Grants <sbstat:taming_wisdom:+0.5>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "TAMING_WISDOM",
           "minimum": 0.5,
           "maximum": 5,
-          "condition": "ALWAYS",
-          "key": "L31"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4644,14 +4781,14 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "COMBAT",
-      "description": "Grants +1 Combat Wisdom",
+      "description": "Grants <sbstat:combat_wisdom:+1>",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "COMBAT_WISDOM",
           "minimum": 1,
           "maximum": 10,
-          "condition": "ALWAYS",
-          "key": "L33"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4692,14 +4829,14 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "GLOBAL",
-      "description": "Your undefined <sbstat:strength> is increased by +0.1%",
+      "description": "Your <sbstat:strength> is increased by +0.1%",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "PERCENTAGE_STATISTIC_PER_LEVEL",
+          "statistic": "STRENGTH",
           "minimum": 0.1,
           "maximum": 1,
-          "condition": "ALWAYS",
-          "key": "L36"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4716,14 +4853,14 @@
       "category": "COMBAT",
       "family": "OTHER",
       "skill": "GLOBAL",
-      "description": "Your undefined Crit Damage is increased by +0.1%",
+      "description": "Your Crit Damage is increased by +0.1%",
       "effects": [
         {
-          "type": "ABILITY_VALUE",
+          "type": "PERCENTAGE_STATISTIC_PER_LEVEL",
+          "statistic": "CRITICAL_DAMAGE",
           "minimum": 0.1,
           "maximum": 1,
-          "condition": "ALWAYS",
-          "key": "L39"
+          "condition": "ALWAYS"
         }
       ],
       "sources": [
@@ -4740,11 +4877,25 @@
       "category": "WATER",
       "family": "NONE",
       "skill": "GLOBAL",
-      "description": "Grants +1 Mining Fortune, undefined <sbstat:farming_fortune>, and undefined <sbstat:foraging_fortune>",
+      "description": "Grants +1 Mining Fortune, <sbstat:farming_fortune>, and <sbstat:foraging_fortune>",
       "effects": [
         {
           "type": "STATISTIC_PER_LEVEL",
           "statistic": "MINING_FORTUNE",
+          "minimum": 1,
+          "maximum": 10,
+          "condition": "ALWAYS"
+        },
+        {
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "FARMING_FORTUNE",
+          "minimum": 1,
+          "maximum": 10,
+          "condition": "ALWAYS"
+        },
+        {
+          "type": "STATISTIC_PER_LEVEL",
+          "statistic": "FORAGING_FORTUNE",
           "minimum": 1,
           "maximum": 10,
           "condition": "ALWAYS"
@@ -4805,6 +4956,26 @@
       ]
     },
     {
+      "id": "L45",
+      "shard": "Primordial",
+      "name": "Cocoon Chance",
+      "rarity": "LEGENDARY",
+      "category": "COMBAT",
+      "family": "OTHER",
+      "skill": "COMBAT",
+      "description": "Increases the chance of The Primordial cocooning Slayer Bosses and Slayer Minibosses by +0.5%",
+      "effects": [
+        {
+          "type": "ABILITY_VALUE",
+          "minimum": 0.5,
+          "maximum": 5,
+          "condition": "ALWAYS",
+          "key": "L45"
+        }
+      ],
+      "sources": [ ]
+    },
+    {
       "id": "L46",
       "shard": "Cocoaleech",
       "name": "Groovy Radar",
@@ -4855,30 +5026,30 @@
       ]
     },
     {
-      "id": "L48",
+      "id": "E57",
       "shard": "Thorn",
       "name": "Dominance",
-      "rarity": "LEGENDARY",
+      "rarity": "EPIC",
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
-      "description": "Gain +1.5% more undefined Damage when at full health",
+      "description": "Gain +1.5% more Damage when at full health",
       "effects": [
         {
           "type": "ABILITY_VALUE",
           "minimum": 1.5,
           "maximum": 15,
           "condition": "ALWAYS",
-          "key": "L48"
+          "key": "E57"
         }
       ],
       "sources": [ ]
     },
     {
-      "id": "L51",
+      "id": "E54",
       "shard": "Scarf",
       "name": "Catacombs Graduate",
-      "rarity": "LEGENDARY",
+      "rarity": "EPIC",
       "category": "COMBAT",
       "family": "NONE",
       "skill": "COMBAT",
@@ -4889,7 +5060,47 @@
           "minimum": 2,
           "maximum": 20,
           "condition": "ALWAYS",
+          "key": "E54"
+        }
+      ],
+      "sources": [ ]
+    },
+    {
+      "id": "L51",
+      "shard": "Packmaster",
+      "name": "Fragment Extract",
+      "rarity": "LEGENDARY",
+      "category": "COMBAT",
+      "family": "NONE",
+      "skill": "COMBAT",
+      "description": "Grants a +0.25% chance for Slayer Minibosses to drop their respective Fragment",
+      "effects": [
+        {
+          "type": "ABILITY_VALUE",
+          "minimum": 0.25,
+          "maximum": 2.5,
+          "condition": "ALWAYS",
           "key": "L51"
+        }
+      ],
+      "sources": [ ]
+    },
+    {
+      "id": "L54",
+      "shard": "Paragon",
+      "name": "Slayer Discount",
+      "rarity": "LEGENDARY",
+      "category": "COMBAT",
+      "family": "NONE",
+      "skill": "COMBAT",
+      "description": "Grants a +0.5% discount on starting Slayer Quests",
+      "effects": [
+        {
+          "type": "ABILITY_VALUE",
+          "minimum": 0.5,
+          "maximum": 5,
+          "condition": "ALWAYS",
+          "key": "L54"
         }
       ],
       "sources": [ ]

@@ -9,7 +9,7 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.*;
 import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
-import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.generic.user.categories.Rank;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointLoadouts;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointWardrobe;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -21,6 +21,8 @@ import net.swofty.type.skyblockgeneric.wardrobe.WardrobeService;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.function.ToIntFunction;
 
 public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
     private final Integer selectingLoadout;
@@ -40,6 +42,10 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         Material.PURPLE_STAINED_GLASS_PANE
     };
 
+    private static final List<Map.Entry<Rank, String>> RANK_NAMES = List.of(
+            Map.entry(Rank.VIP, "<a>VIP"), Map.entry(Rank.VIP_PLUS, "<a>VIP<6>+"),
+            Map.entry(Rank.MVP, "<b>MVP"), Map.entry(Rank.MVP_PLUS, "<b>MVP<c>+"));
+
     @Override
     public WardrobeState initialState() {
         return new WardrobeState(0);
@@ -55,7 +61,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         Components.fill(layout);
 
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-        DatapointWardrobe.WardrobeData data = data(player);
+        DatapointWardrobe.WardrobeData data = WardrobeService.data(player);
         int selectedForLoadout = selectingLoadout == null ? -1
                 : LoadoutManager.data(player).getLoadouts()[selectingLoadout].getArmorSet();
         int start = state.page * 9;
@@ -67,14 +73,8 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             for (int piece = 0; piece < 4; piece++) {
                 int guiSlot = piece * 9 + column;
                 if (!unlocked) {
-                    layout.slot(guiSlot, ItemStacks.item(Material.BLACK_STAINED_GLASS_PANE, 1, """
-                            <7>Slot {}: <c>Locked
-
-                            <7>Unlock more slots from:
-                            <8>▶ <a>Account Upgrades <8>- <6>9 Slots
-
-                            <c>Unlock more slots from <d>Elizabeth <c>at
-                            <c>the <b>Community Center""", setIndex + 1));
+                    layout.slot(guiSlot, lockedSlot(Material.BLACK_STAINED_GLASS_PANE, setIndex,
+                            WardrobeService::rankSlots));
                     continue;
                 }
                 SkyBlockItem item = set.getPieces()[piece];
@@ -82,20 +82,20 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
                     int pieceIndex = piece;
                     layout.slot(guiSlot, (s, c) -> {
                             SkyBlockItem worn = ((SkyBlockPlayer) c.player()).getArmor()[pieceIndex];
-                            return worn == null || worn.isNA()
+                            return !WardrobeService.present(worn)
                                 ? ItemStack.AIR.builder()
                                 : PlayerItemUpdater.playerUpdate((SkyBlockPlayer) c.player(), worn.getItemStack());
                         },
                         (_, c) -> c.player().sendMessage("<c>You cannot modify your equipped armor set!"));
                 } else if (selectingLoadout != null && selectedForLoadout == setIndex) {
-                    if (item == null || item.isNA()) {
+                    if (!WardrobeService.present(item)) {
                         layout.slot(guiSlot, emptyPiece(setIndex, column, piece));
                     } else {
                         layout.slot(guiSlot,
                                 (s, c) -> PlayerItemUpdater.playerUpdate((SkyBlockPlayer) c.player(), item.getItemStack()),
                                 (_, c) -> c.player().sendMessage("<c>You cannot modify the armor set selected for this loadout!"));
                     }
-                } else if (item == null || item.isNA()) {
+                } else if (!WardrobeService.present(item)) {
                     int pieceIndex = piece;
                     layout.slot(guiSlot, emptyPiece(setIndex, column, piece),
                         (_, c) -> placeStoredPiece((SkyBlockPlayer) c.player(), setIndex, pieceIndex, c));
@@ -110,16 +110,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
 
             int controlSlot = 36 + column;
             if (!unlocked) {
-                layout.slot(controlSlot, ItemStacks.item(Material.RED_DYE, 1, """
-                        <7>Slot {}: <c>Locked
-                        <7>This wardrobe slot is locked and
-                        <7>cannot be used.
-
-                        <7>Unlock more slots from:
-                        <8>▶ <a>Account Upgrades <8>- <6>9 Slots
-
-                        <c>Unlock more slots from <d>Elizabeth <c>at
-                        <c>the <b>Community Center""", setIndex + 1));
+                layout.slot(controlSlot, lockedSlot(Material.RED_DYE, setIndex, WardrobeService::rankSlots));
             } else {
                 layout.slot(controlSlot, (s, c) -> selectingLoadout != null && selectedForLoadout == setIndex
                         ? selectedControl(setIndex) : control(setIndex, set, data), (_, c) -> {
@@ -131,7 +122,6 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
                         selectForLoadout((SkyBlockPlayer) c.player(), setIndex);
                         return;
                     }
-                    savePage((SkyBlockPlayer) c.player(), c, state.page);
                     toggle((SkyBlockPlayer) c.player(), setIndex);
                     c.session(WardrobeState.class).refresh();
                 });
@@ -143,7 +133,6 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
                     <a>Previous Page
                     <e>Page {}""", state.page),
                 (_, c) -> {
-                    savePage((SkyBlockPlayer) c.player(), c, state.page);
                     c.session(WardrobeState.class).update(s -> new WardrobeState(s.page - 1));
                 });
         }
@@ -163,7 +152,6 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
                     <a>Next Page
                     <e>Page {}""", state.page + 2),
                 (_, c) -> {
-                    savePage((SkyBlockPlayer) c.player(), c, state.page);
                     c.session(WardrobeState.class).update(s -> new WardrobeState(s.page + 1));
                 });
         }
@@ -180,7 +168,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         ItemStack clickedStack = player.getInventory().getItemStack(click.slot());
         SkyBlockItem clickedItem = new SkyBlockItem(clickedStack);
 
-        if (clickedItem.isNA()) {
+        if (!WardrobeService.present(clickedItem)) {
             return false;
         }
 
@@ -190,7 +178,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             return false;
         }
 
-        DatapointWardrobe.WardrobeData data = data(player);
+        DatapointWardrobe.WardrobeData data = WardrobeService.data(player);
         int targetSet = findClosestAvailableSet(player, data, click.state().page, piece);
 
         if (targetSet == -1) {
@@ -217,7 +205,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             );
         }
 
-        save(player);
+        WardrobeService.save(player);
         ctx.session(WardrobeState.class).refresh();
         return false;
     }
@@ -233,7 +221,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             }
 
             SkyBlockItem stored = data.getSets()[setIndex].getPieces()[piece];
-            if (stored == null || stored.isNA()) {
+            if (!WardrobeService.present(stored)) {
                 return setIndex;
             }
         }
@@ -249,69 +237,22 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         return -1;
     }
 
-    @Override
-    public void onClose(WardrobeState state, ViewContext ctx, ViewSession.CloseReason reason) {
-        savePage((SkyBlockPlayer) ctx.player(), ctx, state.page);
-    }
-
-    private void savePage(SkyBlockPlayer player, ViewContext ctx, int page) {
-        DatapointWardrobe.WardrobeData data = data(player);
-        for (int column = 0; column < 9; column++) {
-            int setIndex = page * 9 + column;
-            if (!WardrobeService.isUnlocked(setIndex, player.getRank(), data)) continue;
-            for (int piece = 0; piece < 4; piece++) {
-                SkyBlockItem item = new SkyBlockItem(ctx.inventory().getItemStack(piece * 9 + column));
-                if (data.getEquippedSlot() == setIndex) {
-                    setArmorPiece(player, piece, item);
-                } else if (!isPanel(item)) {
-                    data.getSets()[setIndex].getPieces()[piece] = item.isNA() ? null : item;
-                }
-            }
-        }
-        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.WARDROBE, DatapointWardrobe.class).setValue(data);
-    }
-
     private void toggle(SkyBlockPlayer player, int slot) {
-        DatapointWardrobe.WardrobeData data = data(player);
-        DatapointWardrobe.ArmorSet target = data.getSets()[slot];
-        if (data.getEquippedSlot() != slot && target.isEmpty()) {
+        if (WardrobeService.data(player).getEquippedSlot() == slot) {
+            WardrobeService.unequip(player);
+        } else if (!WardrobeService.equip(player, slot)) {
             player.sendMessage("<c>You cannot equip an empty wardrobe slot!");
-            return;
         }
-        SkyBlockItem[] worn = player.getArmor();
-        if (data.getEquippedSlot() == slot) {
-            target.setPieces(worn);
-            setArmor(player, new SkyBlockItem[4]);
-            data.setEquippedSlot(-1);
-        } else {
-            SkyBlockItem[] stored = target.getPieces().clone();
-            boolean storedComplete = target.isComplete();
-
-            target.setPieces(worn);
-            setArmor(player, stored);
-            data.setEquippedSlot(slot);
-
-            if (storedComplete && target.getFirstWorn() == 0) {
-                target.setFirstWorn(System.currentTimeMillis());
-            }
-        }
-        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.WARDROBE, DatapointWardrobe.class).setValue(data);
     }
 
     private void selectForLoadout(SkyBlockPlayer player, int slot) {
-        DatapointWardrobe.WardrobeData wardrobe = data(player);
+        DatapointWardrobe.WardrobeData wardrobe = WardrobeService.data(player);
         DatapointWardrobe.ArmorSet source = wardrobe.getSets()[slot];
         if (source.isEmpty() && wardrobe.getEquippedSlot() != slot) {
             player.sendMessage("<c>You cannot select an empty wardrobe slot!");
             return;
         }
-        SkyBlockItem[] armor = new SkyBlockItem[4];
-        for (int i = 0; i < armor.length; i++) {
-            SkyBlockItem piece = wardrobe.getEquippedSlot() == slot ? player.getArmor()[i] : source.getPieces()[i];
-            armor[i] = piece == null || piece.isNA() ? null : new SkyBlockItem(piece.toUnderstandable());
-        }
         DatapointLoadouts.Loadout loadout = LoadoutManager.data(player).getLoadouts()[selectingLoadout];
-        loadout.setArmor(armor);
         loadout.setArmorSet(slot);
         LoadoutManager.save(player);
         player.openView(new GUILoadoutEdit(selectingLoadout));
@@ -319,23 +260,15 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
 
     private void clearLoadoutArmor(SkyBlockPlayer player) {
         DatapointLoadouts.Loadout loadout = LoadoutManager.data(player).getLoadouts()[selectingLoadout];
-        loadout.setArmor(new SkyBlockItem[4]);
         loadout.setArmorSet(-1);
         LoadoutManager.save(player);
         player.openView(new GUILoadoutEdit(selectingLoadout));
     }
 
-    private void setArmor(SkyBlockPlayer player, SkyBlockItem[] pieces) {
-        player.setHelmet(stack(pieces[0]));
-        player.setChestplate(stack(pieces[1]));
-        player.setLeggings(stack(pieces[2]));
-        player.setBoots(stack(pieces[3]));
-    }
-
     private void handleStoredPiece(SkyBlockPlayer player, int setIndex, int piece, Click click, ViewContext ctx) {
-        DatapointWardrobe.WardrobeData data = data(player);
+        DatapointWardrobe.WardrobeData data = WardrobeService.data(player);
         SkyBlockItem stored = data.getSets()[setIndex].getPieces()[piece];
-        if (stored == null || stored.isNA()) {
+        if (!WardrobeService.present(stored)) {
             ctx.session(WardrobeState.class).refresh();
             return;
         }
@@ -343,7 +276,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         if (click instanceof Click.LeftShift || click instanceof Click.RightShift) {
             player.addAndUpdateItem(stored);
             data.getSets()[setIndex].getPieces()[piece] = null;
-            save(player);
+            WardrobeService.save(player);
             ctx.session(WardrobeState.class).refresh();
             return;
         }
@@ -356,7 +289,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         if (cursor.isAir()) {
             player.getInventory().setCursorItem(stored.getItemStack());
             data.getSets()[setIndex].getPieces()[piece] = null;
-            save(player);
+            WardrobeService.save(player);
             ctx.session(WardrobeState.class).refresh();
             return;
         }
@@ -375,14 +308,14 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             player.addAndUpdateItem(stored);
         }
 
-        save(player);
+        WardrobeService.save(player);
         ctx.session(WardrobeState.class).refresh();
     }
 
     private void placeStoredPiece(SkyBlockPlayer player, int setIndex, int piece, ViewContext ctx) {
         ItemStack cursor = player.getInventory().getCursorItem();
         SkyBlockItem item = new SkyBlockItem(cursor);
-        if (item.isNA()) return;
+        if (!WardrobeService.present(item)) return;
 
         if (!WardrobeService.accepts(piece, item)) {
             player.sendMessage("<c>That item does not fit in this Wardrobe slot!");
@@ -392,7 +325,7 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
         ItemStack one = cursor.withAmount(1);
         SkyBlockItem stored = new SkyBlockItem(one);
 
-        data(player).getSets()[setIndex].getPieces()[piece] = stored;
+        WardrobeService.data(player).getSets()[setIndex].getPieces()[piece] = stored;
 
         int guiSlot = piece * 9 + (setIndex % 9);
 
@@ -405,37 +338,8 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             remaining <= 0 ? ItemStack.AIR : cursor.withAmount(remaining)
         );
 
-        save(player);
+        WardrobeService.save(player);
         ctx.session(WardrobeState.class).refresh();
-    }
-
-    private void setArmorPiece(SkyBlockPlayer player, int piece, SkyBlockItem item) {
-        ItemStack stack = stack(item);
-        switch (piece) {
-            case 0 -> player.setHelmet(stack);
-            case 1 -> player.setChestplate(stack);
-            case 2 -> player.setLeggings(stack);
-            case 3 -> player.setBoots(stack);
-            default -> throw new IllegalArgumentException("Invalid armor piece: " + piece);
-        }
-    }
-
-    private boolean isPanel(SkyBlockItem item) {
-        if (item == null || item.isNA()) return false;
-        for (Material material : EMPTY) {
-            if (item.getMaterial() == material) return true;
-        }
-        return false;
-    }
-
-    private void save(SkyBlockPlayer player) {
-        player.getSkyblockDataHandler()
-            .get(SkyBlockDataHandler.Data.WARDROBE, DatapointWardrobe.class)
-            .setValue(data(player));
-    }
-
-    private ItemStack stack(SkyBlockItem item) {
-        return item == null || item.isNA() ? ItemStack.AIR : item.getItemStack();
     }
 
     private ItemStack.Builder control(int index, DatapointWardrobe.ArmorSet set, DatapointWardrobe.WardrobeData data) {
@@ -451,7 +355,10 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
             return ItemStacks.item(Material.GRAY_DYE, 1, """
                     <7>Slot {}: <c>Empty
                     <7>This wardrobe slot contains no
-                    <7>armor""", index + 1);
+                    <7>armor.
+
+                    <e>Click to add the set you're
+                    <e>wearing""", index + 1);
         }
         if (set.getFirstWorn() > 0) {
             return ItemStacks.item(Material.PINK_DYE, 1, """
@@ -471,6 +378,25 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
                 <7>equipped.
 
                 <e>Click to equip this armor set""", index + 1);
+    }
+
+    static ItemStack.Builder lockedSlot(Material material, int index, ToIntFunction<Rank> slotsOfRank) {
+        for (Map.Entry<Rank, String> rank : RANK_NAMES) {
+            if (index >= slotsOfRank.applyAsInt(rank.getKey())) continue;
+            return ItemStacks.item(material, 1, """
+                    <7>Slot {}: <c>Locked
+                    <7>This wardrobe slot is locked and
+                    <7>cannot be used
+
+                    <c>Requires """ + rank.getValue(), index + 1);
+        }
+        return ItemStacks.item(material, 1, """
+                <7>Slot {}: <c>Locked
+                <7>Unlock more slots from:
+                <8>▶ <a>Account Upgrades <8>- <6>9 Slots
+
+                <c>Unlock more slots from <d>Elizabeth <c>at
+                <c>the <b>Community Center""", index + 1);
     }
 
     private ItemStack.Builder selectedControl(int index) {
@@ -495,10 +421,6 @@ public class GUIWardrobe implements StatefulView<GUIWardrobe.WardrobeState> {
     private boolean isSelectedForLoadout(SkyBlockPlayer player, int setIndex) {
         return selectingLoadout != null
                 && LoadoutManager.data(player).getLoadouts()[selectingLoadout].getArmorSet() == setIndex;
-    }
-
-    private DatapointWardrobe.WardrobeData data(SkyBlockPlayer player) {
-        return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.WARDROBE, DatapointWardrobe.class).getValue();
     }
 
     private static String pieceName(int piece) {

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import java.util.function.Predicate;
 import lombok.Getter;
 import lombok.NonNull;
@@ -66,6 +67,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.SoulflowAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSet;
@@ -355,7 +357,7 @@ public class PlayerStatistics {
         base = ItemStatistics.add(base, getTemporaryStatistics());
         base = ItemStatistics.add(base, accessoryStatistics);
         base = ItemStatistics.add(base, AccessoryEffects.statistics(player, enemy));
-        base = ItemStatistics.add(base, AttributeEffectService.statistics(player));
+        base = ItemStatistics.add(base, AttributeEffectService.statistics(player, enemy));
         base = ItemStatistics.add(base, HotmPerks.statistics(player));
         base = ItemStatistics.add(base, CrimsonEssencePerk.statistics(player));
         base = ItemStatistics.add(base, pickaxeAbilityStatistics());
@@ -416,7 +418,7 @@ public class PlayerStatistics {
 
         addItemModifiers(modifiers, getMainHandItem(), StatisticSourceType.HELD_ITEM);
         addProgressionModifiers(modifiers);
-        addModifier(modifiers, "Attributes", AttributeEffectService.statistics(player),
+        addModifier(modifiers, "Attributes", AttributeEffectService.statistics(player, null),
                 StatisticSourceType.ATTRIBUTE, StatisticModifierType.ATTRIBUTE, null, Material.PRISMARINE_SHARD, null);
         addModifier(modifiers, "Heart of the Mountain", HotmPerks.statistics(player),
                 StatisticSourceType.HEART_OF_THE_MOUNTAIN, StatisticModifierType.PROGRESSION, null, Material.EMERALD, null);
@@ -448,11 +450,8 @@ public class PlayerStatistics {
     }
 
 	private List<ArmorSetRegistry> getWornArmorSets() {
-		ItemType helmet = new SkyBlockItem(player.getHelmet()).getAttributeHandler().getPotentialType();
-		ItemType chestplate = new SkyBlockItem(player.getChestplate()).getAttributeHandler().getPotentialType();
-		ItemType leggings = new SkyBlockItem(player.getLeggings()).getAttributeHandler().getPotentialType();
-		ItemType boots = new SkyBlockItem(player.getBoots()).getAttributeHandler().getPotentialType();
-		return ArmorSetRegistry.getWornSets(boots, leggings, chestplate, helmet);
+		Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
+		return Arrays.stream(ArmorSetRegistry.values()).filter(set -> set.getWornPieceCount(wornItems) > 0).toList();
 	}
 
     /**
@@ -599,9 +598,11 @@ public class PlayerStatistics {
         for (net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem serialized : equipment) {
             SkyBlockItem item = new SkyBlockItem(serialized);
             if (item.isAir()) continue;
-            total = ItemStatistics.add(total, itemStatistics(item, causer, enemy));
+            total = ItemStatistics.add(total, ItemStatistics.multiply(itemStatistics(item, causer, enemy),
+                    EquipmentEffects.statisticMultiplier(item.getAttributeHandler().getPotentialType(), enemy)));
         }
         total = ItemStatistics.add(total, CrimsonEquipment.getStatistics(player));
+        total = ItemStatistics.add(total, EquipmentEffects.getStatistics(player, enemy));
         return total;
     }
 
@@ -733,6 +734,7 @@ public class PlayerStatistics {
     /** The statistics against {@code mob} with every additive damage bonus on {@link ItemStatistic#DAMAGE}. */
     public ItemStatistics attackStatistics(SkyBlockMob mob, boolean ranged) {
         double percent = AttributeEffectService.additiveDamage(player.getHuntingData(), mob, ranged)
+                + AttributeCombat.additiveDamage(player, mob)
                 + ArmorSetEffectDispatcher.additiveDamage(player, mob)
                 + player.getPetData().dispatch(new PetEvent.AdditiveDamage(player, null, mob, ranged)).percent();
         return allStatistics(player, mob).addAdditive(ItemStatistic.DAMAGE, percent / 100);
@@ -1047,7 +1049,8 @@ public class PlayerStatistics {
                 if (player.getMana() <= player.getMaxMana()) {
                     float manaPool = player.getMaxMana();
                     float manaRegeneration = (float) (manaPool / 50
-                            * (1 + player.getStatistics().getManaRegenerationPercentBonus()));
+                            * (1 + player.getStatistics().getManaRegenerationPercentBonus()
+                            + AttributeEffectService.value(player, "E34") / 100));
                     SkyBlockItem pet = player.getPetData().getEnabledPet();
                     PetEvent.ManaRegen manaRegenEvent = player.getPetData()
                             .dispatch(new PetEvent.ManaRegen(player, pet, manaRegeneration));

@@ -4,6 +4,7 @@ import net.kyori.adventure.key.Key;
 import net.swofty.commons.loot.LootTable;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -30,8 +31,12 @@ public final class CharmingService {
     }
 
     private static AttributeDefinition shardFor(SkyBlockMob mob) {
-        if (!(mob instanceof BestiaryMob bestiaryMob)) return null;
-        String mobId = bestiaryMob.getMobID().toLowerCase(Locale.ROOT).replaceFirst("_\\d+$", "");
+        String mobId = switch (mob) {
+            case BestiaryMob bestiaryMob -> bestiaryMob.getMobID().toLowerCase(Locale.ROOT).replaceFirst("_\\d+$", "");
+            case SlayerMiniBossMob miniBoss -> miniBoss.kind().name().toLowerCase(Locale.ROOT);
+            default -> null;
+        };
+        if (mobId == null) return null;
         return AttributeRegistry.values().stream()
                 .filter(definition -> definition.sources().stream()
                         .anyMatch(source -> source.mobIds().contains(mobId)))

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.custom;
 
+import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.swofty.commons.ServerType;
@@ -31,7 +32,8 @@ public class ActionVanquisherSpawn implements HypixelEventClass {
         SkyBlockPlayer player = event.getPlayer();
         int kills = KILLS_WITHOUT_VANQUISHER.merge(player.getUuid(), 1, Integer::sum);
         if (ThreadLocalRandom.current().nextDouble()
-                >= spawnChance(kills) * (1 + CrimsonEssencePerk.WITHER_PIPER.getValue(player) / 100)) return;
+                >= spawnChance(kills) * (1 + (CrimsonEssencePerk.WITHER_PIPER.getValue(player)
+                + AttributeEffectService.value(player, "R59")) / 100)) return;
 
         KILLS_WITHOUT_VANQUISHER.remove(player.getUuid());
         new MobVanquisher().setInstance(player.getInstance(), event.getKilledMob().getPosition());

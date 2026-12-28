@@ -52,6 +52,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.impl.MobPlayerSkin;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.RegionPopulator;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.components.ArmorComponent;
@@ -368,6 +369,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         SkyBlockItem weapon = new SkyBlockItem(player.getItemInMainHand());
         SkyBlockEnchantment champion = weapon.getAttributeHandler().getEnchantment(EnchantmentType.CHAMPION);
         return BlazeDaggers.combatWisdom(weapon, getMobTypes()) + EndermanKatana.combatWisdom(player, this)
+                + EquipmentEffects.combatWisdom(player, this)
                 + (champion == null ? 0 : EnchantmentChampion.combatWisdom(champion.level()));
     }
 

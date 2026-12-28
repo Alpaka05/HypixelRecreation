@@ -1,0 +1,151 @@
+items:
+  - id: ADAPTIVE_BELT
+    material: PAPER
+    name: "Adaptive Belt"
+    rarity: EPIC
+    default_statistics:
+      strength: 5
+      health: 10
+      defense: 5
+    lore:
+      - "<7>Grants additional bonuses based on your"
+      - "<7>selected dungeon class!"
+      - ""
+      - "<b>Berserk<7>: +<c>10❁ Strength"
+      - "<b>Healer<7>: +<c>10❤ Health<7>, +<a>5☄ Mending"
+      - "<b>Mage<7>: +<b>25✎ Intelligence"
+      - "<b>Tank<7>: +<c>5❤ Health<7>, +<a>10❈ Defense"
+      - "<b>Archer<7>: +<9>2☣ Crit Chance<7>, +<9>5☠ Crit Damage"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/adaptive_belt
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 2
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 35}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
+  - id: BONE_NECKLACE
+    material: PAPER
+    name: "Bone Necklace"
+    rarity: EPIC
+    default_statistics:
+      defense: 35
+      critical_chance: 3
+    lore:
+      - "<6>Ability: Gladiator's Will"
+      - "<7>Gain <a>+3❈ Defense <7>for each enemy"
+      - "<7>within <e>10 <7>blocks up to <a>+30❈ Defense<7>."
+      - "<7>Range increases to <e>30 <7>blocks and"
+      - "<7>the cap increases to <a>+60❈ Defense"
+      - "<7>when you play as a <a>Tank <7>in dungeons."
+      - ""
+      - "<7>Increases the range of your"
+      - "<a>Diversion <7>passive by <e>15 <7>blocks."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/bone_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 4
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 40}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 60}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
+  - id: SHADOW_ASSASSIN_CLOAK
+    material: PAPER
+    name: "Shadow Assassin Cloak"
+    rarity: EPIC
+    default_statistics:
+      strength: 20
+      speed: 3
+    lore:
+      - "<6>Piece Bonus: Bloodrush"
+      - "<7>On teleport: Your next melee hit"
+      - "<7>within <a>5s <7>deals <c>10% <7>more damage."
+      - "<8>Cooldown: <a>3s"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/shadow_assassin_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 5
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 25}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 125}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+  - id: SOULWEAVER_GLOVES
+    material: PAPER
+    name: "Soulweaver Gloves"
+    rarity: EPIC
+    default_statistics:
+      strength: 10
+      critical_damage: 10
+    lore:
+      - "<7>While in <c>The Catacombs<7>, summon a"
+      - "<c>Haunted Skull <7>that slowly revolves"
+      - "<7>around you every <a>15 <7>seconds or"
+      - "<7>when you kill a mob with melee damage."
+      - ""
+      - "<7>When an enemy is hit by a <c>Haunted"
+      - "<c>Skull<7>, they are stunned for <b>2"
+      - "<7>seconds and deal <c>5% <7>less damage."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/soulweaver_gloves
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 6
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 250}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 600}]

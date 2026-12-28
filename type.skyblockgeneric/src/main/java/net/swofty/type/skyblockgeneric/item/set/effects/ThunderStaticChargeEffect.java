@@ -67,14 +67,14 @@ public final class ThunderStaticChargeEffect extends ArmorSetEffect {
     }
 
     private static long chargeTime(ArmorSetContext context) {
-        return (long) context.tierValue(30_000, 30_000, 25_000, 20_000);
+        return (long) context.tierValue(30_000, 30_000, 25_000, 20_000, 10_000);
     }
 
     static double damagePerCharge(ArmorSetContext context) {
-        return context.tierValue(0.15, 0.15, 0.2, 0.25);
+        return context.tierValue(0.15, 0.15, 0.2, 0.25, 0.4);
     }
 
     private static int maximumCharges(ArmorSetContext context) {
-        return (int) context.tierValue(2, 2, 3, 4);
+        return (int) context.tierValue(2, 2, 3, 4, 5);
     }
 }

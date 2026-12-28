@@ -19,6 +19,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.user.categories.Rank;
 import net.swofty.type.generic.utility.ScheduleUtility;
+import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -127,8 +128,9 @@ public final class SlayerService {
     }
 
     public static int questCost(SkyBlockPlayer player, SlayerTierDefinition tier) {
-        return SlayerRewards.questCost(player.getSlayerData(), tier,
+        int cost = SlayerRewards.questCost(player.getSlayerData(), tier,
             ElectionManager.isPerkActive(SkyBlockMayor.Perk.SLASHED_PRICING));
+        return (int) Math.round(cost * (1 - AttributeEffectService.value(player, "L54") / 100));
     }
 
     /** What the player still needs for this boss and tier, or null. */
@@ -418,7 +420,8 @@ public final class SlayerService {
             sendLevelProgress(player, definition, progress);
             if (SlayerRNGMeter.fills(quest.tier())) {
                 RNGMeterService.ProgressResult meter = RNGMeterService.addProgress(player,
-                    SlayerRNGMeter.of(definition, data), slayerXp);
+                    SlayerRNGMeter.of(definition, data),
+                    slayerXp * (1 + AttributeEffectService.value(player, "L18") / 100));
                 player.sendMessage("   <d>RNG Meter <f>- <d>{} Stored XP", SlayerFormat.commas(Math.round(meter.storedXp())));
             }
             player.playSound(Sound.sound(Key.key("entity.player.levelup"), Sound.Source.PLAYER, 1f, 1f));

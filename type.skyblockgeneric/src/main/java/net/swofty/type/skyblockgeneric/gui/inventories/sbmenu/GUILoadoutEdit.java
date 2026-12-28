@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
 import net.swofty.type.skyblockgeneric.skilltree.SkillTreeType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.wardrobe.WardrobeService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +47,7 @@ public class GUILoadoutEdit extends StatelessView {
             layout.slot(ARMOR_SLOTS[component], (s, c) -> armorItem((SkyBlockPlayer) c.player(), piece),
                     (_, c) -> c.push(new GUIWardrobe(index)));
             layout.slot(EQUIPMENT_SLOTS[component], (s, c) -> equipmentItem((SkyBlockPlayer) c.player(), piece),
-                    (_, c) -> c.push(new GUIEquipmentSets(index, piece)));
+                    (_, c) -> c.push(new GUIEquipmentSets(index)));
         }
 
         layout.slot(21, (s, c) -> petItem((SkyBlockPlayer) c.player()), (_, c) -> c.push(new GUILoadoutPetSelection(index)));
@@ -92,7 +93,7 @@ public class GUILoadoutEdit extends StatelessView {
     private ItemStack.Builder armorItem(SkyBlockPlayer player, int component) {
         DatapointLoadouts.Loadout loadout = LoadoutManager.data(player).getLoadouts()[index];
         SkyBlockItem item = LoadoutManager.loadoutArmor(player, loadout, component);
-        if (item != null && !item.isNA()) return PlayerItemUpdater.playerUpdate(player, item.getItemStack());
+        if (WardrobeService.present(item)) return PlayerItemUpdater.playerUpdate(player, item.getItemStack());
         return ItemStacks.item(Material.LIGHT_GRAY_STAINED_GLASS_PANE, 1, """
                 <7>Empty {} Slot
 
@@ -102,8 +103,9 @@ public class GUILoadoutEdit extends StatelessView {
     }
 
     private ItemStack.Builder equipmentItem(SkyBlockPlayer player, int component) {
-        SkyBlockItem item = LoadoutManager.data(player).getLoadouts()[index].getEquipment()[component];
-        if (item != null && !item.isNA()) return PlayerItemUpdater.playerUpdate(player, item.getItemStack());
+        SkyBlockItem item = LoadoutManager.loadoutEquipment(player,
+                LoadoutManager.data(player).getLoadouts()[index], component);
+        if (WardrobeService.present(item)) return PlayerItemUpdater.playerUpdate(player, item.getItemStack());
         List<Text> lore = new ArrayList<>();
         lore.add(Text.of("<8>> {}", component == 3 ? "Gloves" : EQUIPMENT_NAMES[component]));
         if (component == 3) lore.add(Text.of("<8>> Bracelet"));

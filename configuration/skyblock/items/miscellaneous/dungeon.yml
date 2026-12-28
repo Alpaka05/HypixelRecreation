@@ -193,15 +193,36 @@ items:
             dungeon: CATACOMBS
             tier: 1
   - id: BALLOON_SNAKE
-    rarity: RARE
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Balloon Snake"
+    rarity: RARE
     default_statistics:
       health: 10
       intelligence: 10
+    lore:
+      - "<7>Grants <b>Jump Boost II <7>while equipped."
     components:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/balloon_snake
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: DUNGEON_TIER
+            dungeon: CATACOMBS
+            tier: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 5}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 10}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 20}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 35}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
   - id: RED_NOSE
     material: PAPER
     name: "Red Nose"

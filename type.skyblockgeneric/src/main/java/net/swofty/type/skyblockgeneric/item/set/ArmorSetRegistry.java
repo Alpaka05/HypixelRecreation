@@ -188,7 +188,18 @@ public enum ArmorSetRegistry {
 		if (chestplate != null) itemTypes.add(chestplate);
 		if (leggings != null) itemTypes.add(leggings);
 		if (boots != null) itemTypes.add(boots);
+		itemTypes.addAll(getEquipment());
 		return itemTypes;
+	}
+
+	/** Equipment that counts towards the bonuses of the armor. */
+	private List<ItemType> getEquipment() {
+		return switch (this) {
+			case ARACHNE -> List.of(ItemType.ARACHNE_NECKLACE, ItemType.ARACHNE_CLOAK, ItemType.ARACHNE_BELT, ItemType.ARACHNE_GLOVES);
+			case MAGMA_LORD -> List.of(ItemType.MAGMA_LORD_GAUNTLET);
+			case THUNDER -> List.of(ItemType.THUNDERBOLT_NECKLACE);
+			default -> List.of();
+		};
 	}
 
 	public static @Nullable ArmorSetRegistry getArmorSet(@Nullable ItemType item) {

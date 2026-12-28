@@ -42,10 +42,10 @@ public final class MagmaLordLordsBlessingEffect extends ArmorSetEffect {
     }
 
     private static double seaCreatureChance(ArmorSetContext context) {
-        return context.tierValue(0.5, 0.5, 1, 1.5);
+        return context.tierValue(0.5, 0.5, 1, 1.5, 2);
     }
 
     private static double magicFind(ArmorSetContext context) {
-        return context.tierValue(2.5, 2.5, 5, 7.5);
+        return context.tierValue(2.5, 2.5, 5, 7.5, 10);
     }
 }

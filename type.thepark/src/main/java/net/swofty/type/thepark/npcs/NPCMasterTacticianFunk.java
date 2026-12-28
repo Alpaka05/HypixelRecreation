@@ -1,5 +1,6 @@
 package net.swofty.type.thepark.npcs;
 
+import net.swofty.type.thepark.gui.GUIShopMasterTacticianFunk;
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
@@ -53,6 +54,7 @@ public class NPCMasterTacticianFunk extends HypixelNPC {
 			return;
 		}
 
+		player.openView(new GUIShopMasterTacticianFunk());
 	}
 
 	@Override

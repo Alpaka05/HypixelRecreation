@@ -1,0 +1,567 @@
+items:
+  - id: SHRIVELED_BRACELET
+    material: PAPER
+    name: "Shriveled Bracelet"
+    rarity: EPIC
+    default_statistics:
+      critical_damage: 15
+      strength: 10
+    lore:
+      - "<7>Grants <b>+5Magic Find<7> on <4>Arachne<7>,"
+      - "<7>the <4>Broodmother<7>, and the <4>Tarantula"
+      - "<4>Broodfather<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BRACELET
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/combat_1/shriveled_bracelet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=spider level=7"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BOB"
+              - "OCO"
+            ingredients:
+              A:
+                type: SOUL_STRING
+                amount: 64
+              B:
+                type: TARANTULA_SILK
+                amount: 32
+              C:
+                type: SHRIVELED_WASP
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: SHRIVELED_BRACELET
+              amount: 1
+  - id: BLOOD_INJECTOR
+    material: PAPER
+    name: "Blood Injector"
+    rarity: EPIC
+    default_statistics:
+      health: 50
+      vitality: 5
+    lore:
+      - "<7>Grants <3>+5☯ Combat Wisdom <7>on <a>"
+      - "<a>Animal <7>Mobs."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BRACELET
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/blood_injector
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=wolf level=7"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "COC"
+              - "ADA"
+            ingredients:
+              A:
+                type: ENCHANTED_LEATHER
+                amount: 32
+              B:
+                type: EVER_REGENERATING_HEART
+                amount: 1
+              C:
+                type: GOLDEN_TOOTH
+                amount: 32
+              D:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BLOOD_INJECTOR
+              amount: 1
+  - id: VENGEFUL_MONARCH_GLOVES
+    material: PAPER
+    name: "Vengeful Monarch Necklace"
+    rarity: LEGENDARY
+    default_statistics:
+      strength: 35
+      critical_damage: 10
+    lore:
+      - "<6>Full Set Bonus: Beasts' Biggest Fear!"
+      - "<7>Your <6>Fragment Extract <7>attribute is"
+      - "<a>100% <7>stronger."
+      - ""
+      - "<7>All stats on this piece of equipment"
+      - "<7>are increased by <d>50% <7>while fighting a"
+      - "<4>Slayer Boss<7>!"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/vengeful_monarch_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=wolf level=8"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BCB"
+              - "DBD"
+            ingredients:
+              A:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 64
+              B:
+                type: GOLDEN_TOOTH
+                amount: 64
+              C:
+                type: SOUL_OF_THE_OMEGA
+                amount: 1
+              D:
+                type: EVER_REGENERATING_HEART
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: VENGEFUL_MONARCH_GLOVES
+              amount: 1
+  - id: THE_PRIMORDIAL
+    material: PAPER
+    name: "The Primordial"
+    rarity: LEGENDARY
+    default_statistics:
+      strength: 15
+      critical_damage: 20
+    lore:
+      - "<6>Ability: Forced Metamorphosis"
+      - "<7>When killing a <c>Slayer Boss<7> or <c>Slayer Miniboss<7>,"
+      - "<7>have a <a>10%<7> chance to cocoon them!"
+      - "<7>Cocooned enemies will quickly hatch, and can be"
+      - "<7>killed again."
+      - ""
+      - "<8><o>An eye torn from the Primordial Brood sits dead"
+      - "<8><o>center, patiently observing. Are you truly the"
+      - "<8><o>one in control here?"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/spider/accessories/the_primordial
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=spider level=8"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BAB"
+              - "CDC"
+            ingredients:
+              A:
+                type: SOUL_STRING
+                amount: 64
+              B:
+                type: TARANTULA_SILK
+                amount: 64
+              C:
+                type: SHRIVELED_WASP
+                amount: 1
+              D:
+                type: PRIMORDIAL_EYE
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: THE_PRIMORDIAL
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 250}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 500}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 750}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 1000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 1500}]
+  - id: DEMONLORD_GAUNTLET
+    material: PAPER
+    name: "Demonslayer Gauntlet"
+    rarity: EPIC
+    default_statistics:
+      defense: 20
+      health: 40
+      critical_damage: 25
+      true_defense: 20
+    lore:
+      - "<7>Deal <a>1.15x <7>damage against <4>"
+      - "<4>Infernal <7>Mobs."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/blaze/equipment/demonlord_gauntlet
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=blaze level=4"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BBB"
+              - "CCC"
+            ingredients:
+              A:
+                type: ENCHANTED_GLOWSTONE
+                amount: 32
+              B:
+                type: MOLTEN_POWDER
+                amount: 32
+              C:
+                type: ENCHANTED_RABBIT_HIDE
+                amount: 64
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: DEMONLORD_GAUNTLET
+              amount: 1
+  - id: DESTRUCTION_CLOAK
+    material: PAPER
+    name: "Destruction Cloak"
+    rarity: EPIC
+    default_statistics:
+      health: 60
+      defense: 15
+      strength: 20
+      critical_damage: 20
+      combat_wisdom: 2
+    lore:
+      - "<6>Ability: Unending Destruction"
+      - "<7>Deal <c>1.025x ❁ Damage <7>against <4>Slayer"
+      - "<4>Bosses <7>and <4>Slayer Minibosses<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/blaze/equipment/destruction_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=blaze level=5"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "BCB"
+              - "BCB"
+            ingredients:
+              A:
+                type: WOOD_SINGULARITY
+                amount: 1
+              B:
+                type: MOLTEN_POWDER
+                amount: 48
+              C:
+                type: ENCHANTED_SULPHUR_CUBE
+                amount: 4
+            result:
+              type: DESTRUCTION_CLOAK
+              amount: 1
+  - id: ANNIHILATION_CLOAK
+    material: PAPER
+    name: "Annihilation Cloak"
+    rarity: LEGENDARY
+    default_statistics:
+      health: 80
+      defense: 20
+      strength: 25
+      critical_damage: 25
+      combat_wisdom: 4
+    lore:
+      - "<6>Ability: Unrelenting Destruction"
+      - "<7>Deal <c>1.05x ❁ Damage <7>against <4>Slayer"
+      - "<4>Bosses <7>and <4>Slayer Minibosses<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/blaze/equipment/annihilation_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=blaze level=7"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "ABA"
+              - "CDC"
+              - "CEC"
+            ingredients:
+              A:
+                type: WOOD_SINGULARITY
+                amount: 1
+              B:
+                type: DESTRUCTION_CLOAK
+                amount: 1
+              C:
+                type: MOLTEN_POWDER
+                amount: 64
+              D:
+                type: INFERNO_VERTEX
+                amount: 8
+              E:
+                type: ENCHANTED_SULPHUR_CUBE
+                amount: 16
+            result:
+              type: ANNIHILATION_CLOAK
+              amount: 1
+  - id: WOOD_SINGULARITY
+    material: PAPER
+    name: "Wood Singularity"
+    rarity: LEGENDARY
+    lore:
+      - "<8>Combinable in Anvil"
+    components:
+      - id: ITEM_MODEL
+        item_model: minecraft:player_head
+  - id: STARRED_THE_PRIMORDIAL
+    material: PAPER
+    name: "⚚ The Primordial"
+    rarity: LEGENDARY
+    default_statistics:
+      strength: 25
+      critical_damage: 30
+    lore:
+      - "<6>Ability: Forced Metamorphosis"
+      - "<7>When killing a <c>Slayer Boss<7> or <c>Slayer Miniboss<7>,"
+      - "<7>have a <a>10%<7> chance to cocoon them!"
+      - "<7>Cocooned enemies will quickly hatch, and can be"
+      - "<7>killed again."
+      - ""
+      - "<8><o>An eye torn from the Primordial Brood sits dead"
+      - "<8><o>center, patiently observing. Are you truly the"
+      - "<8><o>one in control here?"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BELT
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/spider/accessories/the_primordial
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=spider level=8"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BAB"
+              - "ACA"
+            ingredients:
+              A:
+                type: TARANTULA_FRAGMENT
+                amount: 4
+              B:
+                type: TARANTULA_SILK
+                amount: 64
+              C:
+                type: THE_PRIMORDIAL
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: STARRED_THE_PRIMORDIAL
+              amount: 1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 250}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 500}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 750}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 1000}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: SPIDER, amount: 1500}]
+  - id: STARRED_ANNIHILATION_CLOAK
+    material: PAPER
+    name: "⚚ Annihilation Cloak"
+    rarity: LEGENDARY
+    default_statistics:
+      health: 100
+      defense: 20
+      strength: 30
+      critical_damage: 35
+      combat_wisdom: 4
+    lore:
+      - "<6>Ability: Unrelenting Destruction"
+      - "<7>Deal <c>1.05x ❁ Damage <7>against <4>Slayer"
+      - "<4>Bosses <7>and <4>Slayer Minibosses<7>."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/blaze/equipment/annihilation_cloak
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=blaze level=7"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "OAO"
+              - "BOB"
+              - "COC"
+            ingredients:
+              A:
+                type: ANNIHILATION_CLOAK
+                amount: 1
+              B:
+                type: MOLTEN_POWDER
+                amount: 64
+              C:
+                type: INFERNO_FRAGMENT
+                amount: 10
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: STARRED_ANNIHILATION_CLOAK
+              amount: 1
+  - id: STARRED_VENGEFUL_MONARCH_GLOVES
+    material: PAPER
+    name: "⚚ Vengeful Monarch Necklace"
+    rarity: LEGENDARY
+    default_statistics:
+      strength: 40
+      critical_damage: 15
+    lore:
+      - "<6>Full Set Bonus: Beasts' Biggest Fear!"
+      - "<7>Your <6>Fragment Extract <7>attribute is"
+      - "<a>100% <7>stronger."
+      - ""
+      - "<7>All stats on this piece of equipment"
+      - "<7>are increased by <d>50% <7>while fighting a"
+      - "<4>Slayer Boss<7>!"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/vengeful_monarch_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: PENDING
+            description: "slayer_boss_type=wolf level=8"
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "BOB"
+              - "OCO"
+            ingredients:
+              A:
+                type: SVEN_FRAGMENT
+                amount: 10
+              B:
+                type: GOLDEN_TOOTH
+                amount: 64
+              C:
+                type: VENGEFUL_MONARCH_GLOVES
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: STARRED_VENGEFUL_MONARCH_GLOVES
+              amount: 1
+  - id: REVENANT_FRAGMENT
+    material: PAPER
+    name: "Revenant Fragment"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/revenant_fragment
+  - id: TARANTULA_FRAGMENT
+    material: PAPER
+    name: "Tarantula Fragment"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/tarantula_fragment
+  - id: SVEN_FRAGMENT
+    material: PAPER
+    name: "Sven Fragment"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/sven_fragment
+  - id: INFERNO_FRAGMENT
+    material: PAPER
+    name: "Inferno Fragment"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/inferno_fragment
+  - id: VOIDGLOOM_FRAGMENT
+    material: PAPER
+    name: "Voidgloom Fragment"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 10000
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/voidgloom_fragment

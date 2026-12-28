@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.rabbits;
 
+import net.swofty.type.skyblockgeneric.rabbits.ChocolateRabbit;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
@@ -413,8 +415,8 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
                 <7>Cost
                 <6>{} Chocolate
 
-                <c>Not unlocked!""",
-                ChocolateFactoryHelper.formatChocolate(20_000_000_000L)));
+                """ + (hasZorro((SkyBlockPlayer) c.player()) ? "<e>Click to trade!" : "<c>Not unlocked!"),
+                ChocolateFactoryHelper.formatChocolate(20_000_000_000L)), (_, c) -> purchaseZorrosCape((SkyBlockPlayer) c.player(), c));
 
         // Slot 25: Fish Chocolat à la Vapeur
         layout.slot(25, (s, c) -> {
@@ -558,6 +560,18 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
         if (!handlePurchase(player, cost, itemName, requiredPrestige, c)) return;
         if (previousTier != null) player.removeItemFromPlayer(previousTier, 1);
         player.addAndUpdateItem(accessory);
+    }
+
+    private static boolean hasZorro(SkyBlockPlayer player) {
+        return ChocolateFactoryHelper.getData(player).hasFoundRabbit(ChocolateRabbit.ZORRO);
+    }
+
+    private void purchaseZorrosCape(SkyBlockPlayer player, ViewContext c) {
+        if (!hasZorro(player)) {
+            player.sendMessage("<c>You don't meet the requirements for this item!");
+            return;
+        }
+        purchaseAccessory(player, 20_000_000_000L, ItemType.ZORROS_CAPE, null, "<6>Zorro's Cape", 0, c);
     }
 
     private boolean handlePurchase(SkyBlockPlayer player, long cost, String itemName, int requiredPrestige, ViewContext c) {

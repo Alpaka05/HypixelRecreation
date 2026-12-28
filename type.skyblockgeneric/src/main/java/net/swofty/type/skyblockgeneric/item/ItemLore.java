@@ -469,11 +469,7 @@ public class ItemLore {
 
 		Set<ItemType> wornItems = EnumSet.noneOf(ItemType.class);
 		if (viewer != null && viewer.isWearingItem(item)) {
-			for (SkyBlockItem armorItem : viewer.getArmor()) {
-				if (armorItem == null) continue;
-				ItemType armorType = armorItem.getAttributeHandler().getPotentialType();
-				if (armorType != null) wornItems.add(armorType);
-			}
+			wornItems.addAll(ArmorSetContext.getWornItems(viewer));
 		}
 
 		TextBody.Section section = lore.section(LoreText.Sections.FULL_SET_BONUS);

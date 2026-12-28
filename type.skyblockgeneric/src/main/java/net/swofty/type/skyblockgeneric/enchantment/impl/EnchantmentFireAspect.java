@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import lombok.NonNull;
 import net.minestom.server.entity.LivingEntity;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
@@ -54,6 +55,7 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
     @Override
     public void onDamageDealt(SkyBlockPlayer player, LivingEntity target, double damageDealt, int level) {
         if (!(target instanceof SkyBlockMob mob)) return;
-        FireAspectDebuff.ignite(player, mob, damageDealt * DAMAGE_PERCENTAGES[level - 1] / 100, DURATION_SECONDS[level - 1]);
+        FireAspectDebuff.ignite(player, mob, damageDealt * DAMAGE_PERCENTAGES[level - 1] / 100,
+                (int) Math.round(DURATION_SECONDS[level - 1] * AttributeCombat.fireDurationMultiplier(player)));
     }
 }
