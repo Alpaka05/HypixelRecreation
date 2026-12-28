@@ -19,7 +19,7 @@ public class TrialOfFire {
 					2_151, 2_601, 3_101, 3_651, 4_251, 4_901, 5_601, 6_351, 7_151
 			})
 			.campfire(Block.CAMPFIRE)
-			.level(SkyBlockDataHandler.Data.TRIAL_OF_FIRE_LEVEL)
+			.level(() -> SkyBlockDataHandler.Data.TRIAL_OF_FIRE_LEVEL)
 			.badgePrefix("CAMPFIRE_TALISMAN_")
 			.rarityUpgrades(Map.of(
 					Rarity.UNCOMMON, Map.entry(ItemType.DARK_OAK_LOG, 512),

@@ -27,6 +27,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /** Standing in a campfire for ten seconds, thirty times with more and more damage. */
 @Builder
@@ -41,7 +42,8 @@ public class CampfireTrial {
 	private final String color;
 	private final int[] damagePerSecond;
 	private final Block campfire;
-	private final SkyBlockDataHandler.Data level;
+	/** Supplied late: NPCs are created before the items the player data starts with are loaded. */
+	private final Supplier<SkyBlockDataHandler.Data> level;
 	@Getter
 	private final String badgePrefix;
 	/** The logs that take a badge to its next rarity. */
@@ -132,7 +134,7 @@ public class CampfireTrial {
 	}
 
 	private DatapointInteger trialLevel(SkyBlockPlayer player) {
-		return player.getSkyblockDataHandler().get(level, DatapointInteger.class);
+		return player.getSkyblockDataHandler().get(level.get(), DatapointInteger.class);
 	}
 
 	/** The badge handed out after a trial; the first two trials both stand for the first badge. */

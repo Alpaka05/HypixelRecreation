@@ -17,7 +17,7 @@ public class TrialOfBlueFlames {
                     12_000, 16_500, 22_800, 31_500, 43_500, 60_000, 83_000, 115_000, 160_000, 220_000, 300_000
             })
             .campfire(Block.SOUL_CAMPFIRE)
-            .level(SkyBlockDataHandler.Data.TRIAL_OF_BLUE_FLAMES_LEVEL)
+            .level(() -> SkyBlockDataHandler.Data.TRIAL_OF_BLUE_FLAMES_LEVEL)
             .badgePrefix("SOUL_CAMPFIRE_TALISMAN_")
             .rarityUpgrades(Map.of(
                     Rarity.UNCOMMON, Map.entry(ItemType.ENCHANTED_FIG_LOG, 64),
