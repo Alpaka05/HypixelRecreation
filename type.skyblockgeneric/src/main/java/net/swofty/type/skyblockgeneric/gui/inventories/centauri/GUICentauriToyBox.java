@@ -13,13 +13,23 @@ import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenCore;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenPersonal;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSlayer;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.experimentation.ExperimentationRNGMeter;
+import net.swofty.type.skyblockgeneric.garden.GardenData;
+import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
+import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRNGMeter;
+import net.swofty.type.skyblockgeneric.slayer.SlayerRegistry;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+
+import java.util.function.Consumer;
+import java.util.function.ObjDoubleConsumer;
 
 public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
     @Override
@@ -41,14 +51,15 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
         action(layout, 19, Material.PRISMARINE_CRYSTALS, "<5>50k HOTM Exp", "<8>The power of a pickaxe.", "<7>Gain <5>50,000 HOTM Experience<7>.", p -> hotm(p).addExperience(50_000));
         action(layout, 20, Material.GUNPOWDER, "<a>Big ol' chunk o' Powder!", "<8>Mindcraft.", "<7>Get 2,000,000 of each powder.", p -> { hotm(p).addMithrilPowder(2_000_000); hotm(p).addGemstonePowder(2_000_000); });
         action(layout, 21, Material.EMERALD, "<a>5k Gems", "<8>Get rich quick.", "<7>Set your gem purse to 5,000.", p -> p.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.GEMS, DatapointInteger.class).setValue(5_000));
-        unavailable(layout, 22, Material.EXPERIENCE_BOTTLE, "<a>Set RNG Meter Progress", "<7>Set every RNG Meter to a custom value.");
-        unavailable(layout, 23, Material.GLASS_BOTTLE, "<a>Clear RNG Meter Progress", "<7>Clear every RNG Meter.");
+        askingAction(layout, 22, Material.EXPERIENCE_BOTTLE, "<a>Set RNG Meter Progress", "<7>Set every RNG Meter to a custom value.", this::setRngMeters);
+        action(layout, 23, Material.GLASS_BOTTLE, "<a>Clear RNG Meter Progress", "<8>Back to square one.", "<7>Clear every RNG Meter.", p -> setRngMeters(p, 0));
         unavailable(layout, 24, Material.OAK_LOG, "<a>Fill Agatha's Rewards", "<7>Grant 25 contest rewards.");
         action(layout, 25, Material.SEA_LANTERN, "<a>Big ol' chunk o' Whispers!", "<8>To turn your tears to roses.", "<7>Get 1,000,000 Forest Whispers.", p -> p.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.FOREST_WHISPERS, DatapointLong.class).setValue(1_000_000L));
-        unavailable(layout, 28, Material.PRISMARINE_SHARD, "<a>Shards!", "<7>Get 10 of each available Shard.");
-        unavailable(layout, 29, Material.GREEN_DYE, "<2>Pile of Sowdust", "<7>Give yourself <2>1,000,000,000 Sowdust<7>.");
-        unavailable(layout, 30, Material.BRICKS, "<c>Vault of Copper", "<7>Give yourself <c>1,000,000 Copper<7>.");
-        unavailable(layout, 31, Material.SUNFLOWER, "<a>\"Organically Grown\" Garden Levels!", "<7>Increase Garden Experience by a custom amount.");
+        action(layout, 28, Material.PRISMARINE_SHARD, "<a>Shards!", "<8>Gotta collect 'em all.", "<7>Get 10 of each available Shard.", this::addShards);
+        action(layout, 29, Material.GREEN_DYE, "<2>Pile of Sowdust", "<8>Straight from the field.", "<7>Give yourself <2>1,000,000,000 Sowdust<7>.", this::addSowdust);
+        action(layout, 30, Material.BRICKS, "<c>Vault of Copper", "<8>Every visitor paid at once.", "<7>Give yourself <c>1,000,000 Copper<7>.", p -> updateGarden(p, garden -> garden.setCopper(garden.getCopper() + 1_000_000)));
+        askingAction(layout, 31, Material.SUNFLOWER, "<a>\"Organically Grown\" Garden Levels!", "<7>Increase Garden Experience by a custom amount.",
+                (p, amount) -> updateGarden(p, garden -> garden.setExperience(garden.getExperience() + (long) amount)));
         info(layout, 50, Material.OAK_SIGN, "<a>Got Suggestions?", "<7>Share Alpha Network utility ideas in our discord!");
         Components.back(layout, 48, ctx);
         Components.close(layout, 49);
@@ -86,6 +97,28 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
         for (SlayerType type : SlayerType.values()) slayers.progress(type).setXp(Integer.MAX_VALUE);
     }
 
+    private void setRngMeters(SkyBlockPlayer player, double progress) {
+        RNGMeterService.setProgress(player, ExperimentationRNGMeter.INSTANCE, progress);
+        SlayerRegistry.all().forEach(slayer ->
+                RNGMeterService.setProgress(player, SlayerRNGMeter.of(slayer, player.getSlayerData()), progress));
+    }
+
+    private void addShards(SkyBlockPlayer player) {
+        AttributeRegistry.values().forEach(shard -> player.getHuntingData().addShards(shard.id(), 10));
+    }
+
+    private void addSowdust(SkyBlockPlayer player) {
+        var datapoint = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.GARDEN_PERSONAL, DatapointGardenPersonal.class);
+        datapoint.getValue().setSowdust(datapoint.getValue().getSowdust() + 1_000_000_000);
+        datapoint.setValue(datapoint.getValue());
+    }
+
+    private void updateGarden(SkyBlockPlayer player, Consumer<GardenData.GardenCoreData> update) {
+        var datapoint = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.GARDEN_CORE, DatapointGardenCore.class);
+        update.accept(datapoint.getValue());
+        datapoint.setValue(datapoint.getValue());
+    }
+
     private DatapointHOTM.PlayerHOTMData hotm(SkyBlockPlayer player) {
         return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).getValue();
     }
@@ -93,14 +126,22 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
     private void give(SkyBlockPlayer player, ItemType type) { player.addAndUpdateItem(type); }
     private void success(SkyBlockPlayer player) { player.sendMessage("<a>Centauri granted your request!"); }
 
-    private void action(ViewLayout<State> layout, int slot, Material material, String name, String flavor, String description, java.util.function.Consumer<SkyBlockPlayer> action) {
+    private void action(ViewLayout<State> layout, int slot, Material material, String name, String flavor, String description, Consumer<SkyBlockPlayer> action) {
         layout.slot(slot, (s, c) -> GUICentauri.item(name, material, flavor, " ", description, " ", "<e>Click to claim!"),
                 (click, c) -> { action.accept((SkyBlockPlayer) c.player()); success((SkyBlockPlayer) c.player()); });
     }
 
+    private void askingAction(ViewLayout<State> layout, int slot, Material material, String name, String description, ObjDoubleConsumer<SkyBlockPlayer> action) {
+        layout.slot(slot, (s, c) -> GUICentauri.item(name, material, "<8>Coming from Centauri's toy box.", " ", description, " ", "<e>Click to choose an amount!"),
+                (click, c) -> {
+                    SkyBlockPlayer player = (SkyBlockPlayer) c.player();
+                    GUICentauri.askAmount(player, amount -> { action.accept(player, amount); success(player); });
+                });
+    }
+
     private void unavailable(ViewLayout<State> layout, int slot, Material material, String name, String description) {
         layout.slot(slot, (s, c) -> GUICentauri.item(name, material, "<8>Coming from Centauri's toy box.", " ", description, " ", "<e>Click to claim!"),
-                (click, c) -> c.player().sendMessage("<c>This progression system is not available on this server type yet."));
+                (click, c) -> c.player().sendMessage("<c>Foraging contests do not exist on this server yet."));
     }
 
     private void info(ViewLayout<State> layout, int slot, Material material, String name, String... lore) {

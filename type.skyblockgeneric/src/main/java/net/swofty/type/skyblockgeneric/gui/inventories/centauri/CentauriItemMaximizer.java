@@ -1,17 +1,30 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.centauri;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeGemData;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeHotPotatoBookData;
+import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePetData;
+import net.swofty.commons.skyblock.item.reforge.Reforge;
+import net.swofty.commons.skyblock.item.reforge.ReforgeLoader;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.EnchantableComponent;
 import net.swofty.type.skyblockgeneric.item.components.GemstoneComponent;
 import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
+import net.swofty.type.skyblockgeneric.item.components.PetComponent;
+import net.swofty.type.skyblockgeneric.item.components.ReforgableComponent;
+import net.swofty.type.skyblockgeneric.item.components.UpgradesComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+
+import java.util.Arrays;
+import java.util.Comparator;
 
 public final class CentauriItemMaximizer {
     private CentauriItemMaximizer() {}
@@ -21,6 +34,9 @@ public final class CentauriItemMaximizer {
         applied += maximizeEnchantments(player, item);
         applied += maximizePotatoBooks(item);
         applied += maximizeGemstones(item);
+        applied += maximizeStars(item);
+        applied += applyBestReforge(item);
+        applied += maximizePet(item);
 
         ItemAttributeHandler handler = item.getAttributeHandler();
         if (handler.getRarity().isCanReforge() && !handler.isRecombobulated()) {
@@ -40,11 +56,59 @@ public final class CentauriItemMaximizer {
             int maximumLevel = type.getEnch().getLevelsToApply(player).maximumLevel();
             var current = item.getAttributeHandler().getEnchantment(type);
             if (current != null && current.level() >= maximumLevel) continue;
+            if (current == null && conflictsWithPresent(item, type)) continue;
 
+            item.getAttributeHandler().removeEnchantment(type);
             item.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(type, maximumLevel));
             applied++;
         }
         return applied;
+    }
+
+    private static boolean conflictsWithPresent(SkyBlockItem item, EnchantmentType type) {
+        return item.getAttributeHandler().getEnchantments().map(SkyBlockEnchantment::type)
+                .anyMatch(present -> conflicts(type, present) || conflicts(present, type));
+    }
+
+    private static boolean conflicts(EnchantmentType type, EnchantmentType other) {
+        return type.getEnch() instanceof ConflictingEnch conflicting && conflicting.getConflictingEnchantments().contains(other);
+    }
+
+    private static int maximizeStars(SkyBlockItem item) {
+        if (!item.hasComponent(UpgradesComponent.class)) return 0;
+        int maximum = item.getComponent(UpgradesComponent.class).getLevels().stream()
+                .mapToInt(UpgradesComponent.UpgradeLevel::level).max().orElse(0);
+        int missing = maximum - item.getAttributeHandler().getUpgradeLevel();
+        if (missing <= 0) return 0;
+        item.getAttributeHandler().setUpgradeLevel(maximum);
+        return missing;
+    }
+
+    /** Keeps a chosen reforge; otherwise the one granting the most statistics in total is applied. */
+    private static int applyBestReforge(SkyBlockItem item) {
+        ItemAttributeHandler handler = item.getAttributeHandler();
+        if (!item.hasComponent(ReforgableComponent.class) || handler.getReforge() != null
+                || !handler.getRarity().isCanReforge()) return 0;
+        int level = handler.getRarity().ordinal() + 1;
+        Reforge best = ReforgeLoader.getReforgesForType(item.getComponent(ReforgableComponent.class).getReforgeType()).stream()
+                .max(Comparator.comparingDouble(reforge -> totalStatistics(reforge, level))).orElse(null);
+        if (best == null) return 0;
+        handler.setReforge(best);
+        return 1;
+    }
+
+    private static double totalStatistics(Reforge reforge, int level) {
+        ItemStatistics statistics = reforge.getAfterCalculation(ItemStatistics.empty(), level);
+        return Arrays.stream(ItemStatistic.values()).mapToDouble(statistics::getOverall).sum();
+    }
+
+    private static int maximizePet(SkyBlockItem item) {
+        if (!item.hasComponent(PetComponent.class)) return 0;
+        ItemAttributePetData.PetData pet = item.getAttributeHandler().getPetData();
+        Rarity rarity = item.getAttributeHandler().getRarity();
+        if (pet.isMaxLevel(rarity)) return 0;
+        pet.setLevel(item.getComponent(PetComponent.class).getMaxLevel(), rarity);
+        return 1;
     }
 
     private static int maximizePotatoBooks(SkyBlockItem item) {

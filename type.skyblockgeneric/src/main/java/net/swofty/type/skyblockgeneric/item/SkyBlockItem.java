@@ -6,7 +6,9 @@ import lombok.SneakyThrows;
 import net.minestom.server.component.DataComponents;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.minestom.server.item.component.CustomData;
 import net.minestom.server.tag.Tag;
+import net.minestom.server.tag.TagHandler;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
@@ -173,9 +175,12 @@ public class SkyBlockItem {
 
 		ConfigurableSkyBlockItem config = ConfigurableSkyBlockItem.getFromID(itemType);
 
+		// ItemStack#getTag deserializes the whole custom data on every call
+		TagHandler tags = TagHandler.fromCompound(item.get(DataComponents.CUSTOM_DATA, CustomData.EMPTY).nbt());
 		for (ItemAttribute attribute : ItemAttribute.getPossibleAttributes()) {
-			if (item.hasTag(Tag.String(attribute.getKey()))) {
-				attribute.setValue(attribute.loadFromString(item.getTag(Tag.String(attribute.getKey()))));
+			String savedValue = tags.getTag(Tag.String(attribute.getKey()));
+			if (savedValue != null) {
+				attribute.setValue(attribute.loadFromString(savedValue));
 				attributes.removeIf(a -> a.getKey().equals(attribute.getKey()));
 				attributes.add(attribute);
 			} else {

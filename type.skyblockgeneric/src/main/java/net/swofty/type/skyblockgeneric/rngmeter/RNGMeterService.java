@@ -53,6 +53,12 @@ public final class RNGMeterService {
         }
     }
 
+    public static void setProgress(SkyBlockPlayer player, RNGMeterDefinition definition, double storedXp) {
+        synchronized (player) {
+            set(player, key(definition), new RNGMeterState(get(player, definition).selectedReward(), storedXp));
+        }
+    }
+
     public static void reset(SkyBlockPlayer player, RNGMeterDefinition definition) {
         synchronized (player) {
             RNGMeterState current = get(player, definition);
