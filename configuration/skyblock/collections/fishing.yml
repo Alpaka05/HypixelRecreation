@@ -250,6 +250,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SILVER_MAGMAFISH
   - amount: 1000
     rewards:
     - type: XP
@@ -273,6 +276,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GOLD_MAGMAFISH
   - amount: 50000
     rewards:
     - type: XP

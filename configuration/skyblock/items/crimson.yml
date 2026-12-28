@@ -21,6 +21,22 @@ items:
     name: "Gold Magmafish"
     rarity: COMMON
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: SILVER_MAGMAFISH
+                amount: 16
+            result:
+              type: GOLD_MAGMAFISH
+              amount: 1
       - id: SKULL_HEAD
         texture: 5324eda6af85e50f35180607341728ff90faea1465be57a6242c6dea63aa3f28
       - id: SELLABLE
@@ -39,6 +55,22 @@ items:
     name: "Silver Magmafish"
     rarity: COMMON
     components:
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: MAGMAFISH
+                amount: 16
+            result:
+              type: SILVER_MAGMAFISH
+              amount: 1
       - id: SKULL_HEAD
         texture: 353e10c0712ff28d877b9cef990d613b21d843732663f4aac385dc7db97ac54a
       - id: SELLABLE
