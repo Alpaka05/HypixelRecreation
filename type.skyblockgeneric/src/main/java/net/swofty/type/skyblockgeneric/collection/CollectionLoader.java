@@ -81,6 +81,8 @@ public class CollectionLoader {
             CollectionConfig config = yaml.loadAs(new FileReader(collectionFile), CollectionConfig.class);
 
             return new CollectionCategory() {
+                private ItemCollection[] parsedCollections;
+
                 @Override
                 public Material getDisplayIcon() {
                     return Material.values().stream()
@@ -98,12 +100,12 @@ public class CollectionLoader {
 
                 @Override
                 public ItemCollection[] getCollections() {
-                    List<ItemCollection> collections = new ArrayList<>();
-                    for (CollectionEntry entry : config.collections) {
-                        ItemCollection collection = parseCollection(entry);
-                        collections.add(collection);
+                    if (parsedCollections == null) {
+                        parsedCollections = config.collections.stream()
+                                .map(CollectionLoader::parseCollection)
+                                .toArray(ItemCollection[]::new);
                     }
-                    return collections.toArray(new ItemCollection[0]);
+                    return parsedCollections;
                 }
             };
         } catch (Exception e) {
