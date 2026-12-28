@@ -1,0 +1,48 @@
+items:
+  - id: LUMBERJACK_TALISMAN
+    material: PAPER
+    name: "Lumberjack Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Reduces the cooldown for throwing"
+      - "<7>your <2>Foraging Axe <7>by <a>5%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Lumberjack Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/lumberjack/lumberjack_talisman
+      - id: NOT_FINISHED_YET
+
+  - id: LUMBERJACK_RING
+    material: PAPER
+    name: "Lumberjack Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Reduces the cooldown for throwing"
+      - "<7>your <2>Foraging Axe <7>by <a>10%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Lumberjack Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/lumberjack/lumberjack_ring
+      - id: NOT_FINISHED_YET
+
+  - id: LUMBERJACK_ARTIFACT
+    material: PAPER
+    name: "Lumberjack Artifact"
+    rarity: RARE
+    lore:
+      - "<7>Reduces the cooldown for throwing"
+      - "<7>your <2>Foraging Axe <7>by <a>15%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Lumberjack Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/lumberjack/lumberjack_artifact
+      - id: NOT_FINISHED_YET

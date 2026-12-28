@@ -426,6 +426,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: SMALL_FISH_BOWL
     - amount: 50
       rewards:
         - type: XP
@@ -442,6 +445,9 @@ collections:
         - type: RECIPE_UNLOCK
           data:
             unlockedItemType: ENCHANTED_TENDER_WOOD
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: MEDIUM_FISH_BOWL
     - amount: 200
       rewards:
         - type: XP
@@ -455,6 +461,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: LARGE_FISH_BOWL
     - amount: 600
       rewards:
         - type: XP

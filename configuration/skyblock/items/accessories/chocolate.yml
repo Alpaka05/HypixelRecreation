@@ -4,11 +4,21 @@ items:
     name: "Nibble Chocolate Stick"
     rarity: COMMON
     lore:
-      - '%%dark_gray%%%%italic%%A delightful treat from the Factory. Its crisp taste sparks joy with every bite.'
+      - "<7>Grants a <a>+2% <7>chance to find"
+      - "<a>Chocolate Rabbits <7>you haven't found"
+      - "<7>yet during <d>Hoppity's Hunt<7>."
+      - ""
+      - "<7>Also grants <6>+10 Chocolate <7>per"
+      - "<7>second."
+      - ""
+      - "<8><o>A delightful treat from the Factory.</o>"
+      - "<8><o>Its crisp taste sparks joy with</o>"
+      - "<8><o>every bite.</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Nibble Chocolate Stick
+        display_name: "Nibble Chocolate Stick"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 888188d62908af6e114f73a109e15ac7f1faded39abd6a2054034ec5cc70c727
       - id: NOT_FINISHED_YET
@@ -18,11 +28,21 @@ items:
     name: "Smooth Chocolate Bar"
     rarity: UNCOMMON
     lore:
-      - '%%dark_gray%%%%italic%%Crafted in the Factory, its smoothness melts hearts and tastes like a sweet escape.'
+      - "<7>Grants a <a>+4% <7>chance to find"
+      - "<a>Chocolate Rabbits <7>you haven't found"
+      - "<7>yet during <d>Hoppity's Hunt<7>."
+      - ""
+      - "<7>Also grants <6>+20 Chocolate <7>per"
+      - "<7>second."
+      - ""
+      - "<8><o>Crafted in the Factory, its</o>"
+      - "<8><o>smoothness melts hearts and tastes</o>"
+      - "<8><o>like a sweet escape.</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Smooth Chocolate Bar
+        display_name: "Smooth Chocolate Bar"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: a9372efd2ca1a6c6dfc066f1ec83f9456575c3850a0e7d01109c4f1af300ba8
       - id: NOT_FINISHED_YET
@@ -32,11 +52,21 @@ items:
     name: "Rich Chocolate Chunk"
     rarity: RARE
     lore:
-      - '%%dark_gray%%%%italic%%From the Factory''s secret reserves, its rich flavor is a deep dive into indulgence.'
+      - "<7>Grants a <a>+6% <7>chance to find"
+      - "<a>Chocolate Rabbits <7>you haven't found"
+      - "<7>yet during <d>Hoppity's Hunt<7>."
+      - ""
+      - "<7>Also grants <6>+30 Chocolate <7>per"
+      - "<7>second."
+      - ""
+      - "<8><o>From the Factory's secret</o>"
+      - "<8><o>reserves, its rich flavor is a deep</o>"
+      - "<8><o>dive into indulgence.</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Rich Chocolate Chunk
+        display_name: "Rich Chocolate Chunk"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 6f942717364c0fecf7ad11bac8cd98dd7ad4dbd72e3d3ce2b57eb48713824ff
       - id: NOT_FINISHED_YET
@@ -46,11 +76,21 @@ items:
     name: "Ganache Chocolate Slab"
     rarity: EPIC
     lore:
-      - '%%dark_gray%%%%italic%%A Factory masterpiece - its divine taste transcends reality, offering a heavenly escape.'
+      - "<7>Grants a <a>+8% <7>chance to find"
+      - "<a>Chocolate Rabbits <7>you haven't found"
+      - "<7>yet during <d>Hoppity's Hunt<7>."
+      - ""
+      - "<7>Also grants <6>+40 Chocolate <7>per"
+      - "<7>second."
+      - ""
+      - "<8><o>A Factory masterpiece - its divine</o>"
+      - "<8><o>taste transcends reality, offering a</o>"
+      - "<8><o>heavenly escape.</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Ganache Chocolate Slab
+        display_name: "Ganache Chocolate Slab"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: f89512331edfdc27cb7d4e80f3e0db460d05caf66c7c1c42e0e712130a9b690
       - id: NOT_FINISHED_YET
@@ -60,11 +100,21 @@ items:
     name: "Prestige Chocolate Realm"
     rarity: LEGENDARY
     lore:
-      - '%%dark_gray%%%%italic%%The Factory''s pinnacle creation - its epic taste shatters expectations, offering a taste of utopia.'
+      - "<7>Grants a <a>+10% <7>chance to find"
+      - "<a>Chocolate Rabbits <7>you haven't found"
+      - "<7>yet during <d>Hoppity's Hunt<7>."
+      - ""
+      - "<7>Also grants <6>+50 Chocolate <7>per"
+      - "<7>second."
+      - ""
+      - "<8><o>The Factory's pinnacle creation - its</o>"
+      - "<8><o>epic taste shatters expectations,</o>"
+      - "<8><o>offering a taste of utopia.</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Prestige Chocolate Realm
+        display_name: "Prestige Chocolate Realm"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: af19ceeabf2ecb020610b8aabc9299264fa670048c010c9699ce687fc9bf351e
       - id: NOT_FINISHED_YET

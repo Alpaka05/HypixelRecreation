@@ -1,0 +1,64 @@
+items:
+  - id: HONEYCOMB_TALISMAN
+    material: PAPER
+    name: "Honeycomb Talisman"
+    rarity: COMMON
+    lore:
+      - "<a>Trees <7>smeared with <6>Honeycomb"
+      - "<7>attract mobs <a>5% <7>faster."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Honeycomb Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_talisman
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "A A"
+              - " A "
+            ingredients:
+              A:
+                type: HONEYCOMB
+                amount: 16
+            result:
+              type: HONEYCOMB_TALISMAN
+              amount: 1
+      - id: NOT_FINISHED_YET
+
+  - id: HONEYCOMB_RING
+    material: PAPER
+    name: "Honeycomb Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<a>Trees <7>smeared with <6>Honeycomb"
+      - "<7>attract mobs <a>10% <7>faster."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Honeycomb Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_ring
+      - id: NOT_FINISHED_YET
+
+  - id: HONEYCOMB_ARTIFACT
+    material: PAPER
+    name: "Honeycomb Artifact"
+    rarity: RARE
+    lore:
+      - "<a>Trees <7>smeared with <6>Honeycomb"
+      - "<7>attract mobs <a>15% <7>faster."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Honeycomb Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_artifact
+      - id: NOT_FINISHED_YET

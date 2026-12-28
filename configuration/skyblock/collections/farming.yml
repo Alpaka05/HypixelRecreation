@@ -41,9 +41,6 @@ collections:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: FARMING_TALISMAN
   - amount: 1000
     rewards:
     - type: XP
@@ -68,6 +65,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: SMALL_AGRONOMY_SACK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FARMING_TALISMAN
   - amount: 15000
     rewards:
     - type: XP
@@ -778,6 +778,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: PUMPKIN_BOOTS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FARMER_ORB
   - amount: 250
     rewards:
     - type: XP

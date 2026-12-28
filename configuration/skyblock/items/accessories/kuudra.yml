@@ -1,0 +1,87 @@
+items:
+  - id: KUUDRAS_KIDNEY
+    material: PLAYER_HEAD
+    name: "Kuudra's Kidney"
+    rarity: RARE
+    lore:
+      - "<7>While in  <c>Kuudra's Hollow<7>:"
+      - "<7>• Pick up crates <a>10% <7>faster."
+      - "<7>• Build the ballista <a>5% <7>faster."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra's Kidney"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 6768112ce79544de28ffab7c085ecd4368f0194027fe4d5916f748e0aa3b65a1
+      - id: NOT_FINISHED_YET
+
+  - id: KUUDRAS_LUNG
+    material: PLAYER_HEAD
+    name: "Kuudra's Lung"
+    rarity: EPIC
+    lore:
+      - "<7>While in  <c>Kuudra's Hollow<7>:"
+      - "<7>• Pick up crates <a>20% <7>faster."
+      - "<7>• Build the ballista <a>10% <7>faster."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra's Lung"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 4055a6b8591c46c19c890020b3d2aaef76479513f86802aeedc064c5dc271be
+      - id: NOT_FINISHED_YET
+
+  - id: KUUDRAS_HEART
+    material: PLAYER_HEAD
+    name: "Kuudra's Heart"
+    rarity: LEGENDARY
+    lore:
+      - "<7>While in  <c>Kuudra's Hollow<7>:"
+      - "<7>• Pick up crates <a>30% <7>faster."
+      - "<7>• Build the ballista <a>15% <7>faster."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra's Heart"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 79c08e7447aecda5c9ab6113eb0efbabfa1bd9f811811208d89875c146ee8844
+      - id: NOT_FINISHED_YET
+
+  - id: KUUDRA_FOLLOWER_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Kuudra Follower Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Reduces damage taken from Kuudra"
+      - "<7>Followers by <a>50%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra Follower Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 97528b815fa12da44fd1c0f3f3a2a9034bff2d997bf9324bc1bfadcad3ae1ec4
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: KUUDRA_FOLLOWER_RELIC
+    material: PLAYER_HEAD
+    name: "Kuudra Follower Relic"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Take <c>65% <7>less <c> Damage <7>from"
+      - "<7>Kuudra Followers."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra Follower Relic"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 97528b815fa12da44fd1c0f3f3a2a9034bff2d997bf9324bc1bfadcad3ae1ec4
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET

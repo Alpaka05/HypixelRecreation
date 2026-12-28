@@ -1,0 +1,48 @@
+items:
+  - id: ACCRETION_TALISMAN
+    material: PAPER
+    name: "Accretion Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Increases the speed of your <5>Pocket"
+      - "<5>Black Holes <7>by <a>5%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Accretion Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_talisman
+      - id: NOT_FINISHED_YET
+
+  - id: ACCRETION_RING
+    material: PAPER
+    name: "Accretion Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Increases the speed of your <5>Pocket"
+      - "<5>Black Holes <7>by <a>10%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Accretion Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_ring
+      - id: NOT_FINISHED_YET
+
+  - id: ACCRETION_ARTIFACT
+    material: PAPER
+    name: "Accretion Artifact"
+    rarity: RARE
+    lore:
+      - "<7>Increases the speed of your <5>Pocket"
+      - "<5>Black Holes <7>by <a>15%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Accretion Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_artifact
+      - id: NOT_FINISHED_YET

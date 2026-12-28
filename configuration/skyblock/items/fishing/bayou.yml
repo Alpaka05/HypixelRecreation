@@ -259,6 +259,56 @@ items:
             result:
               type: WATER_ORB
               amount: 1
+  - id: HOTSPOT_WATER_ORB
+    material: PAPER
+    name: "Hotspot Water Orb"
+    rarity: LEGENDARY
+    lore:
+      - '<7>Radiating some weird energy.'
+      - ''
+      - '<8>Probably safe to hold?'
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/bobbin_time/hotspot_water_orb
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - ABC
+              - DEF
+              - GHI
+            ingredients:
+              A:
+                type: HALF_EATEN_MUSHROOM
+                amount: 64
+              B:
+                type: SCORCHED_CRAB_STICK
+                amount: 8
+              C:
+                type: FRIED_FEATHER
+                amount: 64
+              D:
+                type: BROKEN_RADAR
+                amount: 8
+              E:
+                type: WATER_ORB
+                amount: 1
+              F:
+                type: SINGED_POWDER
+                amount: 8
+              G:
+                type: INK_SPLAT
+                amount: 16
+              H:
+                type: BLUE_RING
+                amount: 8
+              I:
+                type: SEARED_ESCARGOT
+                amount: 16
+            result:
+              type: HOTSPOT_WATER_ORB
+              amount: 1
   - id: BAYOU_WATER_ORB
     material: PLAYER_HEAD
     name: "Bayou Water Orb"

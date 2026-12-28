@@ -1,47 +1,81 @@
 items:
   - id: EMERALD_RING
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Emerald Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>Earn <6>+5 Coins <7>every <a>60s<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Emerald Ring
+        display_name: "Emerald Ring"
       - id: ACCESSORY
-      - id: SKULL_HEAD
-        texture: a8e50d027da90dbea8a66088aba6f978eac8a7beb6561020f0289fcd43d89c68
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/emerald_ring
       - id: SELLABLE
         value: 7600
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: MINING
             pattern:
-              - AAA
-              - AOA
-              - AAA
+              - "AAA"
+              - "ABA"
+              - "AAA"
             ingredients:
               A:
                 type: ENCHANTED_EMERALD
-                amount: 4
-              O:
-                type: AIR
+                amount: 8
+              B:
+                type: EMERALD_TALISMAN
                 amount: 1
             result:
               type: EMERALD_RING
               amount: 1
 
   - id: EMERALD_ARTIFACT
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Emerald Artifact"
     rarity: RARE
+    lore:
+      - "<7>Earn <6>+20 Coins <7>every <a>60s<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Emerald Artifact
+        display_name: "Emerald Artifact"
       - id: ACCESSORY
-      - id: SKULL_HEAD
-        texture: fd88161a7da12461e260dc7678b94b9c5e62fcd38213d1f808e36b4335808094
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/emerald_artifact
       - id: SELLABLE
         value: 7600
-      - id: NOT_FINISHED_YET
+
+  - id: EMERALD_TALISMAN
+    material: PAPER
+    name: "Emerald Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Earn <6>+1 Coin <7>every <a>60s<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Emerald Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/emerald_talisman
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_EMERALD
+                amount: 2
+            result:
+              type: EMERALD_TALISMAN
+              amount: 1

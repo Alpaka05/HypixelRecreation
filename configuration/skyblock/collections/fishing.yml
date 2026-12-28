@@ -34,6 +34,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HOTSPOT_TALISMAN
   - amount: 2500
     rewards:
     - type: XP
@@ -47,6 +50,22 @@ collections:
       - type: RECIPE_UNLOCK
         data:
           unlockedItemType: ENCHANTED_CLAY_BLOCK
+      - type: RECIPE_UNLOCK
+        data:
+          unlockedItemType: HOTSPOT_RING
+  - amount: 10000
+    rewards:
+    - type: XP
+      data:
+        xp: 4
+  - amount: 25000
+    rewards:
+    - type: XP
+      data:
+        xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HOTSPOT_ARTIFACT
 - itemType: TROPICAL_FISH
   rewards:
   - amount: 10
@@ -510,6 +529,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_RAW_FISH
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BAIT_TALISMAN
   - amount: 2500
     rewards:
     - type: XP
@@ -518,6 +540,9 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: FISHING_BAG_UPGRADE_1
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BAIT_RING
   - amount: 15000
     rewards:
     - type: XP
@@ -534,6 +559,9 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: FISHING_BAG_UPGRADE_2
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BAIT_ARTIFACT
   - amount: 45000
     rewards:
     - type: XP

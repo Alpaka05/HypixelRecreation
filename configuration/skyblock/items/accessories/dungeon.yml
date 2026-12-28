@@ -1,19 +1,114 @@
 items:
   - id: AUTO_RECOMBOBULATOR
     material: PLAYER_HEAD
-    name: "Auto Recombobulator"
+    name: "Auto Recombobulator 3000"
     rarity: LEGENDARY
+    lore:
+      - "<7>Grants a <a>1% <7>chance to automatically"
+      - "<7>recombobulate a drop from a mob."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Auto Recombobulator 3000"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 5dff8dbbab15bfbb11e23b1f50b34ef548ad9832c0bd7f5a13791adad0057e1b
       - id: SELLABLE
-        value: 1000.0
+        value: 1000
+      - id: NOT_FINISHED_YET
+
   - id: CATACOMBS_EXPERT_RING
     material: PLAYER_HEAD
     name: "Catacombs Expert Ring"
     rarity: EPIC
+    lore:
+      - "<7>Increases <c>Catacombs <7>dungeon"
+      - "<7>experience by <a>+10%<7>."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Catacombs Expert Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: dfcc213d3369b5570edd3549d22277fc496bfce539d19f7583d6d64bb1649cb3
+      - id: NOT_FINISHED_YET
+
+  - id: CATACOMBS_GOBBLER
+    material: PAPER
+    name: "Catacombs Gobbler"
+    rarity: EPIC
+    lore:
+      - "<7>Automatically gobbles drops from"
+      - "<7>mobs in <c>The Catacombs <7>that are at"
+      - "<7>or below the selected rarity and"
+      - "<7>refunds <a>10% <7>of their essence into"
+      - "<7>your Dungeon Chests."
+      - ""
+      - "<7>Selected Rarity: <8>None"
+      - "<7>Gobble Perfect Quality: <c><l>DISABLED</l>"
+      - ""
+      - "<e>Right-click to configure!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Catacombs Gobbler"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/catacombs_gobbler
+      - id: NOT_FINISHED_YET
+
+  - id: GENERAL_MEDALLION
+    material: PLAYER_HEAD
+    name: "General's Medallion"
+    rarity: RARE
+    lore:
+      - "<7>Tracks how many secrets you have"
+      - "<7>discovered in <c>The Catacombs<7>."
+      - ""
+      - "<7>Grants <a>+1% <7>to the base stats of"
+      - "<7>your dungeon items per digit on the"
+      - "<7>counter. <8>(Max +5%)"
+      - ""
+      - "<7>Counter: <c>None yet!"
+      - ""
+      - "<8><o>Once worn proudly, now covered in</o>"
+      - "<8><o>filth and soot.</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "General's Medallion"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: f79132cedb9d784395dade7cbe0ed94e12f055a8dcc331af3ce70f58832ed909
+      - id: NOT_FINISHED_YET
+
+  - id: INFINIPOT
+    material: PAPER
+    name: "InfiniPot™"
+    rarity: RARE
+    lore:
+      - "<7>Upon starting a floor in <c>The"
+      - "<c>Catacombs<7>, automatically consumes"
+      - "<7>the selected <b>Dungeon Potion<7> from"
+      - "<7>your inventory or Potion Bag."
+      - ""
+      - "<7>If you do not have the selected"
+      - "<7>potion in your inventory or Potion"
+      - "<7>Bag, it will be purchased and"
+      - "<7>consumed automatically using <6>Coins"
+      - "<7>from your purse or bank."
+      - ""
+      - "<7>Selected Potion: <8>None"
+      - ""
+      - "<e>Right-click to configure!"
+      - ""
+      - "<8><o>“Alixer’s latest and greatest</o>"
+      - "<8><o>creation!”</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "InfiniPot™"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/dungeons/infinipot
+      - id: NOT_FINISHED_YET

@@ -1,0 +1,53 @@
+items:
+  - id: DAY_CRYSTAL
+    material: PAPER
+    name: "Day Crystal"
+    rarity: RARE
+    lore:
+      - "<7>Grants <c>+5 Strength <7>and <a>+5"
+      - "<a>Defense <7>during the day."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Day Crystal"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/day_crystal
+      - id: SELLABLE
+        value: 52000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_QUARTZ
+                amount: 1
+              B:
+                type: ENCHANTED_QUARTZ_BLOCK
+                amount: 1
+            result:
+              type: DAY_CRYSTAL
+              amount: 1
+
+  - id: MOONLIGHT_CRYSTAL
+    material: PAPER
+    name: "Moonlight Crystal"
+    rarity: EPIC
+    lore:
+      - "<7>Grants <c>+10 Strength <7>and <a>+10"
+      - "<a>Defense <7>during the night."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Moonlight Crystal"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/moonlight_crystal
+      - id: SELLABLE
+        value: 1500000

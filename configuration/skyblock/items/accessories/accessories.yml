@@ -3,98 +3,214 @@ items:
     material: PLAYER_HEAD
     name: "Bits Talisman"
     rarity: RARE
+    lore:
+      - "<7>Whenever you gain <b>Bits<7>, you have a"
+      - "<a>10% <7>chance to gain double!"
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bits Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 2ebadb1725aa85bb2810d0b73bf7cd74db3d9d8fc61c4cf9e543dbcc199187cc
-      - id: TALISMAN
+
   - id: FARMING_TALISMAN
     material: PLAYER_HEAD
     name: "Farming Talisman"
-    rarity: COMMON
+    rarity: UNCOMMON
     default_statistics:
-      speed: 10.0
+      farming_fortune: 3
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Farming Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: ad7a30c82dba9f5a7befd6abc16089e29256e52e06f2a85f2461acd7a557c14a
-      - id: TALISMAN
+      - id: SELLABLE
+        value: 25
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: FARMING
             pattern:
-              - ABA
-              - BAB
-              - ABA
+              - "ABA"
+              - "BAB"
+              - "ABA"
             ingredients:
               A:
-                type: WHEAT
-                amount: 8
+                type: ENCHANTED_WHEAT
+                amount: 16
               B:
-                type: SEEDS
-                amount: 1
+                type: ENCHANTED_SEEDS
+                amount: 4
             result:
               type: FARMING_TALISMAN
               amount: 1
-      - id: SELLABLE
-        value: 25.0
+
   - id: FIRE_TALISMAN
     material: PLAYER_HEAD
     name: "Fire Talisman"
     rarity: COMMON
+    lore:
+      - "<7>Provides immunity to <c> Fire Damage<7>."
+      - ""
+      - "<7>While on the  <c>Crimson Isle<7>, grants a"
+      - "<c>20%  Fire Damage <7>reduction instead."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Fire Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 2f6c7aa31556a12080cc36e8a28d113221eef8f738dc4756529b5b328e82981a
-      - id: TALISMAN
       - id: SELLABLE
-        value: 6480.0
+        value: 6480
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_BLAZE_POWDER
+                amount: 1
+            result:
+              type: FIRE_TALISMAN
+              amount: 1
+      - id: NOT_FINISHED_YET
+
   - id: LAVA_TALISMAN
     material: PLAYER_HEAD
     name: "Lava Talisman"
     rarity: UNCOMMON
+    lore:
+      - "<7>Provides immunity to <c> Lava Damage<7>."
+      - ""
+      - "<7>While on the  <c>Crimson Isle<7>, grants a"
+      - "<c>20%  Lava Damage <7>reduction"
+      - "<7>instead."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Lava Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: e47dcba7379cb3d53530d318bb40b621271a22df3ba59aeb424a06517c1b7eaa
-      - id: TALISMAN
       - id: SELLABLE
-        value: 5800.0
+        value: 5800
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_MAGMA_CREAM
+                amount: 1
+            result:
+              type: LAVA_TALISMAN
+              amount: 1
+      - id: NOT_FINISHED_YET
+
   - id: MINE_AFFINITY_TALISMAN
     material: PLAYER_HEAD
     name: "Mine Affinity Talisman"
     rarity: COMMON
-    default_statistics:
-      speed: 10.0
+    lore:
+      - "<7>Grants <f>+25 Speed <7>while on <6>Mining"
+      - "<6>Islands<7>."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Mine Affinity Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
-        texture: d9563fdc4acab6db324b21bc43b238fe465e530a6327e7eef11d2d0c4ea
-      - id: TALISMAN
+        texture: bf0533ab22276e2778be41196ec10bd910a34b30c662c2cd7d76e4964e82a159
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_COAL
+                amount: 1
+              B:
+                type: ENCHANTED_COBBLESTONE
+                amount: 1
+            result:
+              type: MINE_AFFINITY_TALISMAN
+              amount: 1
+
   - id: POTATO_TALISMAN
     material: PLAYER_HEAD
     name: "Potato Talisman"
     rarity: COMMON
+    lore:
+      - "<7>While on your  <b>Private Island<7>,"
+      - "<a>Potato Minions <7>work <a>5% <7>faster."
+      - ""
+      - "<8><o>Forged by the Potato King after</o>"
+      - "<8><o>winning the Great Potato War.</o>"
     default_statistics:
-      speed: 1.0
+      speed: 1
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Potato Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 318476e3cf0d5fc8ab1761065cf0e372b11004ed4c97156396e17c869b4aa389
-      - id: TALISMAN
+      - id: SELLABLE
+        value: 1000000
+      - id: NOT_FINISHED_YET
+
   - id: VILLAGE_AFFINITY_TALISMAN
     material: PLAYER_HEAD
     name: "Village Affinity Talisman"
     rarity: COMMON
-    default_statistics:
-      speed: 10.0
+    lore:
+      - "<7>Grants <f>+10 Speed <7>while in the "
+      - "<b>Village<7>."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Village Affinity Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
-        texture: 9c11d6c79b8a1f18902d783cdda4bdfb9d47337b73791028a126a6e6cf101def
-      - id: TALISMAN
+        texture: 78149d7587d8de73761261bd2d4cd3f9e97979e599888e6faa4bc6f9cdf10142
+      - id: SELLABLE
+        value: 200
+
   - id: SKELETON_TALISMAN
-    rarity: COMMON
     material: SKELETON_SKULL
     name: "Skeleton Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Take <c>5% <7>less <c> Damage <7>from <f>"
+      - "<f>Skeletal <7>mobs."
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Skeleton Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SELLABLE
-        value: 50.0
+        value: 50
+
   - id: BLUE_RING
     rarity: RARE
     material: PLAYER_HEAD
@@ -104,6 +220,7 @@ items:
         value: 25000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/fishing/misc/blue_ring
+
   - id: ARCHFIEND_DICE
     rarity: EPIC
     material: PLAYER_HEAD
@@ -111,6 +228,7 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 8ff7c410a4a8b4b518b94d21402d2892fcc8fa68c3028417dd4eaa8b7e35c568
+
   - id: HIGH_CLASS_ARCHFIEND_DICE
     rarity: LEGENDARY
     material: PLAYER_HEAD
@@ -118,6 +236,7 @@ items:
     components:
       - id: SKULL_HEAD
         texture: 8ff7c410a4a8b4b518b94d21402d2892fcc8fa68c3028417dd4eaa8b7e35c568
+
   - id: SINFUL_DICE
     rarity: EPIC
     material: PLAYER_HEAD
@@ -125,3 +244,645 @@ items:
     components:
       - id: SKULL_HEAD
         texture: c32ded1b5bd7e0a52050aa6eca4658fd8bb9d48c3bc50a00994643b128a23de3
+
+  - id: ARCHAEOLOGIST_COMPASS
+    material: COMPASS
+    name: "Archaeologist's Compass"
+    rarity: COMMON
+    lore:
+      - "<6>Ability: Relic Magnet <e><l>RIGHT CLICK</l>"
+      - "<7>Points towards the nearest <b>Relic"
+      - "<7>while on the  <c>Spider's Den<7>."
+      - ""
+      - "<7>Relics Found: <b>28<8>/28"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Archaeologist's Compass"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SELLABLE
+        value: 1000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: ATMOSPHERIC_FILTER
+    material: PLAYER_HEAD
+    name: "Atmospheric Filter"
+    rarity: RARE
+    lore:
+      - "<7>While on your <a>Garden<7>, grants a buff"
+      - "<7>depending on the current SkyBlock"
+      - "<7>season."
+      - " <8>✧ <a>Spring"
+      - "    <7>Grants <6>+25 Farming Fortune<7>."
+      - " <8>✧ <e>Summer"
+      - "    <7>Grants <3>+20☯ Farming Wisdom<7>."
+      - " <8>✧ <6>Autumn"
+      - "    <2> Pests <7>spawn <a>15% <7>more often."
+      - " <a>✦ <b>Winter"
+      - "    <7>Gain <a>5% <7>more <c>Brass <7>from <a>Garden Visitors<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Atmospheric Filter"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: d3cf5cd92c1ba0a7d7bb1f872ccdb951ca897d340040457a324271606c5bbc56
+      - id: SELLABLE
+        value: 100000
+      - id: NOT_FINISHED_YET
+
+  - id: AUTOSTEP_TALISMAN
+    material: PAPER
+    name: "Autostep Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Allows you to automatically walk up"
+      - "<7>the side of a single full block."
+      - "<8>Disabled while sneaking!"
+      - ""
+      - "<7>Enabled: <a>On"
+      - "<e>Right-click to toggle!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Autostep Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/autostep_talisman
+      - id: NOT_FINISHED_YET
+
+  - id: BEASTSLAYERS_CODEX
+    material: PAPER
+    name: "Beastslayer's Codex"
+    rarity: COMMON
+    lore:
+      - "<7>The rarity and stats of this"
+      - "<7>accessory increases every <a>50"
+      - "<3>Bestiary Milestones<7>!"
+      - ""
+      - "<8><o>“Within these pages lie the memories</o>"
+      - "<8><o>of every creature you've</o>"
+      - "<8><o>conquered... and those still waiting to</o>"
+      - "<8><o>meet you.”</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Beastslayer's Codex"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/beastslayers_codex_1
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: BLAZE_TALISMAN
+    material: PLAYER_HEAD
+    name: "Blaze Talisman"
+    rarity: RARE
+    lore:
+      - "<7>Take <c>5% <7>less <c> Damage <7>from <4>"
+      - "<4>Infernal <7>mobs."
+    default_statistics:
+      true_defense: 3
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Blaze Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 9de3a407d2be387b45bebdd52d3d4d75a6a1b479e2b8c03267d021d4af31e072
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: MILLENIA_OLD_BLAZE_ASHES
+                amount: 1
+              B:
+                type: ENCHANTED_BLAZE_ROD
+                amount: 8
+            result:
+              type: BLAZE_TALISMAN
+              amount: 1
+
+  - id: BOOK_OF_PROGRESSION
+    material: BOOK
+    name: "Book of Progression"
+    rarity: COMMON
+    lore:
+      - "<7>This book, imbued with great power,"
+      - "<7>upgrades as you do."
+      - ""
+      - "<b>Get to SkyBlock Level 100 for the"
+      - "<b>next rarity upgrade!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Book of Progression"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: NOT_FINISHED_YET
+
+  - id: BUCKET_OF_DYE
+    material: PLAYER_HEAD
+    name: "Bucket of Dye"
+    rarity: RARE
+    lore:
+      - "<7>Increases your chance of dropping"
+      - "<c>D<6>y<e>e<a>s <7>by <a>1%<7>."
+      - ""
+      - "<6>✿ Chocolate Dye Donated"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bucket of Dye"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: a95e8fe8871697c62bb1714c6f0828b3f474f0ea2e592017bcc0086d1646777b
+      - id: NOT_FINISHED_YET
+
+  - id: CARNIVAL_MASK_BAG
+    material: PLAYER_HEAD
+    name: "Carnival Mask Bag"
+    rarity: COMMON
+    lore:
+      - "<7>Holds <e>Carnival Masks<7>. Each unique"
+      - "<7>Mask within this bag grants <b>+1"
+      - "<b>Intelligence<7>."
+      - ""
+      - "<7>Current Bonus: <b>+6 Intelligence"
+      - ""
+      - "<e>Right-click to open!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Carnival Mask Bag"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 44af943371d76e5db5deb93df2eaf14d9b0e03a1648bee7f90126abf8983c1d6
+      - id: NOT_FINISHED_YET
+
+  - id: CHUMMING_TALISMAN
+    material: PLAYER_HEAD
+    name: "Chumming Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<8><o>Listen, it's for real chums of Moby,</o>"
+      - "<8><o>ok?</o>"
+    default_statistics:
+      fishing_speed: 1
+      fishing_wisdom: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Chumming Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 9b688545e326e4f1fd1c405873d9c5b8bbe69dd26889ce3dea10b4d9e3d7b4db
+
+  - id: CROOKED_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Crooked Artifact"
+    rarity: RARE
+    lore:
+      - "<7>Get 2% off on most shops."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Crooked Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 5b7ff88d154d04a8a26995c99f64e53b574c7b82ec21a12a9e448bca1e70f461
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: DEVOUR_RING
+    material: PLAYER_HEAD
+    name: "Devour Ring"
+    rarity: RARE
+    lore:
+      - "<7>Heal <c>10❤ <7>on <2> Undead <7>mob kills."
+      - "<8>Cooldown: <a>0.5s"
+      - ""
+      - "<4>☠ <c>Requires <5>Zombie Slayer 5<c>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Devour Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8a7d1a52e8c8ddaaf0c428e1fe4901ef33eff251f289de2716395cad20bf309b
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 5
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - " A "
+              - "BCB"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_CHICKEN
+                amount: 2
+              B:
+                type: ENCHANTED_RAW_SALMON
+                amount: 4
+              C:
+                type: REVENANT_VISCERA
+                amount: 39
+            result:
+              type: DEVOUR_RING
+              amount: 1
+
+  - id: DWARVEN_METAL
+    material: PLAYER_HEAD
+    name: "Dwarven Metal Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<4>❣ <c>Requires <5>Heart of the Mountain Tier 8<c>."
+    default_statistics:
+      dwarven_metal_fortune: 15
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Dwarven Metal Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 4c01d99cfddc874cbf68c6af7cc599de04ec10f1e3dd5ea779795cfce77c7e23
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 8
+
+  - id: ETERNAL_HOOF
+    material: GOLDEN_HORSE_ARMOR
+    name: "Eternal Hoof"
+    rarity: RARE
+    lore:
+      - "<7>Find <a>200% <7>more <6>Trick or Treat"
+      - "<6>Chests <7>during the <6>Spooky Festival<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Eternal Hoof"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: SOUL_FRAGMENT
+                amount: 1
+              B:
+                type: LUCKY_HOOF
+                amount: 1
+            result:
+              type: ETERNAL_HOOF
+              amount: 1
+      - id: NOT_FINISHED_YET
+
+  - id: EXPOSED_POCKET_LIGHTNING_ROD
+    material: PAPER
+    name: "Exposed Pocket Lightning Rod"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Island <b>Weather <7>is <a>10% <7>more effective"
+      - "<7>on you."
+      - ""
+      - "<7>Talk to <e>Professor Wynd <7>in the <b>Hub <7>to"
+      - "<7>learn more about island <b>Weather<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Exposed Pocket Lightning Rod"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/exposed_pocket_lightning_rod
+      - id: NOT_FINISHED_YET
+
+  - id: FARMER_ORB
+    material: PLAYER_HEAD
+    name: "Farmer Orb"
+    rarity: COMMON
+    lore:
+      - "<7>Regrow an extra crop every <a>3s"
+      - "<7>while on a <f>Public Island<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Farmer Orb"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 557b354ce9bf8db0a7ed2afc79e27f28c3ccaaaf2c460a51993cac2b0564ef60
+      - id: SELLABLE
+        value: 288
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - "AAA"
+              - "A A"
+              - "AAA"
+            ingredients:
+              A:
+                type: PUMPKIN
+                amount: 12
+            result:
+              type: FARMER_ORB
+              amount: 1
+      - id: NOT_FINISHED_YET
+
+  - id: FOUR_LEAF_CLOVER
+    material: PAPER
+    name: "Four-leaf Clover"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Increases your chance of dropping"
+      - "<c>D<6>y<e>e<a>s <7>by <a>+4%<7>."
+      - ""
+      - "<8><o>Luck is a quantifiable metric that</o>"
+      - "<8><o>everyone possesses in varying</o>"
+      - "<8><o>amounts.</o>"
+    default_statistics:
+      magic_find: 4
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Four-leaf Clover"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/four_leaf_clover
+      - id: NOT_FINISHED_YET
+
+  - id: GRAVITY_TALISMAN
+    material: PLAYER_HEAD
+    name: "Gravity Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<7>When enabled, substantially"
+      - "<7>increases the effects of gravity on"
+      - "<7>you."
+      - ""
+      - "<7>Enabled: <c>Off"
+      - "<e>Right-click to toggle!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Gravity Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 616f4ac8a0698ab07bb0a5ef69dc08daedd8f5972e7a1237c8c56361e3f204ca
+      - id: SELLABLE
+        value: 864
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: OBSIDIAN
+                amount: 16
+            result:
+              type: GRAVITY_TALISMAN
+              amount: 1
+      - id: NOT_FINISHED_YET
+
+  - id: HEGEMONY_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Hegemony Artifact"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Accessory Power: <6>+32 (2x)"
+      - ""
+      - "<7>This item has <6>2x Accessory Power<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Hegemony Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 313384a293cfbba3489b483ebc1de7584ca2726d7f5c3a620513474925e87b97
+
+  - id: JACOBUS_REGISTER
+    material: PLAYER_HEAD
+    name: "Jacobus Register"
+    rarity: LEGENDARY
+    default_statistics:
+      health: 10
+      pet_luck: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Jacobus Register"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 3b648b9a44e280bcdf25f4a66a97bd5c33542e5e82415e15b475c6b999b8d635
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: JAKE_PLUSHIE
+    material: PLAYER_HEAD
+    name: "Jake's Plushie"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Earn <5>+1 Pelt <7>from tracker quests."
+      - ""
+      - "<8><o>A mystery was solved!</o>"
+    default_statistics:
+      health: 2
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Jake's Plushie"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: adece28fa6dec14386791d6fc1ec1f5cad87ad198a6ac754967f961d123288fc
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: JUNGLE_AMULET
+    material: PLAYER_HEAD
+    name: "Jungle Amulet"
+    rarity: UNCOMMON
+    default_statistics:
+      gemstone_fortune: 10
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Jungle Amulet"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 1bff65479fb7029decfe6779382762a08fc7c8eceff5448de263d9d375066f7a
+
+  - id: KING_TALISMAN
+    material: PLAYER_HEAD
+    name: "King Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Commissions grant <5>+10 HOTM Exp<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "King Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: ba3fe344a6a027b6c66d8541146d4819df36ab91e9fc4df532748a0d76d74b13
+      - id: SELLABLE
+        value: 2000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: MAGIC_8_BALL
+    material: PLAYER_HEAD
+    name: "Magic 8 Ball"
+    rarity: EPIC
+    lore:
+      - "<7>Every <a>SkyBlock Season<7>, the <5>Magic 8"
+      - "<5>Ball <7>will grant one of the following"
+      - "<7>bonuses:"
+      - ""
+      - "<a>✦ It is certain."
+      - "<7>    <6>+25 Farming Fortune"
+      - "<7>    <3>+1☯ Farming Wisdom"
+      - "<7>✧ Reply hazy, try again."
+      - "<7>    <6>+25 Foraging Fortune"
+      - "<7>    <3>+1☯ Foraging Wisdom"
+      - "<7>✧ Don't count on it."
+      - "<7>    <6>+25 Mining Fortune"
+      - "<7>    <3>+1☯ Mining Wisdom"
+      - "<7>✧ As I see it, yes."
+      - "<7>    <b>+25 Fishing Speed"
+      - "<7>    <3>+1☯ Fishing Wisdom"
+      - "<7>✧ My sources say no."
+      - "<7>    <c>+25 Strength"
+      - "<7>    <3>+1☯ Combat Wisdom"
+    default_statistics:
+      farming_fortune: 50
+      farming_wisdom: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Magic 8 Ball"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: df2412d63dd2e0e232230abd04a8f726e51c93a72686c7dae1722c4677f9f548
+      - id: NOT_FINISHED_YET
+
+  - id: MAGNETIC_TALISMAN
+    material: PLAYER_HEAD
+    name: "Magnetic Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Pick up items from <a>x3 <7>as far."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Magnetic Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 6b76ea41b3dcf8a48202cec8ab8fb42c671b35ce648d8613859a013a4ca12480
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAB"
+              - "A B"
+              - "A B"
+            ingredients:
+              A:
+                type: ENCHANTED_REDSTONE_BLOCK
+                amount: 1
+              B:
+                type: ENCHANTED_LAPIS_LAZULI_BLOCK
+                amount: 1
+            result:
+              type: MAGNETIC_TALISMAN
+              amount: 1
+
+  - id: MELODY_HAIR
+    material: STRING
+    name: "Melody's Hair"
+    rarity: EPIC
+    lore:
+      - "<7>Left-Click: <e>Tune up!"
+      - "<7>Right-Click: <d>Play note!"
+      - ""
+      - "<8><o>A single strand of hair from</o>"
+      - "<8><o>Melody's head.</o>"
+      - ""
+      - "<4>❣ <c>Requires <d>Melody Harp <7>completion<c>."
+    default_statistics:
+      intelligence: 6
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Melody's Hair"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ENCHANTED
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: ARTIFACT_OF_CONTROL
+    material: PLAYER_HEAD
+    name: "Artifact of Control"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Grants <a>2x Votes <7>in <d>Mayor Elections<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Artifact of Control"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 31f748a43f3b3ada04f44d5d290a8b9bf583d93e1c83ab93c60c4dec1fde1c5c
+      - id: NOT_FINISHED_YET
+
+  - id: VOTER_BADGE_ELITE
+    material: PLAYER_HEAD
+    name: "Elite Voter's Badge"
+    rarity: RARE
+    lore:
+      - "<7>Grants <a>+9 Votes <7>in <d>Mayor Elections<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Elite Voter's Badge"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 2a2100a53245bfb4d1d99acf4af506252b57ac147b7eb9e1af505d35e160714e
+      - id: SELLABLE
+        value: 3000
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET
