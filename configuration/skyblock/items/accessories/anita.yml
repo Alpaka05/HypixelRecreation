@@ -1,36 +1,51 @@
 items:
   - id: ANITA_TALISMAN
     material: PLAYER_HEAD
-    name: "Anita Talisman"
+    name: "Anita's Talisman"
     rarity: COMMON
+    lore:
+      - "<7>During <e>Jacob's Farming Contest<7>,"
+      - "<7>grants <6>+5 Farming Fortune <7>to a"
+      - "<7>random crop."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Anita's Talisman
+        display_name: "Anita's Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: bb8ec57b37fdf093fe66efe2ac070a8f5181949970a4458d56ec9701eded8cff
       - id: NOT_FINISHED_YET
 
   - id: ANITA_RING
     material: PLAYER_HEAD
-    name: "Anita Ring"
+    name: "Anita's Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>During <e>Jacob's Farming Contest<7>,"
+      - "<7>grants <6>+15 Farming Fortune <7>to a"
+      - "<7>random crop."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Anita's Ring
+        display_name: "Anita's Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 59a1035bc6f00fddc8e0291c38319408babc84ae10648cb5258ed8b55d60e0c3
       - id: NOT_FINISHED_YET
 
   - id: ANITA_ARTIFACT
     material: PLAYER_HEAD
-    name: "Anita Artifact"
+    name: "Anita's Artifact"
     rarity: RARE
+    lore:
+      - "<7>During <e>Jacob's Farming Contest<7>,"
+      - "<7>grants <6>+25 Farming Fortune <7>to a"
+      - "<7>random crop."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Anita's Artifact
+        display_name: "Anita's Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 8feabdadd5f593771fa23c94fc6816091917371fd5a1c74723e716210d6e6efb
       - id: NOT_FINISHED_YET

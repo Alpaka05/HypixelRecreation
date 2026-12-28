@@ -1,0 +1,99 @@
+items:
+  - id: BAIT_TALISMAN
+    material: PAPER
+    name: "Bait Talisman"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants a <a>+2.5%<7> chance to not"
+      - "<7>consume <6>Fishing Bait<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bait Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/bait_talisman
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 8
+            result:
+              type: BAIT_TALISMAN
+              amount: 1
+
+  - id: BAIT_RING
+    material: PAPER
+    name: "Bait Ring"
+    rarity: RARE
+    lore:
+      - "<7>Grants a <a>+5%<7> chance to not consume"
+      - "<6>Fishing Bait<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bait Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/bait_ring
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 16
+              B:
+                type: BAIT_TALISMAN
+                amount: 1
+            result:
+              type: BAIT_RING
+              amount: 1
+
+  - id: BAIT_ARTIFACT
+    material: PAPER
+    name: "Bait Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Grants a <a>+10%<7> chance to not"
+      - "<7>consume <6>Fishing Bait<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Bait Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/fishing/misc/bait_artifact
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "A"
+              - "B"
+              - "A"
+            ingredients:
+              A:
+                type: ENCHANTED_COOKED_FISH
+                amount: 1
+              B:
+                type: BAIT_RING
+                amount: 1
+            result:
+              type: BAIT_ARTIFACT
+              amount: 1

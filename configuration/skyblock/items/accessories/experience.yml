@@ -1,0 +1,63 @@
+items:
+  - id: EXPERIENCE_RING
+    material: PAPER
+    name: "Experience Ring"
+    rarity: RARE
+    lore:
+      - "<7>Earn <a>+10% XP Orbs <7>from all sources."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Experience Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/experience_ring
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI
+                amount: 8
+            result:
+              type: EXPERIENCE_RING
+              amount: 1
+
+  - id: EXPERIENCE_ARTIFACT
+    material: PAPER
+    name: "Experience Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Earn <a>+25% XP Orbs <7>from all sources."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Experience Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/experience_artifact
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_LAPIS_LAZULI_BLOCK
+                amount: 1
+              B:
+                type: EXPERIENCE_RING
+                amount: 1
+            result:
+              type: EXPERIENCE_ARTIFACT
+              amount: 1

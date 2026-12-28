@@ -364,6 +364,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
          */
         CustomGroups.registerAudiences();
         PlayerStatistics.run();
+        net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives.start();
 
         // Start repeaters
         SkyBlockScoreboard.start();

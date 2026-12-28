@@ -2,30 +2,86 @@ items:
   - id: HEALING_TALISMAN
     material: PLAYER_HEAD
     name: "Healing Talisman"
+    rarity: COMMON
+    lore:
+      - "<4>☠ <c>Requires <5>Zombie Slayer 3<c>."
     default_statistics:
-      vitality: 5
+      vitality: 2
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Healing Talisman
+        display_name: "Healing Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 651eb16f22dd7505be5dae06671803633a5abf8b2beeb5c60548670df0e59214
       - id: SELLABLE
         value: 1440
-      - id: NOT_FINISHED_YET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - " A "
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: REVENANT_VISCERA
+                amount: 1
+              B:
+                type: UNDEAD_CATALYST
+                amount: 1
+            result:
+              type: HEALING_TALISMAN
+              amount: 1
 
   - id: HEALING_RING
     material: PLAYER_HEAD
     name: "Healing Ring"
     rarity: UNCOMMON
+    lore:
+      - "<4>☠ <c>Requires <5>Zombie Slayer 6<c>."
     default_statistics:
-      vitality: 10
+      vitality: 4
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Healing Ring
+        display_name: "Healing Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 50247bc4a01d2a2391cd8d8543c9fc673cda74b06bfc127a72ec06ad3ed580e1
       - id: SELLABLE
         value: 17000
-      - id: NOT_FINISHED_YET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 6
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: REVENANT_HORROR
+            pattern:
+              - " A "
+              - "BCB"
+              - " A "
+            ingredients:
+              A:
+                type: REVENANT_CATALYST
+                amount: 1
+              B:
+                type: REVENANT_VISCERA
+                amount: 4
+              C:
+                type: HEALING_TALISMAN
+                amount: 1
+            result:
+              type: HEALING_RING
+              amount: 1

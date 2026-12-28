@@ -2,24 +2,28 @@ items:
   - id: FEATHER_TALISMAN
     material: PLAYER_HEAD
     name: "Feather Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>You can fall an extra <a>5 <7>blocks"
+      - "<7>before taking fall damage."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Feather Talisman
+        display_name: "Feather Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 5120a863869320af4cfa7d1d58d0b2dd8182eb0be834b8caaeb5639421cd893b
       - id: SELLABLE
         value: 160
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: FARMING
             pattern:
-              - AAA
-              - AAA
-              - AAA
+              - "AAA"
+              - "AAA"
+              - "AAA"
             ingredients:
               A:
                 type: FEATHER
@@ -32,33 +36,34 @@ items:
     material: PLAYER_HEAD
     name: "Feather Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>You can fall an extra <a>7 <7>blocks"
+      - "<7>before taking fall damage. When you"
+      - "<7>do take fall damage, take <a>5% <7>less."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Feather Ring
+        display_name: "Feather Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: cb6851f4e9a87707ad72f5b5cd17efeca36c2c18cc99aaad7121fe72cf79b9b1
       - id: SELLABLE
         value: 1800
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: FARMING
             pattern:
-              - ABA
-              - AOA
-              - AAA
+              - "ABA"
+              - "A A"
+              - "AAA"
             ingredients:
               A:
                 type: ENCHANTED_FEATHER
                 amount: 1
               B:
                 type: FEATHER_TALISMAN
-                amount: 1
-              O:
-                type: AIR
                 amount: 1
             result:
               type: FEATHER_RING
@@ -68,33 +73,34 @@ items:
     material: PLAYER_HEAD
     name: "Feather Artifact"
     rarity: RARE
+    lore:
+      - "<7>You can fall an extra <a>10 <7>blocks"
+      - "<7>before taking fall damage. When you"
+      - "<7>do take fall damage, take <a>15% <7>less."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Feather Artifact
+        display_name: "Feather Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: da239e8b52ed91fe518d7c690b03de9dc69846a8d5c208ac1c102edd68d9ca18
       - id: SELLABLE
         value: 32000
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
           - type: SHAPED
             recipe-type: FARMING
             pattern:
-              - OAO
-              - ABA
-              - OAO
+              - " A "
+              - "ABA"
+              - " A "
             ingredients:
               A:
                 type: ENCHANTED_FEATHER
                 amount: 32
               B:
                 type: FEATHER_RING
-                amount: 1
-              O:
-                type: AIR
                 amount: 1
             result:
               type: FEATHER_ARTIFACT

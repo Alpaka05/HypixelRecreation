@@ -54,6 +54,7 @@ import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
@@ -494,6 +495,9 @@ public class PlayerStatistics {
                 item.getComponent(IslandStatisticsComponent.class).getActiveStatistics(),
                 sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
         }
+        addModifier(modifiers, parent + " Effect",
+            AccessoryPassives.statistics(player, item.getAttributeHandler().getPotentialType()),
+            sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
     }
 
     private void addProgressionModifiers(List<StatisticModifier> modifiers) {
@@ -644,7 +648,8 @@ public class PlayerStatistics {
                     item.getComponent(IslandStatisticsComponent.class).getActiveStatistics());
         }
 
-        return statistics;
+        return ItemStatistics.add(statistics,
+                AccessoryPassives.statistics(player, item.getAttributeHandler().getPotentialType()));
     }
 
     private ItemStatistics getReforgeStatistics(SkyBlockItem item, ItemStatistics statistics) {

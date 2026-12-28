@@ -1,59 +1,220 @@
 items:
   - id: BEASTMASTER_CREST_COMMON
     material: PLAYER_HEAD
-    name: "Beastmaster Crest Common"
+    name: "Beastmaster Crest"
+    rarity: COMMON
+    lore:
+      - "<7>Your Pets earn <a>+0% <7>Exp."
+      - ""
+      - "<7>Gains stats based on how many <2>"
+      - "<2>Mythological <7>mobs you've slain."
+      - ""
+      - "<7>Your Kills: <a>0<8>/25"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Beastmaster Crest
+        display_name: "Beastmaster Crest"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 53415667de3fb89c5f40c880c39e4971a0caa7f3a9d2c8f712ba37fadcee
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GRIFFIN_FEATHER
+                amount: 1
+              B:
+                type: ANCIENT_CLAW
+                amount: 10
+              C:
+                type: MILK_BUCKET
+                amount: 1
+            result:
+              type: BEASTMASTER_CREST_COMMON
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_UNCOMMON
     material: PLAYER_HEAD
-    name: "Beastmaster Crest Uncommon"
+    name: "Blessed Beastmaster Crest"
     rarity: UNCOMMON
+    lore:
+      - "<7>Your Pets earn <a>+0.2% <7>Exp."
+      - ""
+      - "<7>Gains stats based on how many <2>"
+      - "<2>Mythological <7>mobs you've slain."
+      - ""
+      - "<7>Your Kills: <a>0<8>/25"
+    default_statistics:
+      intelligence: 0.1
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Beastmaster Crest
+        display_name: "Blessed Beastmaster Crest"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 53415667de3fb89c5f40c880c39e4971a0caa7f3a9d2c8f712ba37fadcee
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GRIFFIN_FEATHER
+                amount: 2
+              B:
+                type: ANCIENT_CLAW
+                amount: 20
+              C:
+                type: BEASTMASTER_CREST_COMMON
+                amount: 1
+            result:
+              type: BEASTMASTER_CREST_UNCOMMON
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_RARE
     material: PLAYER_HEAD
-    name: "Beastmaster Crest Rare"
+    name: "Stalwart Beastmaster Crest"
     rarity: RARE
+    lore:
+      - "<7>Your Pets earn <a>+0.3% <7>Exp."
+      - ""
+      - "<7>Gains stats based on how many <2>"
+      - "<2>Mythological <7>mobs you've slain."
+      - ""
+      - "<7>Your Kills: <a>0<8>/25"
+    default_statistics:
+      intelligence: 0.2
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Beastmaster Crest
+        display_name: "Stalwart Beastmaster Crest"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 53415667de3fb89c5f40c880c39e4971a0caa7f3a9d2c8f712ba37fadcee
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GRIFFIN_FEATHER
+                amount: 8
+              B:
+                type: ANCIENT_CLAW
+                amount: 64
+              C:
+                type: BEASTMASTER_CREST_UNCOMMON
+                amount: 1
+            result:
+              type: BEASTMASTER_CREST_RARE
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_EPIC
     material: PLAYER_HEAD
-    name: "Beastmaster Crest Epic"
+    name: "Venerable Beastmaster Crest"
     rarity: EPIC
+    lore:
+      - "<7>Your Pets earn <a>+0.4% <7>Exp."
+      - ""
+      - "<7>Gains stats based on how many <2>"
+      - "<2>Mythological <7>mobs you've slain."
+      - ""
+      - "<7>Your Kills: <a>0<8>/25"
+    default_statistics:
+      health: 0.2
+      intelligence: 0.2
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Beastmaster Crest
+        display_name: "Venerable Beastmaster Crest"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 53415667de3fb89c5f40c880c39e4971a0caa7f3a9d2c8f712ba37fadcee
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GRIFFIN_FEATHER
+                amount: 32
+              B:
+                type: ENCHANTED_ANCIENT_CLAW
+                amount: 1
+              C:
+                type: BEASTMASTER_CREST_RARE
+                amount: 1
+            result:
+              type: BEASTMASTER_CREST_EPIC
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: BEASTMASTER_CREST_LEGENDARY
     material: PLAYER_HEAD
-    name: "Beastmaster Crest Legendary"
+    name: "Exalted Beastmaster Crest"
     rarity: LEGENDARY
+    lore:
+      - "<7>Your Pets earn <a>+0.5% <7>Exp."
+      - ""
+      - "<7>Gains stats based on how many <2>"
+      - "<2>Mythological <7>mobs you've slain."
+      - ""
+      - "<7>Your Kills: <a>0<8>/25"
+    default_statistics:
+      health: 0.3
+      intelligence: 0.3
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Beastmaster Crest
+        display_name: "Exalted Beastmaster Crest"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 53415667de3fb89c5f40c880c39e4971a0caa7f3a9d2c8f712ba37fadcee
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GRIFFIN_FEATHER
+                amount: 64
+              B:
+                type: ENCHANTED_ANCIENT_CLAW
+                amount: 8
+              C:
+                type: BEASTMASTER_CREST_EPIC
+                amount: 1
+            result:
+              type: BEASTMASTER_CREST_LEGENDARY
+              amount: 1
       - id: NOT_FINISHED_YET

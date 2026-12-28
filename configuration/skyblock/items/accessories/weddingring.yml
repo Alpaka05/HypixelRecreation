@@ -1,0 +1,136 @@
+items:
+  - id: WEDDING_RING_2
+    material: PLAYER_HEAD
+    name: "Mediocre Ring of Love"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants a 1 in 10,000,000,000"
+      - "<7>chance to deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Mediocre Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8690c18e2b8780c927fd121d5a36196a53a72c670a89d785deedee3155024b2a
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET
+
+  - id: WEDDING_RING_4
+    material: PLAYER_HEAD
+    name: "Modest Ring of Love"
+    rarity: RARE
+    lore:
+      - "<7>Grants a 1 in 100,000,000 chance"
+      - "<7>to deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Modest Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8690c18e2b8780c927fd121d5a36196a53a72c670a89d785deedee3155024b2a
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET
+
+  - id: WEDDING_RING_6
+    material: PLAYER_HEAD
+    name: "Classy Ring of Love"
+    rarity: RARE
+    lore:
+      - "<7>Grants a 1 in 100,000 chance to"
+      - "<7>deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Classy Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET
+
+  - id: WEDDING_RING_7
+    material: PLAYER_HEAD
+    name: "Exquisite Ring of Love"
+    rarity: EPIC
+    lore:
+      - "<7>Grants a 1 in 10,000 chance to"
+      - "<7>deal <c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Exquisite Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET
+
+  - id: WEDDING_RING_8
+    material: PLAYER_HEAD
+    name: "Invaluable Ring of Love"
+    rarity: EPIC
+    lore:
+      - "<7>Grants a 1 in 1,000 chance to deal"
+      - "<c>+100% <7>damage."
+      - ""
+      - "<8>True love is tough to find, but"
+      - "<8>finding it hits you hard!"
+      - ""
+      - "<7>Requires quest progress!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Invaluable Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET
+
+  - id: WEDDING_RING_9
+    material: PLAYER_HEAD
+    name: "Legendary Ring of Love"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Grants a <a>1% <7>chance to deal <c>+100%"
+      - "<c> Damage <7>when hitting a mob."
+      - ""
+      - "<8><o>True love is tough to find, but</o>"
+      - "<8><o>finding it hits you hard!</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Legendary Ring of Love"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 8fb265c8cc6136063b4eb15450fe1fe1ab7738b0bf54d265490e1ef49da60b7c
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
+      - id: NOT_FINISHED_YET

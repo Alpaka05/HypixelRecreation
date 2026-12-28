@@ -32,6 +32,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_COBBLESTONE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HASTE_TALISMAN
   - amount: 2500
     rewards:
     - type: XP
@@ -45,14 +48,14 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HASTE_RING
   - amount: 10000
     rewards:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: HASTE_RING
   - amount: 25000
     rewards:
     - type: XP
@@ -61,14 +64,14 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: HYPER_FURNACE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HASTE_ARTIFACT
   - amount: 40000
     rewards:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: HASTE_ARTIFACT
   - amount: 70000
     rewards:
     - type: XP
@@ -100,6 +103,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MINE_AFFINITY_TALISMAN
   - amount: 1000
     rewards:
     - type: XP
@@ -268,6 +274,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EXPERIENCE_RING
   - amount: 25000
     rewards:
     - type: XP
@@ -281,6 +290,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_LAPIS_LAZULI_BLOCK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EXPERIENCE_ARTIFACT
   - amount: 100000
     rewards:
     - type: XP
@@ -438,6 +450,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: COIN_TALISMAN
   - amount: 250
     rewards:
     - type: XP
@@ -461,7 +476,7 @@ collections:
         xp: 4
     - type: RECIPE_UNLOCK
       data:
-        unlockedItemType: EMERALD_RING
+        unlockedItemType: EMERALD_TALISMAN
   - amount: 15000
     rewards:
     - type: XP
@@ -475,6 +490,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_EMERALD_BLOCK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_RING
   - amount: 50000
     rewards:
     - type: XP
@@ -880,6 +898,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GLACIAL_RING
   - amount: 10000
     rewards:
     - type: XP
@@ -893,6 +914,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GLACIAL_ARTIFACT
   - amount: 100000
     rewards:
     - type: XP
@@ -1186,6 +1210,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: DAY_CRYSTAL
   - amount: 50000
     rewards:
     - type: XP
@@ -1244,6 +1271,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GRAVITY_TALISMAN
   - amount: 1000
     rewards:
     - type: XP
@@ -1414,6 +1444,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: PERSONAL_COMPACTOR_6000
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MAGNETIC_TALISMAN
   - amount: 50000
     rewards:
     - type: XP

@@ -1,0 +1,54 @@
+items:
+  - id: APPLICANT_STATEMENT
+    material: PLAYER_HEAD
+    name: "Applicant's Statement"
+    rarity: COMMON
+    lore:
+      - "<7>Grants <b>+1 Magic Find <7>on <a> Animal"
+      - "<7>mobs."
+      - ""
+      - "<8><o>A single-page printout outlining why</o>"
+      - "<8><o>the candidate's application should be</o>"
+      - "<8><o>accepted. Why are these a thing?</o>"
+      - "<8><o>Just read the application itself...</o>"
+      - ""
+      - "<4>❣ <c>Requires Novice Frog Collector."
+    default_statistics:
+      trophy_fish_chance: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Applicant's Statement"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: e47ae209e8a52591cc20ac0c9ec6a5cb3dc04f238ac2d743b1d54f11e9c5c85
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: MASTER_THESIS
+    material: PLAYER_HEAD
+    name: "Master's Thesis"
+    rarity: RARE
+    lore:
+      - "<7>Grants <b>+3 Magic Find <7>on <a> Animal"
+      - "<7>mobs."
+      - ""
+      - "<8><o>A well-written paper, complete with</o>"
+      - "<8><o>labeled diagrams. It explores frog</o>"
+      - "<8><o>biodiversity and details key efforts</o>"
+      - "<8><o>made in the name of conservation.</o>"
+      - ""
+      - "<4>❣ <c>Requires Expert Frog Collector."
+    default_statistics:
+      trophy_fish_chance: 3
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Master's Thesis"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 1e082475220fda83dba11b39d3fcc1c3fcb9b6f1fb8a0fe3ae7d68359f38ad4b
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET

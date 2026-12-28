@@ -1,28 +1,126 @@
 items:
   - id: HUNTER_TALISMAN
-    material: PLAYER_HEAD
-    name: "Hunter Talisman"
+    material: PAPER
+    name: "Ethologist Talisman"
     rarity: UNCOMMON
+    lore:
+      - "<4>☠ <c>Requires <5>Wolf Slayer 6<c>."
+    default_statistics:
+      combat_wisdom: 1
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Ethologist Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/ethologist_necklace
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 6
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: GOLDEN_TOOTH
+                amount: 8
+              B:
+                type: ENCHANTED_ROTTEN_FLESH
+                amount: 32
+            result:
+              type: HUNTER_TALISMAN
+              amount: 1
+
+  - id: HUNTER_RING
+    material: PAPER
+    name: "Ethologist Ring"
+    rarity: RARE
+    lore:
+      - "<4>☠ <c>Requires <5>Wolf Slayer 7<c>."
     default_statistics:
       combat_wisdom: 2
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Hunter Talisman
+        display_name: "Ethologist Ring"
       - id: ACCESSORY
-      - id: SKULL_HEAD
-        texture: 5c577e7d31e5e04c2ce71e13e3962192d80bd54b55efaacaaea12966fe27bf9
-      - id: NOT_FINISHED_YET
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/ethologist_ring
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "ACA"
+            ingredients:
+              A:
+                type: GOLDEN_TOOTH
+                amount: 32
+              B:
+                type: GRIZZLY_SALMON
+                amount: 1
+              C:
+                type: HUNTER_TALISMAN
+                amount: 1
+            result:
+              type: HUNTER_RING
+              amount: 1
 
-  - id: HUNTER_RING
-    material: PLAYER_HEAD
-    name: "Hunter Ring"
-    rarity: RARE
+  - id: ETHOLOGIST_ARTIFACT
+    material: PAPER
+    name: "Ethologist Artifact"
+    rarity: EPIC
+    lore:
+      - "<4>☠ <c>Requires <5>Wolf Slayer 8<c>."
     default_statistics:
-      combat_wisdom: 5
+      combat_wisdom: 3
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Hunter Ring
+        display_name: "Ethologist Artifact"
       - id: ACCESSORY
-      - id: SKULL_HEAD
-        texture: 5c577e7d31e5e04c2ce71e13e3962192d80bd54b55efaacaaea12966fe27bf9
-      - id: NOT_FINISHED_YET
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/wolf/ethologist_artifact
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: SVEN_PACKMASTER
+            level: 8
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SVEN_PACKMASTER
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "ACA"
+            ingredients:
+              A:
+                type: GOLDEN_TOOTH
+                amount: 64
+              B:
+                type: EVER_REGENERATING_HEART
+                amount: 1
+              C:
+                type: HUNTER_RING
+                amount: 1
+            result:
+              type: ETHOLOGIST_ARTIFACT
+              amount: 1

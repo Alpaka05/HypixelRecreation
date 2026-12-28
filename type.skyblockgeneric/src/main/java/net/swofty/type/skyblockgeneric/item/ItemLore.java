@@ -49,6 +49,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import java.util.*;
+import java.util.stream.Stream;
 
 public class ItemLore {
 	private static final List<ItemStatistic> RENDERED_STATISTICS = List.of(
@@ -58,6 +59,9 @@ public class ItemLore {
 			ItemStatistic.MENDING, ItemStatistic.VITALITY, ItemStatistic.FEROCITY, ItemStatistic.MINING_SPEED, ItemStatistic.MINING_FORTUNE,
 			ItemStatistic.FARMING_FORTUNE, ItemStatistic.FORAGING_FORTUNE, ItemStatistic.BONUS_PEST_CHANCE, ItemStatistic.COLD_RESISTANCE, ItemStatistic.PRISTINE,
 			ItemStatistic.SWING_RANGE, ItemStatistic.RIFT_DAMAGE);
+
+	private static final List<ItemStatistic> RENDERED_ACCESSORY_STATISTICS = Stream.concat(
+			RENDERED_STATISTICS.stream(), Arrays.stream(ItemStatistic.values())).distinct().toList();
 
 	@Getter
 	private ItemStack stack;
@@ -184,7 +188,8 @@ public class ItemLore {
 		ItemStatistics gemstones = Gemstone.getStatistics(item);
 		TextBody.Section section = lore.section(LoreText.Sections.STATS);
 
-		for (ItemStatistic statistic : RENDERED_STATISTICS) {
+		for (ItemStatistic statistic : item.hasComponent(AccessoryComponent.class)
+				? RENDERED_ACCESSORY_STATISTICS : RENDERED_STATISTICS) {
 			Text line = statisticLine(item, statistic, statistics.getOverall(statistic), handler.getReforge(), rarity,
 					gemstones.getOverall(statistic), lore.viewer());
 			if (line != null) section.line(line);
@@ -224,7 +229,7 @@ public class ItemLore {
 		TextColor colour = statistic.getLoreColor();
 		Text line = statistic.getIsPercentage()
 				? Text.of("<7>{}: <color:{}>{}%", name, colour, amount(overallValue))
-				: Text.of("<7>{}: <color:{}>+{}", name, colour, amount(overallValue));
+				: Text.of("<7>{}: <color:{}>{}{}", name, colour, overallValue < 0 ? "" : "+", amount(overallValue));
 
 		long hotPotato = Math.round(hpbValue);
 		line = line.appendIf(hpbValue != 0, "<e> ({}{})", hotPotato >= 1 ? "+" : "", hotPotato);

@@ -2,10 +2,19 @@ items:
   - id: BAT_PERSON_TALISMAN
     material: PLAYER_HEAD
     name: "Bat Person Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Gain <a>+2  Defense<7>, <c> Strength<7>, and"
+      - "<b> Intelligence <7>for each bat you"
+      - "<7>have summoned."
+      - ""
+      - "<7>Works with <6>Spirit Sceptre<7>, <9>Witch Mask<7>,"
+      - "<7>and the <a>Bat Pet<7>!"
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Bat Person Talisman
+        display_name: "Bat Person Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b841a49b199a59c431bf3fc3783f6b6545ce78c38042617f66ebd87cdd548e8c
       - id: NOT_FINISHED_YET
@@ -14,22 +23,82 @@ items:
     material: PLAYER_HEAD
     name: "Bat Person Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>Grants <a>+5  Defense<7>, <c> Strength<7>,"
+      - "<7>and <b> Intelligence <7>for each bat you"
+      - "<7>have summoned."
+      - ""
+      - "<7>Works with the <6>Bat Pet<7>, <6>Spirit"
+      - "<6>Sceptre<7>, and <9>Witch Mask<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Bat Person Ring
+        display_name: "Bat Person Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b4451ecf2584a36de4297031c6d852977d3e249e85a3f0add967fcd7d6bde953
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: SPOOKY_SHARD
+                amount: 1
+              B:
+                type: ECTOPLASM
+                amount: 8
+              C:
+                type: BAT_PERSON_TALISMAN
+                amount: 1
+            result:
+              type: BAT_PERSON_RING
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: BAT_PERSON_ARTIFACT
     material: PLAYER_HEAD
     name: "Bat Person Artifact"
     rarity: RARE
+    lore:
+      - "<7>Grants <a>+10  Defense<7>, <c> Strength<7>,"
+      - "<7>and <b> Intelligence <7>for each bat you"
+      - "<7>have summoned."
+      - ""
+      - "<7>Works with the <6>Bat Pet<7>, <6>Spirit"
+      - "<6>Sceptre<7>, and <9>Witch Mask<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Bat Person Artifact
+        display_name: "Bat Person Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: c4444c3982720b30938f504c4374232b11a4f6f56cd57c973d8abb07fd0dcff7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: SPOOKY_SHARD
+                amount: 4
+              B:
+                type: ECTOPLASM
+                amount: 32
+              C:
+                type: BAT_PERSON_RING
+                amount: 1
+            result:
+              type: BAT_PERSON_ARTIFACT
+              amount: 1
       - id: NOT_FINISHED_YET

@@ -3,10 +3,14 @@ items:
     material: PLAYER_HEAD
     name: "Candy Talisman"
     rarity: UNCOMMON
+    lore:
+      - "<7>Mobs have a <a>+5% <7>chance to drop"
+      - "<7>candy during the <6>Spooky Festival<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Candy Talisman
+        display_name: "Candy Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: e6ae8c4c983ac24d93c48417a95beeb1ca055b9b49764143cc98c1392548eed3
       - id: NOT_FINISHED_YET
@@ -15,10 +19,14 @@ items:
     material: PLAYER_HEAD
     name: "Candy Ring"
     rarity: RARE
+    lore:
+      - "<7>Mobs have a <a>+10% <7>chance to drop"
+      - "<7>candy during the <6>Spooky Festival<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Candy Ring
+        display_name: "Candy Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 18c0d7034a7dac30e2b52c00eeec0eca55fe688d25faf4efd9c0a07dce9eaf30
       - id: NOT_FINISHED_YET
@@ -27,10 +35,30 @@ items:
     material: PLAYER_HEAD
     name: "Candy Artifact"
     rarity: EPIC
+    lore:
+      - "<7>Mobs have a <a>+15% <7>chance to drop"
+      - "<7>candy during the <6>Spooky Festival<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Candy Artifact
+        display_name: "Candy Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b797add1b3ae64d510bcc6ac16c2fa1dd69369edf59821239c955f7f11e1177b
+      - id: NOT_FINISHED_YET
+
+  - id: CANDY_RELIC
+    material: PLAYER_HEAD
+    name: "Candy Relic"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Mobs have a <a>+20% <7>chance to drop"
+      - "<7>candy during the <6>Spooky Festival<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Candy Relic"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 1717a118f4b19386a8284dccb986d8da159b00457b72ddbf00d827bf7fac4de4
       - id: NOT_FINISHED_YET

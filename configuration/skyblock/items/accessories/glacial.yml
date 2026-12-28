@@ -3,34 +3,99 @@ items:
     material: PLAYER_HEAD
     name: "Glacial Talisman"
     rarity: COMMON
+    lore:
+      - "<7>Grants <3>+5☯ Mining Wisdom <7>on "
+      - "<c>Jerry's Workshop<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Glacial Talisman
+        display_name: "Glacial Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: cb8f4a68845622b80caf7ac924d48bafaefc819c47c67f93978a09bc082983ff
-      - id: NOT_FINISHED_YET
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_JERRYS_WORKSHOP
+        statistics:
+          mining_wisdom: 5
 
   - id: GLACIAL_RING
     material: PLAYER_HEAD
     name: "Glacial Ring"
     rarity: UNCOMMON
+    lore:
+      - "<7>Grants <3>+10☯ Mining Wisdom <7>on "
+      - "<c>Jerry's Workshop<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Glacial Ring
+        display_name: "Glacial Ring"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 479b58ae7f0a10efbaebb4bac553b668623ca964d8da959a1d373fc6f0660fe6
-      - id: NOT_FINISHED_YET
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_JERRYS_WORKSHOP
+        statistics:
+          mining_wisdom: 10
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GLACIAL_FRAGMENT
+                amount: 5
+              B:
+                type: ENCHANTED_ICE
+                amount: 32
+              C:
+                type: GLACIAL_TALISMAN
+                amount: 1
+            result:
+              type: GLACIAL_RING
+              amount: 1
 
   - id: GLACIAL_ARTIFACT
     material: PLAYER_HEAD
     name: "Glacial Artifact"
     rarity: RARE
+    lore:
+      - "<7>Grants <3>+15☯ Mining Wisdom <7>on "
+      - "<c>Jerry's Workshop<7>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Glacial Artifact
+        display_name: "Glacial Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: f2ae6028a75441a5d3f718e574fb9ac7c310d4d7dc97ba56ba3d278d79e7ec23
-      - id: NOT_FINISHED_YET
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_JERRYS_WORKSHOP
+        statistics:
+          mining_wisdom: 15
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: GLACIAL_FRAGMENT
+                amount: 10
+              B:
+                type: ENCHANTED_PACKED_ICE
+                amount: 2
+              C:
+                type: GLACIAL_RING
+                amount: 1
+            result:
+              type: GLACIAL_ARTIFACT
+              amount: 1

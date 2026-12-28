@@ -3,22 +3,60 @@ items:
     material: PLAYER_HEAD
     name: "Ender Artifact"
     rarity: EPIC
+    lore:
+      - "<7>Take <c>20% <7>less <c> Damage <7>from <5>"
+      - "<5>Ender <7>mobs."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Ender Artifact
+        display_name: "Ender Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 288748014809862e8bd210a0a3dfcd7be6e0ddc7b453e3947ee6d73f46fde9e2
-      - id: NOT_FINISHED_YET
 
   - id: ENDER_RELIC
     material: PLAYER_HEAD
     name: "Ender Relic"
     rarity: LEGENDARY
+    lore:
+      - "<7>Take <c>25% <7>less <c> Damage <7>from <5>"
+      - "<5>Ender <7>mobs."
+      - ""
+      - "<4>☠ <c>Requires <5>Enderman Slayer 7<c>."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Ender Relic
+        display_name: "Ender Relic"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 288748014809862e8bd210a0a3dfcd7be6e0ddc7b453e3947ee6d73f46fde9e2
-      - id: NOT_FINISHED_YET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: VOIDGLOOM_SERAPH
+            level: 7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: VOIDGLOOM_SERAPH
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ADA"
+            ingredients:
+              A:
+                type: ENCHANTED_OBSIDIAN
+                amount: 32
+              B:
+                type: ENCHANTED_EYE_OF_ENDER
+                amount: 32
+              C:
+                type: ENDER_ARTIFACT
+                amount: 1
+              D:
+                type: EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER
+                amount: 1
+            result:
+              type: ENDER_RELIC
+              amount: 1

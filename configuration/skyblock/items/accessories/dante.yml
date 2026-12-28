@@ -1,0 +1,37 @@
+items:
+  - id: DANTE_TALISMAN
+    material: PLAYER_HEAD
+    name: "Dante's Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Can be shown to Goons in place of a"
+      - "<7>Happy Mask for entry into official"
+      - "<7>buildings."
+      - ""
+      - "<8><o>An official medal proving your</o>"
+      - "<8><o>eternal support for Dante.</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Dante's Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: cf92982f1a302310643a20ce51623f8199b7545e70dc6b93ed6bd61dc42ff213
+      - id: NOT_FINISHED_YET
+
+  - id: DANTE_RING
+    material: PLAYER_HEAD
+    name: "Dante's Ring"
+    rarity: COMMON
+    lore:
+      - "<8><o>Found in a hidden warehouse. Not</o>"
+      - "<8><o>very useful but still pretty nice to</o>"
+      - "<8><o>wear.</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Dante's Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: a375dfabb5a764c31810e160ce3dceafe5bd6e99c10f9cb77db01fbd3e2c0e28
+      - id: NOT_FINISHED_YET

@@ -11,6 +11,7 @@ import net.swofty.type.generic.event.custom.DragonHitEvent;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.theend.dragon.EndDragonManager;
 import net.swofty.type.theend.dragon.EnderDragonEntity;
@@ -57,6 +58,7 @@ public class ActionEndDragonHit implements HypixelEventClass {
     private void damageDragon(SkyBlockPlayer player, EnderDragonEntity dragon,
                               net.minestom.server.registry.RegistryKey<net.minestom.server.entity.damage.DamageType> type,
                               net.minestom.server.entity.Entity source, float damage) {
-        dragon.damage(new Damage(type, source, player, player.getPosition(), damage));
+        dragon.damage(new Damage(type, source, player, player.getPosition(), (float) (damage
+                * AccessoryPassives.dragonDamageMultiplier(player.getStatistics().getActiveAccessories()))));
     }
 }

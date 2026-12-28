@@ -21,6 +21,10 @@ public class DarkAuctionItemPool {
         items.add(new WeightedItem(ItemType.HYPERION, 16));
         items.add(new WeightedItem(ItemType.MIDAS_SWORD, 16));
 
+        items.add(new WeightedItem(ItemType.ENDER_ARTIFACT, 24));
+        items.add(new WeightedItem(ItemType.MAGIC_8_BALL, 12));
+        items.add(new WeightedItem(ItemType.HEGEMONY_ARTIFACT, 2));
+
         // Epic Pets (weight 16)
         items.add(new WeightedItem(ItemType.BEE_PET, 16));
         items.add(new WeightedItem(ItemType.PERFECT_AMBER_GEM, 16));
@@ -54,6 +58,8 @@ public class DarkAuctionItemPool {
     public static long getStartingBid(String item) {
         return switch (item == null ? null : ItemType.get(item)) {
             case WITHER_ARTIFACT, NETHER_ARTIFACT -> 10_000_000;
+            case ENDER_ARTIFACT, MAGIC_8_BALL -> 20_000_000;
+            case HEGEMONY_ARTIFACT -> 100_000_000;
             case null, default -> DarkAuctionState.STARTING_BID;
         };
     }

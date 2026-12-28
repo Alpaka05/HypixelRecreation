@@ -1,0 +1,109 @@
+items:
+  - id: HOTSPOT_TALISMAN
+    material: PAPER
+    name: "Hotspot Talisman"
+    rarity: COMMON
+    lore:
+      - "<7>Grants <b>+2.5 Fishing Speed <7>when"
+      - "<7>fishing in a <d>Fishing Hotspot<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Hotspot Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/hotspot_talisman
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "ABA"
+              - "B B"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_CLAY_BALL
+                amount: 1
+              B:
+                type: RUSTY_COIN
+                amount: 1
+            result:
+              type: HOTSPOT_TALISMAN
+              amount: 1
+
+  - id: HOTSPOT_RING
+    material: PAPER
+    name: "Hotspot Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Grants buffs when fishing in a"
+      - "<d>Fishing Hotspot<7>:"
+      - "<8>• <b>+5 Fishing Speed"
+      - "<8>• <3>+0.5 Sea Creature Chance"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Hotspot Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/hotspot_ring
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_CLAY_BALL
+                amount: 8
+              B:
+                type: BUSTED_BELT_BUCKLE
+                amount: 1
+              C:
+                type: HOTSPOT_TALISMAN
+                amount: 1
+            result:
+              type: HOTSPOT_RING
+              amount: 1
+
+  - id: HOTSPOT_ARTIFACT
+    material: PAPER
+    name: "Hotspot Artifact"
+    rarity: RARE
+    lore:
+      - "<7>Grants buffs when fishing in a"
+      - "<d>Fishing Hotspot<7>:"
+      - "<8>• <b>+10 Fishing Speed"
+      - "<8>• <3>+1 Sea Creature Chance"
+      - "<8>• <6>+0.5 Treasure Chance"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Hotspot Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/hotspot_artifact
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "A"
+              - "B"
+            ingredients:
+              A:
+                type: HOTSPOT_WATER_ORB
+                amount: 1
+              B:
+                type: HOTSPOT_RING
+                amount: 1
+            result:
+              type: HOTSPOT_ARTIFACT
+              amount: 1

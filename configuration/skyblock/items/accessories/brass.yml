@@ -1,0 +1,45 @@
+items:
+  - id: COPPER_TALISMAN
+    material: PLAYER_HEAD
+    name: "Brass Talisman"
+    rarity: COMMON
+    lore:
+      - "<b>Garden Visitors <7>are <a>4% <7>more likely to"
+      - "<7>be <9><l>RARE </l><7>or higher."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Brass Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 856cba11ca1258258e903f2586fe19ecf20f4a99ef5870347cf32c2ba76e59cf
+
+  - id: COPPER_RING
+    material: PLAYER_HEAD
+    name: "Brass Ring"
+    rarity: UNCOMMON
+    lore:
+      - "<b>Garden Visitors <7>are <a>8% <7>more likely to"
+      - "<7>be <9><l>RARE </l><7>or higher."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Brass Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: f83a812525faf3499c3294634398b5e0e967489f2ee63e14490c1440553af065
+
+  - id: COPPER_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Brass Artifact"
+    rarity: RARE
+    lore:
+      - "<b>Garden Visitors <7>are <a>12% <7>more likely"
+      - "<7>to be <9><l>RARE </l><7>or higher."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Brass Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 2933e519fc6b29c930bf74d426a2f4888a9994fe2892c6d5585fd6a3a8e52689

@@ -3,40 +3,118 @@ items:
     material: PLAYER_HEAD
     name: "Small Fish Bowl"
     rarity: COMMON
+    lore:
+      - "<7>Find Shards from fishing <a>30% <7>more"
+      - "<7>often."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Small Fish Bowl
+        display_name: "Small Fish Bowl"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 777447c9c815f02e7ce9414b749a326ab83beb4f14b9c84418f0b11b7b013735
       - id: SELLABLE
         value: 100
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_FIG_LOG
+                amount: 1
+              B:
+                type: TENDER_WOOD
+                amount: 1
+              C:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+            result:
+              type: SMALL_FISH_BOWL
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: MEDIUM_FISH_BOWL
     material: PLAYER_HEAD
     name: "Medium Fish Bowl"
     rarity: UNCOMMON
+    lore:
+      - "<7>Find Shards from fishing <a>60% <7>more"
+      - "<7>often."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Medium Fish Bowl
+        display_name: "Medium Fish Bowl"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 2b8d3b3328b46ea7b7dc67c43bdff6dbaebcdc0b582e6c7fb1574b38ac0c9ad3
       - id: SELLABLE
         value: 500
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: FIGSTONE
+                amount: 1
+              B:
+                type: TENDER_WOOD
+                amount: 32
+              C:
+                type: SMALL_FISH_BOWL
+                amount: 1
+            result:
+              type: MEDIUM_FISH_BOWL
+              amount: 1
       - id: NOT_FINISHED_YET
 
   - id: LARGE_FISH_BOWL
     material: PLAYER_HEAD
     name: "Large Fish Bowl"
     rarity: RARE
+    lore:
+      - "<7>Find Shards from fishing <a>100% <7>more"
+      - "<7>often."
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Large Fish Bowl
+        display_name: "Large Fish Bowl"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: a8b631b344b6c9e1b1c1e779d71c59df54b3e2ec20e63ca4c293d6d59905f044
       - id: SELLABLE
         value: 1000
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FORAGING
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: FIGSTONE
+                amount: 4
+              B:
+                type: ENCHANTED_TENDER_WOOD
+                amount: 1
+              C:
+                type: MEDIUM_FISH_BOWL
+                amount: 1
+            result:
+              type: LARGE_FISH_BOWL
+              amount: 1
       - id: NOT_FINISHED_YET

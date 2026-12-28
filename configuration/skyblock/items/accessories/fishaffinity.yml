@@ -1,0 +1,177 @@
+items:
+  - id: FISH_AFFINITY_TALISMAN
+    material: PLAYER_HEAD
+    name: "Fish Affinity Talisman"
+    rarity: COMMON
+    default_statistics:
+      fishing_speed: 5
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Fish Affinity Talisman"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 61f8869fbcfbefa48735f9f729b44b9365c2f21708c26382d95f8f1b6b4cfaf9
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "B B"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 1
+              B:
+                type: WALKER_SCUTE
+                amount: 1
+            result:
+              type: FISH_AFFINITY_TALISMAN
+              amount: 1
+
+  - id: FISH_AFFINITY_RING
+    material: PLAYER_HEAD
+    name: "Fish Affinity Ring"
+    rarity: UNCOMMON
+    default_statistics:
+      fishing_speed: 10
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Fish Affinity Ring"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 7097c8b93c24c5683ed7e7bfffe121221e3b2dd47d6ecbcded14f591767bace
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 2
+              B:
+                type: SOGGY_SKULL
+                amount: 1
+              C:
+                type: FISH_AFFINITY_TALISMAN
+                amount: 1
+            result:
+              type: FISH_AFFINITY_RING
+              amount: 1
+
+  - id: FISH_AFFINITY_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Fish Affinity Artifact"
+    rarity: RARE
+    default_statistics:
+      fishing_speed: 15
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Fish Affinity Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 555b1e23720bd58a17ec6dbb47e3bad1566b667c0d9557125edacd6da8e5f3fc
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 4
+              B:
+                type: LEECH_SUCKER
+                amount: 2
+              C:
+                type: FISH_AFFINITY_RING
+                amount: 1
+            result:
+              type: FISH_AFFINITY_ARTIFACT
+              amount: 1
+
+  - id: FISH_AFFINITY_RELIC
+    material: PLAYER_HEAD
+    name: "Fish Affinity Relic"
+    rarity: EPIC
+    default_statistics:
+      fishing_speed: 20
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Fish Affinity Relic"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: d04f4158d9d4bfbceb54000d3c7abee961a2a20f839094679a4567f6a4d2709d
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 8
+              B:
+                type: ENDSTONE_ROSE
+                amount: 4
+              C:
+                type: FISH_AFFINITY_ARTIFACT
+                amount: 1
+            result:
+              type: FISH_AFFINITY_RELIC
+              amount: 1
+
+  - id: FISH_AFFINITY_HEIRLOOM
+    material: PLAYER_HEAD
+    name: "Fish Affinity Heirloom"
+    rarity: LEGENDARY
+    default_statistics:
+      fishing_speed: 25
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Fish Affinity Heirloom"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: d5f3e49fa67cafcc42e1fcaad426f16eda3ea2d740b5248f93bc4dcf0c1d3f55
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: ENCHANTED_RAW_FISH
+                amount: 16
+              B:
+                type: GLISTENING_SCALE
+                amount: 8
+              C:
+                type: FISH_AFFINITY_RELIC
+                amount: 1
+            result:
+              type: FISH_AFFINITY_HEIRLOOM
+              amount: 1

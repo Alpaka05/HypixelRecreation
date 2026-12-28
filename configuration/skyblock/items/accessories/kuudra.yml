@@ -1,0 +1,36 @@
+items:
+  - id: KUUDRA_FOLLOWER_ARTIFACT
+    material: PLAYER_HEAD
+    name: "Kuudra Follower Artifact"
+    rarity: EPIC
+    lore:
+      - "<7>Reduces damage taken from Kuudra"
+      - "<7>Followers by <a>50%<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra Follower Artifact"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 97528b815fa12da44fd1c0f3f3a2a9034bff2d997bf9324bc1bfadcad3ae1ec4
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET
+
+  - id: KUUDRA_FOLLOWER_RELIC
+    material: PLAYER_HEAD
+    name: "Kuudra Follower Relic"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Take <c>65% <7>less <c> Damage <7>from"
+      - "<7>Kuudra Followers."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Kuudra Follower Relic"
+      - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
+      - id: SKULL_HEAD
+        texture: 97528b815fa12da44fd1c0f3f3a2a9034bff2d997bf9324bc1bfadcad3ae1ec4
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+      - id: NOT_FINISHED_YET

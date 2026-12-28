@@ -80,6 +80,12 @@ public class GUISkyMartCategory extends StatelessView {
                     return;
                 }
 
+                ItemType upgradesFrom = ItemType.get(GardenConfigRegistry.getString(entry, "upgrades_from", ""));
+                if (upgradesFrom != null && !player.removeItemFromPlayer(upgradesFrom, 1)) {
+                    player.sendMessage("§cYou don't have the required items!");
+                    return;
+                }
+
                 GardenGuiSupport.core(player).setCopper(copper - price);
                 player.addAndUpdateItem(book != null ? book : new SkyBlockItem(itemType));
                 if (!repeatable) {
@@ -102,9 +108,11 @@ public class GUISkyMartCategory extends StatelessView {
 
         List<String> lore = new ArrayList<>(List.of(
             "§7Cost",
-            "§c" + StringUtility.commaify(price) + " Copper",
-            ""
+            "§c" + StringUtility.commaify(price) + " Copper"
         ));
+        ItemType upgradesFrom = ItemType.get(GardenConfigRegistry.getString(entry, "upgrades_from", ""));
+        if (upgradesFrom != null) lore.add("§7" + upgradesFrom.getDisplayName());
+        lore.add("");
         if (!available) {
             lore.add("§8Runtime item data pending");
             lore.add("");
@@ -128,7 +136,7 @@ public class GUISkyMartCategory extends StatelessView {
 
     private boolean isRepeatable(String id) {
         ItemType type = ItemType.get(id);
-        return id.endsWith("_GARDEN_CHIP")
+        return id.endsWith("_GARDEN_CHIP") || id.startsWith("COPPER_")
             || type != null && new SkyBlockItem(type).hasComponent(ReforgeStoneComponent.class);
     }
 }

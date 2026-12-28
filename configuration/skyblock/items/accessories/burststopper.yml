@@ -3,28 +3,94 @@ items:
     material: PLAYER_HEAD
     name: "Burststopper Talisman"
     rarity: RARE
+    lore:
+      - "<7>If incoming <c> Damage <7>would hit for"
+      - "<7>at least half of your <c> Max Health<7>,"
+      - "<7>multiply it by <c>x0.95<7>."
+      - ""
+      - "<4>☠ <c>Requires <5>Blaze Slayer 3<c>."
     default_statistics:
-      strength: 1
       true_defense: 2
+      strength: 1
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Burststopper Talisman
+        display_name: "Burststopper Talisman"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 5b68ad1a3ac2444d7bddc22eefecd5d61b4d326871179119c52a7740b4d83cc7
-      - id: NOT_FINISHED_YET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 3
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: WHIPPED_MAGMA_CREAM
+                amount: 1
+              B:
+                type: MOLTEN_POWDER
+                amount: 32
+              C:
+                type: REFINED_TITANIUM
+                amount: 6
+            result:
+              type: BURSTSTOPPER_TALISMAN
+              amount: 1
 
   - id: BURSTSTOPPER_ARTIFACT
     material: PLAYER_HEAD
     name: "Burststopper Artifact"
     rarity: EPIC
+    lore:
+      - "<7>If incoming <c> Damage <7>would hit for"
+      - "<7>at least half of your <c> Max Health<7>,"
+      - "<7>multiply it by <c>x0.9<7>."
+      - ""
+      - "<4>☠ <c>Requires <5>Blaze Slayer 7<c>."
     default_statistics:
-      strength: 2
       true_defense: 3
+      strength: 2
     components:
       - id: CUSTOM_DISPLAY_NAME
-        display_name: Burststopper Artifact
+        display_name: "Burststopper Artifact"
       - id: ACCESSORY
+      - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 89cbbbe7ed0356d5846596c4ad1cfa9fa719db1c4568f3f7f0c7979e7a401208
-      - id: NOT_FINISHED_YET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 7
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "ABA"
+              - "BCB"
+              - "ABA"
+            ingredients:
+              A:
+                type: MOLTEN_POWDER
+                amount: 32
+              B:
+                type: WHIPPED_MAGMA_CREAM
+                amount: 20
+              C:
+                type: BURSTSTOPPER_TALISMAN
+                amount: 1
+            result:
+              type: BURSTSTOPPER_ARTIFACT
+              amount: 1

@@ -15,11 +15,15 @@ public final class ItemPickup {
     }
 
     public static boolean isWithinRange(Player player, Entity item) {
+        return isWithinRange(player, item, 1);
+    }
+
+    public static boolean isWithinRange(Player player, Entity item, double reachMultiplier) {
         final BoundingBox playerBox = player.getBoundingBox();
         final BoundingBox itemBox = item.getBoundingBox();
         return ItemDropPhysics.withinPickupReach(
                 player.getPosition(), playerBox.width(), playerBox.height(),
-                item.getPosition(), itemBox.width(), itemBox.height());
+                item.getPosition(), itemBox.width(), itemBox.height(), reachMultiplier);
     }
 
     public static int pickup(Player player, VanillaItemEntity item) {

@@ -11,6 +11,9 @@ categories:
     - LOTUS_CLOAK
     - SKYMART_BROCHURE
     - LARGE_WALNUT
+    - COPPER_TALISMAN
+    - COPPER_RING
+    - COPPER_ARTIFACT
   farming_tools:
     - BASIC_GARDENING_HOE
     - ADVANCED_GARDENING_HOE
@@ -64,6 +67,20 @@ skymart:
     display_name: Lotus Cloak
     category: farming_essentials
     copper: 500
+  - id: COPPER_TALISMAN
+    display_name: Brass Talisman
+    category: farming_essentials
+    copper: 5000
+  - id: COPPER_RING
+    display_name: Brass Ring
+    category: farming_essentials
+    copper: 20000
+    upgrades_from: COPPER_TALISMAN
+  - id: COPPER_ARTIFACT
+    display_name: Brass Artifact
+    category: farming_essentials
+    copper: 50000
+    upgrades_from: COPPER_RING
   - id: BASIC_GARDENING_HOE
     display_name: Basic Gardening Hoe
     category: farming_tools
