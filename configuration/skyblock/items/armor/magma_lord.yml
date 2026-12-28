@@ -3,6 +3,10 @@ items:
     material: PLAYER_HEAD
     name: Magma Lord Helmet
     rarity: LEGENDARY
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>15% <7>and"
+      - "<7>damage dealt is increased by <c>1.3x<7>."
     default_statistics:
       health: 225
       defense: 175
@@ -14,10 +18,79 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 77d91bac4755dbc968add75e6ec3979a74da30bcb4d2556e35a4635718ae7390
+      - id: SELLABLE
+        value: 250000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 45
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 2
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 3
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 4
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 320}]
+          - level: 5
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 6
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 7
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+          - level: 8
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 12}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 9
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 15}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1200}]
+          - level: 10
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1600}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MMM"
+              - "MOM"
+            ingredients:
+              M:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MAGMA_LORD_HELMET
+              amount: 1
   - id: MAGMA_LORD_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Magma Lord Chestplate
     rarity: LEGENDARY
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>15% <7>and"
+      - "<7>damage dealt is increased by <c>1.3x<7>."
     default_statistics:
       health: 275
       defense: 225
@@ -27,10 +100,84 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '111'
+        g: '15'
+        b: '8'
+      - id: SELLABLE
+        value: 350000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 45
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 2
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 3
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 4
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 320}]
+          - level: 5
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 6
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 7
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+          - level: 8
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 12}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1200}]
+          - level: 9
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 15}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1200}]
+          - level: 10
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1600}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MOM"
+              - "MMM"
+              - "MMM"
+            ingredients:
+              M:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MAGMA_LORD_CHESTPLATE
+              amount: 1
   - id: MAGMA_LORD_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Magma Lord Leggings
     rarity: LEGENDARY
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>15% <7>and"
+      - "<7>damage dealt is increased by <c>1.3x<7>."
     default_statistics:
       health: 250
       defense: 200
@@ -40,10 +187,84 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '111'
+        g: '15'
+        b: '8'
+      - id: SELLABLE
+        value: 350000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 45
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 2
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 3
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 4
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 320}]
+          - level: 5
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 6
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 7
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+          - level: 8
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 12}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 9
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 15}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1200}]
+          - level: 10
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1600}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MMM"
+              - "MOM"
+              - "MOM"
+            ingredients:
+              M:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MAGMA_LORD_LEGGINGS
+              amount: 1
   - id: MAGMA_LORD_BOOTS
     material: LEATHER_BOOTS
     name: Magma Lord Boots
     rarity: LEGENDARY
+    lore:
+      - "<7>Damage taken from <c>Lava Sea"
+      - "<c>Creatures<7> is reduced by <a>15% <7>and"
+      - "<7>damage dealt is increased by <c>1.3x<7>."
     default_statistics:
       health: 200
       defense: 150
@@ -53,3 +274,72 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '111'
+        g: '15'
+        b: '8'
+      - id: SELLABLE
+        value: 350000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 45
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 50000
+            items:
+              - FINE_JASPER_GEM:1
+          - gemstone: COMBAT
+            coins: 100000
+            items:
+              - FINE_JASPER_GEM:4
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+          - gemstone: AQUAMARINE
+            coins: 50000
+            items:
+              - FINE_AQUAMARINE_GEM:1
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 80}]
+          - level: 2
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 2}, {type: ESSENCE, essence: CRIMSON, amount: 160}]
+          - level: 3
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 240}]
+          - level: 4
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 320}]
+          - level: 5
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 400}]
+          - level: 6
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 600}]
+          - level: 7
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
+          - level: 8
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 12}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 9
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 15}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 1200}]
+          - level: 10
+            requirements: [{type: ITEM, item: MAGMA_LORD_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1600}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MOM"
+              - "MOM"
+            ingredients:
+              M:
+                type: MAGMA_LORD_FRAGMENT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MAGMA_LORD_BOOTS
+              amount: 1

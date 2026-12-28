@@ -11,6 +11,63 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: fead3b51077eda3dea6f76f18b7ef089e289e87c002a6c8f92e6a340f9ae84a4
+      - id: SELLABLE
+        value: 130250
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 80}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 2}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 4}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 4}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "MBM"
+              - "COC"
+            ingredients:
+              C:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              M:
+                type: MAGMA_CHUNK
+                amount: 20
+              B:
+                type: BURNING_EYE
+                amount: 50
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BERSERKER_HELMET
+              amount: 1
   - id: BERSERKER_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Berserker Chestplate
@@ -21,6 +78,68 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '163'
+        b: '59'
+      - id: SELLABLE
+        value: 322250
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 80}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 2}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 4}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: LEATHER_CLOTH, amount: 4}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "COC"
+              - "CBC"
+              - "MCM"
+            ingredients:
+              C:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              M:
+                type: MAGMA_CHUNK
+                amount: 20
+              B:
+                type: BURNING_EYE
+                amount: 50
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BERSERKER_CHESTPLATE
+              amount: 1
   - id: BERSERKER_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Berserker Leggings
@@ -31,6 +150,68 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '183'
+        b: '39'
+      - id: SELLABLE
+        value: 258250
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 80}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 2}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 4}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: COMPACT_OOZE, amount: 4}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "CBC"
+              - "MOM"
+              - "COC"
+            ingredients:
+              C:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              M:
+                type: MAGMA_CHUNK
+                amount: 20
+              B:
+                type: BURNING_EYE
+                amount: 50
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BERSERKER_LEGGINGS
+              amount: 1
   - id: BERSERKER_BOOTS
     material: LEATHER_BOOTS
     name: Berserker Boots
@@ -41,3 +222,61 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '255'
+        g: '212'
+        b: '39'
+      - id: SELLABLE
+        value: 129000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 0
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 50}]
+          - level: 2
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 10}, {type: ESSENCE, essence: CRIMSON, amount: 125}]
+          - level: 3
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 1}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 250}]
+          - level: 4
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 500}]
+          - level: 5
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 750}]
+          - level: 6
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 2}, {type: ITEM, item: ENCHANTED_RED_SAND, amount: 80}, {type: ESSENCE, essence: CRIMSON, amount: 1000}]
+          - level: 7
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 1}, {type: ESSENCE, essence: CRIMSON, amount: 1500}]
+          - level: 8
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 2}, {type: ITEM, item: HEAVY_PEARL, amount: 3}, {type: ESSENCE, essence: CRIMSON, amount: 2000}]
+          - level: 9
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 3}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 4}, {type: ITEM, item: HEAVY_PEARL, amount: 4}, {type: ESSENCE, essence: CRIMSON, amount: 2500}]
+          - level: 10
+            requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 4}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 8}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "COC"
+              - "MOM"
+            ingredients:
+              C:
+                type: ENCHANTED_RED_SAND_CUBE
+                amount: 1
+              M:
+                type: MAGMA_CHUNK
+                amount: 20
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BERSERKER_BOOTS
+              amount: 1

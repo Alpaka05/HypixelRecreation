@@ -12,6 +12,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.HypixelEventHandler;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
@@ -133,7 +134,8 @@ public final class RegionMining {
         MiningBlockClassification type = block.getBlockType();
         return statistics.getOverall(type.baseSkillFortune())
                 + statistics.getOverall(type.specificBlockFortune())
-                + (block == MineableBlock.TITANIUM ? HotmPerks.titaniumToolFortune(tool) : 0);
+                + (block == MineableBlock.TITANIUM ? HotmPerks.titaniumToolFortune(tool) : 0)
+                + CrimsonEssencePerk.miningFortune(player, block);
     }
 
     private static List<Point> spreadTargets(SkyBlockPlayer player, SkyBlockItem tool, Point origin,

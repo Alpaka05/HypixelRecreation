@@ -38,6 +38,9 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             json.put("requestedFlower", value.requestedFlower);
             json.put("dojoScores", names(value.dojoScores));
             json.put("claimedBelts", value.claimedBelts.stream().map(Enum::name).toList());
+            json.put("matriarchDay", value.matriarchDay);
+            json.put("pearlsCollected", value.pearlsCollected);
+            json.put("perfumesUsed", value.perfumesUsed);
             return json.toString();
         }
 
@@ -60,6 +63,9 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             JSONObject scores = object.getJSONObject("dojoScores");
             scores.keySet().forEach(key -> data.dojoScores.put(DojoTest.valueOf(key), scores.getInt(key)));
             object.getJSONArray("claimedBelts").forEach(name -> data.claimedBelts.add(DojoBelt.valueOf((String) name)));
+            data.matriarchDay = object.optLong("matriarchDay", -1);
+            data.pearlsCollected = object.optInt("pearlsCollected");
+            data.perfumesUsed = object.optInt("perfumesUsed");
             return data;
         }
 
@@ -86,6 +92,9 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
     @Getter
     @Setter
     public static class CrimsonIsleData {
+        public static final int PEARLS_PER_BATCH = 3;
+        public static final int DAILY_PERFUMES = 4;
+
         private @Nullable CrimsonFaction faction;
         private final Map<CrimsonFaction, Integer> reputation = new EnumMap<>(CrimsonFaction.class);
         private final Set<CrimsonFaction> joinedFactions = EnumSet.noneOf(CrimsonFaction.class);
@@ -96,6 +105,28 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
         private @Nullable String requestedFlower;
         private final Map<DojoTest, Integer> dojoScores = new EnumMap<>(DojoTest.class);
         private final Set<DojoBelt> claimedBelts = EnumSet.noneOf(DojoBelt.class);
+
+        private long matriarchDay = -1;
+        private int pearlsCollected;
+        private int perfumesUsed;
+
+        /** The Heavy Pearls left in the Matriarch, who makes a batch a day and another one for each perfume. */
+        public int getAvailablePearls(long today) {
+            if (matriarchDay != today) {
+                matriarchDay = today;
+                pearlsCollected = 0;
+                perfumesUsed = 0;
+            }
+            return PEARLS_PER_BATCH * (1 + perfumesUsed) - pearlsCollected;
+        }
+
+        public void collectPearl() {
+            pearlsCollected++;
+        }
+
+        public void applyPerfume() {
+            perfumesUsed++;
+        }
 
         public int getReputation(CrimsonFaction faction) {
             return reputation.getOrDefault(faction, 0);

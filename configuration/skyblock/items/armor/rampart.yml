@@ -3,6 +3,10 @@ items:
     material: PLAYER_HEAD
     name: Rampart Helmet
     rarity: RARE
+    lore:
+      - "<7>Grants <c>+50 Health<7>, <c>+20 Strength<7>,"
+      - "<7>and <9>+15 Crit Damage <7>while on the"
+      - "<c>Crimson Isle<7>."
     default_statistics:
       defense: 45
       health: 100
@@ -12,10 +16,51 @@ items:
         standard_item_type: HELMET
       - id: SKULL_HEAD
         texture: 50db6fa8eff25b222a34df5f42ca67a68e6b6f50c0276a8cdb8afb40e3272927
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 5}, {type: ITEM, item: WITHER_SOUL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 7}, {type: ITEM, item: BLAZE_ASHES, amount: 7}, {type: ITEM, item: WITHER_SOUL, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 2}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 9}, {type: ITEM, item: BLAZE_ASHES, amount: 9}, {type: ITEM, item: WITHER_SOUL, amount: 9}, {type: ESSENCE, essence: CRIMSON, amount: 3}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 12}, {type: ITEM, item: BLAZE_ASHES, amount: 12}, {type: ITEM, item: WITHER_SOUL, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 4}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 15}, {type: ITEM, item: BLAZE_ASHES, amount: 15}, {type: ITEM, item: WITHER_SOUL, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 5}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 20}, {type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ITEM, item: WITHER_SOUL, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 6}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 25}, {type: ITEM, item: BLAZE_ASHES, amount: 25}, {type: ITEM, item: WITHER_SOUL, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 7}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 30}, {type: ITEM, item: BLAZE_ASHES, amount: 30}, {type: ITEM, item: WITHER_SOUL, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 8}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 40}, {type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ITEM, item: WITHER_SOUL, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 9}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 50}, {type: ITEM, item: BLAZE_ASHES, amount: 50}, {type: ITEM, item: WITHER_SOUL, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 5}]
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_CRIMSON_ISLE
+        statistics:
+          health: 50
+          strength: 20
+          critical_damage: 15
   - id: RAMPART_CHESTPLATE
     material: LEATHER_CHESTPLATE
     name: Rampart Chestplate
     rarity: RARE
+    lore:
+      - "<7>Grants <c>+50 Health<7>, <c>+20 Strength<7>,"
+      - "<7>and <9>+15 Crit Damage <7>while on the"
+      - "<c>Crimson Isle<7>."
     default_statistics:
       defense: 60
       health: 175
@@ -23,10 +68,55 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CHESTPLATE
+      - id: LEATHER_COLOR
+        r: '223'
+        g: '46'
+        b: '6'
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 5}, {type: ITEM, item: WITHER_SOUL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 7}, {type: ITEM, item: BLAZE_ASHES, amount: 7}, {type: ITEM, item: WITHER_SOUL, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 2}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 9}, {type: ITEM, item: BLAZE_ASHES, amount: 9}, {type: ITEM, item: WITHER_SOUL, amount: 9}, {type: ESSENCE, essence: CRIMSON, amount: 3}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 12}, {type: ITEM, item: BLAZE_ASHES, amount: 12}, {type: ITEM, item: WITHER_SOUL, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 4}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 15}, {type: ITEM, item: BLAZE_ASHES, amount: 15}, {type: ITEM, item: WITHER_SOUL, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 5}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 20}, {type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ITEM, item: WITHER_SOUL, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 6}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 25}, {type: ITEM, item: BLAZE_ASHES, amount: 25}, {type: ITEM, item: WITHER_SOUL, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 7}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 30}, {type: ITEM, item: BLAZE_ASHES, amount: 30}, {type: ITEM, item: WITHER_SOUL, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 8}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 40}, {type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ITEM, item: WITHER_SOUL, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 9}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 50}, {type: ITEM, item: BLAZE_ASHES, amount: 50}, {type: ITEM, item: WITHER_SOUL, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 5}]
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_CRIMSON_ISLE
+        statistics:
+          health: 50
+          strength: 20
+          critical_damage: 15
   - id: RAMPART_LEGGINGS
     material: LEATHER_LEGGINGS
     name: Rampart Leggings
     rarity: RARE
+    lore:
+      - "<7>Grants <c>+50 Health<7>, <c>+20 Strength<7>,"
+      - "<7>and <9>+15 Crit Damage <7>while on the"
+      - "<c>Crimson Isle<7>."
     default_statistics:
       defense: 55
       health: 150
@@ -34,10 +124,55 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: LEGGINGS
+      - id: LEATHER_COLOR
+        r: '223'
+        g: '46'
+        b: '6'
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 5}, {type: ITEM, item: WITHER_SOUL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 7}, {type: ITEM, item: BLAZE_ASHES, amount: 7}, {type: ITEM, item: WITHER_SOUL, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 2}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 9}, {type: ITEM, item: BLAZE_ASHES, amount: 9}, {type: ITEM, item: WITHER_SOUL, amount: 9}, {type: ESSENCE, essence: CRIMSON, amount: 3}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 12}, {type: ITEM, item: BLAZE_ASHES, amount: 12}, {type: ITEM, item: WITHER_SOUL, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 4}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 15}, {type: ITEM, item: BLAZE_ASHES, amount: 15}, {type: ITEM, item: WITHER_SOUL, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 5}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 20}, {type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ITEM, item: WITHER_SOUL, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 6}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 25}, {type: ITEM, item: BLAZE_ASHES, amount: 25}, {type: ITEM, item: WITHER_SOUL, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 7}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 30}, {type: ITEM, item: BLAZE_ASHES, amount: 30}, {type: ITEM, item: WITHER_SOUL, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 8}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 40}, {type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ITEM, item: WITHER_SOUL, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 9}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 50}, {type: ITEM, item: BLAZE_ASHES, amount: 50}, {type: ITEM, item: WITHER_SOUL, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 5}]
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_CRIMSON_ISLE
+        statistics:
+          health: 50
+          strength: 20
+          critical_damage: 15
   - id: RAMPART_BOOTS
     material: LEATHER_BOOTS
     name: Rampart Boots
     rarity: RARE
+    lore:
+      - "<7>Grants <c>+50 Health<7>, <c>+20 Strength<7>,"
+      - "<7>and <9>+15 Crit Damage <7>while on the"
+      - "<c>Crimson Isle<7>."
     default_statistics:
       defense: 40
       health: 75
@@ -45,3 +180,44 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BOOTS
+      - id: LEATHER_COLOR
+        r: '223'
+        g: '46'
+        b: '6'
+      - id: SELLABLE
+        value: 5000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 22
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 5}, {type: ITEM, item: WITHER_SOUL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 1}]
+          - level: 2
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 7}, {type: ITEM, item: BLAZE_ASHES, amount: 7}, {type: ITEM, item: WITHER_SOUL, amount: 7}, {type: ESSENCE, essence: CRIMSON, amount: 2}]
+          - level: 3
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 9}, {type: ITEM, item: BLAZE_ASHES, amount: 9}, {type: ITEM, item: WITHER_SOUL, amount: 9}, {type: ESSENCE, essence: CRIMSON, amount: 3}]
+          - level: 4
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 12}, {type: ITEM, item: BLAZE_ASHES, amount: 12}, {type: ITEM, item: WITHER_SOUL, amount: 12}, {type: ESSENCE, essence: CRIMSON, amount: 4}]
+          - level: 5
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 15}, {type: ITEM, item: BLAZE_ASHES, amount: 15}, {type: ITEM, item: WITHER_SOUL, amount: 15}, {type: ESSENCE, essence: CRIMSON, amount: 5}]
+          - level: 6
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 20}, {type: ITEM, item: BLAZE_ASHES, amount: 20}, {type: ITEM, item: WITHER_SOUL, amount: 20}, {type: ESSENCE, essence: CRIMSON, amount: 6}]
+          - level: 7
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 25}, {type: ITEM, item: BLAZE_ASHES, amount: 25}, {type: ITEM, item: WITHER_SOUL, amount: 25}, {type: ESSENCE, essence: CRIMSON, amount: 7}]
+          - level: 8
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 30}, {type: ITEM, item: BLAZE_ASHES, amount: 30}, {type: ITEM, item: WITHER_SOUL, amount: 30}, {type: ESSENCE, essence: CRIMSON, amount: 8}]
+          - level: 9
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 40}, {type: ITEM, item: BLAZE_ASHES, amount: 40}, {type: ITEM, item: WITHER_SOUL, amount: 40}, {type: ESSENCE, essence: CRIMSON, amount: 9}]
+          - level: 10
+            requirements: [{type: ITEM, item: SPECTRE_DUST, amount: 50}, {type: ITEM, item: BLAZE_ASHES, amount: 50}, {type: ITEM, item: WITHER_SOUL, amount: 50}, {type: ESSENCE, essence: CRIMSON, amount: 10}]
+      - id: SALVAGEABLE
+        rewards: [{type: ESSENCE, essence: CRIMSON, amount: 5}]
+      - id: ISLAND_STATISTICS
+        server_type: SKYBLOCK_CRIMSON_ISLE
+        statistics:
+          health: 50
+          strength: 20
+          critical_damage: 15

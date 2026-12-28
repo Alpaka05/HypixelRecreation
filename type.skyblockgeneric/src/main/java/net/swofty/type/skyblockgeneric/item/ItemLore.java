@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodLoreBuilder;
 import net.swofty.type.skyblockgeneric.gems.GemRarity;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
@@ -98,6 +99,7 @@ public class ItemLore {
 		fillRecipes(lore);
 		fillReforgeable(lore);
 		fillSoulbound(lore);
+		fillRequirements(lore);
 		fillStatsWhenShot(lore);
 		fillUnfinished(lore);
 		fillDyeColor(lore);
@@ -458,6 +460,18 @@ public class ItemLore {
 		if (!lore.item().hasComponent(ReforgableComponent.class)) return;
 
 		lore.section(LoreText.Sections.REFORGEABLE).line(Text.key("items.lore.reforgeable"));
+	}
+
+	private static void fillRequirements(LoreText lore) {
+		SkyBlockPlayer viewer = lore.viewer();
+		if (viewer == null || !lore.item().hasComponent(ItemRequirementsComponent.class)) return;
+
+		for (ItemRequirementsComponent.Requirement requirement : lore.item()
+				.getComponent(ItemRequirementsComponent.class).getRequirements()) {
+			if (requirement.isMet(viewer)) continue;
+			lore.section(LoreText.Sections.REQUIREMENTS).line(Text.of(requirement.type() == ItemRequirementsComponent.Type.SKILL
+					? "<4>❣ <c>Requires <a>{}<c>." : "<4>❣ <c>Requires {}.", requirement.loreDisplay()));
+		}
 	}
 
 	private static void fillSoulbound(LoreText lore) {

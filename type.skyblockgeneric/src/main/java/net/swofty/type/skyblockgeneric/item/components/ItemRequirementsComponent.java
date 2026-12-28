@@ -1,7 +1,10 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
 import lombok.Getter;
+import net.swofty.commons.StringUtility;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.slayer.SlayerDefinition;
@@ -23,6 +26,11 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
         this.requirements = List.copyOf(requirements);
     }
 
+    public static boolean canUse(SkyBlockItem item, SkyBlockPlayer player) {
+        return !item.hasComponent(ItemRequirementsComponent.class)
+                || item.getComponent(ItemRequirementsComponent.class).canUse(player);
+    }
+
     public boolean canUse(SkyBlockPlayer player) {
         return requirements.stream().allMatch(requirement -> requirement.isMet(player));
     }
@@ -39,9 +47,18 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
 
     public record Requirement(Type type, String category, int level, String description) {
         private static final Pattern SLAYER = Pattern.compile("slayer_boss_type=(\\w+) level=(\\d+)");
+        private static final Pattern KUUDRA = Pattern.compile("kuudra_tier=(\\w+)");
 
-        /** Slayer requirements are written as {@code PENDING} entries with a {@code slayer_boss_type=wolf level=3} description. */
+        /**
+         * Slayer and Kuudra requirements are written as {@code PENDING} entries with a {@code slayer_boss_type=wolf level=3}
+         * or {@code kuudra_tier=HOT} description. Hypixel calls the basic tier {@code NONE}.
+         */
         public static Requirement parse(Type type, String category, int level, String description) {
+            Matcher kuudra = KUUDRA.matcher(description);
+            if (type == Type.PENDING && kuudra.matches()) {
+                String tier = kuudra.group(1).equals("NONE") ? KuudraTier.BASIC.name() : kuudra.group(1);
+                return new Requirement(Type.KUUDRA, tier, 0, description);
+            }
             Matcher slayer = SLAYER.matcher(description);
             if (type != Type.PENDING || !slayer.matches()) {
                 return new Requirement(type, category, level, description);
@@ -61,6 +78,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
                 return definition == null || !definition.enabled()
                         || SlayerService.slayerLevel(player, slayer) >= level;
             }
+            if (type == Type.KUUDRA) return KuudraTier.valueOf(category).isCompletedBy(player);
             if (type != Type.SKILL) return true;
             try {
                 SkillCategories skill = SkillCategories.valueOf(category);
@@ -70,6 +88,10 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             }
         }
 
+        public String loreDisplay() {
+            return type == Type.SKILL ? StringUtility.toNormalCase(category) + " Skill " + level : display();
+        }
+
         public String display() {
             return switch (type) {
                 case SKILL -> category.substring(0, 1) + category.substring(1).toLowerCase() + " " + level;
@@ -77,6 +99,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
                 case DUNGEON_TIER -> category + " floor " + level + " completion";
                 case SLAYER -> SlayerType.valueOf(category).categoryName() + " Slayer " + level;
                 case HEART_OF_THE_MOUNTAIN -> "Heart of the Mountain Tier " + level;
+                case KUUDRA -> "Kuudra " + StringUtility.toNormalCase(category) + " Tier Completion";
                 case PENDING -> description;
             };
         }
@@ -88,6 +111,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
         DUNGEON_TIER,
         SLAYER,
         HEART_OF_THE_MOUNTAIN,
+        KUUDRA,
         PENDING
     }
 }

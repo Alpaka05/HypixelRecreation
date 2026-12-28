@@ -27,6 +27,7 @@ import net.swofty.type.generic.data.datapoints.DatapointStringList;
 import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
@@ -46,6 +47,7 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
@@ -134,7 +136,7 @@ public class PlayerStatistics {
 
         ItemStatistics total = ItemStatistics.builder().build();
         for (SkyBlockItem item : armorPieces) {
-            if (item.hasComponent(ConstantStatisticsComponent.class))
+            if (item.hasComponent(ConstantStatisticsComponent.class) || !ItemRequirementsComponent.canUse(item, player))
                 continue;
 
             total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(), calculateExtraItemStatisticsToAdd(
@@ -156,6 +158,9 @@ public class PlayerStatistics {
 			ArmorSet armorSet = armorSetRegistry.create();
 			total = ItemStatistics.add(total, armorSet.getStatistics(player));
 		}
+        if (enemy instanceof SkyBlockMob mob) {
+            total = ItemStatistics.add(total, ArmorSetEffectDispatcher.statisticsAgainst(player, mob));
+        }
         return total;
     }
 
@@ -167,6 +172,7 @@ public class PlayerStatistics {
         for (SkyBlockItem item : getPossibleRuneItems().subList(1, 5)) {
             if (item == null || item.getAttributeHandler().getPotentialType() == null) continue;
             if (!filter.test(item.getAttributeHandler().getPotentialType())) continue;
+            if (!ItemRequirementsComponent.canUse(item, player)) continue;
             total = ItemStatistics.add(total, ItemStatistics.add(item.getAttributeHandler().getStatistics(),
                     calculateExtraItemStatisticsToAdd(item, null, null)));
         }
@@ -290,6 +296,7 @@ public class PlayerStatistics {
     }
 
     public ItemStatistics allStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
+        if (player.isReducedToBaseStatistics()) return ItemStatistic.getOfAllBaseValues();
         ItemStatistics base = allNonPetStatistics(causer, enemy);
         return applyArmorConversions(ItemStatistics.add(base, petStatistics(enemy)));
     }
@@ -315,6 +322,7 @@ public class PlayerStatistics {
         base = ItemStatistics.add(base, accessoryStatistics);
         base = ItemStatistics.add(base, AttributeEffectService.statistics(player));
         base = ItemStatistics.add(base, HotmPerks.statistics(player));
+        base = ItemStatistics.add(base, CrimsonEssencePerk.statistics(player));
         base = ItemStatistics.add(base, pickaxeAbilityStatistics());
         base = ItemStatistics.add(base, ItemStatistic.getOfAllBaseValues());
         return base;
@@ -377,6 +385,8 @@ public class PlayerStatistics {
                 StatisticSourceType.ATTRIBUTE, StatisticModifierType.ATTRIBUTE, null, Material.PRISMARINE_SHARD, null);
         addModifier(modifiers, "Heart of the Mountain", HotmPerks.statistics(player),
                 StatisticSourceType.HEART_OF_THE_MOUNTAIN, StatisticModifierType.PROGRESSION, null, Material.EMERALD, null);
+        addModifier(modifiers, "Crimson Training", CrimsonEssencePerk.statistics(player),
+                StatisticSourceType.OTHER, StatisticModifierType.PROGRESSION, null, Material.WRITABLE_BOOK, null);
         addModifier(modifiers, "Pickaxe Ability", pickaxeAbilityStatistics(),
                 StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.BUFF, null, Material.EMERALD_BLOCK, null);
         addTemporaryModifiers(modifiers);
@@ -425,6 +435,7 @@ public class PlayerStatistics {
 
     private void addItemModifiers(List<StatisticModifier> modifiers, SkyBlockItem item, StatisticSourceType sourceType) {
         if (item == null || item.isAir()
+            || (sourceType == StatisticSourceType.ARMOR && !ItemRequirementsComponent.canUse(item, player))
             || (item.hasComponent(ConstantStatisticsComponent.class)
             && sourceType != StatisticSourceType.ACCESSORY_BAG)) return;
         String parent = item.getDisplayName();

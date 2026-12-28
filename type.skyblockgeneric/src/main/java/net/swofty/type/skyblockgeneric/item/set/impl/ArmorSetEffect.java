@@ -46,6 +46,11 @@ public abstract class ArmorSetEffect {
         return ItemStatistics.empty();
     }
 
+    /** Statistics that only count against {@code mob}, on top of {@link #getStatistics}. */
+    public ItemStatistics getStatisticsAgainst(ArmorSetContext context, SkyBlockMob mob) {
+        return ItemStatistics.empty();
+    }
+
     public float modifyIncomingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
         return damage;
     }
