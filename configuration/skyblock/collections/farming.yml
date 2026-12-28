@@ -60,6 +60,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FARM_ARMOR_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FARM_ARMOR_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FARM_ARMOR_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FARM_ARMOR_BOOTS
   - amount: 10000
     rewards:
     - type: XP
@@ -154,6 +166,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPROUT_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPROUT_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPROUT_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPROUT_BOOTS
   - amount: 100000
     rewards:
     - type: XP
@@ -174,6 +198,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CACTUS_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CACTUS_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CACTUS_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CACTUS_BOOTS
   - amount: 500
     rewards:
     - type: XP
@@ -751,6 +787,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MELON_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MELON_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MELON_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MELON_BOOTS
 - itemType: PUMPKIN
   rewards:
   - amount: 40
@@ -979,6 +1027,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RABBIT_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RABBIT_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RABBIT_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: RABBIT_BOOTS
   - amount: 250
     rewards:
     - type: XP
@@ -1092,6 +1152,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPEEDSTER_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPEEDSTER_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPEEDSTER_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPEEDSTER_BOOTS
   - amount: 1000
     rewards:
     - type: XP
@@ -1152,6 +1224,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: NIGHTSWITCH
     - amount: 10000
       rewards:
         - type: XP
@@ -1205,6 +1280,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: DAYSWITCH
     - amount: 25000
       rewards:
         - type: XP
@@ -1248,6 +1326,9 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: THORNY_VINES
     - amount: 10000
       rewards:
         - type: XP

@@ -56,6 +56,18 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: VANQUISHED_BLAZE_BELT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BLAZE_BOOTS
   - amount: 50000
     rewards:
     - type: XP
@@ -118,6 +130,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIDER_BOOTS
   - amount: 50000
     rewards:
     - type: XP
@@ -136,6 +151,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENDERMAN_MINION
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SILENT_PEARL
   - amount: 250
     rewards:
     - type: XP
@@ -245,6 +263,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SKELETON_HELMET
   - amount: 50000
     rewards:
     - type: XP
@@ -273,6 +294,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SULPHURIC_COAL
   - amount: 75
     rewards:
     - type: XP
@@ -283,12 +307,12 @@ collections:
     - type: XP
       data:
         xp: 4
-  - amount: 1000
+  - amount: 500
     rewards:
     - type: XP
       data:
         xp: 4
-  - amount: 2500
+  - amount: 1000
     rewards:
     - type: XP
       data:
@@ -296,17 +320,17 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: STUFFED_CHILI_PEPPER
+  - amount: 2500
+    rewards:
+    - type: XP
+      data:
+        xp: 4
   - amount: 5000
     rewards:
     - type: XP
       data:
         xp: 4
   - amount: 10000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
-  - amount: 20000
     rewards:
     - type: XP
       data:
@@ -423,6 +447,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: CREEPER_LEGGINGS
   - amount: 50000
     rewards:
     - type: XP
@@ -551,6 +578,15 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ZOMBIE_BOOTS
   - amount: 50000
     rewards:
     - type: XP
@@ -644,6 +680,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SPIDER_SWORD
   - amount: 250
     rewards:
     - type: XP

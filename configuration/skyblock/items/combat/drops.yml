@@ -287,7 +287,15 @@ items:
   - id: BUNDLE_OF_MAGMA_ARROWS
     rarity: EPIC
     material: PLAYER_HEAD
-    name: "Bundle Of Magma Arrows"
+    name: "Bundle of Magma Arrows"
+    components:
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 25
+      - id: INTERACTABLE
+        handler_id: BUNDLE_OF_MAGMA_ARROWS_INTERACT
   - id: BONZO_FRAGMENT
     rarity: RARE
     material: RED_MUSHROOM

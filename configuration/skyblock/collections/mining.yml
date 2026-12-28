@@ -388,6 +388,18 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: CRITICAL_DISCOUNT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HARDENED_DIAMOND_BOOTS
   - amount: 5000
     rewards:
     - type: XP
@@ -468,6 +480,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: EMERALD_BLADE
   - amount: 100000
     rewards:
     - type: XP
@@ -766,6 +781,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HEAT_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HEAT_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HEAT_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: HEAT_BOOTS
   - amount: 5000
     rewards:
     - type: XP
@@ -784,6 +811,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FLAME_BREAKER_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FLAME_BREAKER_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FLAME_BREAKER_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FLAME_BREAKER_BOOTS
   - amount: 300000
     rewards:
     - type: XP
@@ -817,6 +856,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PACKED_ICE
   - amount: 500
     rewards:
     - type: XP
@@ -853,6 +895,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_BLAZE_BOOTS
   - amount: 250000
     rewards:
     - type: XP
@@ -866,6 +920,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GLACIAL_SCYTHE
 - itemType: IRON_INGOT
   rewards:
   - amount: 50
@@ -1021,6 +1078,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MITHRIL_INFUSION
   - amount: 1000000
     rewards:
     - type: XP
@@ -1120,6 +1180,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MINION_EXPANDER
   - amount: 5000
     rewards:
     - type: XP
@@ -1143,6 +1206,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SOLAR_PANEL
 - itemType: NETHERRACK
   rewards:
   - amount: 50
@@ -1277,6 +1343,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_BOOTS
   - amount: 100000
     rewards:
     - type: XP
@@ -1471,6 +1549,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MATCH_STICKS
   - amount: 1000
     rewards:
     - type: XP

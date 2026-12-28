@@ -340,6 +340,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GROWTH_BOOTS
   - amount: 10000
     rewards:
     - type: XP
@@ -403,6 +415,18 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: FIG_HELMET
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: FIG_CHESTPLATE
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: FIG_LEGGINGS
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: FIG_BOOTS
     - amount: 150000
       rewards:
         - type: XP
@@ -641,6 +665,18 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: DIVER_HELMET
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: DIVER_CHESTPLATE
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: DIVER_LEGGINGS
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: DIVER_BOOTS
     - amount: 1000
       rewards:
         - type: XP
@@ -651,6 +687,18 @@ collections:
         - type: XP
           data:
             xp: 4
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: ABYSSAL_HELMET
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: ABYSSAL_CHESTPLATE
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: ABYSSAL_LEGGINGS
+        - type: RECIPE_UNLOCK
+          data:
+            unlockedItemType: ABYSSAL_BOOTS
     - amount: 5000
       rewards:
         - type: XP

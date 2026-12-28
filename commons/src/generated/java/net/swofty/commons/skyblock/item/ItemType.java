@@ -3400,6 +3400,8 @@ public enum ItemType {
 
   MAGMAG,
 
+  MAGMA_ARROW,
+
   MAGMA_BOW,
 
   MAGMA_BUCKET,

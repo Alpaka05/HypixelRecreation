@@ -46,6 +46,8 @@ public class InteractableRegistry {
         registerBaitBox("WHALE", ItemType.WHALE_BAIT);
         register("BOOSTER_COOKIE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
             (player, item) -> new GUIBoosterCookie().open(player)).build());
+        register("BUNDLE_OF_MAGMA_ARROWS_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+            (player, item) -> MagmaArrowBundle.open(player)).build());
         register("REAPER_PEPPER_INTERACT", InteractableItemConfig.builder().rightClickHandler(
             (player, item) -> ReaperPepper.eat(player)).build());
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(

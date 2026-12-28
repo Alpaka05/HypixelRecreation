@@ -30,3 +30,17 @@ items:
             result:
               type: FLINT_ARROW
               amount: 1
+  - id: MAGMA_ARROW
+    material: ARROW
+    name: "Magma Arrow"
+    rarity: EPIC
+    default_statistics:
+      damage: 40
+      critical_chance: 10
+    components:
+      - id: ARROW
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: COMBAT
+            level: 25
