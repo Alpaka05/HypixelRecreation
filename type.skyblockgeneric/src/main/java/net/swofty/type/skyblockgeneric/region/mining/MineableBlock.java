@@ -85,6 +85,30 @@ public enum MineableBlock {
     MITHRIL_STRONG(Material.LIGHT_BLUE_WOOL, MiningHandlers.pickaxe(1500, 4), MiningBlockClassification.dwarvenMetalBlock()),
     TITANIUM(Material.POLISHED_DIORITE, MiningHandlers.pickaxe(2000, 5), MiningBlockClassification.dwarvenMetalBlock()),
     DWARVEN_GOLD(Material.GOLD_BLOCK, MiningHandlers.pickaxe(600, 3), MiningBlockClassification.oreBlock()),
+
+    // Gemstone veins (pickaxe), as blocks and as shards
+    GEMSTONE_RUBY(Material.RED_STAINED_GLASS, MiningHandlers.pickaxe(2500, 6), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_RUBY_SHARD(Material.RED_STAINED_GLASS_PANE, MiningHandlers.pickaxe(2500, 6), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_AMBER(Material.ORANGE_STAINED_GLASS, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_AMBER_SHARD(Material.ORANGE_STAINED_GLASS_PANE, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_SAPPHIRE(Material.LIGHT_BLUE_STAINED_GLASS, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_SAPPHIRE_SHARD(Material.LIGHT_BLUE_STAINED_GLASS_PANE, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_JADE(Material.LIME_STAINED_GLASS, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_JADE_SHARD(Material.LIME_STAINED_GLASS_PANE, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_AMETHYST(Material.PURPLE_STAINED_GLASS, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_AMETHYST_SHARD(Material.PURPLE_STAINED_GLASS_PANE, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_OPAL(Material.WHITE_STAINED_GLASS, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_OPAL_SHARD(Material.WHITE_STAINED_GLASS_PANE, MiningHandlers.pickaxe(3000, 7), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_TOPAZ(Material.YELLOW_STAINED_GLASS, MiningHandlers.pickaxe(3500, 8), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_TOPAZ_SHARD(Material.YELLOW_STAINED_GLASS_PANE, MiningHandlers.pickaxe(3500, 8), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_ONYX(Material.BLACK_STAINED_GLASS, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_ONYX_SHARD(Material.BLACK_STAINED_GLASS_PANE, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_AQUAMARINE(Material.BLUE_STAINED_GLASS, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_AQUAMARINE_SHARD(Material.BLUE_STAINED_GLASS_PANE, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_CITRINE(Material.BROWN_STAINED_GLASS, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_CITRINE_SHARD(Material.BROWN_STAINED_GLASS_PANE, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_PERIDOT(Material.GREEN_STAINED_GLASS, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
+    GEMSTONE_PERIDOT_SHARD(Material.GREEN_STAINED_GLASS_PANE, MiningHandlers.pickaxe(4000, 9), MiningBlockClassification.gemstoneBlock()),
     ;
 
     private final Material material;
@@ -119,6 +143,10 @@ public enum MineableBlock {
         return blockType.specificBlockFortune() == ItemStatistic.ORE_FORTUNE;
     }
 
+    public boolean isGemstone() {
+        return blockType.specificBlockFortune() == ItemStatistic.GEMSTONE_FORTUNE;
+    }
+
     public boolean isMithril() {
         return isDwarvenMetal() && this != TITANIUM;
     }
@@ -141,6 +169,7 @@ public enum MineableBlock {
 
     public String getDisplayName() {
         if (this == TITANIUM) return "Titanium";
+        if (isGemstone()) return StringUtility.toNormalCase(name().split("_")[1]) + " Gemstone";
         return isMithril() ? "Mithril" : StringUtility.toNormalCase(material.key().value());
     }
 

@@ -260,6 +260,33 @@ regions:
     y2: 63
     z2: 160
     serverType: DWARVEN_MINES
+  - id: basecamp1
+    type: DWARVEN_BASE_CAMP
+    x1: -29
+    y1: 116
+    z1: 180
+    x2: 36
+    y2: 145
+    z2: 246
+    serverType: DWARVEN_MINES
+  - id: basecamp2
+    type: DWARVEN_BASE_CAMP
+    x1: -16
+    y1: 146
+    z1: 225
+    x2: 36
+    y2: 155
+    z2: 246
+    serverType: DWARVEN_MINES
+  - id: glacitetunnels1
+    type: GLACITE_TUNNELS
+    x1: -128
+    y1: 105
+    z1: 215
+    x2: 128
+    y2: 175
+    z2: 400
+    serverType: DWARVEN_MINES
   - id: cliffv
     type: CLIFFSIDE_VEINS
     x1: 6
