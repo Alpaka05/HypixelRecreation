@@ -68,8 +68,7 @@ public class GUIKuudraChest extends StatelessView {
         (paid ? member.getPaidChest() : member.getFreeChest()).forEach(reward -> lore.add(reward.text()));
         lore.add(Text.literal(" "));
         lore.add(Text.of("<7>Cost"));
-        lore.add(paid ? Text.of("<color:{}>{}", run.getTier().getKey().rarity.getColor(), run.getTier().getKey().getDisplayName())
-                : Text.of("<a>FREE"));
+        lore.add(paid ? KuudraLoot.itemName(run.getTier().getKey()) : Text.of("<a>FREE"));
         lore.add(Text.literal(" "));
         lore.add(Text.of(member.isChestClaimed() ? "<c>Can't open another chest!" : "<e>Click to open!"));
         return lore;

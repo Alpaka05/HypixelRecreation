@@ -15,7 +15,16 @@ public final class RekindledEmberRekindleEffect extends ArmorSetEffect {
 
     @Override
     public List<String> getDescription(ArmorSetContext context) {
-        return List.of("Increases outgoing burning damage and grows stronger while you are on fire.");
+        return List.of(
+                "Increase all of your outgoing",
+                "burning damage by <red>" + (int) context.tierValue(200, 200, 400, 600) + "%</red>. For each",
+                "second you are on fire additionally",
+                "increase all burning damage by <red>" + context.tierValue(1.2, 1.2, 2.5, 5) + "%</red>",
+                "up to <red>" + (int) context.tierValue(50, 50, 100, 200) + "%</red>. When wearing 2 or more",
+                "armor pieces of this set, melee",
+                "attacks from ignited mobs will set you",
+                "on fire!"
+        );
     }
 
     @Override

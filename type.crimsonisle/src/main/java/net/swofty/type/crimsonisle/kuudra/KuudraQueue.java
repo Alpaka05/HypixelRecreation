@@ -61,6 +61,10 @@ public class KuudraQueue {
         run.getReady().get(20, TimeUnit.SECONDS);
         for (UUID member : members) {
             if (MinecraftServer.getConnectionManager().getOnlinePlayerByUuid(member) instanceof KuudraPlayer local) {
+                if (local.getRun() != null || local.isInChallenge()) {
+                    run.expectOneLess();
+                    continue;
+                }
                 announce(new ProxyPlayer(member), leader, tier);
                 run.enter(local);
                 continue;

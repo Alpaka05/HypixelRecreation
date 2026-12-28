@@ -36,7 +36,7 @@ class NPCKuudraElle extends HypixelNPC {
 
             @Override
             public Pos position(HypixelPlayer player) {
-                return run.isEnded() ? KuudraArena.CENTER.add(0, 0, 9) : KuudraArena.ELLE;
+                return run.isEnded() ? run.getMiddle().add(0, 0, 9) : KuudraArena.ELLE;
             }
 
             @Override

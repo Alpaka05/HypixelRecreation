@@ -39,7 +39,10 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             json.put("requestedFlower", value.requestedFlower);
             json.put("dojoScores", names(value.dojoScores));
             json.put("claimedBelts", value.claimedBelts.stream().map(Enum::name).toList());
-            json.put("kuudraCompletions", names(value.kuudraCompletions));
+            json.put("kuudraWaves", names(value.kuudraWaves));
+            json.put("matriarchDay", value.matriarchDay);
+            json.put("pearlsCollected", value.pearlsCollected);
+            json.put("perfumesUsed", value.perfumesUsed);
             return json.toString();
         }
 
@@ -62,8 +65,11 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             JSONObject scores = object.getJSONObject("dojoScores");
             scores.keySet().forEach(key -> data.dojoScores.put(DojoTest.valueOf(key), scores.getInt(key)));
             object.getJSONArray("claimedBelts").forEach(name -> data.claimedBelts.add(DojoBelt.valueOf((String) name)));
-            JSONObject completions = object.optJSONObject("kuudraCompletions", new JSONObject());
-            completions.keySet().forEach(key -> data.kuudraCompletions.put(KuudraTier.valueOf(key), completions.getInt(key)));
+            JSONObject waves = object.optJSONObject("kuudraWaves", new JSONObject());
+            waves.keySet().forEach(key -> data.kuudraWaves.put(KuudraTier.valueOf(key), waves.getInt(key)));
+            data.matriarchDay = object.optLong("matriarchDay", -1);
+            data.pearlsCollected = object.optInt("pearlsCollected");
+            data.perfumesUsed = object.optInt("perfumesUsed");
             return data;
         }
 
@@ -90,6 +96,9 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
     @Getter
     @Setter
     public static class CrimsonIsleData {
+        public static final int PEARLS_PER_BATCH = 3;
+        public static final int DAILY_PERFUMES = 4;
+
         private @Nullable CrimsonFaction faction;
         private final Map<CrimsonFaction, Integer> reputation = new EnumMap<>(CrimsonFaction.class);
         private final Set<CrimsonFaction> joinedFactions = EnumSet.noneOf(CrimsonFaction.class);
@@ -100,7 +109,29 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
         private @Nullable String requestedFlower;
         private final Map<DojoTest, Integer> dojoScores = new EnumMap<>(DojoTest.class);
         private final Set<DojoBelt> claimedBelts = EnumSet.noneOf(DojoBelt.class);
-        private final Map<KuudraTier, Integer> kuudraCompletions = new EnumMap<>(KuudraTier.class);
+        private final Map<KuudraTier, Integer> kuudraWaves = new EnumMap<>(KuudraTier.class);
+
+        private long matriarchDay = -1;
+        private int pearlsCollected;
+        private int perfumesUsed;
+
+        /** The Heavy Pearls left in the Matriarch, who makes a batch a day and another one for each perfume. */
+        public int getAvailablePearls(long today) {
+            if (matriarchDay != today) {
+                matriarchDay = today;
+                pearlsCollected = 0;
+                perfumesUsed = 0;
+            }
+            return PEARLS_PER_BATCH * (1 + perfumesUsed) - pearlsCollected;
+        }
+
+        public void collectPearl() {
+            pearlsCollected++;
+        }
+
+        public void applyPerfume() {
+            perfumesUsed++;
+        }
 
         public int getReputation(CrimsonFaction faction) {
             return reputation.getOrDefault(faction, 0);
@@ -144,14 +175,15 @@ public class DatapointCrimsonIsle extends SkyBlockDatapoint<DatapointCrimsonIsle
             return true;
         }
 
-        public int getKuudraCompletions(KuudraTier tier) {
-            return kuudraCompletions.getOrDefault(tier, 0);
+        /** The highest wave of Kuudra's minions defeated in this or a higher tier. */
+        public int getHighestKuudraWave(KuudraTier tier) {
+            return kuudraWaves.entrySet().stream()
+                    .filter(entry -> entry.getKey().compareTo(tier) >= 0)
+                    .mapToInt(Map.Entry::getValue).max().orElse(0);
         }
 
-        /** Progress of the Kuudra collection: a completion counts as many points as the number of its tier. */
-        public int getKuudraCollection() {
-            return kuudraCompletions.entrySet().stream()
-                    .mapToInt(entry -> entry.getKey().number() * entry.getValue()).sum();
+        public void recordKuudraWave(KuudraTier tier, int wave) {
+            kuudraWaves.merge(tier, wave, Math::max);
         }
 
         public int getTotalDojoScore() {

@@ -10,7 +10,6 @@ import net.swofty.type.generic.gui.v2.StatelessView;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
@@ -41,7 +40,7 @@ public class GUIKuudraTiers extends StatelessView {
     private static ItemStack.Builder icon(KuudraPlayer player, KuudraTier tier) {
         List<String> missing = KuudraProgress.missingRequirements(player, tier);
         List<Text> lore = new ArrayList<>();
-        lore.add(Text.of("<7>Completions: <e>{}", CrimsonIsleService.getData(player).getKuudraCompletions(tier)));
+        lore.add(Text.of("<7>Completions: <e>{}", tier.countCompletions(player)));
         lore.add(Text.literal(" "));
         if (missing.isEmpty()) {
             lore.add(Text.of("<e>Click to enter!"));

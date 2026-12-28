@@ -1277,6 +1277,18 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_HELMET
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_CHESTPLATE
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_LEGGINGS
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: BERSERKER_BOOTS
   - amount: 100000
     rewards:
     - type: XP

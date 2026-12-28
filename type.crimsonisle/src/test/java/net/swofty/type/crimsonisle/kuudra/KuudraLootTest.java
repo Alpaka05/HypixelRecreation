@@ -1,9 +1,11 @@
 package net.swofty.type.crimsonisle.kuudra;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.crimsonisle.kuudra.KuudraLoot.Kind;
 import net.swofty.type.crimsonisle.kuudra.KuudraLoot.Reward;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -17,6 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class KuudraLootTest {
     private static final int ROLLS = 20_000;
     private final Random random = new Random(7);
+
+    @BeforeAll
+    static void initialize() {
+        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
+    }
 
     @Test
     void everyTierRollsItsOwnTable() {

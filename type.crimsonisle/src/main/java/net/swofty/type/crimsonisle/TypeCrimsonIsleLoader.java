@@ -18,6 +18,7 @@ import net.swofty.type.crimsonisle.npcs.faction.RescueGuard;
 import net.swofty.type.crimsonisle.kuudra.KuudraPlayer;
 import net.swofty.type.crimsonisle.kuudra.KuudraRuns;
 import net.swofty.type.generic.redis.RedisOriginServer;
+import net.swofty.type.crimsonisle.matriarch.Matriarch;
 import net.swofty.type.crimsonisle.miniboss.CrimsonMinibossManager;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.tab.AreaServerModule;
@@ -67,6 +68,7 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
         RescueMission.initialize();
         DojoManager.initialize();
         KuudraRuns.initialize();
+        Matriarch.start(HypixelConst.getInstanceContainer());
     }
 
     private static void markWantedVillagers() {

@@ -10,7 +10,6 @@ import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonFaction;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
-import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.missions.crimsonisle.MissionBringElleItems;
@@ -75,7 +74,7 @@ public class NPCElle extends CrimsonNpc {
             case DRAGONTAIL -> missions.isCurrentlyActive(MissionExploreCrimsonIsle.ID);
             case CHIEFS_HUT, COMMUNITY_CENTER -> missions.hasCompleted(MissionExploreCrimsonIsle.ID);
             case FORGOTTEN_SKULL -> CrimsonIsleService.getData(player).getFaction() != null
-                    && !KuudraProgress.hasCompleted(player, KuudraTier.BASIC);
+                    && !KuudraTier.BASIC.isCompletedBy(player);
         };
     }
 

@@ -1,7 +1,8 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
 import lombok.Getter;
-import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
+import net.swofty.commons.StringUtility;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -25,6 +26,11 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
         this.requirements = List.copyOf(requirements);
     }
 
+    public static boolean canUse(SkyBlockItem item, SkyBlockPlayer player) {
+        return !item.hasComponent(ItemRequirementsComponent.class)
+                || item.getComponent(ItemRequirementsComponent.class).canUse(player);
+    }
+
     public boolean canUse(SkyBlockPlayer player) {
         return requirements.stream().allMatch(requirement -> requirement.isMet(player));
     }
@@ -40,18 +46,18 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
     }
 
     public record Requirement(Type type, String category, int level, String description) {
-        private static final Pattern KUUDRA = Pattern.compile("kuudra_tier=(\\w+)");
         private static final Pattern SLAYER = Pattern.compile("slayer_boss_type=(\\w+) level=(\\d+)");
+        private static final Pattern KUUDRA = Pattern.compile("kuudra_tier=(\\w+)");
 
         /**
          * Slayer and Kuudra requirements are written as {@code PENDING} entries with a {@code slayer_boss_type=wolf level=3}
-         * or {@code kuudra_tier=HOT} description. The item API calls the Basic Tier {@code NONE}.
+         * or {@code kuudra_tier=HOT} description. Hypixel calls the basic tier {@code NONE}.
          */
         public static Requirement parse(Type type, String category, int level, String description) {
             Matcher kuudra = KUUDRA.matcher(description);
             if (type == Type.PENDING && kuudra.matches()) {
-                KuudraTier tier = kuudra.group(1).equals("NONE") ? KuudraTier.BASIC : KuudraTier.valueOf(kuudra.group(1));
-                return new Requirement(Type.KUUDRA_TIER, tier.name(), tier.number(), description);
+                String tier = kuudra.group(1).equals("NONE") ? KuudraTier.BASIC.name() : kuudra.group(1);
+                return new Requirement(Type.KUUDRA, tier, 0, description);
             }
             Matcher slayer = SLAYER.matcher(description);
             if (type != Type.PENDING || !slayer.matches()) {
@@ -66,13 +72,13 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
 
         public boolean isMet(SkyBlockPlayer player) {
             if (type == Type.HEART_OF_THE_MOUNTAIN) return HotmService.data(player).getTier() >= level;
-            if (type == Type.KUUDRA_TIER) return KuudraProgress.hasCompleted(player, KuudraTier.valueOf(category));
             if (type == Type.SLAYER) {
                 SlayerType slayer = SlayerType.valueOf(category);
                 SlayerDefinition definition = SlayerRegistry.get(slayer);
                 return definition == null || !definition.enabled()
                         || SlayerService.slayerLevel(player, slayer) >= level;
             }
+            if (type == Type.KUUDRA) return KuudraTier.valueOf(category).isCompletedBy(player);
             if (type != Type.SKILL) return true;
             try {
                 SkillCategories skill = SkillCategories.valueOf(category);
@@ -82,14 +88,18 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             }
         }
 
+        public String loreDisplay() {
+            return type == Type.SKILL ? StringUtility.toNormalCase(category) + " Skill " + level : display();
+        }
+
         public String display() {
             return switch (type) {
                 case SKILL -> category.substring(0, 1) + category.substring(1).toLowerCase() + " " + level;
                 case DUNGEON_SKILL -> category + " level " + level;
                 case DUNGEON_TIER -> category + " floor " + level + " completion";
                 case SLAYER -> SlayerType.valueOf(category).categoryName() + " Slayer " + level;
-                case KUUDRA_TIER -> "Kuudra " + KuudraTier.valueOf(category).getDisplayName() + " Tier Completion";
                 case HEART_OF_THE_MOUNTAIN -> "Heart of the Mountain Tier " + level;
+                case KUUDRA -> "Kuudra " + StringUtility.toNormalCase(category) + " Tier Completion";
                 case PENDING -> description;
             };
         }
@@ -100,8 +110,8 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
         DUNGEON_SKILL,
         DUNGEON_TIER,
         SLAYER,
-        KUUDRA_TIER,
         HEART_OF_THE_MOUNTAIN,
+        KUUDRA,
         PENDING
     }
 }

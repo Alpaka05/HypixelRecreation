@@ -22,9 +22,12 @@ import net.swofty.commons.text.TextBody;
 import net.swofty.type.crimsonisle.kuudra.KuudraPerk.Route;
 import net.swofty.type.crimsonisle.npcs.NPCElle;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointBankData;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle.CrimsonIsleData;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamagedAttacked;
 import net.swofty.type.skyblockgeneric.hunting.AttributeDefinition;
@@ -63,6 +66,7 @@ public class KuudraRun {
     private static final int CLOSE_TICKS = 120 * 20;
     private static final int RESPAWN_TICKS = 20 * 20;
     private static final long RESPAWN_IMMUNITY_MS = 3_000;
+    private static final double MAXIMUM_MASTER_DAMAGE = 10;
     private static final double LAVA_MAX_HEALTH = 0.1;
     /** Players regenerate this share of their mana per second, which the Mana Aura raises. */
     private static final double MANA_REGENERATION = 0.02;
@@ -73,6 +77,8 @@ public class KuudraRun {
     private static final float BALLISTA_POINTS = KuudraBody.POINTS / 8;
     /** Unless he is stunned, Kuudra hardly takes damage from the Burning Tier on. */
     private static final double UNSTUNNED_MULTIPLIER = 0.05;
+    private static final float CHUNK_POINTS = KuudraBody.POINTS / 100;
+    private static final int CHUNK_EMERGED_TICKS = 20;
     private static final int CONSUMPTION_TICKS = 3 * 20;
     private static final int LAIR_SIDE_TICKS = 15 * 20;
     private static final int FUTILE_LINE_TICKS = 10 * 20;
@@ -92,6 +98,8 @@ public class KuudraRun {
     private final KuudraWaves waves = new KuudraWaves(this);
     @Getter
     private final KuudraCannons cannons = new KuudraCannons(this);
+    @Getter
+    private final KuudraChunks chunks = new KuudraChunks(this);
     private final KuudraTentacles tentacles = new KuudraTentacles(this);
     @Getter
     private final KuudraStomach stomach = new KuudraStomach(this);
@@ -118,6 +126,9 @@ public class KuudraRun {
     private boolean defeated;
     private int futileLineAtTick;
     private int lairSide;
+    /** Where the arena of the moment has its middle: on the platform, later in the lair. */
+    @Getter
+    private volatile Pos middle = KuudraArena.CENTER;
     private @Nullable Pos freeChest;
     private @Nullable Pos paidChest;
 
@@ -219,7 +230,11 @@ public class KuudraRun {
             sendBack(player);
             return;
         }
-        members.put(player.getUuid(), new KuudraMember(player));
+        KuudraMember member = new KuudraMember(player);
+        member.setTokens((int) CrimsonEssencePerk.HEADSTART.getValue(player));
+        member.setMasterDamage(Math.min(MAXIMUM_MASTER_DAMAGE, CrimsonEssencePerk.KUUDRA_MASTER.getValue(player)
+                * CrimsonIsleService.getData(player).getHighestKuudraWave(tier)));
+        members.put(player.getUuid(), member);
         player.leaveGhostState();
         elle.sendNPCMessage(player, "Talk with me to begin!");
     }
@@ -255,7 +270,7 @@ public class KuudraRun {
         startedAtTick = tick;
         elle("Okay adventurers, I will go and fish up Kuudra!",
                 "Head over to the main platform, I will join you when I get a bite!");
-        if (!members.values().stream().allMatch(member -> KuudraProgress.hasCompleted(member.getPlayer(), KuudraTier.BASIC))) {
+        if (!members.values().stream().allMatch(member -> KuudraTier.BASIC.isCompletedBy(member.getPlayer()))) {
             elle("Nope, that's just a Magmafish!");
         }
         elle("Wait... I think I've hooked onto something!", "Whatever it is, it sure is big! This might be it!", "Uh oh.");
@@ -327,6 +342,7 @@ public class KuudraRun {
             if (body.isSubmerged()) emerge();
             else submerge();
         }
+        chunks.tick();
         for (KuudraMember member : living()) tickEating(member);
     }
 
@@ -394,6 +410,16 @@ public class KuudraRun {
         return (float) left;
     }
 
+    /** A chunk hurts Kuudra, the less the higher the tier, and keeps him above the lava for longer. */
+    synchronized void onChunkExploded(KuudraMember member) {
+        if (phase != Phase.FIGHT || defeated || body.isSubmerged()) return;
+        double strength = 1 + member.perk(KuudraPerk.BOMBERMAN) / 100;
+        bodyChangesAtTick += (int) (CHUNK_EMERGED_TICKS * strength);
+        KuudraPlayer player = member.getPlayer();
+        float points = weaponDamageToKuudra(player, CHUNK_POINTS * strength / tier.number() * body.healthPerPoint());
+        if (points > 0) body.hit(player, new Damage(DamageType.EXPLOSION, null, player, player.getPosition(), points), points);
+    }
+
     void onBallistaShot(KuudraMember member) {
         shotsLeft--;
         boolean vulnerable = isVulnerable();
@@ -426,12 +452,14 @@ public class KuudraRun {
         waves.removeAll();
         tentacles.remove();
         supplies.remove();
+        chunks.remove();
         elle("What's happening? Why isn't he dying?");
         lines.getLast().then = this::fallIntoLair;
         elle("What just happened!? Is this Kuudra's real lair?", "....", "I'm not going down there... that's all you.");
     }
 
     private void fallIntoLair() {
+        middle = KuudraArena.LAIR;
         for (KuudraMember member : members.values()) {
             if (member.getPlayer().isGhost()) revive(member);
             member.setMounted(KuudraMember.NOT_MOUNTED);
@@ -512,12 +540,12 @@ public class KuudraRun {
         Pos position = player.getPosition();
         boolean below = position.y() < KuudraArena.LAIR.y() - 5;
         if (!below && instance().isChunkLoaded(position) && !instance().getBlock(position).compare(Block.LAVA)) return;
-        Pos middle = member.isInStomach() ? KuudraArena.STOMACH : isInLair() ? KuudraArena.LAIR : KuudraArena.CENTER;
+        Pos safe = member.isInStomach() ? KuudraArena.STOMACH : middle;
         if (below) {
-            player.teleport(middle);
+            player.teleport(safe);
             return;
         }
-        Vec inwards = middle.sub(position).asVec().withY(0);
+        Vec inwards = safe.sub(position).asVec().withY(0);
         if (!inwards.isZero()) player.setVelocity(inwards.normalize().mul(12).withY(20));
         if (isFighting() && tick % 10 == 0) player.damage(new Damage(DamageType.LAVA, null, null, position, (float) (player.getMaxHealth() * LAVA_MAX_HEALTH)));
     }
@@ -549,7 +577,8 @@ public class KuudraRun {
 
     public synchronized void onPunch(KuudraPlayer player, Entity target) {
         KuudraMember member = member(player);
-        if (member != null && !player.isGhost() && isFighting()) supplies.onPunch(member, target);
+        if (member == null || player.isGhost() || !isFighting()) return;
+        if (!supplies.onPunch(member, target)) chunks.onPunch(member, target);
     }
 
     public synchronized void onSwing(KuudraPlayer player) {
@@ -616,7 +645,7 @@ public class KuudraRun {
         if (member == null || player.isGhost() || !isFighting()) return 0;
         if (mob.getType() == KuudraMobType.TENTACLE) return 1;
         if (mob.getType() == KuudraMobType.WITHER_SENTRY && !type.equals(DamageType.PLAYER_ATTACK)) return 0;
-        double multiplier = 1 + member.perk(KuudraPerk.BONUS_DAMAGE) / 100;
+        double multiplier = (1 + member.perk(KuudraPerk.BONUS_DAMAGE) / 100) * (1 + member.getMasterDamage() / 100);
         return KuudraWaves.isImmune(mob) ? multiplier * member.perk(KuudraPerk.BLIGHT_SLAYER) / 100 : multiplier;
     }
 
@@ -728,7 +757,7 @@ public class KuudraRun {
         member.setFinalKilled(false);
         player.leaveGhostState();
         player.setImmuneUntil(System.currentTimeMillis() + RESPAWN_IMMUNITY_MS);
-        player.teleport(isInLair() ? KuudraArena.LAIR : KuudraArena.CENTER.add(0, 0, -12));
+        player.teleport(middle.add(0, 0, -8));
         broadcast(" <a>❣ {} <a>was revived!", player.getFullDisplayName());
     }
 
@@ -800,20 +829,19 @@ public class KuudraRun {
     // ------------------------------------------------------------------ end of the run
 
     private void finish(boolean success) {
-        boolean inLair = isInLair();
         phase = Phase.ENDED;
         elapsedTicks = tick - startedAtTick;
         closesAtTick = tick + CLOSE_TICKS;
         waves.removeAll();
         tentacles.remove();
         supplies.remove();
+        chunks.remove();
         cannons.remove();
         body.submerge();
         body.despawnQuietly();
         elle("Good job everyone. A hard fought battle come to an end. Let's get out of here before we run into any more trouble!");
         if (!success) lines.clear();
 
-        Pos middle = inLair ? KuudraArena.LAIR : KuudraArena.CENTER;
         freeChest = middle.add(-2, 0, 6);
         instance().setBlock(freeChest, Block.CHEST);
         if (success) {
@@ -834,6 +862,9 @@ public class KuudraRun {
             player.sendMessage(" ");
             player.sendMessage("                    <7>{} Tier <8>- <a>{}", tier.getDisplayName(), time());
             player.sendMessage("<sep>");
+            CrimsonIsleData data = CrimsonIsleService.getData(player);
+            data.recordKuudraWave(tier, waves.defeatedWaves());
+            CrimsonIsleService.save(player, data);
             if (success) KuudraProgress.complete(player, tier);
         }
         broadcast("<e>This instance closes in {} seconds! Talk to <c>Elle <e>or open a chest to leave earlier.", CLOSE_TICKS / 20);
@@ -854,7 +885,7 @@ public class KuudraRun {
             return;
         }
         if (paid && player.takeItem(tier.getKey(), 1) == null) {
-            player.sendMessage("<c>You need a {} to open this chest!", tier.getKey().getDisplayName());
+            player.sendMessage("<c>You need a {} <c>to open this chest!", KuudraLoot.itemName(tier.getKey()));
             return;
         }
         member.setChestClaimed(true);
@@ -936,6 +967,10 @@ public class KuudraRun {
     /** Frees the world once nobody is left in it. */
     synchronized boolean disposeIfEmpty() {
         if (!ready.isDone()) return false;
+        if (ready.isCompletedExceptionally()) {
+            arena.unregister();
+            return true;
+        }
         boolean abandoned = members.isEmpty() && (phase != Phase.LOBBY || tick > PARTY_WAIT_TICKS);
         if (!closed && !abandoned) return false;
         closed = true;

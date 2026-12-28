@@ -14,8 +14,10 @@ import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.text.TextBody;
 import net.swofty.type.crimsonisle.TypeCrimsonIsleLoader;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonFaction;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
+import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle.CrimsonIsleData;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -54,9 +56,11 @@ class KuudraRunTest {
         HypixelConst.setEventHandler(MinecraftServer.getGlobalEventHandler());
         SkyBlockLevelRequirement.loadFromYaml();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
-        List<Map<String, Object>> items = (List<Map<String, Object>>) YamlFileUtils
-                .loadYaml(new File("configuration/skyblock/items/kuudra.yml")).get("items");
-        items.forEach(item -> assertNotNull(ItemConfigParser.parseItem(item), String.valueOf(item.get("id"))));
+        for (String file : List.of("kuudra.yml", "crimson_faction_shop.yml")) {
+            List<Map<String, Object>> items = (List<Map<String, Object>>) YamlFileUtils
+                    .loadYaml(new File("configuration/skyblock/items/" + file)).get("items");
+            items.forEach(item -> assertNotNull(ItemConfigParser.parseItem(item), String.valueOf(item.get("id"))));
+        }
         for (KuudraTier tier : KuudraTier.values()) {
             SkyBlockLevelCause.getCauses().put("kuudra-" + tier.name(), new FixedLevelCause(tier.getSkyBlockXp()));
         }
@@ -74,6 +78,7 @@ class KuudraRunTest {
         assertTrue(KuudraArena.fromCenter(player.position) < KuudraArena.PLATFORM_RADIUS, "saved from the collapsing bridge");
         assertTrue(run.instance().getBlock(-102, 78, -160).air());
 
+        assertTrue(run.getBody().getBoundingBox().width() > 15, "big enough to be hit from the platform");
         hitKuudra(player, 1e9);
         assertEquals(KuudraBody.POINTS, run.getBody().getHealth());
         assertEquals(1, player.count("Damaging Kuudra directly is futile."));
@@ -81,6 +86,7 @@ class KuudraRunTest {
         recoverSupplies(player);
         assertEquals(1, player.count("(6/6)"));
         buildBallista(player);
+        tick(41);
         assertEquals(1, player.count("The Ballista is finally ready!"));
 
         int fuelings = 0;
@@ -91,7 +97,8 @@ class KuudraRunTest {
         }
         assertEquals(2, fuelings);
         assertEquals(1, player.count("KUUDRA DOWN!"));
-        assertEquals(1, crimson(player).getKuudraCompletions(KuudraTier.BASIC));
+        assertEquals(1, KuudraTier.BASIC.countCompletions(player));
+        assertTrue(crimson(player).getHighestKuudraWave(KuudraTier.BASIC) > 0);
 
         KuudraMember member = run.member(player);
         run.claim(member, true);
@@ -168,12 +175,14 @@ class KuudraRunTest {
 
         hitKuudra(player, 120_000_000);
         assertEquals(KuudraBody.LAIR_POINTS / 2, run.getBody().getHealth(), 1);
+        second.kill();
+        assertTrue(second.isGhost());
         hitKuudra(player, 121_000_000);
         tick(1);
         assertEquals(1, player.count("KUUDRA DOWN!"));
-        assertEquals(5, crimson(player).getKuudraCollection() - crimson(player).getKuudraCompletions(KuudraTier.BASIC)
-                - 2 * crimson(player).getKuudraCompletions(KuudraTier.HOT) - 3 * crimson(player).getKuudraCompletions(KuudraTier.BURNING)
-                - 4 * crimson(player).getKuudraCompletions(KuudraTier.FIERY));
+        assertFalse(second.isGhost());
+        assertTrue(second.position.distance(KuudraArena.LAIR) < 10, "the chests stand in the lair");
+        assertEquals(1 + 2 + 3 + 4 + 5, KuudraProgress.collection(player));
     }
 
     @Test
@@ -193,7 +202,7 @@ class KuudraRunTest {
         second.kill();
         assertFalse(run.isFighting());
         assertEquals(1, first.count("DEFEAT"));
-        assertEquals(0, crimson(first).getKuudraCompletions(KuudraTier.BASIC));
+        assertEquals(0, KuudraTier.BASIC.countCompletions(first));
         KuudraMember member = run.member(first);
         first.items.put(ItemType.KUUDRA_TIER_KEY, 1);
         run.claim(member, true);
@@ -238,7 +247,7 @@ class KuudraRunTest {
         player.position = KuudraArena.CANNONS.getFirst().add(0, 0, 1);
         run.onInteract(player, run.getCannons().getHitboxes().getFirst());
         tick(6);
-        player.lookAtPoint(tentacle.getPosition().add(0, 6, 0));
+        player.lookAtPoint(tentacle.getPosition().add(0, 14, 0));
         run.onSwing(player);
         health = tentacle.getHealth();
         KuudraMob target = tentacle;
@@ -274,6 +283,50 @@ class KuudraRunTest {
         assertEquals(List.of(KuudraMobType.OMEGAGMA), run.getWaves().alive().stream().map(KuudraMob::getType).toList());
     }
 
+    @Test
+    void chunksExplodeOnKuudra() throws Exception {
+        start(KuudraTier.HOT, 1);
+        KuudraTestPlayer player = players.getFirst();
+        recoverSupplies(player);
+        buildBallista(player);
+        tickUntil(400, () -> !run.getChunks().getChunks().isEmpty());
+        run.member(player).getPerks().put(KuudraPerk.BOMBERMAN, 5);
+        Entity chunk = run.getChunks().getChunks().getFirst().getHitbox();
+        player.position = chunk.getPosition().sub(0, 0, 1);
+        player.lookAtPoint(KuudraArena.BODY.add(0, 14, 0));
+        float before = run.getBody().getHealth();
+        run.onPunch(player, chunk);
+        assertTrue(run.getChunks().getChunks().isEmpty());
+        tickUntil(60, () -> run.getBody().getHealth() < before);
+        assertEquals(1_000 * 1.5 / 2, before - run.getBody().getHealth(), 1);
+    }
+
+    @Test
+    void essencePerksHelpInTheFight() throws Exception {
+        run = new KuudraRun(KuudraTier.BASIC, 1);
+        run.getReady().get(20, TimeUnit.SECONDS);
+        KuudraTestPlayer player = new KuudraTestPlayer("First", run);
+        players.add(player);
+        crimson(player).join(CrimsonFaction.MAGE);
+        crimson(player).recordKuudraWave(KuudraTier.HOT, 50);
+        Essence.CRIMSON.add(player, 6_100);
+        assertTrue(CrimsonEssencePerk.HEADSTART.upgrade(player));
+        assertTrue(CrimsonEssencePerk.KUUDRA_MASTER.upgrade(player));
+        Essence.CRIMSON.add(player, 1_000);
+        assertTrue(CrimsonEssencePerk.STRONGARM.upgrade(player));
+        run.join(player);
+        assertEquals(10, run.member(player).getTokens());
+        run.toggleReady(player);
+        tickUntil(600, run::isFighting);
+
+        KuudraMob follower = run.getWaves().spawn(KuudraMobType.FOLLOWER, KuudraArena.CENTER);
+        assertEquals(1.05, run.damageMultiplier(player, follower, DamageType.PLAYER_ATTACK), 1e-9);
+        KuudraCrate crate = run.getSupplies().getCrates().getFirst();
+        double before = KuudraArena.fromCenter(crate.position());
+        player.onReelIn(crate.position());
+        assertEquals(7 * 1.1, before - KuudraArena.fromCenter(crate.position()), 1e-6);
+    }
+
     // ------------------------------------------------------------------ steps of a fight
 
     private void start(KuudraTier tier, int size) throws Exception {
@@ -286,7 +339,7 @@ class KuudraRunTest {
             data.join(CrimsonFaction.MAGE);
             data.changeReputation(CrimsonFaction.MAGE, 12_000);
             for (KuudraTier lower : KuudraTier.values()) {
-                if (lower.compareTo(tier) < 0) data.getKuudraCompletions().put(lower, 1);
+                if (lower.compareTo(tier) < 0) lower.addCompletion(player);
             }
             run.join(player);
             assertNotNull(run.member(player), player.messages.toString());

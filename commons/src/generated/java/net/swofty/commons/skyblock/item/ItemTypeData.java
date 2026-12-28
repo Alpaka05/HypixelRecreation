@@ -3500,7 +3500,7 @@ final class ItemTypeData {
     MATERIALS[1733] = Material.STICK;
     RARITIES[1733] = Rarity.RARE;
     MATERIALS[1734] = Material.RABBIT_STEW;
-    RARITIES[1734] = Rarity.COMMON;
+    RARITIES[1734] = Rarity.SPECIAL;
     MATERIALS[1735] = Material.IRON_SWORD;
     RARITIES[1735] = Rarity.RARE;
     MATERIALS[1736] = Material.PLAYER_HEAD;

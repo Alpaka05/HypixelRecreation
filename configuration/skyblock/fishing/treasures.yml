@@ -130,7 +130,9 @@ treasures:
       - { itemId: ENCHANTED_BLAZE_ROD, weight: 40, amount: 1, skillXp: 25 }
       - { itemId: WHIPPED_MAGMA_CREAM, weight: 40, amount: 1, skillXp: 25 }
       - { itemId: FLAMES, weight: 50, amount: 4, maxAmount: 8, skillXp: 25 }
+      - { itemId: HEAVY_PEARL, weight: 5, amount: 3, skillXp: 25 }
       - { itemId: COINS, weight: 5, amount: 100000, maxAmount: 250000, skillXp: 25 }
     OUTSTANDING:
+      - { itemId: HEAVY_PEARL, weight: 50, amount: 9, skillXp: 25 }
       - { itemId: COINS, weight: 25, amount: 500000, maxAmount: 1000000, skillXp: 25 }
       - { itemId: FLAMES, weight: 50, amount: 16, skillXp: 25 }

@@ -3,9 +3,14 @@ package net.swofty.type.skyblockgeneric.item.set;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.generic.data.datapoints.DatapointMapStringLong;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -51,8 +56,39 @@ public enum KuudraTier {
         return piece == null ? BASIC : piece.tier();
     }
 
+    public static boolean isKuudraArmor(ItemType type) {
+        return TIERED_PIECES.containsKey(type);
+    }
+
     public int number() {
         return ordinal() + 1;
+    }
+
+    /** Beating a higher tier of the boss also counts for the ones below it. */
+    public boolean isCompletedBy(SkyBlockPlayer player) {
+        Map<String, Long> completions = completions(player).getValue();
+        return Arrays.stream(values())
+                .filter(tier -> tier.compareTo(this) >= 0)
+                .anyMatch(tier -> completions.containsKey(tier.name()));
+    }
+
+    public void addCompletion(SkyBlockPlayer player) {
+        DatapointMapStringLong datapoint = completions(player);
+        Map<String, Long> completions = new HashMap<>(datapoint.getValue());
+        completions.put(name(), countCompletions(player) + 1);
+        datapoint.setValue(completions);
+    }
+
+    public long countCompletions(SkyBlockPlayer player) {
+        // Counts read back from JSON are integers, whatever the map claims to hold.
+        Map<String, ? extends Number> stored = completions(player).getValue();
+        Number count = stored.get(name());
+        return count == null ? 0 : count.longValue();
+    }
+
+    private static DatapointMapStringLong completions(SkyBlockPlayer player) {
+        return player.getSkyblockDataHandler()
+                .get(SkyBlockDataHandler.Data.KUUDRA_COMPLETIONS, DatapointMapStringLong.class);
     }
 
     private record TieredPiece(ItemType basic, KuudraTier tier) {

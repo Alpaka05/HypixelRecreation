@@ -138,6 +138,11 @@ public class KuudraLoot {
         return possible.getLast().reward(tier);
     }
 
+    /** The name of an item as configured, in the color of its rarity. */
+    static Text itemName(ItemType type) {
+        return Text.of("<color:{}>{}", type.rarity.getColor(), new SkyBlockItem(type).getDisplayName());
+    }
+
     enum Kind {
         ITEM, ESSENCE, SHARD, MANA_BOOK, ULTIMATE_BOOK
     }
@@ -183,8 +188,7 @@ public class KuudraLoot {
                 case MANA_BOOK, ULTIMATE_BOOK -> Text.of("<f>Enchanted Book (<9>{} {}<f>)",
                         StringUtility.toNormalCase(id), StringUtility.getAsRomanNumeral(level));
                 case ITEM -> {
-                    ItemType type = ItemType.valueOf(id);
-                    Text name = Text.of("<color:{}>{}", type.rarity.getColor(), type.getDisplayName());
+                    Text name = itemName(ItemType.valueOf(id));
                     yield amount == 1 ? name : Text.of("{} <8>x{}", name, amount);
                 }
             };

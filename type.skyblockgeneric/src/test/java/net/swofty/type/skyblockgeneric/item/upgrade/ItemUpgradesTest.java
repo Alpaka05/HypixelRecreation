@@ -3,8 +3,11 @@ package net.swofty.type.skyblockgeneric.item.upgrade;
 import net.minestom.server.MinecraftServer;
 import net.swofty.commons.YamlFileUtils;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AbilityComponent;
@@ -91,6 +94,21 @@ class ItemUpgradesTest {
         assertTrue(prestige.requirements().stream().anyMatch(cost ->
                 cost.requirementData().equals(new ItemRequirement(ItemType.KUUDRA_TEETH, 10))));
         assertTrue(prestige.requirements().stream().anyMatch(cost -> cost.requirementData().equals(2_000_000)));
+    }
+
+    @Test
+    void prestigingKeepsEnchantmentsAndHotPotatoBooks() {
+        SkyBlockItem item = new SkyBlockItem(ItemType.TERROR_BOOTS);
+        item.getAttributeHandler().setUpgradeLevel(10);
+        item.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(EnchantmentType.GROWTH, 5));
+        item.getAttributeHandler().getHotPotatoBookData().setPotatoType(PotatoType.ARMOR);
+        item.getAttributeHandler().getHotPotatoBookData().addAmount(ItemType.HOT_POTATO_BOOK, 10);
+
+        SkyBlockItem prestiged = new SkyBlockItem(ItemUpgrades.next(item).result().getItemStack());
+
+        assertEquals(ItemType.HOT_TERROR_BOOTS, prestiged.getItemType());
+        assertEquals(5, prestiged.getAttributeHandler().getEnchantment(EnchantmentType.GROWTH).level());
+        assertEquals(10, prestiged.getAttributeHandler().getHotPotatoBookData().getTotalAmount());
     }
 
     @Test

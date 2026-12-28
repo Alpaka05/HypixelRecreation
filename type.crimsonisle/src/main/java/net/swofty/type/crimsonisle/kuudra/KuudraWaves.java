@@ -57,6 +57,7 @@ class KuudraWaves {
     private int startedAtTick;
     private int nextSpecialAtTick = Integer.MAX_VALUE;
     private int specials;
+    private int wave;
 
     void start() {
         startedAtTick = run.getTick();
@@ -64,6 +65,11 @@ class KuudraWaves {
 
     void startSpecials() {
         nextSpecialAtTick = run.getTick() + SPECIAL_TICKS;
+    }
+
+    /** The waves before the current one. */
+    int defeatedWaves() {
+        return Math.max(0, wave - 1);
     }
 
     List<KuudraMob> alive() {
@@ -80,7 +86,10 @@ class KuudraWaves {
     void tick() {
         int elapsed = run.getTick() - startedAtTick;
         if (!run.isInLair()) {
-            if (elapsed % WAVE_TICKS == 0) spawnWave(elapsed / 20);
+            if (elapsed % WAVE_TICKS == 0) {
+                wave++;
+                spawnWave(elapsed / 20);
+            }
             if (run.getTick() >= nextSpecialAtTick) {
                 nextSpecialAtTick = run.getTick() + SPECIAL_TICKS;
                 spawnSpecial();

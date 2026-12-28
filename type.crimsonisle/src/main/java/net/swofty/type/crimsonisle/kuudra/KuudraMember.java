@@ -42,6 +42,9 @@ public class KuudraMember {
     private int mounted = NOT_MOUNTED;
     private int nextShotAtTick;
     private int lastPunchTick;
+    private int freshToolsUntilTick;
+    /** Extra damage against minions in percent from the Kuudra Master essence perk. */
+    private double masterDamage;
 
     private int eatenAtTick;
     private int consumedTicks;

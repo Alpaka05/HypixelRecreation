@@ -124,6 +124,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Getter
     @Setter
     private boolean inChallenge = false;
+
+    /** Gear, skills and effects do nothing, as inside the Matriarch's stomach. */
+    @Getter
+    @Setter
+    private boolean reducedToBaseStatistics = false;
     private static final Tag<Integer> fallHeight = Tag.Integer("fallHeight");
 
     private static final Pattern SACK_PATTERN = Pattern.compile("^(?:(SMALL|MEDIUM|LARGE|ENCHANTED)_)?(.+?)_SACK$");

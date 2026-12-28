@@ -80,6 +80,13 @@ public class KuudraBody extends SkyBlockMob {
         return points > 0 && hit(player, damage, points);
     }
 
+    boolean covers(Pos position) {
+        double halfWidth = getBoundingBox().width() / 2;
+        double height = position.y() - getPosition().y();
+        return !submerged && height >= 0 && height <= getBoundingBox().height()
+                && Math.abs(position.x() - getPosition().x()) <= halfWidth && Math.abs(position.z() - getPosition().z()) <= halfWidth;
+    }
+
     boolean hit(KuudraPlayer player, Damage cause, float points) {
         return super.damage(new Damage(cause.getType(), null, player, cause.getSourcePosition(), Math.min(points, getHealth() - 1)));
     }

@@ -8,9 +8,12 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BoxOfJunk;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.GUISkyBlockMenu;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.utility.JerryInformation;
 
@@ -50,6 +53,9 @@ public class InteractableRegistry {
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());
+        register("MATRIARCHS_PERFUME", InteractableItemConfig.builder().rightClickHandler((player, item) -> {
+            if (CrimsonIsleService.applyPerfume(player)) consumeHeld(player, item);
+        }).build());
         register("BLAZE_DAGGER_ATTUNE", InteractableItemConfig.builder().rightClickHandler(
                 net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers::attune
         ).build());
@@ -114,15 +120,19 @@ public class InteractableRegistry {
     private static void registerBaitBox(String kind, ItemType bait) {
         register("OPEN_BOX_OF_FISHING_BAIT_" + kind, InteractableItemConfig.builder().rightClickHandler(
                 (player, item) -> {
-                    if (item.getAmount() > 1) {
-                        item.setAmount(item.getAmount() - 1);
-                        player.setItemInHand(item);
-                    } else {
-                        player.setItemInMainHand(ItemStack.AIR);
-                    }
+                    consumeHeld(player, item);
                     player.addAndUpdateItem(bait, BAITS_PER_BOX);
                 }
         ).build());
+    }
+
+    private static void consumeHeld(SkyBlockPlayer player, SkyBlockItem item) {
+        if (item.getAmount() > 1) {
+            item.setAmount(item.getAmount() - 1);
+            player.setItemInHand(item);
+        } else {
+            player.setItemInMainHand(ItemStack.AIR);
+        }
     }
 
     public static void register(String id, InteractableItemConfig handler) {

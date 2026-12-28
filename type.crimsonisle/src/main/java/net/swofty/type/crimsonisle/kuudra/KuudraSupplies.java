@@ -10,6 +10,7 @@ import net.minestom.server.entity.metadata.other.InteractionMeta;
 import net.minestom.server.instance.block.Block;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
 
 import java.time.Duration;
@@ -33,6 +34,7 @@ class KuudraSupplies {
 
     private static final double PROGRESS_PER_PUNCH = 3;
     private static final int PUNCH_COOLDOWN_TICKS = 4;
+    private static final int FRESH_TOOLS_TICKS = 5 * 20;
     private static final double SLAM_PROGRESS_LOSS = 10;
     private static final double MOB_PROGRESS_LOSS = 1;
     private static final List<String> SLAM_LINES = List.of("BRUH", "That's a lot of damage!",
@@ -87,7 +89,8 @@ class KuudraSupplies {
                 .filter(crate -> Math.hypot(crate.position().x() - hook.x(), crate.position().z() - hook.z()) <= HOOK_REACH)
                 .findFirst()
                 .ifPresent(crate -> {
-                    crate.pull(PULL_BLOCKS * (1 + run.member(player).perk(KuudraPerk.STEADY_HANDS) / 100));
+                    crate.pull(PULL_BLOCKS * (1 + run.member(player).perk(KuudraPerk.STEADY_HANDS) / 100)
+                            * (1 + CrimsonEssencePerk.STRONGARM.getValue(player) / 100));
                     run.playSound("entity.generic.splash", 1F);
                 });
     }
@@ -227,7 +230,14 @@ class KuudraSupplies {
         if (!run.isBuilding() || run.getTick() < buildsFromTick || !member.getPlayer().isSneaking() || pile.progress >= 100
                 || run.getTick() - member.getLastPunchTick() < PUNCH_COOLDOWN_TICKS) return true;
         member.setLastPunchTick(run.getTick());
-        pile.build(PROGRESS_PER_PUNCH * (1 + member.perk(KuudraPerk.BALLISTA_MECHANIC) / 100) * (1 + organ(member, 1) / 100));
+        KuudraPlayer player = member.getPlayer();
+        if (run.getTick() >= member.getFreshToolsUntilTick()
+                && run.random().nextDouble() * 100 < CrimsonEssencePerk.FRESH_TOOLS.getValue(player)) {
+            member.setFreshToolsUntilTick(run.getTick() + FRESH_TOOLS_TICKS);
+            player.sendMessage("<a>Your Fresh Tools Perk bonus doubles your building speed for the next {} seconds!", FRESH_TOOLS_TICKS / 20);
+        }
+        pile.build(PROGRESS_PER_PUNCH * (1 + member.perk(KuudraPerk.BALLISTA_MECHANIC) / 100) * (1 + organ(member, 1) / 100)
+                * (run.getTick() < member.getFreshToolsUntilTick() ? 2 : 1));
         run.playSound("block.anvil.use", 1.5F);
         if (progress() >= 100) run.onBallistaBuilt();
         return true;
