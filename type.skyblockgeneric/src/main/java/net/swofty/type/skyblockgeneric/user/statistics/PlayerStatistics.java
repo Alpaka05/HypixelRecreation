@@ -61,6 +61,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CrimsonWeapons;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
@@ -248,7 +249,8 @@ public class PlayerStatistics {
                 return ItemStatistics.empty();
         }
 
-        return ItemStatistics.add(CrimsonWeapons.getStatistics(item, enemy), itemStatistics(item, causer, enemy));
+        ItemStatistics passives = ItemStatistics.add(CrimsonWeapons.getStatistics(item, enemy), WeaponPassives.statistics(player, item));
+        return ItemStatistics.add(passives, itemStatistics(item, causer, enemy));
     }
 
     public ItemStatistics petStatistics(@Nullable LivingEntity entity) {
@@ -484,6 +486,10 @@ public class PlayerStatistics {
             sourceType, StatisticModifierType.BASIC, parent, material, texture);
         addModifier(modifiers, parent + " Passive", item.getAttributeHandler().getExtraDynamicStatistics(),
             sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
+        if (sourceType == StatisticSourceType.HELD_ITEM) {
+            addModifier(modifiers, parent + " Passive", WeaponPassives.statistics(player, item),
+                sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
+        }
 
         if (item.getAttributeHandler().getReforge() != null) {
             addModifier(modifiers, item.getAttributeHandler().getReforge().getName() + " Reforge",
@@ -765,9 +771,9 @@ public class PlayerStatistics {
     public static double defenseMultiplier(ItemStatistics enemyStatistics, @Nullable LivingEntity enemy) {
         double enemyDefense = enemyStatistics.getOverall(ItemStatistic.DEFENSE);
 
-        if (enemy instanceof SkyBlockMob) {
+        if (enemy instanceof SkyBlockMob mob) {
             double lethalityReduction = LethalityDebuff.getTotalDefenseReduction(enemy.getUuid());
-            enemyDefense *= (1 - lethalityReduction);
+            enemyDefense *= Math.max(0, 1 - lethalityReduction - mob.getBrokenDefense());
         }
 
         return enemyDefense > 0 ? 100 / (100 + enemyDefense) : 1;

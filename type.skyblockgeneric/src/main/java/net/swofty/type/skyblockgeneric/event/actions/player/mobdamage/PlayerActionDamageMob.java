@@ -67,6 +67,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         damage *= AccessoryEffects.meleeDamageMultiplier(player, mob);
         boolean critical = hit.getValue();
         damage *= ReforgeBonuses.meleeMultiplier(player, heldItem, mob, critical);
+        damage *= WeaponPassives.criticalMultiplier(heldItem, player, mob, critical);
 
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);

@@ -47,8 +47,8 @@ public final class LoreText {
         public static final String REFORGE_BONUS = "reforge_bonus";
         public static final String RECIPES = "recipes";
         public static final String REFORGEABLE = "reforgeable";
-        public static final String SOULBOUND = "soulbound";
         public static final String REQUIREMENTS = "requirements";
+        public static final String SOULBOUND = "soulbound";
         public static final String STATS_WHEN_SHOT = "stats_when_shot";
         public static final String UNFINISHED = "unfinished";
         public static final String DYE_COLOR = "dye_color";

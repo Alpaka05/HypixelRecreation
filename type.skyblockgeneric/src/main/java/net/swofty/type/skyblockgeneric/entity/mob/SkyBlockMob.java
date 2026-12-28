@@ -110,6 +110,8 @@ public abstract class SkyBlockMob extends EntityCreature {
     private volatile long frozenUntil;
     private volatile long exposedUntil;
     private volatile double exposedMultiplier = 1;
+    private static final int MAX_BROKEN_DEFENSE_STACKS = 5;
+    private volatile int brokenDefenseStacks;
 
     /** Stops the mob from moving and attacking. It still takes damage and knockback. */
     public void freeze(long durationMs) {
@@ -125,6 +127,16 @@ public abstract class SkyBlockMob extends EntityCreature {
     public void expose(double multiplier, long durationMs) {
         exposedMultiplier = multiplier;
         exposedUntil = System.currentTimeMillis() + durationMs;
+    }
+
+    /** Takes another 10% of the mob's full defense away, up to five times. */
+    public void breakDefense() {
+        brokenDefenseStacks = Math.min(MAX_BROKEN_DEFENSE_STACKS, brokenDefenseStacks + 1);
+    }
+
+    /** The share of its defense the mob has lost. */
+    public double getBrokenDefense() {
+        return brokenDefenseStacks * 0.1;
     }
 
     public double getDamageTakenMultiplier() {

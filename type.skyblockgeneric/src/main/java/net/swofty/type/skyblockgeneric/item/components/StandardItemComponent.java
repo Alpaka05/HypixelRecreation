@@ -17,7 +17,8 @@ public class StandardItemComponent extends SkyBlockItemComponent {
 
         addInheritedComponent(new TrackedUniqueComponent());
         addInheritedComponent(new ExtraRarityComponent(this.type.getRarityDisplay()));
-        addInheritedComponent(new ReforgableComponent(this.type.getReforgeType()));
+        if (this.type.getReforgeType() != null)
+            addInheritedComponent(new ReforgableComponent(this.type.getReforgeType()));
         addInheritedComponent(new EnchantableComponent(this.type.getEnchantGroups(), true));
         if (this.type.getRuneApplicableTo() != null)
             addInheritedComponent(new RuneableComponent(this.type.getRuneApplicableTo()));
@@ -30,6 +31,8 @@ public class StandardItemComponent extends SkyBlockItemComponent {
     @Getter
     public enum StandardItemType {
         SWORD("SWORD", ReforgeType.SWORDS, List.of(EnchantItemGroups.SWORD), RuneableComponent.RuneApplicableTo.WEAPONS, PotatoType.WEAPONS),
+        LONGSWORD("LONGSWORD", ReforgeType.SWORDS, List.of(EnchantItemGroups.SWORD), RuneableComponent.RuneApplicableTo.WEAPONS, PotatoType.WEAPONS),
+        WAND("WAND", null, List.of(EnchantItemGroups.SWORD), RuneableComponent.RuneApplicableTo.WEAPONS, PotatoType.WEAPONS),
         BOW("BOW", ReforgeType.BOWS, List.of(EnchantItemGroups.BOW), RuneableComponent.RuneApplicableTo.WEAPONS, PotatoType.WEAPONS),
         PICKAXE("PICKAXE", ReforgeType.PICKAXES, List.of(EnchantItemGroups.TOOLS), RuneableComponent.RuneApplicableTo.WEAPONS, null),
         HOE("HOE", ReforgeType.HOES, List.of(EnchantItemGroups.TOOLS), RuneableComponent.RuneApplicableTo.HOES, null),

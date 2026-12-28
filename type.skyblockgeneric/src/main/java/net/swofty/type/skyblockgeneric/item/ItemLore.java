@@ -29,6 +29,7 @@ import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent
 import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.upgrade.DungeonStatistics;
@@ -114,6 +115,7 @@ public class ItemLore {
 		fillReforgeBonus(lore);
 		fillRecipes(lore);
 		fillReforgeable(lore);
+		fillRequirements(lore);
 		fillSoulbound(lore);
 		fillRequirements(lore);
 		fillStatsWhenShot(lore);
@@ -188,6 +190,7 @@ public class ItemLore {
 		ItemAttributeHandler handler = item.getAttributeHandler();
 		ItemStatistics statistics = handler.getStatistics();
 		ItemStatistics gemstones = Gemstone.getStatistics(item);
+		if (lore.viewer() != null) statistics = ItemStatistics.add(statistics, WeaponPassives.statistics(lore.viewer(), item));
 		TextBody.Section section = lore.section(LoreText.Sections.STATS);
 
 		if (AccessoryPower.isAccessory(item)) {
@@ -518,12 +521,10 @@ public class ItemLore {
 		SkyBlockPlayer viewer = lore.viewer();
 		if (viewer == null || !lore.item().hasComponent(ItemRequirementsComponent.class)) return;
 
-		for (ItemRequirementsComponent.Requirement requirement : lore.item()
-				.getComponent(ItemRequirementsComponent.class).getRequirements()) {
-			if (requirement.isMet(viewer)) continue;
-			lore.section(LoreText.Sections.REQUIREMENTS).line(Text.of(requirement.type() == ItemRequirementsComponent.Type.SKILL
-					? "<4>❣ <c>Requires <a>{}<c>." : "<4>❣ <c>Requires {}.", requirement.loreDisplay()));
-		}
+		TextBody.Section section = lore.section(LoreText.Sections.REQUIREMENTS);
+		lore.item().getComponent(ItemRequirementsComponent.class).getRequirements().stream()
+				.filter(requirement -> !requirement.isMet(viewer))
+				.forEach(requirement -> section.line(requirement.lore()));
 	}
 
 	private static void fillSoulbound(LoreText lore) {

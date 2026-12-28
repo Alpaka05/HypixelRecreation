@@ -11,20 +11,13 @@ import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.metadata.display.ItemDisplayMeta;
 import net.minestom.server.tag.Tag;
 import net.minestom.server.timer.TaskSchedule;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
-import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
-import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
-import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
-import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
-import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-import net.swofty.type.skyblockgeneric.utility.AttackService;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Map;
 
 /** Throw, the ability of the Halberd of the Shredded. */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
@@ -85,7 +78,7 @@ public final class HalberdThrow {
             thrown.teleport(next);
             for (Entity entity : thrown.getInstance().getNearbyEntities(next, 4)) {
                 if (entity instanceof SkyBlockMob mob && touches(mob, next)) {
-                    hit(player, mob, halberd, multiplier);
+                    AbilityDamage.meleeHit(player, mob, halberd, MELEE_DAMAGE_SHARE * multiplier);
                 }
             }
             return TaskSchedule.nextTick();
@@ -97,28 +90,6 @@ public final class HalberdThrow {
         double reach = mob.getBoundingBox().width() / 2 + HIT_MARGIN;
         return Math.abs(point.x() - feet.x()) <= reach && Math.abs(point.z() - feet.z()) <= reach
             && point.y() >= feet.y() - HIT_MARGIN && point.y() <= feet.y() + mob.getBoundingBox().height() + HIT_MARGIN;
-    }
-
-    private static void hit(SkyBlockPlayer player, SkyBlockMob mob, SkyBlockItem halberd, int multiplier) {
-        Map.Entry<Double, Boolean> melee = player.getStatistics().runPrimaryDamageFormula(mob.getStatistics(), player, mob);
-        double damage = melee.getKey() * MELEE_DAMAGE_SHARE * multiplier;
-        PlayerDamageMobValueUpdateEvent event = new PlayerDamageMobValueUpdateEvent(player, (float) damage, mob);
-        SkyBlockValueEvent.callValueUpdateEvent(event);
-        float dealt = ((Number) event.getValue()).floatValue();
-        if (!AttackService.applyHit(player, mob, dealt, melee.getValue())) {
-            return;
-        }
-
-        AttackService.scheduleExtraHits(player, mob, dealt, melee.getValue(),
-            player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY));
-        for (SkyBlockEnchantment enchantment : halberd.getAttributeHandler().getEnchantments().toList()) {
-            if (enchantment.type().getEnch() instanceof DamageEventEnchant enchant) {
-                enchant.onDamageDealt(player, mob, dealt, enchantment.level());
-            }
-        }
-        ZombieSlayerWeapon.onHit(player, halberd);
-        player.getPetData().dispatch(new PetEvent.MeleeDamageDealt(
-            player, player.getPetData().getEnabledPet(), mob, halberd, dealt));
     }
 
     /** 20 Mana for the first throw, twice as much for every consecutive one. */

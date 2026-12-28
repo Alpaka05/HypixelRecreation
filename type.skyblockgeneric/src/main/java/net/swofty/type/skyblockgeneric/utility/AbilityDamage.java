@@ -34,7 +34,7 @@ public final class AbilityDamage {
         Instance instance = mob.getInstance();
         if (instance == null || mob.isDead() || mob.isRemoved()) return;
 
-        double defense = Math.max(0, mob.getStatistics().getOverall(ItemStatistic.DEFENSE));
+        double defense = Math.max(0, mob.getStatistics().getOverall(ItemStatistic.DEFENSE)) * (1 - mob.getBrokenDefense());
         float dealt = (float) (damage * 100 / (100 + defense));
         Pos position = mob.getPosition();
         if (!mob.damage(new Damage(type, null, player, null, dealt))) return;

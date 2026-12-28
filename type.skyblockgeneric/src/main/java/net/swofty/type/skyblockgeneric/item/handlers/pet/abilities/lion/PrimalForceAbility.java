@@ -52,6 +52,7 @@ public final class PrimalForceAbility implements PetAbility {
         SkyBlockItem held = new SkyBlockItem(player.getItemInMainHand());
         if (!held.hasComponent(StandardItemComponent.class)) return false;
         StandardItemComponent.StandardItemType type = held.getComponent(StandardItemComponent.class).getType();
-        return type == StandardItemComponent.StandardItemType.SWORD || type == StandardItemComponent.StandardItemType.BOW;
+        return type == StandardItemComponent.StandardItemType.SWORD
+                || type == StandardItemComponent.StandardItemType.LONGSWORD || type == StandardItemComponent.StandardItemType.BOW;
     }
 }

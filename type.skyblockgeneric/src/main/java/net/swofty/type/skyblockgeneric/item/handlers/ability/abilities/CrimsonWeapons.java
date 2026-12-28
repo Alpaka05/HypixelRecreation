@@ -6,14 +6,12 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.LivingEntity;
-import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.server.tag.Tag;
 import net.minestom.server.timer.TaskSchedule;
-import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -23,7 +21,6 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility.AbilityActivation;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
-import net.swofty.type.skyblockgeneric.item.set.effects.BerserkerBerserkEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import net.swofty.type.skyblockgeneric.utility.AbilityDamage;
@@ -31,7 +28,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.ToDoubleFunction;
 
 /** The abilities of the weapons found on the Crimson Isle. */
 public final class CrimsonWeapons {
@@ -119,7 +115,7 @@ public final class CrimsonWeapons {
     }
 
     static void boost(SkyBlockPlayer player, String name, int seconds, ItemStatistics statistics) {
-        player.getStatistics().boostStatistic(TemporaryStatistic.builder().withStatistics(statistics)
+        player.getStatistics().refreshStatistic(TemporaryStatistic.builder().withStatistics(statistics)
                 .withExpirationInMs(seconds * 1000L).withDisplayName(name).build());
     }
 
@@ -184,7 +180,7 @@ public final class CrimsonWeapons {
     private static void firestorm(SkyBlockPlayer player, Instance instance, Pos center) {
         repeat(10, 20, _ -> {
             particles(instance, Particle.FLAME, center, 7, 60);
-            AbilityDamage.nearbyMobs(instance, center, 7).forEach(mob -> AbilityDamage.deal(player, mob, 4_200, 0));
+            AbilityDamage.nearbyMobs(instance, center, 7).forEach(mob -> AbilityDamage.deal(player, mob, 4_200, 0.3));
         });
     }
 
@@ -228,41 +224,5 @@ public final class CrimsonWeapons {
             player.playSuccessSound();
             return TaskSchedule.stop();
         });
-    }
-
-    private static final class HealthManaCost extends RegisteredAbility.AbilityManaCost {
-        private final int mana;
-        private final ToDoubleFunction<SkyBlockPlayer> health;
-        private final String healthDisplay;
-
-        private HealthManaCost(int mana, ToDoubleFunction<SkyBlockPlayer> health, String healthDisplay) {
-            super(mana);
-            this.mana = mana;
-            this.health = player -> health.applyAsDouble(player) * BerserkerBerserkEffect.healthCostMultiplier(player);
-            this.healthDisplay = healthDisplay;
-        }
-
-        @Override
-        public boolean canUse(SkyBlockPlayer player) {
-            return super.canUse(player) && player.getHealth() > health.applyAsDouble(player);
-        }
-
-        @Override
-        public void onUse(SkyBlockPlayer player, RegisteredAbility ability) {
-            if (mana > 0) super.onUse(player, ability);
-            player.setHealth((float) (player.getHealth() - health.applyAsDouble(player)));
-        }
-
-        @Override
-        public void onFail(SkyBlockPlayer player) {
-            if (!super.canUse(player)) super.onFail(player);
-            else player.sendMessage("<c>You don't have enough health to use this ability!");
-        }
-
-        @Override
-        public String getLoreDisplay() {
-            String healthLine = "<8>Health Cost: <c>" + healthDisplay;
-            return mana > 0 ? "<8>Mana Cost: <3>" + StringUtility.commaify(mana) + "\n" + healthLine : healthLine;
-        }
     }
 }

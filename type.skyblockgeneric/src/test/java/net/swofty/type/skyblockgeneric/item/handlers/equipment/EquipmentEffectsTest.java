@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.equipment;
 
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.damage.DamageType;
@@ -58,6 +59,7 @@ class EquipmentEffectsTest {
 
     @Test
     void statisticsAndEnchantmentsOfEquipmentCount() {
+        player.getSkills().setRaw(player, SkillCategories.ENCHANTING, 1_000_000D);
         double health = player.stat(ItemStatistic.HEALTH);
         double strength = player.stat(ItemStatistic.STRENGTH);
         SkyBlockItem necklace = new SkyBlockItem(ItemType.MOLTEN_NECKLACE);

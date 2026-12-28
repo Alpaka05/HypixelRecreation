@@ -134,8 +134,8 @@ class CrimsonGearTest {
     void requirementsAreSpelledLikeOnHypixel() {
         ItemRequirementsComponent requirements = new SkyBlockItem(ItemType.CRIMSON_HELMET).getComponent(ItemRequirementsComponent.class);
 
-        assertEquals(List.of("Combat Skill 22", "Kuudra Basic Tier Completion"), requirements.getRequirements().stream()
-                .map(ItemRequirementsComponent.Requirement::loreDisplay).toList());
+        assertEquals(List.of("❣ Requires Combat Skill 22.", "❣ Requires Kuudra Basic Tier Completion."), requirements.getRequirements().stream()
+                .map(requirement -> requirement.lore().plain()).toList());
     }
 
     @Test

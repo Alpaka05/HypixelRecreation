@@ -16,6 +16,7 @@ import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class AbilityRegistry {
@@ -108,15 +109,6 @@ public class AbilityRegistry {
             ))
         ));
 
-//		register(new RegisteredPassiveAbility(
-//				"BEJEWELED_BLADE",
-//				"Bejeweled Blade",
-//				"<7>Deals <a>+150% <7>damage to mobs on <b>Mining Islands.",
-//				List.of(new RegisteredPassiveAbility.Action<>(
-//
-//				))
-//		));
-
         register(new BuildersWandAbility());
         CrimsonWeapons.registerAll();
         register(new SoulcryAbility(EndermanKatana.VOIDEDGE));
@@ -156,6 +148,19 @@ public class AbilityRegistry {
         register(new IceSprayAbility("ICE_SPRAY_STARRED", 19_000));
         register(new EnderWarpAbility());
         register(new BonemerangAbility());
+        register(RicochetRoseAbility.heatSeekingRose());
+        register(RicochetRoseAbility.petalBarrage());
+        register(new DaggerThrowAbility());
+        register(new ShadowFuryAbility());
+        register(new GiantsSlamAbility());
+        register(new FlayAbility());
+        register(new SalvationAbility());
+        register(new AcupunctureAbility("ACUPUNCTURE", 1_500, 10, 200, 100));
+        register(new AcupunctureAbility("ACUPUNCTURE_JINXED", 2_222, 12, 180, 60));
+        register(HowlAbility.weirdTuba());
+        register(HowlAbility.weirderTuba());
+        register(new SplashYoFaceAbility());
+        register(new GorillaTacticsAbility());
 
         register(new RegisteredPassiveAbility("TEMPEST", "Tempest", (_, item) -> {
             int kills = item.getAttributeHandler().getBowKills();
@@ -175,6 +180,14 @@ public class AbilityRegistry {
         registerPassive("EXPLOSIVE_SHOT", "Explosive Shot", "<7>Creates an explosion on impact! Every Monster caught in this explosion takes the full damage of the weapon!");
         registerPassive("DRAGON_STALKER", "Dragon Stalker", "<7>Deal <a>15% <7>bonus damage to Dragons.");
         registerPassive(WeaponPassives.CLEAVE, "Cleave", "<7>When hitting an entity, monsters in a <a>3 <7>block range will be hit for a portion of that damage too.");
+        registerPassive("BANK_BRUISER", "Bank Bruiser", "<7>The <c>❁ Damage <7>of this weapon scales with the number of <6>Coins <7>in your bank. <8>(Capped at 1B)");
+        register(new RegisteredPassiveAbility("BEJEWELED_BLADE", "Bejeweled Blade",
+                (player, _) -> "<7>Deals <c>+150% ❁ Damage <7>to mobs on <6>Mining Islands<7>.\n\n<7>Current Damage Bonus: <a>"
+                        + String.format(Locale.US, "%.1f", player == null ? 0 : WeaponPassives.bankBruiserDamage(player)), List.of()));
+        registerPassive("GREED", "Greed", greed("<c>strength and damage bonus", "<c>120", "50,000,000"));
+        registerPassive("GREED_STARRED", "Greed", greed("<c>strength and damage bonus", "<c>225", "250,000,000"));
+        registerPassive("GREED_STAFF", "Greed", greed("<3>ability damage bonus", "<3>26,000", "100,000,000"));
+        registerPassive("GREED_STAFF_STARRED", "Greed", greed("<3>ability damage bonus", "<3>34,000", "500,000,000"));
         registerInfusion("ARROW_INFUSION_MAGMA", "<7>Consumes 1 <6>Magma Cream <7>from the <e>Inventory <7>to <a>double <7>the damage per shot.");
         registerInfusion("ARROW_INFUSION_SLIME", "<7>Will consume Slimeballs in your Inventory to deal <a>5x <7>damage to Magma Cubes and Slimes.");
         registerInfusion("ARROW_INFUSION_PRISMARINE", "<7>Consumes Prismarine Shards in your Inventory to deal <a>+300% <7>damage to Squids, Guardians and Elder Guardians.");
@@ -182,6 +195,11 @@ public class AbilityRegistry {
 
     private static void registerPassive(String id, String name, String description) {
         register(new RegisteredPassiveAbility(id, name, (_, _) -> description, List.of()));
+    }
+
+    private static String greed(String bonus, String maximum, String price) {
+        return "<7>The " + bonus + " <7>of this item is dependent on the price paid for it at the <5>Dark Auction<7>! The maximum bonus of this item is "
+                + maximum + " <7>if the bid was <6>" + price + " Coins <7>or higher!";
     }
 
     /** Shown in the lore only; the bow handler consumes the item when it shoots. */
