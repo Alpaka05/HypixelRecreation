@@ -159,6 +159,19 @@ public class DatapointPetData extends SkyBlockDatapoint<DatapointPetData.UserPet
                     .count();
         }
 
+        /** One to seven points per kind of pet for its best rarity, and one more if that pet is at its maximum level. */
+        public int getPetScore() {
+            Map<ItemType, Integer> scores = new HashMap<>();
+            for (SkyBlockItem pet : petsMap.keySet()) {
+                Rarity rarity = pet.getAttributeHandler().getRarity();
+                if (rarity.compareTo(Rarity.DIVINE) > 0) continue;
+                int score = rarity.ordinal() + 1;
+                if (pet.getAttributeHandler().getPetData().isMaxLevel(rarity)) score++;
+                scores.merge(pet.getAttributeHandler().getPotentialType(), score, Math::max);
+            }
+            return scores.values().stream().mapToInt(Integer::intValue).sum();
+        }
+
         public boolean hasActiveAbility(Class<? extends PetAbility> ability) {
             return getActivePets().stream().flatMap(pet -> getAbilities(pet).stream()).anyMatch(ability::isInstance);
         }

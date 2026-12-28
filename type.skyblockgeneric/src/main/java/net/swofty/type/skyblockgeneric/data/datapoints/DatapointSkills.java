@@ -69,7 +69,7 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
 
         @Override
         public PlayerSkills clone(PlayerSkills value) {
-            return new PlayerSkills(value.getSkills(), value.getSkillStatistics());
+            return new PlayerSkills(value.getSkills(), value.skillStatistics);
         }
     };
 
@@ -128,12 +128,16 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
         }
 
         /**
-         * Sets the player's skill statistics.
-         *
-         * @param statistics The new skill statistics to set.
+         * What the current levels grant. Older profiles stored a running total, which no longer matched
+         * once a reward was corrected.
          */
-        public void setStatistics(ItemStatistics statistics) {
-            skillStatistics = statistics;
+        public ItemStatistics getSkillStatistics() {
+            ItemStatistics total = ItemStatistics.empty();
+            for (SkillCategories category : skills.keySet()) {
+                if (getRaw(category) <= 0) continue;
+                total = ItemStatistics.add(total, category.asCategory().getStatistics(getCurrentLevel(category)));
+            }
+            return total;
         }
 
         /**

@@ -6,7 +6,6 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointDouble;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -14,6 +13,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public abstract class SkillCategory {
+    private ItemStatistics[] statisticsByLevel;
+
     public abstract Material getDisplayIcon();
 
     public abstract String getName();
@@ -28,6 +29,26 @@ public abstract class SkillCategory {
 
     public SkillReward getReward(int level) {
         return getRewards()[level - 1];
+    }
+
+    /** What all levels up to {@code level} grant together. */
+    public ItemStatistics getStatistics(int level) {
+        if (statisticsByLevel == null) {
+            ItemStatistics[] totals = new ItemStatistics[getHighestLevel() + 1];
+            totals[0] = ItemStatistics.empty();
+            for (int i = 1; i < totals.length; i++) {
+                totals[i] = totals[i - 1];
+                for (Reward reward : getReward(i).unlocks()) {
+                    if (reward instanceof BaseStatisticReward base) {
+                        totals[i] = totals[i].addBase(base.getStatistic(), base.amountAdded());
+                    } else if (reward instanceof AdditivePercentageStatisticReward additive) {
+                        totals[i] = totals[i].addAdditive(additive.getStatistic(), additive.amountAdded());
+                    }
+                }
+            }
+            statisticsByLevel = totals;
+        }
+        return statisticsByLevel[level];
     }
 
     public int getLevel(double rawExperience) {
@@ -132,11 +153,7 @@ public abstract class SkillCategory {
 
         @Override
         public void onUnlock(SkyBlockPlayer player) {
-            DatapointSkills.PlayerSkills skills = player.getSkills();
-            ItemStatistics statistics = ItemStatistics.builder()
-                    .withBase(getStatistic(), amountAdded())
-                    .build();
-            skills.setStatistics(ItemStatistics.add(skills.getSkillStatistics(), statistics));
+            // Counted from the level, see SkillCategory#getStatistics
         }
 
         public abstract ItemStatistic getStatistic();
@@ -152,11 +169,7 @@ public abstract class SkillCategory {
 
         @Override
         public void onUnlock(SkyBlockPlayer player) {
-            DatapointSkills.PlayerSkills skills = player.getSkills();
-            ItemStatistics statistics = ItemStatistics.builder()
-                .withAdditive(getStatistic(), amountAdded())
-                    .build();
-            skills.setStatistics(ItemStatistics.add(skills.getSkillStatistics(), statistics));
+            // Counted from the level, see SkillCategory#getStatistics
         }
 
         public abstract ItemStatistic getStatistic();

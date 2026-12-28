@@ -45,7 +45,7 @@ slayers:
     targetMobTypes: [ARTHROPOD]
     targetEntityTypes: [SPIDER, CAVE_SPIDER]
     levels:
-      - { level: 1, requiredXp: 5, title: Noob, skyblockXp: 15, stats: { CRITICAL_DAMAGE: 1 }, recipes: [SPIDER_RING] }
+      - { level: 1, requiredXp: 10, title: Noob, skyblockXp: 15, stats: { CRITICAL_DAMAGE: 1 }, recipes: [SPIDER_RING] }
       - { level: 2, requiredXp: 25, title: Novice, skyblockXp: 25, stats: { CRITICAL_DAMAGE: 1 }, recipes: [RECLUSE_FANG, TARANTULA_SILK] }
       - { level: 3, requiredXp: 200, title: Skilled, skyblockXp: 35, stats: { CRITICAL_DAMAGE: 1 }, recipes: [MEDIUM_SLAYER_SACK] }
       - { level: 4, requiredXp: 1000, title: Destroyer, skyblockXp: 50, stats: { CRITICAL_DAMAGE: 1 }, recipes: [TARANTULA_HELMET, TARANTULA_CHESTPLATE, TARANTULA_LEGGINGS, TARANTULA_BOOTS, TARANTULA_FANG] }
