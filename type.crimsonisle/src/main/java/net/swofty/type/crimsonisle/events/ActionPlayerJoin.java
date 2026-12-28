@@ -2,6 +2,10 @@ package net.swofty.type.crimsonisle.events;
 
 import lombok.SneakyThrows;
 import net.minestom.server.event.player.AsyncPlayerConfigurationEvent;
+import net.swofty.type.crimsonisle.kuudra.KuudraArena;
+import net.swofty.type.crimsonisle.kuudra.KuudraPlayer;
+import net.swofty.type.crimsonisle.kuudra.KuudraRun;
+import net.swofty.type.crimsonisle.kuudra.KuudraRuns;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -17,6 +21,13 @@ public class ActionPlayerJoin implements HypixelEventClass {
 
         final SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
 
+        KuudraRun run = KuudraRuns.takeInvitation(player.getUuid());
+        if (run != null) {
+            ((KuudraPlayer) player).setRun(run);
+            event.setSpawningInstance(run.instance());
+            player.setRespawnPoint(KuudraArena.ENTRY);
+            return;
+        }
         event.setSpawningInstance(HypixelConst.getInstanceContainer());
         player.setRespawnPoint(HypixelConst.getTypeLoader()
                 .getLoaderValues()
