@@ -143,6 +143,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_CARROT
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_FARMING_4000
   - amount: 5000
     rewards:
     - type: XP
@@ -415,6 +418,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_RAW_BEEF
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_HUSBANDRY_4000
   - amount: 2500
     rewards:
     - type: XP

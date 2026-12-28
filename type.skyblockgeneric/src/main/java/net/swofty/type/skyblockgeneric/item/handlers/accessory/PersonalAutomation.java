@@ -111,9 +111,13 @@ public final class PersonalAutomation {
             int kept = (int) (player.getSackCapacity(stored) * UNCOMPACTED_SHARE);
             int crafts = (player.getSackItems().getAmount(stored) - kept) / compaction.amount();
             int made = crafts * compaction.recipe().getResult().getAmount();
-            if (crafts <= 0 || !player.canInsertItemIntoSacks(result, made)) continue;
+            if (crafts <= 0) continue;
+            SkyBlockItem compacted = new SkyBlockItem(result, made);
+            boolean intoSack = player.canInsertItemIntoSacks(result, made);
+            if (!intoSack && !player.canFitItem(compacted.getItemStack())) continue;
             player.getSackItems().decrease(stored, crafts * compaction.amount());
-            player.getSackItems().increase(result, made);
+            if (intoSack) player.getSackItems().increase(result, made);
+            else player.addAndUpdateItem(compacted);
         }
     }
 

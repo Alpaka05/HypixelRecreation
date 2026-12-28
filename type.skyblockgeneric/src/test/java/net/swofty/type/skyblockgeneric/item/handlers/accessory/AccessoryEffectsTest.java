@@ -75,7 +75,8 @@ class AccessoryEffectsTest {
         MinecraftServer.init();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
         AccessoryRegistry.load(new File("../configuration/skyblock/accessories.yml"));
-        for (String file : List.of("accessories", "combat/slayer_drops.yml", "compactedItems.yml", "miscellaneous/end.yml")) {
+        for (String file : List.of("accessories", "combat/slayer_drops.yml", "compactedItems.yml", "miscellaneous/end.yml",
+                "sacks/miningSacks.yml")) {
             for (var yaml : file.endsWith(".yml") ? List.of(ITEMS.resolve(file).toFile())
                     : YamlFileUtils.getYamlFiles(ITEMS.resolve(file).toFile())) {
                 for (Map<String, Object> item : (List<Map<String, Object>>) YamlFileUtils.loadYaml(yaml).get("items")) {
@@ -239,6 +240,27 @@ class AccessoryEffectsTest {
             PersonalAutomation.receive(player, new SkyBlockItem(ItemType.COBBLESTONE, 60));
         }
         assertEquals(20, player.getAmountInInventory(ItemType.COBBLESTONE));
+        assertEquals(1, player.getAmountInInventory(ItemType.ENCHANTED_COBBLESTONE));
+    }
+
+    @Test
+    void sackCompactorsLeaveAQuarterOfTheSackAsItIs() {
+        SkyBlockRecipe<?> recipe = new SkyBlockItem(ItemType.ENCHANTED_COBBLESTONE)
+                .getComponent(CraftableComponent.class).getRecipes().getFirst();
+        recipe.setCanCraft(_ -> new SkyBlockRecipe.CraftingResult(true, null));
+        recipe.init();
+        SkyBlockItem compactor = new SkyBlockItem(ItemType.PERSONAL_COMPACTOR_MINING_4000);
+        PersonalAutomation.setFilter(compactor, List.of(ItemType.ENCHANTED_COBBLESTONE));
+        player.getInventory().setItemStack(0, compactor.getItemStack());
+        player.getInventory().setItemStack(1, new SkyBlockItem(ItemType.SMALL_MINING_SACK).getItemStack());
+        player.getStatistics().updateAccessoryStatistics();
+        int kept = player.getSackCapacity(ItemType.COBBLESTONE) / 4;
+        assertTrue(kept > 0);
+
+        player.giveLoot(new SkyBlockItem(ItemType.COBBLESTONE), kept + 159, null);
+        assertEquals(kept + 159, player.getSackItems().getAmount(ItemType.COBBLESTONE));
+        player.giveLoot(new SkyBlockItem(ItemType.COBBLESTONE), 1, null);
+        assertEquals(kept, player.getSackItems().getAmount(ItemType.COBBLESTONE));
         assertEquals(1, player.getAmountInInventory(ItemType.ENCHANTED_COBBLESTONE));
     }
 
