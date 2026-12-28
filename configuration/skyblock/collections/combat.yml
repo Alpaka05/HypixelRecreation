@@ -40,6 +40,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: FLAME_DISCOUNT
   - amount: 10000
     rewards:
     - type: XP
@@ -105,6 +108,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: INFINITE_QUIVER_DISCOUNT
   - amount: 10000
     rewards:
     - type: XP
@@ -214,6 +220,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: POWER_DISCOUNT
   - amount: 500
     rewards:
     - type: XP
@@ -389,6 +398,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: BLAST_PROTECTION_DISCOUNT
   - amount: 1000
     rewards:
     - type: XP
@@ -446,6 +458,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: FIRE_PROTECTION_DISCOUNT
   - amount: 1000
     rewards:
     - type: XP
@@ -608,6 +623,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: PUNCH_DISCOUNT
   - amount: 10000
     rewards:
     - type: XP

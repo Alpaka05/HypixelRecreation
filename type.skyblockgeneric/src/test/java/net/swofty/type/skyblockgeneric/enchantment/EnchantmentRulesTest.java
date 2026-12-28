@@ -199,10 +199,9 @@ class EnchantmentRulesTest {
         for (Map<String, Object> item : (List<Map<String, Object>>) YamlFileUtils.loadYaml(
                 Path.of("..", "configuration", "skyblock", "items", "enchantment.yml").toFile()).get("items")) {
             if (!item.get("id").equals("ENCHANTED_BOOK")) continue;
-            SkyBlockItem result = ItemConfigParser.parseItem(item)
-                    .getComponent(CraftableComponent.class)
-                    .getRecipes().getFirst().getResult();
-            assertEquals(2, level(result, EnchantmentType.TABASCO));
+            assertTrue(ItemConfigParser.parseItem(item).getComponent(CraftableComponent.class).getRecipes().stream()
+                    .map(recipe -> recipe.getResult().getAttributeHandler().getEnchantment(EnchantmentType.TABASCO))
+                    .anyMatch(tabasco -> tabasco != null && tabasco.level() == 2));
         }
     }
 

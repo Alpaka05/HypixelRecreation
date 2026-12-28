@@ -13,6 +13,8 @@ import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentRend;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentSoulEater;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentOverload;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -21,6 +23,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
+import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -31,6 +34,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.HitType;
+import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -77,6 +81,11 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
             damage *= boss.getAbility().arrowDamageMultiplier(new SkyBlockItem(shooter.getItemInMainHand()));
         }
         boolean critical = hit.getValue();
+        ItemAttributeHandler weapon = new SkyBlockItem(shooter.getItemInMainHand()).getAttributeHandler();
+        SkyBlockEnchantment overload = weapon.getEnchantment(EnchantmentType.OVERLOAD);
+        if (critical && overload != null && overload.isUsableBy(shooter)) {
+            damage *= EnchantmentOverload.megaCriticalMultiplier(overload.level(), playerStats.getOverall(ItemStatistic.CRITICAL_CHANCE));
+        }
 
         damage = shooter.getPetData().dispatch(new PetEvent.OutgoingDamage(shooter, null, mob, true, damage)).damage();
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(shooter, (float) damage, mob);
@@ -91,14 +100,17 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
                 + EndermanKatana.soulcryFerocity(shooter, mob);
         AttackService.scheduleExtraHits(shooter, mob, damageAmount, critical, ferocity, DamageType.ARROW);
 
+        weapon.getEnchantments()
+                .filter(enchantment -> enchantment.type().getEnch().getGroups().contains(EnchantItemGroups.BOW)
+                        && enchantment.isUsableBy(shooter))
+                .forEach(enchantment -> {
+                    if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant) {
+                        damageEventEnchant.onDamageDealt(shooter, mob, damageAmount, enchantment.level());
+                    }
+                });
+
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(shooter.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
         EnchantmentRend.onArrowHit(shooter, mob, damageAmount, critical);
-        for (SkyBlockEnchantment enchantment : mainHandItem.getAttributeHandler().getEnchantments().toList()) {
-            if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant) {
-                damageEventEnchant.onDamageDealt(shooter, mob, damageAmount, enchantment.level());
-            }
-        }
-
         SkyBlockItem pet = shooter.getPetData().getEnabledPet();
         shooter.getPetData().dispatch(new PetEvent.RangedDamageDealt(shooter, pet, mob, mainHandItem, damageAmount));
     }

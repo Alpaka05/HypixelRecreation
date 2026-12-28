@@ -9,6 +9,7 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.server.timer.TaskSchedule;
+import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -65,6 +66,7 @@ class SeaCreatureAttacks {
     private static void hit(SeaCreatureMob mob, SkyBlockPlayer player, double damage) {
         if (ArmorSetEffectDispatcher.preventsSeaCreatures(player)) return;
         double defense = Math.max(0, player.getDefense());
+        defense += ArmorEnchantments.bonusDefense(player, mob, defense, false);
         player.damage(new EntityDamage(mob, (float) (damage * 100 / (100 + defense))));
     }
 

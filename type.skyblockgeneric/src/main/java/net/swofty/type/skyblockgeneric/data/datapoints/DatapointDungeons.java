@@ -85,8 +85,12 @@ public class DatapointDungeons extends SkyBlockDatapoint<DatapointDungeons.Dunge
             return completions.getOrDefault(floor, 0);
         }
 
-        /** Books a finished run and returns the Catacombs experience it was worth. */
         public double complete(CatacombsFloor floor, DungeonClassType type, double baseXp, long epochDay) {
+            return complete(floor, type, baseXp, baseXp, epochDay);
+        }
+
+        /** Books a finished run and returns the Catacombs experience it was worth. */
+        public double complete(CatacombsFloor floor, DungeonClassType type, double baseXp, double earnedClassXp, long epochDay) {
             if (dailyDay != epochDay) {
                 dailyDay = epochDay;
                 dailyCompletions = 0;
@@ -94,7 +98,7 @@ public class DatapointDungeons extends SkyBlockDatapoint<DatapointDungeons.Dunge
             double earned = dailyCompletions < DAILY_BONUS_RUNS ? baseXp * DAILY_BONUS : baseXp;
             dailyCompletions++;
             catacombsXp += earned;
-            classXp.merge(type, baseXp, Double::sum);
+            classXp.merge(type, earnedClassXp, Double::sum);
             completions.merge(floor, 1, Integer::sum);
             return earned;
         }

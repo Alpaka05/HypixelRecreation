@@ -32,6 +32,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience;
+import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
@@ -567,7 +568,7 @@ public class PlayerStatistics {
                                   StatisticSourceType sourceType, List<StatisticModifier> modifiers) {
     }
 
-    private ItemStatistics equipmentStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
+    public ItemStatistics equipmentStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
         DatapointInventory inventory = player.getSkyblockDataHandler()
             .get(SkyBlockDataHandler.Data.INVENTORY, DatapointInventory.class);
         List<net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem> equipment = List.of(
@@ -914,6 +915,7 @@ public class PlayerStatistics {
                 }
 
                 updateMovementSpeed(player, statistics);
+                ArmorEnchantments.updateWaterAttributes(player);
                 player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE)
                         .setBaseValue(statistics.getOverall(ItemStatistic.SWING_RANGE));
 

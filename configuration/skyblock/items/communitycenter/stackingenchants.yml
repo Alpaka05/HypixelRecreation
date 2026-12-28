@@ -31,6 +31,33 @@ items:
     material: enchanted_book
     name: "Hecatomb"
     rarity: COMMON
+    lore:
+      - "\xA78Combinable in Anvil"
+      - ""
+      - "\xA79Hecatomb I"
+      - "\xA77Gain \xA7a+0.28% \xA7cCatacombs \xA77XP & \xA7a+0.56%"
+      - "\xA73Class \xA77XP, doubled on \xA7b\xA7lS+ \xA77runs."
+      - "\xA77Grants \xA7c+2.6❤ \xA77per 10 \xA7cCatacombs \xA77levels."
+      - ""
+      - "\xA7e▲ \xA77Hecatomb cannot be combined!"
     components:
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: ANVIL_COMBINABLE
+        handler_id: HECATOMB
+  - id: TOXOPHILITE
+    material: enchanted_book
+    name: "Toxophilite"
+    rarity: COMMON
+    lore:
+      - "\xA78Combinable in Anvil"
+      - ""
+      - "\xA79Toxophilite I"
+      - "\xA77Gain \xA7a3% \xA77extra Combat XP. Grants"
+      - "\xA79+3.7% Crit Chance\xA77."
+      - "\xA7850k Combat XP to tier up!"
+      - ""
+      - "\xA7e▲ \xA77Toxophilite cannot be combined!"
+    components:
+      - id: ENCHANTED
+      - id: ANVIL_COMBINABLE
+        handler_id: TOXOPHILITE

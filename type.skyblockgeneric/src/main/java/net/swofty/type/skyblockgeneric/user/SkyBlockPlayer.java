@@ -2,6 +2,9 @@ package net.swofty.type.skyblockgeneric.user;
 
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentBank;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLastStand;
+import net.minestom.server.entity.damage.Damage;
+import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -85,7 +88,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
@@ -119,6 +124,14 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Setter
     private SkyBlockGardenHandle skyBlockGarden;
     private static final float VITALITY_REGENERATION_PER_SECOND = 0.05F;
+    private static final long VITALITY_CONVERSION_MS = 10_000;
+    private static final long COMBAT_DURATION_MS = 10_000;
+    private final Queue<VitalityUse> vitalityUses = new ConcurrentLinkedQueue<>();
+    private volatile long lastCombat;
+
+    private record VitalityUse(float amount, long expiresAt) {
+    }
+
     /**
      * Set while the player is inside a challenge arena outside the island's regions, where the
      * SkyBlock Menu is replaced and straying is allowed.
@@ -876,8 +889,37 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public void spendVitality(float amount) {
-        vitality = Math.max(0, vitality - amount);
+        float used = Math.min(vitality, amount);
+        vitality -= used;
         vitalityDiscovered = true;
+        vitalityUses.add(new VitalityUse(used, System.currentTimeMillis() + VITALITY_CONVERSION_MS));
+        ArmorEnchantments.onVitalityUsed(this, used);
+    }
+
+    /** The Vitality spent within the last 10 seconds, which the Vitality enchantments convert. */
+    public double getRecentlyUsedVitality() {
+        long now = System.currentTimeMillis();
+        vitalityUses.removeIf(use -> use.expiresAt() < now);
+        return vitalityUses.stream().mapToDouble(VitalityUse::amount).sum();
+    }
+
+    public void enterCombat() {
+        lastCombat = System.currentTimeMillis();
+    }
+
+    public boolean isInCombat() {
+        return System.currentTimeMillis() - lastCombat < COMBAT_DURATION_MS;
+    }
+
+    @Override
+    public boolean damage(@NotNull Damage damage) {
+        damage.setAmount(ArmorEnchantments.reduceEnvironmentalDamage(this, damage));
+        boolean damaged = super.damage(damage);
+        if (damaged && damage.getAttacker() instanceof SkyBlockMob mob) {
+            enterCombat();
+            ArmorEnchantments.onDamagedByMob(this, mob, damage.getAmount());
+        }
+        return damaged;
     }
 
     public void refundVitality(float amount) {

@@ -1,11 +1,13 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
 import net.minestom.server.entity.EntityProjectile;
+import net.minestom.server.entity.EntityType;
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -20,6 +22,8 @@ public class PlayerActionMobProjectileDamage implements HypixelEventClass {
         }
 
         if (CrimsonEquipment.reflectsFireball(player, projectile.getEntityType())) return;
-        PlayerActionDamagedAttacked.damagePlayer(mob, player, false);
+        if (PlayerActionDamagedAttacked.damagePlayer(mob, player, false) && projectile.getEntityType() == EntityType.ARROW) {
+            ArmorEnchantments.onDamagedByArrow(player, mob);
+        }
     }
 }

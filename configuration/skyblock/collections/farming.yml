@@ -197,11 +197,17 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: PIERCING_DISCOUNT
   - amount: 10000
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: THORNS_DISCOUNT
   - amount: 25000
     rewards:
     - type: XP
@@ -278,11 +284,17 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: PROJECTILE_PROTECTION_DISCOUNT
   - amount: 100
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: FEATHER_FALLING_DISCOUNT
   - amount: 250
     rewards:
     - type: XP
@@ -309,6 +321,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: DRAGON_TRACER_DISCOUNT
   - amount: 10000
     rewards:
     - type: XP
@@ -322,6 +337,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: SNIPE_DISCOUNT
   - amount: 50000
     rewards:
     - type: XP

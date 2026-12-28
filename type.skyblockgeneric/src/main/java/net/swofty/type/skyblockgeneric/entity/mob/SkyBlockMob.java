@@ -303,6 +303,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         boolean toReturn = super.damage(damage);
 
         if (toReturn && damage.getAttacker() instanceof SkyBlockPlayer player) {
+            player.enterCombat();
             double dealt = Math.max(0, healthBefore - getHealth());
             if (dealt > 0) damageContributions.merge(player.getUuid(), dealt, Double::sum);
             if (damage.getType().equals(DamageType.MAGIC)) {

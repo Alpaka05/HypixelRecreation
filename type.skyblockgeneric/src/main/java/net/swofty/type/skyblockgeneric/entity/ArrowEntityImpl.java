@@ -18,7 +18,10 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.utility.ScheduleUtility;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentPiercing;
+import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.event.custom.ArrowHitBlockEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
@@ -27,7 +30,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
 
 public class ArrowEntityImpl extends LivingEntity {
@@ -47,6 +53,11 @@ public class ArrowEntityImpl extends LivingEntity {
     };
     @Setter
     private double homingRange;
+    @Setter
+    private double dragonHomingRange;
+    @Setter
+    private boolean piercing;
+    private final Set<Entity> piercedTargets = new HashSet<>();
 
     public ArrowEntityImpl(Entity player, SkyBlockItem arrowItem) {
         super(EntityType.ARROW);
@@ -75,9 +86,10 @@ public class ArrowEntityImpl extends LivingEntity {
         }, TaskSchedule.tick(30), TaskSchedule.stop());
     }
 
-    private void steerTowardsNearestMob() {
+    private void steerTowardsNearestMob(double range, Predicate<SkyBlockMob> filter) {
         if (instance == null || hasHit) return;
-        AbilityDamage.mobsWithin(instance, getPosition(), homingRange).stream()
+        AbilityDamage.mobsWithin(instance, getPosition(), range).stream()
+                .filter(filter)
                 .min(Comparator.comparingDouble(mob -> mob.getPosition().distanceSquared(getPosition())))
                 .ifPresent(mob -> {
                     Vec toMob = mob.getPosition().add(0, mob.getBoundingBox().height() / 2, 0).sub(getPosition()).asVec();
@@ -85,10 +97,21 @@ public class ArrowEntityImpl extends LivingEntity {
                 });
     }
 
+    private void pierce(Entity target) {
+        if (piercedTargets.isEmpty()) {
+            ToDoubleFunction<SkyBlockMob> firstHit = damageMultiplier;
+            damageMultiplier = mob -> firstHit.applyAsDouble(mob) * EnchantmentPiercing.EXTRA_TARGET_DAMAGE;
+        }
+        piercedTargets.add(target);
+    }
+
     @Override
     public void tick(long time) {
         final Pos posBefore = getPosition();
-        if (homingRange > 0) steerTowardsNearestMob();
+        if (homingRange > 0) steerTowardsNearestMob(homingRange, _ -> true);
+        if (dragonHomingRange > 0) {
+            steerTowardsNearestMob(dragonHomingRange, mob -> mob.getEntityType() == EntityType.ENDER_DRAGON);
+        }
         super.tick(time);
         final Pos posNow = getPosition();
 
@@ -117,6 +140,8 @@ public class ArrowEntityImpl extends LivingEntity {
                         entityType == EntityType.ARMOR_STAND) {
                     continue;
                 }
+                Entity target = SlayerBossRider.resolve(MobPart.resolve(entity));
+                if (piercedTargets.contains(target)) continue;
 
                 var e = new ProjectileCollideWithEntityEvent(
                         this,
@@ -124,6 +149,10 @@ public class ArrowEntityImpl extends LivingEntity {
                         entity
                 );
                 MinecraftServer.getGlobalEventHandler().call(e);
+                if (piercing && target instanceof SkyBlockMob) {
+                    pierce(target);
+                    continue;
+                }
                 if (!e.isCancelled()) {
                     remove();
                     kill();

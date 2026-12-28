@@ -39,6 +39,18 @@ public enum CustomCollectionAward {
     THUNDERLORD_DISCOUNT("<9>Thunderlord <7>Exp Discount <a>(-25%)"),
     VAMPIRISM_DISCOUNT("<9>Vampirism <7>Exp Discount <a>(-25%)"),
     VENOMOUS_DISCOUNT("<9>Venomous <7>Exp Discount <a>(-25%)"),
+    PROJECTILE_PROTECTION_DISCOUNT("<9>Projectile Protection <7>Exp Discount <a>(-25%)"),
+    FEATHER_FALLING_DISCOUNT("<9>Feather Falling <7>Exp Discount <a>(-25%)"),
+    DRAGON_TRACER_DISCOUNT("<9>Dragon Tracer <7>Exp Discount <a>(-25%)"),
+    SNIPE_DISCOUNT("<9>Snipe <7>Exp Discount <a>(-25%)"),
+    FLAME_DISCOUNT("<9>Flame <7>Exp Discount <a>(-25%)"),
+    PUNCH_DISCOUNT("<9>Punch <7>Exp Discount <a>(-25%)"),
+    INFINITE_QUIVER_DISCOUNT("<9>Infinite Quiver <7>Exp Discount <a>(-25%)"),
+    PIERCING_DISCOUNT("<9>Piercing <7>Exp Discount <a>(-25%)"),
+    THORNS_DISCOUNT("<9>Thorns <7>Exp Discount <a>(-25%)"),
+    POWER_DISCOUNT("<9>Power <7>Exp Discount <a>(-25%)"),
+    FIRE_PROTECTION_DISCOUNT("<9>Fire Protection <7>Exp Discount <a>(-25%)"),
+    BLAST_PROTECTION_DISCOUNT("<9>Blast Protection <7>Exp Discount <a>(-25%)"),
 
     // BAGS
     QUIVER("<a>Quiver"),

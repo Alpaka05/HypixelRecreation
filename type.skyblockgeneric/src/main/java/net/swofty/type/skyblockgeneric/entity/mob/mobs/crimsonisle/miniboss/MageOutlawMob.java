@@ -14,9 +14,14 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.particle.Particle;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.MobPlayerSkin;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
+import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.time.Duration;
@@ -70,6 +75,15 @@ public class MageOutlawMob extends CrimsonMinibossMob implements MobPlayerSkin {
         setHasPhysics(false);
         setNoGravity(true);
         setItemInMainHand(ItemStack.of(Material.BLAZE_ROD));
+    }
+
+    @Override
+    protected SkyBlockItem createLoot(SkyBlockLootTable.LootRecord drop) {
+        SkyBlockItem item = super.createLoot(drop);
+        if (drop.getItemType() == ItemType.ENCHANTED_BOOK) {
+            item.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(EnchantmentType.COUNTER_STRIKE, 5));
+        }
+        return item;
     }
 
     @Override

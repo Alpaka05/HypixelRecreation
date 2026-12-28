@@ -8,6 +8,8 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentFeatherFalling;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.FallDamageValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -35,8 +37,12 @@ public class ActionPlayerFall implements HypixelEventClass {
 
         if (player.isOnGround()) {
             int fallDistance = currentHeight - newPosition.blockY();
-            if (fallDistance > 4) {
-                float baseDamage = (float) ((fallDistance * 2) - 4);
+            int featherFalling = fallDistance > 4
+                    ? player.getEnchantmentHandler().getTotalArmorLevel(EnchantmentType.FEATHER_FALLING) : 0;
+            int damagingDistance = fallDistance - featherFalling;
+            if (damagingDistance > 4) {
+                float baseDamage = (float) ((damagingDistance * 2) - 4)
+                        * (100 - featherFalling * EnchantmentFeatherFalling.PERCENT_PER_LEVEL) / 100;
                 FallDamageValueUpdateEvent valueEvent = new FallDamageValueUpdateEvent(player, baseDamage);
                 SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
                 float finalDamage = (float) valueEvent.getValue();

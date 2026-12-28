@@ -295,6 +295,11 @@ class CatacombsRunTest {
         public DatapointSkills.PlayerSkills getSkills() {
             return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
                 @Override
+                public Double getRaw(SkillCategories category) {
+                    return 0D;
+                }
+
+                @Override
                 public Integer getCurrentLevel(SkillCategories category) {
                     return 15;
                 }

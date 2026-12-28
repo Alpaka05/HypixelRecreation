@@ -140,7 +140,8 @@ public class GUIBitsShop extends HypixelInventoryGUI {
                         new CommunityShopItem(ItemType.COMPACT, 4000, 1),
                         new CommunityShopItem(ItemType.CULTIVATING, 4000, 1),
                         CommunityShopItem.stackingEnchantment(EnchantmentType.CHAMPION, 4000),
-                        new CommunityShopItem(ItemType.HECATOMB, 6000, 1)
+                        CommunityShopItem.stackingEnchantment(EnchantmentType.HECATOMB, 6000),
+                        CommunityShopItem.stackingEnchantment(EnchantmentType.TOXOPHILITE, 4000)
                 )),
         ENRICHMENTS("Enrichments", new GUIBitsShop(),
                 new GUIMaterial("32fa8f38c7b22096619c3a6d6498b405530e48d5d4f91e2aacea578844d5c67"), false, """

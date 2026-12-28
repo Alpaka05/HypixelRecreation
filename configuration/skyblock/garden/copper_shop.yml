@@ -39,6 +39,7 @@ skymart:
     copper: 10
   - id: GREEN_THUMB_I
     display_name: Enchanted Book (Green Thumb I)
+    enchantment: GREEN_THUMB
     category: farming_essentials
     copper: 1500
   - id: DEDICATION_I

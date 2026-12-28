@@ -5,6 +5,7 @@ import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -12,6 +13,9 @@ import java.util.List;
 import java.util.function.Function;
 
 public record PlayerEnchantmentHandler(SkyBlockPlayer player) {
+    private static final List<PlayerItemOrigin> ARMOR_SLOTS = List.of(PlayerItemOrigin.HELMET,
+            PlayerItemOrigin.CHESTPLATE, PlayerItemOrigin.LEGGINGS, PlayerItemOrigin.BOOTS);
+
     public @Nullable EnchantmentHandlerResponse getItemWithHighestLevelOf(EnchantmentType type, EnchantedItemSource... sources) {
         SkyBlockItem highest = null;
         int highestLevel = 0;
@@ -39,6 +43,20 @@ public record PlayerEnchantmentHandler(SkyBlockPlayer player) {
         if (levels <= 0) return;
         player.setLevel(player.getLevel() - levels);
         player.getSkills().increase(player, SkillCategories.ENCHANTING, 3.5 * Math.pow(levels, 1.5));
+    }
+
+    /** The level of the enchantment on every worn armor piece that has it. */
+    public List<Integer> getArmorLevels(EnchantmentType type) {
+        PlayerItemOrigin.OriginCache cache = PlayerItemOrigin.getFromCache(player.getUuid());
+        return ARMOR_SLOTS.stream()
+                .map(slot -> cache.get(slot).getAttributeHandler().getEnchantment(type))
+                .filter(enchantment -> enchantment != null && enchantment.isUsableBy(player))
+                .map(SkyBlockEnchantment::level)
+                .toList();
+    }
+
+    public int getTotalArmorLevel(EnchantmentType type) {
+        return getArmorLevels(type).stream().mapToInt(Integer::intValue).sum();
     }
 
     public record EnchantmentHandlerResponse(SkyBlockItem item, int level, EnchantedItemSource usedSource) { }
