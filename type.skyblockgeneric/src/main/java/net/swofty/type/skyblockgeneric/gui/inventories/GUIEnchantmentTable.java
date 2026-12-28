@@ -327,42 +327,7 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
                     if (e.getClickedItem().material() == Material.GRAY_DYE)
                         return;
 
-                    String itemName = StringUtility.toNormalCase(type.name());
-
-                    if (player.getLevel() < selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel)) {
-                        player.sendMessage(Text.key("gui_enchantment.insufficient_levels_message"));
-                        return;
-                    }
-
-                    item.getAttributeHandler().removeEnchantment(selected);
-                    if (finalHasLevel < finalLevel) {
-                        item.getAttributeHandler().addEnchantment(
-                                new SkyBlockEnchantment(selected, finalLevel)
-                        );
-
-                        if (selected.getEnch() instanceof ConflictingEnch conflictingEnch) {
-                            for (EnchantmentType enchant : conflictingEnch.getConflictingEnchantments()) {
-                                System.out.printf("conflicting enchant: " + enchant.name());
-                                if (item.getAttributeHandler().hasEnchantment(enchant)) item.getAttributeHandler().removeEnchantment(enchant);
-                            }
-                        }
-
-                        player.setLevel(player.getLevel() - selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel));
-                        player.sendMessage(Text.key("gui_enchantment.enchanted_message", itemName, StringUtility.toNormalCase(selected.name()), StringUtility.getAsRomanNumeral(finalLevel)));
-                    } else {
-                        int difference = finalHasLevel - finalLevel;
-
-                        if (difference > 0) {
-                            item.getAttributeHandler().addEnchantment(
-                                    new SkyBlockEnchantment(selected, difference)
-                            );
-                        }
-
-                        player.setLevel(player.getLevel() - selected.getEnchFromTable().getLevelsFromTableToApply(player).get(finalLevel));
-                        player.sendMessage(Text.key("gui_enchantment.removed_message", StringUtility.toNormalCase(selected.name()), itemName));
-                    }
-
-                    updateFromItem(item, selected);
+                    if (enchant(player, item, selected, finalLevel)) updateFromItem(item, selected);
                 }
             });
         }
@@ -380,6 +345,38 @@ public class GUIEnchantmentTable extends HypixelInventoryGUI {
         });
 
         updateItemStacks(getInventory(), getPlayer());
+    }
+
+    /**
+     * Applies a table enchantment, or takes it off if the item already has that level. Charges the experience levels.
+     */
+    public static boolean enchant(SkyBlockPlayer player, SkyBlockItem item, EnchantmentType selected, int level) {
+        ItemAttributeHandler handler = item.getAttributeHandler();
+        String itemName = StringUtility.toNormalCase(handler.getTypeAsString());
+        int cost = selected.getEnchFromTable().getLevelsFromTableToApply(player).get(level);
+
+        if (player.getLevel() < cost) {
+            player.sendMessage(Text.key("gui_enchantment.insufficient_levels_message"));
+            return false;
+        }
+
+        SkyBlockEnchantment present = handler.getEnchantment(selected);
+        handler.removeEnchantment(selected);
+        player.removeLevels(cost);
+        if (present == null || present.level() < level) {
+            handler.addEnchantment(new SkyBlockEnchantment(selected, level));
+            removeConflicting(item, selected);
+            player.sendMessage(Text.key("gui_enchantment.enchanted_message", itemName, StringUtility.toNormalCase(selected.name()), StringUtility.getAsRomanNumeral(level)));
+        } else {
+            player.sendMessage(Text.key("gui_enchantment.removed_message", StringUtility.toNormalCase(selected.name()), itemName));
+        }
+        return true;
+    }
+
+    public static void removeConflicting(SkyBlockItem item, EnchantmentType added) {
+        if (added.getEnch() instanceof ConflictingEnch conflictingEnch) {
+            conflictingEnch.getConflictingEnchantments().forEach(item.getAttributeHandler()::removeEnchantment);
+        }
     }
 
     @Override

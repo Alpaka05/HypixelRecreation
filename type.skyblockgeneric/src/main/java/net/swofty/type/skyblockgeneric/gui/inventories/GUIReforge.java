@@ -158,55 +158,61 @@ public class GUIReforge extends HypixelInventoryGUI {
         set(new GUIClickableItem(22) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                SkyBlockPlayer player = (SkyBlockPlayer) p;
-                int cost = COST_MAP.get(item.getAttributeHandler().getRarity());
-
-                if (player.getCoins() - cost < 0) {
-                    player.sendMessage(Text.key("gui_reforge.not_enough_coins"));
-                    return;
-                }
-
-                player.removeCoins(cost);
-
-                ReforgeType itemReforgeType = item.getComponent(ReforgableComponent.class).getReforgeType();
-                List<Reforge> availableReforges = ReforgeLoader.getReforgesForType(itemReforgeType);
-
-                if (availableReforges.isEmpty()) {
-                    player.sendMessage(Text.key("gui_reforge.no_reforges_available"));
-                    return;
-                }
-
-                Reforge selectedReforge = availableReforges.get(MathUtility.random(0, availableReforges.size() - 1));
-
-                // Get old reforge info for the message
-                Reforge oldReforge = item.getAttributeHandler().getReforge();
-                String oldPrefix = (oldReforge != null) ? " " + oldReforge.getPrefix() : "";
-
-                try {
-                    item.getAttributeHandler().setReforge(selectedReforge);
-                } catch (IllegalArgumentException ex) {
-                    player.sendMessage("<c>{}", ex.getMessage());
-                    return;
-                }
-
-                String itemName = StringUtility.toNormalCase(item.getAttributeHandler().getTypeAsString());
-
-                player.sendMessage(Text.key("gui_reforge.success_message",
-                        Text.of("<color:{}>{}", item.getAttributeHandler().getRarity().getColor(), oldPrefix),
-                        itemName,
-                        Text.of("<color:{}> {}", item.getAttributeHandler().getRarity().getColor(), selectedReforge.getPrefix())));
-
-                updateFromItem(item);
+                if (reforge((SkyBlockPlayer) p, item)) updateFromItem(item);
             }
 
             @Override
             public ItemStack.Builder getItem(HypixelPlayer p) {
                 return ItemStacks.item(Material.ANVIL, 1, Text.key("gui_reforge.reforge_button"),
                     Text.keyLines("gui_reforge.reforge_button.lore",
-                        COST_MAP.get(item.getAttributeHandler().getRarity())));
+                        reforgeCost(item)));
             }
         });
         updateItemStacks(getInventory(), getPlayer());
+    }
+
+    public static int reforgeCost(SkyBlockItem item) {
+        return COST_MAP.getOrDefault(item.getAttributeHandler().getRarity(), COST_MAP.get(Rarity.MYTHIC));
+    }
+
+    /** Charges the player and rolls a random reforge onto the item. */
+    public static boolean reforge(SkyBlockPlayer player, SkyBlockItem item) {
+        int cost = reforgeCost(item);
+
+        if (player.getCoins() - cost < 0) {
+            player.sendMessage(Text.key("gui_reforge.not_enough_coins"));
+            return false;
+        }
+
+        ReforgeType itemReforgeType = item.getComponent(ReforgableComponent.class).getReforgeType();
+        List<Reforge> availableReforges = ReforgeLoader.getReforgesForType(itemReforgeType);
+
+        if (availableReforges.isEmpty()) {
+            player.sendMessage(Text.key("gui_reforge.no_reforges_available"));
+            return false;
+        }
+
+        Reforge selectedReforge = availableReforges.get(MathUtility.random(0, availableReforges.size() - 1));
+
+        // Get old reforge info for the message
+        Reforge oldReforge = item.getAttributeHandler().getReforge();
+        String oldPrefix = (oldReforge != null) ? " " + oldReforge.getPrefix() : "";
+
+        try {
+            item.getAttributeHandler().setReforge(selectedReforge);
+        } catch (IllegalArgumentException ex) {
+            player.sendMessage("<c>{}", ex.getMessage());
+            return false;
+        }
+        player.removeCoins(cost);
+
+        String itemName = StringUtility.toNormalCase(item.getAttributeHandler().getTypeAsString());
+
+        player.sendMessage(Text.key("gui_reforge.success_message",
+                Text.of("<color:{}>{}", item.getAttributeHandler().getRarity().getColor(), oldPrefix),
+                itemName,
+                Text.of("<color:{}> {}", item.getAttributeHandler().getRarity().getColor(), selectedReforge.getPrefix())));
+        return true;
     }
 
     @Override

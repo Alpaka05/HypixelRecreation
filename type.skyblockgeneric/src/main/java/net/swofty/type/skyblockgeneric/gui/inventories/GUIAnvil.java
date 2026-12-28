@@ -17,6 +17,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AnvilCombinableComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -371,28 +372,9 @@ public class GUIAnvil extends HypixelInventoryGUI {
 
     private void performCraft(SkyBlockPlayer player) {
         if (upgradeItem == null || sacrificeItem == null) return;
-        if (!sacrificeItem.hasComponent(AnvilCombinableComponent.class)) return;
 
-        AnvilCombinableComponent component = sacrificeItem.getComponent(AnvilCombinableComponent.class);
-
-        if (!component.canApply(player, upgradeItem, sacrificeItem)) return;
-
-        int requiredLevels = component.applyCostLevels(upgradeItem, sacrificeItem, player);
-
-        if (player.getLevel() < requiredLevels) {
-            player.sendMessage(Text.key("gui_anvil.not_enough_levels"));
-            return;
-        }
-
-        // Check onCraft (e.g., Bits cost) before deducting anything
-        if (!component.onCraft(player, upgradeItem, sacrificeItem)) {
-            return; // onCraft returned false, cancel the craft
-        }
-
-        player.setLevel(player.getLevel() - requiredLevels);
-
-        SkyBlockItem result = new SkyBlockItem(upgradeItem.getItemStack());
-        component.apply(result, sacrificeItem);
+        SkyBlockItem result = combine(player, upgradeItem, sacrificeItem);
+        if (result == null) return;
 
         upgradeItem = null;
         sacrificeItem = null;
@@ -415,6 +397,33 @@ public class GUIAnvil extends HypixelInventoryGUI {
         updateIndicators();
         updateBorder(false);
         updateItemStacks(getInventory(), getPlayer());
+    }
+
+    /** Charges the player and returns the combined item, or null if the items cannot be combined or paid for. */
+    public static @Nullable SkyBlockItem combine(SkyBlockPlayer player, SkyBlockItem upgradeItem, SkyBlockItem sacrificeItem) {
+        if (!sacrificeItem.hasComponent(AnvilCombinableComponent.class)) return null;
+
+        AnvilCombinableComponent component = sacrificeItem.getComponent(AnvilCombinableComponent.class);
+
+        if (!component.canApply(player, upgradeItem, sacrificeItem)) return null;
+
+        int requiredLevels = component.applyCostLevels(upgradeItem, sacrificeItem, player);
+
+        if (player.getLevel() < requiredLevels) {
+            player.sendMessage(Text.key("gui_anvil.not_enough_levels"));
+            return null;
+        }
+
+        // Check onCraft (e.g., Bits cost) before deducting anything
+        if (!component.onCraft(player, upgradeItem, sacrificeItem)) {
+            return null;
+        }
+
+        player.removeLevels(requiredLevels);
+
+        SkyBlockItem result = new SkyBlockItem(upgradeItem.getItemStack());
+        component.apply(result, sacrificeItem);
+        return result;
     }
 
     private void setupResultClaimable(SkyBlockItem result) {
