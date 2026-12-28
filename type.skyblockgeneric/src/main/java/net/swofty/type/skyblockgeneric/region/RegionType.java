@@ -269,6 +269,7 @@ public enum RegionType {
     SOUTH_REACHES("South Reaches", NamedTextColor.GREEN, GalateaForagingConfiguration.class),
     MOONGLADES_EDGE("Moonglade's Edge", NamedTextColor.DARK_GREEN, GalateaForagingConfiguration.class),
     MOONGLADE_MARSH("Moonglade Marsh", NamedTextColor.DARK_GREEN, GalateaForagingConfiguration.class),
+    RESTLESS_CAVE("Restless Cave", NamedTextColor.AQUA),
     MURKWATER_LOCH("Murkwater Loch", NamedTextColor.DARK_GREEN, GalateaForagingConfiguration.class),
     MURKWATER_SHALLOWS("Murkwater Shallows", NamedTextColor.DARK_AQUA, GalateaForagingConfiguration.class),
     NORTH_WETLANDS("North Wetlands", NamedTextColor.DARK_GREEN, GalateaForagingConfiguration.class),

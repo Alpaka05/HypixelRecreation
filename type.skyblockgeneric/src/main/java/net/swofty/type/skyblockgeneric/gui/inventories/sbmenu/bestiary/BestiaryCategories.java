@@ -14,6 +14,7 @@ public enum BestiaryCategories {
     SPIDERS_DEN("<4>Spider's Den", BestiaryCategory.SPIDERS_DEN.values()),
     THE_END("<5>The End", BestiaryCategory.THE_END.values()),
     THE_PARK("<2>The Park", BestiaryCategory.THE_PARK.values()),
+    GALATEA("<2>Galatea", BestiaryCategory.GALATEA.values()),
     CRIMSON_ISLE("<c>Crimson Isle", BestiaryCategory.CRIMSON_ISLE.values()),
     ;
 

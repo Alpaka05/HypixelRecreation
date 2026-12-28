@@ -1196,3 +1196,30 @@ regions:
     y2: 191
     z2: -129
     serverType: SKYBLOCK_SPIDERS_DEN
+  - id: howling_cave
+    type: HOWLING_CAVE
+    x1: -403
+    y1: 78
+    z1: -94
+    x2: -366
+    y2: 96
+    z2: -45
+    serverType: THE_PARK
+  - id: arachnes_sanctuary
+    type: ARACHNES_SANCTUARY
+    x1: -313
+    y1: 46
+    z1: -204
+    x2: -253
+    y2: 73
+    z2: -152
+    serverType: SKYBLOCK_SPIDERS_DEN
+  - id: restless_cave
+    type: RESTLESS_CAVE
+    x1: -630
+    y1: 73
+    z1: 48
+    x2: -588
+    y2: 88
+    z2: 82
+    serverType: SKYBLOCK_GALATEA
