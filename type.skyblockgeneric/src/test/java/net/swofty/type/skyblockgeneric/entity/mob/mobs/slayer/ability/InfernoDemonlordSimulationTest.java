@@ -1,5 +1,15 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability;
 
+import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.classes.DungeonClassType;
+import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
+import net.swofty.type.skyblockgeneric.potion.GodPotion;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
+import net.swofty.type.skyblockgeneric.deployable.Deployable;
+import net.swofty.type.skyblockgeneric.accessory.TuningStat;
+import net.swofty.type.skyblockgeneric.accessory.BagPower;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
@@ -91,6 +101,7 @@ class InfernoDemonlordSimulationTest {
     private static final Pos ARENA = new Pos(0.5, FLOOR + 1, 0.5);
     /** Out of the 4 blocks Quazii's beam reaches, where a player who avoids it stands. */
     private static final Pos STAND = ARENA.add(6, 0, 0);
+    private static final double CATACOMBS_50_XP = 569_809_640;
     private static final double BOSS_HEALTH = 150_000_000;
     private static final int DEMON_ATTACK_TICKS = 16;
     private static final int PILLAR_CLICK_TICKS = 2;
@@ -104,6 +115,7 @@ class InfernoDemonlordSimulationTest {
                 InfernoDemonlordSimulationTest.class.getClassLoader(), new Class<?>[]{HypixelTypeLoader.class},
                 (_, method, _) -> method.getName().equals("getType") ? ServerType.SKYBLOCK_CRIMSON_ISLE : null));
         ItemAttribute.registerItemAttributes();
+        AccessoryRegistry.load();
         for (File file : YamlFileUtils.getYamlFiles(new File("./configuration/skyblock/items"))) {
             Object items = YamlFileUtils.loadYaml(file).get("items");
             if (items instanceof List<?> list) list.forEach(InfernoDemonlordSimulationTest::parseItem);
@@ -127,6 +139,7 @@ class InfernoDemonlordSimulationTest {
     private static Fighter maxed() {
         Fighter fighter = new Fighter("Maxed");
         fighter.progress(60, 1_000_000, 45_000, 10);
+        fighter.getDungeonData().complete(CatacombsFloor.FLOOR_ONE, DungeonClassType.BERSERK, CATACOMBS_50_XP, 0);
         fighter.wear(new String[]{"INFERNAL_CRIMSON_HELMET", "INFERNAL_CRIMSON_CHESTPLATE",
                 "INFERNAL_CRIMSON_LEGGINGS", "INFERNAL_CRIMSON_BOOTS"}, piece -> {
             fighter.recombobulate(piece);
@@ -145,11 +158,10 @@ class InfernoDemonlordSimulationTest {
         });
         fighter.pet("GOLDEN_DRAGON_PET", Rarity.LEGENDARY, 200);
         PersonalBankService.data(fighter).addAmount(1_000_000_000);
-        fighter.assume("Accessory Power 1,700, Bloody", bloody(1700));
-        fighter.assume("170 tuning points", stats(CRITICAL_DAMAGE, 170));
-        fighter.assume("God Potion", stats(STRENGTH, 75, CRITICAL_CHANCE, 25, CRITICAL_DAMAGE, 40, TRUE_DEFENSE, 20));
+        fighter.accessories(1, true);
+        fighter.drinkGodPotion();
         fighter.assume("10 Dominus stacks", additive(100));
-        fighter.assume("Overflux Power Orb", stats(HEALTH_REGENERATION, 100, STRENGTH, 25));
+        fighter.assume("Overflux Power Orb", Deployable.OVERFLUX_POWER_ORB.getStatistics());
         // Wand of Atonement and Overflux Power Orb
         fighter.healPerSecond = 120 + 50;
         return fighter;
@@ -173,10 +185,9 @@ class InfernoDemonlordSimulationTest {
             fighter.reforge(dagger, "Spicy", null);
         });
         fighter.pet("BLAZE_PET", Rarity.LEGENDARY, 100);
-        fighter.assume("Accessory Power 900, Bloody", bloody(900));
-        fighter.assume("90 tuning points", stats(CRITICAL_DAMAGE, 90));
-        fighter.assume("God Potion", stats(STRENGTH, 75, CRITICAL_CHANCE, 25, CRITICAL_DAMAGE, 40, TRUE_DEFENSE, 20));
-        fighter.assume("Overflux Power Orb", stats(HEALTH_REGENERATION, 100, STRENGTH, 25));
+        fighter.accessories(2, false);
+        fighter.drinkGodPotion();
+        fighter.assume("Overflux Power Orb", Deployable.OVERFLUX_POWER_ORB.getStatistics());
         // Wand of Atonement and Overflux Power Orb
         fighter.healPerSecond = 120 + 50;
         return fighter;
@@ -290,13 +301,6 @@ class InfernoDemonlordSimulationTest {
 
     private static ItemStatistics additive(double percent) {
         return ItemStatistics.empty().addAdditive(DAMAGE, percent / 100);
-    }
-
-    /** 45 % Strength, 45 % Crit Damage and 10 % Intelligence of the 24 points every power stone distributes. */
-    private static ItemStatistics bloody(int accessoryPower) {
-        double multiplier = 24 * 29.97 * Math.pow(Math.log(0.0019 * accessoryPower + 1), 1.2);
-        return stats(STRENGTH, 0.45 * multiplier, CRITICAL_DAMAGE, 0.45 * multiplier,
-                INTELLIGENCE, 0.1 * 1.5 * multiplier, BONUS_ATTACK_SPEED, 10);
     }
 
     private record Result(String profile, boolean killed, boolean died, double seconds, double lowestHealth,
@@ -424,6 +428,23 @@ class InfernoDemonlordSimulationTest {
             }
         }
 
+        /** Every {@code step}th finished accessory with the Bloody power, all tuning points in Crit Damage. */
+        private void accessories(int step, boolean recombobulated) {
+            List<SkyBlockItem> finished = AccessoryPower.effective(Arrays.stream(ItemType.values()).map(SkyBlockItem::new)
+                    .filter(item -> AccessoryPower.isAccessory(item) && !item.hasComponent(NotFinishedYetComponent.class)).toList());
+            for (int i = 0; i < finished.size(); i += step) {
+                if (recombobulated) recombobulate(finished.get(i));
+                getAccessoryBag().setInSlot(i, finished.get(i));
+            }
+            getAccessoryPowers().setSelected(BagPower.BLOODY);
+            getAccessoryPowers().setTuning(Map.of(TuningStat.CRIT_DAMAGE, getMagicalPower() / AccessoryPower.POWER_PER_TUNING_POINT));
+            getStatistics().updateAccessoryStatistics();
+        }
+
+        private void drinkGodPotion() {
+            ActiveEffectService.stored(this).addGodPotion(GodPotion.durationMs(0));
+        }
+
         private void daggers(String ashenAuricType, String spiritCrystalType, Upgrade upgrade) {
             upgradingDagger = true;
             ashenAuric = new SkyBlockItem(ItemType.valueOf(ashenAuricType));
@@ -529,6 +550,7 @@ class InfernoDemonlordSimulationTest {
             }
             System.out.println(line.append(String.format(Locale.US, " additive +%.0f%%",
                     (shown.getAdditive(DAMAGE) - 1) * 100)));
+            System.out.println("[" + name + "] Accessory Power " + getMagicalPower() + " from " + getEffectiveAccessories().size() + " accessories");
             System.out.println("[" + name + "] assumed: " + String.join("; ", assumed));
         }
 
