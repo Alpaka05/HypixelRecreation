@@ -35,9 +35,17 @@ public class MinionShippingExtension extends MinionExtension {
         }
     }
 
-    public void addCoins(double coins, int itemCount) {
+    public synchronized void addCoins(double coins, int itemCount) {
         heldCoins += coins;
         itemsSold += itemCount;
+    }
+
+    public synchronized void claimCoins(SkyBlockPlayer player) {
+        if (heldCoins == 0) return;
+
+        player.addCoins(heldCoins);
+        player.sendMessage("<a>You have received <6>{:,} coins<a> from your Minion!", heldCoins);
+        heldCoins = 0;
     }
 
     @Override
@@ -55,7 +63,7 @@ public class MinionShippingExtension extends MinionExtension {
                         return;
                     }
 
-                    p.getInventory().setCursorItem(ItemStack.AIR);
+                    p.getInventory().setCursorItem(p.getInventory().getCursorItem().consume(1));
                     e.setCancelled(true);
                     setItemTypePassedIn(shippingItem.getAttributeHandler().getPotentialType());
                     minion.getExtensionData().setData(slot, MinionShippingExtension.this);
@@ -87,23 +95,14 @@ public class MinionShippingExtension extends MinionExtension {
                     if (e.getClick() instanceof Click.Right) {
                         e.setCancelled(true);
 
-                        if (heldCoins == 0)
-                            return;
-
-                        player.addCoins(heldCoins);
-                        player.sendMessage("<a>You have received <6>{:,} coins<a> from your Minion!", heldCoins);
-                        heldCoins = 0;
+                        claimCoins(player);
                         return;
                     }
 
                     player.addAndUpdateItem(getItemTypePassedIn());
-                    if (heldCoins > 0) {
-                        player.addCoins(heldCoins);
-                        player.sendMessage("<a>You have received <6>{:,} coins<a> from your Minion!", heldCoins);
-                    }
+                    claimCoins(player);
                     setItemTypePassedIn(null);
                     itemsSold = 0;
-                    heldCoins = 0;
                     p.getInventory().setCursorItem(ItemStack.AIR);
                     e.setCancelled(true);
                     minion.getExtensionData().setData(slot, MinionShippingExtension.this);

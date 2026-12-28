@@ -74,6 +74,7 @@ public enum MinionRegistry {
     private final Class<? extends SkyBlockMinion> minionClass;
     @Getter
     private final ItemType itemType;
+    private volatile SkyBlockMinion minion;
 
     MinionRegistry(Class<? extends SkyBlockMinion> minionClass, ItemType ItemType) {
         this.minionClass = minionClass;
@@ -84,8 +85,10 @@ public enum MinionRegistry {
     }
 
     public SkyBlockMinion asSkyBlockMinion() {
+        SkyBlockMinion cached = minion;
+        if (cached != null) return cached;
         try {
-            return minionClass.getConstructor().newInstance();
+            return minion = minionClass.getConstructor().newInstance();
         } catch (Exception e) {
             throw new RuntimeException("Failed to create minion instance", e);
         }

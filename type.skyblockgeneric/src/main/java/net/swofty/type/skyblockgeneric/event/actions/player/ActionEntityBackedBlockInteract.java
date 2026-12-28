@@ -9,11 +9,13 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.block.BlockType;
 import net.swofty.type.skyblockgeneric.block.SkyBlockBlock;
 import net.swofty.type.skyblockgeneric.block.impl.EntityBackedBlock;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public final class ActionEntityBackedBlockInteract implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(PlayerEntityInteractEvent event) {
         if (event.getHand() != PlayerHand.MAIN) return;
+        if (((SkyBlockPlayer) event.getPlayer()).isGuest()) return;
 
         BlockType type = BlockType.getFromName(event.getTarget().getTag(EntityBackedBlock.BLOCK_TYPE_TAG));
         String blockId = event.getTarget().getTag(EntityBackedBlock.BLOCK_ID_TAG);

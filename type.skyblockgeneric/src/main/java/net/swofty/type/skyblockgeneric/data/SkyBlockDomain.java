@@ -89,6 +89,7 @@ public final class SkyBlockDomain implements PlayerDataDomain<SkyBlockDataHandle
     public void attach(HypixelPlayer player) {
         SkyBlockDataHandler handler = PlayerDataService.get(KEY, player.getUuid());
         UUID islandUuid = handler.get(SkyBlockDataHandler.Data.ISLAND_UUID, DatapointUUID.class).getValue();
+        ((SkyBlockPlayer) player).setVisitedIsland(null);
         ((SkyBlockPlayer) player).setSkyBlockIsland(SkyBlockIsland.getOrCreate(islandUuid, handler.getCurrentProfileId()));
     }
 

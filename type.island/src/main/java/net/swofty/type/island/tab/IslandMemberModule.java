@@ -8,6 +8,8 @@ import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.generic.tab.TablistSkinRegistry;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.user.island.IslandMembers;
+import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,11 +22,8 @@ public class IslandMemberModule extends TablistModule {
     public List<TablistEntry> getEntries(HypixelPlayer p) {
         SkyBlockPlayer player = (SkyBlockPlayer) p;
         Locale l = player.getLocale();
-        ArrayList<SkyBlockPlayer> toShow;
-        if (player.isCoop())
-            toShow = new ArrayList<>(player.getSkyBlockIsland().getCoop().getOnlineMembers());
-        else
-            toShow = new ArrayList<>(Collections.singletonList(player));
+        SkyBlockIsland island = player.getCurrentIsland();
+        ArrayList<SkyBlockPlayer> toShow = new ArrayList<>(IslandMembers.onlineMembers(island.getIslandID(), island.getCoop()));
 
         ArrayList<TablistEntry> entries = new ArrayList<>(List.of(
                 centered(Text.key("tablist.module.island", toShow.size()), l, TablistSkinRegistry.CYAN)

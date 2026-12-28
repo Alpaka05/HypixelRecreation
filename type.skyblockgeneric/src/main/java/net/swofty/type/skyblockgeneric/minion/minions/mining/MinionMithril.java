@@ -71,12 +71,12 @@ public class MinionMithril extends SkyBlockMinion {
     @Override
     public List<MinionExpectation> getExpectations() {
         return List.of(
-                new BlockExpectation(-1, Block.PRISMARINE, Block.AIR)
+                new BlockExpectation(-1, Block.PRISMARINE_BRICKS, Block.AIR)
         );
     }
 
     @Override
     public MinionAction getAction() {
-        return new MinionMineAction(Block.PRISMARINE, ItemType.MITHRIL, 2);
+        return new MinionMineAction(Block.PRISMARINE_BRICKS, ItemType.MITHRIL, 2);
     }
 }

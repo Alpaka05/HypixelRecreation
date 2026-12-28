@@ -10,8 +10,12 @@ import redis.clients.jedis.Jedis;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 
 public record IslandDatabase(String profileUuid) implements MongoDB {
+    private static final String WORLD_FIELD = "data";
+    private static final String STRUCTURED_KEY = "value";
+    private static final String STRUCTURED_PREFIX = "{\"" + STRUCTURED_KEY + "\":";
 
     public static void connect(MongoClient client) {
     }
@@ -28,7 +32,7 @@ public record IslandDatabase(String profileUuid) implements MongoDB {
     public void insertOrUpdate(String key, Object value) {
         byte[] bytes = value instanceof Binary binary
                 ? binary.getData()
-                : String.valueOf(value).getBytes(StandardCharsets.UTF_8);
+                : encode(value).getBytes(StandardCharsets.UTF_8);
         try (Jedis jedis = SwoftyData.jedisPool().getResource()) {
             jedis.hset(islandKey(), key.getBytes(StandardCharsets.UTF_8), bytes);
         }
@@ -45,7 +49,28 @@ public record IslandDatabase(String profileUuid) implements MongoDB {
         String value = new String(raw, StandardCharsets.UTF_8);
         if (def == Integer.class) return Integer.parseInt(value);
         if (def == Long.class) return Long.parseLong(value);
+        if (def instanceof Map<?, ?>) return decode(value) instanceof Map<?, ?> map ? map : def;
+        if (def instanceof List<?>) return decode(value) instanceof List<?> list ? list : def;
         return value;
+    }
+
+    static String encode(Object value) {
+        return value instanceof Map<?, ?> || value instanceof List<?>
+                ? new Document(STRUCTURED_KEY, value).toJson()
+                : String.valueOf(value);
+    }
+
+    static Object decode(String value) {
+        if (value.startsWith(STRUCTURED_PREFIX)) return Document.parse(value).get(STRUCTURED_KEY);
+        try {
+            return Long.parseLong(value);
+        } catch (NumberFormatException notAnInteger) {
+            try {
+                return Double.parseDouble(value);
+            } catch (NumberFormatException notANumber) {
+                return value;
+            }
+        }
     }
 
     public boolean has(String key) {
@@ -67,7 +92,22 @@ public record IslandDatabase(String profileUuid) implements MongoDB {
         return List.of();
     }
 
+    /** Every stored field except the world itself, or null if the island was never saved. */
     public Document getDocument() {
-        return null;
+        try (Jedis jedis = SwoftyData.jedisPool().getResource()) {
+            byte[][] fields = jedis.hkeys(islandKey()).stream()
+                    .filter(field -> !WORLD_FIELD.equals(new String(field, StandardCharsets.UTF_8)))
+                    .toArray(byte[][]::new);
+            if (fields.length == 0) return null;
+
+            List<byte[]> values = jedis.hmget(islandKey(), fields);
+            Document document = new Document();
+            for (int i = 0; i < fields.length; i++) {
+                if (values.get(i) == null) continue;
+                document.put(new String(fields[i], StandardCharsets.UTF_8),
+                        decode(new String(values.get(i), StandardCharsets.UTF_8)));
+            }
+            return document;
+        }
     }
 }

@@ -1,112 +1,108 @@
 package net.swofty.type.skyblockgeneric.minion.actions;
 
-import lombok.Getter;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.instance.block.BlockFace;
+import net.minestom.server.utils.Direction;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
-import net.swofty.type.generic.utility.MathUtility;
+import net.swofty.type.skyblockgeneric.minion.SkyBlockMinion;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
-@Getter
-public class MinionMineCocoaBeansAction extends MinionAction {
+public class MinionMineCocoaBeansAction extends MinionAction implements SkyBlockMinion.MinionExpectation {
+    private static final int LOG_HEIGHT = 3;
+    private static final int BASE_RANGE = 2;
+    private static final int BEANS_PER_HARVEST = 3;
+    private static final List<BlockFace> SIDES = List.of(BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST);
+
+    private record BeanSpot(Pos position, Direction log) {
+    }
 
     @Override
-    public @NotNull List<SkyBlockItem> onAction(MinionActionEvent event, IslandMinionData.IslandMinion minion, Instance island) {
-        List<Pos> logPositions = getLogPositions(minion, island);
-        List<Pos> cocoaPositions = getCocoaPositions(minion, island);
+    public boolean meetsExpectation(Instance container, IslandMinionData.IslandMinion minion) {
+        return getLogPositions(minion).stream().map(container::getBlock)
+                .allMatch(block -> block.air() || block.compare(Block.JUNGLE_LOG) || block.compare(Block.COCOA));
+    }
 
-        boolean allLogPositionsAreFilled = logPositions.stream().allMatch(pos -> island.getBlock(pos).compare(Block.JUNGLE_LOG));
-        if (!allLogPositionsAreFilled) {
-            Pos nonLogPosition = logPositions.stream().filter(pos -> !island.getBlock(pos).compare(Block.JUNGLE_LOG)).findFirst().orElse(null);
-            if (nonLogPosition == null) throw new IllegalStateException("We should never get here");
-
-            // We need to place a log down, we'll put it in the air pos
-            event.setToLook(nonLogPosition);
-            event.setAction(() -> {
-                minion.getMinionEntity().placeAnimation();
-                island.setBlock(nonLogPosition, Block.JUNGLE_LOG);
-            });
-            return new ArrayList<>();
-        }
-
-        boolean allCocoaPositionsAreFilled = cocoaPositions.stream().allMatch(pos -> island.getBlock(pos).compare(Block.COCOA));
-        if (!allCocoaPositionsAreFilled) {
-            Pos nonCocoaPosition = cocoaPositions.stream().filter(pos -> !island.getBlock(pos).compare(Block.COCOA)).findFirst().orElse(null);
-            if (nonCocoaPosition == null) throw new IllegalStateException("We should never get here");
-
-            Pos closestLog = logPositions.stream()
-                    .min(Comparator.comparingDouble(log -> log.distance(nonCocoaPosition)))
-                    .orElse(null);
-            if (closestLog == null) throw new IllegalStateException("We should never get here");
-
-            event.setToLook(nonCocoaPosition);
-            event.setAction(() -> {
-                minion.getMinionEntity().swingAnimation();
-                Block blockToPlace = Block.COCOA
+    @Override
+    protected @Nullable Work findPlacement(IslandMinionData.IslandMinion minion, Instance island) {
+        List<BeanSpot> freeSpots = getBeanSpots(minion, island).stream()
+                .filter(spot -> island.getBlock(spot.position()).air()).toList();
+        if (!freeSpots.isEmpty()) {
+            BeanSpot spot = MathUtility.getRandomElement(freeSpots);
+            return new Work(spot.position(), () -> {
+                if (island.getBlock(spot.position()).air()) island.setBlock(spot.position(), Block.COCOA
                         .withProperty("age", "2")
-                        .withProperty("facing", MathUtility.getDirectionFromPositions(nonCocoaPosition, closestLog).name().toLowerCase());
-                island.setBlock(nonCocoaPosition, blockToPlace);
+                        .withProperty("facing", spot.log().name().toLowerCase()));
             });
-            return new ArrayList<>();
         }
 
-        Pos randomCocoaPosition = MathUtility.getRandomElement(cocoaPositions);
-        event.setToLook(randomCocoaPosition);
-        event.setAction(() -> {
-            minion.getMinionEntity().swingAnimation();
-            island.setBlock(randomCocoaPosition, Block.AIR);
+        return getLogPositions(minion).stream()
+                .filter(pos -> island.getBlock(pos).air())
+                .findFirst()
+                .map(pos -> new Work(pos, () -> {
+                    if (island.getBlock(pos).air()) island.setBlock(pos, Block.JUNGLE_LOG);
+                })).orElse(null);
+    }
+
+    @Override
+    protected @NotNull Work findHarvest(IslandMinionData.IslandMinion minion, Instance island) {
+        Pos bean = MathUtility.getRandomElement(getBeanSpots(minion, island)).position();
+        return new Work(bean, () -> {
+            if (island.getBlock(bean).compare(Block.COCOA)) island.setBlock(bean, Block.AIR);
         });
-
-        return List.of(new SkyBlockItem(ItemType.COCOA_BEANS, 3));
     }
 
-    private List<Pos> getLogPositions(IslandMinionData.IslandMinion minion, Instance island) {
-        Pos minionPos = minion.getPosition();
-
-        List<Pos> possibleLogPositions = new ArrayList<>();
-        possibleLogPositions.add(minionPos.add(-2, 0, -2));
-        possibleLogPositions.add(minionPos.add(-2, 0, 0));
-        possibleLogPositions.add(minionPos.add(-2, 0, 2));
-
-        possibleLogPositions.add(minionPos.add(2, 0, -2));
-        possibleLogPositions.add(minionPos.add(2, 0, 0));
-        possibleLogPositions.add(minionPos.add(2, 0, 2));
-
-        possibleLogPositions.add(minionPos.add(0, 0, 2));
-        possibleLogPositions.add(minionPos.add(0, 0, -2));
-
-        return possibleLogPositions;
+    @Override
+    public @NotNull Map<ItemType, Integer> rollDrops() {
+        return Map.of(ItemType.COCOA_BEANS, BEANS_PER_HARVEST);
     }
 
-    private List<Pos> getCocoaPositions(IslandMinionData.IslandMinion minion, Instance island) {
-        Pos minionPos = minion.getPosition();
-        List<Pos> possibleCocoaPositions = new ArrayList<>();
+    @Override
+    public @NotNull Block getIdealBlock(int offsetX, int offsetZ) {
+        return isPillar(offsetX, offsetZ, BASE_RANGE) ? Block.JUNGLE_LOG : Block.AIR;
+    }
 
-        possibleCocoaPositions.add(minionPos.add(1, 0, 0));
-        possibleCocoaPositions.add(minionPos.add(-1, 0, 0));
-        possibleCocoaPositions.add(minionPos.add(0, 0, 1));
-        possibleCocoaPositions.add(minionPos.add(0, 0, -1));
+    private static boolean isPillar(int offsetX, int offsetZ, int range) {
+        return offsetX % range == 0 && offsetZ % range == 0 && (offsetX != 0 || offsetZ != 0);
+    }
 
-        possibleCocoaPositions.add(minionPos.add(2, 0, -1));
-        possibleCocoaPositions.add(minionPos.add(2, 0, 1));
+    private static List<Pos> getLogPositions(IslandMinionData.IslandMinion minion) {
+        int range = BASE_RANGE + minion.getBonusRange();
+        List<Pos> positions = new ArrayList<>();
+        for (int height = 0; height < LOG_HEIGHT; height++) {
+            for (Pos pos : MathUtility.getRangeExcludingSelf(minion.getPosition(), range)) {
+                if (isPillar(pos.blockX() - minion.getPosition().blockX(), pos.blockZ() - minion.getPosition().blockZ(), range)) {
+                    positions.add(pos.add(0, height, 0));
+                }
+            }
+        }
+        return positions;
+    }
 
-        possibleCocoaPositions.add(minionPos.add(-2, 0, -1));
-        possibleCocoaPositions.add(minionPos.add(-2, 0, 1));
+    /** Every free or planted block next to a jungle log, no matter who placed the log. */
+    private static List<BeanSpot> getBeanSpots(IslandMinionData.IslandMinion minion, Instance island) {
+        List<BeanSpot> spots = new ArrayList<>();
+        for (Pos base : MathUtility.getRangeExcludingSelf(minion.getPosition(), BASE_RANGE + minion.getBonusRange())) {
+            for (int height = 0; height < LOG_HEIGHT; height++) {
+                Pos position = base.add(0, height, 0);
+                Block block = island.getBlock(position);
+                if (!block.air() && !block.compare(Block.COCOA)) continue;
 
-        possibleCocoaPositions.add(minionPos.add(-1, 0, 2));
-        possibleCocoaPositions.add(minionPos.add(1, 0, 2));
-
-        possibleCocoaPositions.add(minionPos.add(1, 0, -2));
-        possibleCocoaPositions.add(minionPos.add(-1, 0, -2));
-
-        return possibleCocoaPositions;
+                SIDES.stream()
+                        .filter(side -> island.getBlock(position.relative(side)).compare(Block.JUNGLE_LOG))
+                        .findFirst()
+                        .ifPresent(side -> spots.add(new BeanSpot(position, side.toDirection())));
+            }
+        }
+        return spots;
     }
 }

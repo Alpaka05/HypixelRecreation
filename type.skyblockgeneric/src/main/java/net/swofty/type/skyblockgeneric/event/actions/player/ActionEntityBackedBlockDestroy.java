@@ -13,7 +13,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 public final class ActionEntityBackedBlockDestroy implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.ENTITY, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(EntityAttackEvent event) {
-        if (!(event.getEntity() instanceof SkyBlockPlayer player)) return;
+        if (!(event.getEntity() instanceof SkyBlockPlayer player) || player.isGuest()) return;
 
         BlockType type = BlockType.getFromName(event.getTarget().getTag(EntityBackedBlock.BLOCK_TYPE_TAG));
         String blockId = event.getTarget().getTag(EntityBackedBlock.BLOCK_ID_TAG);

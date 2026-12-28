@@ -69,9 +69,9 @@ public class MinionEntityImpl extends LivingEntity {
             setBoots(ItemStack.builder(Material.LEATHER_BOOTS).set(DataComponents.DYED_COLOR,
                     minion.getBootColour()).build());
             setLeggings(ItemStack.builder(Material.LEATHER_LEGGINGS).set(DataComponents.DYED_COLOR,
-                    minion.getBootColour()).build());
+                    minion.getLeggingsColour()).build());
             setChestplate(ItemStack.builder(Material.LEATHER_CHESTPLATE).set(DataComponents.DYED_COLOR,
-                    minion.getBootColour()).build());
+                    minion.getChestplateColour()).build());
         }
 
         try {

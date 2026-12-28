@@ -10,11 +10,11 @@ import net.swofty.type.skyblockgeneric.minion.extension.extensions.MinionUpgrade
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class MinionExtensionData {
-    private final Map<Integer, MinionExtension> extensionData = new HashMap<>();
+    private final Map<Integer, MinionExtension> extensionData = new ConcurrentHashMap<>();
 
     public void setData(int slot, MinionExtension extension) {
         extensionData.put(slot, extension);

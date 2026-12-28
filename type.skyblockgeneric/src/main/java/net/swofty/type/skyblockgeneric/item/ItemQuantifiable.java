@@ -6,6 +6,7 @@ import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -33,6 +34,10 @@ public class ItemQuantifiable {
         SkyBlockItem item = this.item.clone();
         item.setAmount(amount);
         return item;
+    }
+
+    public @Nullable ItemType getType() {
+        return item.getAttributeHandler().getPotentialType();
     }
 
     public ItemQuantifiable setMaterial(@NonNull ItemType material) {

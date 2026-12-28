@@ -5,6 +5,7 @@ import net.swofty.type.skyblockgeneric.block.blocks.BlockChest;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockDecoration;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockExperimentationTable;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockEnchantmentTable;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
 import net.swofty.type.skyblockgeneric.block.impl.CustomSkyBlockBlock;
 
 public enum BlockType {
@@ -13,6 +14,7 @@ public enum BlockType {
     BREWING_STAND(BlockBrewingStand.class),
     EXPERIMENTATION_TABLE(BlockExperimentationTable.class),
     ENCHANTMENT_TABLE(BlockEnchantmentTable.class),
+    MINION_STORAGE(BlockMinionStorage.class),
     ;
 
     public final Class<? extends CustomSkyBlockBlock> clazz;

@@ -19,8 +19,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Set;
 
 public class MinionUpgradeExtension extends MinionExtension {
+    private static final Set<ItemType> STACKABLE_UPGRADES = Set.of(ItemType.MINION_EXPANDER, ItemType.FLY_CATCHER);
 
     public MinionUpgradeExtension(@Nullable ItemType itemTypeLinker, @Nullable Object data) {
         super(itemTypeLinker, data);
@@ -36,22 +38,21 @@ public class MinionUpgradeExtension extends MinionExtension {
                     SkyBlockItem upgradeItem = new SkyBlockItem(p.getInventory().getCursorItem());
                     e.setCancelled(true);
 
-                    ItemType itemTypeLinker = upgradeItem.getAttributeHandler().getPotentialType();
-                    if (minion.getExtensionData().hasMinionUpgrade(itemTypeLinker)) {
-                        player.sendMessage("<c>This upgrade is already applied to your minion.");
-                        e.setCancelled(true);
+                    if (!upgradeItem.hasComponent(MinionUpgradeComponent.class)) {
+                        player.sendMessage("<c>This item is not a valid Minion Upgrade.");
                         return;
                     }
 
-                    if (upgradeItem.hasComponent(MinionUpgradeComponent.class)) {
-                        p.getInventory().setCursorItem(ItemStack.AIR);
-                        setItemTypePassedIn(itemTypeLinker);
-                        minion.getExtensionData().setData(slot, MinionUpgradeExtension.this);
-                        e.setCancelled(true);
-                    } else {
-                        player.sendMessage("<c>This item is not a valid Minion Upgrade.");
-                        e.setCancelled(true);
+                    ItemType itemTypeLinker = upgradeItem.getAttributeHandler().getPotentialType();
+                    if (!STACKABLE_UPGRADES.contains(itemTypeLinker)
+                            && minion.getExtensionData().hasMinionUpgrade(itemTypeLinker)) {
+                        player.sendMessage("<c>This upgrade is already applied to your minion.");
+                        return;
                     }
+
+                    p.getInventory().setCursorItem(p.getInventory().getCursorItem().consume(1));
+                    setItemTypePassedIn(itemTypeLinker);
+                    minion.getExtensionData().setData(slot, MinionUpgradeExtension.this);
                     new GUIMinion(minion).open(player);
                 }
 

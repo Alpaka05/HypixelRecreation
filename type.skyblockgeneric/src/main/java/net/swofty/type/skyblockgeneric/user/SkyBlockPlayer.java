@@ -71,6 +71,7 @@ import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.skill.skills.RunecraftingSkill;
+import net.swofty.type.skyblockgeneric.user.island.IslandVisits;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.DeathMessageCreator;
@@ -107,6 +108,9 @@ public class SkyBlockPlayer extends HypixelPlayer {
     public boolean speedManaged = false;
     @Setter
     private SkyBlockIsland skyBlockIsland;
+    /** The island this player is a guest on, null while they are at home or on another server type. */
+    @Setter
+    private volatile @Nullable SkyBlockIsland visitedIsland;
     @Setter
     private SkyBlockGardenHandle skyBlockGarden;
     private static final float VITALITY_REGENERATION_PER_SECOND = 0.05F;
@@ -229,9 +233,29 @@ public class SkyBlockPlayer extends HypixelPlayer {
             return skyBlockGarden;
         }
         if (HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_ISLAND) {
-            return skyBlockIsland;
+            SkyBlockIsland visited = visitedIsland;
+            return visited != null ? visited.getGuestHandle() : skyBlockIsland;
         }
         return null;
+    }
+
+    public boolean isGuest() {
+        return visitedIsland != null;
+    }
+
+    /** The island the player stands on: their own, or the one they are visiting. */
+    public SkyBlockIsland getCurrentIsland() {
+        SkyBlockIsland visited = visitedIsland;
+        return visited != null ? visited : skyBlockIsland;
+    }
+
+    @Override
+    public void sendTo(ServerType type, boolean force) {
+        if (isGuest() && type == ServerType.SKYBLOCK_ISLAND && !force) {
+            IslandVisits.returnHome(this);
+            return;
+        }
+        super.sendTo(type, force);
     }
 
     public @Nullable SkyBlockItem getArrow() {
@@ -398,7 +422,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             takeItem(type, inventoryAmount);
             getSackItems().decrease(type, leftToTakeFromSacks);
         } else {
-            getSackItems().decrease(type, sacksAmount);
+            getSackItems().decrease(type, amount);
         }
 
         return true;
@@ -1092,7 +1116,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     public void kill() {
         setHealth(getMaxHealth());
         net.swofty.type.skyblockgeneric.slayer.SlayerService.handlePlayerDeath(this);
-        sendTo(HypixelConst.getTypeLoader().getType());
+        teleport(HypixelConst.getTypeLoader().getLoaderValues().spawnPosition().apply(getOriginServer()));
 
         DeathMessageCreator creator = new DeathMessageCreator(this.lastDamage);
         sendMessage("<c>☠ <7>You {}", creator.createPersonal());

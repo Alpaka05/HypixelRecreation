@@ -9,7 +9,6 @@ import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.utility.MathUtility;
-import net.swofty.type.skyblockgeneric.commands.MinionGenerationCommand;
 import net.swofty.type.skyblockgeneric.entity.MinionEntityImpl;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.minion.extension.MinionExtensionData;
@@ -66,14 +65,9 @@ public record MinionHandler(Scheduler scheduler) {
         InternalMinionTags tags = islandMinion.getInternalMinionTags();
         Instance instance = minionEntity.getInstance();
         MinionAction action = minion.getAction();
-        SkyBlockMinion.MinionTier tier = minion.getTiers().get(islandMinion.getTier() - 1);
         long lastAction = islandMinion.getLastAction();
         MinionExtensionData extensionData = islandMinion.getExtensionData();
-        long timeBetweenActions = ((long) tier.timeBetweenActions() / MinionGenerationCommand.divisionFactor) * 1000L;
-
-        //Handle percentage speed increase from both fuels and minion upgrades
-        double percentageSpeedIncrease = islandMinion.getSpeedPercentage();
-        timeBetweenActions = (long) (timeBetweenActions / (1 + (percentageSpeedIncrease / 100)));
+        long timeBetweenActions = islandMinion.getMillisBetweenActions(islandMinion.getSpeedPercentage());
 
         if (!instance.isChunkLoaded(minionEntity.getPosition().chunkX(), minionEntity.getPosition().chunkZ())) return;
 
@@ -83,9 +77,6 @@ public record MinionHandler(Scheduler scheduler) {
                     islandMinion.getTier(), tags.getState(), tags.getCurrentStep(),
                     timeBetweenActions, System.currentTimeMillis() - lastAction);
         }
-
-        //Get the extra minion range granted from minion expanders
-        int extraMinionRange = islandMinion.getBonusRange();
 
         // Check if the minion is in a perfect location
         boolean allExpectationsMet = true;

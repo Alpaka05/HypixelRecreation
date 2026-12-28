@@ -21,7 +21,8 @@ public class IslandServerModule extends TablistModule {
     public List<TablistModule.TablistEntry> getEntries(HypixelPlayer p) {
         SkyBlockPlayer player = (SkyBlockPlayer) p;
         Locale l = player.getLocale();
-        List<IslandMinionData.IslandMinion> minions = player.getSkyBlockIsland().getMinionData().getMinions();
+        IslandMinionData minionData = player.getCurrentIsland().getMinionData();
+        List<IslandMinionData.IslandMinion> minions = minionData == null ? List.of() : minionData.getMinions();
         DatapointMinionData.ProfileMinionData data = player.getSkyblockDataHandler().get(
                 SkyBlockDataHandler.Data.MINION_DATA,
                 DatapointMinionData.class

@@ -37,7 +37,7 @@ public class MinionSkinExtension extends MinionExtension {
                     e.setCancelled(true);
 
                     if (skinItem.hasComponent(MinionSkinComponent.class)) {
-                        p.getInventory().setCursorItem(ItemStack.AIR);
+                        p.getInventory().setCursorItem(p.getInventory().getCursorItem().consume(1));
                         setItemTypePassedIn(skinItem.getAttributeHandler().getPotentialType());
                         minion.getExtensionData().setData(slot, MinionSkinExtension.this);
                         minion.getMinionEntity().updateMinionDisplay(minion);

@@ -18,7 +18,7 @@ public class ActionPlayerClickedJerryNPC implements HypixelEventClass {
     public void run(PlayerEntityInteractEvent event) {
         final SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
 
-        if (event.getHand() != PlayerHand.MAIN) return;
+        if (event.getHand() != PlayerHand.MAIN || player.isGuest()) return;
         if (event.getTarget().getEntityType() != EntityType.VILLAGER) return;
 
         JerryClickedEvent jerryClickedEvent = new JerryClickedEvent(player);

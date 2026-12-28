@@ -1,96 +1,95 @@
 package net.swofty.type.skyblockgeneric.minion.actions;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionAction;
 import net.swofty.type.skyblockgeneric.utility.DamageIndicator;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Getter
 public class MinionKillMobAction extends MinionAction {
     private final Supplier<SkyBlockMob> mobSupplier;
+    private SkyBlockMob template;
 
     @Override
-    public @NotNull List<SkyBlockItem> onAction(MinionActionEvent event, IslandMinionData.IslandMinion minion, Instance island) {
-        List<Pos> horizontalCheckPositions = MathUtility.getRangeExcludingSelf(
-                minion.getPosition(), 2 + minion.getBonusRange()
-        );
-        List<Pos> verticalCheckPositions = new ArrayList<>();
+    protected @Nullable Work findPlacement(IslandMinionData.IslandMinion minion, Instance island) {
+        List<Pos> positions = getReach(minion);
+        if (findMob(positions, island) != null) return null;
 
-        // Add vertical positions 2 up and 3 down
-        for (Pos pos : horizontalCheckPositions) {
-            verticalCheckPositions.add(pos.add(0, 1, 0));
-            verticalCheckPositions.add(pos.add(0, 2, 0));
+        Collections.shuffle(positions);
+        Pos free = positions.stream()
+                .filter(pos -> island.getBlock(pos).air() && island.getBlock(pos.add(0, 1, 0)).air())
+                .findFirst().orElseThrow(() -> new RuntimeException("No position to spawn mob"));
+        return new Work(free, () -> mobSupplier.get().setInstance(island, free.add(0.5, 0, 0.5)));
+    }
 
-            verticalCheckPositions.add(pos);
+    /** Mobs only live on a loaded island, so there is nothing to prepare for the time offline. */
+    @Override
+    public boolean fillGap(IslandMinionData.IslandMinion minion, Instance island) {
+        return false;
+    }
 
-            verticalCheckPositions.add(pos.add(0, -1, 0));
-            verticalCheckPositions.add(pos.add(0, -2, 0));
-            verticalCheckPositions.add(pos.add(0, -3, 0));
-        }
-
-        List<SkyBlockMob> mobs = new ArrayList<>();
-        for (Pos pos : verticalCheckPositions) {
-            mobs.addAll(SkyBlockMob.getMobFromFuzzyPosition(pos));
-        }
-
-        Class<? extends SkyBlockMob> mobClass = mobSupplier.get().getClass();
-        for (SkyBlockMob mob : mobs) {
-            if (mob.getInstance() == island && mob.getClass() == mobClass) {
-                event.setToLook(mob.getPosition());
-
-                event.setAction(() -> {
-                    if (mob.isDead()) return;
-
-                    DamageIndicator indicator = new DamageIndicator();
-                    indicator.pos(mob.getPosition());
-                    indicator.damage(mob.getHealth());
-                    indicator.critical(false);
-                    indicator.display(island);
-
-                    mob.damage(new Damage(DamageType.GENERIC_KILL, null, minion.getMinionEntity(), null, 0));
-                    mob.kill();
-                });
-
-                if (mob.getLootTable() == null) return new ArrayList<>();
-
-                return rollItems(mob.getLootTable(), mob);
-            }
-        }
-
-        // We need to spawn the mob
-        Collections.shuffle(verticalCheckPositions);
-        Pos positionToSpawn = null;
-        for (Pos pos : verticalCheckPositions) {
-            if (island.getBlock(pos).air() && island.getBlock(pos.add(0, 1, 0)).air()) {
-                positionToSpawn = pos;
-                break;
-            }
-        }
-
-        if (positionToSpawn == null) throw new RuntimeException("No position to spawn mob");
-
-        event.setToLook(positionToSpawn);
-        Pos finalPositionToSpawn = positionToSpawn;
-        event.setAction(() -> {
-            SkyBlockMob mob = mobSupplier.get();
-            mob.setInstance(island, finalPositionToSpawn.add(0.5, 0, 0.5));
+    @Override
+    protected @NotNull Work findHarvest(IslandMinionData.IslandMinion minion, Instance island) {
+        SkyBlockMob mob = findMob(getReach(minion), island);
+        if (mob == null) return new Work(minion.getPosition().add(1, 0, 0), () -> {
         });
 
-        return new ArrayList<>();
+        return new Work(mob.getPosition(), () -> {
+            if (mob.isDead()) return;
+
+            DamageIndicator indicator = new DamageIndicator();
+            indicator.pos(mob.getPosition());
+            indicator.damage(mob.getHealth());
+            indicator.critical(false);
+            indicator.display(island);
+
+            mob.damage(new Damage(DamageType.GENERIC_KILL, null, minion.getMinionEntity(), null, 0));
+            mob.kill();
+        });
+    }
+
+    @Override
+    public @NotNull Map<ItemType, Integer> rollDrops() {
+        return roll(getTemplate().getLootTable());
+    }
+
+    private synchronized SkyBlockMob getTemplate() {
+        if (template == null) template = mobSupplier.get();
+        return template;
+    }
+
+    private @Nullable SkyBlockMob findMob(List<Pos> positions, Instance island) {
+        Class<? extends SkyBlockMob> mobClass = getTemplate().getClass();
+        return positions.stream()
+                .flatMap(pos -> SkyBlockMob.getMobFromFuzzyPosition(pos).stream())
+                .filter(mob -> mob.getInstance() == island && mob.getClass() == mobClass)
+                .findFirst().orElse(null);
+    }
+
+    private static List<Pos> getReach(IslandMinionData.IslandMinion minion) {
+        List<Pos> positions = new ArrayList<>();
+        for (Pos pos : MathUtility.getRangeExcludingSelf(minion.getPosition(), 2 + minion.getBonusRange())) {
+            for (int height = -3; height <= 2; height++) {
+                positions.add(pos.add(0, height, 0));
+            }
+        }
+        return positions;
     }
 }
