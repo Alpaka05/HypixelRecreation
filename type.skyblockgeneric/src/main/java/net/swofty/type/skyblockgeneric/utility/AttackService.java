@@ -32,7 +32,8 @@ public final class AttackService {
     }
 
     public static boolean applyHit(SkyBlockPlayer attacker, SkyBlockMob target, float damage, boolean critical, HitType hitType) {
-        return applyHit(attacker, target, damage, critical, hitType, DamageType.PLAYER_ATTACK, attacker);
+        RegistryKey<DamageType> type = hitType == HitType.PROJECTILE ? DamageType.ARROW : DamageType.PLAYER_ATTACK;
+        return applyHit(attacker, target, damage, critical, hitType, type, attacker);
     }
 
     /** Ability damage: never critical and without the knockback of a melee hit. */
@@ -73,6 +74,11 @@ public final class AttackService {
 
     public static void scheduleExtraHits(SkyBlockPlayer attacker, SkyBlockMob target,
                                          float damage, boolean critical, double ferocity) {
+        scheduleExtraHits(attacker, target, damage, critical, ferocity, DamageType.PLAYER_ATTACK);
+    }
+
+    public static void scheduleExtraHits(SkyBlockPlayer attacker, SkyBlockMob target, float damage,
+                                         boolean critical, double ferocity, RegistryKey<DamageType> type) {
         double effectiveFerocity = Math.max(0D, Math.min(MAX_FEROCITY, ferocity));
         if (target instanceof SlayerBossMob boss) effectiveFerocity *= boss.getAbility().ferocityMultiplier();
         int extraHits = calculateExtraHits(effectiveFerocity, ThreadLocalRandom.current().nextDouble(100D));
@@ -80,7 +86,7 @@ public final class AttackService {
         for (int hit = 0; hit < extraHits; hit++) {
             int delay = EXTRA_HIT_DELAY_TICKS * (hit + 1);
             MinecraftServer.getSchedulerManager().scheduleTask(
-                    () -> applyHit(attacker, target, damage, critical),
+                    () -> applyHit(attacker, target, damage, critical, HitType.OTHER, type, attacker),
                     TaskSchedule.tick(delay),
                     TaskSchedule.stop()
             );

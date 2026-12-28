@@ -3384,6 +3384,8 @@ public enum ItemType {
 
   MAGMA_ROD,
 
+  MAGMA_URCHIN,
+
   MAMMOTH_PET,
 
   MANA_DISINTEGRATOR,
@@ -3595,6 +3597,8 @@ public enum ItemType {
   MOLTEN_BRACELET,
 
   MOLTEN_CLOAK,
+
+  MOLTEN_CUBE,
 
   MOLTEN_NECKLACE,
 

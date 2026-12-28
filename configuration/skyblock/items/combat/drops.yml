@@ -278,6 +278,20 @@ items:
         value: 96000.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/tessalated_ender_pearl
+  - id: MAGMA_URCHIN
+    rarity: EPIC
+    material: FIRE_CHARGE
+    name: "Magma Urchin"
+    components:
+      - id: SELLABLE
+        value: 1.0
+  - id: MOLTEN_CUBE
+    rarity: RARE
+    material: MAGMA_CREAM
+    name: "Molten Cube"
+    components:
+      - id: SELLABLE
+        value: 1.0
   - id: SCORCHED_POWER_CRYSTAL
     rarity: LEGENDARY
     material: PLAYER_HEAD

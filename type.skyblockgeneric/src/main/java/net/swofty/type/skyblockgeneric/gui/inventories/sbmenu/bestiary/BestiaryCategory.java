@@ -5,6 +5,7 @@ import net.minestom.server.item.Material;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.*;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.miniboss.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.deepcaverns.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.hub.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.island.*;
@@ -149,7 +150,12 @@ public enum BestiaryCategory {
         SMOLDERING_BLAZE("<a>Smoldering Blaze", "It's on fire. But more than usual.", new GUIMaterial(Material.MAGMA_CREAM), List.of(new MobSmolderingBlaze())),
         VANQUISHER("<a>Vanquisher", "The embodiment of vengeful souls that come for revenge.", new GUIMaterial(Material.NETHER_STAR), List.of(new MobVanquisher())),
         WITHER_SKELETON("<a>Wither Skeleton", "Keepers of the Crimson Isle.", new GUIMaterial(Material.WITHER_SKELETON_SKULL), List.of(new MobWitherSkeleton())),
-        WITHER_SPECTRE("<a>Wither Spectre", "Hasn't seen light in ages.", new GUIMaterial(Material.GUNPOWDER), List.of(new MobWitherSpectre()));
+        WITHER_SPECTRE("<a>Wither Spectre", "Hasn't seen light in ages.", new GUIMaterial(Material.GUNPOWDER), List.of(new MobWitherSpectre())),
+        BLADESOUL("<a>Bladesoul", "Used to be a prince.", new GUIMaterial(Material.WITHER_SKELETON_SKULL), List.of(new BladesoulMob())),
+        MAGE_OUTLAW("<a>Mage Outlaw", "Ate too much Sulphur.", new GUIMaterial(Material.PLAYER_HEAD), List.of(new MageOutlawMob())),
+        BARBARIAN_DUKE_X("<a>Barbarian Duke X", "He's got anger issues.", new GUIMaterial(Material.PLAYER_HEAD), List.of(new BarbarianDukeMob())),
+        ASHFANG("<a>Ashfang", "They also call themselves 'The Twins'.", new GUIMaterial(Material.BLAZE_POWDER), List.of(new AshfangMob())),
+        MAGMA_BOSS("<a>Magma Boss", "Like a Magma Cube, but bigger.", new GUIMaterial(Material.MAGMA_CREAM), List.of(new MagmaBossMob()));
 
         private final String name, description;
         private final GUIMaterial guiMaterial;

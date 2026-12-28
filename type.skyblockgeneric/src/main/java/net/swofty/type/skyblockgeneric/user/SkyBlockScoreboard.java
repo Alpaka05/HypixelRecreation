@@ -21,6 +21,7 @@ import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.darkauction.DarkAuctionHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.elections.ElectionManager;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.miniboss.MagmaBossMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.mission.LocationAssociatedMission;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
@@ -201,6 +202,9 @@ public class SkyBlockScoreboard {
                 TextBody.Section area = body.section("area");
                 boolean areaShown = AREA_SECTIONS.stream().anyMatch(section -> section.test(player, area));
                 area.when(() -> areaShown);
+                TextBody.Section magmaBoss = body.section("magma_boss");
+                boolean magmaBossShown = MagmaBossMob.appendSidebar(player, magmaBoss);
+                magmaBoss.when(() -> magmaBossShown);
 
                 body.section("footer").line(BLANK).line(Text.key("scoreboard.common.footer"));
 

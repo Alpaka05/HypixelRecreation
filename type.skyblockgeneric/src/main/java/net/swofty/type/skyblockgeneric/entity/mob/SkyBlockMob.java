@@ -307,7 +307,8 @@ public abstract class SkyBlockMob extends EntityCreature {
         awardLootShares(looter);
     }
 
-    private void rewardKill(SkyBlockPlayer player) {
+    /** What the kill itself is worth, apart from the drops of {@link #lootRecipient}. */
+    protected void rewardKill(SkyBlockPlayer player) {
         HypixelEventHandler.callCustomEvent(new PlayerKilledSkyBlockMobEvent(player, this));
 
         player.getSkills().increase(player, getSkillCategory(), (double) getOtherLoot().getSkillXPAmount(),

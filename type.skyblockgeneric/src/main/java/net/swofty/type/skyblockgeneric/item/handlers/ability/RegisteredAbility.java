@@ -51,6 +51,7 @@ public class RegisteredAbility {
 
     public boolean execute(SkyBlockPlayer player, SkyBlockItem item, Point targetedBlock, BlockFace blockFace) {
         if (TELEPORTS.contains(id) && WebOfLies.blocksTeleport(player)) return false;
+        if (player.getAbilityHandler().areAbilitiesDisabled()) return false;
         if (!cost.canUse(player)) {
             cost.onFail(player);
             return false;

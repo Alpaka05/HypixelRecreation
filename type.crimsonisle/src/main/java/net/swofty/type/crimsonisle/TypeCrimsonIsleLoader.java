@@ -15,8 +15,9 @@ import net.swofty.type.crimsonisle.dojo.DojoManager;
 import net.swofty.type.crimsonisle.faction.RescueMission;
 import net.swofty.type.crimsonisle.faction.TownBoard;
 import net.swofty.type.crimsonisle.npcs.faction.RescueGuard;
-import net.swofty.type.generic.tab.AreaServerModule;
+import net.swofty.type.crimsonisle.miniboss.CrimsonMinibossManager;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.generic.tab.AreaServerModule;
 import net.swofty.type.generic.SkyBlockTypeLoader;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -52,6 +53,7 @@ public class TypeCrimsonIsleLoader implements SkyBlockTypeLoader {
         BlazingVolcano.start(HypixelConst.getInstanceContainer());
         MinecraftServer.getSchedulerManager().scheduleTask(TypeCrimsonIsleLoader::markWantedVillagers,
                 TaskSchedule.seconds(1), TaskSchedule.seconds(1));
+        CrimsonMinibossManager.initialize(HypixelConst.getInstanceContainer());
         TownBoard.spawnAll(HypixelConst.getInstanceContainer());
         RescueMission.initialize();
         DojoManager.initialize();

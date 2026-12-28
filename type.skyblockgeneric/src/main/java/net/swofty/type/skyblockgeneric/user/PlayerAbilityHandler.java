@@ -18,9 +18,18 @@ public class PlayerAbilityHandler {
     private final SkyBlockPlayer player;
     private final Map<String, Long> abilityCooldowns = new HashMap<>();
     private final Map<String, Buff> buffs = new ConcurrentHashMap<>();
+    private volatile long disabledUntil;
 
     public PlayerAbilityHandler(SkyBlockPlayer player) {
         this.player = player;
+    }
+
+    public void disableAbilities(long millis) {
+        disabledUntil = Math.max(disabledUntil, System.currentTimeMillis() + millis);
+    }
+
+    public boolean areAbilitiesDisabled() {
+        return System.currentTimeMillis() < disabledUntil;
     }
 
     public void cast(SkyBlockItem item, RegisteredAbility ability, @Nullable Point targetedBlock, @Nullable BlockFace blockFace) {
