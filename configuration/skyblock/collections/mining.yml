@@ -531,6 +531,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: END_STONE_SWORD
 - itemType: FINE_JASPER_GEM
   rewards:
   - amount: 100
@@ -855,6 +858,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: FROZEN_SCYTHE
   - amount: 500000
     rewards:
     - type: XP
@@ -924,6 +930,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_IRON_BLOCK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GOLEM_SWORD
   - amount: 25000
     rewards:
     - type: XP

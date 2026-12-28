@@ -2482,6 +2482,8 @@ public enum ItemType {
 
   GRANITE_WALL,
 
+  GRAPPLING_HOOK,
+
   GRASS_BLOCK,
 
   GRAVEL,

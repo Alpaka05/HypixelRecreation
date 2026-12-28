@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.HitType;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
@@ -46,31 +47,38 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
             shooter = player;
         else return;
 
-        SkyBlockItem arrowItem = arrow.getArrowItem();
-        ItemStatistics entityStats = collidedWith.getStatistics();
-        ItemStatistics playerStats = shooter.getStatistics().allStatistics(shooter, collidedWith);
+        hit(shooter, collidedWith, arrow);
+        arrow.getOnImpact().accept(event.getCollisionPosition(), collidedWith);
+    }
 
-        // Add the arrow's statistics to the player's statistics
-        playerStats = ItemStatistics.add(playerStats, arrowItem.getAttributeHandler().getStatistics());
+    public static void hit(SkyBlockPlayer shooter, SkyBlockMob mob, ArrowEntityImpl arrow) {
+        hit(shooter, mob, arrow.getArrowItem().getAttributeHandler().getStatistics(),
+                arrow.getDamageMultiplier().applyAsDouble(mob));
+    }
 
-        Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, entityStats);
-        double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), collidedWith, true)
-                * arrow.getDamageMultiplier();
-        if (collidedWith instanceof SlayerBossMob boss) {
+    /** Deals the damage of a shot, also for weapons that throw something else than an arrow. */
+    public static void hit(SkyBlockPlayer shooter, SkyBlockMob mob, @Nullable ItemStatistics ammunition, double multiplier) {
+        ItemStatistics playerStats = shooter.getStatistics().allStatistics(shooter, mob);
+        if (ammunition != null) playerStats = ItemStatistics.add(playerStats, ammunition);
+
+        Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics());
+        double damage = hit.getKey() * multiplier
+                * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), mob, true);
+        if (mob instanceof SlayerBossMob boss) {
             damage *= boss.getAbility().arrowDamageMultiplier(new SkyBlockItem(shooter.getItemInMainHand()));
         }
         boolean critical = hit.getValue();
 
         float damageAmount = (float) damage;
-        if (!AttackService.applyHit(shooter, collidedWith, damageAmount, critical, HitType.PROJECTILE)) return;
-        ArmorSetEffectDispatcher.onMobHit(shooter, collidedWith, damageAmount, SetHitType.ARROW);
+        if (!AttackService.applyHit(shooter, mob, damageAmount, critical, HitType.PROJECTILE)) return;
+        ArmorSetEffectDispatcher.onMobHit(shooter, mob, damageAmount, SetHitType.ARROW);
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY)
-                + EndermanKatana.soulcryFerocity(shooter, collidedWith);
-        AttackService.scheduleExtraHits(shooter, collidedWith, damageAmount, critical, ferocity);
+                + EndermanKatana.soulcryFerocity(shooter, mob);
+        AttackService.scheduleExtraHits(shooter, mob, damageAmount, critical, ferocity);
 
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(shooter.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
         SkyBlockItem pet = shooter.getPetData().getEnabledPet();
-        shooter.getPetData().dispatch(new PetEvent.RangedDamageDealt(shooter, pet, collidedWith, mainHandItem, damageAmount));
+        shooter.getPetData().dispatch(new PetEvent.RangedDamageDealt(shooter, pet, mob, mainHandItem, damageAmount));
     }
 }

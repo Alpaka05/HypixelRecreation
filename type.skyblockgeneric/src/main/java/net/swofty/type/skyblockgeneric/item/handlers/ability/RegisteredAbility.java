@@ -81,6 +81,7 @@ public class RegisteredAbility {
         RIGHT_CLICK_BLOCK("RIGHT CLICK"),
         SNEAK_RIGHT_CLICK("SNEAK RIGHT CLICK"),
         SNEAK_LEFT_CLICK("SNEAK LEFT CLICK"),
+        ON_SHOOT("ON SHOOT"),
         NEVER("")
         ;
 
@@ -116,14 +117,8 @@ public class RegisteredAbility {
             PetEvent.ManaCost manaCost = player.getPetData()
                     .dispatch(new PetEvent.ManaCost(player, pet, ability, effectiveCost(player)));
             if (manaCost.free()) return;
-            double finalCost = manaCost.cost();
-            SkyBlockActionBar.getFor(player).addReplacement(
-                    SkyBlockActionBar.BarSection.MANA,
-                    Text.of("<b>-{} (<6>{}</6>)", decimalify(finalCost, 2), ability.getName()),
-                    20,
-                    2
-            );
-            player.setMana(player.getMana() - (float) finalCost);
+            showUse(player, ability, manaCost.cost());
+            player.setMana(player.getMana() - (float) manaCost.cost());
         }
 
         @Override
@@ -141,8 +136,21 @@ public class RegisteredAbility {
             return "<8>Mana Cost: <3>" + cost;
         }
 
+        protected int baseCost(SkyBlockPlayer player) {
+            return cost;
+        }
+
+        protected static void showUse(SkyBlockPlayer player, RegisteredAbility ability, double mana) {
+            SkyBlockActionBar.getFor(player).addReplacement(
+                    SkyBlockActionBar.BarSection.MANA,
+                    Text.of("<b>-{} Mana (<6>{}</6>)", decimalify(mana, 2), ability.getName()),
+                    20,
+                    2
+            );
+        }
+
         private int effectiveCost(SkyBlockPlayer player) {
-            return ArmorSetEffectDispatcher.modifyManaCost(player, cost);
+            return ArmorSetEffectDispatcher.modifyManaCost(player, baseCost(player));
         }
     }
 
@@ -169,7 +177,7 @@ public class RegisteredAbility {
             double finalCost = manaCost.cost();
             SkyBlockActionBar.getFor(player).addReplacement(
                     SkyBlockActionBar.BarSection.MANA,
-                    Text.of("<b>-{} (<6>{}</6>)", decimalify(finalCost, 2), ability.getName()),
+                    Text.of("<b>-{} Mana (<6>{}</6>)", decimalify(finalCost, 2), ability.getName()),
                     20,
                     2
             );
@@ -205,6 +213,39 @@ public class RegisteredAbility {
 
         private int effectiveCost(SkyBlockPlayer player) {
             return ArmorSetEffectDispatcher.modifyManaCost(player, cost);
+        }
+    }
+
+    public static class AbilityVitalityCost extends AbilityCost {
+        private final int cost;
+
+        public AbilityVitalityCost(int cost) {
+            this.cost = cost;
+        }
+
+        @Override
+        public boolean canUse(@NotNull SkyBlockPlayer player) {
+            return player.getVitality() >= cost;
+        }
+
+        @Override
+        public void onUse(@NonNull SkyBlockPlayer player, @NonNull RegisteredAbility ability) {
+            player.spendVitality(cost);
+        }
+
+        @Override
+        public void onFail(@NonNull SkyBlockPlayer player) {
+            SkyBlockActionBar.getFor(player).addReplacement(
+                    SkyBlockActionBar.BarSection.MANA,
+                    Text.of("<c><l>NOT ENOUGH VITALITY"),
+                    20 * 2,
+                    2
+            );
+        }
+
+        @Override
+        public String getLoreDisplay() {
+            return "<8>Vitality Cost: <4>" + cost;
         }
     }
 

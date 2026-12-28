@@ -8,15 +8,6 @@ items:
         texture: e828af3fa80154ccee135c64cd57412feda895cd1d21f240d876773ba9d6a56d
       - id: SELLABLE
         value: 250000.0
-  - id: TARANTULA_CATALYST
-    material: PAPER
-    name: "Tarantula Catalyst"
-    rarity: EPIC
-    components:
-      - id: SELLABLE
-        value: 10000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/combat_1/tarantula_catalyst
   - id: TARANTULA_TALISMAN
     material: PLAYER_HEAD
     name: "Tarantula Talisman"

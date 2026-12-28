@@ -5,6 +5,7 @@ import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.entity.hologram.ServerHolograms;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
+import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.GUISkyBlockMenu;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.utility.JerryInformation;
@@ -70,6 +71,8 @@ public class InteractableRegistry {
                     skyBlockItem.setAmount(0);
                 })
         ).build());
+        register("GRAPPLING_HOOK_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler((player, _) -> GrapplingHook.use(player)).build());
         register("MOVE_SAM_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 ((player, skyBlockItem) -> {
                     if (!HypixelConst.isIslandServer()) {

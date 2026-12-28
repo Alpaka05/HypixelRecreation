@@ -14,6 +14,7 @@ import net.minestom.server.timer.ExecutionType;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.StringUtility;
+import net.swofty.commons.skyblock.PackSprite;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
@@ -700,6 +701,33 @@ public class PlayerStatistics {
         temporaryStatistics.add(temporaryStatistic);
     }
 
+    public boolean hasActiveStatistic(String displayName) {
+        return findActiveStatistic(displayName) != null;
+    }
+
+    /**
+     * Extends an active boost of the same display name instead of stacking a second one.
+     */
+    public void refreshStatistic(TemporaryStatistic temporaryStatistic) {
+        TemporaryStatistic active = findActiveStatistic(temporaryStatistic.getDisplayName());
+        if (active == null) {
+            boostStatistic(temporaryStatistic);
+            return;
+        }
+        active.setStatistics(temporaryStatistic.getStatistics());
+        active.setExpiration(temporaryStatistic.getExpiration());
+    }
+
+    private @Nullable TemporaryStatistic findActiveStatistic(String displayName) {
+        long now = System.currentTimeMillis();
+        synchronized (temporaryStatistics) {
+            return temporaryStatistics.stream()
+                    .filter(statistic -> displayName.equals(statistic.getDisplayName()))
+                    .filter(statistic -> statistic.getExpiration() >= now)
+                    .findFirst().orElse(null);
+        }
+    }
+
     /**
      * Get all active temporary statistics that have display info (for tablist)
      */
@@ -795,6 +823,12 @@ public class PlayerStatistics {
                                 : Text.of("<a>{}❈ Defense", Math.round(defense)));
                 actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.MANA,
                         Text.of("<b>{}/{}✎ Mana", Math.round(player.getMana()), Math.round(maxMana)));
+
+                if (player.isVitalityDiscovered()) {
+                    actionBar.setDefaultDisplay(SkyBlockActionBar.BarSection.VITALITY,
+                            Text.of("<4>{}/{}{}", Math.round(player.getVitality()),
+                                    Math.round(player.getMaxVitality(statistics)), PackSprite.STAT_VITALITY.getSprite()));
+                }
 
                 updateMovementSpeed(player, statistics);
                 player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE)
@@ -909,6 +943,8 @@ public class PlayerStatistics {
         Scheduler scheduler = MinecraftServer.getSchedulerManager();
         scheduler.submitTask(() -> {
             SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> {
+                if (player.isVitalityDiscovered())
+                    player.regenerateVitality(player.getMaxVitality(player.getStatistics().allStatistics()));
                 if (player.getMana() > player.getMaxMana())
                     player.setMana(player.getMaxMana());
                 if (player.getMana() <= player.getMaxMana()) {

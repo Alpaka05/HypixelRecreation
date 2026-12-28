@@ -10,7 +10,6 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AbilityComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
-import net.swofty.type.skyblockgeneric.user.PlayerAbilityHandler;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class ActionItemAbilityBlockLeftUse implements HypixelEventClass {
@@ -28,22 +27,7 @@ public class ActionItemAbilityBlockLeftUse implements HypixelEventClass {
             if (ability != null) {
                 // Cancelling here will prevent the block from being broken
                 event.setCancelled(true);
-                if (!ability.getCost().canUse(player)) {
-                    ability.getCost().onFail(player);
-                    return;
-                }
-
-                PlayerAbilityHandler abilityHandler = player.getAbilityHandler();
-                if (!abilityHandler.canUseAbility(item, ability)) {
-                    player.sendMessage("<c>This ability is on cooldown for {}s.",
-                            Math.round((float) abilityHandler.getRemainingCooldown(item, ability) / 1000));
-                    return;
-                }
-
-                abilityHandler.startAbilityCooldown(item, ability);
-                if(ability.execute(player, item, event.getBlockPosition(), event.getBlockFace())){
-                    abilityHandler.startAbilityCooldown(item, ability);
-                }
+                player.getAbilityHandler().cast(item, ability, event.getBlockPosition(), event.getBlockFace());
             }
         }
     }

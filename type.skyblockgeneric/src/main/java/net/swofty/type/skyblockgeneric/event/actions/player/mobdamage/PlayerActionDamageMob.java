@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -74,6 +75,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         if (!AttackService.applyHit(player, mob, damageAmount, critical, HitType.MELEE)) return;
         ArmorSetEffectDispatcher.onMobHit(player, mob, damageAmount, SetHitType.MELEE);
         CrimsonEquipment.onMeleeHit(player, mob);
+        WeaponPassives.afterMeleeHit(player, heldItem, mob, damageAmount, critical);
 
 
         double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY)

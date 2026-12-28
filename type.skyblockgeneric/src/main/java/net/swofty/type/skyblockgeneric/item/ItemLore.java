@@ -406,9 +406,9 @@ public class ItemLore {
 			String costDisplay = ability.getCost().getLoreDisplay();
 			if (costDisplay != null) section.line(Text.parseLenient(costDisplay));
 
-			if (ability.getCooldownTicks() > 20) {
-				section.line("<key:'items.lore.ability_cooldown':'{:.1}'>",
-						(double) ability.getCooldownTicks() / 20);
+			if (ability.getCooldownTicks() >= 20) {
+				section.line("<key:'items.lore.ability_cooldown':'{}'>",
+						StringUtility.decimalify(ability.getCooldownTicks() / 20D, 1));
 			}
 		}
 	}

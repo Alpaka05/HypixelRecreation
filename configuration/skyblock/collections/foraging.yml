@@ -262,6 +262,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SAVANA_BOW
   - amount: 1000
     rewards:
     - type: XP
