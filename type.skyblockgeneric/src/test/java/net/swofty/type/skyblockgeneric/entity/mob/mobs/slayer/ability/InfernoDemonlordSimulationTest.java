@@ -41,6 +41,7 @@ import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelRequirement;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
@@ -412,6 +413,7 @@ class InfernoDemonlordSimulationTest {
         }
 
         private void wear(String[] pieces, Upgrade upgrade) {
+            KuudraTier.of(ItemType.valueOf(pieces[0])).addCompletion(this);
             PlayerItemOrigin[] slots = {PlayerItemOrigin.HELMET, PlayerItemOrigin.CHESTPLATE,
                     PlayerItemOrigin.LEGGINGS, PlayerItemOrigin.BOOTS};
             for (int i = 0; i < pieces.length; i++) {
