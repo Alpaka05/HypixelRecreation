@@ -40,6 +40,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.stream.Stream;
 
 public class ItemLore {
 	private static final List<ItemStatistic> RENDERED_STATISTICS = List.of(
@@ -49,6 +50,9 @@ public class ItemLore {
 			ItemStatistic.MENDING, ItemStatistic.VITALITY, ItemStatistic.FEROCITY, ItemStatistic.MINING_SPEED, ItemStatistic.MINING_FORTUNE,
 			ItemStatistic.FARMING_FORTUNE, ItemStatistic.FORAGING_FORTUNE, ItemStatistic.BONUS_PEST_CHANCE, ItemStatistic.COLD_RESISTANCE, ItemStatistic.PRISTINE,
 			ItemStatistic.SWING_RANGE, ItemStatistic.RIFT_DAMAGE);
+
+	private static final List<ItemStatistic> RENDERED_ACCESSORY_STATISTICS = Stream.concat(
+			RENDERED_STATISTICS.stream(), Arrays.stream(ItemStatistic.values())).distinct().toList();
 
 	@Getter
 	private ItemStack stack;
@@ -171,7 +175,8 @@ public class ItemLore {
 		ItemStatistics statistics = handler.getStatistics();
 		TextBody.Section section = lore.section(LoreText.Sections.STATS);
 
-		for (ItemStatistic statistic : RENDERED_STATISTICS) {
+		for (ItemStatistic statistic : item.hasComponent(AccessoryComponent.class)
+				? RENDERED_ACCESSORY_STATISTICS : RENDERED_STATISTICS) {
 			Text line = statisticLine(item, statistic, statistics.getOverall(statistic), handler.getReforge(), rarity);
 			if (line != null) section.line(line);
 		}
@@ -208,8 +213,8 @@ public class ItemLore {
 		String name = StringUtility.toNormalCase(statistic.getDisplayName());
 		TextColor colour = statistic.getLoreColor();
 		Text line = statistic.getIsPercentage()
-				? Text.of("<7>{}: <color:{}>{}%", name, colour, Math.round(overallValue))
-				: Text.of("<7>{}: <color:{}>+{}", name, colour, Math.round(overallValue));
+				? Text.of("<7>{}: <color:{}>{}%", name, colour, statisticAmount(item, overallValue))
+				: Text.of("<7>{}: <color:{}>{}{}", name, colour, overallValue < 0 ? "" : "+", statisticAmount(item, overallValue));
 
 		long hotPotato = Math.round(hpbValue);
 		long reforged = Math.round(reforgeValue);
@@ -219,6 +224,10 @@ public class ItemLore {
 		line = line.appendIf(gemstoneValue != 0, "<d> ({}{})", gems >= 1 ? "+" : "", gems);
 
 		return line;
+	}
+
+	private static String statisticAmount(SkyBlockItem item, double value) {
+		return item.hasComponent(AccessoryComponent.class) ? StringUtility.decimalify(value, 1) : String.valueOf(Math.round(value));
 	}
 
 	private static void fillGemstones(LoreText lore) {

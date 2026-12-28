@@ -55,6 +55,7 @@ import net.swofty.type.skyblockgeneric.garden.SkyBlockGardenHandle;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
@@ -1000,7 +1001,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public void addBits(int amount) {
-        setBits(getBits() + amount);
+        boolean doubled = getStatistics().getActiveAccessories().contains(ItemType.BITS_TALISMAN) && Math.random() < 0.1;
+        setBits(getBits() + (doubled ? amount * 2 : amount));
     }
 
     public void removeBits(int amount) {
@@ -1108,7 +1110,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public void addExperience(long value) {
-        setExperience(getExperience() + value);
+        setExperience(getExperience() + Math.round(value
+                * AccessoryPassives.experienceMultiplier(getStatistics().getActiveAccessories())));
     }
 
     public void removeExperience(long value) {

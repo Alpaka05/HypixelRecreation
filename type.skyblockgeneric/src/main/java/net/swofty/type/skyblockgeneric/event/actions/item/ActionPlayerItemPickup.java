@@ -19,9 +19,10 @@ public class ActionPlayerItemPickup implements HypixelEventClass {
 
         var items = DroppedItemEntityImpl.getDroppedItems().get(player);
         if (items != null) {
+            double reachMultiplier = player.getStatistics().getActiveAccessories().contains(ItemType.MAGNETIC_TALISMAN) ? 3 : 1;
             items.forEach(item -> {
                 if (item.isRemoved() || !item.isPickable()) return;
-                if (!ItemPickup.isWithinRange(player, item)) return;
+                if (!ItemPickup.isWithinRange(player, item, reachMultiplier)) return;
 
                 SkyBlockItem dropped = item.getItem();
                 int amount = dropped.getAmount();

@@ -108,12 +108,18 @@ public final class ItemDropPhysics {
 
     public static boolean withinPickupReach(Point playerPosition, double playerWidth, double playerHeight,
                                             Point itemPosition, double itemWidth, double itemHeight) {
-        final double horizontalReach = playerWidth / 2.0 + itemWidth / 2.0 + PICKUP_REACH_HORIZONTAL;
+        return withinPickupReach(playerPosition, playerWidth, playerHeight, itemPosition, itemWidth, itemHeight, 1);
+    }
+
+    public static boolean withinPickupReach(Point playerPosition, double playerWidth, double playerHeight,
+                                            Point itemPosition, double itemWidth, double itemHeight,
+                                            double reachMultiplier) {
+        final double horizontalReach = playerWidth / 2.0 + itemWidth / 2.0 + PICKUP_REACH_HORIZONTAL * reachMultiplier;
         if (Math.abs(itemPosition.x() - playerPosition.x()) > horizontalReach) return false;
         if (Math.abs(itemPosition.z() - playerPosition.z()) > horizontalReach) return false;
 
-        final double itemBottom = itemPosition.y() - PICKUP_REACH_VERTICAL;
-        final double itemTop = itemPosition.y() + itemHeight + PICKUP_REACH_VERTICAL;
+        final double itemBottom = itemPosition.y() - PICKUP_REACH_VERTICAL * reachMultiplier;
+        final double itemTop = itemPosition.y() + itemHeight + PICKUP_REACH_VERTICAL * reachMultiplier;
         return itemTop >= playerPosition.y() && itemBottom <= playerPosition.y() + playerHeight;
     }
 }

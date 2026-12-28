@@ -21,6 +21,7 @@ import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.fishing.resolver.FishingCatchResolver;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
@@ -134,7 +135,8 @@ public final class FishingService {
         if (session.baitItemId() == null) {
             return;
         }
-        if (Math.random() * 100 < baitPreservationChance(rod)) {
+        if (Math.random() * 100 < baitPreservationChance(rod)
+                + AccessoryPassives.baitPreservationChance(player.getStatistics().getActiveAccessories())) {
             return;
         }
         FishingBaitService.consumeOneBait(player, session.baitItemId());

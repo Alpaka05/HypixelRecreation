@@ -10,6 +10,7 @@ import net.swofty.type.garden.config.GardenConfigRegistry;
 import net.swofty.type.garden.gui.GardenGuiSupport;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -113,7 +114,8 @@ public final class GardenVisitorRuntime {
             return false;
         }
 
-        Map<String, Object> chosen = chooseWeighted(candidates);
+        Map<String, Object> chosen = chooseWeighted(candidates,
+            AccessoryPassives.rareVisitorMultiplier(primary.getStatistics().getActiveAccessories()));
         GardenData.GardenVisitorState state = buildVisitorState(primary, visitors, core, chosen, now);
 
         if (visitors.getActiveVisitors().size() < GardenServices.visitors().getMaxVisibleVisitors()) {
@@ -390,9 +392,9 @@ public final class GardenVisitorRuntime {
         return rewards;
     }
 
-    private static Map<String, Object> chooseWeighted(List<Map<String, Object>> candidates) {
+    private static Map<String, Object> chooseWeighted(List<Map<String, Object>> candidates, double rareMultiplier) {
         double totalWeight = candidates.stream()
-            .mapToDouble(candidate -> GardenServices.visitors().getRarityWeight(GardenConfigRegistry.getString(candidate, "rarity", "UNCOMMON")))
+            .mapToDouble(candidate -> visitorWeight(candidate, rareMultiplier))
             .sum();
         if (totalWeight <= 0D) {
             return candidates.getFirst();
@@ -401,12 +403,18 @@ public final class GardenVisitorRuntime {
         double roll = ThreadLocalRandom.current().nextDouble(totalWeight);
         double cursor = 0D;
         for (Map<String, Object> candidate : candidates) {
-            cursor += GardenServices.visitors().getRarityWeight(GardenConfigRegistry.getString(candidate, "rarity", "UNCOMMON"));
+            cursor += visitorWeight(candidate, rareMultiplier);
             if (roll <= cursor) {
                 return candidate;
             }
         }
         return candidates.getLast();
+    }
+
+    private static double visitorWeight(Map<String, Object> visitor, double rareMultiplier) {
+        String rarity = GardenConfigRegistry.getString(visitor, "rarity", "UNCOMMON");
+        double weight = GardenServices.visitors().getRarityWeight(rarity);
+        return isAtLeastRarity(rarity, "RARE") ? weight * rareMultiplier : weight;
     }
 
     private static boolean isAtLeastRarity(String rarity, String minRarity) {

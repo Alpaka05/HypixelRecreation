@@ -24,6 +24,7 @@ import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -168,7 +169,9 @@ public final class FishingHotspotService {
         if (sinker != null && sinker.getHotspotBuffMultiplier() > 0) {
             multiplier = sinker.getHotspotBuffMultiplier();
         }
-        return ItemStatistics.builder().withBase(hotspot.statistic(), hotspot.amount() * multiplier).build();
+        return ItemStatistics.add(
+                ItemStatistics.builder().withBase(hotspot.statistic(), hotspot.amount() * multiplier).build(),
+                AccessoryPassives.hotspotStatistics(player.getStatistics().getActiveAccessories()));
     }
 
     static @Nullable Pos findPosition(Instance instance, HotspotDefinition definition) {

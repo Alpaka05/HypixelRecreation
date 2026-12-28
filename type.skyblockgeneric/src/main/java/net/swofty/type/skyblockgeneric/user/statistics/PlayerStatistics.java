@@ -46,8 +46,10 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
+import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
@@ -86,7 +88,10 @@ public class PlayerStatistics {
     @Setter
     @Getter
     private double manaRegenerationPercentBonus;
+    @Getter
     private ItemStatistics accessoryStatistics = ItemStatistics.builder().build();
+    @Getter
+    private volatile Set<ItemType> activeAccessories = Set.of();
     private final List<TemporaryStatistic> temporaryStatistics = Collections.synchronizedList(new ArrayList<>());
     private final List<TemporaryConditionalStatistic> temporaryConditionalStatistics = Collections.synchronizedList(new ArrayList<>());
     BestiaryData bestiaryData = new BestiaryData();
@@ -454,6 +459,9 @@ public class PlayerStatistics {
                 item.getComponent(IslandStatisticsComponent.class).getActiveStatistics(),
                 sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
         }
+        addModifier(modifiers, parent + " Effect",
+            AccessoryPassives.statistics(player, item.getAttributeHandler().getPotentialType()),
+            sourceType, StatisticModifierType.ABILITY_PASSIVE, parent, material, texture);
     }
 
     private void addProgressionModifiers(List<StatisticModifier> modifiers) {
@@ -566,7 +574,7 @@ public class PlayerStatistics {
         for (ItemStack itemStack : player.getInventory().getItemStacks()) {
             if (SkyBlockItem.isSkyBlockItem(itemStack)) {
                 SkyBlockItem item = new SkyBlockItem(itemStack);
-                if (!(item.hasComponent(ConstantStatisticsComponent.class))) continue;
+                if (!isUsableAccessory(item)) continue;
                 if (usedAccessories.contains(item.getAttributeHandler().getPotentialType())) continue;
 
                 usedAccessories.add(item.getAttributeHandler().getPotentialType());
@@ -580,7 +588,7 @@ public class PlayerStatistics {
         }
         for (SkyBlockItem item : player.getAccessoryBag().getAllAccessories()) {
             if (item == null) continue;
-            if (!(item.hasComponent(ConstantStatisticsComponent.class))) continue;
+            if (!isUsableAccessory(item)) continue;
             if (usedAccessories.contains(item.getAttributeHandler().getPotentialType())) continue;
 
             usedAccessories.add(item.getAttributeHandler().getPotentialType());
@@ -592,6 +600,13 @@ public class PlayerStatistics {
             )));
         }
         accessoryStatistics = total;
+        activeAccessories = Set.copyOf(usedAccessories);
+    }
+
+    private boolean isUsableAccessory(SkyBlockItem item) {
+        return item.hasComponent(ConstantStatisticsComponent.class)
+                && (!item.hasComponent(ItemRequirementsComponent.class)
+                || item.getComponent(ItemRequirementsComponent.class).canUse(player));
     }
 
     private ItemStatistics calculateExtraItemStatisticsToAdd(SkyBlockItem item, SkyBlockPlayer causer, LivingEntity enemy) {
@@ -605,7 +620,8 @@ public class PlayerStatistics {
                     item.getComponent(IslandStatisticsComponent.class).getActiveStatistics());
         }
 
-        return statistics;
+        return ItemStatistics.add(statistics,
+                AccessoryPassives.statistics(player, item.getAttributeHandler().getPotentialType()));
     }
 
     private ItemStatistics getReforgeStatistics(SkyBlockItem item, ItemStatistics statistics) {

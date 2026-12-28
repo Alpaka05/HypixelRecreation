@@ -5,8 +5,10 @@ import net.minestom.server.entity.EntityCreature;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.ai.TargetSelector;
 import net.minestom.server.instance.Instance;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
@@ -53,6 +55,8 @@ public class ClosestEntityRegionTarget extends TargetSelector {
                 // Don't target our self and make sure entity is valid
                 .filter(ent -> !entityCreature.equals(ent) && !ent.isRemoved())
                 .filter(targetPredicate)
+                .filter(ent -> !(ent instanceof SkyBlockPlayer player)
+                        || !AccessoryPassives.isIntimidated(entityCreature, player))
                 .filter(ent -> {
                     SkyBlockRegion region = SkyBlockRegion.getRegionOfEntity(ent);
                     return region == null || region.getType() == type;

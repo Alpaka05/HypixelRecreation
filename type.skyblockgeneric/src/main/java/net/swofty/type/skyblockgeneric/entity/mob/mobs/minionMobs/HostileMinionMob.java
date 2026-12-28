@@ -15,6 +15,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -54,7 +55,8 @@ public abstract class HostileMinionMob extends SkyBlockMob {
     public List<TargetSelector> getTargetSelectors() {
         return List.of(
                 new LastEntityDamagerTarget(this, 16),
-                new ClosestEntityTarget(this, 16, entity -> entity instanceof SkyBlockPlayer)
+                new ClosestEntityTarget(this, 16, entity -> entity instanceof SkyBlockPlayer player
+                        && !AccessoryPassives.isIntimidated(this, player))
         );
     }
 
