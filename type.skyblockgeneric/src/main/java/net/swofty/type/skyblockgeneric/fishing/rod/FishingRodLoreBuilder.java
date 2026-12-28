@@ -7,6 +7,8 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.gems.Gemstone;
+import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.DefaultSoulboundComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodMetadataComponent;
@@ -43,7 +45,8 @@ public final class FishingRodLoreBuilder {
 
         for (ItemStatistic statistic : STAT_ORDER) {
             double amount = item.getAttributeHandler().getStatistics().getOverall(statistic)
-                + FishingRodPartService.getStatistics(item).getOverall(statistic);
+                + FishingRodPartService.getStatistics(item).getOverall(statistic)
+                + Gemstone.getStatistics(item).getOverall(statistic);
             if (amount == 0.0D) {
                 continue;
             }
@@ -51,7 +54,7 @@ public final class FishingRodLoreBuilder {
         }
 
         if (item.hasComponent(GemstoneComponent.class)) {
-            lore.add(renderGemSlots(item.getComponent(GemstoneComponent.class)));
+            lore.add(GemstoneSlots.getLore(item).serialize());
         }
 
         lore.add(partLine("ථ Hook ", item.getAttributeHandler().getFishingHook()));
@@ -86,13 +89,6 @@ public final class FishingRodLoreBuilder {
     private static String rarityLine(Rarity rarity) {
         return Text.of("<color:{0}><l>{1} FISHING ROD",
             rarity.getColor(), rarity.name().replace("_", " ")).serialize();
-    }
-
-    private static String renderGemSlots(GemstoneComponent gemstone) {
-        return gemstone.getSlots().stream()
-            .map(slot -> "[" + slot.slot().getSymbol() + "]")
-            .reduce((left, right) -> left + " " + right)
-            .orElse("");
     }
 
     private static String partLine(String prefix, @Nullable String itemId) {

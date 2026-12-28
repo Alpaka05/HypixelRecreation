@@ -14,15 +14,14 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
-import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeGemData;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePotionData;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.skyblockgeneric.item.ItemLore;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.GemstoneComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemModelComponent;
 import net.swofty.type.skyblockgeneric.item.components.SkullHeadComponent;
 import net.swofty.type.skyblockgeneric.item.components.TrackedUniqueComponent;
@@ -150,22 +149,7 @@ public class PlayerItemUpdater {
                 : handler.getRarity();
         toReturn.set(DataComponents.TOOLTIP_STYLE, rarity.getTooltipStyle());
 
-        if (item.hasComponent(GemstoneComponent.class)) {
-            GemstoneComponent gemstoneComponent = item.getComponent(GemstoneComponent.class);
-
-            ItemAttributeGemData.GemData gemData = item.getAttributeHandler().getGemData();
-            for (int index = 0; index < gemstoneComponent.getSlots().size(); index++) {
-                if (gemData.hasGem(index)) continue;
-
-                GemstoneComponent.GemstoneSlot slot = gemstoneComponent.getSlots().get(index);
-                gemData.putGem(new ItemAttributeGemData.GemData.GemSlots(
-                        index,
-                        null,
-                        slot.unlockPrice() == 0 && slot.itemRequirements().isEmpty()
-                ));
-            }
-            item.getAttributeHandler().setGemData(gemData);
-        }
+        GemstoneSlots.initialize(item);
 
         for (ItemAttribute attribute : ItemAttribute.getPossibleAttributes()) {
             toReturn.set(Tag.String(attribute.getKey()),

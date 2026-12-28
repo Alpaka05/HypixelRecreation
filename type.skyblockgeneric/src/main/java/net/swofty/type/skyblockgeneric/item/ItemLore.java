@@ -21,8 +21,8 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodLoreBuilder;
-import net.swofty.type.skyblockgeneric.gems.GemRarity;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
+import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
@@ -44,7 +44,7 @@ import java.util.*;
 public class ItemLore {
 	private static final List<ItemStatistic> RENDERED_STATISTICS = List.of(
 			ItemStatistic.DAMAGE, ItemStatistic.STRENGTH, ItemStatistic.CRITICAL_CHANCE, ItemStatistic.CRITICAL_DAMAGE,
-			ItemStatistic.SEA_CREATURE_CHANCE, ItemStatistic.BONUS_ATTACK_SPEED, ItemStatistic.ABILITY_DAMAGE, ItemStatistic.HEALTH, ItemStatistic.DEFENSE,
+			ItemStatistic.SEA_CREATURE_CHANCE, ItemStatistic.FISHING_SPEED, ItemStatistic.BONUS_ATTACK_SPEED, ItemStatistic.ABILITY_DAMAGE, ItemStatistic.HEALTH, ItemStatistic.DEFENSE,
 			ItemStatistic.SPEED, ItemStatistic.INTELLIGENCE, ItemStatistic.MAGIC_FIND, ItemStatistic.PET_LUCK, ItemStatistic.TRUE_DEFENSE, ItemStatistic.HEALTH_REGENERATION,
 			ItemStatistic.MENDING, ItemStatistic.VITALITY, ItemStatistic.FEROCITY, ItemStatistic.MINING_SPEED, ItemStatistic.MINING_FORTUNE,
 			ItemStatistic.FARMING_FORTUNE, ItemStatistic.FORAGING_FORTUNE, ItemStatistic.BONUS_PEST_CHANCE, ItemStatistic.COLD_RESISTANCE, ItemStatistic.PRISTINE,
@@ -169,10 +169,12 @@ public class ItemLore {
 		SkyBlockItem item = lore.item();
 		ItemAttributeHandler handler = item.getAttributeHandler();
 		ItemStatistics statistics = handler.getStatistics();
+		ItemStatistics gemstones = Gemstone.getStatistics(item);
 		TextBody.Section section = lore.section(LoreText.Sections.STATS);
 
 		for (ItemStatistic statistic : RENDERED_STATISTICS) {
-			Text line = statisticLine(item, statistic, statistics.getOverall(statistic), handler.getReforge(), rarity);
+			Text line = statisticLine(item, statistic, statistics.getOverall(statistic), handler.getReforge(), rarity,
+					gemstones.getOverall(statistic));
 			if (line != null) section.line(line);
 		}
 
@@ -183,11 +185,10 @@ public class ItemLore {
 	}
 
 	private static @Nullable Text statisticLine(SkyBlockItem item, ItemStatistic statistic, double overallValue,
-												Reforge reforge, Rarity rarity) {
+												Reforge reforge, Rarity rarity, double gemstoneValue) {
 		if (!statistic.isRendered()) return null;
 
 		double reforgeValue = 0;
-		double gemstoneValue = Gemstone.getExtraStatisticFromGemstone(statistic, item);
 		if (reforge != null) {
 			reforgeValue = reforge.getAfterCalculation(ItemStatistics.empty(), rarity.ordinal() + 1).getOverall(statistic);
 			overallValue += reforgeValue;
@@ -208,15 +209,14 @@ public class ItemLore {
 		String name = StringUtility.toNormalCase(statistic.getDisplayName());
 		TextColor colour = statistic.getLoreColor();
 		Text line = statistic.getIsPercentage()
-				? Text.of("<7>{}: <color:{}>{}%", name, colour, Math.round(overallValue))
-				: Text.of("<7>{}: <color:{}>+{}", name, colour, Math.round(overallValue));
+				? Text.of("<7>{}: <color:{}>{}%", name, colour, amount(overallValue))
+				: Text.of("<7>{}: <color:{}>+{}", name, colour, amount(overallValue));
 
 		long hotPotato = Math.round(hpbValue);
 		long reforged = Math.round(reforgeValue);
-		long gems = Math.round(gemstoneValue);
 		line = line.appendIf(hpbValue != 0, "<e> ({}{})", hotPotato >= 1 ? "+" : "", hotPotato);
 		line = line.appendIf(reforgeValue != 0, "<9> ({}{})", reforged > 0 ? "+" : "", reforged);
-		line = line.appendIf(gemstoneValue != 0, "<d> ({}{})", gems >= 1 ? "+" : "", gems);
+		line = line.appendIf(gemstoneValue != 0, "<d> (+{})", amount(gemstoneValue));
 
 		return line;
 	}
@@ -225,37 +225,12 @@ public class ItemLore {
 		SkyBlockItem item = lore.item();
 		if (!item.hasComponent(GemstoneComponent.class)) return;
 
-		GemstoneComponent gemstoneComponent = item.getComponent(GemstoneComponent.class);
-		ItemAttributeGemData.GemData gemData = item.getAttributeHandler().getGemData();
-		Text gemstoneLore = Text.of(" ");
+		lore.section(LoreText.Sections.GEMSTONES).line(GemstoneSlots.getLore(item));
+	}
 
-		int index = -1;
-		for (GemstoneComponent.GemstoneSlot entry : gemstoneComponent.getSlots()) {
-			index++;
-			Gemstone.Slots gemstone = entry.slot();
-
-			if (gemData.getGem(index) == null || !gemData.getGem(index).isUnlocked()) {
-				gemstoneLore = gemstoneLore.append("<8>[{}] ", gemstone.getSymbol());
-				continue;
-			}
-
-			ItemType filledWith = gemData.getGem(index).filledWith;
-			if (filledWith == null) {
-				gemstoneLore = gemstoneLore.append("<8>[<7>{}<8>]", gemstone.getSymbol());
-				continue;
-			}
-
-			GemstoneImplComponent gemstoneImplComponent = new SkyBlockItem(filledWith).getComponent(GemstoneImplComponent.class);
-			GemRarity gemRarity = gemstoneImplComponent.getGemRarity();
-			Gemstone gemstoneEnum = gemstoneImplComponent.getGemstone();
-			Gemstone.Slots gemstoneSlot = Gemstone.Slots.getFromGemstone(gemstoneEnum);
-
-			gemstoneLore = gemstoneLore.append("<color:{0}>[<color:{1}>{2}<color:{0}>] ",
-					gemRarity.getBracketColor(), gemstoneEnum.getColor(), gemstoneSlot.getSymbol());
-		}
-
-		if (gemstoneLore.plain().isBlank()) return;
-		lore.section(LoreText.Sections.GEMSTONES).line(gemstoneLore);
+	private static String amount(double value) {
+		double rounded = Math.round(value * 10) / 10D;
+		return rounded == Math.rint(rounded) ? String.valueOf((long) rounded) : String.valueOf(rounded);
 	}
 
 	private static void fillPotion(LoreText lore) {

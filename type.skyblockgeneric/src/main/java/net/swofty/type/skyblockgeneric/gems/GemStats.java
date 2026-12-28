@@ -137,14 +137,6 @@ public enum GemStats {
     }
 
     public static GemStats getFromGemstoneAndRarity(Gemstone gemstone, GemRarity gemRarity) {
-        for (GemStats gemStatsInternal : GemStats.values()) {
-            String rarity = gemRarity.name().toUpperCase();
-            String type = gemstone.name().toUpperCase();
-
-            if (gemStatsInternal.name().startsWith(rarity) && gemStatsInternal.name().endsWith(type)) {
-                return gemStatsInternal;
-            }
-        }
-        return null;
+        return valueOf(gemRarity.name() + "_" + gemstone.name());
     }
 }
