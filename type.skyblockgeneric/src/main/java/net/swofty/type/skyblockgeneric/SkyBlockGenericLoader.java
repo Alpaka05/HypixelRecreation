@@ -2,6 +2,12 @@ package net.swofty.type.skyblockgeneric;
 
 import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
+import net.swofty.type.skyblockgeneric.deployable.Deployables;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffects;
+import net.swofty.type.skyblockgeneric.potion.Consumables;
+import net.swofty.type.skyblockgeneric.potion.GodPotion;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetAbilityRegistry;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -253,26 +259,32 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
             ScheduleUtility.forEachIsolated("SkyBlock tablist footer", players, player -> {
                 Text footer = Text.of("\n<a><l>Active Effects\n");
 
-                List<TemporaryStatistic> activeEffects = player.getStatistics().getDisplayableActiveEffects();
-                if (activeEffects.isEmpty()) {
+                ActiveEffects effects = ActiveEffectService.active(player);
+                List<TemporaryStatistic> temporary = player.getStatistics().getDisplayableActiveEffects();
+                List<ActiveEffect> potions = effects.listed().stream()
+                    .filter(effect -> effects.getGodPotionMs() <= 0 || !GodPotion.contains(effect.type())).toList();
+                if (effects.getGodPotionMs() > 0) {
+                    footer = footer.append("<7>You have a <c>God Potion <7>active! <d>{}\n",
+                        Consumables.formatHours(effects.getGodPotionMs()));
+                } else if (temporary.isEmpty() && potions.isEmpty()) {
                     footer = footer.append(
-                        "<7>No effects active. Drink potions or splash them on the\n<7>ground to buff yourself!");
-                } else {
-                    for (TemporaryStatistic effect : activeEffects) {
-                        String color = effect.getDisplayColor() != null ? effect.getDisplayColor() : "<7>";
-                        String name = effect.getDisplayName();
-                        String duration = formatEffectDuration(effect.getRemainingMs());
-                        footer = footer.append(color + "{} <f>{}\n", name, duration);
-                    }
+                        "<7>No effects active. Drink potions or splash them on the\n<7>ground to buff yourself!\n");
+                }
+                for (ActiveEffect effect : potions) {
+                    footer = footer.append(effect.type().getColor() + "{} <f>{}\n",
+                        effect.type().getLevelDisplay(effect.level()), formatEffectDuration(effect.remainingMs()));
+                }
+                for (TemporaryStatistic effect : temporary) {
+                    String color = effect.getDisplayColor() != null ? effect.getDisplayColor() : "<7>";
+                    footer = footer.append(color + "{} <f>{}\n", effect.getDisplayName(),
+                        formatEffectDuration(effect.getRemainingMs()));
                 }
 
-                footer = footer.append("""
-
-                    <d><l>Cookie Buff</l>
-                    <7>Not active! Obtain booster cookies from the community
-                    <7>shop in the hub.
-
-                    <a>Ranks, Boosters & MORE! <c><l>STORE.HYPIXEL.NET""");
+                footer = footer.append("\n<d><l>Cookie Buff</l>\n");
+                footer = player.isBoosterCookieActive()
+                    ? footer.append("<f>{}\n", formatCookie(player.getBoosterCookieExpirationDate() - System.currentTimeMillis()))
+                    : footer.append("<7>Not active! Obtain booster cookies from the community\n<7>shop in the hub.\n");
+                footer = footer.append("\n<a>Ranks, Boosters & MORE! <c><l>STORE.HYPIXEL.NET");
 
                 player.sendPlayerListHeaderAndFooter(header, footer);
             });
@@ -373,6 +385,8 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         CustomGroups.registerAudiences();
         PlayerStatistics.run();
         net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives.start();
+        ActiveEffectService.start(MinecraftServer.getSchedulerManager());
+        Deployables.start(MinecraftServer.getSchedulerManager());
 
         // Start repeaters
         SkyBlockScoreboard.start();
@@ -694,6 +708,12 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
                 });
             }
         }
+    }
+
+    private static String formatCookie(long durationMs) {
+        long minutes = durationMs / 60_000;
+        long hours = minutes / 60;
+        return hours >= 24 ? hours / 24 + "d " + hours % 24 + "h" : hours + "h " + minutes % 60 + "m";
     }
 
     private static String formatEffectDuration(long durationMs) {

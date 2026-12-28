@@ -38,8 +38,8 @@ items:
         display: DWARVEN METAL
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: SPELUNKER_POTION_1
-        effect_duration: 0
+        effect: SPELUNKER
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 5
   - id: PLASMA
@@ -176,6 +176,12 @@ items:
         value: 1920.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/glacite/glacite/glacite
+      - id: BREWING_INGREDIENT
+        brewing_time_seconds: 20
+        effect: COLD_RESISTANCE
+        effect_duration: 180
+        effect_amplifier: 0
+        alchemy_xp: 0
   - id: TUNGSTEN
     rarity: COMMON
     material: PLAYER_HEAD

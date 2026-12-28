@@ -81,6 +81,7 @@ import net.swofty.type.skyblockgeneric.levels.CustomLevelAward;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockEmblems;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.noteblock.SkyBlockSongsHandler;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
@@ -983,7 +984,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public void heal(float amount) {
-        setHealth(Math.min(getMaxHealth(), getHealth() + amount));
+        setHealth(Math.min(getMaxHealth(), getHealth() + amount * (float) ActiveEffectService.healingMultiplier(this)));
     }
 
     public float getMaxMana() {

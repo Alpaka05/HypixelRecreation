@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.potion.handler;
 
+import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /**
@@ -10,7 +11,7 @@ public class NoOpHandler implements PotionEffectHandler {
     public static final NoOpHandler INSTANCE = new NoOpHandler();
 
     @Override
-    public void applyToPlayer(SkyBlockPlayer player, int level, long durationMs) {
+    public void applyToPlayer(SkyBlockPlayer player, ActiveEffect effect) {
         // No effect
     }
 

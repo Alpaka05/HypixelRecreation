@@ -9,6 +9,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle.Crim
 import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.user.BoosterCookie;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -181,7 +182,7 @@ public class CrimsonIsleService {
         FactionQuestRank rank = quest.getRank();
         changeReputation(player, data.getFaction(), rank.getReputation());
         player.getSkills().increase(player, SkillCategories.COMBAT, (double) rank.getCombatXP());
-        player.addBits(rank.getBits());
+        BoosterCookie.earnBits(player, rank.getBits());
 
         List<FactionQuestPool.ItemReward> rewards = FactionQuestPool.itemRewards(quest.getCategory(), rank);
         if (!rewards.isEmpty()) {

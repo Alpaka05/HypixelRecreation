@@ -33,6 +33,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.user.BoosterCookie;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -383,9 +384,7 @@ public final class SlayerService {
             save(player, data);
 
             player.sendMessage("  <6><l>NICE! SLAYER BOSS SLAIN!");
-            if (player.isBoosterCookieActive()) {
-                player.addBits(quest.tier().bits());
-            }
+            BoosterCookie.earnBits(player, quest.tier().bits());
             heal(player, quest.tier(), SlayerRewards.level(data, quest.type()));
 
             if (!data.isAutoSlayer() || SlayerRewards.bonusLevel(data) < SlayerRewards.AUTO_SLAYER_LEVEL) {

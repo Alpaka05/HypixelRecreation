@@ -63,6 +63,7 @@ import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -328,7 +329,8 @@ public abstract class SkyBlockMob extends EntityCreature {
 
         Entity sourcePoint = damage.getSource();
         if (sourcePoint != null) {
-            takeKnockback(0.4f,
+            takeKnockback(sourcePoint instanceof SkyBlockPlayer player
+                            ? (float) (0.4 * ActiveEffectService.knockbackMultiplier(player)) : 0.4f,
                     Math.sin(sourcePoint.getPosition().yaw() * Math.PI / 180),
                     -Math.cos(sourcePoint.getPosition().yaw() * Math.PI / 180));
         }

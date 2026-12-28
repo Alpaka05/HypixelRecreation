@@ -5,6 +5,8 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.deployable.DeployAbility;
+import net.swofty.type.skyblockgeneric.deployable.Deployable;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.*;
 import net.swofty.type.skyblockgeneric.item.handlers.bow.BowRegistry;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
@@ -109,6 +111,7 @@ public class AbilityRegistry {
             ))
         ));
 
+        for (Deployable deployable : Deployable.values()) register(new DeployAbility(deployable));
         register(new BuildersWandAbility());
         CrimsonWeapons.registerAll();
         register(new SoulcryAbility(EndermanKatana.VOIDEDGE));

@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
 import lombok.Getter;
+import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePotionData;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 
 /**
@@ -26,6 +27,10 @@ public class PotionDataComponent extends SkyBlockItemComponent {
         // Add display info
         String prefix = isSplash ? "Splash " : "";
         addInheritedComponent(new ExtraUnderNameComponent(prefix + "Potion"));
+    }
+
+    public ItemAttributePotionData.PotionData toPotionData() {
+        return new ItemAttributePotionData.PotionData(effectType, level, baseDurationSeconds, isSplash, isExtended);
     }
 
     public PotionDataComponent(String effectType, int level, int baseDurationSeconds) {

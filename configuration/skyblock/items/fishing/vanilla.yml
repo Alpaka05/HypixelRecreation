@@ -28,10 +28,10 @@ items:
         value: 2.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: INK_SAC_BREW
-        effect_duration: 0
+        effect: BLINDNESS
+        effect_duration: 3
         effect_amplifier: 0
-        alchemy_xp: 5
+        alchemy_xp: 0
   - id: LILY_PAD
     material: lily_pad
     rarity: COMMON
@@ -71,10 +71,10 @@ items:
         value: 10.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: SALMON_BREW
-        effect_duration: 0
+        effect: DODGE
+        effect_duration: 180
         effect_amplifier: 0
-        alchemy_xp: 20
+        alchemy_xp: 5
   - id: SPONGE
     material: sponge
     rarity: COMMON

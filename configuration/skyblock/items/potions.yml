@@ -89,7 +89,7 @@ items:
       - id: POTION_DATA
         effect: HEALING
         level: 1
-        base_duration: 0
+        base_duration: 5
         splash: false
 
   - id: HEALING_POTION_8
@@ -100,7 +100,7 @@ items:
       - id: POTION_DATA
         effect: HEALING
         level: 8
-        base_duration: 0
+        base_duration: 5
         splash: false
 
   # Regeneration Potions
@@ -112,7 +112,7 @@ items:
       - id: POTION_DATA
         effect: REGENERATION
         level: 1
-        base_duration: 180
+        base_duration: 45
         splash: false
 
   # Resistance Potions
@@ -240,7 +240,7 @@ items:
       - id: POTION_DATA
         effect: POISON
         level: 1
-        base_duration: 45
+        base_duration: 180
         splash: true
 
   - id: WEAKNESS_SPLASH_POTION
@@ -251,7 +251,7 @@ items:
       - id: POTION_DATA
         effect: WEAKNESS
         level: 1
-        base_duration: 90
+        base_duration: 180
         splash: true
 
   - id: SLOWNESS_SPLASH_POTION
@@ -262,7 +262,7 @@ items:
       - id: POTION_DATA
         effect: SLOWNESS
         level: 1
-        base_duration: 90
+        base_duration: 180
         splash: true
 
   - id: DAMAGE_SPLASH_POTION
@@ -275,3 +275,90 @@ items:
         level: 1
         base_duration: 0
         splash: true
+
+  # Dropped by the Inferno Demonlord, already a splash potion
+  - id: WISPS_ICE_FLAVORED_WATER
+    rarity: COMMON
+    material: splash_potion
+    name: "Wisp's Ice-Flavored Water I Splash Potion"
+    components:
+      - id: POTION_DATA
+        effect: WISPS_ICE_FLAVORED_WATER
+        level: 1
+        base_duration: 300
+        splash: true
+        extended: true
+      - id: SELLABLE
+        value: 20000
+
+  # Dungeon Potions
+  - id: DUNGEON_POTION_1
+    rarity: COMMON
+    material: potion
+    name: "Dungeon I Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 1
+        base_duration: 1200
+        splash: false
+  - id: DUNGEON_POTION_2
+    rarity: COMMON
+    material: potion
+    name: "Dungeon II Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 2
+        base_duration: 2400
+        splash: false
+  - id: DUNGEON_POTION_3
+    rarity: UNCOMMON
+    material: potion
+    name: "Dungeon III Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 3
+        base_duration: 2400
+        splash: false
+  - id: DUNGEON_POTION_4
+    rarity: UNCOMMON
+    material: potion
+    name: "Dungeon IV Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 4
+        base_duration: 2400
+        splash: false
+  - id: DUNGEON_POTION_5
+    rarity: RARE
+    material: potion
+    name: "Dungeon V Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 5
+        base_duration: 2400
+        splash: false
+  - id: DUNGEON_POTION_6
+    rarity: RARE
+    material: potion
+    name: "Dungeon VI Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 6
+        base_duration: 2400
+        splash: false
+  - id: DUNGEON_POTION_7
+    rarity: EPIC
+    material: potion
+    name: "Dungeon VII Potion"
+    components:
+      - id: POTION_DATA
+        effect: DUNGEON
+        level: 7
+        base_duration: 2400
+        splash: false

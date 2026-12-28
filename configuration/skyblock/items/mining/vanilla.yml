@@ -10,8 +10,8 @@ items:
         last_time_ms: 1800000
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: COAL_BREW
-        effect_duration: 0
+        effect: HASTE
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 5
   - id: COAL_ORE
@@ -208,8 +208,8 @@ items:
         value: 4.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: FLINT_BREW
-        effect_duration: 0
+        effect: CRITICAL
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 10
   - id: GLOWSTONE
@@ -295,8 +295,8 @@ items:
         value: 3.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: GOLD_BREW
-        effect_duration: 0
+        effect: ABSORPTION
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 5
   - id: GOLD_NUGGET
@@ -431,8 +431,8 @@ items:
         value: 1.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: LAPIS_BREW
-        effect_duration: 0
+        effect: EXPERIENCE
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 5
   - id: LAPIS_LAZULI_ORE
@@ -503,8 +503,8 @@ items:
       - id: PLACEABLE
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: NETHERRACK_BREW
-        effect_duration: 0
+        effect: WOUNDED
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 5
   - id: OBSIDIAN
@@ -519,8 +519,8 @@ items:
       - id: PLACEABLE
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: OBSIDIAN_BREW
-        effect_duration: 0
+        effect: STUN
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 15
   - id: PACKED_ICE
@@ -585,6 +585,12 @@ items:
       - id: SKILLABLE_MINE
         category: MINING
         mining_value: 3.0
+      - id: BREWING_INGREDIENT
+        brewing_time_seconds: 20
+        effect: BURNING
+        effect_duration: 180
+        effect_amplifier: 0
+        alchemy_xp: 5
   - id: REDSTONE
     material: redstone
     name: "Redstone"
@@ -655,12 +661,6 @@ items:
         mining_value: 3.0
       - id: SELLABLE
         value: 2.0
-      - id: BREWING_INGREDIENT
-        brewing_time_seconds: 20
-        effect: SAND_BREW
-        effect_duration: 0
-        effect_amplifier: 0
-        alchemy_xp: 5
   - id: SNOW
     material: snow
     rarity: COMMON

@@ -29,6 +29,21 @@ items:
     material: cookie
     name: "Booster Cookie"
     rarity: LEGENDARY
+    lore:
+      - "<7>Consume to gain the <d>Cookie Buff <7>for"
+      - "<b>4 <7>days:"
+      - ""
+      - "<8>‣ <7>Ability to gain <b>Bits<7>!"
+      - "<8>‣ <3>+25☯ <7>on all <3>Wisdom <7>stats"
+      - "<8>‣ <b>+10 <7>Magic Find"
+      - "<8>‣ <7>Keep <6>coins <7>on death"
+      - "<8>‣ <e>Permafly <7>on private islands and gardens"
+      - "<8>‣ <7>Quick access to some menus using their"
+      - "<7>respective commands:"
+      - "  <6>/ah<7>, <6>/bazaar<7>, <a>/bank<7>, <6>/accessorybag<7>,"
+      - "  <f>/anvil <7>and <e>/quiver"
+      - "<8>‣ <7>Toggle specific <d>potion effects"
+      - "<8>‣ <7>Allows consuming <9>Mixins <7>directly from your inventory"
     components:
       - id: INTERACTABLE
         handler_id: BOOSTER_COOKIE_INTERACT
@@ -37,7 +52,6 @@ items:
       - id: DISABLE_ANIMATION
         disabled_animations:
           - EAT
-      - id: NOT_FINISHED_YET
   - id: BUILDERS_WAND
     material: blaze_rod
     name: "Builders Wand"
@@ -67,7 +81,9 @@ items:
         texture: 60226d4c1d30fbebecae939da900603e4cd0fed8592a1bb3e11f9ac92391a45a
       - id: INTERACTABLE
         handler_id: GOD_POTION_INTERACT
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: LORE_UPDATE
+        handler_id: GOD_POTION
   - id: HEAT_CORE
     material: player_head
     name: "Heat Core"

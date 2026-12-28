@@ -304,6 +304,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: REHEATED_GUMMY_POLAR_BEAR
   - amount: 25
     rewards:
     - type: XP

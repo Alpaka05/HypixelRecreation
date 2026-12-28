@@ -18,8 +18,8 @@ items:
         value: 4.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: CACTUS_BREW
-        effect_duration: 0
+        effect: RESISTANCE
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 10
   - id: CARROT
@@ -56,8 +56,8 @@ items:
         value: 3.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: COCOA_BREW
-        effect_duration: 0
+        effect: ADRENALINE
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 5
   - id: POTATO
@@ -84,8 +84,8 @@ items:
         value: 10.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: POISON
-        effect_duration: 45
+        effect: VENOMOUS
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 20
   - id: MELON_BLOCK

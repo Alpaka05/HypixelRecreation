@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockCenturyCake;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /** Guests may look at an island but not touch it. Runs before every other handler of these events. */
@@ -26,7 +27,7 @@ public class ActionGuestProtection implements HypixelEventClass {
 
     @PhasedEvent(node = EventNodes.PLAYER, phase = EventPhase.GAMEPLAY, order = -100)
     public void onInteract(PlayerBlockInteractEvent event) {
-        cancelForGuests(event);
+        if (!BlockCenturyCake.isCake(event.getBlock())) cancelForGuests(event);
     }
 
     private static <E extends PlayerEvent & CancellableEvent> void cancelForGuests(E event) {

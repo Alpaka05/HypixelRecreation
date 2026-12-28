@@ -4,7 +4,7 @@ import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
-import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /**
@@ -14,14 +14,15 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 public class InstantDamageHandler implements PotionEffectHandler {
 
     @Override
-    public void applyToPlayer(SkyBlockPlayer player, int level, long durationMs) {
-        // Erm idk if this needs to be done
+    public void applyToPlayer(SkyBlockPlayer player, ActiveEffect effect) {
+        player.damage(new Damage(DamageType.MAGIC, null, null, null,
+                (float) effect.type().getInstantDamageAmount(effect.level())));
     }
 
     @Override
-    public void applySplashToPlayer(SkyBlockPlayer player, int level, long durationMs, double distance) {
+    public void applySplashToPlayer(SkyBlockPlayer player, ActiveEffect effect, double distance) {
         // Damage potions do affect players when splashed
-        double damageAmount = PotionEffectType.DAMAGE.getInstantDamageAmount(level);
+        double damageAmount = effect.type().getInstantDamageAmount(effect.level());
         double modifier = getDistanceModifier(distance);
         damageAmount *= modifier;
 
@@ -29,8 +30,8 @@ public class InstantDamageHandler implements PotionEffectHandler {
     }
 
     @Override
-    public void applyToMob(SkyBlockMob mob, int level, long durationMs, double distance) {
-        double damageAmount = PotionEffectType.DAMAGE.getInstantDamageAmount(level);
+    public void applyToMob(SkyBlockMob mob, ActiveEffect effect, double distance) {
+        double damageAmount = effect.type().getInstantDamageAmount(effect.level());
         double modifier = getDistanceModifier(distance);
         damageAmount *= modifier;
 

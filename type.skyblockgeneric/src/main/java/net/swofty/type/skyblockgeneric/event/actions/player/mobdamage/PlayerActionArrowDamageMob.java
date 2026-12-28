@@ -30,6 +30,7 @@ import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
@@ -82,7 +83,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
 
         Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics(), mob);
         double damage = (hit.getKey() + EnchantmentSoulEater.consume(shooter, mob, hit.getValue())) * multiplier
-                * ArmorSetEffectDispatcher.getArrowDamageMultiplier(shooter, mob);
+                * ArmorSetEffectDispatcher.getArrowDamageMultiplier(shooter, mob) * ActiveEffectService.bowDamageMultiplier(shooter);
         if (mob instanceof SlayerBossMob boss) {
             damage *= boss.getAbility().arrowDamageMultiplier(new SkyBlockItem(shooter.getItemInMainHand()));
         }
@@ -100,6 +101,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         if (mob instanceof SlayerBossMob boss && boss.getAbility().absorbArrow(boss, damageAmount)) return;
         if (!AttackService.applyHit(shooter, mob, damageAmount, critical, HitType.PROJECTILE)) return;
         ArmorSetEffectDispatcher.onMobHit(shooter, mob, damageAmount, SetHitType.ARROW);
+        ActiveEffectService.onHit(shooter, mob);
         mob.recordHit(shooter.getUuid());
 
         double ferocity = playerStats.getOverall(ItemStatistic.FEROCITY)

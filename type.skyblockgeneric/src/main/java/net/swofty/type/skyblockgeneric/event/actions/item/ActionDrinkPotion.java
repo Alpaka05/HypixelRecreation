@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -22,6 +23,12 @@ public class ActionDrinkPotion implements HypixelEventClass {
     public void run(PlayerFinishItemUseEvent event) {
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
         ItemStack itemStack = event.getItemStack();
+
+        if (itemStack.material() == Material.MILK_BUCKET) {
+            ActiveEffectService.active(player).clearPotions();
+            ActiveEffectService.refresh(player);
+            return;
+        }
 
         // Only handle potions (not splash or lingering)
         if (itemStack.material() != Material.POTION) {

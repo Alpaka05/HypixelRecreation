@@ -10,6 +10,7 @@ import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.enchantment.debuff.FireAspectDebuff;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 
@@ -56,6 +57,7 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
     public void onDamageDealt(SkyBlockPlayer player, LivingEntity target, double damageDealt, int level) {
         if (!(target instanceof SkyBlockMob mob)) return;
         FireAspectDebuff.ignite(player, mob, damageDealt * DAMAGE_PERCENTAGES[level - 1] / 100,
-                (int) Math.round(DURATION_SECONDS[level - 1] * AttributeCombat.fireDurationMultiplier(player)));
+                (int) Math.round(DURATION_SECONDS[level - 1] * AttributeCombat.fireDurationMultiplier(player)
+                        * ActiveEffectService.fireDurationMultiplier(player)));
     }
 }

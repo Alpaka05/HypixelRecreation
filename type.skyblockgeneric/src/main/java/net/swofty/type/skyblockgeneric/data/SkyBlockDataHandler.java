@@ -27,6 +27,7 @@ import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryBag;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryPowers;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointActiveEffects;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointArcheryPractice;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAuctionEscrow;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAuctionStatistics;
@@ -668,6 +669,15 @@ public class SkyBlockDataHandler extends DataHandler {
 
         BOOSTER_COOKIE_EXPIRATION_DATE("booster_cookie_expiration_date", false, false, false,
                 DatapointLong.class, new DatapointLong("booster_cookie_expiration_date", 1L)),
+
+        BITS_AVAILABLE("bits_available", false, false, false,
+                DatapointInteger.class, new DatapointInteger("bits_available", 0)),
+
+        LAST_BITS_PAYOUT("last_bits_payout", false, false, false,
+                DatapointLong.class, new DatapointLong("last_bits_payout", 0L)),
+
+        ACTIVE_EFFECTS("active_effects", false, false, false,
+                DatapointActiveEffects.class, new DatapointActiveEffects("active_effects")),
 
         TRIAL_OF_FIRE_LEVEL("trial_of_fire_level", false, false, false,
                 DatapointInteger.class, new DatapointInteger("trial_of_fire_level", 0)),

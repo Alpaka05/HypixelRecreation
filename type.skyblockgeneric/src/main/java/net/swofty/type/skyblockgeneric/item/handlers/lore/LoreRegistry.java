@@ -6,6 +6,7 @@ import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
 import net.swofty.type.skyblockgeneric.darkauction.Greed;
+import net.swofty.type.skyblockgeneric.potion.Consumables;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
@@ -34,6 +35,7 @@ public class LoreRegistry {
                 "<e> ",
                 "<e>Click to open!"
         ), (item, player) -> "<a>SkyBlock Menu <7>(Click)"));
+        register("GOD_POTION", new LoreConfig(Consumables::godPotionLore, null));
         register("HOT_POTATO_BOOK", new LoreConfig((item, player) -> PotatoType.allLores(), null));
         register("FISHING_ROD", new LoreConfig(
             (item, player) -> {

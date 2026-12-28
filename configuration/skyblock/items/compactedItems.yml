@@ -58,7 +58,7 @@ items:
         brewing_time_seconds: 20
         effect: STRENGTH
         effect_duration: 180
-        effect_amplifier: 1
+        effect_amplifier: 2
         alchemy_xp: 500
   - id: ENCHANTED_BLAZE_ROD
     material: BLAZE_ROD
@@ -74,8 +74,8 @@ items:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
         effect: STRENGTH
-        effect_duration: 480
-        effect_amplifier: 2
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 23000
   - id: ENCHANTED_BONE
     material: BONE
@@ -170,9 +170,9 @@ items:
         value: 102400.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: CACTUS_BREW
-        effect_duration: 0
-        effect_amplifier: 1
+        effect: RESISTANCE
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 500
   - id: ENCHANTED_CACTUS_GREEN
     material: GREEN_DYE
@@ -187,9 +187,9 @@ items:
         value: 640.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: CACTUS_GREEN_BREW
-        effect_duration: 0
-        effect_amplifier: 0
+        effect: RESISTANCE
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 250
   - id: ENCHANTED_CARROT
     material: CARROT
@@ -236,8 +236,8 @@ items:
         value: 2700.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: CAKE_BREW
-        effect_duration: 0
+        effect: AGILITY
+        effect_duration: 180
         effect_amplifier: 0
         alchemy_xp: 400
   - id: ENCHANTED_CHARCOAL
@@ -354,9 +354,9 @@ items:
         value: 480
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: COCOA_BREW
-        effect_duration: 0
-        effect_amplifier: 0
+        effect: ADRENALINE
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 300
   - id: ENCHANTED_COOKED_FISH
     material: COOKED_COD
@@ -382,9 +382,9 @@ items:
         value: 128000
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: MUTTON_BREW
-        effect_duration: 0
-        effect_amplifier: 1
+        effect: MANA
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 15000
   - id: ENCHANTED_COOKED_SALMON
     material: COOKED_SALMON
@@ -428,9 +428,9 @@ items:
         value: 76800.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: COOKIE_BREW
-        effect_duration: 0
-        effect_amplifier: 1
+        effect: ADRENALINE
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 12000
   - id: ENCHANTED_DANDELION
     material: DANDELION
@@ -567,8 +567,8 @@ items:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
         effect: WEAKNESS
-        effect_duration: 240
-        effect_amplifier: 1
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 15000
   - id: ENCHANTED_FIREWORK_ROCKET
     material: FIREWORK_ROCKET
@@ -625,8 +625,8 @@ items:
         brewing_time_seconds: 20
         effect: REGENERATION
         effect_duration: 45
-        effect_amplifier: 1
-        alchemy_xp: 100
+        effect_amplifier: 4
+        alchemy_xp: 120
   - id: ENCHANTED_GLISTERING_MELON
     material: GLISTERING_MELON_SLICE
     name: "Enchanted Glistering Melon"
@@ -640,9 +640,9 @@ items:
         value: 1000
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: INSTANT_HEALTH
-        effect_duration: 0
-        effect_amplifier: 1
+        effect: HEALING
+        effect_duration: 5
+        effect_amplifier: 4
         alchemy_xp: 500
   - id: ENCHANTED_GLOWSTONE
     material: GLOWSTONE
@@ -691,9 +691,9 @@ items:
         value: 640
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: GOLD_BREW
-        effect_duration: 0
-        effect_amplifier: 0
+        effect: ABSORPTION
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 300
   - id: ENCHANTED_GOLD_BLOCK
     material: GOLD_BLOCK
@@ -708,9 +708,9 @@ items:
         value: 76800.0
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: GOLD_BLOCK_BREW
-        effect_duration: 0
-        effect_amplifier: 1
+        effect: ABSORPTION
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 15000
   - id: ENCHANTED_GOLDEN_CARROT
     material: GOLDEN_CARROT
@@ -806,6 +806,12 @@ items:
         item_id: INK_SAC
       - id: SELLABLE
         value: 160
+      - id: BREWING_INGREDIENT
+        brewing_time_seconds: 20
+        effect: BLINDNESS
+        effect_duration: 3
+        effect_amplifier: 2
+        alchemy_xp: 0
   - id: ENCHANTED_IRON_INGOT
     material: IRON_INGOT
     name: "Enchanted Iron Ingot"
@@ -907,9 +913,9 @@ items:
         value: 320
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: MELON_BREW
-        effect_duration: 0
-        effect_amplifier: 0
+        effect: HEALING
+        effect_duration: 5
+        effect_amplifier: 2
         alchemy_xp: 250
   - id: ENCHANTED_MELON_BLOCK
     material: MELON
@@ -948,9 +954,9 @@ items:
         value: 800
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: MUTTON_BREW
-        effect_duration: 0
-        effect_amplifier: 0
+        effect: MANA
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 300
   - id: ENCHANTED_MYCELIUM
     material: MYCELIUM
@@ -1109,8 +1115,8 @@ items:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
         effect: WATER_BREATHING
-        effect_duration: 480
-        effect_amplifier: 0
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 600
   - id: ENCHANTED_PUMPKIN
     material: PUMPKIN
@@ -1158,9 +1164,9 @@ items:
         value: 800
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: LEAPING
-        effect_duration: 480
-        effect_amplifier: 1
+        effect: RABBIT
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 600
   - id: ENCHANTED_RABBIT_HIDE
     material: RABBIT_HIDE
@@ -1173,6 +1179,12 @@ items:
         item_id: RABBIT_HIDE
       - id: SELLABLE
         value: 800.0
+      - id: BREWING_INGREDIENT
+        brewing_time_seconds: 20
+        effect: PET_LUCK
+        effect_duration: 180
+        effect_amplifier: 0
+        alchemy_xp: 0
   - id: ENCHANTED_RAW_BEEF
     material: BEEF
     name: "Enchanted Raw Beef"
@@ -1404,9 +1416,9 @@ items:
         value: 480
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
-        effect: POISON
-        effect_duration: 45
-        effect_amplifier: 1
+        effect: WEAKNESS
+        effect_duration: 180
+        effect_amplifier: 2
         alchemy_xp: 500
   - id: ENCHANTED_SPONGE
     material: SPONGE
@@ -1456,7 +1468,7 @@ items:
         brewing_time_seconds: 20
         effect: SPEED
         effect_duration: 180
-        effect_amplifier: 1
+        effect_amplifier: 2
         alchemy_xp: 300
   - id: ENCHANTED_SUGAR_CANE
     material: SUGAR_CANE
@@ -1472,8 +1484,8 @@ items:
       - id: BREWING_INGREDIENT
         brewing_time_seconds: 20
         effect: SPEED
-        effect_duration: 480
-        effect_amplifier: 2
+        effect_duration: 180
+        effect_amplifier: 4
         alchemy_xp: 15000
   - id: ENCHANTED_SULPHUR
     material: GLOWSTONE_DUST

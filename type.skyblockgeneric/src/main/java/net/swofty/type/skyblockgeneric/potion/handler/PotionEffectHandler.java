@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.potion.handler;
 
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /**
@@ -9,36 +10,14 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
  */
 public interface PotionEffectHandler {
 
-    /**
-     * Apply the effect to a player who drank the potion
-     * @param player The player
-     * @param level The effect level
-     * @param durationMs Duration in milliseconds
-     */
-    void applyToPlayer(SkyBlockPlayer player, int level, long durationMs);
+    /** The effect carries its duration, already extended by Alchemy and pets. */
+    void applyToPlayer(SkyBlockPlayer player, ActiveEffect effect);
 
-    /**
-     * Apply the effect to a player from a splash potion
-     * @param player The player
-     * @param level The effect level
-     * @param durationMs Duration in milliseconds
-     * @param distance Distance from splash center
-     */
-    default void applySplashToPlayer(SkyBlockPlayer player, int level, long durationMs, double distance) {
-        // By default, apply same as drinking with distance modifier on duration
-        double modifier = getDistanceModifier(distance);
-        applyToPlayer(player, level, (long) (durationMs * modifier));
+    default void applySplashToPlayer(SkyBlockPlayer player, ActiveEffect effect, double distance) {
+        applyToPlayer(player, effect.withRemaining((long) (effect.remainingMs() * getDistanceModifier(distance))));
     }
 
-    /**
-     * Apply the effect to a mob from a splash potion
-     * @param mob The mob
-     * @param level The effect level
-     * @param durationMs Duration in milliseconds
-     * @param distance Distance from splash center
-     */
-    default void applyToMob(SkyBlockMob mob, int level, long durationMs, double distance) {
-        // Default: no effect on mobs
+    default void applyToMob(SkyBlockMob mob, ActiveEffect effect, double distance) {
     }
 
     /**
