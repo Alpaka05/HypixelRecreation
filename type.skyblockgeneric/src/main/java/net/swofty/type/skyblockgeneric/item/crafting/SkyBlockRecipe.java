@@ -7,10 +7,12 @@ import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
@@ -55,6 +57,25 @@ public abstract class SkyBlockRecipe<T> {
         }
 
         return craftingRequirements.evaluate(player);
+    }
+
+    /** The result crafted from these ingredients: an upgraded weapon or armor piece keeps its modifiers. */
+    public SkyBlockItem getResultFrom(ItemStack[] ingredients) {
+        SkyBlockItem crafted = new SkyBlockItem(result.getItemStack());
+        if (!isUpgradable(crafted)) return crafted;
+        StandardItemComponent.StandardItemType type = crafted.getComponent(StandardItemComponent.class).getType();
+        List<SkyBlockItem> upgraded = Arrays.stream(ingredients)
+                .filter(stack -> stack != null && !stack.isAir())
+                .map(SkyBlockItem::new)
+                .filter(item -> isUpgradable(item) && item.getComponent(StandardItemComponent.class).getType() == type)
+                .toList();
+        if (upgraded.size() == 1) crafted.copyModifiersFrom(upgraded.getFirst());
+        return crafted;
+    }
+
+    private static boolean isUpgradable(SkyBlockItem item) {
+        return item.hasComponent(StandardItemComponent.class)
+                && item.getComponent(StandardItemComponent.class).getType().getPotatoType() != null;
     }
 
     public abstract T setResult(SkyBlockItem result);

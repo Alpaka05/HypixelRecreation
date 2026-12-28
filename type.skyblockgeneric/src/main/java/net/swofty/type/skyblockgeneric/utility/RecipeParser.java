@@ -283,8 +283,14 @@ public final class RecipeParser {
         }
 
         result.setAmount(integer(asMap(config.get("result"), "result"), "amount", 1));
-        return new ShapedRecipe(craftingType, result, ingredientMap, pattern,
+        ShapedRecipe recipe = new ShapedRecipe(craftingType, result, ingredientMap, pattern,
                 player -> SlayerRewards.canCraft(player, result.getAttributeHandler().getPotentialType()));
+        for (Map.Entry<String, Object> entry : ingredients.entrySet()) {
+            int minionTier = integer(asMap(entry.getValue(), "ingredient " + entry.getKey()), "minion-tier", 0);
+            if (minionTier > 0) recipe.addExtraRequirement(entry.getKey().charAt(0),
+                    item -> item.getAttributeHandler().getMinionData().tier() == minionTier);
+        }
+        return recipe;
     }
 
     private static SkyBlockItem parseResult(Map<String, Object> resultConfig) {
