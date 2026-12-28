@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 import lombok.experimental.UtilityClass;
 import net.minestom.server.entity.EntityType;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.ability.LordJawbusAbility;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.ability.MagmaSlugAbility;
@@ -251,6 +252,7 @@ public class LavaSeaCreatureProfiles {
                     drop(ItemType.COAL, 32, 100),
                     drop(ItemType.ENCHANTED_COAL, 1, 20),
                     drop(ItemType.ENCHANTED_MAGMA_CREAM, 1, 20),
+                    MobLootTable.Drop.enchantedBook(EnchantmentType.PYROCLASM, 6, 0.5, BestiaryDropRarity.LEGENDARY),
                     drop(ItemType.WHIPPED_MAGMA_CREAM, 1, 0.2),
                     drop(ItemType.ENCHANTED_COAL_BLOCK, 1, 0.2)))
             .build();

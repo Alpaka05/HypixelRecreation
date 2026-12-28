@@ -7,12 +7,17 @@ import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterType;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 public final class ExperimentationRNGMeter implements RNGMeterDefinition {
+    /** Hypixel merged these into Looting, which only the enchantment table and Einary offer. */
+    private static final Set<ExperimentReward> RETIRED = Set.of(ExperimentReward.CHANCE_IV, ExperimentReward.CHANCE_V,
+            ExperimentReward.LOOTING_V, ExperimentReward.LUCK_VII);
+
     public static final ExperimentationRNGMeter INSTANCE = new ExperimentationRNGMeter();
 
     private final List<ExperimentReward> rewards = Arrays.stream(ExperimentReward.values())
-            .filter(reward -> reward.requiredXp() > 0)
+            .filter(reward -> reward.requiredXp() > 0 && !RETIRED.contains(reward))
             .toList();
 
     private ExperimentationRNGMeter() {

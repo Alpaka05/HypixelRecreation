@@ -6,11 +6,15 @@ import lombok.Getter;
 import lombok.NonNull;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.entity.LivingEntity;
+import net.swofty.commons.StringUtility;
 import net.swofty.commons.loot.LootEntry;
 import net.swofty.commons.loot.LootPool;
 import net.swofty.commons.loot.LootRoll;
 import net.swofty.commons.loot.LootTable;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -131,7 +135,12 @@ public abstract class SkyBlockLootTable {
 
     private List<LootRecord> mergeDuplicateItems(List<LootRecord> rolls) {
         Map<ItemType, LootRecord> merged = new LinkedHashMap<>();
+        List<LootRecord> enchanted = new ArrayList<>();
         for (LootRecord roll : rolls) {
+            if (roll.enchantment != null) {
+                enchanted.add(roll);
+                continue;
+            }
             merged.merge(roll.itemType, roll, (first, duplicate) -> new LootRecord(
                     first.itemType,
                     first.amount + duplicate.amount,
@@ -140,7 +149,8 @@ public abstract class SkyBlockLootTable {
                     first.shouldCalculate
             ));
         }
-        return List.copyOf(merged.values());
+        enchanted.addAll(0, merged.values());
+        return List.copyOf(enchanted);
     }
 
     private record RollContext(@Nullable SkyBlockPlayer player, @Nullable LivingEntity source) {
@@ -167,6 +177,29 @@ public abstract class SkyBlockLootTable {
         private final double chancePercent;
         private final BestiaryDropRarity rarity;
         private Function<SkyBlockPlayer, Boolean> shouldCalculate = player -> true;
+        /** What an enchanted book from this record carries. */
+        private final @Nullable SkyBlockEnchantment enchantment;
+
+        public LootRecord(ItemType itemType, int amount, double chancePercent, BestiaryDropRarity rarity,
+                          Function<SkyBlockPlayer, Boolean> shouldCalculate) {
+            this(itemType, amount, chancePercent, rarity, shouldCalculate, null);
+        }
+
+        public static LootRecord enchantedBook(EnchantmentType type, int level, double chancePercent, BestiaryDropRarity rarity) {
+            return new LootRecord(ItemType.ENCHANTED_BOOK, 1, chancePercent, rarity, player -> true,
+                    new SkyBlockEnchantment(type, level));
+        }
+
+        public SkyBlockItem createItem(int amount) {
+            SkyBlockItem item = new SkyBlockItem(itemType, amount);
+            if (enchantment != null) item.getAttributeHandler().addEnchantment(enchantment);
+            return item;
+        }
+
+        public String getDisplayName() {
+            return enchantment == null ? itemType.getDisplayName()
+                    : enchantment.type().getName() + " " + StringUtility.getAsRomanNumeral(enchantment.level());
+        }
 
         public LootRecord(ItemType itemType, int amount, double chancePercent, BestiaryDropRarity rarity) {
             this(itemType, amount, chancePercent, rarity, player -> true);

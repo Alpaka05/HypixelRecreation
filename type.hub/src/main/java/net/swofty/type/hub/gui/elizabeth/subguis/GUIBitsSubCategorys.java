@@ -4,7 +4,6 @@ import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -39,51 +38,45 @@ public class GUIBitsSubCategorys extends HypixelInventoryGUI {
     public void onOpen(InventoryGUIOpenEvent e) {
         border(ItemStacks.filler(Material.BLACK_STAINED_GLASS_PANE));
         set(GUIClickableItem.getGoBackItem(40, previousGUI));
-        int index = 0;
-        for (int slot : displaySlots) {
-            if (index < items.size()) {
-                items.forEach(shopItem -> {
-                    ItemType item = shopItem.getItemType();
-                    int price = shopItem.getPrice();
-                    int amount = shopItem.getAmount();
-                    set(new GUIClickableItem(slot) {
-                        @Override
-                        public void run(InventoryPreClickEvent e, HypixelPlayer p) {
-                SkyBlockPlayer player = (SkyBlockPlayer) p;
-                            if (player.getBits() >= price) {
-                                SkyBlockItem skyBlockItem = new SkyBlockItem(item);
-                                ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
-                                itemStack.amount(amount);
-                                SkyBlockItem finalItem = new SkyBlockItem(itemStack.build());
-                                if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS)) {
-                                    player.addAndUpdateItem(finalItem);
-                                    player.removeBits(price);
-                                    new GUIBitsSubCategorys(items, guiName, previousGUI).open(player);
-                                } else {
-                                    new GUIBitsConfirmBuy(finalItem, price).open(player);
-                                }
-                            } else {
-                                player.sendMessage("<c>You don't have enough Bits to buy that!");
-                            }
+        for (int index = 0; index < Math.min(displaySlots.length, items.size()); index++) {
+            int slot = displaySlots[index];
+            CommunityShopItem shopItem = items.get(index);
+            int price = shopItem.getPrice();
+            int amount = shopItem.getAmount();
+            set(new GUIClickableItem(slot) {
+                @Override
+                public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+        SkyBlockPlayer player = (SkyBlockPlayer) p;
+                    if (player.getBits() >= price) {
+                        SkyBlockItem skyBlockItem = shopItem.createItem();
+                        ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
+                        itemStack.amount(amount);
+                        SkyBlockItem finalItem = new SkyBlockItem(itemStack.build());
+                        if (!player.getToggles().get(DatapointToggles.Toggles.ToggleType.PURCHASE_CONFIRMATION_BITS)) {
+                            player.addAndUpdateItem(finalItem);
+                            player.removeBits(price);
+                            new GUIBitsSubCategorys(items, guiName, previousGUI).open(player);
+                        } else {
+                            new GUIBitsConfirmBuy(finalItem, price).open(player);
                         }
+                    } else {
+                        player.sendMessage("<c>You don't have enough Bits to buy that!");
+                    }
+                }
 
-                        @Override
-                        public ItemStack.Builder getItem(HypixelPlayer p) {
-                            SkyBlockItem skyBlockItem = new SkyBlockItem(item);
-                            ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
-                            itemStack.amount(amount);
-                            return ItemStacks.appendLore(itemStack, """
-                                    \s
-                                    <7>Cost
-                                    <b>{:,} Bits
-                                    <r>\s
-                                    <e>Click to trade!""", price);
-                        }
-                    });
-                });
-
-            }
-            index++;
+                @Override
+                public ItemStack.Builder getItem(HypixelPlayer p) {
+                    SkyBlockItem skyBlockItem = shopItem.createItem();
+                    ItemStack.Builder itemStack = new NonPlayerItemUpdater(skyBlockItem).getUpdatedItem();
+                    itemStack.amount(amount);
+                    return ItemStacks.appendLore(itemStack, """
+                            \s
+                            <7>Cost
+                            <b>{:,} Bits
+                            <r>\s
+                            <e>Click to trade!""", price);
+                }
+            });
         }
         updateItemStacks(getInventory(), getPlayer());
     }

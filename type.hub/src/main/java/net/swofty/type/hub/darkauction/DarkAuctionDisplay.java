@@ -2,7 +2,6 @@ package net.swofty.type.hub.darkauction;
 
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.hub.gui.GUIDarkAuction;
 import net.swofty.type.skyblockgeneric.darkauction.DarkAuctionHandler;
 import net.swofty.type.skyblockgeneric.entity.GlassDisplay;
@@ -41,8 +40,7 @@ public class DarkAuctionDisplay {
 
         SkyBlockItem item;
         try {
-            ItemType itemType = ItemType.valueOf(itemTypeName);
-            item = new SkyBlockItem(itemType);
+            item = DarkAuctionHandler.createItem(itemTypeName);
         } catch (Exception e) {
             return;
         }

@@ -10,7 +10,6 @@ import net.minestom.server.item.Material;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.protocol.objects.darkauction.PlaceBidProtocol;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.proxyapi.ProxyService;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
@@ -101,8 +100,7 @@ public class GUIDarkAuction extends HypixelInventoryGUI implements RefreshingGUI
                 }
 
                 try {
-                    ItemType itemType = ItemType.valueOf(itemTypeName);
-                    SkyBlockItem item = new SkyBlockItem(itemType);
+                    SkyBlockItem item = DarkAuctionHandler.createItem(itemTypeName);
                     return new NonPlayerItemUpdater(item).getUpdatedItem();
                 } catch (Exception ex) {
                     return ItemStacks.item(Material.CHEST, """
@@ -161,8 +159,7 @@ public class GUIDarkAuction extends HypixelInventoryGUI implements RefreshingGUI
                 }
 
                 try {
-                    ItemType itemType = ItemType.valueOf(itemTypeName);
-                    SkyBlockItem item = new SkyBlockItem(itemType);
+                    SkyBlockItem item = DarkAuctionHandler.createItem(itemTypeName);
                     return new NonPlayerItemUpdater(item).getUpdatedItem();
                 } catch (Exception ex) {
                     return ItemStacks.item(Material.CHEST, """
@@ -336,8 +333,7 @@ public class GUIDarkAuction extends HypixelInventoryGUI implements RefreshingGUI
     private String getFormattedItemName(String itemTypeName) {
         if (itemTypeName == null) return "Unknown Item";
         try {
-            ItemType itemType = ItemType.valueOf(itemTypeName);
-            SkyBlockItem item = new SkyBlockItem(itemType);
+            SkyBlockItem item = DarkAuctionHandler.createItem(itemTypeName);
             // Get display name from the updated item
             ItemStack builtItem = new NonPlayerItemUpdater(item).getUpdatedItem().build();
             return StringUtility.getTextFromComponent(builtItem.get(DataComponents.CUSTOM_NAME));

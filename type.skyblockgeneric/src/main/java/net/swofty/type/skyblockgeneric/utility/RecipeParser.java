@@ -1,6 +1,8 @@
 package net.swofty.type.skyblockgeneric.utility;
 
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.ItemQuantifiable;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.crafting.CraftingRequirement;
@@ -289,7 +291,13 @@ public final class RecipeParser {
 
     private static SkyBlockItem parseResult(Map<String, Object> resultConfig) {
         String type = requiredString(resultConfig, "type", "result");
-        return new SkyBlockItem(parseItemType(type), integer(resultConfig, "amount", 1));
+        SkyBlockItem result = new SkyBlockItem(parseItemType(type), integer(resultConfig, "amount", 1));
+        String enchantment = string(resultConfig, "enchantment", null);
+        if (enchantment != null) {
+            result.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(
+                    EnchantmentType.valueOf(enchantment), integer(resultConfig, "enchantment-level", 1)));
+        }
+        return result;
     }
 
     private static ItemType parseItemType(String value) {
