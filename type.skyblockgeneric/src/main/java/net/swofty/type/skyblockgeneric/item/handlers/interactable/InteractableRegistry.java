@@ -22,6 +22,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUINewYearCakeBag;
 import net.swofty.type.skyblockgeneric.potion.Consumables;
+import net.swofty.type.skyblockgeneric.seasonal.spooky.SpookyItems;
 import net.swofty.type.skyblockgeneric.user.island.SkyBlockIsland;
 import net.swofty.type.skyblockgeneric.utility.JerryInformation;
 
@@ -75,6 +76,10 @@ public class InteractableRegistry {
                 (player, _) -> MagmaArrowBundle.open(player)).build());
         register("REAPER_PEPPER_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, _) -> ReaperPepper.eat(player)).build());
+        register("HORSEMAN_CANDLE_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> SpookyItems.lightHorsemanCandle(player)).build());
+        register("BAT_FIREWORK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
+                (player, _) -> SpookyItems.launchBatFirework(player)).build());
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());

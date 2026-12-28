@@ -5,6 +5,7 @@ import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.elections.ElectionManager;
 import net.swofty.type.skyblockgeneric.elections.SkyBlockMayor;
 import net.swofty.type.skyblockgeneric.fishing.FishingContext;
+import net.swofty.type.skyblockgeneric.seasonal.spooky.SpookyFestival;
 
 /**
  * Gates loot behind a server-wide event being active (Spooky Festival,
@@ -15,17 +16,10 @@ public record EventTag(String id, BooleanSupplier activeCheck) implements Fishin
 
     /** Spooky creatures bite for as long as the Fear Mongerer is in the Village, not just during the festival. */
     public static final EventTag SPOOKY = of("SPOOKY",
-            () -> isFearMongererAround(SkyBlockCalendar.getMonth(), SkyBlockCalendar.getDay()));
+            SpookyFestival::isFearMongererAround);
     /** With Marina's perk every month opens with a three day Fishing Festival. */
     public static final EventTag SHARK = of("SHARK",
             () -> SkyBlockCalendar.getDay() <= 3 && ElectionManager.isPerkActive(SkyBlockMayor.Perk.FISHING_FESTIVAL));
-
-    private static final int AUTUMN = 8;
-    private static final int LATE_AUTUMN = 9;
-
-    static boolean isFearMongererAround(int month, int day) {
-        return month == AUTUMN && day >= 26 || month == LATE_AUTUMN && day <= 3;
-    }
 
     public static EventTag of(String id, BooleanSupplier activeCheck) {
         return new EventTag(id, activeCheck);

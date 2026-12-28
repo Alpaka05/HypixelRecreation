@@ -1,12 +1,16 @@
 package net.swofty.type.skyblockgeneric.event.actions.player;
 
 
+import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.event.player.PlayerEntityInteractEvent;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIViewPlayerProfile;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.seasonal.gift.GiftType;
+import net.swofty.type.skyblockgeneric.seasonal.gift.Gifts;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class ActionPlayerRightClickOnPlayer implements HypixelEventClass {
@@ -16,6 +20,11 @@ public class ActionPlayerRightClickOnPlayer implements HypixelEventClass {
         final SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
 
         if (event.getTarget() instanceof SkyBlockPlayer skyBlockPlayer) {
+            GiftType gift = GiftType.of(new SkyBlockItem(player.getItemInMainHand()).getAttributeHandler().getPotentialType());
+            if (gift != null) {
+                if (event.getHand() == PlayerHand.MAIN) Gifts.give(player, skyBlockPlayer, gift);
+                return;
+            }
             new GUIViewPlayerProfile(skyBlockPlayer).open(player);
         }
     }

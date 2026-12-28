@@ -34,7 +34,7 @@ public class GUIBestiary extends StatelessView {
         CRYSTAL_HALLOWS("<5>Crystal Hallows", new GUIMaterial("21dbe30b027acbceb612563bd877cd7ebb719ea6ed1399027dcee58bb9049d4a"), null, "<7>View all of the mobs that you've", "<7>found and killed in the <5>Crystal", "<5>Hollows<7>."),
         THE_PARK("<3>The Park", new GUIMaterial("a221f813dacee0fef8c59f76894dbb26415478d9ddfc44c2e708a6d3b7549b"), null, "<7>View all of the mobs that you've", "<7>found and killed in <3>The Park<7>."),
         GALATEA("<2>Galatea", new GUIMaterial("9336d7cc95cbf6689f5e8c954294ec8d1efc494a4031325bb427bc81d56a484d"), null, "<7>View all of the mobs that you've", "<7>found and killed in <2>Galatea<7>."),
-        SPOOKY_FESTIVAL("<6>Spooky Festival", new GUIMaterial(Material.JACK_O_LANTERN), null, "<7>View all of the mobs that you've", "<7>found and killed during the <6>Spooky", "<6>Festival<7>."),
+        SPOOKY_FESTIVAL("<6>Spooky Festival", new GUIMaterial(Material.JACK_O_LANTERN), BestiaryCategories.SPOOKY_FESTIVAL, "<7>View all of the mobs that you've", "<7>found and killed during the <6>Spooky", "<6>Festival<7>."),
         CATACOMBS("<c>Catacombs", new GUIMaterial("964e1c3e315c8d8fffc37985b6681c5bd16a6f97ffd07199e8a05efbef103793"), null, "<7>View all of the mobs that you've", "<7>found and killed in <c>The Catacombs<7>."),
         FISHING("<3>Fishing", new GUIMaterial(Material.FISHING_ROD), null, "<7>View all of the <3>Sea Creatures <7>that", "<7>you've killed while fishing."),
         MYTHOLOGICAL_CREATURES("<b>Mythological Creatures", new GUIMaterial("83cc1cf672a4b2540be346ead79ac2d9ed19d95b6075bf95be0b6d0da61377be"), null, "<7>View all of the <b>Mythological", "<b>Creatures <7>that you've killed."),

@@ -1,0 +1,147 @@
+items:
+  - id: GOLD_GIFT
+    material: PLAYER_HEAD
+    name: "Golden Gift"
+    rarity: SPECIAL
+    lore:
+      - "<7>It's a trophy!"
+    components:
+      - id: SKULL_HEAD
+        texture: f4b13734591f5f05dd1337831d553772bccaffe42f841c3ef39ed252614b1e9e
+
+  - id: SHINY_ORB
+    material: PLAYER_HEAD
+    name: "Shiny Orb"
+    rarity: COMMON
+    lore:
+      - "<7>Right-click shiny pigs with this item."
+      - ""
+      - "<7>Bring the pig back to the orb to gain"
+      - "<7>loot."
+    components:
+      - id: SKULL_HEAD
+        texture: 82cde068e99a4f98c31f87b4cc06be14b229aca4f7281a416c7e2f553223db74
+
+  - id: SHINY_SHARD
+    material: PLAYER_HEAD
+    name: "Shiny Token"
+    rarity: RARE
+    lore:
+      - "<7>Drops from <6>Shiny Pigs<7> during the"
+      - "<d>Year of the Pig<7>!"
+      - ""
+      - "<7>Can be spent in the <d>Year of the Pig"
+      - "<d>Shop<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: a32d8a0f35a2e2a76e0f8178eae965c901874e44527d5dde1b06d5e39c5d9e2d
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: FESTERING_FLY
+    material: PLAYER_HEAD
+    name: "Festering Fly"
+    rarity: RARE
+    lore:
+      - "<7>Drops sometimes from <2>Undead"
+      - "<7>mobs during the <5>Year of the Witch<7>!"
+      - ""
+      - "<7>Drop Chance: <a>5%"
+      - ""
+      - "<7>Bring to <d>Alcina<7> in the <a>Hub<7> to craft it"
+      - "<7>into <d>Stews<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: f0968370479661b7465ce2da41895a418b03816ab0f2a98cce7fde2071445f32
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: FROG_LEGS
+    material: PLAYER_HEAD
+    name: "Frog Legs"
+    rarity: RARE
+    lore:
+      - "<7>Drops sometimes from <a>Animal<7> mobs"
+      - "<7>during the <5>Year of the Witch<7>!"
+      - ""
+      - "<7>Drop Chance: <a>5%"
+      - ""
+      - "<7>Bring to <d>Alcina<7> in the <a>Hub<7> to craft it"
+      - "<7>into <d>Stews<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: c07616816cbfb9c287dd6445a1267831ebed70e88a74decd24b8daa661d498e4
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: VOID_OOZE
+    material: PLAYER_HEAD
+    name: "Void Ooze"
+    rarity: RARE
+    lore:
+      - "<7>Drops sometimes from <5>Ender<7> mobs"
+      - "<7>during the <5>Year of the Witch<7>!"
+      - ""
+      - "<7>Drop Chance: <a>5%"
+      - ""
+      - "<7>Bring to <d>Alcina<7> in the <a>Hub<7> to craft it"
+      - "<7>into <d>Stews<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: c866bd2fc7f9ecc58da01d846bfee751b883a566ee8c0f8cbeba4ce309315bb1
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: SMOLDERING_EMBERS
+    material: PLAYER_HEAD
+    name: "Smoldering Embers"
+    rarity: RARE
+    lore:
+      - "<7>Drops sometimes from <4>Infernal"
+      - "<7>mobs during the <5>Year of the Witch<7>!"
+      - ""
+      - "<7>Drop Chance: <a>5%"
+      - ""
+      - "<7>Bring to <d>Alcina<7> in the <a>Hub<7> to craft it"
+      - "<7>into <d>Stews<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: fa0b45b39a7bb66f84c17234f83050cca456f986166230af1d292709b8a77e51
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: SPELL_SOOT
+    material: PLAYER_HEAD
+    name: "Spell Soot"
+    rarity: RARE
+    lore:
+      - "<7>Drops sometimes from <5>Arcane"
+      - "<7>mobs during the <5>Year of the Witch<7>!"
+      - ""
+      - "<7>Drop Chance: <a>5%"
+      - ""
+      - "<7>Bring to <d>Alcina<7> in the <a>Hub<7> to craft it"
+      - "<7>into <d>Stews<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: bd30c605d2c34061b1c532f16ce2d1d65c39b46e54c60519dddf37423a671e48
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false
+
+  - id: GELATINOUS_GLOOP
+    material: PLAYER_HEAD
+    name: "Gelatinous Gloop"
+    rarity: RARE
+    lore:
+      - "<7>Drops sometimes from <a>Cubic<7> mobs"
+      - "<7>during the <5>Year of the Witch<7>!"
+      - ""
+      - "<7>Drop Chance: <a>5%"
+      - ""
+      - "<7>Bring to <d>Alcina<7> in the <a>Hub<7> to craft it"
+      - "<7>into <d>Stews<7>!"
+    components:
+      - id: SKULL_HEAD
+        texture: 43e9e9b0a9b57a47d42cb5da61e6e634bd3cd5a7ac67412542d551d945b051f7
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: false

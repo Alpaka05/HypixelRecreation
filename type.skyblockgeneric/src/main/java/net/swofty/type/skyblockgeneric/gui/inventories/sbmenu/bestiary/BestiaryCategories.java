@@ -15,6 +15,7 @@ public enum BestiaryCategories {
     THE_END("<5>The End", BestiaryCategory.THE_END.values()),
     THE_PARK("<2>The Park", BestiaryCategory.THE_PARK.values()),
     CRIMSON_ISLE("<c>Crimson Isle", BestiaryCategory.CRIMSON_ISLE.values()),
+    SPOOKY_FESTIVAL("<6>Spooky Festival", BestiaryCategory.SPOOKY_FESTIVAL.values()),
     ;
 
     private final String displayName;

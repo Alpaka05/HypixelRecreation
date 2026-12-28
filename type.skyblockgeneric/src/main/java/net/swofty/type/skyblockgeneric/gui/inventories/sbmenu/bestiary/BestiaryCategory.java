@@ -9,7 +9,9 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.miniboss.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.deepcaverns.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.hub.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.island.*;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.pigyear.MobShinyPig;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.spidersden.*;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.spooky.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.theend.*;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobObsidianDefender;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobSeer;
@@ -58,6 +60,7 @@ public enum BestiaryCategory {
         OLD_WOLF("<a>Old Wolf", "Wolves older than the island itself.", new GUIMaterial("d359537c15534f61c1cd886bc118774ed22280e7cdab6613870160aad4ca39"), List.of(new MobRuinsOldWolf())),
         WOLF("<a>Wolf", "Roaming the remains of a Castle far from its best days.", new GUIMaterial("f4cb7a6bf6c32c49f2589147e6f0f888e9e35875dd1ea2a8af379ca710589e6b"), List.of(new MobRuinsWolf())),
         ZOMBIE_VILLAGER("<a>Zombie Villager", "The real enemy isn't the dead - it's the living.", new GUIMaterial("69198f410a10f99314aa0fbe9a3db10697bbc1c011f019507d96673c64217f5a"), List.of(new MobGraveyardZombieVillager())),
+        SHINY_PIG("<a>Shiny Pig", "Found all around the Hub during the Year of the Pig!", new GUIMaterial("621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4"), List.of(new MobShinyPig())),
         ;
 
         private final String name, description;
@@ -195,6 +198,28 @@ public enum BestiaryCategory {
             this.description = description;
             this.guiMaterial = guiMaterial;
             this.mobs = mobs;
+        }
+    }
+
+    @Getter
+    public enum SPOOKY_FESTIVAL implements BestiaryEntry {
+        CRAZY_WITCH("<8>Crazy Witch", "This witch is brewing up trouble.", new MobCrazyWitch()),
+        HEADLESS_HORSEMAN("<6>Headless Horseman", "Some say he lost his mind long before he lost his head.", new MobHeadlessHorseman()),
+        PHANTOM_SPIRIT("<c>Phantom Spirit", "Possess the supernatural ability to...possess...you..", new MobPhantomSpirit()),
+        SCARY_JERRY("<6>Scary Jerry", "He's very scary.", new MobScaryJerry()),
+        TRICK_OR_TREATER("<e>Trick or Treater", "It's always a trick.", new MobTrickOrTreater()),
+        WITHER_GOURD("<6>Wither Gourd", "Who throws a pumpkin? Honestly!", new MobWitherGourd()),
+        WRAITH("<8>Wraith", "Haunting SkyBlock islands everywhere.", new MobWraith());
+
+        private final String name, description;
+        private final GUIMaterial guiMaterial;
+        private final List<BestiaryMob> mobs;
+
+        SPOOKY_FESTIVAL(String name, String description, BestiaryMob mob) {
+            this.name = name;
+            this.description = description;
+            this.guiMaterial = mob.getGuiMaterial();
+            this.mobs = List.of(mob);
         }
     }
 }

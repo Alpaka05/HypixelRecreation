@@ -633,6 +633,9 @@ public class SkyBlockDataHandler extends DataHandler {
         GEMS("gems", false, false, false,
                 DatapointInteger.class, new DatapointInteger("gems", 0)),
 
+        NORTH_STARS("north_stars", false, false, false,
+                DatapointInteger.class, new DatapointInteger("north_stars", 0)),
+
         REAPER_PEPPERS_EATEN("reaper_peppers_eaten", false, false, false,
                 DatapointInteger.class, new DatapointInteger("reaper_peppers_eaten", 0)),
 
