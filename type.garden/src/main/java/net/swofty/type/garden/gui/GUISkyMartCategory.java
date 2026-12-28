@@ -10,11 +10,15 @@ import net.swofty.type.generic.gui.v2.StatelessView;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.jetbrains.annotations.Nullable;
 
 public class GUISkyMartCategory extends StatelessView {
     private static final int[] ENTRY_SLOTS = {
@@ -50,7 +54,8 @@ public class GUISkyMartCategory extends StatelessView {
                 String id = GardenConfigRegistry.getString(entry, "id", "");
                 long copper = GardenGuiSupport.core(player).getCopper();
                 long price = GardenConfigRegistry.getLong(entry, "copper", 0L);
-                boolean repeatable = isRepeatable(id);
+                SkyBlockItem book = enchantedBook(entry);
+                boolean repeatable = book != null || isRepeatable(id);
                 if (!repeatable && GardenGuiSupport.core(player).getSkyMartPurchases().contains(id)) {
                     player.sendMessage("§eYou already bought that SkyMart unlock.");
                     return;
@@ -69,13 +74,13 @@ public class GUISkyMartCategory extends StatelessView {
                     c.session(Object.class).refresh();
                     return;
                 }
-                if (itemType == null) {
+                if (itemType == null && book == null) {
                     player.sendMessage("§cThat item's runtime definition is not available yet.");
                     return;
                 }
 
                 GardenGuiSupport.core(player).setCopper(copper - price);
-                player.addAndUpdateItem(itemType);
+                player.addAndUpdateItem(book != null ? book : new SkyBlockItem(itemType));
                 if (!repeatable) {
                     GardenGuiSupport.core(player).getSkyMartPurchases().add(id);
                 }
@@ -89,9 +94,10 @@ public class GUISkyMartCategory extends StatelessView {
         String id = GardenConfigRegistry.getString(entry, "id", "");
         String name = GardenConfigRegistry.getString(entry, "display_name", StringUtility.toNormalCase(id));
         long price = GardenConfigRegistry.getLong(entry, "copper", 0L);
-        boolean repeatable = isRepeatable(id);
+        boolean book = enchantedBook(entry) != null;
+        boolean repeatable = book || isRepeatable(id);
         boolean owned = GardenGuiSupport.core(player).getSkyMartPurchases().contains(id);
-        boolean available = ItemType.get(id) != null || id.endsWith("_BARN_SKIN");
+        boolean available = book || ItemType.get(id) != null || id.endsWith("_BARN_SKIN");
 
         List<String> lore = new ArrayList<>(List.of(
             "§7Cost",
@@ -109,6 +115,14 @@ public class GUISkyMartCategory extends StatelessView {
         }
 
         return GardenGuiSupport.itemWithLore(id, "§a" + name, lore);
+    }
+
+    private static @Nullable SkyBlockItem enchantedBook(Map<String, Object> entry) {
+        String enchantment = GardenConfigRegistry.getString(entry, "enchantment", "");
+        if (enchantment.isEmpty()) return null;
+        SkyBlockItem book = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
+        book.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(EnchantmentType.valueOf(enchantment), 1));
+        return book;
     }
 
     private boolean isRepeatable(String id) {

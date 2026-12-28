@@ -87,6 +87,8 @@ public class AnvilCombineRegistry {
                 6, 7, weaponGroups());
         registerEnchantmentUpgrade("TROUBLED_BUBBLE", EnchantmentType.PISCARY,
                 6, 7, Set.of(EnchantItemGroups.FISHING_ROD));
+        registerStackingBook("HECATOMB", EnchantmentType.HECATOMB);
+        registerStackingBook("TOXOPHILITE", EnchantmentType.TOXOPHILITE);
         register("ENCHANTED_BOOK", new AnvilCombineHandler(
                 (upgradeItem, sacrificeItem) -> {
                     // Remove existing enchantments
@@ -118,6 +120,18 @@ public class AnvilCombineRegistry {
                             .mapToInt(enchant -> enchant.type().getApplyCost(enchant.level(), player))
                             .sum();
                 }
+        ));
+    }
+
+    /** A stacking enchantment is applied at level 1 and then grows with the item it is on. */
+    private static void registerStackingBook(String id, EnchantmentType type) {
+        register(id, new AnvilCombineHandler(
+                (upgradeItem, _) -> upgradeItem.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(type, 1)),
+                (_, upgradeItem, _) -> upgradeItem.hasComponent(EnchantableComponent.class)
+                        && !upgradeItem.getAttributeHandler().hasEnchantment(type)
+                        && type.getEnch().getGroups().stream()
+                        .anyMatch(upgradeItem.getComponent(EnchantableComponent.class).getEnchantItemGroups()::contains),
+                (_, _, player) -> type.getApplyCost(1, player)
         ));
     }
 

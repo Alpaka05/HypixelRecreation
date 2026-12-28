@@ -54,13 +54,19 @@ import net.swofty.type.generic.data.datapoints.DatapointLong;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.dungeon.CatacombsQueue;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentHecatomb;
+import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -71,6 +77,8 @@ import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -78,6 +86,7 @@ import java.util.stream.Collectors;
  * state changes go through methods synchronized on the run.
  */
 public class CatacombsGame {
+    private static final Pattern ENCHANTED_BOOK_ID = Pattern.compile("ENCHANTMENT_(\\w+)_(\\d+)");
     private static final List<CatacombsPuzzle> PLAYABLE_PUZZLES = List.of(CatacombsPuzzle.CREEPER_BEAMS, CatacombsPuzzle.THREE_WEIRDOS);
     private static final int REVIVE_TICKS = 50 * 20;
     private static final int COUNTDOWN_SECONDS = 4;
@@ -666,31 +675,52 @@ public class CatacombsGame {
             player.sendMessage("                <c>☠ <e>Defeated <c>{} <e>in <a>{}", floor.floor().bossName(), time());
             player.sendMessage("                <f>Deaths: <c>{}", run.deaths());
             player.sendMessage("                <f>Secrets Found: <b>{}", run.secretsFound());
-            awardExperience(member);
+            awardExperience(member, score.rank());
             player.sendMessage("<sep>");
         }
         if (success && hasBoss()) placeRewardChests(score);
         broadcast("<c>This dungeon closes in {} seconds!", (closesAtTick - tick) / 20);
     }
 
-    private void awardExperience(DungeonMember member) {
+    private void awardExperience(DungeonMember member, DungeonScoreRank rank) {
         DungeonPlayer player = member.getPlayer();
         double base = floor.floor() == CatacombsFloor.ENTRANCE ? 50 : 80;
         DungeonClassType dungeonClass = member.getDungeonClass();
         DatapointDungeons.DungeonData data = player.getDungeonData();
         int levelBefore = data.catacombsLevel();
         int classBefore = data.classLevel(dungeonClass);
-        double earned = data.complete(floor.floor(), dungeonClass, base, LocalDate.now(ZoneOffset.UTC).toEpochDay());
+        double hecatomb = hecatombBoost(player, rank);
+        double classXp = base * (1 + hecatomb * 2);
+        double earned = data.complete(floor.floor(), dungeonClass, base * (1 + hecatomb), classXp,
+                LocalDate.now(ZoneOffset.UTC).toEpochDay());
         player.setDungeonData(data);
 
         player.sendMessage("                <3>+{} Catacombs Experience", StringUtility.commaify(earned));
-        player.sendMessage("                <3>+{} {} Experience", StringUtility.commaify(base), dungeonClass.displayName());
+        player.sendMessage("                <3>+{} {} Experience", StringUtility.commaify(classXp), dungeonClass.displayName());
         if (data.catacombsLevel() > levelBefore) {
             player.sendMessage("                <a><l>LEVEL UP!</l> <e>Catacombs {}", data.catacombsLevel());
         }
         if (data.classLevel(dungeonClass) > classBefore) {
             player.sendMessage("                <a><l>LEVEL UP!</l> <e>{} {}", dungeonClass.displayName(), data.classLevel(dungeonClass));
         }
+    }
+
+    /** The share of extra Catacombs XP from Hecatomb, which also grows by finishing runs with an S rank. */
+    private static double hecatombBoost(DungeonPlayer player, DungeonScoreRank rank) {
+        List<Integer> levels = player.getEnchantmentHandler().getArmorLevels(EnchantmentType.HECATOMB);
+        if (levels.isEmpty()) return 0;
+        boolean sPlus = rank == DungeonScoreRank.S_PLUS;
+        if (sPlus || rank == DungeonScoreRank.S) {
+            player.updateItem(PlayerItemOrigin.HELMET, helmet -> {
+                ItemAttributeHandler attributes = helmet.getAttributeHandler();
+                attributes.setHecatombSRuns(attributes.getHecatombSRuns() + 1);
+                int level = EnchantmentHecatomb.levelFor(attributes.getHecatombSRuns());
+                if (level <= levels.getFirst()) return;
+                attributes.removeEnchantment(EnchantmentType.HECATOMB);
+                attributes.addEnchantment(new SkyBlockEnchantment(EnchantmentType.HECATOMB, level));
+            });
+        }
+        return EnchantmentHecatomb.catacombsBoost(levels.getFirst()) / 100 * (sPlus ? 2 : 1);
     }
 
     private void placeRewardChests(DungeonScoreBreakdown score) {
@@ -730,8 +760,8 @@ public class CatacombsGame {
                 case FloorOneLoot.UNDEAD_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.UNDEAD_ESSENCE, reward.amount());
                 case FloorOneLoot.WITHER_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.WITHER_ESSENCE, reward.amount());
                 default -> {
-                    ItemType type = itemType(reward);
-                    if (type != null) player.addAndUpdateItem(new SkyBlockItem(type, reward.amount()));
+                    SkyBlockItem item = createReward(reward);
+                    if (item != null) player.addAndUpdateItem(item);
                 }
             }
         }
@@ -744,16 +774,30 @@ public class CatacombsGame {
 
     public int cost(CatacombsRewardChest chest, List<FloorOneLoot.Reward> rewards) {
         return chest.baseCost(floor.floor()) + rewards.stream()
-                .filter(reward -> itemType(reward) != null).mapToInt(FloorOneLoot.Reward::addedCost).sum();
+                .filter(reward -> createReward(reward) != null).mapToInt(FloorOneLoot.Reward::addedCost).sum();
     }
 
-    /** Rewards that do not exist as an item yet (most of the enchanted books) resolve to null. */
-    private static @Nullable ItemType itemType(FloorOneLoot.Reward reward) {
-        try {
-            return ItemType.valueOf(reward.id());
-        } catch (IllegalArgumentException missing) {
-            return null;
+    /** Rewards that do not exist yet, such as the books of missing enchantments, resolve to null. */
+    static @Nullable SkyBlockItem createReward(FloorOneLoot.Reward reward) {
+        SkyBlockEnchantment enchantment = enchantment(reward);
+        if (enchantment != null) {
+            SkyBlockItem book = new SkyBlockItem(ItemType.ENCHANTED_BOOK, reward.amount());
+            book.getAttributeHandler().addEnchantment(enchantment);
+            return book;
         }
+        ItemType type = ItemType.get(reward.id());
+        return type == null ? null : new SkyBlockItem(type, reward.amount());
+    }
+
+    /** Books are listed under their Hypixel id, for example {@code ENCHANTMENT_FEATHER_FALLING_6}. */
+    private static @Nullable SkyBlockEnchantment enchantment(FloorOneLoot.Reward reward) {
+        Matcher book = ENCHANTED_BOOK_ID.matcher(reward.id());
+        if (!book.matches()) return null;
+        return Arrays.stream(EnchantmentType.values())
+                .filter(type -> type.name().equals(book.group(1)))
+                .findFirst()
+                .map(type -> new SkyBlockEnchantment(type, Integer.parseInt(book.group(2))))
+                .orElse(null);
     }
 
     public static @Nullable Text rewardText(FloorOneLoot.Reward reward) {
@@ -761,7 +805,11 @@ public class CatacombsGame {
             case FloorOneLoot.UNDEAD_ESSENCE -> Text.of("<d>Undead Essence <8>x{}", reward.amount());
             case FloorOneLoot.WITHER_ESSENCE -> Text.of("<d>Wither Essence <8>x{}", reward.amount());
             default -> {
-                ItemType type = itemType(reward);
+                SkyBlockEnchantment enchantment = enchantment(reward);
+                if (enchantment != null) {
+                    yield Text.of("<f>Enchanted Book (<9>{} {:roman}<f>)", enchantment.type().getName(), enchantment.level());
+                }
+                ItemType type = ItemType.get(reward.id());
                 yield type == null ? null : Text.of("<color:{}>{}", type.rarity.getColor(), type.getDisplayName());
             }
         };

@@ -40,7 +40,8 @@ final class CrimsonMinibossLoot {
                     .materials("GLOWSTONE_DUST", "ENCHANTED_GLOWSTONE_DUST")
                     .keys(6, 4)
                     .add("FIRE_FREEZE_STAFF", 1, 0.5, LEGENDARY)
-                    .add("WAND_OF_STRENGTH", 1, 0.5, LEGENDARY);
+                    .add("WAND_OF_STRENGTH", 1, 0.5, LEGENDARY)
+                    .add("ENCHANTED_BOOK", 1, 0.5, LEGENDARY);
             case BARBARIAN_DUKE_X -> drops
                     .add("LEATHER_CLOTH", 1, 100, COMMON)
                     .materials("PORKCHOP", "ENCHANTED_PORK")
