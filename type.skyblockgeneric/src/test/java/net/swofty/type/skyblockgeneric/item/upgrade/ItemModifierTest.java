@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.upgrade;
 
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
@@ -149,6 +150,7 @@ class ItemModifierTest {
         assertNull(combine(upgraded, ItemType.THE_ART_OF_PEACE));
         assertNull(combine(chestplate, ItemType.THE_ART_OF_WAR));
 
+        KuudraTier.BASIC.addCompletion(player);
         PlayerItemOrigin.getFromCache(player.getUuid()).put(PlayerItemOrigin.CHESTPLATE, upgraded);
         assertEquals(230 + 40, player.getStatistics().wornArmorStatistics(type -> type == ItemType.CRIMSON_CHESTPLATE)
                 .getOverall(ItemStatistic.HEALTH), 1e-6);
