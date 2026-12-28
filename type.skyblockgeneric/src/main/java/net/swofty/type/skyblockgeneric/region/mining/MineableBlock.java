@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.region.mining.handler.MiningHandlers;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
+import org.jetbrains.annotations.Nullable;
 
 @Getter
 public enum MineableBlock {
@@ -179,9 +180,18 @@ public enum MineableBlock {
                 : new SkyBlockItem(material);
     }
 
+    /** Planted carrots, potatoes and cocoa beans are blocks with another name than the item they grow. */
+    public static @Nullable Material materialOf(Block block) {
+        if (block.compare(Block.CARROTS)) return Material.CARROT;
+        if (block.compare(Block.POTATOES)) return Material.POTATO;
+        if (block.compare(Block.COCOA)) return Material.COCOA_BEANS;
+        return Material.fromKey(block.key());
+    }
+
     public static MineableBlock get(Block block) {
+        Material material = materialOf(block);
         for (MineableBlock mineableBlock : values()) {
-            if (block.key().equals(mineableBlock.getMaterial().key()))
+            if (mineableBlock.getMaterial() == material)
                 return mineableBlock;
         }
         return null;

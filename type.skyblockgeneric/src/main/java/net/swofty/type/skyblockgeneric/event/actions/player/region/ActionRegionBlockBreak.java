@@ -56,7 +56,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
         SkyBlockRegion region = SkyBlockRegion.getRegionOfPosition(event.getBlockPosition());
 
         Block block = event.getBlock();
-        Material material = Material.fromKey(block.name());
+        Material material = MineableBlock.materialOf(block);
 
         // Leaves on public foraging islands are authored parts of their tree. Handle them before
         // region mineability validation so players can remove them and the tree can restore them.

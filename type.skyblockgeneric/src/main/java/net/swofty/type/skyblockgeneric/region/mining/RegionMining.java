@@ -56,7 +56,7 @@ public final class RegionMining {
         if (region == null) return false;
         SkyBlockRegenConfiguration mining = region.getType().getMiningHandler();
         Block block = instance.getBlock(position);
-        Material material = Material.fromKey(block.key());
+        Material material = MineableBlock.materialOf(block);
         if (mining == null || material == null) return false;
         if (!mining.getMineableBlocks(instance, position).contains(material)) return false;
 
@@ -106,7 +106,7 @@ public final class RegionMining {
 
     public static void awardDrops(SkyBlockPlayer player, SkyBlockItem tool, ItemStatistics statistics,
                                   @Nullable SkyBlockRegion region, Block block, Point position) {
-        Material material = Material.fromKey(block.key());
+        Material material = MineableBlock.materialOf(block);
         if (material == null) return;
 
         List<SkyBlockItem> drops = CustomDropComponent.simulateDrop(
