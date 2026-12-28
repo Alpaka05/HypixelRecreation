@@ -6,6 +6,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentChance;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLuck;
+import net.swofty.type.skyblockgeneric.seasonal.spooky.CandyDrops;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Map;
@@ -45,7 +46,9 @@ public enum LootAffector {
             total += EnchantmentChance.dropChanceBonus(level) * enchants.get(level);
         }
         return original + (original * total * 0.01);
-    });
+    }),
+
+    CANDY((player, original, mob) -> original * CandyDrops.chanceMultiplier(player));
 
     private final LootAffectorFunction affector;
 

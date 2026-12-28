@@ -62,6 +62,7 @@ import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import net.swofty.type.skyblockgeneric.seasonal.spooky.CandyDrops;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers;
@@ -431,6 +432,7 @@ public abstract class SkyBlockMob extends EntityCreature {
             SkyBlockItem item = new SkyBlockItem(record.getItemType());
             List<LootAffector> affectors = new ArrayList<>();
             affectors.add(LootAffector.MAGIC_FIND);
+            if (CandyDrops.isCandy(record.getItemType())) affectors.add(LootAffector.CANDY);
             if (item.hasComponent(PetComponent.class)) {
                 affectors.add(LootAffector.PET_LUCK);
             } else if (!shared && item.hasComponent(ArmorComponent.class)) {

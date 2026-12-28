@@ -142,11 +142,28 @@ public record CalendarEvent(
         }
     );
 
+    public static CalendarEvent SPOOKY_FESTIVAL = new CalendarEvent(
+        "spooky_festival",
+        ItemStack.of(Material.JACK_O_LANTERN),
+        _ -> Text.of("<6>Spooky Festival"),
+        List.of(
+            Text.of("<7>Candy can be used to trade with the"),
+            Text.of("<7>Fear Mongerer during the <6>Spooky"),
+            Text.of("<6>Festival<7>!")
+        ),
+        List.of(7 * MONTH + 28L * SkyBlockCalendar.DAY),
+        Duration.ofHours(1),
+        false,
+        (_, _) -> {
+        }
+    );
+
     static {
         registerEvent(NEW_YEAR);
         registerEvent(DARK_AUCTION);
         registerEvent(ELECTION_OPEN);
         registerEvent(ELECTION_CLOSE);
+        registerEvent(SPOOKY_FESTIVAL);
     }
 
     public Text getDisplayName(int year) {

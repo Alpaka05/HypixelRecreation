@@ -541,7 +541,6 @@ items:
             result:
               type: ETERNAL_HOOF
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: EXPOSED_POCKET_LIGHTNING_ROD
     material: PAPER

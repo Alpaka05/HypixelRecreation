@@ -2354,6 +2354,8 @@ public enum ItemType {
 
   FERVOR_LEGGINGS,
 
+  FESTERING_FLY,
+
   FESTERING_MAGGOT,
 
   FESTIVE_SINKER,
@@ -2632,6 +2634,8 @@ public enum ItemType {
 
   FROG_DYE,
 
+  FROG_LEGS,
+
   FROG_PET,
 
   FROZEN_BAIT,
@@ -2687,6 +2691,8 @@ public enum ItemType {
   GAUNTLET_OF_CONTAGION,
 
   GAZING_PEARL,
+
+  GELATINOUS_GLOOP,
 
   GEMSTONE_GAUNTLET,
 
@@ -2853,6 +2859,8 @@ public enum ItemType {
   GOLD_ESSENCE,
 
   GOLD_FLYFISH,
+
+  GOLD_GIFT,
 
   GOLD_GIFT_TALISMAN,
 
@@ -5902,7 +5910,11 @@ public enum ItemType {
 
   SHIMMERING_LIGHT_TUNIC,
 
+  SHINY_ORB,
+
   SHINY_PRISM,
+
+  SHINY_SHARD,
 
   SHORT_GRASS,
 
@@ -6083,6 +6095,8 @@ public enum ItemType {
   SMALL_MINING_SACK,
 
   SMELTING_TALISMAN,
+
+  SMOLDERING_EMBERS,
 
   SMOOTH_CHOCOLATE_BAR,
 
@@ -6273,6 +6287,8 @@ public enum ItemType {
   SPEED_WITHER_LEGGINGS,
 
   SPELL_POWDER,
+
+  SPELL_SOOT,
 
   SPELUNKER_POTION_1,
 
@@ -6975,6 +6991,8 @@ public enum ItemType {
   VOIDGLOOM_FRAGMENT,
 
   VOIDWALKER_KATANA,
+
+  VOID_OOZE,
 
   VOID_SWORD,
 
