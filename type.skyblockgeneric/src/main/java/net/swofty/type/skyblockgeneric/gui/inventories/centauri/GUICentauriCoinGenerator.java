@@ -4,7 +4,6 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
-import net.swofty.type.generic.gui.HypixelSignGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
 import net.swofty.type.generic.gui.v2.View;
@@ -41,16 +40,7 @@ public final class GUICentauriCoinGenerator implements View<GUICentauriCoinGener
                 "<7>Creates a custom order of coins", "<7>that will magically appear into your",
                 "<7>purse free of charge.", " ", "<e>Click to generate!"), (click, c) -> {
             SkyBlockPlayer player = (SkyBlockPlayer) c.player();
-            new HypixelSignGUI(player).open(new String[]{"Enter amount", ""}).thenAccept(input -> {
-                if (input == null) return;
-                try {
-                    double amount = Double.parseDouble(input.replace(",", ""));
-                    if (!Double.isFinite(amount) || amount < 0) throw new NumberFormatException();
-                    award(player, amount);
-                } catch (NumberFormatException ignored) {
-                    player.sendMessage("<c>Please enter a valid positive number.");
-                }
-            });
+            GUICentauri.askAmount(player, amount -> award(player, amount));
         });
         Components.back(layout, 48, ctx);
         Components.close(layout, 49);
