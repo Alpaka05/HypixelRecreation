@@ -29,6 +29,6 @@ public record RegionTag(String id, Set<String> regionIds, boolean requireMatch) 
         if (!requireMatch || regionIds.isEmpty()) {
             return true;
         }
-        return context.regionId() != null && regionIds.contains(context.regionId());
+        return context.isIn(regionIds);
     }
 }

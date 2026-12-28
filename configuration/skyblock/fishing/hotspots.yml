@@ -4,7 +4,7 @@ hotspots:
     regions:
       - BACKWATER_BAYOU
     serverType: BACKWATER_BAYOU
-    durationSeconds: 120
+    durationSeconds: 240
     maxActive: 2
     buffs:
       FISHING_SPEED: 15

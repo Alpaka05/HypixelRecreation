@@ -43,7 +43,10 @@ public final class FishingTagRegistry {
                 RarityTag.RARE,
                 RarityTag.EPIC,
                 RarityTag.LEGENDARY,
-                RarityTag.MYTHIC
+                RarityTag.MYTHIC,
+                HotspotTag.HOTSPOT,
+                EventTag.dormant("SPOOKY"),
+                EventTag.dormant("SHARK")
         );
     }
 

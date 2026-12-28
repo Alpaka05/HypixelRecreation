@@ -1,13 +1,16 @@
 package net.swofty.type.skyblockgeneric.fishing.catches;
 
+import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 import net.swofty.type.skyblockgeneric.fishing.FishingService;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -38,21 +41,43 @@ public sealed interface CatchPayload {
         @Override public void apply(CatchAwardContext ctx) { payloads.forEach(payload -> payload.apply(ctx)); }
     }
 
-    record Item(String itemId, int amount, double skillXp, boolean fromTreasure) implements CatchPayload {
-        @Override public String summary() { return (fromTreasure ? "treasure " : "") + amount + "x " + itemId; }
+    record Item(String itemId, int amount, double skillXp, @Nullable TreasureTier tier) implements CatchPayload {
+        public Item(String itemId, int amount, double skillXp, boolean fromTreasure) {
+            this(itemId, amount, skillXp, fromTreasure ? TreasureTier.GOOD : null);
+        }
+
+        public boolean fromTreasure() {
+            return tier != null;
+        }
+
+        @Override public String summary() { return (fromTreasure() ? "treasure " : "") + amount + "x " + itemId; }
 
         @Override
         public void apply(CatchAwardContext ctx) {
             ItemType type = ItemType.valueOf(itemId);
-            ctx.player().addAndUpdateItem(type, amount);
-            ctx.player().getCollection().increase(type, amount);
-            ctx.player().getSkyblockDataHandler()
-                    .get(SkyBlockDataHandler.Data.COLLECTION, DatapointCollection.class)
-                    .setValue(ctx.player().getCollection());
+            ctx.give(type, amount);
+            if (tier == null) return;
 
-            Text prefix = fromTreasure ? Text.of("<b><l>TREASURE! ") : Text.of("<b><l>GOOD CATCH! ");
-            ctx.player().sendMessage(prefix.append("<7>You found {}x <a>{}<7>!", amount, itemId));
+            SkyBlockItem item = new SkyBlockItem(type);
+            Text name = Text.of("<color:{0}>{1}", item.getAttributeHandler().getRarity().getColor(),
+                    StringUtility.stripColor(item.getDisplayName()));
+            sendTreasureMessage(ctx, tier, amount == 1 ? Text.of("a {}<f>", name) : Text.of("{} <f>x{}", name, amount));
         }
+    }
+
+    record Coins(int amount, double skillXp, TreasureTier tier) implements CatchPayload {
+        @Override public String summary() { return "treasure " + amount + " coins"; }
+
+        @Override
+        public void apply(CatchAwardContext ctx) {
+            ctx.player().addCoins(amount);
+            sendTreasureMessage(ctx, tier, Text.of("<6>{} Coins<f>", StringUtility.commaify(amount)));
+        }
+    }
+
+    private static void sendTreasureMessage(CatchAwardContext ctx, TreasureTier tier, Text reward) {
+        ctx.player().sendMessage(Text.of("<color:{0}>{1} <l>{2} CATCH! </l><f>You caught {3}!", tier.getColour(),
+                Text.component(ItemStatistic.TREASURE_CHANCE.getColouredSymbol()), tier.name(), reward));
     }
 
     record SeaCreature(String seaCreatureId, double skillXp, int spawnCount) implements CatchPayload {
@@ -71,7 +96,7 @@ public sealed interface CatchPayload {
         @Override
         public void apply(CatchAwardContext ctx) {
             if (spawnCount > 1) {
-                ctx.player().sendMessage("<a><l>DOUBLE HOOK!");
+                ctx.player().sendMessage("<a>It's a Double Hook! Woot woot!");
             }
             for (int i = 0; i < spawnCount; i++) {
                 SeaCreatureSpawner.spawn(ctx.player(), seaCreatureId, ctx.hookPosition());
@@ -114,8 +139,7 @@ public sealed interface CatchPayload {
         @Override
         public void apply(CatchAwardContext ctx) {
             ItemType type = ItemType.valueOf(itemId);
-            ctx.player().addAndUpdateItem(type, amount);
-            ctx.player().getCollection().increase(type, amount);
+            ctx.give(type, amount);
             Text prefix = corrupted ? Text.of("<5><l>CORRUPTED! ") : Text.of("<d><l>WONDROUS CATCH! ");
             ctx.player().sendMessage(prefix.append("<7>You found <a>{}<7>!", itemId));
         }

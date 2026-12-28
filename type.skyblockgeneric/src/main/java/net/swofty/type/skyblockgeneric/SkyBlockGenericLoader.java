@@ -63,6 +63,7 @@ import net.swofty.type.skyblockgeneric.entity.ServerCrystalImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
+import net.swofty.type.skyblockgeneric.fishing.hotspot.FishingHotspotService;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.furniture.Furniture;
 import net.swofty.type.skyblockgeneric.hunting.HuntrapService;
@@ -569,6 +570,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
     }
 
     public void afterInitialize() {
+        FishingHotspotService.start();
         CompletableFuture.runAsync(() -> {
             ElectionManager.loadFromService();
             ElectionManager.checkElectionCycle();

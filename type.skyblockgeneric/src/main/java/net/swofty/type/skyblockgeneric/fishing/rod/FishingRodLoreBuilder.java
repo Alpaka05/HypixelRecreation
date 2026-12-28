@@ -26,7 +26,8 @@ public final class FishingRodLoreBuilder {
         ItemStatistic.FISHING_SPEED,
         ItemStatistic.SEA_CREATURE_CHANCE,
         ItemStatistic.DOUBLE_HOOK_CHANCE,
-        ItemStatistic.TROPHY_FISH_CHANCE
+        ItemStatistic.TROPHY_FISH_CHANCE,
+        ItemStatistic.TREASURE_CHANCE
     );
 
     public static @Nullable FishingRodLore build(SkyBlockItem item, @Nullable SkyBlockPlayer player) {

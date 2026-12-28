@@ -4,7 +4,12 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.kyori.adventure.key.Key;
 import net.swofty.commons.loot.LootTable;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.entity.FishingHook;
 import net.swofty.type.skyblockgeneric.fishing.bait.FishingBaitService;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchAwardContext;
@@ -16,13 +21,16 @@ import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
 import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.random.RandomGenerator;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class FishingService {
@@ -58,20 +66,24 @@ public final class FishingService {
     }
 
     public static long computeWaitTicks(SkyBlockPlayer player, SkyBlockItem rod, @Nullable FishingBaitComponent bait) {
-        double fishingSpeed = player.getStatistics().allStatistics().getOverall(net.swofty.commons.skyblock.statistics.ItemStatistic.FISHING_SPEED)
-            + rod.getAttributeHandler().getStatistics().getOverall(net.swofty.commons.skyblock.statistics.ItemStatistic.FISHING_SPEED)
-            + FishingRodPartService.getStatistics(rod).getOverall(net.swofty.commons.skyblock.statistics.ItemStatistic.FISHING_SPEED);
-        if (bait != null) {
-            SkyBlockItem baitItem = FishingItemSupport.getItem(bait.getItemId());
-            if (baitItem != null) {
-                fishingSpeed += baitItem.getAttributeHandler().getStatistics().getOverall(net.swofty.commons.skyblock.statistics.ItemStatistic.FISHING_SPEED);
-            }
-            if ("CORRUPTED_BAIT".equals(bait.getItemId())) {
-                fishingSpeed /= 2.0D;
-            }
+        return computeWaitTicks(player, rod, bait, ItemStatistics.empty());
+    }
+
+    public static long computeWaitTicks(SkyBlockPlayer player, SkyBlockItem rod, @Nullable FishingBaitComponent bait,
+                                        ItemStatistics hotspotBuffs) {
+        double fishingSpeed = FishingStatistics.uncapped(
+            FishingStatistics.collect(player, rod, bait, hotspotBuffs), ItemStatistic.FISHING_SPEED);
+        if (bait != null && "CORRUPTED_BAIT".equals(bait.getItemId())) {
+            fishingSpeed /= 2.0D;
         }
-        long baseTicks = 80L;
-        return Math.max(20L, Math.round(baseTicks - Math.min(50D, fishingSpeed / 2D)));
+        return FishingTiming.approachTicks(fishingSpeed,
+            FishingStatistics.fishingSpeedCap(HypixelConst.getTypeLoader().getType()),
+            enchantmentLevel(rod, EnchantmentType.LURE), RandomGenerator.getDefault());
+    }
+
+    public static int enchantmentLevel(SkyBlockItem rod, EnchantmentType type) {
+        var enchantment = rod.getAttributeHandler().getEnchantment(type);
+        return enchantment == null ? 0 : enchantment.level();
     }
 
     public static @Nullable CatchPayload resolveCatch(SkyBlockPlayer player, SkyBlockItem rod, FishingHook hook) {
@@ -80,7 +92,9 @@ public final class FishingService {
             return null;
         }
 
-        FishingBaitComponent bait = FishingItemSupport.getBait(session.baitItemId());
+        FishingBaitComponent bait = FishingBaitService.hasBait(player, session.baitItemId())
+            ? FishingItemSupport.getBait(session.baitItemId())
+            : null;
         SkyBlockRegion region = player.getRegion();
         var hotspotBuffs = FishingHotspotService.getActiveHotspotBuffs(player, session.medium(), hook.getSpawnPosition());
         boolean hotspotActive = hasAnyBuffValue(hotspotBuffs);
@@ -96,7 +110,8 @@ public final class FishingService {
             hook.getSpawnPosition(),
             hotspotActive,
             hotspotBuffs,
-            System.currentTimeMillis() - session.castAt()
+            System.currentTimeMillis() - session.castAt(),
+            HypixelConst.getTypeLoader().getType()
         );
 
         CatchPayload payload = FishingCatchResolver.resolve(context);
@@ -104,31 +119,26 @@ public final class FishingService {
             return null;
         }
 
-        consumeBait(player, rod, session);
-        awardCatch(player, rod, hook, payload);
         updateSession(session.withResolved(true));
+        payload = player.getPetData().dispatch(new PetEvent.FishCaught(
+            player, player.getPetData().getEnabledPet(), payload, context.regionId())).payload();
+        if (bait != null) {
+            consumeBait(player, rod, bait);
+        }
+        awardCatch(player, rod, hook, payload);
         return payload;
     }
 
-    private static void consumeBait(SkyBlockPlayer player, SkyBlockItem rod, FishingSession session) {
-        if (session.baitItemId() == null) {
+    private static void consumeBait(SkyBlockPlayer player, SkyBlockItem rod, FishingBaitComponent bait) {
+        if (Math.random() * 100 < baitPreservationChance(rod)) {
             return;
         }
-        if (rollBaitPreservation(rod)) {
-            return;
-        }
-        FishingBaitService.consumeOneBait(player, session.baitItemId());
+        FishingBaitService.consumeOneBait(player, bait.getItemId());
     }
 
-    private static boolean rollBaitPreservation(SkyBlockItem rod) {
-        var caster = rod.getAttributeHandler().getEnchantment(net.swofty.type.skyblockgeneric.enchantment.EnchantmentType.CASTER);
-        if (caster != null && Math.random() * 100 < caster.level()) {
-            return true;
-        }
+    static double baitPreservationChance(SkyBlockItem rod) {
         FishingRodPartComponent sinker = FishingRodPartService.getSinker(rod);
-        return sinker != null
-                && sinker.getBaitPreservationChance() > 0
-                && Math.random() * 100 < sinker.getBaitPreservationChance();
+        return enchantmentLevel(rod, EnchantmentType.CASTER) * 5 + (sinker == null ? 0 : sinker.getBaitPreservationChance());
     }
 
     private static void awardCatch(SkyBlockPlayer player, SkyBlockItem rod, FishingHook hook, CatchPayload payload) {
@@ -138,10 +148,8 @@ public final class FishingService {
         payload.apply(new CatchAwardContext(player, rod, hook.getSpawnPosition()));
 
         if (!(payload instanceof CatchPayload.SeaCreature) && payload.skillXp() > 0) {
-            player.getSkills().increase(player, net.swofty.type.skyblockgeneric.skill.SkillCategories.FISHING, payload.skillXp());
+            player.getSkills().increase(player, SkillCategories.FISHING, payload.skillXp());
         }
-
-        player.setItemInHand(rod);
     }
 
     private static void markFirstFishToggle(SkyBlockPlayer player) {
@@ -158,12 +166,12 @@ public final class FishingService {
         boolean materialized = LootTable.rollSingle(Key.key("skyblock", "fishing/sinker_materialize"),
                 sinker.getMaterializedItemId(), sinker.getMaterializedChance()).isPresent();
         if (materialized) {
-            player.addAndUpdateItem(net.swofty.commons.skyblock.item.ItemType.valueOf(sinker.getMaterializedItemId()));
+            player.addAndUpdateItem(ItemType.valueOf(sinker.getMaterializedItemId()));
         }
     }
 
-    private static boolean hasAnyBuffValue(net.swofty.commons.skyblock.statistics.ItemStatistics statistics) {
-        for (net.swofty.commons.skyblock.statistics.ItemStatistic statistic : net.swofty.commons.skyblock.statistics.ItemStatistic.values()) {
+    private static boolean hasAnyBuffValue(ItemStatistics statistics) {
+        for (ItemStatistic statistic : ItemStatistic.values()) {
             if (statistics.getOverall(statistic) != 0.0D) {
                 return true;
             }
