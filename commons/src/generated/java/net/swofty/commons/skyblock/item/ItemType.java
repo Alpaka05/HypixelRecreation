@@ -262,6 +262,8 @@ public enum ItemType {
 
   BAKED_POTATO(Material.BAKED_POTATO, Rarity.COMMON),
 
+  BALLOON_SNAKE(Material.PLAYER_HEAD, Rarity.RARE),
+
   BAL_PET(Material.PLAYER_HEAD, Rarity.LEGENDARY),
 
   BAMBOO(Material.BAMBOO, Rarity.COMMON),
@@ -555,6 +557,8 @@ public enum ItemType {
   BONE_MEAL(Material.BONE_MEAL, Rarity.COMMON),
 
   BONZO_FRAGMENT(Material.RED_MUSHROOM, Rarity.RARE),
+
+  BONZO_MASK(Material.PLAYER_HEAD, Rarity.RARE),
 
   BONZO_STAFF(Material.BLAZE_ROD, Rarity.RARE),
 
@@ -3272,6 +3276,8 @@ public enum ItemType {
 
   NADESHIKO_DYE(Material.PINK_DYE, Rarity.LEGENDARY),
 
+  NECROMANCER_BROOCH(Material.PLAYER_HEAD, Rarity.RARE),
+
   NECROMANCER_SWORD(Material.IRON_SWORD, Rarity.LEGENDARY),
 
   NECRONS_HANDLE(Material.STICK, Rarity.COMMON),
@@ -3880,6 +3886,8 @@ public enum ItemType {
 
   RECLUSE_FANG(Material.IRON_SWORD, Rarity.UNCOMMON),
 
+  RECOMBOBULATOR_3000(Material.PLAYER_HEAD, Rarity.LEGENDARY),
+
   REDSTONE(Material.REDSTONE, Rarity.COMMON),
 
   REDSTONE_BLOCK(Material.REDSTONE_BLOCK, Rarity.COMMON),
@@ -3921,6 +3929,8 @@ public enum ItemType {
   RED_MUSHROOM(Material.RED_MUSHROOM, Rarity.COMMON),
 
   RED_MUSHROOM_BLOCK(Material.RED_MUSHROOM_BLOCK, Rarity.COMMON),
+
+  RED_NOSE(Material.PLAYER_HEAD, Rarity.RARE),
 
   RED_SAND(Material.RED_SAND, Rarity.COMMON),
 
