@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.gui.inventories.GUIDungeonAccessory;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIBoosterCookie;
 import net.minestom.server.coordinate.Point;
@@ -55,6 +56,8 @@ public class InteractableRegistry {
         ).build());
         register("ACCESSORY_TOGGLE_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(AccessoryToggle::toggle).build());
+        register("DUNGEON_ACCESSORY_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler(GUIDungeonAccessory::open).build());
         register("PERSONAL_AUTOMATION_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(GUIPersonalAutomation::open).build());
         registerBaitBox("COMMON", ItemType.COMMON_BAIT);

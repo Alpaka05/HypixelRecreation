@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.item.handlers.lore;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
@@ -56,6 +59,12 @@ public class LoreRegistry {
 
             return lore;
         }, null, LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("ACCESSORY_COUNTER", new LoreConfig(AccessoryGrowth::lore, null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("DUNGEON_ACCESSORY", new LoreConfig(DungeonAccessories::lore, null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("MAGIC_8_BALL", new LoreConfig((_, _) -> SeasonalAccessories.lore(), null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("ACCESSORY_TOGGLE", new LoreConfig(AccessoryToggle::lore, null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
     }

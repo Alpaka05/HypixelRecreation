@@ -103,6 +103,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_FORAGING_4000
   - amount: 2000
     rewards:
     - type: XP

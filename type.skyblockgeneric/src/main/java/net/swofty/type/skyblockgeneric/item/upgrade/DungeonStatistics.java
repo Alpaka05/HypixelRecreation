@@ -34,6 +34,11 @@ public final class DungeonStatistics {
 
     /** @param statistics everything the item grants outside of dungeons */
     public static ItemStatistics boost(SkyBlockItem item, ItemStatistics statistics, int catacombsLevel) {
+        return boost(item, statistics, catacombsLevel, 0);
+    }
+
+    /** @param basePercent by how much the base statistics of the item count more */
+    public static ItemStatistics boost(SkyBlockItem item, ItemStatistics statistics, int catacombsLevel, double basePercent) {
         ItemAttributeHandler handler = item.getAttributeHandler();
         if (!handler.isDungeonItem()) return statistics;
 
@@ -48,7 +53,8 @@ public final class DungeonStatistics {
             if (total == 0 || NOT_BOOSTED.contains(statistic)) continue;
             double withoutStars = total - base.getBase(statistic) * (1 - 1 / starredBase);
             double multiplier = BOOSTED_BY_STARS_ONLY.contains(statistic) ? starMultiplier : catacombsMultiplier;
-            boosted = boosted.addBase(statistic, withoutStars * multiplier - total);
+            boosted = boosted.addBase(statistic, withoutStars * multiplier - total
+                    + base.getBase(statistic) / starredBase * basePercent / 100);
         }
         return boosted;
     }

@@ -29,6 +29,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_FISHING_4000
   - amount: 1500
     rewards:
     - type: XP

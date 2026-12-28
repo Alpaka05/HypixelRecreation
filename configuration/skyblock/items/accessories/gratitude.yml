@@ -12,7 +12,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 70e12ec8547a5450332657b5d2e85504c841386cce2a6a2434cca3d310d14a2
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:
@@ -43,7 +42,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: f003c523dfa6ad51411cedaa1c1b287a1d331e3ec1e7cedaff135e0a0167a619
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:
@@ -77,7 +75,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 9fba844ff692f1de46d6664a9c6c4d29bbfb862c67df7455f47dee2152ea4c80
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:

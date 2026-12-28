@@ -1,5 +1,12 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import net.swofty.type.skyblockgeneric.item.handlers.anvilcombine.AnvilCombineRegistry;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories.Season;
+import net.minestom.server.tag.Tag;
+import net.minestom.server.registry.RegistryKey;
+import net.minestom.server.entity.damage.DamageType;
+import net.minestom.server.entity.damage.Damage;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.List;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -63,6 +70,42 @@ public final class AccessoryEffects {
             new Line(1, RAGGEDY_SHARK_TOOTH_NECKLACE), new Line(2, DULL_SHARK_TOOTH_NECKLACE),
             new Line(3, HONED_SHARK_TOOTH_NECKLACE), new Line(4, SHARP_SHARK_TOOTH_NECKLACE),
             new Line(5, RAZOR_SHARP_SHARK_TOOTH_NECKLACE)};
+    private static final Line[] FROG_MAGIC_FIND = {
+            new Line(1, APPLICANT_STATEMENT), new Line(2, STUDENT_STUDIES), new Line(3, MASTER_THESIS), new Line(4, PHD_GRIMOIRE)};
+    private static final Line[] INTELLIGENCE_PERCENT = {new Line(1, IQ_POINT), new Line(2, TWO_IQ_POINT)};
+    private static final Line[] CROWD_DAMAGE = {new Line(1, BLUETOOTH_RING), new Line(2, BLUERTOOTH_RING)};
+    private static final Line[] BAT_STATISTICS = {
+            new Line(2, BAT_PERSON_TALISMAN), new Line(5, BAT_PERSON_RING), new Line(10, BAT_PERSON_ARTIFACT)};
+    private static final Line[] KUUDRA_FOLLOWER_PROTECTION = {
+            new Line(50, KUUDRA_FOLLOWER_ARTIFACT), new Line(65, KUUDRA_FOLLOWER_RELIC)};
+    /** In percent, from one in a trillion up to one in a hundred. */
+    private static final Line[] DOUBLE_DAMAGE_CHANCE = {
+            new Line(1e-10, WEDDING_RING_0), new Line(1e-9, WEDDING_RING_1), new Line(1e-8, WEDDING_RING_2),
+            new Line(1e-7, WEDDING_RING_3), new Line(1e-6, WEDDING_RING_4), new Line(1e-4, WEDDING_RING_5),
+            new Line(1e-3, WEDDING_RING_6), new Line(1e-2, WEDDING_RING_7), new Line(0.1, WEDDING_RING_8),
+            new Line(1, WEDDING_RING_9)};
+    private static final Line[] VISITOR_COPPER = {
+            new Line(1, GRATITUDE_TALISMAN), new Line(3, GRATITUDE_RING), new Line(5, GRATITUDE_ARTIFACT)};
+    private static final Line[] VOTES = {
+            new Line(3, VOTER_BADGE), new Line(6, VOTER_BADGE_VIP), new Line(9, VOTER_BADGE_ELITE), new Line(12, VOTER_BADGE_SUPREME)};
+    private static final Line[] FISHING_SHARDS = {
+            new Line(30, SMALL_FISH_BOWL), new Line(60, MEDIUM_FISH_BOWL), new Line(100, LARGE_FISH_BOWL)};
+    private static final Line[] CHEST_QUALITY = {
+            new Line(1, TREASURE_TALISMAN), new Line(2, TREASURE_RING), new Line(3, TREASURE_ARTIFACT)};
+    private static final Line[] CHOCOLATE_PER_SECOND = {
+            new Line(10, NIBBLE_CHOCOLATE_STICK), new Line(20, SMOOTH_CHOCOLATE_BAR), new Line(30, RICH_CHOCOLATE_CHUNK),
+            new Line(40, GANACHE_CHOCOLATE_SLAB), new Line(50, PRESTIGE_CHOCOLATE_REALM)};
+    private static final Line[] PET_EXPERIENCE = {
+            new Line(0.2, BEASTMASTER_CREST_UNCOMMON), new Line(0.3, BEASTMASTER_CREST_RARE),
+            new Line(0.4, BEASTMASTER_CREST_EPIC), new Line(0.5, BEASTMASTER_CREST_LEGENDARY)};
+    private static final int CROWD_SIZE = 6;
+    private static final double CRIMSON_ISLE_FIRE_PROTECTION = 0.8;
+    private static final double AUTO_RECOMBOBULATOR_CHANCE = 1;
+    private static final long DENTIST_COOLDOWN_MS = 20_000;
+    private static final Tag<Long> DENTIST_READY_AT = Tag.Transient("vampire_dentist_ready_at");
+    private static final Set<RegistryKey<DamageType>> FIRE =
+            Set.of(DamageType.IN_FIRE, DamageType.ON_FIRE, DamageType.CAMPFIRE);
+
     private static final Set<RegionType> WOOD_AFFINITY_REGIONS = Set.of(
             RegionType.FOREST, RegionType.FORAGING_CAMP, RegionType.GRAVEYARD, RegionType.MOONGLADE_MARSH);
 
@@ -77,6 +120,7 @@ public final class AccessoryEffects {
                 && (mob.getMobTypes().contains(MobType.INFERNAL) || isOn(ServerType.SKYBLOCK_CRIMSON_ISLE))) {
             multiplier *= 0.95;
         }
+        if ("Kuudra Follower".equals(mob.getDisplayName())) multiplier *= 1 - best(active, KUUDRA_FOLLOWER_PROTECTION) / 100;
         return multiplier;
     }
 
@@ -90,7 +134,8 @@ public final class AccessoryEffects {
                 && new SkyBlockItem(player.getItemInMainHand()).hasComponent(AxeComponent.class)) {
             percent += best(active, AXE_DAMAGE);
         }
-        return 1 + percent / 100;
+        boolean doubled = ThreadLocalRandom.current().nextDouble(100) < best(active, DOUBLE_DAMAGE_CHANCE);
+        return (1 + percent / 100) * (doubled ? 2 : 1);
     }
 
     /** The Tarantula line strengthens every tenth hit on the same mob. */
@@ -113,6 +158,69 @@ public final class AccessoryEffects {
 
     public static double classExperienceMultiplier(SkyBlockPlayer player) {
         return 1 + best(active(player), CLASS_EXPERIENCE) / 100;
+    }
+
+    public static double catacombsExperienceMultiplier(SkyBlockPlayer player) {
+        return active(player).contains(CATACOMBS_EXPERT_RING) ? 1.1 : 1;
+    }
+
+    public static double chestQualityMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), CHEST_QUALITY) / 100;
+    }
+
+    public static double petExperienceMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), PET_EXPERIENCE) / 100;
+    }
+
+    public static double shardChanceMultiplier(SkyBlockPlayer player, SkyBlockMob mob) {
+        return mob instanceof SeaCreatureMob ? 1 + best(active(player), FISHING_SHARDS) / 100 : 1;
+    }
+
+    public static double chocolatePerSecond(SkyBlockPlayer player) {
+        return best(active(player), CHOCOLATE_PER_SECOND);
+    }
+
+    public static int commissionExperience(SkyBlockPlayer player) {
+        return active(player).contains(KING_TALISMAN) ? 10 : 0;
+    }
+
+    /** The votes of a player who has {@code votes} without accessories. */
+    public static int votes(SkyBlockPlayer player, int votes) {
+        Set<ItemType> active = active(player);
+        return (votes + (int) best(active, VOTES)) * (active.contains(ARTIFACT_OF_CONTROL) ? 2 : 1);
+    }
+
+    public static double visitorCopperMultiplier(SkyBlockPlayer player) {
+        Set<ItemType> active = active(player);
+        double percent = best(active, VISITOR_COPPER);
+        if (active.contains(ATMOSPHERIC_FILTER) && SeasonalAccessories.season() == Season.WINTER) percent += 5;
+        return 1 + percent / 100;
+    }
+
+    /** The talismans make immune, except on the Crimson Isle, where they only take a fifth off. */
+    public static float reduceEnvironmentalDamage(SkyBlockPlayer player, Damage damage) {
+        Set<ItemType> active = active(player);
+        boolean isProtected = FIRE.contains(damage.getType()) && active.contains(FIRE_TALISMAN)
+                || damage.getType() == DamageType.LAVA && active.contains(LAVA_TALISMAN);
+        if (!isProtected) return damage.getAmount();
+        return isOn(ServerType.SKYBLOCK_CRIMSON_ISLE) ? (float) (damage.getAmount() * CRIMSON_ISLE_FIRE_PROTECTION) : 0;
+    }
+
+    public static void onMeleeHit(SkyBlockPlayer player) {
+        if (!active(player).contains(VAMPIRE_DENTIST_RELIC)) return;
+        long now = System.currentTimeMillis();
+        Long readyAt = player.getTag(DENTIST_READY_AT);
+        if (readyAt != null && now < readyAt) return;
+        player.setTag(DENTIST_READY_AT, now + DENTIST_COOLDOWN_MS);
+        player.getStatistics().regenerate();
+    }
+
+    public static void recombobulateDrop(SkyBlockPlayer player, SkyBlockItem drop) {
+        if (drop.getMaterial().maxStackSize() == 1 && active(player).contains(AUTO_RECOMBOBULATOR)
+                && AnvilCombineRegistry.canRecombobulate(drop)
+                && ThreadLocalRandom.current().nextDouble(100) < AUTO_RECOMBOBULATOR_CHANCE) {
+            drop.getAttributeHandler().setRecombobulated(true);
+        }
     }
 
     public static boolean smeltsOres(SkyBlockPlayer player) {
@@ -169,6 +277,17 @@ public final class AccessoryEffects {
         if (active.contains(HANDY_BLOOD_CHALICE) && SoulflowAccessories.isRunning(player, HANDY_BLOOD_CHALICE)) {
             statistics = statistics.addBase(ItemStatistic.FEROCITY, 20D);
         }
+        double bats = best(active, BAT_STATISTICS) * SummonedBats.count(player);
+        if (bats > 0) {
+            statistics = statistics.addBase(ItemStatistic.DEFENSE, bats).addBase(ItemStatistic.STRENGTH, bats)
+                    .addBase(ItemStatistic.INTELLIGENCE, bats);
+        }
+        if (player.getInstance() != null && player.getInstance().getPlayers().size() >= CROWD_SIZE) {
+            statistics = statistics.addBase(ItemStatistic.DAMAGE, best(active, CROWD_DAMAGE));
+        }
+        double intelligence = best(active, INTELLIGENCE_PERCENT);
+        if (intelligence > 0) statistics = statistics.addMultiplicative(ItemStatistic.INTELLIGENCE, intelligence / 100);
+        statistics = ItemStatistics.add(statistics, SeasonalAccessories.statistics(active));
         if (enemy instanceof SkyBlockMob mob) {
             statistics = statistics.addBase(ItemStatistic.MAGIC_FIND, magicFindAgainst(active, mob));
         }
@@ -190,6 +309,7 @@ public final class AccessoryEffects {
         if (mob instanceof SeaCreatureMob creature && creature.getMobID().endsWith("_SHARK")) {
             magicFind += best(active, SHARK_MAGIC_FIND);
         }
+        if (mob.getMobTypes().contains(MobType.ANIMAL)) magicFind += best(active, FROG_MAGIC_FIND);
         return magicFind;
     }
 

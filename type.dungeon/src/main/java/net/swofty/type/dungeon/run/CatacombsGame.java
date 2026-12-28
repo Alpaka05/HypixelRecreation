@@ -1,5 +1,7 @@
 package net.swofty.type.dungeon.run;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
 import lombok.Getter;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -326,6 +328,7 @@ public class CatacombsGame {
             mort.sendNPCMessage(member.getPlayer(), "Here, I found this map when I first entered the dungeon.");
             mort.sendNPCMessage(member.getPlayer(), "You should find it useful if you get lost.");
             mort.sendNPCMessage(member.getPlayer(), "Good luck.");
+            DungeonAccessories.drinkSelectedPotion(member.getPlayer());
         }
     }
 
@@ -496,6 +499,7 @@ public class CatacombsGame {
         if (secret.found || !isRunning()) return;
         secret.found = true;
         run.recordSecret();
+        if (finder != null) AccessoryGrowth.count(finder, AccessoryGrowth.SECRET_COUNTERS);
         switch (secret.type) {
             case CHEST -> {
                 openChest(secret.position);
@@ -696,7 +700,8 @@ public class CatacombsGame {
         int classBefore = data.classLevel(dungeonClass);
         double hecatomb = hecatombBoost(player, rank);
         double classXp = base * (1 + hecatomb * 2) * AccessoryEffects.classExperienceMultiplier(player);
-        double earned = data.complete(floor.floor(), dungeonClass, base * (1 + hecatomb), classXp,
+        double earned = data.complete(floor.floor(), dungeonClass,
+                base * (1 + hecatomb) * AccessoryEffects.catacombsExperienceMultiplier(player), classXp,
                 LocalDate.now(ZoneOffset.UTC).toEpochDay());
         player.setDungeonData(data);
 
@@ -727,7 +732,8 @@ public class CatacombsGame {
         for (DungeonMember member : members.values()) {
             List<CatacombsRewardChest> available = CatacombsRewardChest.availableChests(floor.floor(), score.total(), member.milestone());
             if (available.isEmpty()) member.getPlayer().sendMessage("<c>You need Class Milestone 2 to open reward chests!");
-            available.forEach(chest -> member.getChests().put(chest, FloorOneLoot.roll(chest, sPlus, random)));
+            available.forEach(chest -> member.getChests().put(chest, FloorOneLoot.roll(chest, sPlus,
+                    AccessoryEffects.chestQualityMultiplier(member.getPlayer()), random)));
         }
         int offset = -4;
         for (CatacombsRewardChest chest : CatacombsRewardChest.availableChests(floor.floor(), score.total(), 2)) {

@@ -45,10 +45,14 @@ public final class FloorOneLoot {
             new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1));
 
     public static List<Reward> roll(CatacombsRewardChest chest, boolean sPlus, RandomGenerator random) {
+        return roll(chest, sPlus, 1, random);
+    }
+
+    public static List<Reward> roll(CatacombsRewardChest chest, boolean sPlus, double qualityMultiplier, RandomGenerator random) {
         int index = chest.ordinal();
         if (index >= QUALITY.length) throw new IllegalArgumentException(chest + " does not exist on Floor I");
 
-        int quality = sPlus ? (int) Math.floor(QUALITY[index] * S_PLUS_QUALITY) : QUALITY[index];
+        int quality = (int) Math.floor(QUALITY[index] * (sPlus ? S_PLUS_QUALITY : 1) * qualityMultiplier);
         int witherEssence = GUARANTEED_WITHER[index];
         List<Reward> rewards = new ArrayList<>();
         List<Entry> pool = new ArrayList<>(ENTRIES);

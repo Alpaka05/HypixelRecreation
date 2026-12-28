@@ -1,5 +1,12 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import java.lang.reflect.Proxy;
+import net.swofty.type.generic.HypixelTypeLoader;
+import net.swofty.type.generic.HypixelConst;
+import net.swofty.commons.ServerType;
+import net.minestom.server.registry.RegistryKey;
+import net.minestom.server.entity.damage.DamageType;
+import net.minestom.server.entity.damage.Damage;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import java.io.File;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
@@ -68,7 +75,8 @@ class AccessoryEffectsTest {
         MinecraftServer.init();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
         AccessoryRegistry.load(new File("../configuration/skyblock/accessories.yml"));
-        for (String file : List.of("accessories", "combat/slayer_drops.yml", "compactedItems.yml", "miscellaneous/end.yml")) {
+        for (String file : List.of("accessories", "combat/slayer_drops.yml", "compactedItems.yml", "miscellaneous/end.yml",
+                "sacks/miningSacks.yml")) {
             for (var yaml : file.endsWith(".yml") ? List.of(ITEMS.resolve(file).toFile())
                     : YamlFileUtils.getYamlFiles(ITEMS.resolve(file).toFile())) {
                 for (Map<String, Object> item : (List<Map<String, Object>>) YamlFileUtils.loadYaml(yaml).get("items")) {
@@ -236,6 +244,27 @@ class AccessoryEffectsTest {
     }
 
     @Test
+    void sackCompactorsLeaveAQuarterOfTheSackAsItIs() {
+        SkyBlockRecipe<?> recipe = new SkyBlockItem(ItemType.ENCHANTED_COBBLESTONE)
+                .getComponent(CraftableComponent.class).getRecipes().getFirst();
+        recipe.setCanCraft(_ -> new SkyBlockRecipe.CraftingResult(true, null));
+        recipe.init();
+        SkyBlockItem compactor = new SkyBlockItem(ItemType.PERSONAL_COMPACTOR_MINING_4000);
+        PersonalAutomation.setFilter(compactor, List.of(ItemType.ENCHANTED_COBBLESTONE));
+        player.getInventory().setItemStack(0, compactor.getItemStack());
+        player.getInventory().setItemStack(1, new SkyBlockItem(ItemType.SMALL_MINING_SACK).getItemStack());
+        player.getStatistics().updateAccessoryStatistics();
+        int kept = player.getSackCapacity(ItemType.COBBLESTONE) / 4;
+        assertTrue(kept > 0);
+
+        player.giveLoot(new SkyBlockItem(ItemType.COBBLESTONE), kept + 159, null);
+        assertEquals(kept + 159, player.getSackItems().getAmount(ItemType.COBBLESTONE));
+        player.giveLoot(new SkyBlockItem(ItemType.COBBLESTONE), 1, null);
+        assertEquals(kept, player.getSackItems().getAmount(ItemType.COBBLESTONE));
+        assertEquals(1, player.getAmountInInventory(ItemType.ENCHANTED_COBBLESTONE));
+    }
+
+    @Test
     void soulflowTurnsIntoOverflowManaOnlyUpToTheLimit() {
         DatapointInteger soulflow = player.getSkyblockDataHandler()
                 .get(SkyBlockDataHandler.Data.SOULFLOW, DatapointInteger.class);
@@ -273,6 +302,93 @@ class AccessoryEffectsTest {
                 assertTrue(item.hasComponent(CraftableComponent.class), String.valueOf(id));
             }
         }
+    }
+
+    @Test
+    void theTalismansMakeImmuneToFireAndLavaOutsideOfTheCrimsonIsle() {
+        carry(ItemType.FIRE_TALISMAN, ItemType.LAVA_TALISMAN);
+        assertEquals(0, environmentalDamage(DamageType.ON_FIRE));
+        assertEquals(0, environmentalDamage(DamageType.LAVA));
+        assertEquals(100, environmentalDamage(DamageType.FALL));
+
+        HypixelTypeLoader original = HypixelConst.getTypeLoader();
+        HypixelConst.setTypeLoader((HypixelTypeLoader) Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class<?>[]{HypixelTypeLoader.class},
+                (_, method, _) -> method.getName().equals("getType") ? ServerType.SKYBLOCK_CRIMSON_ISLE : null));
+        assertEquals(80, environmentalDamage(DamageType.LAVA), 1e-3);
+        HypixelConst.setTypeLoader(original);
+    }
+
+    private float environmentalDamage(RegistryKey<DamageType> type) {
+        return AccessoryEffects.reduceEnvironmentalDamage(player, new Damage(type, null, null, null, 100));
+    }
+
+    @Test
+    void badgesAddVotesAndTheArtifactOfControlDoublesThem() {
+        assertEquals(1, AccessoryEffects.votes(player, 1));
+        carry(ItemType.VOTER_BADGE, ItemType.VOTER_BADGE_SUPREME);
+        assertEquals(13, AccessoryEffects.votes(player, 1));
+        carry(ItemType.ARTIFACT_OF_CONTROL);
+        assertEquals(26, AccessoryEffects.votes(player, 1));
+    }
+
+    @Test
+    void theBloodGodCrestGrowsWithTheDigitsOfItsCounter() {
+        carry(ItemType.BLOOD_GOD_CREST);
+        assertEquals(0, statistic(ItemStatistic.STRENGTH));
+        for (int kill = 0; kill < 10; kill++) AccessoryGrowth.count(player, AccessoryGrowth.KILL_COUNTERS);
+        player.getStatistics().updateAccessoryStatistics();
+        assertEquals(2, statistic(ItemStatistic.STRENGTH), 1e-6);
+
+        SkyBlockItem crest = new SkyBlockItem(player.getInventory().getItemStack(0));
+        assertEquals(List.of("<7>Counter: <e>10"), AccessoryGrowth.lore(crest, player));
+    }
+
+    @Test
+    void intelligencePointsMultiplyWhatIsThere() {
+        carry(ItemType.IQ_POINT, ItemType.TWO_IQ_POINT);
+        assertEquals(1.02, AccessoryEffects.statistics(player, null).getMultiplicative(ItemStatistic.INTELLIGENCE), 1e-9);
+    }
+
+    @Test
+    void theMagicBallAnswersOncePerSeasonForEveryone() {
+        for (SeasonalAccessories.Season season : SeasonalAccessories.Season.values()) {
+            assertEquals(SeasonalAccessories.fortune(400, season), SeasonalAccessories.fortune(400, season));
+        }
+        carry(ItemType.MAGIC_8_BALL);
+        ItemStatistics statistics = AccessoryEffects.statistics(player, null);
+        long wisdoms = ItemStatistic.WISDOM_STATS.stream().filter(wisdom -> statistics.getBase(wisdom) == 1).count();
+        assertEquals(1, wisdoms);
+    }
+
+    @Test
+    void frogBooksOnlyFindMoreOnAnimals() {
+        carry(ItemType.APPLICANT_STATEMENT, ItemType.PHD_GRIMOIRE);
+        Set<ItemType> active = player.getStatistics().getActiveAccessories();
+        assertEquals(4, AccessoryEffects.magicFindAgainst(active, new MobRuinsWolf()));
+        assertEquals(0, AccessoryEffects.magicFindAgainst(active, new MobCryptGhoul()));
+    }
+
+    @Test
+    void everyWeddingRingIsLuckierThanTheOneBefore() {
+        carry(ItemType.WEDDING_RING_9);
+        int doubled = 0;
+        for (int hit = 0; hit < 20_000; hit++) {
+            if (AccessoryEffects.outgoingDamageMultiplier(player, new MobCryptGhoul()) == 2) doubled++;
+        }
+        assertEquals(200, doubled, 80);
+    }
+
+    @Test
+    void theInfinipotAndTheGobblerRememberTheirChoice() {
+        for (ItemType type : List.of(ItemType.INFINIPOT, ItemType.CATACOMBS_GOBBLER)) {
+            SkyBlockItem accessory = new SkyBlockItem(type);
+            assertEquals("", DungeonAccessories.chosen(accessory).id());
+            DungeonAccessories.Choice best = DungeonAccessories.choices(type).getLast();
+            DungeonAccessories.choose(accessory, best);
+            assertEquals(best, DungeonAccessories.chosen(new SkyBlockItem(accessory.getItemStack())));
+        }
+        assertEquals(8, DungeonAccessories.choices(ItemType.INFINIPOT).size());
     }
 
     private static List<Object> unlockedItems(Object node) {

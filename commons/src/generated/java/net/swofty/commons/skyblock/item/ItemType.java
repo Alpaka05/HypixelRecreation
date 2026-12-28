@@ -2770,6 +2770,8 @@ public enum ItemType {
 
   GLACITE,
 
+  GLACITE_AMALGAMATION,
+
   GLACITE_BOOTS,
 
   GLACITE_CHESTPLATE,
@@ -2863,6 +2865,8 @@ public enum ItemType {
   GOLDEN_LEGGINGS,
 
   GOLDEN_PICKAXE,
+
+  GOLDEN_PLATE,
 
   GOLDEN_POWDER,
 
@@ -3475,6 +3479,8 @@ public enum ItemType {
   INFERNO_ROD,
 
   INFERNO_VERTEX,
+
+  INFESTED_COBBLESTONE,
 
   INFINIPOT,
 
@@ -4192,6 +4198,8 @@ public enum ItemType {
 
   MITHRIL_NECKLACE,
 
+  MITHRIL_PLATE,
+
   MOBY_DUCK,
 
   MOIL_LOG,
@@ -4691,6 +4699,8 @@ public enum ItemType {
   PERFECT_OPAL_GEM,
 
   PERFECT_PERIDOT_GEM,
+
+  PERFECT_PLATE,
 
   PERFECT_RUBY_GEM,
 
@@ -5206,11 +5216,17 @@ public enum ItemType {
 
   REFINED_AMBER,
 
+  REFINED_DIAMOND,
+
   REFINED_MINERAL,
 
   REFINED_MITHRIL,
 
   REFINED_TITANIUM,
+
+  REFINED_TUNGSTEN,
+
+  REFINED_UMBER,
 
   REGENERATION_POTION_1,
 
@@ -6536,6 +6552,8 @@ public enum ItemType {
 
   STINGY_SINKER,
 
+  STOCK_OF_STONKS,
+
   STONE,
 
   STONE_AXE,
@@ -6926,6 +6944,8 @@ public enum ItemType {
 
   TUNGSTEN,
 
+  TUNGSTEN_PLATE,
+
   TURTLE_PET,
 
   TUTTI_FRUTTI_POISON,
@@ -6939,6 +6959,8 @@ public enum ItemType {
   ULTIMATE_CARROT_CANDY_UPGRADE,
 
   UMBER,
+
+  UMBER_PLATE,
 
   UNCOMMON_BAIT,
 

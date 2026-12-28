@@ -433,6 +433,7 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/oxidized_pocket_lightning_rod
+      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -473,6 +474,7 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: fe246925cbd4c05279b9c8dcf7c2fdfc9baf9b1424aa35e501533ebb98e00522
+      - id: NOT_FINISHED_YET
   - id: PERSONAL_COMPACTOR_COMBAT_4000
     material: DROPPER
     name: "Personal Combat Compactor 4000"
@@ -488,6 +490,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Personal Combat Compactor 4000"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
@@ -521,6 +525,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Personal Farming Compactor 4000"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
@@ -554,6 +560,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Personal Fishing Compactor 4000"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
@@ -588,6 +596,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Personal Foraging Compactor 4000"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
@@ -622,6 +632,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Personal Husbandry Compactor 4000"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
@@ -655,6 +667,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Personal Mining Compactor 4000"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: PERSONAL_AUTOMATION_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
@@ -717,6 +731,7 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/pocket_lightning_rod
+      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -825,6 +840,7 @@ items:
         texture: b05cd67221faa4b91f6847157398787f1b00365ba2b4a7a62ea2f63270401489
       - id: SELLABLE
         value: 10000
+      - id: NOT_FINISHED_YET
   - id: SAFETY_BADGE
     material: PLAYER_HEAD
     name: "Safety Badge"
@@ -880,6 +896,7 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 9c7fb6f414ff0eb6bf5797acb3b3af354ca3af95ceb8f3418125f6b805419f39
+      - id: NOT_FINISHED_YET
   - id: STUDENT_STUDIES
     material: PLAYER_HEAD
     name: "Student's Studies"
@@ -1002,6 +1019,7 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 3ae0da20c8598e91f322b6e8a7b0ee2c81f1b61e74386c437e75f446ffccc5e
+      - id: NOT_FINISHED_YET
   - id: TWO_IQ_POINT
     material: PLAYER_HEAD
     name: "Two IQ Points"
@@ -1142,6 +1160,7 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/weathered_pocket_lightning_rod
+      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

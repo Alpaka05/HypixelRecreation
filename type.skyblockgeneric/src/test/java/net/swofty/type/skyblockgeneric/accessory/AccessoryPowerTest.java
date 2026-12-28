@@ -121,7 +121,9 @@ class AccessoryPowerTest {
     @Test
     void hegemonyIsConfiguredToCountTwice() throws IOException {
         Map<String, Object> root = YamlFileUtils.loadYaml(new File("../configuration/skyblock/accessories.yml"));
-        assertEquals(Map.of("HEGEMONY_ARTIFACT", 2), root.get("power_multipliers"));
+        Map<?, ?> multipliers = (Map<?, ?>) root.get("power_multipliers");
+        assertEquals(2, multipliers.get("HEGEMONY_ARTIFACT"));
+        assertEquals(0, multipliers.get("CRUX_TALISMAN_7"), "accessories of the Rift give no power outside of it");
     }
 
     @Test

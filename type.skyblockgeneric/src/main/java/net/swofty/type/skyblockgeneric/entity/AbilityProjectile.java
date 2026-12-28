@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.SummonedBats;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minestom.server.coordinate.Pos;
@@ -68,7 +69,14 @@ public class AbilityProjectile extends Entity {
     }
 
     public void launch() {
+        if (getEntityType() == EntityType.BAT) SummonedBats.add(shooter);
         setInstance(shooter.getInstance(), shooter.getPosition().add(0, shooter.getEyeHeight(), 0));
+    }
+
+    @Override
+    protected void remove(boolean permanent) {
+        if (!isRemoved() && getEntityType() == EntityType.BAT) SummonedBats.remove(shooter);
+        super.remove(permanent);
     }
 
     public void forgetHitMobs() {

@@ -15,7 +15,6 @@ items:
         texture: 5dff8dbbab15bfbb11e23b1f50b34ef548ad9832c0bd7f5a13791adad0057e1b
       - id: SELLABLE
         value: 1000
-      - id: NOT_FINISHED_YET
 
   - id: CATACOMBS_EXPERT_RING
     material: PLAYER_HEAD
@@ -31,7 +30,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: dfcc213d3369b5570edd3549d22277fc496bfce539d19f7583d6d64bb1649cb3
-      - id: NOT_FINISHED_YET
 
   - id: CATACOMBS_GOBBLER
     material: PAPER
@@ -43,19 +41,17 @@ items:
       - "<7>or below the selected rarity and"
       - "<7>refunds <a>10% <7>of their essence into"
       - "<7>your Dungeon Chests."
-      - ""
-      - "<7>Selected Rarity: <8>None"
-      - "<7>Gobble Perfect Quality: <c><l>DISABLED</l>"
-      - ""
-      - "<e>Right-click to configure!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Catacombs Gobbler"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: DUNGEON_ACCESSORY
+      - id: INTERACTABLE
+        handler_id: DUNGEON_ACCESSORY_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/dungeons/catacombs_gobbler
-      - id: NOT_FINISHED_YET
 
   - id: GENERAL_MEDALLION
     material: PLAYER_HEAD
@@ -69,18 +65,17 @@ items:
       - "<7>your dungeon items per digit on the"
       - "<7>counter. <8>(Max +5%)"
       - ""
-      - "<7>Counter: <c>None yet!"
-      - ""
       - "<8><o>Once worn proudly, now covered in</o>"
       - "<8><o>filth and soot.</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "General's Medallion"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_COUNTER
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: f79132cedb9d784395dade7cbe0ed94e12f055a8dcc331af3ce70f58832ed909
-      - id: NOT_FINISHED_YET
 
   - id: INFINIPOT
     material: PAPER
@@ -98,17 +93,16 @@ items:
       - "<7>consumed automatically using <6>Coins"
       - "<7>from your purse or bank."
       - ""
-      - "<7>Selected Potion: <8>None"
-      - ""
-      - "<e>Right-click to configure!"
-      - ""
       - "<8><o>“Alixer’s latest and greatest</o>"
       - "<8><o>creation!”</o>"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "InfiniPot™"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: DUNGEON_ACCESSORY
+      - id: INTERACTABLE
+        handler_id: DUNGEON_ACCESSORY_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/dungeons/infinipot
-      - id: NOT_FINISHED_YET

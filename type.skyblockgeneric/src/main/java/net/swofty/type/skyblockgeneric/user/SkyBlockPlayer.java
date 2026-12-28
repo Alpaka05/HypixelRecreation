@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentBank;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLastStand;
@@ -653,6 +654,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
         ItemType type = item.getAttributeHandler().getPotentialType();
         if (type != null && canInsertItemIntoSacks(type, amount)) {
             getSackItems().increase(type, amount);
+            PersonalAutomation.compactSacks(this, type);
             return;
         }
         if (getSkyBlockExperience().getLevel().asInt() >= 6) {
@@ -896,6 +898,14 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return maxStorage;
     }
 
+    /** How many of an item the player's sacks can hold. */
+    public int getSackCapacity(ItemType item) {
+        return getAllSacks().stream()
+                .filter(sack -> sack.hasComponent(SackComponent.class)
+                        && sack.getComponent(SackComponent.class).getValidItems().contains(item))
+                .mapToInt(sack -> getMaxSackStorage(sack.getAttributeHandler().getPotentialType())).max().orElse(0);
+    }
+
     public boolean canInsertItemIntoSacks(ItemType item) {
         for (SkyBlockItem sack : getAllSacks()) {
             if (sack.hasComponent(SackComponent.class)) {
@@ -969,6 +979,9 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Override
     public boolean damage(@NotNull Damage damage) {
         if (System.currentTimeMillis() < immuneUntil) return false;
+        float reduced = AccessoryEffects.reduceEnvironmentalDamage(this, damage);
+        if (reduced <= 0 && damage.getAmount() > 0) return false;
+        damage.setAmount(reduced);
         damage.setAmount(ArmorEnchantments.reduceEnvironmentalDamage(this, damage));
         boolean damaged = super.damage(damage);
         if (damaged && damage.getAttacker() instanceof SkyBlockMob mob) {

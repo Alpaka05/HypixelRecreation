@@ -79,6 +79,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         mob.recordHit(player.getUuid());
         ArmorSetEffectDispatcher.onMobHit(player, mob, damageAmount, SetHitType.MELEE);
         CrimsonEquipment.onMeleeHit(player, mob);
+        AccessoryEffects.onMeleeHit(player);
         ActiveEffectService.onHit(player, mob);
         WeaponPassives.afterMeleeHit(player, heldItem, mob, damageAmount, critical);
 

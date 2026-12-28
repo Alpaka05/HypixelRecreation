@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 public final class AccessoryToggle {
     private static final String ATTRIBUTE = "accessory_toggle";
     private static final Set<ItemType> OFF_BY_DEFAULT =
-            Set.of(ItemType.POCKET_ESPRESSO_MACHINE, ItemType.HANDY_BLOOD_CHALICE);
+            Set.of(ItemType.POCKET_ESPRESSO_MACHINE, ItemType.HANDY_BLOOD_CHALICE, ItemType.GRAVITY_TALISMAN);
 
     public static boolean isEnabled(SkyBlockItem item) {
         String state = (String) item.getAttribute(ATTRIBUTE).getValue();

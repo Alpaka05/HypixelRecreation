@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.custom.skill;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetExperience;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
@@ -43,7 +44,8 @@ public class ActionSkillPetLevel implements HypixelEventClass {
                 player.getSkills().getCurrentLevel(SkillCategories.TAMING),
                 heldItem == null ? 0 : heldItem.getPetGrowth(skill));
         petExperience = player.getPetData()
-                .dispatch(new PetEvent.PetExperience(player, null, petExperience)).amount();
+                .dispatch(new PetEvent.PetExperience(player, null, petExperience)).amount()
+                * AccessoryEffects.petExperienceMultiplier(player);
         boolean hasLeveled = petData.addExperience(petExperience, enabledPet.getAttributeHandler().getRarity());
 
         if (hasLeveled) {

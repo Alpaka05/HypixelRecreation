@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.hunting;
 
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.kyori.adventure.key.Key;
 import net.swofty.commons.loot.LootTable;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
@@ -21,7 +22,7 @@ public final class CharmingService {
         double skillChance = huntingLevel * 0.0004D;
         double charmedChance = AttributeEffectService.value(player.getHuntingData(), AttributeId.parse("L11")) / 100D;
         if (LootTable.rollSingle(Key.key("skyblock", "hunting/charming"), definition,
-                skillChance + charmedChance).isEmpty()) return false;
+                (skillChance + charmedChance) * AccessoryEffects.shardChanceMultiplier(player, mob)).isEmpty()) return false;
         int amount = AttributeEffectService.fortunateAmount(player, definition);
         player.getHuntingData().addShards(definition.id(), amount);
         player.getSkills().increase(player, SkillCategories.HUNTING, huntingExperience(definition));

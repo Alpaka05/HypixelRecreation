@@ -12,6 +12,7 @@ import net.swofty.commons.ServiceType;
 import net.swofty.commons.redis.RedisMessageHandler;
 import net.swofty.commons.text.Text;
 import net.swofty.type.dwarvenmines.event.MiningEventManager;
+import net.swofty.type.dwarvenmines.forge.ForgeRecipes;
 import net.swofty.type.dwarvenmines.gui.GUIGemstoneGrinder;
 import net.swofty.type.dwarvenmines.king.DwarvenKing;
 import net.swofty.type.dwarvenmines.king.NPCDwarvenKing;
@@ -48,6 +49,7 @@ public class TypeDwarvenMinesLoader implements SkyBlockTypeLoader {
     @Override
     public void afterInitialize(MinecraftServer server) {
         MiningEventManager.start();
+        ForgeRecipes.load();
 
         Point gemstoneGrinderPos = new Pos(85.5, 199, -116.5);
 

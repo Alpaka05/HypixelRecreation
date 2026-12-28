@@ -129,6 +129,17 @@ public final class HotmPerks {
         return tree.level("core_of_the_mountain") >= 3 ? 1 : 0;
     }
 
+    public static int bonusForgeSlots(SkillTreeState tree) {
+        return tree.level("core_of_the_mountain") >= 2 ? 1 : 0;
+    }
+
+    /**
+     * The share of the forging time that Quick Forge saves.
+     */
+    public static double forgeTimeReduction(SkillTreeState tree) {
+        return level(tree, "quick_forge") >= 20 ? 0.3 : scaled(tree, "quick_forge", 10, 0.5) / 100;
+    }
+
     public static int bonusTokens(SkillTreeState tree) {
         int core = tree.level("core_of_the_mountain");
         return (core >= 1 ? 1 : 0) + (core >= 5 ? 1 : 0) + (core >= 7 ? 1 : 0) + (core >= 10 ? 2 : 0);

@@ -71,6 +71,7 @@ public enum ItemStatistic {
 
     FIG_FORTUNE("Fig Fortune", NamedTextColor.GREEN, NamedTextColor.GOLD, false, PackSprite.STAT_FORAGING_FORTUNE),
     MANGROVE_FORTUNE("Mangrove Fortune", NamedTextColor.GREEN, NamedTextColor.GOLD, false, PackSprite.STAT_FORAGING_FORTUNE),
+    HELIX_FORTUNE("Helix Fortune", NamedTextColor.GREEN, NamedTextColor.GOLD, false, PackSprite.STAT_FORAGING_FORTUNE),
 
     // Wisdom Stats
     ALCHEMY_WISDOM("Alchemy Wisdom", NamedTextColor.GREEN, NamedTextColor.DARK_AQUA, false, PackSprite.STAT_WISDOM),
