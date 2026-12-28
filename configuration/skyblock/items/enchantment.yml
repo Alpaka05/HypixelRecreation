@@ -9,6 +9,34 @@ items:
         handler_id: ENCHANTED_BOOK
       - id: TRACKED_UNIQUE
       - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            requirements:
+              - { type: COLLECTION, collection: CHILI_PEPPER, amount: 10000, fail-message: "<c>You need Chili Pepper Collection VIII to craft this!" }
+            pattern:
+              - ABA
+              - CDC
+              - ABA
+            ingredients:
+              A:
+                type: STUFFED_CHILI_PEPPER
+                amount: 1
+              B:
+                type: ENCHANTED_BROWN_MUSHROOM_BLOCK
+                amount: 14
+              C:
+                type: ENCHANTED_RABBIT_HIDE
+                amount: 8
+              D:
+                type: PLASMA
+                amount: 4
+            result:
+              type: ENCHANTED_BOOK
+              amount: 1
+              enchantment: HABANERO_TACTICS
+              enchantment-level: 4
   - id: HOT_POTATO_BOOK
     material: book
     name: "Hot Potato Book"

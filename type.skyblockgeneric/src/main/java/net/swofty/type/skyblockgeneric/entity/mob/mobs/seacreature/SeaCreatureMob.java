@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature;
 
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.fishing.FishingMedium;
 import net.minestom.server.coordinate.Vec;
 import java.util.List;
@@ -20,6 +23,7 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -102,6 +106,12 @@ public final class SeaCreatureMob extends BestiaryMob {
     @Override public int getMaxBestiaryTier() { return live().bestiaryTiers(); }
     @Override public int getBestiaryBracket() { return live().bestiaryBracket(); }
     @Override public String getMobID() { return live().id(); }
+
+    @Override
+    protected SkyBlockItem createLoot(SkyBlockLootTable.LootRecord drop) {
+        return live() == LavaSeaCreatureProfiles.THUNDER && drop.getItemType() == ItemType.ENCHANTED_BOOK
+                ? new SkyBlockEnchantment(EnchantmentType.FLASH, 1).asBook() : super.createLoot(drop);
+    }
 
     @Override
     public GUIMaterial getGuiMaterial() {

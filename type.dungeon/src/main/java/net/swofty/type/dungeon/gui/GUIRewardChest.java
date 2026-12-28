@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
 import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
@@ -67,7 +66,7 @@ public class GUIRewardChest extends StatelessView {
     private static Material icon(FloorOneLoot.Reward reward) {
         return switch (reward.id()) {
             case FloorOneLoot.UNDEAD_ESSENCE, FloorOneLoot.WITHER_ESSENCE -> Material.WITHER_SKELETON_SKULL;
-            default -> ItemType.valueOf(reward.id()).material;
+            default -> CatacombsGame.item(reward).getMaterial();
         };
     }
 }

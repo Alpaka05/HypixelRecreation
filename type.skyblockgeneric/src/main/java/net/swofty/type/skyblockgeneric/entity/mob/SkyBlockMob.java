@@ -371,6 +371,10 @@ public abstract class SkyBlockMob extends EntityCreature {
                 });
     }
 
+    protected SkyBlockItem createLoot(SkyBlockLootTable.LootRecord drop) {
+        return new SkyBlockItem(drop.getItemType(), drop.getAmount());
+    }
+
     protected void awardDrops(SkyBlockPlayer player, @Nullable SkyBlockLootTable table, boolean shared) {
         if (table == null) return;
         List<SkyBlockLootTable.LootRecord> drops = table.roll(player, this, record -> {
@@ -392,7 +396,9 @@ public abstract class SkyBlockMob extends EntityCreature {
 
             int amount = player.getPetData().dispatch(new PetEvent.MobDrop(
                     player, null, this, record.getItemType(), record.getAmount())).amount();
-            player.giveLoot(new SkyBlockItem(record.getItemType(), amount), amount, getPosition());
+            SkyBlockItem loot = createLoot(record);
+            loot.setAmount(amount);
+            player.giveLoot(loot, amount, getPosition());
             record.getRarity().announcement().announce(player, record.getItemType().getDisplayName());
         }
     }

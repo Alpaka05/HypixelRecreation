@@ -54,6 +54,8 @@ import net.swofty.type.generic.data.datapoints.DatapointLong;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.dungeon.CatacombsQueue;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import org.jetbrains.annotations.Nullable;
@@ -78,6 +80,7 @@ import java.util.stream.Collectors;
  * state changes go through methods synchronized on the run.
  */
 public class CatacombsGame {
+    private static final String BOOK_PREFIX = "ENCHANTMENT_";
     private static final List<CatacombsPuzzle> PLAYABLE_PUZZLES = List.of(CatacombsPuzzle.CREEPER_BEAMS, CatacombsPuzzle.THREE_WEIRDOS);
     private static final int REVIVE_TICKS = 50 * 20;
     private static final int COUNTDOWN_SECONDS = 4;
@@ -730,8 +733,8 @@ public class CatacombsGame {
                 case FloorOneLoot.UNDEAD_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.UNDEAD_ESSENCE, reward.amount());
                 case FloorOneLoot.WITHER_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.WITHER_ESSENCE, reward.amount());
                 default -> {
-                    ItemType type = itemType(reward);
-                    if (type != null) player.addAndUpdateItem(new SkyBlockItem(type, reward.amount()));
+                    SkyBlockItem item = item(reward);
+                    if (item != null) player.addAndUpdateItem(item);
                 }
             }
         }
@@ -744,16 +747,26 @@ public class CatacombsGame {
 
     public int cost(CatacombsRewardChest chest, List<FloorOneLoot.Reward> rewards) {
         return chest.baseCost(floor.floor()) + rewards.stream()
-                .filter(reward -> itemType(reward) != null).mapToInt(FloorOneLoot.Reward::addedCost).sum();
+                .filter(reward -> item(reward) != null).mapToInt(FloorOneLoot.Reward::addedCost).sum();
     }
 
-    /** Rewards that do not exist as an item yet (most of the enchanted books) resolve to null. */
-    private static @Nullable ItemType itemType(FloorOneLoot.Reward reward) {
+    /** Rewards whose item or enchantment does not exist yet resolve to null. */
+    public static @Nullable SkyBlockItem item(FloorOneLoot.Reward reward) {
         try {
-            return ItemType.valueOf(reward.id());
+            SkyBlockEnchantment enchantment = enchantment(reward);
+            return enchantment == null
+                    ? new SkyBlockItem(ItemType.valueOf(reward.id()), reward.amount()) : enchantment.asBook();
         } catch (IllegalArgumentException missing) {
             return null;
         }
+    }
+
+    /** Books are named like {@code ENCHANTMENT_COMBO_1}. */
+    private static @Nullable SkyBlockEnchantment enchantment(FloorOneLoot.Reward reward) {
+        if (!reward.id().startsWith(BOOK_PREFIX)) return null;
+        int level = reward.id().lastIndexOf('_');
+        return new SkyBlockEnchantment(EnchantmentType.valueOf(reward.id().substring(BOOK_PREFIX.length(), level)),
+                Integer.parseInt(reward.id().substring(level + 1)));
     }
 
     public static @Nullable Text rewardText(FloorOneLoot.Reward reward) {
@@ -761,8 +774,13 @@ public class CatacombsGame {
             case FloorOneLoot.UNDEAD_ESSENCE -> Text.of("<d>Undead Essence <8>x{}", reward.amount());
             case FloorOneLoot.WITHER_ESSENCE -> Text.of("<d>Wither Essence <8>x{}", reward.amount());
             default -> {
-                ItemType type = itemType(reward);
-                yield type == null ? null : Text.of("<color:{}>{}", type.rarity.getColor(), type.getDisplayName());
+                SkyBlockItem item = item(reward);
+                if (item == null) yield null;
+                SkyBlockEnchantment book = enchantment(reward);
+                if (book != null) yield Text.of(book.type().isUltimate() ? "<d><l>{} {:roman}" : "<9>{} {:roman}",
+                        book.type().getName(), book.level());
+                ItemType type = item.getAttributeHandler().getPotentialType();
+                yield Text.of("<color:{}>{}", type.rarity.getColor(), type.getDisplayName());
             }
         };
     }

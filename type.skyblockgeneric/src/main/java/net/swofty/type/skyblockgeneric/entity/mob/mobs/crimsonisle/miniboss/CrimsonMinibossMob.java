@@ -26,7 +26,6 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
-import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.LootAffector;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
@@ -157,10 +156,6 @@ public abstract class CrimsonMinibossMob extends BestiaryMob {
             player.giveLoot(createLoot(drop), drop.getAmount(), getPosition());
             drop.getRarity().announcement().announce(player, drop.getItemType().getDisplayName());
         }
-    }
-
-    protected SkyBlockItem createLoot(SkyBlockLootTable.LootRecord drop) {
-        return new SkyBlockItem(drop.getItemType(), drop.getAmount());
     }
 
     private void sendSummary(SkyBlockPlayer viewer, SkyBlockPlayer killer, List<MinibossDamageTally.Entry> ranking) {

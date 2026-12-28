@@ -137,7 +137,8 @@ public class LavaSeaCreatureProfiles {
             .catchMessage("<c><l>You hear a massive rumble as Thunder emerges.")
             .lootTable(new MobLootTable("THUNDER",
                     drop(ItemType.SILVER_MAGMAFISH, 4, 100),
-                    drop(ItemType.THUNDER_SHARDS, 1, 50)))
+                    drop(ItemType.THUNDER_SHARDS, 1, 50),
+                    drop(ItemType.ENCHANTED_BOOK, 1, 4)))
             .ability(ThunderAbility::new)
             .build();
 
