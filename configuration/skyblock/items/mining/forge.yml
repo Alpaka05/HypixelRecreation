@@ -1,0 +1,89 @@
+items:
+  - id: REFINED_DIAMOND
+    material: PAPER
+    name: "Refined Diamond"
+    rarity: EPIC
+    lore:
+      - "<7>Looking at it for too long may cause"
+      - "<7>eye trauma."
+    components:
+      - id: SELLABLE
+        value: 4096.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/refined_diamond
+  - id: REFINED_TUNGSTEN
+    material: PAPER
+    name: "Refined Tungsten"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 256000.0
+      - id: EXTRA_RARITY
+        display: DWARVEN METAL
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/glacite/tungsten/refined_tungsten
+  - id: REFINED_UMBER
+    material: PAPER
+    name: "Refined Umber"
+    rarity: EPIC
+    components:
+      - id: SELLABLE
+        value: 256000.0
+      - id: EXTRA_RARITY
+        display: DWARVEN METAL
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/glacite/umber/refined_umber
+  - id: GLACITE_AMALGAMATION
+    material: PAPER
+    name: "Glacite Amalgamation"
+    rarity: EPIC
+    lore:
+      - "<7>Glacite resists even the heat of the"
+      - "<7>great Dwarven Forge. The key is to"
+      - "<7>combine rather than to try to reduce."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/glacite/glacite/glacite_amalgamation
+  - id: GOLDEN_PLATE
+    material: PAPER
+    name: "Golden Plate"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 3068.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/golden_plate
+  - id: MITHRIL_PLATE
+    material: PAPER
+    name: "Mithril Plate"
+    rarity: RARE
+    components:
+      - id: SELLABLE
+        value: 10108.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/uncategorized/mithril_plate
+  - id: TUNGSTEN_PLATE
+    material: PAPER
+    name: "Tungsten Plate"
+    rarity: RARE
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/glacite/tungsten/tungsten_plate
+  - id: UMBER_PLATE
+    material: PAPER
+    name: "Umber Plate"
+    rarity: RARE
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/glacite/umber/umber_plate
+  - id: PERFECT_PLATE
+    material: PAPER
+    name: "Perfect Plate"
+    rarity: LEGENDARY
+    lore:
+      - "<7>A plate forged from an assortment"
+      - "<7>of the most durable materials found"
+      - "<7>in this world."
+    components:
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/glacite/uncategorized/perfect_plate
