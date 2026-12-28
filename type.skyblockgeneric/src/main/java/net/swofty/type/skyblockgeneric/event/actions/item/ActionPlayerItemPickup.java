@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.item;
 
+import net.minestom.server.event.item.PickupItemEvent;
 import net.minestom.server.event.player.PlayerMoveEvent;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.entity.drop.ItemPickup;
@@ -22,23 +23,36 @@ public class ActionPlayerItemPickup implements HypixelEventClass {
         if (items != null) {
             double reachMultiplier = player.getStatistics().getActiveAccessories().contains(ItemType.MAGNETIC_TALISMAN) ? 3 : 1;
             items.forEach(item -> {
-                if (item.isRemoved() || !item.isPickable()) return;
-                if (!ItemPickup.isWithinRange(player, item, reachMultiplier)) return;
-
-                SkyBlockItem dropped = item.getItem();
-                int amount = dropped.getAmount();
-
-                ItemPickup.sendCollectPacket(player, item, amount);
-                ItemPickup.playPickupSound(player);
-
-                ItemType type = dropped.getAttributeHandler().getPotentialType();
-                if (player.canInsertItemIntoSacks(type, amount)) {
-                    player.getSackItems().increase(type, amount);
-                } else {
-                    PersonalAutomation.receive(player, dropped);
-                }
-                item.remove();
+                if (ItemPickup.isWithinRange(player, item, reachMultiplier)) collect(player, item);
             });
         }
+    }
+
+    /** Minestom picks items up by itself on every tick, but only removes them without giving them to anybody. */
+    @PhasedEvent(node = EventNodes.ALL, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)
+    public void run(PickupItemEvent event) {
+        event.setCancelled(true);
+        if (event.getLivingEntity() instanceof SkyBlockPlayer player
+                && event.getItemEntity() instanceof DroppedItemEntityImpl item && item.getPlayer() == player) {
+            collect(player, item);
+        }
+    }
+
+    private static void collect(SkyBlockPlayer player, DroppedItemEntityImpl item) {
+        if (item.isRemoved() || !item.isPickable()) return;
+
+        SkyBlockItem dropped = item.getItem();
+        int amount = dropped.getAmount();
+
+        ItemPickup.sendCollectPacket(player, item, amount);
+        ItemPickup.playPickupSound(player);
+
+        ItemType type = dropped.getAttributeHandler().getPotentialType();
+        if (player.canInsertItemIntoSacks(type, amount)) {
+            player.getSackItems().increase(type, amount);
+        } else {
+            PersonalAutomation.receive(player, dropped);
+        }
+        item.remove();
     }
 }
