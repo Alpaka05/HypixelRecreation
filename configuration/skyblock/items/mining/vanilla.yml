@@ -545,6 +545,22 @@ items:
             result:
               type: PACKED_ICE
               amount: 1
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: GLACITE
+                chance: 1
+                amount: 1
+          - conditions: null
+            drops:
+              - item: PACKED_ICE
+                chance: 1
+                amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 80.0
   - id: QUARTZ
     material: quartz
     name: "Quartz"

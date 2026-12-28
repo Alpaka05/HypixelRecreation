@@ -6,6 +6,22 @@ items:
       - id: PLACEABLE
       - id: SELLABLE
         value: 1.0
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: UMBER
+                chance: 1
+                amount: 1
+          - conditions: null
+            drops:
+              - item: TERRACOTTA
+                chance: 1
+                amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 75.0
   - id: WHITE_TERRACOTTA
     material: WHITE_TERRACOTTA
     rarity: COMMON
@@ -354,6 +370,22 @@ items:
             result:
               type: BROWN_TERRACOTTA
               amount: 8
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: UMBER
+                chance: 1
+                amount: 2
+          - conditions: null
+            drops:
+              - item: BROWN_TERRACOTTA
+                chance: 1
+                amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 75.0
 
   - id: GREEN_TERRACOTTA
     material: GREEN_TERRACOTTA

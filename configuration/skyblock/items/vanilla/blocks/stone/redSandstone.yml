@@ -155,3 +155,20 @@ items:
   - id: SMOOTH_RED_SANDSTONE
     rarity: COMMON
     material: SMOOTH_RED_SANDSTONE
+    components:
+      - id: CUSTOM_DROP
+        rules:
+          - conditions:
+              serverType: SKYBLOCK_DWARVEN_MINES
+            drops:
+              - item: UMBER
+                chance: 1
+                amount: 3
+          - conditions: null
+            drops:
+              - item: SMOOTH_RED_SANDSTONE
+                chance: 1
+                amount: 1
+      - id: SKILLABLE_MINE
+        category: MINING
+        mining_value: 75.0

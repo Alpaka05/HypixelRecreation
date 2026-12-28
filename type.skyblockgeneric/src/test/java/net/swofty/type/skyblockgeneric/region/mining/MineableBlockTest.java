@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.DwarvenMinesConfiguration;
+import net.swofty.type.skyblockgeneric.region.mining.configurations.GlaciteTunnelsConfiguration;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.GoldMineConfiguration;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.MineCoalConfiguration;
 import net.swofty.type.skyblockgeneric.region.mining.configurations.deepmines.DiamondReserveConfiguration;
@@ -90,5 +91,19 @@ class MineableBlockTest {
 
         instance.setBlock(TITANIUM.add(1, 0, 0), Block.PRISMARINE);
         assertTrue(region.getMineableBlocks(instance, TITANIUM).contains(Material.POLISHED_DIORITE));
+    }
+
+    @Test
+    void theMetalsOfTheGlaciteTunnelsAreNoMithril() {
+        for (Block block : new Block[]{Block.PACKED_ICE, Block.TERRACOTTA, Block.BROWN_TERRACOTTA, Block.SMOOTH_RED_SANDSTONE,
+                Block.INFESTED_COBBLESTONE, Block.CLAY}) {
+            MineableBlock metal = MineableBlock.get(block);
+            assertTrue(metal.isDwarvenMetal() && !metal.isMithril(), block.name());
+            assertEquals(9, metal.getMiningPowerRequirement());
+            assertTrue(new GlaciteTunnelsConfiguration().getMineableBlocks(instance, Pos.ZERO).contains(metal.getMaterial()));
+        }
+        assertEquals("Tungsten", MineableBlock.get(Block.CLAY).getDisplayName());
+        assertEquals("Mithril", MineableBlock.get(Block.PRISMARINE).getDisplayName());
+        assertEquals("Titanium", MineableBlock.TITANIUM.getDisplayName());
     }
 }

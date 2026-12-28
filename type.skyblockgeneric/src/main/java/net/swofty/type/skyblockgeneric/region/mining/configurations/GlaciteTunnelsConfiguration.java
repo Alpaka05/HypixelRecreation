@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.region.mining.configurations;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
+import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.Material;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 
@@ -21,15 +22,21 @@ public class GlaciteTunnelsConfiguration extends DwarvenMinesConfiguration {
             Material.BLUE_STAINED_GLASS, Material.BLUE_STAINED_GLASS_PANE,
             Material.BROWN_STAINED_GLASS, Material.BROWN_STAINED_GLASS_PANE,
             Material.GREEN_STAINED_GLASS, Material.GREEN_STAINED_GLASS_PANE);
+    private static final List<Material> METALS = List.of(Material.PACKED_ICE, Material.TERRACOTTA,
+            Material.BROWN_TERRACOTTA, Material.SMOOTH_RED_SANDSTONE, Material.INFESTED_COBBLESTONE, Material.CLAY);
 
     @Override
     public MiningTask handleStageOne(MiningTask task, Pos brokenBlock) {
         MineableBlock mined = MineableBlock.get(task.getInitialMinedBlock());
-        return mined != null && mined.isGemstone() ? regrowGemstone(task) : super.handleStageOne(task, brokenBlock);
+        if (mined != null && mined.isGemstone()) return regrowGemstone(task);
+        if (!METALS.contains(MineableBlock.materialOf(task.getInitialMinedBlock()))) return super.handleStageOne(task, brokenBlock);
+        task.setIntermediaryBlock(Block.BEDROCK);
+        task.setReviveBlock(task.getInitialMinedBlock());
+        return task;
     }
 
     @Override
     public List<Material> getMineableBlocks(Instance instance, Point point) {
-        return Stream.concat(super.getMineableBlocks(instance, point).stream(), GEMSTONES.stream()).toList();
+        return Stream.of(super.getMineableBlocks(instance, point), GEMSTONES, METALS).flatMap(List::stream).toList();
     }
 }
