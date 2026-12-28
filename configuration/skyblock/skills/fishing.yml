@@ -18,6 +18,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 2
     requirement: 125
@@ -32,6 +36,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 3
     requirement: 200
@@ -46,6 +54,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 4
     requirement: 300
@@ -60,6 +72,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 5
     requirement: 500
@@ -74,6 +90,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 6
     requirement: 750
@@ -88,6 +108,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 7
     requirement: 1000
@@ -102,6 +126,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 8
     requirement: 1500
@@ -116,6 +144,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 9
     requirement: 2000
@@ -130,6 +162,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 10
     requirement: 3500
@@ -144,6 +180,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 11
     requirement: 5000
@@ -158,6 +198,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 12
     requirement: 7500
@@ -172,6 +216,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 13
     requirement: 10000
@@ -186,6 +234,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 14
     requirement: 15000
@@ -200,6 +252,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 2
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 15
     requirement: 20000
@@ -214,6 +270,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 3
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 16
     requirement: 30000
@@ -228,6 +288,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 3
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 17
     requirement: 50000
@@ -242,6 +306,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 3
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 18
     requirement: 75000
@@ -256,6 +324,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 3
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 19
     requirement: 100000
@@ -270,6 +342,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 3
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 20
     requirement: 200000
@@ -284,6 +360,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 4
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 21
     requirement: 300000
@@ -298,6 +378,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 4
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 22
     requirement: 400000
@@ -312,6 +396,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 4
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 23
     requirement: 500000
@@ -326,6 +414,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 4
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 24
     requirement: 600000
@@ -340,6 +432,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 4
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 25
     requirement: 700000
@@ -354,6 +450,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 4
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 26
     requirement: 800000
@@ -368,6 +468,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 27
     requirement: 900000
@@ -382,6 +486,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 28
     requirement: 1000000
@@ -396,6 +504,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 29
     requirement: 1100000
@@ -410,6 +522,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 30
     requirement: 1200000
@@ -424,6 +540,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 31
     requirement: 1300000
@@ -438,6 +558,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 32
     requirement: 1400000
@@ -452,6 +576,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 33
     requirement: 1500000
@@ -466,6 +594,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 34
     requirement: 1600000
@@ -480,6 +612,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 35
     requirement: 1700000
@@ -494,6 +630,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 36
     requirement: 1800000
@@ -508,6 +648,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 37
     requirement: 1900000
@@ -522,6 +666,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 38
     requirement: 2000000
@@ -536,6 +684,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 39
     requirement: 2100000
@@ -550,6 +702,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 40
     requirement: 2200000
@@ -564,6 +720,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 41
     requirement: 2300000
@@ -578,6 +738,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 42
     requirement: 2400000
@@ -592,6 +756,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 43
     requirement: 2500000
@@ -606,6 +774,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 44
     requirement: 2600000
@@ -620,6 +792,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 45
     requirement: 2750000
@@ -634,6 +810,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 46
     requirement: 2900000
@@ -648,6 +828,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 47
     requirement: 3100000
@@ -662,6 +846,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 48
     requirement: 3400000
@@ -676,6 +864,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 49
     requirement: 3700000
@@ -690,6 +882,10 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1
 
   - level: 50
     requirement: 4000000
@@ -704,3 +900,7 @@ rewards:
         data:
           statistic: HEALTH
           amount: 5
+      - type: STATS_BASE
+        data:
+          statistic: FISHING_SPEED
+          amount: 1

@@ -107,6 +107,18 @@ public class DatapointBestiary extends SkyBlockDatapoint<DatapointBestiary.Playe
             return kills;
         }
 
+        /** Every ten family tiers are one milestone. */
+        public int getMilestone() {
+            if (mobs.isEmpty()) return 0;
+            int tiers = 0;
+            for (BestiaryCategories category : BestiaryCategories.values()) {
+                for (BestiaryEntry entry : category.getEntries()) {
+                    tiers += bestiaryData.getCurrentBestiaryTier(entry.getMobs().getFirst(), getAmount(entry.getMobs()));
+                }
+            }
+            return tiers / 10;
+        }
+
         public List<String> getMobDisplay(List<String> lore, int kills, BestiaryMob mob, BestiaryEntry bestiaryEntry) {
 
             int bracket = mob.getBestiaryBracket();

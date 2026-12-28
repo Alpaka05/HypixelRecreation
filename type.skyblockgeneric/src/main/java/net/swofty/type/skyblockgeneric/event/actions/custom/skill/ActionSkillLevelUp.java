@@ -59,7 +59,7 @@ public class ActionSkillLevelUp implements HypixelEventClass {
 					}
 					case STATS_ADDITIVE_PERCENTAGE -> {
 						ItemStatistic statistic = ((SkillCategory.AdditivePercentageStatisticReward) unlock).getStatistic();
-						player.sendMessage("    <8>+<a>{:.1}% {}", ((SkillCategory.AdditivePercentageStatisticReward) unlock).amountAdded(),
+						player.sendMessage("    <8>+<a>{:.1}% {}", ((SkillCategory.AdditivePercentageStatisticReward) unlock).amountAdded() * 100,
 								statistic.getCompleteDisplayName());
 					}
 					case REGION_ACCESS -> {

@@ -40,9 +40,14 @@ public final class AttributeEffectService {
                 * familyMultiplier(data, definition)).orElse(0D);
     }
 
-    public static double outgoingDamageMultiplier(DatapointHunting.HuntingData data, SkyBlockMob mob, boolean ranged) {
-        double percentage = value(data, AttributeId.parse(ranged ? "R30" : "E27"));
-        percentage += typedValue(data, mob, MobType.SKELETAL, "C12");
+    /** Percent added to the additive damage multiplier of a melee or ranged hit. */
+    public static double additiveDamage(DatapointHunting.HuntingData data, SkyBlockMob mob, boolean ranged) {
+        return value(data, AttributeId.parse(ranged ? "R30" : "E27")) + rulerDamage(data, mob);
+    }
+
+    /** The part of {@link #additiveDamage} that counts for abilities as well. */
+    public static double rulerDamage(DatapointHunting.HuntingData data, SkyBlockMob mob) {
+        double percentage = typedValue(data, mob, MobType.SKELETAL, "C12");
         percentage += typedValue(data, mob, MobType.UNDEAD, "U24");
         percentage += typedValue(data, mob, MobType.WOODLAND, "U29");
         percentage += typedValue(data, mob, MobType.ARTHROPOD, "U33");
@@ -50,7 +55,7 @@ public final class AttributeEffectService {
         percentage += typedValue(data, mob, MobType.MAGMATIC, "U38");
         percentage += typedValue(data, mob, MobType.HUMANOID, "R18");
         percentage += typedValue(data, mob, MobType.INFERNAL, "E18");
-        return 1D + percentage / 100D;
+        return percentage;
     }
 
     public static double resistanceDefense(DatapointHunting.HuntingData data, SkyBlockMob mob) {

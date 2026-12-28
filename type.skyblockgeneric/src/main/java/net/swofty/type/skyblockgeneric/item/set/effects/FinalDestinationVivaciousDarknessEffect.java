@@ -32,7 +32,7 @@ public final class FinalDestinationVivaciousDarknessEffect extends ArmorSetEffec
                 .withBase(SPEED, 10D).withMultiplicative(INTELLIGENCE, 1.25D).build();
     }
     @Override
-    public float modifyOutgoingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        return mob.getEntityType() == EntityType.ENDERMAN ? damage * 2F : damage;
+    public double additiveDamage(ArmorSetContext context, SkyBlockMob mob) {
+        return mob.getEntityType() == EntityType.ENDERMAN ? 100 : 0;
     }
 }

@@ -57,13 +57,17 @@ public class SkillLoader {
     }
 
     public static SkillCategory loadFromFile(String name) {
+        return loadFromFile(SKILLS_DIR, name);
+    }
+
+    static SkillCategory loadFromFile(File directory, String name) {
         try {
             // Ensure directory exists
-            if (!YamlFileUtils.ensureDirectoryExists(SKILLS_DIR)) {
+            if (!YamlFileUtils.ensureDirectoryExists(directory)) {
                 throw new IOException("Failed to create skills directory");
             }
 
-            File skillFile = new File(SKILLS_DIR, name.toLowerCase() + ".yml");
+            File skillFile = new File(directory, name.toLowerCase() + ".yml");
 
             // Load the YAML file
             Yaml yaml = new Yaml();

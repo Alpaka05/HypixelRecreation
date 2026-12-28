@@ -19,7 +19,6 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossRider;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
-import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
@@ -36,16 +35,8 @@ import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.skyblockgeneric.utility.HitType;
 
 import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerActionDamageMob implements HypixelEventClass {
-    private static final Map<UUID, Long> COOLDOWN = new ConcurrentHashMap<>();
-
-    public static void clearCache(UUID uuid) {
-        COOLDOWN.remove(uuid);
-    }
-
     @PhasedEvent(node = EventNodes.ALL, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)
     public void run(EntityAttackEvent event) {
         if (event.getTarget() instanceof SkyBlockPlayer) return;
@@ -62,16 +53,14 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         LivingEntity targetLivingEntity = (LivingEntity) targetEntity;
 
         boolean absorbsHits = mob instanceof SlayerBossMob boss && boss.getAbility().absorbsHits();
-        if (!absorbsHits && COOLDOWN.containsKey(player.getUuid()) && System.currentTimeMillis() < COOLDOWN.get(player.getUuid()))
-                return;
-        COOLDOWN.put(player.getUuid(), System.currentTimeMillis() +
+        if (!absorbsHits && mob.isInvulnerableTo(player.getUuid())) return;
+        mob.startInvulnerability(player.getUuid(),
                 MathUtility.ticksToMilliseconds(player.getStatistics().getInvulnerabilityTime()));
 
         ItemStatistics entityStats = mob.getStatistics();
         Map.Entry<Double, Boolean> hit = player.getStatistics().runPrimaryDamageFormula(entityStats, player, targetLivingEntity);
 
-        double damage = (hit.getKey() + EnchantmentSoulEater.consume(player, mob, hit.getValue()))
-                * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false);
+        double damage = hit.getKey() + EnchantmentSoulEater.consume(player, mob, hit.getValue());
         damage = player.getPetData().dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, damage)).damage();
         boolean critical = hit.getValue();
 

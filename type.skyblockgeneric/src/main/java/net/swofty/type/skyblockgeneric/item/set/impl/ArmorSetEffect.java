@@ -59,6 +59,11 @@ public abstract class ArmorSetEffect {
         return damage;
     }
 
+    /** Percent added to the additive damage multiplier, for bonuses that do not multiply the finished damage. */
+    public double additiveDamage(ArmorSetContext context, SkyBlockMob mob) {
+        return 0;
+    }
+
     public int modifyManaCost(ArmorSetContext context, int manaCost) {
         return manaCost;
     }

@@ -86,6 +86,7 @@ public abstract class SkyBlockMob extends EntityCreature {
     private boolean hasBeenDamaged = false;
     private final Map<UUID, Double> damageContributions = new LinkedHashMap<>();
     private final Map<UUID, Integer> directHits = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> invulnerableUntil = new ConcurrentHashMap<>();
 
     private static final Key SLOW_MODIFIER = Key.key("skyblock", "slow");
     private volatile long slowedUntil;
@@ -285,6 +286,15 @@ public abstract class SkyBlockMob extends EntityCreature {
 
     public void recordHit(UUID player) {
         directHits.merge(player, 1, Integer::sum);
+    }
+
+    /** Whether the player's last melee hit on this mob is too recent for another one, which Attack Speed shortens. */
+    public boolean isInvulnerableTo(UUID player) {
+        return System.currentTimeMillis() < invulnerableUntil.getOrDefault(player, 0L);
+    }
+
+    public void startInvulnerability(UUID player, long durationMs) {
+        invulnerableUntil.put(player, System.currentTimeMillis() + durationMs);
     }
 
     @Override

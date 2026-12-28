@@ -35,8 +35,8 @@ public final class LongNeckAbility implements PetAbility {
     }
 
     @PetEventHandler
-    public void onOutgoingDamage(PetEvent.OutgoingDamage event) {
+    public void onAdditiveDamage(PetEvent.AdditiveDamage event) {
         if (!(!event.ranged() && event.player().getPosition().distance(event.mob().getPosition()) > 3)) return;
-        event.damage(event.damage() * (1 + (BASE_DAMAGE + DAMAGE_PER_LEVEL.getForRarity(event.rarity()) * event.level()) / 100));
+        event.add(BASE_DAMAGE + DAMAGE_PER_LEVEL.getForRarity(event.rarity()) * event.level());
     }
 }

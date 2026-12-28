@@ -17,7 +17,6 @@ import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamageMobValueUpdateEvent;
-import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
@@ -102,8 +101,7 @@ public final class HalberdThrow {
 
     private static void hit(SkyBlockPlayer player, SkyBlockMob mob, SkyBlockItem halberd, int multiplier) {
         Map.Entry<Double, Boolean> melee = player.getStatistics().runPrimaryDamageFormula(mob.getStatistics(), player, mob);
-        double damage = melee.getKey() * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false)
-            * MELEE_DAMAGE_SHARE * multiplier;
+        double damage = melee.getKey() * MELEE_DAMAGE_SHARE * multiplier;
         PlayerDamageMobValueUpdateEvent event = new PlayerDamageMobValueUpdateEvent(player, (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(event);
         float dealt = ((Number) event.getValue()).floatValue();

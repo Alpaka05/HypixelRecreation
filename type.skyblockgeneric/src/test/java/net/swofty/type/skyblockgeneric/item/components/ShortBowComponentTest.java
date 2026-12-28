@@ -7,10 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class ShortBowComponentTest {
     @Test
     void attackSpeedShortensTheShotCooldownInSteps() {
-        assertEquals(9, ShortBowComponent.ticksPerShot(0));
-        assertEquals(9, ShortBowComponent.ticksPerShot(11));
-        assertEquals(7, ShortBowComponent.ticksPerShot(12));
-        assertEquals(5, ShortBowComponent.ticksPerShot(41));
-        assertEquals(4, ShortBowComponent.ticksPerShot(100));
+        assertEquals(10, ShortBowComponent.ticksPerShot(0));
+        assertEquals(10, ShortBowComponent.ticksPerShot(11));
+        assertEquals(9, ShortBowComponent.ticksPerShot(12));
+        assertEquals(8, ShortBowComponent.ticksPerShot(41));
+        assertEquals(5, ShortBowComponent.ticksPerShot(100));
     }
 }

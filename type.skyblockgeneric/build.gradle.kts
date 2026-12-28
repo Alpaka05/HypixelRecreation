@@ -44,3 +44,19 @@ tasks.processResources {
     from(rootProject.file("configuration/skyblock/Minestom.regions.yml"))
     from(rootProject.file("configuration/skyblock/Minestom.crystals.yml"))
 }
+
+tasks.test {
+    useJUnitPlatform { excludeTags("simulation") }
+}
+
+// Runs with the server's own configuration, which is loaded relative to the working directory.
+tasks.register<Test>("simulationTest") {
+    group = "verification"
+    description = "Fights slayer bosses with whole player profiles and prints how long it takes."
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    workingDir = rootProject.projectDir
+    useJUnitPlatform { includeTags("simulation") }
+    testLogging.showStandardStreams = true
+    outputs.upToDateWhen { false }
+}

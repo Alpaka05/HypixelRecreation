@@ -56,41 +56,40 @@ public class BestiaryData {
 
     private final List<int[]> brackets = List.of(BRACKET_1, BRACKET_2, BRACKET_3, BRACKET_4, BRACKET_5, BRACKET_6, BRACKET_7, BRACKET_8);
 
-    private enum BestiaryTierRewards {
-        TIER_1(2, 2, 2, 50),
-        TIER_2(4, 4, 4, 100),
-        TIER_3(6, 6, 6, 150),
-        TIER_4(8, 8, 8, 200),
-        TIER_5(10, 10, 10, 250),
-        TIER_6(13, 13, 12, 300),
-        TIER_7(16, 16, 14, 350),
-        TIER_8(19, 19, 16, 400),
-        TIER_9(22, 22, 18, 450),
-        TIER_10(25, 25, 20, 500),
-        TIER_11(29, 29, 22, 550),
-        TIER_12(33, 33, 24, 600),
-        TIER_13(37, 37, 26, 650),
-        TIER_14(41, 41, 28, 700),
-        TIER_15(45, 45, 30, 750),
-        TIER_16(50, 50, 32, 800),
-        TIER_17(55, 55, 34, 850),
-        TIER_18(60, 60, 36, 900),
-        TIER_19(65, 65, 38, 950),
-        TIER_20(70, 70, 40, 1000),
-        TIER_21(76, 76, 42, 1050),
-        TIER_22(82, 82, 44, 1100),
-        TIER_23(88, 88, 46, 1150),
-        TIER_24(94, 94, 48, 1200),
-        TIER_25(100, 100, 50, 1250);
+    /** Magic Find and Strength against a family for each of its tiers. */
+    private static final int STATISTIC_PER_TIER = 3;
 
-        public final int magicFind;
-        public final int strength;
+    private enum BestiaryTierRewards {
+        TIER_1(2, 50),
+        TIER_2(4, 100),
+        TIER_3(6, 150),
+        TIER_4(8, 200),
+        TIER_5(10, 250),
+        TIER_6(12, 300),
+        TIER_7(14, 350),
+        TIER_8(16, 400),
+        TIER_9(18, 450),
+        TIER_10(20, 500),
+        TIER_11(22, 550),
+        TIER_12(24, 600),
+        TIER_13(26, 650),
+        TIER_14(28, 700),
+        TIER_15(30, 750),
+        TIER_16(32, 800),
+        TIER_17(34, 850),
+        TIER_18(36, 900),
+        TIER_19(38, 950),
+        TIER_20(40, 1000),
+        TIER_21(42, 1050),
+        TIER_22(44, 1100),
+        TIER_23(46, 1150),
+        TIER_24(48, 1200),
+        TIER_25(50, 1250);
+
         public final int extraCoinPercentage;
         public final int extraXpPercentage;
 
-        BestiaryTierRewards(int magicFind, int strength, int extraCoinPercentage, int extraXpPercentage) {
-            this.magicFind = magicFind;
-            this.strength = strength;
+        BestiaryTierRewards(int extraCoinPercentage, int extraXpPercentage) {
             this.extraCoinPercentage = extraCoinPercentage;
             this.extraXpPercentage = extraXpPercentage;
         }
@@ -164,14 +163,12 @@ public class BestiaryData {
 
     public int getMagicFind(int tier) {
         if (tier < 1 || tier > BestiaryTierRewards.values().length) return 0;
-        if (tier == 1) return BestiaryTierRewards.TIER_1.magicFind;
-        return BestiaryTierRewards.values()[tier - 1].magicFind - BestiaryTierRewards.values()[tier - 2].magicFind;
+        return STATISTIC_PER_TIER;
     }
 
     public int getStrength(int tier) {
         if (tier < 1 || tier > BestiaryTierRewards.values().length) return 0;
-        if (tier == 1) return BestiaryTierRewards.TIER_1.strength;
-        return BestiaryTierRewards.values()[tier - 1].strength - BestiaryTierRewards.values()[tier - 2].strength;
+        return STATISTIC_PER_TIER;
     }
 
     public int getExtraCoinPercentage(int tier) {
@@ -191,7 +188,7 @@ public class BestiaryData {
             return 0;
         }
 
-        return BestiaryTierRewards.values()[tier - 1].magicFind;
+        return STATISTIC_PER_TIER * tier;
     }
 
     public int getTotalStrength(int tier) {
@@ -199,7 +196,7 @@ public class BestiaryData {
             return 0;
         }
 
-        return BestiaryTierRewards.values()[tier - 1].strength;
+        return STATISTIC_PER_TIER * tier;
     }
 
     public int getTotalExtraCoinPercentage(int tier) {

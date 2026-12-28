@@ -335,6 +335,27 @@ public abstract sealed class PetEvent {
     }
 
     /**
+     * collects what is added to the additive damage multiplier of a hit
+     */
+    @Getter
+    @Accessors(fluent = true)
+    public static final class AdditiveDamage extends PetEvent {
+        private final SkyBlockMob mob;
+        private final boolean ranged;
+        private double percent;
+
+        public AdditiveDamage(SkyBlockPlayer player, SkyBlockItem pet, SkyBlockMob mob, boolean ranged) {
+            super(player, pet);
+            this.mob = mob;
+            this.ranged = ranged;
+        }
+
+        public void add(double percent) {
+            this.percent += percent;
+        }
+    }
+
+    /**
      * before Skill XP is added; source is the mob that was killed for it
      */
     @Getter

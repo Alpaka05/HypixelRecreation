@@ -43,6 +43,11 @@ public final class ReaperTrollingTheReaperEffect extends ArmorSetEffect {
 
     @Override
     public float modifyOutgoingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        return damage * (mob.getMobTypes().contains(MobType.UNDEAD) ? 2F : 0.01F);
+        return mob.getMobTypes().contains(MobType.UNDEAD) ? damage : damage * 0.01F;
+    }
+
+    @Override
+    public double additiveDamage(ArmorSetContext context, SkyBlockMob mob) {
+        return mob.getMobTypes().contains(MobType.UNDEAD) ? 100 : 0;
     }
 }

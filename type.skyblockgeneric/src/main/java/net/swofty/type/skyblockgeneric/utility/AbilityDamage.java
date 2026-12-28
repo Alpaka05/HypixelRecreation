@@ -26,7 +26,8 @@ public final class AbilityDamage {
 
     /** Magic damage dealt directly by an item ability. */
     public static void deal(SkyBlockPlayer player, SkyBlockMob mob, double baseDamage, double intelligenceScaling) {
-        deal(player, mob, calculate(player.getStatistics().allStatistics(), baseDamage, intelligenceScaling), DamageType.MAGIC);
+        deal(player, mob, net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage.initial(player, baseDamage, intelligenceScaling)
+                * net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage.againstMob(player, mob), DamageType.MAGIC);
     }
 
     public static void deal(SkyBlockPlayer player, SkyBlockMob mob, double damage, RegistryKey<DamageType> type) {

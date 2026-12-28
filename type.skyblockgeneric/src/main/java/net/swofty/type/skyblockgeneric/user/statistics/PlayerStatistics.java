@@ -81,6 +81,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerStatistics {
     private static final Map<Player, BossBar> barCache = new ConcurrentHashMap<>();
+    /** Pet Scores that grant one more Magic Find each. */
+    private static final int[] PET_SCORE_MAGIC_FIND = {10, 25, 50, 75, 100, 130, 175, 225, 275, 325, 375, 450, 500};
 
     private final SkyBlockPlayer player;
     @Setter
@@ -267,8 +269,9 @@ public class PlayerStatistics {
     public ItemStatistics spareStatistics() {
         ItemStatistics spare = ItemStatistics.builder().build();
 
-        int fairySouls = player.getFairySouls().getExchangedFairySouls().size();
-        spare = ItemStatistics.add(spare, ItemStatistics.builder().withBase(ItemStatistic.HEALTH, (double) (fairySouls * 2)).build());
+        spare = ItemStatistics.add(spare, bestiaryMilestoneStatistics());
+        spare = ItemStatistics.add(spare, catacombsStatistics());
+        spare = ItemStatistics.add(spare, petScoreStatistics());
 
         spare = ItemStatistics.add(spare, FishingShipService.getStatistics(player.getShipState()));
         spare = ItemStatistics.add(spare, BayouChapterService.getStatistics(player));
@@ -290,9 +293,28 @@ public class PlayerStatistics {
         return spare;
     }
 
+    private ItemStatistics bestiaryMilestoneStatistics() {
+        return ItemStatistics.empty().addBase(ItemStatistic.HEALTH, (double) player.getBestiaryData().getMilestone());
+    }
+
+    private ItemStatistics catacombsStatistics() {
+        return ItemStatistics.empty().addBase(ItemStatistic.HEALTH, player.getDungeonData().catacombsLevel() * 2D);
+    }
+
+    private ItemStatistics petScoreStatistics() {
+        return ItemStatistics.empty().addBase(ItemStatistic.MAGIC_FIND, petScoreMagicFind(player.getPetData().getPetScore()));
+    }
+
+    static double petScoreMagicFind(int petScore) {
+        return Arrays.stream(PET_SCORE_MAGIC_FIND).filter(threshold -> petScore >= threshold).count();
+    }
+
     public long getInvulnerabilityTime() {
-        double bonusAttackSpeed = allStatistics().getOverall(ItemStatistic.BONUS_ATTACK_SPEED);
-        return (long) (10 / (1 + (bonusAttackSpeed / 100)));
+        return invulnerabilityTicks(allStatistics().getOverall(ItemStatistic.BONUS_ATTACK_SPEED));
+    }
+
+    static long invulnerabilityTicks(double bonusAttackSpeed) {
+        return Math.round(10 / (1 + bonusAttackSpeed / 100));
     }
 
 
@@ -479,26 +501,11 @@ public class PlayerStatistics {
 
     private void addProgressionModifiers(List<StatisticModifier> modifiers) {
         DatapointSkills.PlayerSkills skills = player.getSkills();
-        ItemStatistics reconstructedSkills = ItemStatistics.empty();
         for (SkillCategories category : SkillCategories.values()) {
-            ItemStatistics total = ItemStatistics.empty();
             SkillCategory skill = category.asCategory();
-            int level = skills.getCurrentLevel(category);
-            for (int current = 1; current <= level; current++) {
-                for (SkillCategory.Reward reward : skill.getReward(current).unlocks()) {
-                    if (reward instanceof SkillCategory.BaseStatisticReward base) {
-                        total = total.addBase(base.getStatistic(), base.amountAdded());
-                    } else if (reward instanceof SkillCategory.AdditivePercentageStatisticReward additive) {
-                        total = total.addAdditive(additive.getStatistic(), additive.amountAdded());
-                    }
-                }
-            }
-            reconstructedSkills = ItemStatistics.add(reconstructedSkills, total);
-            addModifier(modifiers, category + " Skill", total, StatisticSourceType.SKILL,
-                StatisticModifierType.SKILL, null, skill.getDisplayIcon(), null);
+            addModifier(modifiers, category + " Skill", skill.getStatistics(skills.getCurrentLevel(category)),
+                StatisticSourceType.SKILL, StatisticModifierType.SKILL, null, skill.getDisplayIcon(), null);
         }
-        addModifier(modifiers, "Skill Progression", skills.getSkillStatistics().sub(reconstructedSkills),
-            StatisticSourceType.SKILL, StatisticModifierType.SKILL, null, Material.CRAFTING_TABLE, null);
 
         addModifier(modifiers, "Ship", FishingShipService.getStatistics(player.getShipState()),
             StatisticSourceType.SKILL, StatisticModifierType.ABILITY_PASSIVE, null, Material.OAK_BOAT, null);
@@ -520,10 +527,12 @@ public class PlayerStatistics {
         addModifier(modifiers, "Slayer LVLs", SlayerRewards.statistics(player.getSlayerData()),
             StatisticSourceType.SLAYER, StatisticModifierType.PROGRESSION, null, Material.ROTTEN_FLESH, null);
 
-        ItemStatistics fairySouls = ItemStatistics.builder().withBase(ItemStatistic.HEALTH,
-            (double) player.getFairySouls().getExchangedFairySouls().size() * 2D).build();
-        addModifier(modifiers, "Fairy Souls", fairySouls, StatisticSourceType.FAIRY_SOULS,
-            StatisticModifierType.PROGRESSION, null, Material.PLAYER_HEAD, null);
+        addModifier(modifiers, "Bestiary Milestones", bestiaryMilestoneStatistics(), StatisticSourceType.BESTIARY,
+            StatisticModifierType.PROGRESSION, null, Material.WRITTEN_BOOK, null);
+        addModifier(modifiers, "Catacombs", catacombsStatistics(), StatisticSourceType.SKILL,
+            StatisticModifierType.PROGRESSION, null, Material.WITHER_SKELETON_SKULL, null);
+        addModifier(modifiers, "Pet Score", petScoreStatistics(), StatisticSourceType.PET,
+            StatisticModifierType.PROGRESSION, null, Material.BONE, null);
     }
 
     private void addTemporaryModifiers(List<StatisticModifier> modifiers) {
@@ -708,8 +717,16 @@ public class PlayerStatistics {
     }
 
     public Map.Entry<Double, Boolean> runPrimaryDamageFormula(ItemStatistics enemyStatistics, SkyBlockPlayer causer, LivingEntity enemy) {
-        ItemStatistics all = allStatistics(causer, enemy);
+        ItemStatistics all = enemy instanceof SkyBlockMob mob ? attackStatistics(mob, false) : allStatistics(causer, enemy);
         return runPrimaryDamageFormula(all, enemyStatistics, enemy);
+    }
+
+    /** The statistics against {@code mob} with every additive damage bonus on {@link ItemStatistic#DAMAGE}. */
+    public ItemStatistics attackStatistics(SkyBlockMob mob, boolean ranged) {
+        double percent = AttributeEffectService.additiveDamage(player.getHuntingData(), mob, ranged)
+                + ArmorSetEffectDispatcher.additiveDamage(player, mob)
+                + player.getPetData().dispatch(new PetEvent.AdditiveDamage(player, null, mob, ranged)).percent();
+        return allStatistics(player, mob).addAdditive(ItemStatistic.DAMAGE, percent / 100);
     }
 
     public static Map.Entry<Double, Boolean> runPrimaryDamageFormula(ItemStatistics originStatistics, ItemStatistics enemyStatistics) {
