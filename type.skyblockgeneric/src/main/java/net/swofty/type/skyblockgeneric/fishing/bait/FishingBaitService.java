@@ -19,15 +19,11 @@ public final class FishingBaitService {
     public static @Nullable FishingBaitComponent getFirstAvailableBait(SkyBlockPlayer player, FishingMedium medium) {
         for (int slot = 0; slot < 36; slot++) {
             SkyBlockItem item = new SkyBlockItem(player.getInventory().getItemStack(slot));
-            ItemType type = item.getAttributeHandler().getPotentialType();
-            if (type == null) {
+            if (!item.hasComponent(FishingBaitComponent.class)) {
                 continue;
             }
 
             FishingBaitComponent baitComponent = item.getComponent(FishingBaitComponent.class);
-            if (baitComponent == null) {
-                continue;
-            }
             if (!baitComponent.getMediums().isEmpty() && !baitComponent.getMediums().contains(medium)) {
                 continue;
             }
@@ -38,6 +34,11 @@ public final class FishingBaitService {
             return baitComponent;
         }
         return null;
+    }
+
+    public static boolean hasBait(SkyBlockPlayer player, @Nullable String baitItemId) {
+        ItemType type = baitItemId == null ? null : ItemType.get(baitItemId);
+        return type != null && player.countItem(type) > 0;
     }
 
     public static boolean consumeOneBait(SkyBlockPlayer player, String baitItemId) {

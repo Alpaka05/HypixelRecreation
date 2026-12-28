@@ -1,0 +1,136 @@
+# Treasure catches by the id of their table in tables.yml. The tier is rolled first, then an entry by weight.
+treasures:
+  DEFAULT_WATER:
+    GOOD:
+      - { itemId: RAW_FISH, weight: 220, amount: 16, skillXp: 25 }
+      - { itemId: RAW_SALMON, weight: 150, amount: 16, skillXp: 25 }
+      - { itemId: TROPICAL_FISH, weight: 100, amount: 12, skillXp: 25 }
+      - { itemId: CLAY_BALL, weight: 100, amount: 32, skillXp: 30 }
+      - { itemId: SPONGE, weight: 100, amount: 16, skillXp: 25 }
+      - { itemId: COINS, weight: 100, amount: 25000, maxAmount: 50000, skillXp: 25 }
+      - { itemId: PUFFERFISH, weight: 80, amount: 12, skillXp: 50 }
+      - { itemId: PRISMARINE_SHARD, weight: 50, amount: 8, skillXp: 25 }
+      - { itemId: PRISMARINE_CRYSTALS, weight: 50, amount: 8, skillXp: 25 }
+      - { itemId: GRAND_EXP_BOTTLE, weight: 50, amount: 4, skillXp: 25 }
+    GREAT:
+      - { itemId: ENCHANTED_RAW_FISH, weight: 220, amount: 4, skillXp: 25 }
+      - { itemId: ENCHANTED_RAW_SALMON, weight: 150, amount: 4, skillXp: 25 }
+      - { itemId: ENCHANTED_TROPICAL_FISH, weight: 100, amount: 3, skillXp: 25 }
+      - { itemId: ENCHANTED_PUFFERFISH, weight: 100, amount: 3, skillXp: 25 }
+      - { itemId: ENCHANTED_CLAY_BALL, weight: 100, amount: 8, skillXp: 25 }
+      - { itemId: ENCHANTED_SPONGE, weight: 100, amount: 1, skillXp: 25 }
+      - { itemId: TITANIC_EXP_BOTTLE, weight: 100, amount: 1, skillXp: 25 }
+      - { itemId: COINS, weight: 100, amount: 100000, maxAmount: 250000, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: ENCHANTED_RAW_FISH, weight: 220, amount: 32, skillXp: 25 }
+      - { itemId: ENCHANTED_RAW_SALMON, weight: 150, amount: 32, skillXp: 25 }
+      - { itemId: ENCHANTED_TROPICAL_FISH, weight: 100, amount: 24, skillXp: 25 }
+      - { itemId: ENCHANTED_PUFFERFISH, weight: 100, amount: 24, skillXp: 25 }
+      - { itemId: ENCHANTED_CLAY_BALL, weight: 100, amount: 64, skillXp: 25 }
+      - { itemId: ENCHANTED_SPONGE, weight: 100, amount: 8, skillXp: 25 }
+      - { itemId: COINS, weight: 100, amount: 500000, maxAmount: 1000000, skillXp: 25 }
+      - { itemId: TITANIC_EXP_BOTTLE, weight: 50, amount: 1, skillXp: 25 }
+      - { itemId: ENCHANTED_WET_SPONGE, weight: 25, amount: 1, skillXp: 25 }
+  HUB_WATER:
+    GOOD:
+      - { itemId: ENCHANTED_RAW_FISH, weight: 100, amount: 1, maxAmount: 2, skillXp: 25 }
+    GREAT:
+      - { itemId: ENCHANTED_RAW_FISH, weight: 100, amount: 8, maxAmount: 16, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: ENCHANTED_RAW_FISH, weight: 100, amount: 80, maxAmount: 160, skillXp: 25 }
+  BAYOU_WATERS:
+    GOOD:
+      - { itemId: ENCHANTED_LILY_PAD, weight: 100, amount: 1, maxAmount: 2, skillXp: 25 }
+    GREAT:
+      - { itemId: ENCHANTED_LILY_PAD, weight: 100, amount: 8, maxAmount: 16, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: ENCHANTED_LILY_PAD, weight: 100, amount: 80, maxAmount: 160, skillXp: 25 }
+  GALATEA_WATER:
+    GOOD:
+      - { itemId: FIG_LOG, weight: 100, amount: 100, skillXp: 25 }
+      - { itemId: MANGROVE_LOG, weight: 70, amount: 100, skillXp: 25 }
+      - { itemId: SHARD_VERDANT, weight: 50, amount: 1, skillXp: 25 }
+      - { itemId: COINS, weight: 50, amount: 25000, maxAmount: 50000, skillXp: 25 }
+      - { itemId: SHARD_COD, weight: 40, amount: 1, skillXp: 25 }
+      - { itemId: SHARD_AZURE, weight: 40, amount: 1, skillXp: 25 }
+      - { itemId: SHARD_PIRANHA, weight: 15.5, amount: 1, skillXp: 25 }
+      - { itemId: SHARD_EEL, weight: 0.05, amount: 1, skillXp: 25 }
+    GREAT:
+      - { itemId: ENCHANTED_FIG_LOG, weight: 100, amount: 2, skillXp: 25 }
+      - { itemId: ENCHANTED_MANGROVE_LOG, weight: 70, amount: 2, skillXp: 25 }
+      - { itemId: SHARD_SALMON, weight: 20, amount: 1, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: ENCHANTED_FIG_LOG, weight: 100, amount: 10, skillXp: 25 }
+      - { itemId: ENCHANTED_MANGROVE_LOG, weight: 70, amount: 10, skillXp: 25 }
+      - { itemId: COINS, weight: 50, amount: 500000, maxAmount: 1000000, skillXp: 25 }
+      - { itemId: SHARD_EEL, weight: 20, amount: 1, skillXp: 25 }
+  JERRYS_WORKSHOP_WATER:
+    GOOD:
+      - { itemId: PACKED_ICE, weight: 40, amount: 24, skillXp: 25 }
+      - { itemId: ENCHANTED_ICE, weight: 20, amount: 4, skillXp: 25 }
+      - { itemId: ENCHANTED_SNOW_BLOCK, weight: 20, amount: 1, skillXp: 25 }
+      - { itemId: COINS, weight: 20, amount: 25000, maxAmount: 50000, skillXp: 25 }
+      - { itemId: ICE_ESSENCE, weight: 10, amount: 5, skillXp: 25 }
+      - { itemId: WHITE_GIFT, weight: 5, amount: 2, skillXp: 25 }
+      - { itemId: ICE_HUNK, weight: 5, amount: 8, skillXp: 25 }
+      - { itemId: BLUE_ICE_HUNK, weight: 5, amount: 1, skillXp: 25 }
+      - { itemId: GREEN_GIFT, weight: 5, amount: 1, skillXp: 25 }
+    GREAT:
+      - { itemId: ENCHANTED_ICE, weight: 40, amount: 8, skillXp: 25 }
+      - { itemId: ENCHANTED_SNOW_BLOCK, weight: 40, amount: 8, skillXp: 25 }
+      - { itemId: COINS, weight: 20, amount: 100000, maxAmount: 250000, skillXp: 25 }
+      - { itemId: ICE_ESSENCE, weight: 10, amount: 25, skillXp: 25 }
+      - { itemId: BLUE_ICE_HUNK, weight: 10, amount: 4, skillXp: 25 }
+      - { itemId: WHITE_GIFT, weight: 10, amount: 8, skillXp: 25 }
+      - { itemId: GREEN_GIFT, weight: 10, amount: 4, skillXp: 25 }
+      - { itemId: RED_GIFT, weight: 10, amount: 1, skillXp: 25 }
+      - { itemId: ENCHANTED_PACKED_ICE, weight: 5, amount: 1, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: ENCHANTED_PACKED_ICE, weight: 40, amount: 4, skillXp: 25 }
+      - { itemId: ENCHANTED_SNOW_BLOCK, weight: 40, amount: 64, skillXp: 25 }
+      - { itemId: COINS, weight: 20, amount: 500000, maxAmount: 1000000, skillXp: 25 }
+      - { itemId: BLUE_ICE_HUNK, weight: 10, amount: 16, skillXp: 25 }
+      - { itemId: ICE_ESSENCE, weight: 10, amount: 7, maxAmount: 18, skillXp: 25 }
+      - { itemId: WHITE_GIFT, weight: 10, amount: 32, skillXp: 25 }
+      - { itemId: GREEN_GIFT, weight: 10, amount: 16, skillXp: 25 }
+      - { itemId: RED_GIFT, weight: 10, amount: 4, skillXp: 25 }
+  DEFAULT_LAVA:
+    GOOD:
+      - { itemId: GRAND_EXP_BOTTLE, weight: 15, amount: 2, maxAmount: 4, skillXp: 25 }
+      - { itemId: ENCHANTED_COAL, weight: 5, amount: 8, maxAmount: 16, skillXp: 25 }
+      - { itemId: ENCHANTED_NETHER_WART, weight: 20, amount: 8, maxAmount: 16, skillXp: 25 }
+      - { itemId: COINS, weight: 20, amount: 50000, maxAmount: 100000, skillXp: 25 }
+    GREAT:
+      - { itemId: TITANIC_EXP_BOTTLE, weight: 5, amount: 1, skillXp: 25 }
+      - { itemId: COINS, weight: 15, amount: 250000, maxAmount: 500000, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: COINS, weight: 15, amount: 500000, maxAmount: 1000000, skillXp: 25 }
+  CRIMSON_ISLE_LAVA:
+    GOOD:
+      - { itemId: GRAND_EXP_BOTTLE, weight: 5, amount: 4, maxAmount: 8, skillXp: 25 }
+      - { itemId: SILVER_MAGMAFISH, weight: 3, amount: 2, maxAmount: 4, skillXp: 25 }
+      - { itemId: ENCHANTED_RED_SAND, weight: 10, amount: 16, maxAmount: 32, skillXp: 25 }
+      - { itemId: ENCHANTED_MYCELIUM, weight: 10, amount: 16, maxAmount: 32, skillXp: 25 }
+      - { itemId: SULPHUR, weight: 20, amount: 32, maxAmount: 64, skillXp: 25 }
+      - { itemId: ENCHANTED_QUARTZ, weight: 15, amount: 4, maxAmount: 8, skillXp: 25 }
+      - { itemId: ENCHANTED_GLOWSTONE_DUST, weight: 15, amount: 4, maxAmount: 8, skillXp: 25 }
+      - { itemId: FLAMES, weight: 5, amount: 1, skillXp: 25 }
+      - { itemId: COINS, weight: 10, amount: 25000, maxAmount: 50000, skillXp: 25 }
+    GREAT:
+      - { itemId: ENCHANTED_MAGMA_CREAM, weight: 80, amount: 16, skillXp: 25 }
+      - { itemId: ENCHANTED_BLAZE_POWDER, weight: 80, amount: 16, skillXp: 25 }
+      - { itemId: ENCHANTED_NETHER_WART, weight: 80, amount: 64, skillXp: 25 }
+      - { itemId: ENCHANTED_COAL, weight: 60, amount: 64, skillXp: 25 }
+      - { itemId: TITANIC_EXP_BOTTLE, weight: 50, amount: 1, skillXp: 25 }
+      - { itemId: ENCHANTED_RED_SAND, weight: 100, amount: 64, skillXp: 25 }
+      - { itemId: ENCHANTED_MYCELIUM, weight: 100, amount: 64, skillXp: 25 }
+      - { itemId: ENCHANTED_SULPHUR, weight: 50, amount: 16, skillXp: 25 }
+      - { itemId: ENCHANTED_QUARTZ, weight: 80, amount: 32, skillXp: 25 }
+      - { itemId: ENCHANTED_GLOWSTONE_DUST, weight: 80, amount: 32, skillXp: 25 }
+      - { itemId: ENCHANTED_BLAZE_ROD, weight: 40, amount: 1, skillXp: 25 }
+      - { itemId: WHIPPED_MAGMA_CREAM, weight: 40, amount: 1, skillXp: 25 }
+      - { itemId: FLAMES, weight: 50, amount: 4, maxAmount: 8, skillXp: 25 }
+      - { itemId: COINS, weight: 5, amount: 100000, maxAmount: 250000, skillXp: 25 }
+    OUTSTANDING:
+      - { itemId: COINS, weight: 25, amount: 500000, maxAmount: 1000000, skillXp: 25 }
+      - { itemId: FLAMES, weight: 50, amount: 16, skillXp: 25 }

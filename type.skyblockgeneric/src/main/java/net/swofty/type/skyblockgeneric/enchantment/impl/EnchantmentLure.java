@@ -1,8 +1,6 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
 import lombok.NonNull;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
-import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -15,12 +13,7 @@ import java.util.Map;
 public class EnchantmentLure implements Ench, EnchFromTable {
     @Override
     public String getDescription(int level) {
-        return "Grants <b>+" + (level * 4) + "☂ Fishing Speed<7>.";
-    }
-
-    @Override
-    public ItemStatistics getStatistics(int level) {
-        return ItemStatistics.builder().withBase(ItemStatistic.FISHING_SPEED, level * 4.0).build();
+        return "Reduces the time to catch something by <a>" + level * 5 + "%<7>.";
     }
 
     @Override

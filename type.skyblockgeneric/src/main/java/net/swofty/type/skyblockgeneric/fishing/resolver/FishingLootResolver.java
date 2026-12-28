@@ -91,22 +91,8 @@ public final class FishingLootResolver {
         if (tableOpt.isEmpty()) return DEFAULT_CATCH;
         FishingTableDefinition table = tableOpt.get();
 
-        List<FishingTableDefinition.LootEntry> pool = table.items();
-        double treasureChance = getTotalStatistic(context, ItemStatistic.TREASURE_CHANCE);
-        if (context.bait() != null) {
-            treasureChance += context.bait().getTreasureChanceBonus();
-        }
-        if (context.sinker() != null && context.sinker().isBayouTreasureToJunk()) {
-            treasureChance += 10.0D;
-        }
-
-        if (!table.treasures().isEmpty() && rollChance("treasure", treasureChance)) {
-            pool = context.sinker() != null && context.sinker().isBayouTreasureToJunk() ? table.junk() : table.treasures();
-            return pick(pool, true).orElse(DEFAULT_CATCH);
-        }
-
-        return pick(pool, false)
-            .or(() -> table.junk().isEmpty() ? Optional.empty() : pick(table.junk(), false))
+        return TreasureResolver.resolve(context, table)
+            .or(() -> pick(table.items(), false))
             .orElse(DEFAULT_CATCH);
     }
 
@@ -166,7 +152,7 @@ public final class FishingLootResolver {
     }
 
     private static double getTotalStatistic(FishingContext context, ItemStatistic statistic) {
-        double total = context.rod().getAttributeHandler().getStatistics().getOverall(statistic)
+        double total = context.player().getStatistics().allStatistics().getOverall(statistic)
             + FishingRodPartService.getStatistics(context.rod()).getOverall(statistic);
         total += context.hotspotBuffs().getOverall(statistic);
         if (context.bait() != null) {

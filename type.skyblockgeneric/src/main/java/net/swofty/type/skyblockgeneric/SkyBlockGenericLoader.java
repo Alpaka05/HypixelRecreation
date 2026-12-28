@@ -66,6 +66,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
+import net.swofty.type.skyblockgeneric.fishing.registry.TreasureRegistry;
 import net.swofty.type.skyblockgeneric.furniture.Furniture;
 import net.swofty.type.skyblockgeneric.hunting.HuntrapService;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
@@ -191,6 +192,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
             Logger.error("Failed to scan for YAML files", e);
         }
         FishingRegistry.loadAll();
+        TreasureRegistry.loadAll();
         SlayerRegistry.loadAll();
 
         /**

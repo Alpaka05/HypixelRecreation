@@ -57,6 +57,7 @@ public class LavaCatchResolver {
 
     private static Optional<CatchPayload> rollTrophyFish(FishingContext context, ItemStatistics statistics) {
         if (HypixelConst.getTypeLoader().getType() != ServerType.SKYBLOCK_CRIMSON_ISLE) return Optional.empty();
+        if (context.hook() != null && context.hook().isTreasureOnly()) return Optional.empty();
 
         double trophyChance = statistics.getOverall(ItemStatistic.TROPHY_FISH_CHANCE);
         if (context.bait() != null) trophyChance += context.bait().getTrophyFishChanceBonus();

@@ -6,6 +6,7 @@ import net.swofty.type.skyblockgeneric.entity.FishingHook;
 import net.swofty.type.skyblockgeneric.fishing.item.FishingItemSupport;
 import net.swofty.type.skyblockgeneric.fishing.FishingService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
+import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 
 public class FishingRodComponent extends SkyBlockItemComponent {
 
@@ -31,6 +32,10 @@ public class FishingRodComponent extends SkyBlockItemComponent {
 						String itemId = item.getAttributeHandler().getPotentialType() == null ? null : item.getAttributeHandler().getPotentialType().name();
                         var metadata = FishingItemSupport.getRodMetadata(itemId);
                         if (metadata != null && metadata.getLegacyConversionTarget() != null) {
+							return;
+						}
+						if (metadata != null && player.getSkills().getCurrentLevel(SkillCategories.FISHING) < metadata.getRequiredFishingLevel()) {
+							player.sendMessage("<c>❣ Requires Fishing Skill {}.", metadata.getRequiredFishingLevel());
 							return;
 						}
 						new FishingHook(player, item).spawn(player.getInstance());
