@@ -63,6 +63,7 @@ public class RyanScene {
 		}
 
 		HypixelNPC.PlayerNPCCache npcCache = HypixelNPC.getPerPlayerNPCs().get(player.getUuid());
+		if (npcCache == null) return;
 		Entity entity = npcCache.getEntityImpls().get(ryan);
 
 		Pos pos = ryan.getParameters().position(player);
