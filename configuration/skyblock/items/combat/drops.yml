@@ -282,11 +282,14 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/tessalated_ender_pearl
   - id: MAGMA_URCHIN
     rarity: EPIC
-    material: FIRE_CHARGE
+    material: PAPER
     name: "Magma Urchin"
     components:
       - id: SELLABLE
         value: 1.0
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/power_stones/magma_urchin
+      - id: POWER_STONE
   - id: MOLTEN_CUBE
     material: PAPER
     name: "Molten Cube"

@@ -9,7 +9,6 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.attribute.Attribute;
-import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.timer.ExecutionType;
 import net.minestom.server.timer.Scheduler;
@@ -27,6 +26,9 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
 import net.swofty.type.generic.utility.ScheduleUtility;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
+import net.swofty.type.skyblockgeneric.accessory.BagPower;
+import net.swofty.type.skyblockgeneric.accessory.TuningStat;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -48,7 +50,7 @@ import net.swofty.type.skyblockgeneric.fishing.ship.FishingShipService;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.TieredTalismansRegistry;
+import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.IslandStatisticsComponent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
@@ -89,7 +91,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class PlayerStatistics {
     private static final Map<Player, BossBar> barCache = new ConcurrentHashMap<>();
@@ -156,7 +157,7 @@ public class PlayerStatistics {
 
         ItemStatistics total = ItemStatistics.builder().build();
         for (SkyBlockItem item : armorPieces) {
-            if (item.hasComponent(ConstantStatisticsComponent.class) || !ItemRequirementsComponent.canUse(item, player))
+            if (hasConstantStatistics(item) || !ItemRequirementsComponent.canUse(item, player))
                 continue;
 
             total = ItemStatistics.add(total, itemStatistics(item, causer, enemy));
@@ -237,7 +238,7 @@ public class PlayerStatistics {
     public ItemStatistics mainHandStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
         SkyBlockItem item = getMainHandItem();
 
-        if (item.hasComponent(ConstantStatisticsComponent.class))
+        if (hasConstantStatistics(item))
             return ItemStatistics.empty();
         if (item.hasComponent(StandardItemComponent.class)) {
             StandardItemComponent standardItem = item.getComponent(StandardItemComponent.class);
@@ -430,11 +431,17 @@ public class PlayerStatistics {
                 StatisticSourceType.PET, StatisticModifierType.BASIC, null, pet.getMaterial(), texture(pet));
         }
 
-        for (SkyBlockItem accessory : findActiveAccessories()) {
+        for (SkyBlockItem accessory : player.getEffectiveAccessories()) {
             if (AccessoryToggle.isEnabled(accessory)) addItemModifiers(modifiers, accessory, StatisticSourceType.ACCESSORY_BAG);
         }
         addModifier(modifiers, "Accessory Abilities", AccessoryEffects.statistics(player, null),
                 StatisticSourceType.ACCESSORY_BAG, StatisticModifierType.ABILITY_PASSIVE, null, Material.REDSTONE, null);
+        BagPower power = player.getAccessoryPowers().getSelected();
+        int accessoryPower = player.getMagicalPower();
+        addModifier(modifiers, power.getDisplayName(), power.statistics(accessoryPower),
+            StatisticSourceType.THAUMATURGIST_POWER, StatisticModifierType.PROGRESSION, null, Material.LAPIS_LAZULI, null);
+        addModifier(modifiers, "Tuning", tuningStatistics(accessoryPower),
+            StatisticSourceType.TUNING, StatisticModifierType.PROGRESSION, null, Material.COMPARATOR, null);
         modifiers.add(new StatisticModifier("Base Value", Material.NETHER_STAR, null,
             ItemStatistic.getOfAllBaseValues(), StatisticSourceType.INNATE, StatisticModifierType.INNATE, null));
         return modifiers;
@@ -456,10 +463,20 @@ public class PlayerStatistics {
         return new SkyBlockItem(player.getInventory().getItemStack(player.getHeldSlot()));
     }
 
+    /** Accessories work from anywhere in the inventory, so they add nothing on top when held or worn. */
+    private static boolean hasConstantStatistics(SkyBlockItem item) {
+        return item.hasComponent(ConstantStatisticsComponent.class) || item.hasComponent(AccessoryComponent.class);
+    }
+
+    private ItemStatistics tuningStatistics(int accessoryPower) {
+        return TuningStat.statistics(TuningStat.limit(player.getAccessoryPowers().getTuning(),
+                accessoryPower / AccessoryPower.POWER_PER_TUNING_POINT));
+    }
+
     private void addItemModifiers(List<StatisticModifier> modifiers, SkyBlockItem item, StatisticSourceType sourceType) {
         if (item == null || item.isAir()
             || (sourceType == StatisticSourceType.ARMOR && !ItemRequirementsComponent.canUse(item, player))
-            || (item.hasComponent(ConstantStatisticsComponent.class)
+            || (hasConstantStatistics(item)
             && sourceType != StatisticSourceType.ACCESSORY_BAG)) return;
         String parent = item.getDisplayName();
         Material material = item.getMaterial();
@@ -589,8 +606,10 @@ public class PlayerStatistics {
     }
 
     public void updateAccessoryStatistics() {
-        List<SkyBlockItem> accessories = findActiveAccessories();
-        ItemStatistics total = ItemStatistics.empty();
+        int accessoryPower = player.getMagicalPower();
+        List<SkyBlockItem> accessories = player.getEffectiveAccessories();
+        ItemStatistics total = ItemStatistics.add(tuningStatistics(accessoryPower),
+                player.getAccessoryPowers().getSelected().statistics(accessoryPower));
         for (SkyBlockItem item : accessories) {
             if (!AccessoryToggle.isEnabled(item)) continue;
             total = ItemStatistics.add(total, itemStatistics(item, null, null));
@@ -601,31 +620,6 @@ public class PlayerStatistics {
                 .map(item -> item.getAttributeHandler().getPotentialType())
                 .filter(Objects::nonNull)
                 .collect(Collectors.toUnmodifiableSet());
-    }
-
-    /**
-     * The accessories in the inventory and the bag that count: of a family only the highest tier, and none
-     * whose requirement the player does not meet.
-     */
-    private List<SkyBlockItem> findActiveAccessories() {
-        Map<Object, SkyBlockItem> active = new LinkedHashMap<>();
-        Stream.concat(
-                Arrays.stream(player.getInventory().getItemStacks())
-                        .filter(SkyBlockItem::isSkyBlockItem)
-                        .map(SkyBlockItem::new),
-                player.getAccessoryBag().getAllAccessories().stream()
-        ).forEach(item -> {
-            ItemType type = item.getAttributeHandler().getPotentialType();
-            if (type == null || !item.hasComponent(ConstantStatisticsComponent.class)) return;
-            if (item.hasComponent(ItemRequirementsComponent.class)
-                    && !item.getComponent(ItemRequirementsComponent.class).canUse(player)) return;
-
-            TieredTalismansRegistry family = TieredTalismansRegistry.getTieredTalisman(type);
-            active.merge(family != null && family.isTiered() ? family : type, item, (held, other) ->
-                    TieredTalismansRegistry.getTier(other.getAttributeHandler().getPotentialType())
-                            > TieredTalismansRegistry.getTier(held.getAttributeHandler().getPotentialType()) ? other : held);
-        });
-        return List.copyOf(active.values());
     }
 
     /** Everything an item grants, including the boost of Dungeon items while inside The Catacombs. */

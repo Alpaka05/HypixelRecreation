@@ -11,6 +11,8 @@ import net.swofty.type.generic.gui.v2.StatefulView;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
+import net.swofty.type.skyblockgeneric.accessory.BagPower;
+import net.swofty.type.skyblockgeneric.accessory.BagPowerText;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointLoadouts;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
@@ -53,8 +55,8 @@ public class GUILoadouts implements StatefulView<GUILoadouts.LoadoutsState> {
                     (_, c) -> c.push(new GUIWardrobe()));
         }
         layout.slot(21, (s, c) -> currentPet((SkyBlockPlayer) c.player()), (_, c) -> c.push(new GUIPets()));
-        layout.slot(27, powerStone());
-        layout.slot(36, statsTuning());
+        layout.slot(27, powerStone(player));
+        layout.slot(36, BagPowerText.tuningItem(player));
 
         int start = state.page * LOADOUT_SLOTS.length;
         int unlocked = LoadoutManager.unlockedLoadouts(player);
@@ -205,39 +207,19 @@ public class GUILoadouts implements StatefulView<GUILoadouts.LoadoutsState> {
                 Text.of("<e>Click to view!")));
     }
 
-    private static ItemStack.Builder powerStone() {
-        return ItemStacks.item(Material.LAPIS_LAZULI, 1, """
-                <a>Power Stone
-                <7>Choose your selected Power Stone.
-
-                <7>Current: <a>Inspired
-
-                <7>Stats:
-                <c>+31.02 Health
-                <a>+22.15 Defense
-                <c>+88.62 Strength
-                <9>+17.72 Crit Chance
-                <9>+66.46 Crit Damage
-                <b>+299.09 Intelligence
-
-                <e>Click to view!""");
-    }
-
-    private static ItemStack.Builder statsTuning() {
-        return ItemStacks.item(Material.COMPARATOR, 1, """
-                <a>Stats Tuning
-                <7>Optimize your build to your liking by using
-                <e>Tuning Points<7>.
-
-                <7>Every <6>10 MP <7>grants <e>1 Tuning Point<7>.
-
-                <7>Magical Power: <6>425
-                <7>Tuning Points: <e>42
-
-                <7>Your tuning:
-                <b>+84 Intelligence
-
-                <e>Click to view!""");
+    private static ItemStack.Builder powerStone(SkyBlockPlayer player) {
+        BagPower power = player.getAccessoryPowers().getSelected();
+        List<Text> lore = new ArrayList<>(List.of(
+                Text.of("<7>Choose your selected Power Stone."),
+                Text.empty(),
+                Text.of("<7>Current: <a>{}", power.getDisplayName())));
+        List<Text> statistics = BagPowerText.statistics(power.statistics(player.getMagicalPower()));
+        if (!statistics.isEmpty()) {
+            lore.add(Text.empty());
+            lore.add(Text.of("<7>Stats:"));
+            lore.addAll(statistics);
+        }
+        return ItemStacks.item(Material.LAPIS_LAZULI, 1, Text.of("<a>Power Stone"), lore);
     }
 
     public record LoadoutsState(int page) {

@@ -10,11 +10,15 @@ import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.swofty.commons.StringUtility;
+import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.gui.inventory.item.GUIItem;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryPowers;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
@@ -135,6 +139,20 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
                 }
             });
         }
+        set(new GUIClickableItem(31) {
+            @Override
+            public void run(InventoryPreClickEvent e, HypixelPlayer p) {
+                SkyBlockPlayer player = (SkyBlockPlayer) p;
+                AccessoryBagService.advanceCommunityUpgrade(player.getAccessoryPowers(), System.currentTimeMillis());
+                AccessoryBagService.savePowers(player);
+                new GUIAccountAndProfileUpgrades().open(player);
+            }
+
+            @Override
+            public ItemStack.Builder getItem(HypixelPlayer p) {
+                return accessoryBagUpgrade(((SkyBlockPlayer) p).getAccessoryPowers());
+            }
+        });
         set(new GUIClickableItem(49) {
             @Override
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
@@ -168,6 +186,38 @@ public class GUIAccountAndProfileUpgrades extends HypixelInventoryGUI {
         });
         updateItemStacks(getInventory(), getPlayer());
     }
+
+    private static ItemStack.Builder accessoryBagUpgrade(DatapointAccessoryPowers.AccessoryPowers powers) {
+        long left = powers.getCommunityUpgradeEnd() - System.currentTimeMillis();
+        int slots = powers.getCommunityUpgrades() * AccessoryBagService.SLOTS_PER_UPGRADE;
+        Text status;
+        if (AccessoryBagService.canStartCommunityUpgrade(powers)) {
+            status = Text.of("""
+                    <7>Next: <a>+{} slots
+                    <7>Cost: <a>Free
+                    <7>Duration: <b>{} days
+
+                    <e>Click to start upgrade!""", slots + AccessoryBagService.SLOTS_PER_UPGRADE,
+                    AccessoryBagService.communityUpgradeDays(powers));
+        } else if (powers.getCommunityUpgradeEnd() == 0) {
+            status = Text.of("<a>Maxed out!");
+        } else if (left > 0) {
+            status = Text.of("<7>Time left: <b>{}", StringUtility.formatTimeLeft(left));
+        } else {
+            status = Text.of("<e>Click to claim!");
+        }
+        return ItemStacks.head("961a918c0c49ba8d053e522cb91abc74689367b4d8aa06bfc1ba9154730985ff",
+                Text.of("<a>Accessory Bag"), Text.of("""
+                        <8>Profile Upgrade
+
+                        <7>Unlock extra slots in your
+                        <a>Accessory Bag<7>.
+
+                        <7>Current: <a>+{} slots
+
+                        {}""", slots, status).lines());
+    }
+
     @Override
     public boolean allowHotkeying() {
         return false;

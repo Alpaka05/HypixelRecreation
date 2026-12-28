@@ -13,7 +13,8 @@ import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.item.ConfigurableSkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.TieredTalismansRegistry;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import net.swofty.type.skyblockgeneric.item.components.CustomDisplayNameComponent;
 import net.swofty.type.skyblockgeneric.item.components.GemstoneImplComponent;
 import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
@@ -137,8 +138,10 @@ public final class CentauriItemCatalog {
             return new Family(gem.getGemstone().name(), gem.getGemRarity().ordinal());
         }
 
-        TieredTalismansRegistry talismans = type == null ? null : TieredTalismansRegistry.getTieredTalisman(type);
-        if (talismans != null) return new Family(talismans.name(), List.of(talismans.getTalismans()).indexOf(type));
+        if (AccessoryPower.isAccessory(item)) {
+            AccessoryRegistry.Tier accessory = AccessoryRegistry.tierOf(type);
+            if (!accessory.family().equals(type.name())) return new Family(accessory.family(), accessory.tier());
+        }
 
         int tier = 0;
         ItemType basic = type;

@@ -26,6 +26,7 @@ import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCrimsonIsle;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryBag;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryPowers;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointArcheryPractice;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAuctionEscrow;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAuctionStatistics;
@@ -601,6 +602,9 @@ public class SkyBlockDataHandler extends DataHandler {
 
         ACCESSORY_BAG("accessory_bag", false, false, false,
                 DatapointAccessoryBag.class, new DatapointAccessoryBag("accessory_bag")),
+
+        ACCESSORY_POWERS("accessory_powers", false, false, false,
+                DatapointAccessoryPowers.class, new DatapointAccessoryPowers("accessory_powers")),
 
         SACK_OF_SACKS("sack_of_sacks", false, false, false,
                 DatapointSackOfSacks.class, new DatapointSackOfSacks("sack_of_sacks")),

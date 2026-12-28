@@ -34,6 +34,8 @@ public enum ItemType {
 
   ABYSSAL_LEGGINGS,
 
+  ACACIA_BIRDHOUSE,
+
   ACACIA_BOAT,
 
   ACACIA_BUTTON,
@@ -412,6 +414,8 @@ public enum ItemType {
 
   BEASTSLAYERS_CODEX,
 
+  BEATING_HEART,
+
   BEEF,
 
   BEETROOT,
@@ -788,6 +792,8 @@ public enum ItemType {
 
   BROWN_WOOL,
 
+  BUBBA_BLISTER,
+
   BUBBLEGUM,
 
   BUCKET_OF_DYE,
@@ -1096,6 +1102,8 @@ public enum ItemType {
 
   CHISELED_STONE_BRICKS,
 
+  CHOCOLATE_CHIP,
+
   CHRONO_PICKAXE,
 
   CHUM,
@@ -1382,6 +1390,8 @@ public enum ItemType {
 
   DARK_OAK_WOOD,
 
+  DARK_ORB,
+
   DARK_PRISMARINE,
 
   DARK_PURPLE_DYE,
@@ -1476,6 +1486,8 @@ public enum ItemType {
 
   DIAMOND_ESSENCE,
 
+  DIAMOND_FLESH,
+
   DIAMOND_FLYFISH,
 
   DIAMOND_GOLDEN_FISH,
@@ -1562,6 +1574,8 @@ public enum ItemType {
 
   DISPENSER,
 
+  DISPLACED_LEECH,
+
   DITTO_BLOB,
 
   DIVAN_ALLOY,
@@ -1638,6 +1652,10 @@ public enum ItemType {
 
   EARTH_SHARD,
 
+  ECCENTRIC_PAINTING,
+
+  ECCENTRIC_PAINTING_BUNDLE,
+
   ECTOPLASM,
 
   EDIBLE_MACE,
@@ -1663,6 +1681,10 @@ public enum ItemType {
   ELEGANT_TUXEDO_LEGGINGS,
 
   ELEPHANT_PET,
+
+  ELLES_LAVA_ROD,
+
+  ELLES_PICKAXE,
 
   EMBER_BOOTS,
 
@@ -2004,6 +2026,8 @@ public enum ItemType {
 
   ENDER_GAUNTLET,
 
+  ENDER_MONOCLE,
+
   ENDER_NECKLACE,
 
   ENDER_PEARL,
@@ -2036,6 +2060,8 @@ public enum ItemType {
 
   END_STONE_MINION,
 
+  END_STONE_SHULKER,
+
   END_STONE_SWORD,
 
   END_SWORD,
@@ -2047,6 +2073,8 @@ public enum ItemType {
   ENTROPY_SUPPRESSOR,
 
   EON_PICKAXE,
+
+  EPIC_KUUDRA_CHUNK,
 
   ETERNAL_FLAME_RING,
 
@@ -2556,6 +2584,8 @@ public enum ItemType {
 
   GLACITE_LEGGINGS,
 
+  GLACITE_SHARD,
+
   GLASS,
 
   GLASS_BOTTLE,
@@ -2990,6 +3020,8 @@ public enum ItemType {
 
   HOPPER_MINECART,
 
+  HORNS_OF_TORMENT,
+
   HORN_OF_TAURUS,
 
   HORSEMAN_CANDLE,
@@ -3340,6 +3372,12 @@ public enum ItemType {
 
   KNOCKOFF_COLA,
 
+  KUUDRAS_HEART,
+
+  KUUDRAS_KIDNEY,
+
+  KUUDRAS_LUNG,
+
   KUUDRA_BURNING_TIER_KEY,
 
   KUUDRA_FIERY_TIER_KEY,
@@ -3356,7 +3394,11 @@ public enum ItemType {
 
   KUUDRA_PET,
 
+  KUUDRA_SHOP_ITEM,
+
   KUUDRA_TEETH,
+
+  KUUDRA_TENTACLE,
 
   KUUDRA_TIER_KEY,
 
@@ -3449,6 +3491,8 @@ public enum ItemType {
   LEECH_SUCKER,
 
   LEECH_SWORD,
+
+  LEGENDARY_KUUDRA_CHUNK,
 
   LEGEND_ROD,
 
@@ -3636,6 +3680,8 @@ public enum ItemType {
 
   MANA_DISINTEGRATOR,
 
+  MANDRAA,
+
   MANGCORE,
 
   MANGROVE_BOAT,
@@ -3813,6 +3859,8 @@ public enum ItemType {
   MINER_OUTFIT_LEGGINGS,
 
   MINE_AFFINITY_TALISMAN,
+
+  MINIATURE_NUKE,
 
   MINING_EXP_BOOST_COMMON,
 
@@ -4069,6 +4117,8 @@ public enum ItemType {
   OBSIDIAN_CHESTPLATE,
 
   OBSIDIAN_MINION,
+
+  OBSIDIAN_TABLET,
 
   OCEAN_DYE,
 
@@ -4414,6 +4464,8 @@ public enum ItemType {
 
   POWER_WITHER_LEGGINGS,
 
+  PRECIOUS_PEARL,
+
   PRECURSOR_DRONE_PET,
 
   PRECURSOR_GEAR,
@@ -4600,6 +4652,8 @@ public enum ItemType {
 
   RARE_HOOK,
 
+  RARE_KUUDRA_CHUNK,
+
   RAT_PET,
 
   RAW_BEEF,
@@ -4783,6 +4837,8 @@ public enum ItemType {
   RING_POTION_AFFINITY,
 
   ROBOTRON_REFLECTOR,
+
+  ROCK_CANDY,
 
   ROCK_GEMSTONE,
 
@@ -6044,6 +6100,8 @@ public enum ItemType {
 
   SUNFLOWER,
 
+  SUNFLOWER_BUTTER,
+
   SUNFLOWER_DYE,
 
   SUNFLOWER_OIL,
@@ -6133,6 +6191,8 @@ public enum ItemType {
   TAURUS_HELMET,
 
   TENDER_WOOD,
+
+  TENTACLE_DYE,
 
   TENTACLE_MEAT,
 
@@ -6274,6 +6334,8 @@ public enum ItemType {
 
   UNCOMMON_HOOK,
 
+  UNCOMMON_KUUDRA_CHUNK,
+
   UNDEAD_BOW,
 
   UNDEAD_CATALYST,
@@ -6325,6 +6387,8 @@ public enum ItemType {
   VINES,
 
   VINESAP,
+
+  VITAMIN_DEATH,
 
   VOIDEDGE_KATANA,
 
@@ -6439,6 +6503,8 @@ public enum ItemType {
   WHEAT_CRYSTAL,
 
   WHEAT_MINION,
+
+  WHEEL_OF_FATE,
 
   WHIPPED_MAGMA_CREAM,
 

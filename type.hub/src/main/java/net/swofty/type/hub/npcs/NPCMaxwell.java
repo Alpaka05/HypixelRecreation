@@ -1,11 +1,18 @@
 package net.swofty.type.hub.npcs;
 
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
+import net.swofty.type.generic.entity.npc.NPCOption;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
-import net.swofty.type.hub.gui.GUIMaxwell;
+import net.swofty.type.hub.gui.maxwell.GUIMaxwell;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+
+import java.util.List;
+import java.util.stream.Stream;
 
 public class NPCMaxwell extends HypixelNPC {
 
@@ -40,7 +47,51 @@ public class NPCMaxwell extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        new GUIMaxwell().open(e.player());
+        SkyBlockPlayer player = (SkyBlockPlayer) e.player();
+        if (isInDialogue(player)) return;
+        if (player.getAccessoryPowers().isMetMaxwell()) {
+            player.openView(new GUIMaxwell());
+            return;
+        }
+        setDialogue(player, "hello").thenRun(() -> offer(player, "Ok, then what?",
+                () -> setDialogue(player, "accessory-power").thenRun(() -> offer(player, "Accessory Power?",
+                        () -> setDialogue(player, "stats").thenRun(() -> offer(player, "That's amazing!",
+                                () -> setDialogue(player, "magic").thenRun(() -> {
+                                    player.getAccessoryPowers().setMetMaxwell(true);
+                                    AccessoryBagService.savePowers(player);
+                                    player.openView(new GUIMaxwell());
+                                })))))));
     }
 
+    private static void offer(SkyBlockPlayer player, String answer, Runnable action) {
+        NPCOption.sendOption(player, "maxwell", true, List.of(NPCOption.Option.builder()
+                .key("next")
+                .color(NamedTextColor.GREEN)
+                .bold(false)
+                .name(answer)
+                .action(_ -> action.run())
+                .build()));
+    }
+
+    @Override
+    public DialogueSet[] dialogues(HypixelPlayer player) {
+        return Stream.of(
+                DialogueSet.builder().key("hello").lines(
+                        "Accessories are <6><k>X</k> magical <f><k>X</k> pieces of gear.",
+                        "To truly harness their power, collect as many as possible and store them in your <a>Accessory Bag<f>!"
+                ).build(),
+                DialogueSet.builder().key("accessory-power").lines(
+                        "On top of their existing abilities, each accessory makes your <a>Accessory Bag <f>more powerful!",
+                        "Accessories add some <6><l>ACCESSORY POWER</l> <f>to the bag depending on their <d>rarity<f>."
+                ).build(),
+                DialogueSet.builder().key("stats").lines(
+                        "Yes! The more <6>Accessory Power<f>, the more stats like <c>❤ Health <f>or <b>✎ Intelligence <f>you get from your <a>Accessory Bag<f>."
+                ).build(),
+                DialogueSet.builder().key("magic").lines(
+                        "No, it's <6>magic<f>!",
+                        "Even better, YOU choose what stats you get!",
+                        "Check it out!"
+                ).build()
+        ).toArray(DialogueSet[]::new);
+    }
 }

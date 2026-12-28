@@ -13,16 +13,6 @@ items:
       - id: SKULL_HEAD
         texture: 5c87f59b02886fef594eaebb46dc337aabb845b2c41bb4d238c12607d8a09544
       - id: TRACKED_UNIQUE
-  - id: MANDRAA
-    material: PAPER
-    name: "Mandraa"
-    rarity: RARE
-    components:
-      - id: POWER_STONE
-      - id: SELLABLE
-        value: 1
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/mandraa
   - id: TENTACLE_DYE
     material: BLUE_DYE
     rarity: LEGENDARY

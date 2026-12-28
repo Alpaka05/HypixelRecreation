@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric;
 
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetAbilityRegistry;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -197,6 +198,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         } catch (IOException e) {
             Logger.error("Failed to load item upgrade costs", e);
         }
+        AccessoryRegistry.load();
         FishingRegistry.loadAll();
         TreasureRegistry.loadAll();
         SlayerRegistry.loadAll();

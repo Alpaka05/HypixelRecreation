@@ -1,38 +1,38 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem;
 import net.swofty.commons.protocol.Serializer;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.TieredTalismansRegistry;
 import org.jetbrains.annotations.Nullable;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryBag.PlayerAccessoryBag> {
     public static Serializer<DatapointAccessoryBag.PlayerAccessoryBag> serializer = new Serializer<>() {
         @Override
         public String serialize(DatapointAccessoryBag.PlayerAccessoryBag value) {
-            Map<String, String> serialized = new HashMap<>();
+            JSONObject serialized = new JSONObject();
 
-            serialized.put("discoveredAccessories", new JSONObject(value.getDiscoveredAccessories()).toString());
+            serialized.put("discoveredAccessories", value.getDiscoveredAccessories().stream().map(ItemType::name).toList());
 
             for (Map.Entry<Integer, SkyBlockItem> entry : value.getAccessoryMap().entrySet()) {
                 serialized.put(String.valueOf(entry.getKey()),
                         entry.getValue().toUnderstandable().serialize());
             }
 
-            return new JSONObject(serialized).toString();
+            return serialized.toString();
         }
 
         @Override
@@ -43,11 +43,11 @@ public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryB
 
             for (String key : obj.keySet()) {
                 if (key.equals("discoveredAccessories")) {
-                    if (obj.isNull(key)) continue;
-                    if (obj.get(key) instanceof String) continue;
-                    if (obj.getJSONArray(key).isEmpty()) continue;
-                    for (Object o : obj.getJSONArray(key)) {
-                        discoveredAccessories.add(ItemType.valueOf(o.toString()));
+                    // Profiles saved before the list was stored as an array hold a string here
+                    if (!(obj.get(key) instanceof JSONArray discovered)) continue;
+                    for (Object o : discovered) {
+                        ItemType type = ItemType.get(o.toString());
+                        if (type != null) discoveredAccessories.add(type);
                     }
                     continue;
                 }
@@ -61,7 +61,7 @@ public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryB
 
         @Override
         public DatapointAccessoryBag.PlayerAccessoryBag clone(DatapointAccessoryBag.PlayerAccessoryBag value) {
-            return new DatapointAccessoryBag.PlayerAccessoryBag(value.getAccessoryMap(), value.getDiscoveredAccessories());
+            return new DatapointAccessoryBag.PlayerAccessoryBag(value.getAccessoryMap(), new ArrayList<>(value.getDiscoveredAccessories()));
         }
     };
 
@@ -74,12 +74,16 @@ public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryB
     }
 
     @Getter
-    @Setter
-    @AllArgsConstructor
     @NoArgsConstructor
     public static class PlayerAccessoryBag {
-        private Map<Integer, SkyBlockItem> accessoryMap = new HashMap<>();
+        /** The statistics of the accessories are calculated on another thread. */
+        private final Map<Integer, SkyBlockItem> accessoryMap = new ConcurrentHashMap<>();
         private List<ItemType> discoveredAccessories = new ArrayList<>();
+
+        public PlayerAccessoryBag(Map<Integer, SkyBlockItem> accessoryMap, List<ItemType> discoveredAccessories) {
+            this.accessoryMap.putAll(accessoryMap);
+            this.discoveredAccessories = discoveredAccessories;
+        }
 
         public @Nullable SkyBlockItem getInSlot(int slot) {
             return accessoryMap.get(slot);
@@ -90,47 +94,12 @@ public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryB
         }
 
         public List<SkyBlockItem> getUniqueAccessories() {
-            List<SkyBlockItem> accessories = new ArrayList<>(getAllAccessories());
-            Map<TieredTalismansRegistry, SkyBlockItem> highestTierTalismans = new HashMap<>();
-            Map<ItemType, SkyBlockItem> nonTieredAccessories = new HashMap<>();
-
-            for (SkyBlockItem accessory : accessories) {
-                ItemType itemType = accessory.getAttributeHandler().getPotentialType();
-                TieredTalismansRegistry talismanGroup = TieredTalismansRegistry.getTieredTalisman(itemType);
-
-                if (talismanGroup != null) {
-                    if (talismanGroup.isTiered()) {
-                        SkyBlockItem currentBest = highestTierTalismans.get(talismanGroup);
-                        ItemType currentBestType = currentBest != null ? currentBest.getAttributeHandler().getPotentialType() : null;
-
-                        int currentTier = currentBestType != null ? TieredTalismansRegistry.getTier(currentBestType) : -1;
-                        int newTier = TieredTalismansRegistry.getTier(itemType);
-
-                        if (currentBest == null || newTier > currentTier) {
-                            highestTierTalismans.put(talismanGroup, accessory);
-                        }
-                    } else {
-                        nonTieredAccessories.put(itemType, accessory);
-                    }
-                } else if (!accessory.isAir()) {
-                    nonTieredAccessories.put(itemType, accessory);
-                }
-            }
-
-            List<SkyBlockItem> result = new ArrayList<>(highestTierTalismans.values());
-            result.addAll(nonTieredAccessories.values());
-
-            return result;
+            return AccessoryPower.effective(accessoryMap.values());
         }
 
         public List<SkyBlockItem> getUniqueAccessories(Rarity rarity) {
-            List<SkyBlockItem> talismans = new ArrayList<>(List.of());
-            for (SkyBlockItem item : getUniqueAccessories()) {
-                if (rarity == item.getAttributeHandler().getEffectiveRarity()) {
-                    talismans.add(item);
-                }
-            }
-            return talismans;
+            return getUniqueAccessories().stream()
+                    .filter(accessory -> AccessoryPower.rarityOf(accessory) == rarity).toList();
         }
 
         public void addDiscoveredAccessory(ItemType type) {
@@ -147,6 +116,12 @@ public class DatapointAccessoryBag extends SkyBlockDatapoint<DatapointAccessoryB
         }
 
         public void setInSlot(int slot, SkyBlockItem item) {
+            accessoryMap.put(slot, item);
+        }
+
+        public void add(SkyBlockItem item) {
+            int slot = 0;
+            while (accessoryMap.containsKey(slot)) slot++;
             accessoryMap.put(slot, item);
         }
     }

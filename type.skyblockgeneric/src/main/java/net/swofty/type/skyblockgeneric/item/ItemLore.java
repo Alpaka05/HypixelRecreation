@@ -18,6 +18,8 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.StackingEnchant;
@@ -187,6 +189,12 @@ public class ItemLore {
 		ItemStatistics statistics = handler.getStatistics();
 		ItemStatistics gemstones = Gemstone.getStatistics(item);
 		TextBody.Section section = lore.section(LoreText.Sections.STATS);
+
+		if (AccessoryPower.isAccessory(item)) {
+			int multiplier = AccessoryRegistry.powerMultiplier(handler.getPotentialType());
+			section.line(Text.of("<7>Accessory Power: <6>+{}{}", AccessoryPower.of(item),
+					multiplier > 1 ? " (" + multiplier + "x)" : ""));
+		}
 
 		for (ItemStatistic statistic : item.hasComponent(AccessoryComponent.class)
 				? RENDERED_ACCESSORY_STATISTICS : RENDERED_STATISTICS) {

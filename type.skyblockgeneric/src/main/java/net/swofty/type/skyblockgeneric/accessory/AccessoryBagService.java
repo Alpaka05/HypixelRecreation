@@ -1,0 +1,162 @@
+package net.swofty.type.skyblockgeneric.accessory;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import net.minestom.server.item.ItemStack;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryBag;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryPowers;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
+import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
+import net.swofty.type.skyblockgeneric.hunting.AttributeId;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.causes.NewAccessoryLevelCause;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class AccessoryBagService {
+    public static final int MAX_JACOBUS_UPGRADES = 99;
+    public static final int SLOTS_PER_UPGRADE = 2;
+    private static final int DEFAULT_SLOTS = 18;
+    private static final int SLOTS_PER_COLLECTION_TIER = 6;
+    private static final int REDSTONE_MINER_SLOTS = 4;
+    private static final List<Integer> COMMUNITY_UPGRADE_DAYS = List.of(4, 6, 8, 10, 14, 18);
+    private static final AttributeId ACCESSORY_SIZE_ATTRIBUTE = AttributeId.parse("R34");
+    private static final List<CustomCollectionAward> COLLECTION_UPGRADES = List.of(
+            CustomCollectionAward.ACCESSORY_BAG, CustomCollectionAward.ACCESSORY_BAG_UPGRADE_1,
+            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_2, CustomCollectionAward.ACCESSORY_BAG_UPGRADE_3,
+            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_4, CustomCollectionAward.ACCESSORY_BAG_UPGRADE_5,
+            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_6, CustomCollectionAward.ACCESSORY_BAG_UPGRADE_7);
+
+    public enum PlaceResult {
+        PLACED,
+        NOT_AN_ACCESSORY,
+        BAG_FULL,
+        BETTER_ONE_IN_BAG
+    }
+
+    public static int totalSlots(SkyBlockPlayer player) {
+        DatapointAccessoryPowers.AccessoryPowers powers = player.getAccessoryPowers();
+        return DEFAULT_SLOTS + collectionSlots(player)
+                + powers.getJacobusUpgrades() * SLOTS_PER_UPGRADE
+                + powers.getCommunityUpgrades() * SLOTS_PER_UPGRADE
+                + (powers.isRedstoneMinerQuest() ? REDSTONE_MINER_SLOTS : 0)
+                + attributeSlots(player.getHuntingData());
+    }
+
+    private static int attributeSlots(DatapointHunting.HuntingData data) {
+        return data.level(ACCESSORY_SIZE_ATTRIBUTE) == 0 ? 0
+                : (int) AttributeEffectService.value(data, ACCESSORY_SIZE_ATTRIBUTE);
+    }
+
+    public static int collectionSlots(SkyBlockPlayer player) {
+        return (int) COLLECTION_UPGRADES.stream().filter(player::hasCustomCollectionAward).count()
+                * SLOTS_PER_COLLECTION_TIER;
+    }
+
+    public static boolean canStartCommunityUpgrade(DatapointAccessoryPowers.AccessoryPowers powers) {
+        return powers.getCommunityUpgradeEnd() == 0 && powers.getCommunityUpgrades() < COMMUNITY_UPGRADE_DAYS.size();
+    }
+
+    public static int communityUpgradeDays(DatapointAccessoryPowers.AccessoryPowers powers) {
+        return COMMUNITY_UPGRADE_DAYS.get(powers.getCommunityUpgrades());
+    }
+
+    /** Starts Elizabeth's next free upgrade, or claims the running one once its time is up. */
+    public static void advanceCommunityUpgrade(DatapointAccessoryPowers.AccessoryPowers powers, long now) {
+        if (canStartCommunityUpgrade(powers)) {
+            powers.setCommunityUpgradeEnd(now + TimeUnit.DAYS.toMillis(communityUpgradeDays(powers)));
+        } else if (powers.getCommunityUpgradeEnd() != 0 && powers.getCommunityUpgradeEnd() <= now) {
+            powers.setCommunityUpgradeEnd(0);
+            powers.setCommunityUpgrades(powers.getCommunityUpgrades() + 1);
+        }
+    }
+
+    /** The price of the next {@value #SLOTS_PER_UPGRADE} slots at Jacobus. */
+    public static long jacobusCost(int boughtUpgrades) {
+        return switch (boughtUpgrades) {
+            case 0 -> 100_000;
+            case 1 -> 250_000;
+            case 2 -> 500_000;
+            default -> Math.min(10_000_000, (boughtUpgrades - 1) * 500_000L);
+        };
+    }
+
+    /** Moves one accessory from the inventory into the bag, where it replaces a lower tier of its family. */
+    public static PlaceResult placeFromInventory(SkyBlockPlayer player, int inventorySlot) {
+        return placeFromInventory(player, inventorySlot, totalSlots(player));
+    }
+
+    static PlaceResult placeFromInventory(SkyBlockPlayer player, int inventorySlot, int totalSlots) {
+        ItemStack stack = player.getInventory().getItemStack(inventorySlot);
+        SkyBlockItem accessory = new SkyBlockItem(stack);
+        if (!AccessoryPower.isAccessory(accessory)) return PlaceResult.NOT_AN_ACCESSORY;
+        accessory.setAmount(1);
+
+        DatapointAccessoryBag.PlayerAccessoryBag bag = player.getAccessoryBag();
+        ItemType type = accessory.getAttributeHandler().getPotentialType();
+        List<SkyBlockItem> effective = bag.getUniqueAccessories();
+        Optional<Map.Entry<Integer, SkyBlockItem>> current = bag.getAccessoryMap().entrySet().stream()
+                .filter(entry -> effective.contains(entry.getValue()))
+                .filter(entry -> familyOf(entry.getValue()).equals(AccessoryRegistry.tierOf(type).family()))
+                .findFirst();
+
+        if (current.isPresent()) {
+            if (!AccessoryPower.canReplace(accessory, current.get().getValue())) return PlaceResult.BETTER_ONE_IN_BAG;
+            bag.setInSlot(current.get().getKey(), accessory);
+        } else {
+            if (bag.getAccessoryMap().size() >= totalSlots) return PlaceResult.BAG_FULL;
+            bag.add(accessory);
+        }
+        player.getInventory().setItemStack(inventorySlot, stack.consume(1));
+        current.ifPresent(replaced -> player.addAndUpdateItem(replaced.getValue()));
+
+        bag.addDiscoveredAccessory(type);
+        NewAccessoryLevelCause cause = SkyBlockLevelCause.getAccessoryCause(type);
+        if (cause != null) player.getSkyBlockExperience().addExperience(cause);
+        save(player);
+        return PlaceResult.PLACED;
+    }
+
+    /** @return false if the inventory has no room for the accessory */
+    public static boolean takeOut(SkyBlockPlayer player, int bagSlot) {
+        DatapointAccessoryBag.PlayerAccessoryBag bag = player.getAccessoryBag();
+        SkyBlockItem accessory = bag.getInSlot(bagSlot);
+        if (accessory == null) return true;
+        if (!player.canFitItem(accessory.getItemStack())) return false;
+        bag.removeFromSlot(bagSlot);
+        player.addAndUpdateItem(accessory);
+        save(player);
+        return true;
+    }
+
+    public static void learn(SkyBlockPlayer player, BagPower power) {
+        player.getAccessoryPowers().getLearned().add(power);
+        player.getAccessoryPowers().setSelected(power);
+        savePowers(player);
+    }
+
+    public static void savePowers(SkyBlockPlayer player) {
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ACCESSORY_POWERS, DatapointAccessoryPowers.class)
+                .setValue(player.getAccessoryPowers());
+        player.getStatistics().updateAccessoryStatistics();
+    }
+
+    private static void save(SkyBlockPlayer player) {
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ACCESSORY_BAG, DatapointAccessoryBag.class)
+                .setValue(player.getAccessoryBag());
+        player.getStatistics().updateAccessoryStatistics();
+    }
+
+    private static String familyOf(SkyBlockItem accessory) {
+        return AccessoryRegistry.tierOf(accessory.getAttributeHandler().getPotentialType()).family();
+    }
+}

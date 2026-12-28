@@ -5,8 +5,22 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.hub.gui.GUIJacobus;
+
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class NPCJacobus extends HypixelNPC {
+    private static final List<String> QUOTES = List.of(
+            "Empty pockets never held anyone back. Only empty heads and empty hearts can do that.",
+            "Wealth consists not in having great possessions, but in having few wants.",
+            "Coins isn't everything, but everything needs coins.",
+            "An investment in knowledge pays the best interest.",
+            "The real measure of your wealth is how much you'd be worth if you lost all your coins.",
+            "It's not the Steve who has too little, but the Steve who craves more, who is poor.",
+            "You must gain control over your coins or the lack of it will forever control you.",
+            "If you live for having it all, what you have is never enough.",
+            "Coins don't buy happiness, but it helps.");
 
     public NPCJacobus() {
         super(new HumanConfiguration() {
@@ -39,7 +53,7 @@ public class NPCJacobus extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        e.player().notImplemented();
+        sendNPCMessage(e.player(), QUOTES.get(ThreadLocalRandom.current().nextInt(QUOTES.size())));
+        e.player().openView(new GUIJacobus());
     }
-
 }

@@ -1,196 +1,233 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bags;
 
 import net.minestom.server.inventory.InventoryType;
+import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.swofty.commons.StringUtility;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.generic.gui.HypixelSignGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
-import net.swofty.type.generic.gui.v2.StatefulView;
+import net.swofty.type.generic.gui.v2.StatefulPaginatedView;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
-import net.swofty.type.generic.gui.v2.ViewSession;
+import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
-import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
-import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryBag;
+import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryCatalog;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
+import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.recipe.GUIRecipe;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.item.crafting.SkyBlockRecipe;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
-import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.SortedMap;
-import java.util.TreeMap;
+import java.util.Locale;
+import java.util.Set;
 
-public class GUIAccessoryBag implements StatefulView<GUIAccessoryBag.AccessoryBagState> {
-    private static final SortedMap<CustomCollectionAward, Integer> SLOTS_PER_UPGRADE = new TreeMap<>(Map.of(
-            CustomCollectionAward.ACCESSORY_BAG, 3,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_1, 9,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_2, 15,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_3, 21,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_4, 27,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_5, 33,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_6, 39,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_7, 45,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_8, 51,
-            CustomCollectionAward.ACCESSORY_BAG_UPGRADE_9, 57
-    ));
+/**
+ * Every accessory line has one slot, which shows the accessory in the bag or, as gray dye, the one that is missing.
+ */
+public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry, GUIAccessoryBag.State> {
+    /** @param bagSlot where the accessory is stored in the bag, null if it is missing */
+    public record Entry(SkyBlockItem accessory, @Nullable Integer bagSlot) {
+        private ItemType type() {
+            return accessory.getAttributeHandler().getPotentialType();
+        }
 
-    @Override
-    public ViewConfiguration<AccessoryBagState> configuration() {
-        return ViewConfiguration.withText(
-                (state, ctx) -> {
-                    SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-                    int totalSlots = getTotalSlots(player);
-                    int totalPages = Math.max(1, (int) Math.ceil((double) totalSlots / 45));
-                    return Text.key("gui_sbmenu.bags.accessory.title", state.page() + 1, totalPages);
-                },
-                InventoryType.CHEST_6_ROW
-        );
+        private @Nullable ItemType upgrade() {
+            AccessoryRegistry.Tier current = AccessoryRegistry.tierOf(type());
+            return AccessoryCatalog.families().getOrDefault(current.family(), List.of()).stream()
+                    .filter(type -> AccessoryRegistry.tierOf(type).tier() > current.tier())
+                    .findFirst().orElse(null);
+        }
+    }
+
+    public enum Sort {
+        ALPHABETICAL,
+        RARITY,
+        UPGRADES_FIRST,
+        MISSING_FIRST
+    }
+
+    public record State(List<Entry> items, int page, Sort sort, String query) implements PaginatedState<Entry> {
+        @Override
+        public State withPage(int page) {
+            return new State(items, page, sort, query);
+        }
+
+        @Override
+        public State withItems(List<Entry> items) {
+            return new State(items, page, sort, query);
+        }
     }
 
     @Override
-    public AccessoryBagState initialState() {
-        return new AccessoryBagState(0);
+    public State initialState() {
+        return new State(List.of(), 0, Sort.ALPHABETICAL, "");
     }
 
     @Override
-    public void layout(ViewLayout<AccessoryBagState> layout, AccessoryBagState state, ViewContext ctx) {
-        Components.fill(layout);
-        Components.close(layout, 49);
+    public ViewConfiguration<State> configuration() {
+        return ViewConfiguration.withText((state, _) -> Text.key("gui_sbmenu.bags.accessory.title", state.page() + 1,
+                Math.max(1, Math.ceilDiv(state.items().size(), DEFAULT_SLOTS.length))), InventoryType.CHEST_6_ROW);
+    }
+
+    @Override
+    public void onOpen(State state, ViewContext ctx) {
+        refresh(ctx, state);
+    }
+
+    @Override
+    protected void layoutCustom(ViewLayout<State> layout, State state, ViewContext ctx) {
+        SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
+        layout.slot(4, (_, _) -> ItemStacks.head("961a918c0c49ba8d053e522cb91abc74689367b4d8aa06bfc1ba9154730985ff",
+                Text.key("gui_sbmenu.bags.accessory_bag"),
+                Text.keyLines("gui_sbmenu.bags.accessory.info.lore", StringUtility.commaify(player.getMagicalPower()),
+                        player.getAccessoryBag().getAccessoryMap().size(), AccessoryBagService.totalSlots(player))));
+        layout.slot(47, ItemStacks.item(Material.REDSTONE_TORCH, 1,
+                Text.key("gui_sbmenu.bags.accessory.more_room"),
+                Text.keyLines("gui_sbmenu.bags.accessory.more_room.lore")));
         Components.back(layout, 48, ctx);
-
-        SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-        int page = state.page();
-        int totalSlots = getTotalSlots(player);
-        int slotsPerPage = 45;
-        int totalPages = Math.max(1, (int) Math.ceil((double) totalSlots / slotsPerPage));
-        int startIndex = page * slotsPerPage;
-        int endSlot = Math.min(totalSlots - startIndex, slotsPerPage);
-
-        // Editable slots for accessories
-        for (int i = 0; i < endSlot; i++) {
-            int absoluteSlot = i + startIndex;
-            SkyBlockItem item = player.getAccessoryBag().getInSlot(absoluteSlot);
-
-            layout.editable(i, (s, c) -> {
-                SkyBlockPlayer p = (SkyBlockPlayer) c.player();
-                if (item == null) {
-                    return ItemStack.builder(Material.AIR);
-                } else {
-                    return PlayerItemUpdater.playerUpdate(p, item.getItemStack());
-                }
-            }, (slot, oldItem, newItem, s) -> {
-                // Save happens on close
-            });
-        }
-
-        // Locked slots
-        for (int i = endSlot; i < slotsPerPage; i++) {
-            int slotIndex = i + startIndex;
-            CustomCollectionAward nextUpgrade = getUpgradeNeededForSlotIndex(slotIndex);
-            if (nextUpgrade != null) {
-                layout.slot(i, (s, c) -> ItemStacks.item(Material.RED_STAINED_GLASS_PANE, 1,
-                    Text.key("gui_sbmenu.bags.accessory.locked"),
-                    Text.keyLines("gui_sbmenu.bags.accessory.locked.lore", nextUpgrade.getDisplay())));
-            }
-        }
-
-        // Previous page
-        if (page > 0) {
-            layout.slot(45, (s, c) -> ItemStacks.item(Material.ARROW, 1,
-                            Text.key("gui_sbmenu.bags.accessory.previous_page"), List.of()),
-                    (click, c) -> c.session(AccessoryBagState.class).update(s -> s.withPage(s.page() - 1)));
-        }
-
-        // Next page
-        if (page < totalPages - 1) {
-            layout.slot(53, (s, c) -> ItemStacks.item(Material.ARROW, 1,
-                            Text.key("gui_sbmenu.bags.accessory.next_page"), List.of()),
-                    (click, c) -> c.session(AccessoryBagState.class).update(s -> s.withPage(s.page() + 1)));
-        }
+        Components.close(layout, 49);
+        layout.slot(50, ItemStacks.item(Material.OAK_SIGN, 1, Text.key("gui_sbmenu.bags.accessory.search"),
+                        Text.keyLines("gui_sbmenu.bags.accessory.search.lore")),
+                (_, c) -> new HypixelSignGUI(c.player()).open(new String[]{"Enter query", state.query()})
+                        .thenAccept(query -> {
+                            if (query != null) c.replace(this, new State(List.of(), 0, state.sort(), query));
+                        }));
+        layout.slot(51, sortItem(state.sort()), (click, c) -> {
+            int direction = isRightClick(click.click()) ? -1 : 1;
+            Sort next = Sort.values()[Math.floorMod(state.sort().ordinal() + direction, Sort.values().length)];
+            refresh(c, new State(List.of(), 0, next, state.query()));
+        });
     }
 
     @Override
-    public void onClose(AccessoryBagState state, ViewContext ctx, ViewSession.CloseReason reason) {
-        save((SkyBlockPlayer) ctx.player(), ctx, state.page());
+    protected ItemStack.Builder renderItem(Entry entry, int index, HypixelPlayer viewer) {
+        SkyBlockPlayer player = (SkyBlockPlayer) viewer;
+        ItemStack.Builder item = PlayerItemUpdater.playerUpdate(player, entry.accessory().getItemStack());
+        if (entry.bagSlot() == null) {
+            item = ItemStacks.item(Material.GRAY_DYE, 1, ItemStacks.nameText(item), ItemStacks.loreText(item));
+        }
+        List<Text> footer = new ArrayList<>();
+        footer.add(Text.empty());
+        if (entry.bagSlot() != null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_remove"));
+        if (recipeOf(entry) != null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_recipes"));
+        return footer.size() == 1 ? item : ItemStacks.appendLore(item, footer);
     }
 
     @Override
-    public boolean onBottomClick(net.swofty.type.generic.gui.v2.context.ClickContext<AccessoryBagState> click, ViewContext ctx) {
+    protected void onItemClick(ClickContext<State> click, ViewContext ctx, Entry entry, int index) {
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-        SkyBlockItem cursorItem = new SkyBlockItem(player.getInventory().getCursorItem());
-        SkyBlockItem clickedItem = new SkyBlockItem(player.getInventory().getItemStack(click.slot()));
-
-        if (isItemAllowed(cursorItem, player) && isItemAllowed(clickedItem, player)) {
-            return true;
+        if (isRightClick(click.click())) {
+            ItemType recipe = recipeOf(entry);
+            if (recipe != null) ctx.push(new GUIRecipe(recipe));
+            return;
         }
+        if (entry.bagSlot() == null || player.getAccessoryBag().getInSlot(entry.bagSlot()) != entry.accessory()) return;
+        if (!AccessoryBagService.takeOut(player, entry.bagSlot())) {
+            player.sendMessage(Text.key("gui_sbmenu.bags.accessory.msg.inventory_full"));
+            return;
+        }
+        refresh(ctx, click.state());
+    }
 
-        player.sendMessage(Text.key("gui_sbmenu.bags.accessory.msg.cannot_put"));
+    @Override
+    public boolean onBottomClick(ClickContext<State> click, ViewContext ctx) {
+        SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
+        if (player.getInventory().getItemStack(click.slot()).isAir()) return false;
+
+        switch (AccessoryBagService.placeFromInventory(player, click.slot())) {
+            case PLACED -> refresh(ctx, click.state());
+            case NOT_AN_ACCESSORY -> player.sendMessage(Text.key("gui_sbmenu.bags.accessory.msg.cannot_put"));
+            case BAG_FULL -> player.sendMessage(Text.key("gui_sbmenu.bags.accessory.msg.full"));
+            case BETTER_ONE_IN_BAG -> player.sendMessage(Text.key("gui_sbmenu.bags.accessory.msg.already_in_bag"));
+        }
         return false;
     }
 
-    private int getTotalSlots(SkyBlockPlayer player) {
-        int totalSlots = 0;
-        for (CustomCollectionAward entry : SLOTS_PER_UPGRADE.keySet()) {
-            if (player.hasCustomCollectionAward(entry)) {
-                totalSlots = Math.max(totalSlots, SLOTS_PER_UPGRADE.get(entry));
-            }
-        }
-        return totalSlots;
+    private void refresh(ViewContext ctx, State state) {
+        List<Entry> entries = entries((SkyBlockPlayer) ctx.player(), state.sort(), state.query());
+        int lastPage = Math.max(0, Math.ceilDiv(entries.size(), DEFAULT_SLOTS.length) - 1);
+        ctx.session(State.class).setState(state.withItems(entries).withPage(Math.min(state.page(), lastPage)));
     }
 
-    private CustomCollectionAward getUpgradeNeededForSlotIndex(int slotIndex) {
-        for (CustomCollectionAward entry : SLOTS_PER_UPGRADE.keySet()) {
-            if (slotIndex < SLOTS_PER_UPGRADE.get(entry)) {
-                return entry;
-            }
-        }
-        return null;
+    private static List<Entry> entries(SkyBlockPlayer player, Sort sort, String query) {
+        List<Entry> entries = new ArrayList<>();
+        Set<String> stored = new HashSet<>();
+        player.getAccessoryBag().getAccessoryMap().forEach((slot, accessory) -> {
+            if (!AccessoryPower.isAccessory(accessory)) return;
+            entries.add(new Entry(accessory, slot));
+            stored.add(AccessoryRegistry.tierOf(accessory.getAttributeHandler().getPotentialType()).family());
+        });
+        AccessoryCatalog.families().forEach((family, types) -> {
+            if (!stored.contains(family)) entries.add(new Entry(new SkyBlockItem(types.getFirst()), null));
+        });
+
+        String search = query.toLowerCase(Locale.ROOT);
+        Comparator<Entry> byName = Comparator.comparing(entry -> entry.accessory().getCleanName());
+        return entries.stream()
+                .filter(entry -> entry.accessory().getCleanName().toLowerCase(Locale.ROOT).contains(search))
+                .sorted(switch (sort) {
+                    case ALPHABETICAL -> byName;
+                    case RARITY -> Comparator.comparing((Entry entry) -> AccessoryPower.rarityOf(entry.accessory()))
+                            .reversed().thenComparing(byName);
+                    case UPGRADES_FIRST -> Comparator
+                            .comparing((Entry entry) -> entry.bagSlot() == null || entry.upgrade() == null)
+                            .thenComparing(byName);
+                    case MISSING_FIRST -> Comparator.comparing((Entry entry) -> entry.bagSlot() != null)
+                            .thenComparing(byName);
+                }).toList();
     }
 
-    private void save(SkyBlockPlayer player, ViewContext ctx, int page) {
-        DatapointAccessoryBag.PlayerAccessoryBag accessoryBag = player.getAccessoryBag();
-        int totalSlots = getTotalSlots(player);
-        int slotsPerPage = 45;
-        int startIndex = page * slotsPerPage;
-        int endSlot = Math.min(totalSlots - startIndex, slotsPerPage);
-
-        for (int i = 0; i < endSlot; i++) {
-            int absoluteSlot = i + startIndex;
-            SkyBlockItem item = new SkyBlockItem(ctx.inventory().getItemStack(i));
-            if (item.isNA() || item.getMaterial() == Material.AIR) {
-                accessoryBag.removeFromSlot(absoluteSlot);
-            } else {
-                accessoryBag.setInSlot(absoluteSlot, item);
-            }
-        }
-
-        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ACCESSORY_BAG, DatapointAccessoryBag.class).setValue(accessoryBag);
+    private static @Nullable ItemType recipeOf(Entry entry) {
+        ItemType upgrade = entry.bagSlot() == null ? null : entry.upgrade();
+        ItemType shown = upgrade == null ? entry.type() : upgrade;
+        return SkyBlockRecipe.getFromType(shown).isEmpty() ? null : shown;
     }
 
-    private boolean isItemAllowed(SkyBlockItem item, SkyBlockPlayer player) {
-        if (item.isNA()) return true;
-        if (item.getMaterial().equals(Material.AIR)) return true;
-
-        if (item.hasComponent(AccessoryComponent.class)) {
-            DatapointAccessoryBag.PlayerAccessoryBag accessoryBag = player.getAccessoryBag();
-            accessoryBag.addDiscoveredAccessory(item.getAttributeHandler().getPotentialType());
-            player.getSkyBlockExperience().addExperience(
-                    SkyBlockLevelCause.getAccessoryCause(item.getAttributeHandler().getPotentialType())
-            );
-            return true;
-        } else {
-            return false;
+    private static ItemStack.Builder sortItem(Sort selected) {
+        List<Text> lore = new ArrayList<>(List.of(Text.empty()));
+        for (Sort sort : Sort.values()) {
+            lore.add(Text.of(sort == selected ? "<b>▶ {}" : "<7>   {}", StringUtility.toNormalCase(sort.name())));
         }
+        lore.add(Text.empty());
+        lore.add(Text.of("<b>Right-click to go backwards!"));
+        lore.add(Text.of("<e>Click to switch!"));
+        return ItemStacks.item(Material.HOPPER, 1, Text.of("<a>Sort"), lore);
     }
 
-    public record AccessoryBagState(int page) {
-        public AccessoryBagState withPage(int newPage) {
-            return new AccessoryBagState(newPage);
-        }
+    private static boolean isRightClick(Click click) {
+        return click instanceof Click.Right || click instanceof Click.RightShift;
+    }
+
+    @Override
+    protected int[] getPaginatedSlots() {
+        return DEFAULT_SLOTS;
+    }
+
+    @Override
+    protected int getPreviousPageSlot() {
+        return 45;
+    }
+
+    @Override
+    protected int getNextPageSlot() {
+        return 53;
+    }
+
+    @Override
+    protected boolean shouldFilterFromSearch(State state, Entry entry) {
+        return false;
     }
 }

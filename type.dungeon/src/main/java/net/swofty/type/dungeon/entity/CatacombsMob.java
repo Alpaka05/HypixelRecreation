@@ -1,7 +1,9 @@
 package net.swofty.type.dungeon.entity;
 
 import lombok.Getter;
+import lombok.NonNull;
 import lombok.Setter;
+import net.kyori.adventure.key.Key;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.EquipmentSlot;
@@ -13,6 +15,7 @@ import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.utils.time.TimeUnit;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.dungeons.catacombs.mob.CatacombsMobStats.Stats;
@@ -23,6 +26,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaMeleeAttackGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamagedAttacked;
+import net.swofty.type.skyblockgeneric.loottable.BestiaryDropRarity;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -39,6 +43,18 @@ public class CatacombsMob extends SkyBlockMob {
         BOW,
         PASSIVE
     }
+
+    private static final SkyBlockLootTable BAT_LOOT = new SkyBlockLootTable(Key.key("skyblock", "mob/catacombs_bat")) {
+        @Override
+        public @NonNull List<LootRecord> getLootTable() {
+            return List.of(new LootRecord(ItemType.BEATING_HEART, 1, 1, BestiaryDropRarity.RARE));
+        }
+
+        @Override
+        public @NonNull CalculationMode getCalculationMode() {
+            return CalculationMode.CALCULATE_INDIVIDUAL;
+        }
+    };
 
     @Getter
     private final CatacombsGame game;
@@ -122,7 +138,7 @@ public class CatacombsMob extends SkyBlockMob {
 
     @Override public String getDisplayName() { return name; }
     @Override public Integer getLevel() { return stats.level(); }
-    @Override public @Nullable SkyBlockLootTable getLootTable() { return null; }
+    @Override public @Nullable SkyBlockLootTable getLootTable() { return getEntityType() == EntityType.BAT ? BAT_LOOT : null; }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500; }
     @Override public OtherLoot getOtherLoot() { return new OtherLoot(stats.combatXp(), stats.coins(), stats.xpOrbs()); }

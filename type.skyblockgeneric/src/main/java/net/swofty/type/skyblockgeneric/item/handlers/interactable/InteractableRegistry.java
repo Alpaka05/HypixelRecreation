@@ -60,6 +60,7 @@ public class InteractableRegistry {
         register("KUUDRA_CHUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 KuudraProgress::upgradePet
         ).build());
+        registerBundle("ECCENTRIC_PAINTING_BUNDLE_INTERACT", ItemType.ECCENTRIC_PAINTING, 9);
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());
@@ -128,10 +129,14 @@ public class InteractableRegistry {
     }
 
     private static void registerBaitBox(String kind, ItemType bait) {
-        register("OPEN_BOX_OF_FISHING_BAIT_" + kind, InteractableItemConfig.builder().rightClickHandler(
+        registerBundle("OPEN_BOX_OF_FISHING_BAIT_" + kind, bait, BAITS_PER_BOX);
+    }
+
+    private static void registerBundle(String id, ItemType content, int amount) {
+        register(id, InteractableItemConfig.builder().rightClickHandler(
                 (player, item) -> {
                     consumeHeld(player, item);
-                    player.addAndUpdateItem(bait, BAITS_PER_BOX);
+                    player.addAndUpdateItem(content, amount);
                 }
         ).build());
     }

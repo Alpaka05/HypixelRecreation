@@ -181,13 +181,14 @@ items:
         item_model: hypixel_skyblock:item/community_center/mayor/cole/glossy_gemstone
   - id: LUXURIOUS_SPOOL
     rarity: UNCOMMON
-    material: PLAYER_HEAD
+    material: PAPER
     name: "Luxurious Spool"
     components:
       - id: SELLABLE
         value: 1.0
-      - id: SKULL_HEAD
-        texture: 94af5f3b50e2dea2687d292cc3a5e42c028b8626e638842fb4f78671debe276c
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/power_stones/luxurious_spool
+      - id: POWER_STONE
   - id: TORN_CLOTH
     rarity: UNCOMMON
     material: PLAYER_HEAD

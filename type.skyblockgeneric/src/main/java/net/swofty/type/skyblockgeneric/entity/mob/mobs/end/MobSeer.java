@@ -61,6 +61,7 @@ public class MobSeer extends EndMob {
                 drop(ItemType.FLINT_ARROW, 1, 1, 50),
                 drop(ItemType.FLINT_ARROW, 1, 1, 50),
                 drop(ItemType.ENDER_CLOAK, 1, 1, 1),
+                drop(ItemType.ENDER_MONOCLE, 1, 1, 1),
                 drop(ItemType.END_STONE_BOW, 1, 1, 0.1),
                 drop(ItemType.PEARLESCENT_DYE, 1, 1, 0.00001)
         );

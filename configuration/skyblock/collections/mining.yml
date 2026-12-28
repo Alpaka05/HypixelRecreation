@@ -430,6 +430,9 @@ collections:
     - type: RECIPE_UNLOCK
       data:
         unlockedItemType: ENCHANTED_DIAMOND_BLOCK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: DIAMOND_FLESH
   - amount: 50000
     rewards:
     - type: XP
@@ -1307,6 +1310,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: OBSIDIAN_TABLET
   - amount: 100000
     rewards:
     - type: XP
@@ -1393,11 +1399,17 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ENCHANTED_REDSTONE
   - amount: 750
     rewards:
     - type: XP
       data:
         xp: 4
+    - type: CUSTOM_AWARD
+      data:
+        customAward: ACCESSORY_BAG_UPGRADE_1
     - type: CUSTOM_AWARD
       data:
         customAward: EFFICIENCY_DISCOUNT
@@ -1406,59 +1418,10 @@ collections:
     - type: XP
       data:
         xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: ENCHANTED_REDSTONE
-  - amount: 3000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
-  - amount: 5000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
-    - type: CUSTOM_AWARD
-      data:
-        customAward: ACCESSORY_BAG_UPGRADE_1
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_4000
-  - amount: 10000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_5000
-  - amount: 25000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: ENCHANTED_REDSTONE_BLOCK
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_6000
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: MAGNETIC_TALISMAN
-  - amount: 50000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_2
-    - type: RECIPE_UNLOCK
-      data:
-        unlockedItemType: PERSONAL_COMPACTOR_7000
-  - amount: 200000
+  - amount: 2500
     rewards:
     - type: XP
       data:
@@ -1466,7 +1429,13 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_3
-  - amount: 400000
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: ENCHANTED_REDSTONE_BLOCK
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MAGNETIC_TALISMAN
+  - amount: 5000
     rewards:
     - type: XP
       data:
@@ -1474,7 +1443,10 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_4
-  - amount: 600000
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_4000
+  - amount: 25000
     rewards:
     - type: XP
       data:
@@ -1482,7 +1454,10 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_5
-  - amount: 800000
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_5000
+  - amount: 100000
     rewards:
     - type: XP
       data:
@@ -1490,7 +1465,10 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_6
-  - amount: 1000000
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: PERSONAL_COMPACTOR_6000
+  - amount: 250000
     rewards:
     - type: XP
       data:
@@ -1498,22 +1476,9 @@ collections:
     - type: CUSTOM_AWARD
       data:
         customAward: ACCESSORY_BAG_UPGRADE_7
-  - amount: 1200000
-    rewards:
-    - type: XP
+    - type: RECIPE_UNLOCK
       data:
-        xp: 4
-    - type: CUSTOM_AWARD
-      data:
-        customAward: ACCESSORY_BAG_UPGRADE_8
-  - amount: 1400000
-    rewards:
-    - type: XP
-      data:
-        xp: 4
-    - type: CUSTOM_AWARD
-      data:
-        customAward: ACCESSORY_BAG_UPGRADE_9
+        unlockedItemType: PERSONAL_COMPACTOR_7000
 - itemType: SAND
   rewards:
   - amount: 50
