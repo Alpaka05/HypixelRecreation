@@ -8,6 +8,9 @@ import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.server.property.ServerProperties;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentDuplex;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionArrowDamageMob;
@@ -68,6 +71,8 @@ public class BowRegistry {
                 side.setHomingRange(RUNAAN_HOMING_RANGE);
                 launch(player, side, power, angle);
             }
+            shootDuplexArrow(player, ammunition, power, _ -> {
+            });
             shootArmorArrows(player, ammunition, power, _ -> {
             });
         });
@@ -134,7 +139,18 @@ public class BowRegistry {
             setup.accept(arrow);
             launch(player, arrow, power, yawOffset);
         }
+        shootDuplexArrow(player, ammunition, power, setup);
         shootArmorArrows(player, ammunition, power, setup);
+    }
+
+    private static void shootDuplexArrow(SkyBlockPlayer player, SkyBlockItem ammunition, double power, Consumer<ArrowEntityImpl> setup) {
+        int level = UltimateEnchantments.heldLevel(player, EnchantmentType.DUPLEX);
+        if (level == 0) return;
+        ArrowEntityImpl arrow = create(player, ammunition);
+        setup.accept(arrow);
+        ToDoubleFunction<SkyBlockMob> bowMultiplier = arrow.getDamageMultiplier();
+        arrow.setDamageMultiplier(mob -> bowMultiplier.applyAsDouble(mob) * EnchantmentDuplex.secondArrowDamage(level));
+        launch(player, arrow, power, 0);
     }
 
     /** The two extra arrows of Terror Armor, which carry the bow's own effects as well. */

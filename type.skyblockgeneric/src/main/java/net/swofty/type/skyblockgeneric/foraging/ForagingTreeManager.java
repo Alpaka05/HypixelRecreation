@@ -21,6 +21,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.entity.hologram.HologramEntity;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentFirstImpression;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.hunting.AttributeId;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRarity;
@@ -113,6 +114,7 @@ public final class ForagingTreeManager {
                     .filter(definition -> definition.rarity() == AttributeRarity.COMMON)
                     .filter(definition -> player.getHuntingData().level(definition.id()) > 0).count();
             sweep += AttributeEffectService.value(player.getHuntingData(), AttributeId.parse("C20")) * commonAttributes;
+            sweep += EnchantmentFirstImpression.sweep(tool, !tree.contributions.containsKey(player.getUuid()));
         }
         TreePart hitPart = tree.parts.getOrDefault(hit, TreePart.TRUNK);
         boolean correctOrder = tree.isCorrectPart(hitPart);

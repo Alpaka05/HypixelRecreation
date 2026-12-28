@@ -9,6 +9,10 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentRend;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentSoulEater;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -69,7 +73,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         if (ammunition != null) playerStats = ItemStatistics.add(playerStats, ammunition);
 
         Map.Entry<Double, Boolean> hit = PlayerStatistics.runPrimaryDamageFormula(playerStats, mob.getStatistics(), mob);
-        double damage = hit.getKey() * multiplier
+        double damage = (hit.getKey() + EnchantmentSoulEater.consume(shooter, mob, hit.getValue())) * multiplier
                 * AttributeEffectService.outgoingDamageMultiplier(shooter.getHuntingData(), mob, true);
         if (mob instanceof SlayerBossMob boss) {
             damage *= boss.getAbility().arrowDamageMultiplier(new SkyBlockItem(shooter.getItemInMainHand()));
@@ -90,6 +94,13 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         AttackService.scheduleExtraHits(shooter, mob, damageAmount, critical, ferocity, DamageType.ARROW);
 
         SkyBlockItem mainHandItem = PlayerItemOrigin.getFromCache(shooter.getUuid()).get(PlayerItemOrigin.MAIN_HAND);
+        EnchantmentRend.onArrowHit(shooter, mob, damageAmount, critical);
+        for (SkyBlockEnchantment enchantment : mainHandItem.getAttributeHandler().getEnchantments().toList()) {
+            if (enchantment.type().getEnch() instanceof DamageEventEnchant damageEventEnchant) {
+                damageEventEnchant.onDamageDealt(shooter, mob, damageAmount, enchantment.level());
+            }
+        }
+
         SkyBlockItem pet = shooter.getPetData().getEnabledPet();
         shooter.getPetData().dispatch(new PetEvent.RangedDamageDealt(shooter, pet, mob, mainHandItem, damageAmount));
     }

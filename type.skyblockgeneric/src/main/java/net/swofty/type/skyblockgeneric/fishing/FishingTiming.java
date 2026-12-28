@@ -29,7 +29,7 @@ public final class FishingTiming {
         return (int) Math.round(ticks * (1 - quickBiteLevel * 0.05));
     }
 
-    public static boolean attractsInstantly(int flashLevel, RandomGenerator random) {
-        return random.nextDouble() * 100 < flashLevel;
+    public static boolean attractsInstantly(double chancePercent, RandomGenerator random) {
+        return random.nextDouble() * 100 < chancePercent;
     }
 }

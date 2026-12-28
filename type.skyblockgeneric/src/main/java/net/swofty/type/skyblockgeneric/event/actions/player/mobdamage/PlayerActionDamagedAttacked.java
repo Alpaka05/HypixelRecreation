@@ -9,6 +9,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentNoPainNoGain;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentProjectileProtection;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
@@ -79,6 +80,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
 
         player.damage(new EntityDamage(mob, finalDamage));
         ZombieProjectileAbsorptionEffect.onHit(player, !melee);
+        EnchantmentNoPainNoGain.onHitTaken(player);
 
         new DamageIndicator()
                 .damage(finalDamage)

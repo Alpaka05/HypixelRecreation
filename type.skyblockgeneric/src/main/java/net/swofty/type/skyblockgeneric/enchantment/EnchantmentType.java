@@ -5,6 +5,7 @@ import lombok.SneakyThrows;
 import net.swofty.commons.StringUtility;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.UltimateEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.impl.*;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -73,6 +74,29 @@ public enum EnchantmentType {
     RESPITE(EnchantmentRespite.class),
     SNIPE(EnchantmentSnipe.class),
     TRIPLE_STRIKE(EnchantmentTripleStrike.class),
+    CHIMERA(EnchantmentChimera.class),
+    SWARM(EnchantmentSwarm.class),
+    SOUL_EATER(EnchantmentSoulEater.class),
+    ONE_FOR_ALL(EnchantmentOneForAll.class),
+    COMBO(EnchantmentCombo.class),
+    ULTIMATE_WISE(EnchantmentUltimateWise.class),
+    ULTIMATE_JERRY(EnchantmentUltimateJerry.class),
+    INFERNO(EnchantmentInferno.class),
+    FATAL_TEMPO(EnchantmentFatalTempo.class),
+    DUPLEX(EnchantmentDuplex.class),
+    REND(EnchantmentRend.class),
+    LEGION(EnchantmentLegion.class),
+    WISDOM(EnchantmentWisdom.class),
+    LAST_STAND(EnchantmentLastStand.class),
+    NO_PAIN_NO_GAIN(EnchantmentNoPainNoGain.class),
+    HABANERO_TACTICS(EnchantmentHabaneroTactics.class),
+    BOBBIN_TIME(EnchantmentBobbinTime.class),
+    BANK(EnchantmentBank.class),
+    REFRIGERATE(EnchantmentRefrigerate.class),
+    THE_ONE(EnchantmentTheOne.class),
+    FLOWSTATE(EnchantmentFlowstate.class),
+    FIRST_IMPRESSION(EnchantmentFirstImpression.class),
+    SUNSET(EnchantmentSunset.class),
     ;
 
     private final Class<? extends Ench> clazz;
@@ -105,7 +129,12 @@ public enum EnchantmentType {
         return null;
     }
 
+    public boolean isUltimate() {
+        return ench instanceof UltimateEnchantment;
+    }
+
     public String getName() {
+        if (this == BOBBIN_TIME) return "Bobbin' Time";
         return StringUtility.toNormalCase(this.name());
     }
 }

@@ -12,6 +12,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.generic.utility.MathUtility;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.DamageEventEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentSoulEater;
 import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
@@ -69,7 +70,8 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         ItemStatistics entityStats = mob.getStatistics();
         Map.Entry<Double, Boolean> hit = player.getStatistics().runPrimaryDamageFormula(entityStats, player, targetLivingEntity);
 
-        double damage = hit.getKey() * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false);
+        double damage = (hit.getKey() + EnchantmentSoulEater.consume(player, mob, hit.getValue()))
+                * AttributeEffectService.outgoingDamageMultiplier(player.getHuntingData(), mob, false);
         damage = player.getPetData().dispatch(new PetEvent.OutgoingDamage(player, null, mob, false, damage)).damage();
         boolean critical = hit.getValue();
 

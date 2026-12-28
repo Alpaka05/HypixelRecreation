@@ -9,6 +9,7 @@ import net.swofty.type.garden.GardenServices;
 import net.swofty.type.garden.config.GardenConfigRegistry;
 import net.swofty.type.garden.gui.GardenGuiSupport;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentSunset;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -82,6 +83,7 @@ public final class GardenVisitorRuntime {
         if (realElapsed > 0L && isActivelyFarming(visitors, now)) {
             int farmingSpeedup = Math.max(1, GardenServices.visitors().getFarmingSpeedupMultiplier());
             long bonusReduction = realElapsed * (farmingSpeedup - 1L);
+            bonusReduction += Math.round(realElapsed * farmingSpeedup * EnchantmentSunset.visitorCooldownReduction(primary));
             visitors.setNextArrivalAt(visitors.getNextArrivalAt() - bonusReduction);
         }
 

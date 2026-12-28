@@ -1,7 +1,9 @@
 package net.swofty.type.skyblockgeneric.enchantment;
 
 import lombok.Builder;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.UnderstandableSkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,12 @@ public record SkyBlockEnchantment(EnchantmentType type, int level) {
             enchantments.forEach((enchantment) -> itemEnchantments.addEnchantment(enchantment.toUnderstandable()));
             return itemEnchantments;
         }
+    }
+
+    public SkyBlockItem asBook() {
+        SkyBlockItem book = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
+        book.getAttributeHandler().addEnchantment(this);
+        return book;
     }
 
     public UnderstandableSkyBlockEnchantment toUnderstandable() {

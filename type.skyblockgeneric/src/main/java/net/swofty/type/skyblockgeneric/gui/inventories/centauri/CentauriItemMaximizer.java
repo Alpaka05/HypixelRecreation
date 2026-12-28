@@ -49,6 +49,7 @@ public final class CentauriItemMaximizer {
     private static int maximizeEnchantments(SkyBlockPlayer player, SkyBlockItem item) {
         if (!item.hasComponent(EnchantableComponent.class)) return 0;
         var itemGroups = item.getComponent(EnchantableComponent.class).getEnchantItemGroups();
+        if (item.getAttributeHandler().hasEnchantment(EnchantmentType.ONE_FOR_ALL)) return 0;
         int applied = 0;
 
         for (EnchantmentType type : EnchantmentType.values()) {
@@ -56,7 +57,7 @@ public final class CentauriItemMaximizer {
             int maximumLevel = type.getEnch().getLevelsToApply(player).maximumLevel();
             var current = item.getAttributeHandler().getEnchantment(type);
             if (current != null && current.level() >= maximumLevel) continue;
-            if (current == null && conflictsWithPresent(item, type)) continue;
+            if (current == null && (type.isUltimate() || conflictsWithPresent(item, type))) continue;
 
             item.getAttributeHandler().removeEnchantment(type);
             item.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(type, maximumLevel));

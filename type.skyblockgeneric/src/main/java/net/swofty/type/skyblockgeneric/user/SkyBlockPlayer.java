@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentBank;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLastStand;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.phoenix.EternalCoinsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -1144,8 +1146,9 @@ public class SkyBlockPlayer extends HypixelPlayer {
         if (HypixelConst.isIslandServer()) return;
 
         if (!isBoosterCookieActive() && !getPetData().hasActiveAbility(EternalCoinsAbility.class)) {
-            sendMessage("<c>You died and lost {:.1} coins!", getCoins() / 2);
-            setCoins(getCoins() / 2);
+            double lostCoins = getCoins() / 2 * EnchantmentBank.lostShare(this);
+            sendMessage("<c>You died and lost {:.1} coins!", lostCoins);
+            setCoins(getCoins() - lostCoins);
         }
 
         if (!HypixelConst.getTypeLoader().getLoaderValues().announceDeathMessages()) return;
@@ -1186,8 +1189,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
             kill();
             return;
         }
+        float healthBefore = this.health;
+        float maxHealth = getMaxHealth();
         this.health = health;
-        this.sendPacket(new UpdateHealthPacket((health / getMaxHealth()) * 20, 20, 20));
+        EnchantmentLastStand.onHealthLost(this, healthBefore, health, maxHealth);
+        this.sendPacket(new UpdateHealthPacket((health / maxHealth) * 20, 20, 20));
     }
 
     @Override

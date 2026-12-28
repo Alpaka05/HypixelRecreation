@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.abiphone.AbiphoneNPC;
 import net.swofty.type.skyblockgeneric.abiphone.AbiphoneRegistry;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
 import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.minion.MinionRegistry;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -356,6 +357,7 @@ public class ItemAttributeHandler {
     }
 
     public void addEnchantment(SkyBlockEnchantment enchantment) {
+        UltimateEnchantments.removeDisplaced(this, enchantment.type());
         ((ItemAttributeEnchantments) item.getAttribute("enchantments")).getValue()
                 .addEnchantment(enchantment.toUnderstandable());
     }

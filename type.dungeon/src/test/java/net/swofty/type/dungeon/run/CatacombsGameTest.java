@@ -9,6 +9,11 @@ import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.world.DimensionType;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
+import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.world.CatacombsWorld;
@@ -24,6 +29,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -76,6 +82,20 @@ class CatacombsGameTest {
         assertEquals(250_000F, bonzo.getHealth());
         bonzo.damage(hit(1_000_000));
         assertTrue(bonzo.isDead());
+    }
+
+    @Test
+    void rewardChestsHandOutUltimateBooks() {
+        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
+        for (EnchantmentType type : List.of(EnchantmentType.COMBO, EnchantmentType.NO_PAIN_NO_GAIN,
+                EnchantmentType.BANK, EnchantmentType.ULTIMATE_JERRY)) {
+            FloorOneLoot.Reward reward = new FloorOneLoot.Reward("ENCHANTMENT_" + type.name() + "_1", 1, 0);
+            SkyBlockItem book = CatacombsGame.item(reward);
+            assertEquals(ItemType.ENCHANTED_BOOK, book.getAttributeHandler().getPotentialType());
+            assertEquals(1, book.getAttributeHandler().getEnchantment(type).level());
+            assertEquals(type.getName() + " I", CatacombsGame.rewardText(reward).plain());
+        }
+        assertNull(CatacombsGame.item(new FloorOneLoot.Reward("ENCHANTMENT_DOES_NOT_EXIST_1", 1, 0)));
     }
 
     private static void tick(BonzoFight fight, int ticks) {

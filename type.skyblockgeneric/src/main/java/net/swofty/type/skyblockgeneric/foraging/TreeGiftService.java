@@ -11,10 +11,13 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.hunting.AttributeDefinition;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.hunting.AttributeId;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.PityDefinition;
 import net.swofty.type.skyblockgeneric.loottable.PityService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -29,6 +32,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class TreeGiftService {
     private static final PityDefinition TREE_THE_FISH_PITY =
             new PityDefinition(Key.key("skyblock", "foraging/tree_the_fish"), 1_000);
+
+    private static final SkyBlockEnchantment FIRST_IMPRESSION =
+            new SkyBlockEnchantment(EnchantmentType.FIRST_IMPRESSION, 1);
 
     private TreeGiftService() {
     }
@@ -122,9 +128,12 @@ public final class TreeGiftService {
                 rewards.add(shardText);
                 bonusMessages.add(shardText.append(" <7>(<a>{}<7>)", chance(bonus.chance)));
             } else if (bonus.item != null) {
-                player.addAndUpdateItem(bonus.item);
+                boolean book = bonus.item == ItemType.ENCHANTED_BOOK;
+                player.addAndUpdateItem(book ? FIRST_IMPRESSION.asBook() : new SkyBlockItem(bonus.item));
                 if (bonus.item == ItemType.TREE_THE_FISH) obtainedTreeFish = true;
-                Text itemText = Text.of("<color:{}>{}", bonus.item.rarity.getColor(), bonus.item.getDisplayName());
+                Text itemText = book
+                        ? Text.of("<d><l>{} {:roman}", FIRST_IMPRESSION.type().getName(), FIRST_IMPRESSION.level())
+                        : Text.of("<color:{}>{}", bonus.item.rarity.getColor(), bonus.item.getDisplayName());
                 rewards.add(itemText);
                 bonusMessages.add(itemText.append(" <7>(<a>{}<7>)", chance(bonus.chance)));
             }
@@ -153,12 +162,14 @@ public final class TreeGiftService {
                 new Bonus("Phanpyre", null, .118), new Bonus(null, ItemType.STRETCHING_STICKS, .10),
                 new Bonus("Phanflare", null, .071), new Bonus("Dreadwing", null, .012),
                 new Bonus(null, ItemType.SWEEP_BOOSTER, .005), new Bonus(null, ItemType.FORAGING_WISDOM_BOOSTER, .003),
+                new Bonus(null, ItemType.ENCHANTED_BOOK, .0025),
                 new Bonus("Hummingbird", null, .0015), new Bonus("Chameleon", null, .0008),
                 new Bonus(null, ItemType.TREE_THE_FISH, .0005));
         if (treeType.equals("MANGROVE")) return List.of(
                 new Bonus("Phanpyre", null, .118), new Bonus("Phanflare", null, .071),
                 new Bonus(null, ItemType.DEEP_ROOT, .04), new Bonus("Dreadwing", null, .012),
                 new Bonus(null, ItemType.SWEEP_BOOSTER, .01), new Bonus(null, ItemType.FORAGING_WISDOM_BOOSTER, .005),
+                new Bonus(null, ItemType.ENCHANTED_BOOK, .004),
                 new Bonus("Hummingbird", null, .0025), new Bonus("Chameleon", null, .0008),
                 new Bonus(null, ItemType.TREE_THE_FISH, .0005));
         return List.of(new Bonus("Firefox", null, .15), new Bonus("Groundhog", null, .15),

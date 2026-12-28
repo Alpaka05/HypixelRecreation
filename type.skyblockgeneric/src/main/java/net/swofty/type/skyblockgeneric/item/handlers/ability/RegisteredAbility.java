@@ -7,6 +7,10 @@ import net.minestom.server.instance.block.BlockFace;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentRefrigerate;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentUltimateWise;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability.WebOfLies;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
@@ -98,6 +102,11 @@ public class RegisteredAbility {
         public abstract void onUse(@NonNull SkyBlockPlayer player, @NonNull RegisteredAbility ability);
         public abstract void onFail(@NonNull SkyBlockPlayer player);
         public abstract @Nullable String getLoreDisplay();
+
+        /** What the ability costs with this very item. */
+        public @Nullable String getLoreDisplay(SkyBlockItem item) {
+            return getLoreDisplay();
+        }
     }
 
     public static class AbilityManaCost extends AbilityCost {
@@ -120,6 +129,7 @@ public class RegisteredAbility {
             if (manaCost.free()) return;
             showUse(player, ability, manaCost.cost());
             player.setMana(player.getMana() - (float) manaCost.cost());
+            EnchantmentRefrigerate.onManaUsed(player, manaCost.cost());
         }
 
         @Override
@@ -137,6 +147,12 @@ public class RegisteredAbility {
             return "<8>Mana Cost: <3>" + cost;
         }
 
+        @Override
+        public String getLoreDisplay(SkyBlockItem item) {
+            return UltimateEnchantments.levelOn(item, EnchantmentType.ULTIMATE_WISE) == 0 ? getLoreDisplay()
+                    : "<8>Mana Cost: <3>" + EnchantmentUltimateWise.reduceManaCost(item, cost);
+        }
+
         protected int baseCost(SkyBlockPlayer player) {
             return cost;
         }
@@ -151,7 +167,8 @@ public class RegisteredAbility {
         }
 
         private int effectiveCost(SkyBlockPlayer player) {
-            return ArmorSetEffectDispatcher.modifyManaCost(player, baseCost(player));
+            return EnchantmentUltimateWise.reduceManaCost(new SkyBlockItem(player.getItemInMainHand()),
+                    ArmorSetEffectDispatcher.modifyManaCost(player, baseCost(player)));
         }
     }
 
@@ -184,6 +201,7 @@ public class RegisteredAbility {
                     2
             );
             player.setMana(player.getMana() - (float) finalCost);
+            EnchantmentRefrigerate.onManaUsed(player, finalCost);
             player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SOULFLOW, DatapointInteger.class).setValue(
                     player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SOULFLOW, DatapointInteger.class).getValue() - soulflow
             );
@@ -214,7 +232,8 @@ public class RegisteredAbility {
         }
 
         private int effectiveCost(SkyBlockPlayer player) {
-            return ArmorSetEffectDispatcher.modifyManaCost(player, cost);
+            return EnchantmentUltimateWise.reduceManaCost(new SkyBlockItem(player.getItemInMainHand()),
+                    ArmorSetEffectDispatcher.modifyManaCost(player, cost));
         }
     }
 

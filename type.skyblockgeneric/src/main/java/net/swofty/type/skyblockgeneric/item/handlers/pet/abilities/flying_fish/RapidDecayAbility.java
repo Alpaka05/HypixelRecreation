@@ -1,20 +1,28 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.flying_fish;
 
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.FLYING_FISH, minimumRarity = Rarity.MYTHIC, order = 5,
-        implemented = false, notImplementedReason = "awaits an EnchantmentProc event + a Flash enchantment system")
+@PetAbilityRegistration(pet = PetHandler.FLYING_FISH, minimumRarity = Rarity.MYTHIC, order = 5)
 public final class RapidDecayAbility implements PetAbility {
     private static final RarityValue<Double> PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0);
+
+    public static double flashMultiplier(SkyBlockPlayer player) {
+        SkyBlockItem pet = player.getPetData().getEnabledPet();
+        if (pet == null || !player.getPetData().hasActiveAbility(RapidDecayAbility.class)) return 1;
+        Rarity rarity = pet.getAttributeHandler().getRarity();
+        return 1 + PER_LEVEL.getForRarity(rarity) * pet.getAttributeHandler().getPetData().getAsLevel(rarity) / 100;
+    }
 
     @Override
     public String getName() {
