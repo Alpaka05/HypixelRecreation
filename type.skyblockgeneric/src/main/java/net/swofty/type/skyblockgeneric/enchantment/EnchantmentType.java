@@ -108,6 +108,10 @@ public enum EnchantmentType {
         return null;
     }
 
+    public boolean isUltimate() {
+        return false;
+    }
+
     public String getName() {
         return switch (this) {
             case BANE_OF_ARTHROPODS -> "Bane of Arthropods";

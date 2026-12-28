@@ -22,6 +22,7 @@ import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.bazaar.BazaarConnector.InstantBuyOffer;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.gui.inventories.experiments.GUIExperienceBottles;
 import net.swofty.type.skyblockgeneric.hex.HexIngredient;
 import net.swofty.type.skyblockgeneric.hex.HexInventories;
@@ -358,10 +359,10 @@ public final class GUIHex implements StatefulView<GUIHex.State> {
             categories.put(Category.ITEM_UPGRADES, List.of(HexOffers.progress(
                     Text.of("<7>Upgrade Stars"), item.getAttributeHandler().getUpgradeLevel(), stars)));
         }
-        int gemstoneSlots = HexOffers.gemstoneSlots(item).size();
+        int gemstoneSlots = GemstoneSlots.of(item).size();
         if (gemstoneSlots > 0) {
             int applied = (int) IntStream.range(0, gemstoneSlots)
-                    .filter(slot -> HexOffers.appliedGemstone(item, slot) != null).count();
+                    .filter(slot -> GemstoneSlots.getGem(item, slot) != null).count();
             categories.put(Category.GEMSTONES, List.of(HexOffers.progress(Text.of("<7>Gemstones"), applied, gemstoneSlots)));
         }
         return categories;
@@ -409,7 +410,7 @@ public final class GUIHex implements StatefulView<GUIHex.State> {
         List<EnchantmentType> enchantments = state.sort().apply(
                 HexOffers.enchantments(item, state.page() == Page.ULTIMATE_ENCHANTMENTS), item);
         layoutPage(layout, state, enchantments, LIST_SLOTS, (slot, type) -> layout.slot(slot, (_, _) -> {
-            Text name = type.getEnch().isUltimate() ? Text.of("<d><l>{}", type.getName()) : Text.of("<a>{}", type.getName());
+            Text name = type.isUltimate() ? Text.of("<d><l>{}", type.getName()) : Text.of("<a>{}", type.getName());
             SkyBlockEnchantment present = item.getAttributeHandler().getEnchantment(type);
             List<Text> lore = new ArrayList<>(Text.of("<7><wrap:30>{}</wrap>", Text.parseLenient(
                     type.getDescription(present == null ? HexOffers.levels(player, type).getFirst() : present.level(), player))).lines());
@@ -417,9 +418,14 @@ public final class GUIHex implements StatefulView<GUIHex.State> {
             lore.add(present == null ? Text.of("  <c>{} ✖", type.getName())
                     : Text.of("  <a>{} {:roman} ✔", type.getName(), present.level()));
             lore.add(Text.empty());
-            lore.add(Text.of("<e>Click to view!"));
+            Text missingLevel = HexOffers.missingEnchantingLevel(player, type);
+            lore.add(missingLevel == null ? Text.of("<e>Click to view!") : missingLevel);
             return ItemStacks.item(Material.ENCHANTED_BOOK, name, lore);
-        }, press((click, context) -> open(context, click.state().withEnchantment(type).withBack(click.state())))));
+        }, press((click, context) -> {
+            if (HexOffers.missingEnchantingLevel(player, type) == null) {
+                open(context, click.state().withEnchantment(type).withBack(click.state()));
+            }
+        })));
     }
 
     private void layoutCombinations(ViewLayout<State> layout, State state, SkyBlockPlayer player, SkyBlockItem item,
@@ -436,14 +442,14 @@ public final class GUIHex implements StatefulView<GUIHex.State> {
             return;
         }
 
-        var gemstoneSlots = HexOffers.gemstoneSlots(item);
+        var gemstoneSlots = GemstoneSlots.of(item);
         List<Integer> slots = offerSlots(gemstoneSlots.size());
         for (int i = 0; i < gemstoneSlots.size(); i++) {
             int index = i;
-            ItemType applied = HexOffers.appliedGemstone(item, index);
+            ItemType applied = GemstoneSlots.getGem(item, index);
             if (applied != null) {
                 layout.slot(slots.get(index), PlayerItemUpdater.playerUpdate(player, new SkyBlockItem(applied).getItemStack()));
-            } else if (HexOffers.isGemstoneSlotUnlocked(item, index)) {
+            } else if (GemstoneSlots.isUnlocked(item, index)) {
                 layout.slot(slots.get(index), ItemStacks.item(gemstoneSlots.get(index).slot().getPaneColor(),
                                 HexOffers.gemstoneSlotName(gemstoneSlots.get(index)),
                                 List.of(Text.of("<7>This slot is empty!"), Text.empty(), Text.of("<e>Click to view!"))),

@@ -58,6 +58,7 @@ import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
+import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -497,6 +498,7 @@ class GUIHexTest {
 
     @Test
     void bottlesAreConsumedRightAway() {
+        player.enchanting = 0;
         player.getInventory().setItemStack(0, new SkyBlockItem(ItemType.GRAND_EXP_BOTTLE).getItemStack());
         placeSword();
         click("Enchantments");
@@ -506,6 +508,20 @@ class GUIHexTest {
         assertEquals(1500, player.getExperience());
         assertEquals(0, player.countItem(ItemType.GRAND_EXP_BOTTLE));
         assertEquals("Bottles of Enchanting", title());
+    }
+
+    @Test
+    void enchantmentsNeedTheirEnchantingLevel() {
+        player.enchanting = 0;
+        placeSword();
+        click("Enchantments");
+        EnchantmentType locked = Arrays.stream(EnchantmentType.values())
+                .filter(type -> type.getEnch().getRequiredEnchantingLevel() > 0
+                        && type.getEnch().getGroups().contains(EnchantItemGroups.SWORD)).findFirst().orElseThrow();
+        clickAcrossPages(locked.getName());
+
+        assertEquals("Enchant Item", name(28));
+        assertTrue(IntStream.range(0, 54).anyMatch(i -> name(i).equals(locked.getName())));
     }
 
     @Test
@@ -701,6 +717,7 @@ class GUIHexTest {
 
     private final class TestPlayer extends SkyBlockPlayer {
         private int carpentry = 50;
+        private int enchanting = 60;
         private int offers;
         private int orders;
         private double orderPrice;
@@ -753,7 +770,15 @@ class GUIHexTest {
             return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
                 @Override
                 public Integer getCurrentLevel(SkillCategories category) {
-                    return category == SkillCategories.CARPENTRY ? carpentry : 0;
+                    return switch (category) {
+                        case CARPENTRY -> carpentry;
+                        case ENCHANTING -> enchanting;
+                        default -> 0;
+                    };
+                }
+
+                @Override
+                public void increase(SkyBlockPlayer player, SkillCategories category, Double value) {
                 }
             };
         }

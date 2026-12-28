@@ -4,7 +4,6 @@ import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeGemData;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
@@ -12,6 +11,7 @@ import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.ConflictingEnch;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EnchFromTable;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
+import net.swofty.type.skyblockgeneric.gems.GemstoneSlots;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIAnvil;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIEnchantmentTable;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIReforge;
@@ -47,6 +47,9 @@ public final class HexOffers {
     public static final int BOOKSHELF_POWER = 32;
     private static final Set<String> BOOKS_LISTED_AS_MODIFIERS = Set.of("JALAPENO_BOOK");
 
+    private static final List<ItemType> LISTED_FIRST =
+            List.of(ItemType.HOT_POTATO_BOOK, ItemType.FUMING_POTATO_BOOK, ItemType.RECOMBOBULATOR_3000);
+
     private static List<SkyBlockItem> combinables;
 
     private HexOffers() {
@@ -60,7 +63,9 @@ public final class HexOffers {
                     .distinct()
                     .map(SkyBlockItem::new)
                     .filter(item -> item.hasComponent(AnvilCombinableComponent.class) && !item.hasComponent(ArmorDyeComponent.class))
-                    .sorted(Comparator.comparing(SkyBlockItem::getItemType))
+                    .sorted(Comparator.comparing((SkyBlockItem item) -> !LISTED_FIRST.contains(item.getItemType()))
+                            .thenComparing(item -> LISTED_FIRST.indexOf(item.getItemType()))
+                            .thenComparing(SkyBlockItem::getItemType))
                     .toList();
         }
         return combinables;
@@ -165,7 +170,7 @@ public final class HexOffers {
         if (!item.hasComponent(EnchantableComponent.class)) return List.of();
         var groups = item.getComponent(EnchantableComponent.class).getEnchantItemGroups();
         return Arrays.stream(EnchantmentType.values())
-                .filter(type -> type.getEnch().isUltimate() == ultimate)
+                .filter(type -> type.isUltimate() == ultimate)
                 .filter(type -> type.getEnch().getGroups().stream().anyMatch(groups::contains))
                 .toList();
     }
@@ -181,7 +186,6 @@ public final class HexOffers {
     public static HexOffer enchantment(SkyBlockPlayer player, SkyBlockItem item, EnchantmentType type, int level) {
         SkyBlockEnchantment present = item.getAttributeHandler().getEnchantment(type);
         int presentLevel = present == null ? 0 : present.level();
-        SkyBlockEnchantment added = new SkyBlockEnchantment(type, level);
 
         List<Text> description = new ArrayList<>(Text.of("<7><wrap:30>{}</wrap>",
                 Text.parseLenient(type.getDescription(level, player))).lines());
@@ -203,34 +207,27 @@ public final class HexOffers {
                 .blocked(presentLevel > level ? Text.key("gui_enchantment.higher_level_present") : null);
 
         EnchFromTable table = type.getEnchFromTable();
-        if (table != null && table.getRequiredBookshelfPower() <= BOOKSHELF_POWER
-                && table.getLevelsFromTableToApply(player).levelsFromTableToApply().containsKey(level)) {
-            return offer.levels(table.getLevelsFromTableToApply(player).get(level))
-                    .application((enchanter, target) -> {
-                        SkyBlockItem result = new SkyBlockItem(target.getItemStack());
-                        return GUIEnchantmentTable.enchant(enchanter, result, type, level) ? result : null;
-                    }).build();
-        }
-
-        int levels = type.getApplyCost(level, player);
-        if (presentLevel == level) {
-            return offer.levels(levels).application((enchanter, target) -> {
+        boolean fromTable = table != null && table.getRequiredBookshelfPower() <= BOOKSHELF_POWER
+                && table.getLevelsFromTableToApply(player).levelsFromTableToApply().containsKey(level);
+        int levels = fromTable ? table.getLevelsFromTableToApply(player).get(level) : type.getApplyCost(level, player);
+        offer.levels(levels);
+        if (fromTable || presentLevel == level) {
+            return offer.application((enchanter, target) -> {
                 SkyBlockItem result = new SkyBlockItem(target.getItemStack());
-                result.getAttributeHandler().removeEnchantment(type);
-                enchanter.removeLevels(levels);
-                return result;
+                return GUIEnchantmentTable.enchant(enchanter, result, type, level, levels) ? result : null;
             }).build();
         }
 
+        SkyBlockEnchantment added = new SkyBlockEnchantment(type, level);
         SkyBlockItem book = new SkyBlockItem(ItemType.ENCHANTED_BOOK);
         book.getAttributeHandler().addEnchantment(added);
-        return offer.levels(levels)
-                .ingredient(new HexIngredient(ItemType.ENCHANTED_BOOK, 1, added))
-                .application((enchanter, target) -> {
-                    SkyBlockItem result = GUIAnvil.combine(enchanter, target, book);
-                    if (result != null) GUIEnchantmentTable.removeConflicting(result, type);
-                    return result;
-                }).build();
+        return offer.ingredient(new HexIngredient(ItemType.ENCHANTED_BOOK, 1, added))
+                .application((enchanter, target) -> GUIAnvil.combine(enchanter, target, book)).build();
+    }
+
+    public static @Nullable Text missingEnchantingLevel(SkyBlockPlayer player, EnchantmentType type) {
+        return new SkyBlockEnchantment(type, 1).isUsableBy(player) ? null
+                : Text.key("gui_enchantment.requires_enchanting_level", type.getEnch().getRequiredEnchantingLevel());
     }
 
     public static int maximumStars(SkyBlockItem item) {
@@ -263,27 +260,12 @@ public final class HexOffers {
         return offer.build();
     }
 
-    public static List<GemstoneComponent.GemstoneSlot> gemstoneSlots(SkyBlockItem item) {
-        return item.hasComponent(GemstoneComponent.class) ? item.getComponent(GemstoneComponent.class).getSlots() : List.of();
-    }
-
-    public static boolean isGemstoneSlotUnlocked(SkyBlockItem item, int index) {
-        GemstoneComponent.GemstoneSlot slot = gemstoneSlots(item).get(index);
-        return slot.unlockPrice() == 0 && slot.itemRequirements().isEmpty()
-                || item.getAttributeHandler().getGemData().isSlotUnlocked(index);
-    }
-
-    public static @Nullable ItemType appliedGemstone(SkyBlockItem item, int index) {
-        ItemAttributeGemData.GemData.GemSlots gem = item.getAttributeHandler().getGemData().getGem(index);
-        return gem == null ? null : gem.filledWith;
-    }
-
     public static Text gemstoneSlotName(GemstoneComponent.GemstoneSlot slot) {
         return Text.of("<color:{}>{} {} Gemstone Slot", slot.slot().getColor(), slot.slot().getSymbol(), slot.slot().getName());
     }
 
     public static HexOffer unlockGemstoneSlot(SkyBlockItem item, int index) {
-        GemstoneComponent.GemstoneSlot slot = gemstoneSlots(item).get(index);
+        GemstoneComponent.GemstoneSlot slot = GemstoneSlots.of(item).get(index);
         List<UpgradeRequirement> coins = slot.unlockPrice() == 0 ? List.of()
                 : List.of(new UpgradeRequirement(RequirementType.COINS, slot.unlockPrice()));
         return HexOffer.builder()
@@ -304,7 +286,7 @@ public final class HexOffers {
     }
 
     public static List<ItemType> gemstones(SkyBlockItem item, int index) {
-        return gemstoneSlots(item).get(index).slot().getValidGemstones().stream()
+        return GemstoneSlots.of(item).get(index).slot().getValidGemstones().stream()
                 .map(Gemstone::getItem).flatMap(List::stream).toList();
     }
 
@@ -312,13 +294,10 @@ public final class HexOffers {
         return itemOffer(player, new SkyBlockItem(gemstone))
                 .ingredient(new HexIngredient(gemstone, 1))
                 .action("<e>Click to apply!")
-                .application((_, target) -> {
-                    if (appliedGemstone(target, index) != null) return null;
+                .application((applicant, target) -> {
+                    if (GemstoneSlots.getGem(target, index) != null) return null;
                     SkyBlockItem result = new SkyBlockItem(target.getItemStack());
-                    ItemAttributeGemData.GemData gems = result.getAttributeHandler().getGemData();
-                    gems.unlockSlot(index);
-                    gems.getGem(index).setFilledWith(gemstone);
-                    return result;
+                    return GemstoneSlots.apply(applicant, result, index, gemstone) ? result : null;
                 })
                 .build();
     }
