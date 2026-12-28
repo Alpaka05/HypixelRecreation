@@ -325,7 +325,8 @@ public abstract class HypixelInventoryGUI {
 
             if (previouslyOpen.getInventory().getInventoryType() == size
                     && previouslyOpen.getInventory().getViewers().size() <= 1
-                    && inventory.getViewers().isEmpty()) {
+                    && inventory.getViewers().isEmpty()
+                    && Arrays.stream(inventory.getItemStacks()).allMatch(ItemStack::isAir)) {
                 inventory = previouslyOpen.getInventory();
                 inventory.setTitle(renderedTitle());
                 for (int slot = 0; slot < inventory.getSize(); slot++) {

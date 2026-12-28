@@ -25,7 +25,6 @@ import java.util.stream.IntStream;
 public class GUIChest extends HypixelInventoryGUI {
 
     private final Chest chest;
-    private boolean sharesInventory;
 
     public GUIChest(Chest chest) {
         super(Text.literal(chest.getName()), chest.getSize());
@@ -57,17 +56,17 @@ public class GUIChest extends HypixelInventoryGUI {
         for (HypixelInventoryGUI open : GUI_MAP.values()) {
             if (open != this && open instanceof GUIChest other && other.isSameChest(chest)
                     && !other.getInventory().getViewers().isEmpty()) {
-                sharesInventory = true;
                 return other.getInventory();
             }
         }
-        return super.createInventory(size, title);
+        Inventory inventory = super.createInventory(size, title);
+        IntStream.range(0, chest.getItems().size()).forEach(slot -> inventory.setItemStack(slot, chest.getItem(slot)));
+        return inventory;
     }
 
+    /** The inventory is filled when it is created; writing the stored items again later would undo clicks. */
     @Override
     public void updateItemStacks(Inventory inventory, HypixelPlayer player) {
-        if (sharesInventory) return;
-        super.updateItemStacks(inventory, player);
     }
 
     private boolean isSameChest(Chest other) {

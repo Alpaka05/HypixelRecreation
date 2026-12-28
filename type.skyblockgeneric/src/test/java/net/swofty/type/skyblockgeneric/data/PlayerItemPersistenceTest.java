@@ -150,7 +150,6 @@ class PlayerItemPersistenceTest {
         GUIChest firstView = new GUIChest(new SingleChest(instance, position));
         GUIChest secondView = new GUIChest(new SingleChest(instance, position));
         firstView.open(player);
-        firstView.updateItemStacks(firstView.getInventory(), player);
         secondView.open(second);
 
         assertSame(firstView.getInventory(), secondView.getInventory());
@@ -160,6 +159,17 @@ class PlayerItemPersistenceTest {
         second.releaseMenuItems();
 
         assertTrue(new SingleChest(instance, position).getItem(0).isAir());
+    }
+
+    @Test
+    void quittingRightAfterOpeningAChestKeepsItsContents() {
+        Point position = new BlockVec(3, 40, 3);
+        new SingleChest(instance, position).setItem(0, ItemStack.of(Material.DIAMOND, 5));
+
+        new GUIChest(new SingleChest(instance, position)).open(player);
+        player.releaseMenuItems();
+
+        assertEquals(5, new SingleChest(instance, position).getItem(0).amount());
     }
 
     @Test
