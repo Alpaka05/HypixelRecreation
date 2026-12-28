@@ -89,9 +89,11 @@ items:
         recipe_item: REAPER_SCYTHE
   - id: SHARD_OF_THE_SHREDDED
     material: player_head
-    name: "Shard Of The Shredded"
+    name: "Shredded Sinew"
     rarity: LEGENDARY
     components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Shredded Sinew
       - id: SKULL_HEAD
         texture: b10857e872711e7e6925c9ef1115353b47f58ef07eb5c2d565f1f86023e7a284
       - id: TRACKED_UNIQUE

@@ -9,6 +9,8 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.*;
 import net.swofty.type.skyblockgeneric.item.handlers.bow.BowRegistry;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.slayer.gear.SlayerAbilities;
+import net.swofty.type.skyblockgeneric.slayer.zombie.HalberdThrow;
+import net.swofty.type.skyblockgeneric.slayer.zombie.HealingWand;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 
@@ -123,10 +125,8 @@ public class AbilityRegistry {
         register(new InstantHealAbility("INSTANT_HEAL_ZOMBIE", 320, 64, 7));
         register(new InstantHealAbility("INSTANT_HEAL_ORNATE", 420, 84, 7));
         register(new InstantHealAbility("INSTANT_HEAL_FLORID", 500, 100, 8));
-        register(new HealingWandAbility("SMALL_HEAL", "Small Heal", 60, 5));
-        register(new HealingWandAbility("MEDIUM_HEAL", "Medium Heal", 80, 5));
-        register(new HealingWandAbility("BIG_HEAL", "Big Heal", 100, 6));
-        register(new HealingWandAbility("HUGE_HEAL", "Huge Heal", 120, 6));
+        for (HealingWand wand : HealingWand.values()) register(wand.ability());
+        register(HalberdThrow.ability());
         register(new HunkerDownAbility());
         register(new LeapAbility("LEAP", 350));
         register(new LeapAbility("LEAP_SILK_EDGE", 400));

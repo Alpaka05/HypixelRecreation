@@ -271,6 +271,16 @@ public final class SlayerService {
         failQuest(player, "You died! What a noob!");
     }
 
+    /** The boss went where it may not go, e.g. into the Village. */
+    public static void handleBossLost(UUID owner) {
+        SkyBlockPlayer player = loadedPlayer(owner);
+        if (player != null) {
+            failQuest(player, "Your Slayer boss despawned!");
+        } else {
+            despawnBoss(owner);
+        }
+    }
+
     /** The owner left this server: their boss cannot follow them, so it goes. */
     public static void handleDisconnect(SkyBlockPlayer player) {
         despawnBoss(player.getUuid());

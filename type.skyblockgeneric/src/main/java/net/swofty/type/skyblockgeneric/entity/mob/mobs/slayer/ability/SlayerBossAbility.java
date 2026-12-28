@@ -45,6 +45,11 @@ public interface SlayerBossAbility {
         return false;
     }
 
+    /** Whether the boss takes no damage from an arrow that would have dealt {@code amount}. */
+    default boolean absorbArrow(SlayerBossMob boss, float amount) {
+        return false;
+    }
+
     static SlayerBossAbility none() {
         return NoopSlayerBossAbility.INSTANCE;
     }

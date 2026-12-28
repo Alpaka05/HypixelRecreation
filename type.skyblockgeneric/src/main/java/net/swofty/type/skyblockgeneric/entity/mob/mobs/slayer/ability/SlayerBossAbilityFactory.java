@@ -2,10 +2,19 @@ package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossProfile;
+import net.swofty.type.skyblockgeneric.slayer.SlayerTier;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class SlayerBossAbilityFactory {
+    public static SlayerBossAbility create(SlayerBossProfile profile) {
+        if (profile.type() == SlayerType.REVENANT_HORROR && profile.tier().tier() == SlayerTier.V) {
+            return new AtonedHorrorAbility();
+        }
+        return create(profile.type());
+    }
+
     public static SlayerBossAbility create(SlayerType type) {
         return switch (type) {
             case REVENANT_HORROR -> new RevenantHorrorAbility();

@@ -46,7 +46,7 @@ public final class SlayerBossMob extends SkyBlockMob {
         this.ownerUuid = ownerUuid;
         this.ownerName = ownerName;
         this.profile = profile;
-        this.ability = SlayerBossAbilityFactory.create(profile.type());
+        this.ability = SlayerBossAbilityFactory.create(profile);
     }
 
     public static SlayerBossMob create(UUID ownerUuid, String ownerName, SlayerBossProfile profile) {
@@ -76,6 +76,10 @@ public final class SlayerBossMob extends SkyBlockMob {
             return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} <a>{}<f>/<a>{}<c>❤",
                 form.level(), form.displayName(), SlayerFormat.health(getHealth()), SlayerFormat.health(form.health()));
         }
+        if (live.isAtonedHorror()) {
+            return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} <a>{}<f>/<a>{}<c>❤",
+                live.tier().bossLevel(), live.bossName(), SlayerFormat.health(getHealth()), SlayerFormat.health(live.tier().bossHealth()));
+        }
         Text name = Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} " + live.tier().tier().colourTag() + "{} ",
             live.tier().bossLevel(),
             live.type().displayName(),
@@ -98,7 +102,7 @@ public final class SlayerBossMob extends SkyBlockMob {
     protected List<Text> getExtraNameTagLines() {
         Text timer = Text.of("<c>{}", SlayerFormat.timer(live().tier().timeLimitSeconds() * 1000L));
         Text owner = Text.of("<8>{}'s <c><l>SLAYER BOSS", getOwnerName());
-        if (live().type() == SlayerType.INFERNO_DEMONLORD) {
+        if (live().type() == SlayerType.INFERNO_DEMONLORD || live().isAtonedHorror()) {
             return List.of(timer, owner, Text.literal(""));
         }
         return List.of(timer, owner);
@@ -123,6 +127,11 @@ public final class SlayerBossMob extends SkyBlockMob {
         if (live().type() != SlayerType.SVEN_PACKMASTER) {
             super.attack(target, swingHand);
         }
+    }
+
+    /** The line above the owner line, e.g. the Atoned Horror's {@code Boom!}. */
+    public void setStatusLine(Text text) {
+        setExtraNameTagLine(2, text);
     }
 
     public boolean isFrozen() {
@@ -231,8 +240,8 @@ public final class SlayerBossMob extends SkyBlockMob {
     public List<GoalSelector> getGoalSelectors() {
         return switch (live().type()) {
             case INFERNO_DEMONLORD -> InfernoDemonlordBehaviour.bossGoals(this);
-            // The Broodfather's damage is listed per second, so it bites once a second.
-            case TARANTULA_BROODFATHER -> SlayerBossBehaviour.goals(this, 20);
+            // Hypixel lists the damage of these two per second, so they hit once a second.
+            case TARANTULA_BROODFATHER, REVENANT_HORROR -> SlayerBossBehaviour.goals(this, 20);
             default -> SlayerBossBehaviour.goals(this);
         };
     }

@@ -79,6 +79,7 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(shooter, (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();
+        if (mob instanceof SlayerBossMob boss && boss.getAbility().absorbArrow(boss, damageAmount)) return;
         if (!AttackService.applyHit(shooter, mob, damageAmount, critical, HitType.PROJECTILE)) return;
         ArmorSetEffectDispatcher.onMobHit(shooter, mob, damageAmount, SetHitType.ARROW);
         mob.recordHit(shooter.getUuid());

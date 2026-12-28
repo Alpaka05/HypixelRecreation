@@ -155,6 +155,7 @@ public class RegisteredAbility {
         }
     }
 
+
     public static class AbilityManaSoulflowCost extends AbilityCost {
         private final int cost;
         private final int soulflow;

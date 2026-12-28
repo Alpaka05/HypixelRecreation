@@ -6,6 +6,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -17,6 +18,11 @@ public abstract class ArmorSetEffect {
     public abstract ArmorSetBonusType getType();
 
     public abstract List<String> getDescription(ArmorSetContext context);
+
+    /** The description on one particular piece, for bonuses that differ per piece. */
+    public List<String> getDescription(ArmorSetContext context, SkyBlockItem item) {
+        return getDescription(context);
+    }
 
     public int getRequiredPieces(ArmorSetContext context) {
         return context.registry().getPieceCount();
