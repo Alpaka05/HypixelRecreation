@@ -54,7 +54,7 @@ public final class WaterSeaCreatures {
                             drop(ItemType.ENCHANTED_REDSTONE, 1, 1),
                             drop(ItemType.ENCHANTED_RAW_FISH, 1, 1),
                             drop(ItemType.AQUAMARINE_DYE, 1, 0.00002)),
-                    MobLootTable.Pool.weighted("fairy_armor", 96,
+                    MobLootTable.Pool.weighted("fairy_armor", 0.96,
                             drop(ItemType.FAIRY_HELMET, 1, 1),
                             drop(ItemType.FAIRY_CHESTPLATE, 1, 1),
                             drop(ItemType.FAIRY_LEGGINGS, 1, 1),
