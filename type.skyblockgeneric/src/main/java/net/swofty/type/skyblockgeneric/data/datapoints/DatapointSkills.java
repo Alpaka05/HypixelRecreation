@@ -69,7 +69,7 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
 
         @Override
         public PlayerSkills clone(PlayerSkills value) {
-            return new PlayerSkills(value.getSkills(), value.skillStatistics);
+            return new PlayerSkills(new HashMap<>(value.getSkills()), value.skillStatistics);
         }
     };
 
