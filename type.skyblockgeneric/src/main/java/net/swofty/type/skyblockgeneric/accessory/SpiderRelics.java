@@ -96,7 +96,7 @@ public final class SpiderRelics {
     }
 
     public static List<String> lore(SkyBlockItem item, @Nullable SkyBlockPlayer player) {
-        return List.of("", "<7>Relics Found: <b>" + (player == null ? 0 : countFound(player)) + "<8>/" + RELICS.size());
+        return List.of("<7>Relics Found: <b>" + (player == null ? 0 : countFound(player)) + "<8>/" + RELICS.size());
     }
 
     public static void pointToNearest(SkyBlockPlayer player, SkyBlockItem compass) {

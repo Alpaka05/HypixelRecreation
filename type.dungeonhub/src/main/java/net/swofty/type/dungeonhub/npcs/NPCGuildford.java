@@ -10,6 +10,7 @@ import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
 import net.swofty.type.skyblockgeneric.gui.inventories.ClaimRewardView;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCGuildford extends HypixelNPC {
@@ -50,7 +51,8 @@ public class NPCGuildford extends HypixelNPC {
             player.openView(new GUIDungeonHubRaces(), new GUIDungeonHubRaces.State(false));
             return;
         }
-        player.openView(new ClaimRewardView(), new ClaimRewardView.State(talisman, () -> {
+        player.openView(new ClaimRewardView(), new ClaimRewardView.State(new SkyBlockItem(talisman),
+                () -> !ClaimedAccessories.has(player, talisman), () -> {
             ClaimedAccessories.mark(player, talisman);
             for (ItemType lower : DungeonHubRaces.talismansBelow(talisman)) {
                 ClaimedAccessories.mark(player, lower);

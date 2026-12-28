@@ -4,6 +4,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.gui.inventories.ClaimRewardView;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -26,7 +27,8 @@ public final class ClaimedAccessories {
     }
 
     public static void offer(SkyBlockPlayer player, ItemType accessory) {
-        player.openView(new ClaimRewardView(), new ClaimRewardView.State(accessory, () -> mark(player, accessory)));
+        player.openView(new ClaimRewardView(), new ClaimRewardView.State(new SkyBlockItem(accessory),
+                () -> !has(player, accessory), () -> mark(player, accessory)));
     }
 
     private static DatapointStringList datapoint(SkyBlockPlayer player) {
