@@ -26,8 +26,8 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCollection;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.entity.FishingHook;
 import net.swofty.type.skyblockgeneric.item.ConfigurableSkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -75,10 +75,8 @@ class FishingCastTest {
             new Class<?>[]{HypixelTypeLoader.class},
             (_, method, _) -> method.getName().equals("getType") ? ServerType.SKYBLOCK_DEEP_CAVERNS : null));
         originalBait = ConfigurableSkyBlockItem.getFromID(ItemType.FISH_BAIT.name());
-        ConfigurableSkyBlockItem bait = new ConfigurableSkyBlockItem(ItemType.FISH_BAIT.name(), Material.PLAYER_HEAD, List.of(), Map.of());
-        bait.addComponent(new FishingBaitComponent(ItemType.FISH_BAIT.name(), "Fish Bait", Map.of(), 0, 0, 0, 0,
-            List.of(FishingMedium.WATER), null), true);
-        bait.register();
+        ItemConfigParser.parseItem(Map.of("id", ItemType.FISH_BAIT.name(), "material", "PLAYER_HEAD", "rarity", "COMMON",
+            "components", List.of(Map.of("id", "FISHING_BAIT", "mediums", List.of("WATER"))))).register();
 
         lake = MinecraftServer.getInstanceManager().createInstanceContainer();
         lake.setGenerator(unit -> unit.modifier().fillHeight(0, 40, Block.WATER));
