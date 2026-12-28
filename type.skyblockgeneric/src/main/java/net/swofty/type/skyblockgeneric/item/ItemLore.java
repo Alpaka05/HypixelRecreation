@@ -284,7 +284,8 @@ public class ItemLore {
 		if (!item.hasComponent(EnchantableComponent.class)) return;
 		if (!item.getComponent(EnchantableComponent.class).showEnchantLores()) return;
 
-		List<SkyBlockEnchantment> enchantments = item.getAttributeHandler().getEnchantments().toList();
+		List<SkyBlockEnchantment> enchantments = item.getAttributeHandler().getEnchantments()
+				.sorted(Comparator.comparing(enchantment -> !enchantment.type().isUltimate())).toList();
 		if (enchantments.isEmpty()) return;
 
 		TextBody.Section section = lore.section(LoreText.Sections.ENCHANTS);
@@ -327,7 +328,7 @@ public class ItemLore {
 	}
 
 	private static Text enchantmentTitle(SkyBlockEnchantment enchantment) {
-		return Text.of("<9>{} {:roman}", Text.parseLenient(enchantment.type().getName()), enchantment.level());
+		return Text.of(enchantment.type().isUltimate() ? "<d><l>{} {:roman}" : "<9>{} {:roman}", Text.parseLenient(enchantment.type().getName()), enchantment.level());
 	}
 
 	private static void fillRune(LoreText lore) {
@@ -403,7 +404,7 @@ public class ItemLore {
 							Text.parseLenient(ability.getDescription().apply(lore.viewer(), item)))
 					.lines().forEach(section::line);
 
-			String costDisplay = ability.getCost().getLoreDisplay();
+			String costDisplay = ability.getCost().getLoreDisplay(item);
 			if (costDisplay != null) section.line(Text.parseLenient(costDisplay));
 
 			if (ability.getCooldownTicks() >= 20) {

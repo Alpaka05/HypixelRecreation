@@ -34,6 +34,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperien
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.EventBasedEnchant;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.PlayerStatisticEnchant;
 import net.swofty.type.skyblockgeneric.enchantment.debuff.LethalityDebuff;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -241,12 +242,16 @@ public class PlayerStatistics {
         return stats;
     }
 
+    /** The statistics of the enabled pet and its pet item, without what its abilities grant. */
+    public ItemStatistics enabledPetStatistics() {
+        SkyBlockItem pet = player.getPetData().getEnabledPet();
+        if (pet == null) return ItemStatistics.empty();
+        return ItemStatistics.multiply(pet.getComponent(PetComponent.class).getStatistics(pet),
+                TarantulaGear.petStatMultiplier(player, pet.getAttributeHandler().getPotentialType()));
+    }
+
     private ItemStatistics petStats(SkyBlockItem pet, @Nullable LivingEntity entity) {
-        ItemStatistics stats = ItemStatistics.empty();
-        if (player.getPetData().getEnabledPet() == pet) {
-            stats = ItemStatistics.multiply(pet.getComponent(PetComponent.class).getStatistics(pet),
-                    TarantulaGear.petStatMultiplier(player, pet.getAttributeHandler().getPotentialType()));
-        }
+        ItemStatistics stats = player.getPetData().getEnabledPet() == pet ? enabledPetStatistics() : ItemStatistics.empty();
         for (PetAbility ability : player.getPetData().getAbilities(pet)) {
             stats = ItemStatistics.add(stats, ability.getStatistics(player, pet, entity));
         }
@@ -444,7 +449,11 @@ public class PlayerStatistics {
             sourceType, StatisticModifierType.GEMSTONE, parent, material, texture);
         for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
             String name = enchantment.type().getName() + " " + StringUtility.getAsRomanNumeral(enchantment.level());
-            addModifier(modifiers, name, enchantment.type().getEnch().getStatistics(enchantment.level()),
+            ItemStatistics statistics = enchantment.type().getEnch().getStatistics(enchantment.level());
+            if (enchantment.type().getEnch() instanceof PlayerStatisticEnchant playerStatistic) {
+                statistics = ItemStatistics.add(statistics, playerStatistic.getStatistics(player, enchantment.level()));
+            }
+            addModifier(modifiers, name, statistics,
                 sourceType, StatisticModifierType.ENCHANTMENT, parent, material, texture);
         }
         addModifier(modifiers, "Hot Potato Books", getHotPotatoBookStatistics(item, ItemStatistics.empty()),
@@ -635,6 +644,9 @@ public class PlayerStatistics {
         for (SkyBlockEnchantment enchantment : item.getAttributeHandler().getEnchantments().toList()) {
             ItemStatistics enchantmentStatistics = enchantment.type().getEnch().getStatistics(enchantment.level()).clone();
             statistics = ItemStatistics.add(statistics, enchantmentStatistics);
+            if (enchantment.type().getEnch() instanceof PlayerStatisticEnchant playerStatistic) {
+                statistics = ItemStatistics.add(statistics, playerStatistic.getStatistics(player, enchantment.level()));
+            }
 
             if (causer != null && enemy != null) {
                 if (enchantment.type().getEnch() instanceof EventBasedEnchant eventBasedStatistic) {
@@ -715,7 +727,7 @@ public class PlayerStatistics {
         return new AbstractMap.SimpleEntry<>(damage * defenseMultiplier(enemyStatistics, enemy), isCrit);
     }
 
-    private static double defenseMultiplier(ItemStatistics enemyStatistics, @Nullable LivingEntity enemy) {
+    public static double defenseMultiplier(ItemStatistics enemyStatistics, @Nullable LivingEntity enemy) {
         double enemyDefense = enemyStatistics.getOverall(ItemStatistic.DEFENSE);
 
         if (enemy instanceof SkyBlockMob) {

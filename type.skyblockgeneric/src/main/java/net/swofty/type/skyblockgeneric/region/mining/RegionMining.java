@@ -12,6 +12,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.HypixelEventHandler;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentFlowstate;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
@@ -87,6 +88,7 @@ public final class RegionMining {
         MineableBlock mineable = MineableBlock.get(block);
         if (mineable == null || !mineable.isMiningBlock()) return;
         HotmAbilityService.onBlockMined(player);
+        EnchantmentFlowstate.onBlockMined(player, tool);
         if (mineable.getMithrilPowder() > 0) {
             HotmService.claimDailyPowder(player, TreePowder.MITHRIL);
             HotmService.addPowder(player, TreePowder.MITHRIL,

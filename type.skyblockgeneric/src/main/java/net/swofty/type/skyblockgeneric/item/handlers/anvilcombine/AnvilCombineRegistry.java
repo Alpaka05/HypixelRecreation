@@ -5,6 +5,7 @@ import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeHotPotatoBookData;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.EnchantableComponent;
 import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
@@ -89,6 +90,11 @@ public class AnvilCombineRegistry {
                 6, 7, Set.of(EnchantItemGroups.FISHING_ROD));
         register("ENCHANTED_BOOK", new AnvilCombineHandler(
                 (upgradeItem, sacrificeItem) -> {
+                    if (UltimateEnchantments.isUltimateBook(sacrificeItem)) {
+                        upgradeItem.getAttributeHandler().addEnchantment(UltimateEnchantments.combine(upgradeItem, sacrificeItem));
+                        return;
+                    }
+
                     // Remove existing enchantments
                     List<SkyBlockEnchantment> enchantments = sacrificeItem.getAttributeHandler().getEnchantments().toList();
                     enchantments.forEach(enchantment -> upgradeItem.getAttributeHandler().removeEnchantment(enchantment.type()));
@@ -101,6 +107,9 @@ public class AnvilCombineRegistry {
                     });
                 },
                 ((player, upgradeItem, sacrificeItem) -> {
+                    if (UltimateEnchantments.isUltimateBook(sacrificeItem)) {
+                        return UltimateEnchantments.canCombine(player, upgradeItem, sacrificeItem);
+                    }
                     if (upgradeItem.hasComponent(EnchantableComponent.class)) {
                         EnchantableComponent enchantable = upgradeItem.getComponent(EnchantableComponent.class);
                         List<SkyBlockEnchantment> enchantments = sacrificeItem.getAttributeHandler().getEnchantments().toList();
@@ -113,6 +122,10 @@ public class AnvilCombineRegistry {
                     return false;
                 }),
                 (SkyBlockItem upgradeItem, SkyBlockItem sacrificeItem, SkyBlockPlayer player) -> {
+                    if (UltimateEnchantments.isUltimateBook(sacrificeItem)) {
+                        SkyBlockEnchantment result = UltimateEnchantments.combine(upgradeItem, sacrificeItem);
+                        return result.type().getApplyCost(result.level(), player);
+                    }
                     List<SkyBlockEnchantment> enchantments = sacrificeItem.getAttributeHandler().getEnchantments().toList();
                     return enchantments.stream()
                             .mapToInt(enchant -> enchant.type().getApplyCost(enchant.level(), player))

@@ -1,9 +1,10 @@
 package net.swofty.type.skyblockgeneric.item.handlers.lore;
 
-import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
+import net.swofty.type.skyblockgeneric.enchantment.abstr.UltimateEnchantment;
 import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodLoreBuilder;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 
@@ -25,13 +26,23 @@ public class LoreRegistry {
                     ArrayList<String> lore = new ArrayList<>();
 
                     enchantments.forEach(enchantment -> {
-                        lore.add(Text.of("<9>{} {:roman}",
-                                StringUtility.toNormalCase(enchantment.type().name()),
+                        lore.add(Text.of(enchantment.type().isUltimate() ? "<d><l>{} {:roman}" : "<9>{} {:roman}",
+                                enchantment.type().getName(),
                                 enchantment.level()).serialize());
                         Text.of("<7><wrap:30>{}</wrap>",
                                         Text.parseLenient(enchantment.type().getDescription(enchantment.level(), player)))
                                 .lines().forEach(line -> lore.add(line.serialize()));
                     });
+
+                    SkyBlockEnchantment ultimate = UltimateEnchantments.on(item);
+                    if (ultimate != null) {
+                        lore.add(" ");
+                        lore.add("<c>You can only have 1 Ultimate");
+                        lore.add("<c>Enchantment on an item!");
+                        lore.add(" ");
+                        lore.add("<7>Requires <b>Enchanting Level "
+                                + ((UltimateEnchantment) ultimate.type().getEnch()).getRequiredEnchantingLevel());
+                    }
 
                     lore.add(" ");
                     lore.add("<7>Apply Cost: <3>" + enchantments.stream()

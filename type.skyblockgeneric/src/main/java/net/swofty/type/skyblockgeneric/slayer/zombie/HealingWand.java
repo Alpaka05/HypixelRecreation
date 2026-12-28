@@ -6,6 +6,7 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.minestom.server.tag.Tag;
 import net.minestom.server.timer.Task;
+import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentHabaneroTactics;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.HealOverTime;
@@ -37,7 +38,8 @@ public enum HealingWand {
             COOLDOWN_TICKS,
             new RegisteredAbility.AbilityVitalityCost(VITALITY_COST),
             (player, _, _, _) -> {
-                double multiplier = setMultiplier(player.getTag(REAPER_SET_SINCE), System.currentTimeMillis());
+                double multiplier = setMultiplier(player.getTag(REAPER_SET_SINCE), System.currentTimeMillis())
+                    * EnchantmentHabaneroTactics.wandMultiplier(player);
                 HealOverTime.start(player, ACTIVE_HEAL, healthPerSecond * multiplier, seconds);
                 player.playSound(Sound.sound(Key.key("entity.generic.drink"), Sound.Source.PLAYER, 1f, 1.5f));
                 return true;

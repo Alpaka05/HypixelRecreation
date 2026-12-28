@@ -17,6 +17,7 @@ public enum EnchantItemGroups {
     BOW("Bow"),
     HOE("Hoe"),
     AXE("Axe"),
+    NECKLACE("Necklace"),
     ;
 
     private final String displayName;

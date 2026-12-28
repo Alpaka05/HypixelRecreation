@@ -24,6 +24,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.fishing.FishingTiming;
 import net.swofty.type.skyblockgeneric.fishing.hotspot.FishingHotspotService;
 import net.swofty.type.skyblockgeneric.item.components.FishingBaitComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.flying_fish.RapidDecayAbility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.minestom.server.tag.Tag;
 import net.swofty.commons.skyblock.item.ItemType;
@@ -104,6 +105,13 @@ public class FishingHook {
 			fishingHook.remove();
 		}
 		return null;
+	}
+
+	public static int countNear(@NotNull SkyBlockPlayer player, double radius, int limit) {
+		return (int) activeHooks.stream()
+				.filter(hook -> !hook.controller.isRemoved() && hook.controller.getInstance() == player.getInstance())
+				.filter(hook -> hook.controller.getPosition().distanceSquared(player.getPosition()) <= radius * radius)
+				.limit(limit).count();
 	}
 
 	public static void removeAll(@NotNull SkyBlockPlayer owner) {
@@ -300,7 +308,8 @@ public class FishingHook {
 		biteWindowTicks = 0;
 		fishAngle = Math.random() * Math.PI * 2;
 		RandomGenerator random = RandomGenerator.getDefault();
-		if (FishingTiming.attractsInstantly(FishingService.enchantmentLevel(rod, EnchantmentType.FLASH), random)) {
+		if (FishingTiming.attractsInstantly(
+				FishingService.enchantmentLevel(rod, EnchantmentType.FLASH) * RapidDecayAbility.flashMultiplier(owner), random)) {
 			approachTicks = 1;
 			countdownTicks = 0;
 			return;

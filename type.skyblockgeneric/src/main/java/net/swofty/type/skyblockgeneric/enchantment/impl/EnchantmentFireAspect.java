@@ -132,10 +132,11 @@ public class EnchantmentFireAspect implements Ench, EnchFromTable, DamageEventEn
                     return;
                 }
 
-                target.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, null, player, player.getPosition(), (float) damagePerSecond)));
+                float damage = (float) (damagePerSecond * EnchantmentDuplex.fireDamageMultiplier(target));
+                target.damage(HitType.ENCHANTMENT.mark(new Damage(DamageType.PLAYER_ATTACK, null, player, player.getPosition(), damage)));
 
                 new DamageIndicator()
-                        .damage((float) damagePerSecond)
+                        .damage(damage)
                         .pos(target.getPosition())
                         .critical(false)
                         .display(target.getInstance());
