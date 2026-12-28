@@ -15,12 +15,12 @@ import java.util.Map;
 public class EnchantmentLuckOfTheSea implements Ench, EnchFromTable {
     @Override
     public String getDescription(int level) {
-        return "Grants <b>+" + level + "✯ Magic Find<7>.";
+        return "Grants <6>+" + level * 0.5 + "% Treasure Chance<7>.";
     }
 
     @Override
     public ItemStatistics getStatistics(int level) {
-        return ItemStatistics.builder().withBase(ItemStatistic.MAGIC_FIND, (double) level).build();
+        return ItemStatistics.builder().withBase(ItemStatistic.TREASURE_CHANCE, level * 0.5).build();
     }
 
     @Override

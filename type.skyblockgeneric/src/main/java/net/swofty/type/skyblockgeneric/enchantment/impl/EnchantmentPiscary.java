@@ -15,12 +15,12 @@ import java.util.Map;
 public class EnchantmentPiscary implements Ench, EnchFromTable {
     @Override
     public String getDescription(int level) {
-        return "Grants <6>+" + level + "% Trophy Fish Chance<7>.";
+        return "Grants <b>+" + level + "☂ Fishing Speed<7>.";
     }
 
     @Override
     public ItemStatistics getStatistics(int level) {
-        return ItemStatistics.builder().withBase(ItemStatistic.TROPHY_FISH_CHANCE, (double) level).build();
+        return ItemStatistics.builder().withBase(ItemStatistic.FISHING_SPEED, (double) level).build();
     }
 
     @Override
