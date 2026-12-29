@@ -4258,6 +4258,8 @@ public enum ItemType {
 
   MONKEY_PET,
 
+  MOODY_GRAPPLESHOT,
+
   MOOGMA_LEGGINGS,
 
   MOOGMA_PELT,
