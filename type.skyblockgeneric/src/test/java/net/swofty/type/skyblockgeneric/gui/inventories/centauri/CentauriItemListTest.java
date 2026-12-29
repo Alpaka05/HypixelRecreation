@@ -38,6 +38,10 @@ import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryCatalog;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
+import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bags.GUIAccessoryBag;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -55,6 +59,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import static net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriItemCategory.*;
@@ -95,6 +100,7 @@ class CentauriItemListTest {
                 ItemConfigParser.parseItem(item);
             }
         }
+        AccessoryRegistry.load(Path.of("..", "configuration", "skyblock", "accessories.yml").toFile());
         replaceMissingCollections(NO_COLLECTIONS);
         Text.translationKeyLookup(key -> key.endsWith(".1"));
     }
@@ -370,6 +376,30 @@ class CentauriItemListTest {
         assertEquals(500, RNGMeterService.get(player, ExperimentationRNGMeter.INSTANCE).storedXp());
         click(session, 23, new Click.Left(23));
         assertEquals(0, RNGMeterService.get(player, ExperimentationRNGMeter.INSTANCE).storedXp());
+    }
+
+    @Test
+    void missingAccessoriesAreLockedUntilASlotIsBought() {
+        AccessoryCatalog.best().subList(0, AccessoryBagService.totalSlots(player))
+                .forEach(type -> player.getAccessoryBag().add(new SkyBlockItem(type)));
+        assertEquals(Set.of(Material.RED_STAINED_GLASS_PANE), missingAccessoryIcons());
+        player.getAccessoryPowers().setJacobusUpgrades(1);
+        assertEquals(Set.of(Material.GRAY_DYE), missingAccessoryIcons());
+    }
+
+    private Set<Material> missingAccessoryIcons() {
+        GUIAccessoryBag view = new GUIAccessoryBag();
+        ViewSession<GUIAccessoryBag.State> session = ViewNavigator.get(player).replace(view, view.initialState());
+        view.onOpen(session.state(), session.context());
+        ViewLayout<GUIAccessoryBag.State> layout = new ViewLayout<>(view.configuration().getInventoryType());
+        view.layout(layout, session.state(), session.context());
+        Set<Material> icons = new HashSet<>();
+        for (int index = 0; index < PAGE_SIZE; index++) {
+            if (session.state().items().get(index).bagSlot() != null) continue;
+            icons.add(layout.components().get(10 + index / 7 * 9 + index % 7).render()
+                    .apply(session.state(), session.context()).build().material());
+        }
+        return icons;
     }
 
     private ViewSession<GUICreative.CreativeState> open(GUICreative.CreativeState state) {

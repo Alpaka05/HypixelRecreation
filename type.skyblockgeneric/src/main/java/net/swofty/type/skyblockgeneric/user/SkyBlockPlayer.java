@@ -862,7 +862,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     /**
      * Send a clickable notification that an item was added to the stash.
      */
-    private void sendStashNotification(String stashType) {
+    public void sendStashNotification(String stashType) {
         sendMessage("<e>One or more items didn't fit in your inventory and were added to your {0} stash! "
                 + "<click:run:'/pickupstash {0}'><6>Click here <e>to pick them up!</click>", stashType);
     }

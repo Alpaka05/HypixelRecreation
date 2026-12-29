@@ -64,6 +64,13 @@ public class CommunityUpgrades {
         return true;
     }
 
+    /** Grants every tier of the upgrade at once, one that is underway ends. */
+    public static void complete(SkyBlockPlayer player, CommunityUpgrade upgrade) {
+        write(player, upgrade.getScope(), Map.of(
+                upgrade.name() + READY_AT, 0L,
+                upgrade.name(), (long) upgrade.getTiers().size()));
+    }
+
     public static int getSkipPrice(SkyBlockPlayer player, CommunityUpgrade upgrade, long now) {
         long left = Math.max(0, getReadyAt(player, upgrade) - now);
         return (int) Math.ceilDiv(left, Duration.ofHours(1).toMillis()) * SKIP_GEMS_PER_HOUR;
