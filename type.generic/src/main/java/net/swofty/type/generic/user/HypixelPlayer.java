@@ -11,6 +11,9 @@ import net.kyori.adventure.title.TitlePart;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.PlayerSkin;
+import net.minestom.server.entity.attribute.Attribute;
+import net.minestom.server.entity.attribute.AttributeInstance;
+import net.minestom.server.network.ConnectionState;
 import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
 import net.minestom.server.scoreboard.BelowNameTag;
@@ -79,6 +82,27 @@ public class HypixelPlayer extends Player {
 	@Override
 	public void refreshCommands() {
 		if (getInstance() != null) super.refreshCommands();
+	}
+
+	@Override
+	protected void onAttributeChanged(@NotNull AttributeInstance attribute) {
+		super.onAttributeChanged(attribute);
+		if (attribute.attribute() == Attribute.MOVEMENT_SPEED
+				&& Float.compare((float) attribute.getBaseValue(), getFieldViewModifier()) != 0
+				&& getPlayerConnection().getServerState() == ConnectionState.PLAY) {
+			refreshAbilities();
+		}
+	}
+
+	/** The client widens the field of view by movement speed / walking speed, so both have to be the same. */
+	@Override
+	protected void refreshAbilities() {
+		float walkingSpeed = (float) getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue();
+		if (Float.compare(walkingSpeed, getFieldViewModifier()) != 0) {
+			setFieldViewModifier(walkingSpeed);
+			return;
+		}
+		super.refreshAbilities();
 	}
 
 	private static ServerType resolveInitialOriginServer() {

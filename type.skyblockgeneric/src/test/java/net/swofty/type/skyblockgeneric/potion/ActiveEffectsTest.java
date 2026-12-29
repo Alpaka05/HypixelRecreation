@@ -80,6 +80,7 @@ class ActiveEffectsTest {
         assertEquals(wisdom + 30, stat(player, ItemStatistic.COMBAT_WISDOM), 0.01);
         assertEquals(magicFind + 10, stat(player, ItemStatistic.MAGIC_FIND), 0.01);
         assertEquals(375, player.getAdditionalHearts(), 0.01);
+        assertEquals(20, player.getPlayerMeta().getAdditionalHearts(), 0.01, "one row of golden hearts at most");
         assertEquals(1.8, ActiveEffectService.bowDamageMultiplier(player), 0.001);
         assertTrue(player.getItemInMainHand().isAir(), "the potion is used up");
 

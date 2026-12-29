@@ -12,6 +12,7 @@ import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
 import net.minestom.server.tag.Tag;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -178,6 +179,16 @@ class PlayerItemUpdaterTest {
         assertSame(item, player.getItemInMainHand());
         assertEquals(Material.IRON_HELMET, PlayerItemOrigin.getFromCache(player.getUuid())
                 .get(PlayerItemOrigin.HELMET).getMaterial());
+    }
+
+    @Test
+    void raritiesWithoutTexturesInThePackUseTheVanillaTooltip() {
+        for (Rarity rarity : Rarity.values()) {
+            SkyBlockItem item = new SkyBlockItem(ItemType.STICK);
+            item.getAttributeHandler().setRarity(rarity);
+            assertEquals(rarity == Rarity.DIVINE ? null : "hypixel_skyblock:" + rarity.name().toLowerCase(),
+                    new NonPlayerItemUpdater(item).getUpdatedItem().build().get(DataComponents.TOOLTIP_STYLE));
+        }
     }
 
     private AtomicInteger dynamicStick() {

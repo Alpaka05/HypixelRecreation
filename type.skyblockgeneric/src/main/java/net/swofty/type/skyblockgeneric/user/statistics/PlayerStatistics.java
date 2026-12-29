@@ -923,6 +923,7 @@ public class PlayerStatistics {
                 double defense = statistics.getOverall(ItemStatistic.DEFENSE);
                 float maxMana = (float) (100 + statistics.getOverall(ItemStatistic.INTELLIGENCE));
 
+                player.refreshAbsorptionHearts(maxHealth);
                 float absorption = player.getAdditionalHearts();
                 int hearts = Math.round(player.getHealth() + absorption);
                 int maxHearts = Math.round(maxHealth);

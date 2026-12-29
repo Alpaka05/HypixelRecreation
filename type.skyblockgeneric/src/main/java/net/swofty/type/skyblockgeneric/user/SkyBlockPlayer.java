@@ -119,6 +119,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Getter
     private final PlayerStatistics statistics = new PlayerStatistics(this);
     public float health = 100;
+    private float absorption;
     @Setter
     public boolean isBankDelayed = false;
     @Setter
@@ -1339,6 +1340,22 @@ public class SkyBlockPlayer extends HypixelPlayer {
         this.health = health;
         EnchantmentLastStand.onHealthLost(this, healthBefore, health, maxHealth);
         this.sendPacket(new UpdateHealthPacket((health / maxHealth) * 20, 20, 20));
+    }
+
+    @Override
+    public float getAdditionalHearts() {
+        return this.absorption;
+    }
+
+    @Override
+    public void setAdditionalHearts(float absorption) {
+        this.absorption = absorption;
+        refreshAbsorptionHearts(getMaxHealth());
+    }
+
+    /** Shows the absorption on the scale of the red hearts, at most one row of it. */
+    public void refreshAbsorptionHearts(float maxHealth) {
+        super.setAdditionalHearts(absorption > 0 ? Math.min(20, (absorption / maxHealth) * 20) : 0);
     }
 
     @Override
