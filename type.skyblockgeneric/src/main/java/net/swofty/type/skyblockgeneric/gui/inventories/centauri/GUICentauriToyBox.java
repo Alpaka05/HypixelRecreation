@@ -3,6 +3,9 @@ package net.swofty.type.skyblockgeneric.gui.inventories.centauri;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.classes.DungeonClassType;
+import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
@@ -32,6 +35,8 @@ import java.util.function.Consumer;
 import java.util.function.ObjDoubleConsumer;
 
 public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
+    private static final double CATACOMBS_50_XP = 569_809_640;
+
     @Override
     public ViewConfiguration<State> configuration() {
         return ViewConfiguration.withString((state, ctx) -> "Toy Box", InventoryType.CHEST_6_ROW);
@@ -60,6 +65,8 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
         action(layout, 30, Material.BRICKS, "<c>Vault of Copper", "<8>Every visitor paid at once.", "<7>Give yourself <c>1,000,000 Copper<7>.", p -> updateGarden(p, garden -> garden.setCopper(garden.getCopper() + 1_000_000)));
         askingAction(layout, 31, Material.SUNFLOWER, "<a>\"Organically Grown\" Garden Levels!", "<7>Increase Garden Experience by a custom amount.",
                 (p, amount) -> updateGarden(p, garden -> garden.setExperience(garden.getExperience() + (long) amount)));
+        action(layout, 32, Material.MAGMA_CREAM, "<6>Max Kuudra", "<8>No keys required.", "<7>Complete every Kuudra Tier once.", p -> KuudraTier.INFERNAL.addCompletion(p));
+        action(layout, 33, Material.WITHER_SKELETON_SKULL, "<c>Max Catacombs", "<8>Watch out for the Watcher.", "<7>Complete every floor and reach <c>Catacombs 50<7>.", this::maxCatacombs);
         info(layout, 50, Material.OAK_SIGN, "<a>Got Suggestions?", "<7>Share Alpha Network utility ideas in our discord!");
         Components.back(layout, 48, ctx);
         Components.close(layout, 49);
@@ -95,6 +102,13 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
     private void maxSlayers(SkyBlockPlayer player) {
         var slayers = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SLAYER, DatapointSlayer.class).getValue();
         for (SlayerType type : SlayerType.values()) slayers.progress(type).setXp(Integer.MAX_VALUE);
+    }
+
+    private void maxCatacombs(SkyBlockPlayer player) {
+        var dungeons = player.getDungeonData();
+        for (CatacombsFloor floor : CatacombsFloor.values()) dungeons.complete(floor, DungeonClassType.BERSERK, 0, 0);
+        dungeons.complete(CatacombsFloor.FLOOR_SEVEN, DungeonClassType.BERSERK, CATACOMBS_50_XP, 0);
+        player.setDungeonData(dungeons);
     }
 
     private void setRngMeters(SkyBlockPlayer player, double progress) {

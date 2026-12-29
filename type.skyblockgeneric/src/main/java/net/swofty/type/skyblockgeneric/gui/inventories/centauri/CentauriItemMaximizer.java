@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.centauri;
 
+import net.swofty.commons.skyblock.item.reforge.ReforgeType;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeGemData;
@@ -26,8 +27,13 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Set;
 
 public final class CentauriItemMaximizer {
+    private static final Set<ReforgeType> COMBAT_GEAR = Set.of(ReforgeType.SWORDS, ReforgeType.BOWS, ReforgeType.ARMOR, ReforgeType.EQUIPMENT);
+    private static final ItemStatistic[] MELEE_STATISTICS = {ItemStatistic.DAMAGE, ItemStatistic.STRENGTH,
+            ItemStatistic.CRITICAL_CHANCE, ItemStatistic.CRITICAL_DAMAGE};
+
     private CentauriItemMaximizer() {}
 
     public static int maximize(SkyBlockPlayer player, SkyBlockItem item) {
@@ -99,22 +105,24 @@ public final class CentauriItemMaximizer {
         return missing;
     }
 
-    /** Keeps a chosen reforge; otherwise the one granting the most statistics in total is applied. */
+    /** Keeps a chosen reforge; otherwise combat gear gets the one with the most melee statistics and tools the one with the most of any. */
     private static int applyBestReforge(SkyBlockItem item) {
         ItemAttributeHandler handler = item.getAttributeHandler();
         if (!item.hasComponent(ReforgableComponent.class) || handler.getReforge() != null
                 || !handler.getRarity().isCanReforge()) return 0;
         int level = handler.getRarity().ordinal() + 1;
-        Reforge best = ReforgeLoader.getReforgesForType(item.getComponent(ReforgableComponent.class).getReforgeType()).stream()
-                .max(Comparator.comparingDouble(reforge -> totalStatistics(reforge, level))).orElse(null);
+        ReforgeType type = item.getComponent(ReforgableComponent.class).getReforgeType();
+        ItemStatistic[] rated = COMBAT_GEAR.contains(type) ? MELEE_STATISTICS : ItemStatistic.values();
+        Reforge best = ReforgeLoader.getReforgesForType(type).stream()
+                .max(Comparator.comparingDouble(reforge -> totalStatistics(reforge, level, rated))).orElse(null);
         if (best == null) return 0;
         handler.setReforge(best);
         return 1;
     }
 
-    private static double totalStatistics(Reforge reforge, int level) {
+    private static double totalStatistics(Reforge reforge, int level, ItemStatistic[] rated) {
         ItemStatistics statistics = reforge.getAfterCalculation(ItemStatistics.empty(), level);
-        return Arrays.stream(ItemStatistic.values()).mapToDouble(statistics::getOverall).sum();
+        return Arrays.stream(rated).mapToDouble(statistics::getOverall).sum();
     }
 
     private static int maximizePet(SkyBlockItem item) {
