@@ -18,6 +18,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
@@ -277,7 +278,7 @@ class ArmorBonusTest {
         double naked = stat(ItemStatistic.HEALTH);
         wear(ItemType.GOLD_BONZO_HEAD);
         assertEquals(naked + 20, stat(ItemStatistic.HEALTH), 1e-6);
-        player.run = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_ONE, System.currentTimeMillis());
+        player.run = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL, System.currentTimeMillis());
         assertEquals(naked + 40, stat(ItemStatistic.HEALTH), 1e-6);
     }
 
@@ -286,7 +287,7 @@ class ArmorBonusTest {
         player.getDungeonData().complete(CatacombsFloor.FLOOR_ONE, player.getDungeonData().getSelectedClass(), 100_000_000, 0);
         wearSet("SKELETON_LORD");
         double before = stat(ItemStatistic.STRENGTH);
-        player.run = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_ONE, System.currentTimeMillis() - 5 * 60_000);
+        player.run = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL, System.currentTimeMillis() - 5 * 60_000);
         assertEquals(before + 25, stat(ItemStatistic.STRENGTH), 1e-6);
     }
 

@@ -135,10 +135,10 @@ public class CatacombsGame {
     private WatcherFight watcher;
     private BonzoFight boss;
 
-    public CatacombsGame(CatacombsFloor catacombsFloor, int expectedPlayers) {
-        this.floor = CatacombsAPI.floor(catacombsFloor, CatacombsMode.NORMAL);
+    public CatacombsGame(CatacombsFloorDefinition floor, int expectedPlayers) {
+        this.floor = floor;
         this.expectedPlayers = expectedPlayers;
-        CatacombsMobStats.floor(catacombsFloor);
+        CatacombsMobStats.floor(floor.floor(), floor.mode());
         this.plan = CatacombsFloorPlan.of(CatacombsAPI.generator(floor).generate(random), floor, PLAYABLE_PUZZLES, random);
         this.world = new CatacombsWorld(plan);
         for (int stage = 1; stage <= 3; stage++) {
@@ -197,7 +197,7 @@ public class CatacombsGame {
     // ------------------------------------------------------------------ setup
 
     private void populate() {
-        CatacombsMobStats.FloorMobs stats = CatacombsMobStats.floor(floor.floor());
+        CatacombsMobStats.FloorMobs stats = CatacombsMobStats.floor(floor.floor(), floor.mode());
         for (Room room : plan.rooms()) {
             switch (room.type()) {
                 case BASE -> {
@@ -274,7 +274,7 @@ public class CatacombsGame {
     // ------------------------------------------------------------------ joining and starting
 
     public synchronized void join(DungeonPlayer player) {
-        String missing = CatacombsQueue.missingRequirement(player, floor.floor());
+        String missing = CatacombsQueue.missingRequirement(player, floor);
         if (missing != null || !isAcceptingJoins()) {
             expectedPlayers--;
             player.sendMessage(missing == null ? "<c>This dungeon has already started!"
@@ -283,7 +283,7 @@ public class CatacombsGame {
             player.sendTo(ServerType.SKYBLOCK_DUNGEON_HUB);
             return;
         }
-        DungeonMember member = new DungeonMember(player);
+        DungeonMember member = new DungeonMember(player, floor.mode());
         member.setDungeonClass(player.getDungeonData().getSelectedClass());
         members.put(player.getUuid(), member);
         player.leaveGhostState();
@@ -322,7 +322,7 @@ public class CatacombsGame {
         run = CatacombsAPI.startRun(new CatacombsRunConfig(floor,
                 members.values().stream().collect(Collectors.toMap(member -> member.getPlayer().getUuid(), DungeonMember::getDungeonClass)),
                 plan.rooms().size() + (hasBoss() ? 1 : 0), secrets.size())).enterClearing();
-        dungeonRun = new DungeonRun(id, floor.floor(), System.currentTimeMillis());
+        dungeonRun = new DungeonRun(id, floor.floor(), floor.mode(), System.currentTimeMillis());
         plan.doors().stream().filter(door -> door.type() == DoorType.ENTRANCE).forEach(this::open);
         for (DungeonMember member : members.values()) {
             mort.sendNPCMessage(member.getPlayer(), "Here, I found this map when I first entered the dungeon.");
@@ -352,14 +352,18 @@ public class CatacombsGame {
         for (DungeonMember member : List.copyOf(members.values())) {
             DungeonPlayer player = member.getPlayer();
             if (player.isGhost() && floor.rules().automaticGhostRevive() && tick >= member.getReviveAtTick()) {
-                player.leaveGhostState();
-                broadcast(" <a>❣ {} <a>was revived!", player.getFullDisplayName());
+                revive(member);
             }
             if (!player.isGhost()) tickPosition(player);
         }
         puzzles.forEach(PuzzleRoom::tick);
         if (watcher != null) watcher.tick();
         if (boss != null && closesAtTick < 0) boss.tick();
+    }
+
+    private void revive(DungeonMember member) {
+        member.getPlayer().leaveGhostState();
+        broadcast(" <a>❣ {} <a>was revived!", member.getPlayer().getFullDisplayName());
     }
 
     private void tickPosition(DungeonPlayer player) {
@@ -600,6 +604,7 @@ public class CatacombsGame {
         player.teleport(CatacombsWorld.ARENA_ENTRY);
         if (boss != null) return;
         run.enterBoss();
+        members.values().stream().filter(member -> member.getPlayer().isGhost()).forEach(this::revive);
         boss = new BonzoFight(this);
     }
 
@@ -624,7 +629,7 @@ public class CatacombsGame {
         }
         player.sendMessage("<e><l>{} Milestone <e>{}</l><7>: You have dealt <c>{}<7> Total Damage so far! <a>{}",
                 member.getDungeonClass().displayName(), Character.toString('❶' + milestone - 1),
-                StringUtility.commaify(DungeonMember.milestoneDamage(milestone)), time());
+                StringUtility.commaify(member.milestoneDamage(milestone)), time());
     }
 
     public synchronized void onDeath(DungeonPlayer player) {
@@ -673,7 +678,7 @@ public class CatacombsGame {
             DungeonPlayer player = member.getPlayer();
             if (player.isGhost()) player.leaveGhostState();
             player.sendMessage("<sep>");
-            player.sendMessage("                <c>The Catacombs <8>- <e>{}", floor.floor().displayName());
+            player.sendMessage("                <c>{} <8>- <e>{}", floor.mode().displayName(), floor.floor().displayName());
             player.sendMessage(" ");
             if (!success) {
                 player.sendMessage("                <c>Your party failed the dungeon!");
@@ -693,14 +698,14 @@ public class CatacombsGame {
 
     private void awardExperience(DungeonMember member, DungeonScoreRank rank) {
         DungeonPlayer player = member.getPlayer();
-        double base = floor.floor() == CatacombsFloor.ENTRANCE ? 50 : 80;
+        double base = floor.mode() == CatacombsMode.MASTER ? 15_200 : floor.floor() == CatacombsFloor.ENTRANCE ? 50 : 80;
         DungeonClassType dungeonClass = member.getDungeonClass();
         DatapointDungeons.DungeonData data = player.getDungeonData();
         int levelBefore = data.catacombsLevel();
         int classBefore = data.classLevel(dungeonClass);
         double hecatomb = hecatombBoost(player, rank);
         double classXp = base * (1 + hecatomb * 2) * AccessoryEffects.classExperienceMultiplier(player);
-        double earned = data.complete(floor.floor(), dungeonClass,
+        double earned = data.complete(floor.floor(), floor.mode(), dungeonClass,
                 base * (1 + hecatomb) * AccessoryEffects.catacombsExperienceMultiplier(player), classXp,
                 LocalDate.now(ZoneOffset.UTC).toEpochDay());
         player.setDungeonData(data);
@@ -732,7 +737,7 @@ public class CatacombsGame {
         for (DungeonMember member : members.values()) {
             List<CatacombsRewardChest> available = CatacombsRewardChest.availableChests(floor.floor(), score.total(), member.milestone());
             if (available.isEmpty()) member.getPlayer().sendMessage("<c>You need Class Milestone 2 to open reward chests!");
-            available.forEach(chest -> member.getChests().put(chest, FloorOneLoot.roll(chest, sPlus,
+            available.forEach(chest -> member.getChests().put(chest, FloorOneLoot.roll(floor.mode(), chest, sPlus,
                     AccessoryEffects.chestQualityMultiplier(member.getPlayer()), random)));
         }
         int offset = -4;

@@ -3,6 +3,7 @@ package net.swofty.dungeons.catacombs.mob;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 
 import java.util.List;
 import java.util.Map;
@@ -19,11 +20,16 @@ public final class CatacombsMobStats {
         }
     }
 
-    public static final Stats BONZO = new Stats("BONZO", "Bonzo", 221, 250_000, 2_664, 0, 1_657, 552, 663);
-    public static final long BONZO_PROJECTILE_DAMAGE = 1_598;
-    public static final Stats BONZO_UNDEAD = new Stats("BONZO_SUMMON_UNDEAD", "Undead", 99, 50_000, 1_440, 0, 0, 0, 0);
+    public record BonzoStats(Stats boss, long projectileDamage, Stats undead) {}
 
-    private static final Map<CatacombsFloor, FloorMobs> FLOORS = Map.of(
+    private static final BonzoStats BONZO = new BonzoStats(
+            new Stats("BONZO", "Bonzo", 221, 250_000, 2_664, 0, 1_657, 552, 663), 1_598,
+            new Stats("BONZO_SUMMON_UNDEAD", "Undead", 99, 50_000, 1_440, 0, 0, 0, 0));
+    private static final BonzoStats MASTER_BONZO = new BonzoStats(
+            new Stats("BONZO", "Bonzo", 221, 200_000_000, 350_000, 0, 1_657, 552, 663), 350_000,
+            new Stats("BONZO_SUMMON_UNDEAD", "Undead", 99, 15_000_000, 40_000, 0, 0, 0, 0));
+
+    private static final Map<CatacombsFloor, FloorMobs> NORMAL_FLOORS = Map.of(
             CatacombsFloor.ENTRANCE, new FloorMobs(List.of(
                     new Stats("ZOMBIE_GRUNT", "Zombie Grunt", 40, 7_000, 201, 0, 60, 13, 44),
                     new Stats("SKELETON_GRUNT", "Skeleton Grunt", 49, 14_000, 226, 0, 73, 16, 53),
@@ -39,13 +45,30 @@ public final class CatacombsMobStats {
                     new Stats("LOST_ADVENTURER", "Lost Adventurer", 103, 52_000, 244, 100, 720, 240, 288),
                     new Stats("WATCHER_UNDEAD", "Undead", 90, 14_000, 1_440, 0, 0, 0, 0), 10));
 
-    public static boolean playable(CatacombsFloor floor) {
-        return FLOORS.containsKey(floor);
+    private static final Map<CatacombsFloor, FloorMobs> MASTER_FLOORS = Map.of(
+            CatacombsFloor.FLOOR_ONE, new FloorMobs(List.of(
+                    new Stats("ZOMBIE_GRUNT", "Zombie Grunt", 60, 1_600_000, 14_000, 0, 87, 19, 63),
+                    new Stats("SKELETON_GRUNT", "Skeleton Grunt", 60, 1_300_000, 16_000, 0, 78, 17, 57),
+                    new Stats("CRYPT_LURKER", "Crypt Lurker", 61, 850_000, 15_000, 0, 82, 18, 60),
+                    new Stats("CRYPT_DREADLORD", "Crypt Dreadlord", 67, 1_050_000, 16_000, 0, 94, 21, 69)),
+                    new Stats("LOST_ADVENTURER", "Lost Adventurer", 85, 8_000_000, 24_000, 100, 720, 240, 288),
+                    new Stats("WATCHER_UNDEAD", "Undead", 90, 800_000, 54_000, 0, 0, 0, 0), 10));
+
+    public static boolean playable(CatacombsFloor floor, CatacombsMode mode) {
+        return floors(mode).containsKey(floor);
     }
 
-    public static FloorMobs floor(CatacombsFloor floor) {
-        FloorMobs mobs = FLOORS.get(floor);
-        if (mobs == null) throw new IllegalArgumentException(floor.displayName() + " is not playable yet");
+    public static FloorMobs floor(CatacombsFloor floor, CatacombsMode mode) {
+        FloorMobs mobs = floors(mode).get(floor);
+        if (mobs == null) throw new IllegalArgumentException(mode + " " + floor.displayName() + " is not playable yet");
         return mobs;
+    }
+
+    public static BonzoStats bonzo(CatacombsMode mode) {
+        return mode == CatacombsMode.MASTER ? MASTER_BONZO : BONZO;
+    }
+
+    private static Map<CatacombsFloor, FloorMobs> floors(CatacombsMode mode) {
+        return mode == CatacombsMode.MASTER ? MASTER_FLOORS : NORMAL_FLOORS;
     }
 }

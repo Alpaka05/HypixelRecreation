@@ -24,7 +24,9 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
+import net.swofty.dungeons.catacombs.CatacombsAPI;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
 import net.swofty.type.dungeon.TypeDungeonLoader;
 import net.swofty.type.dungeon.entity.CatacombsMob;
@@ -62,6 +64,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Plays whole runs by driving the game tick and the player events by hand. */
 class CatacombsRunTest {
+    private static final double LEVEL_24_XP = 488_640;
+
     private final List<TestPlayer> players = new ArrayList<>();
     private CatacombsGame game;
 
@@ -122,6 +126,54 @@ class CatacombsRunTest {
     }
 
     @Test
+    void masterModeIsHarderPaysMoreAndOnlyRevivesAtTheBoss() throws Exception {
+        start(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, LEVEL_24_XP);
+        TestPlayer first = players.getFirst();
+        TestPlayer second = players.getLast();
+        assertTrue(first.isInMasterMode());
+        assertEquals(1_600_000F, mobs().stream().filter(mob -> mob.getDisplayName().equals("✯ Zombie Grunt"))
+                .findFirst().map(CatacombsMob::getHealth).orElse(1_600_000F));
+
+        second.kill();
+        tick(1_500);
+        assertTrue(second.isGhost());
+
+        killRoomMobs(first);
+        clickAll(first, Block.COAL_BLOCK);
+        clickAll(first, Block.RED_TERRACOTTA);
+        clearBloodRoom(first);
+        first.position = find(Block.CRYING_OBSIDIAN).get(4).add(0, 1, 0).asPos().add(0.5, 0, 0.5);
+        game.tick();
+        assertFalse(second.isGhost());
+        tickUntil(300, () -> mobs().stream().anyMatch(mob -> mob.getDisplayName().equals("Undead")));
+        assertEquals(200_000_000F, mobs().stream().filter(mob -> mob.getDisplayName().equals("Bonzo")).findFirst().orElseThrow().getHealth());
+        assertEquals(15_000_000F, mobs().stream().filter(mob -> mob.getDisplayName().equals("Undead")).findFirst().orElseThrow().getHealth());
+
+        tickUntil(3_000, () -> {
+            killMobs(first);
+            return !game.isRunning();
+        });
+        assertEquals(1, first.count("Master Mode The Catacombs - Floor I"));
+        assertEquals(LEVEL_24_XP + 15_200 * 1.4, first.getDungeonData().getCatacombsXp(), 0.001);
+        assertEquals(1, first.getDungeonData().completions(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER));
+        assertEquals(0, first.getDungeonData().completions(CatacombsFloor.FLOOR_ONE));
+        assertEquals(1, first.count("Milestone ❾: You have dealt 255,000,000 Total Damage"));
+        assertTrue(game.member(first).getChests().get(CatacombsRewardChest.WOOD).stream()
+                .anyMatch(reward -> reward.id().equals("WITHER_ESSENCE") && reward.amount() >= 15));
+    }
+
+    @Test
+    void masterModeNeedsCatacombsLevel24() {
+        game = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER), 1);
+        TestPlayer player = new TestPlayer("Beginner", game);
+        players.add(player);
+        player.getDungeonData().complete(CatacombsFloor.FLOOR_ONE, player.getDungeonData().getSelectedClass(), (LEVEL_24_XP - 1) / 1.4, 0);
+        game.join(player);
+        assertEquals(1, player.count("You need Catacombs Level 24 to enter this floor!"));
+        assertTrue(game.memberIds().isEmpty());
+    }
+
+    @Test
     void entranceEndsWithTheWatcherAndUnlocksFloorOne() throws Exception {
         start(CatacombsFloor.ENTRANCE, 0);
         TestPlayer first = players.getFirst();
@@ -157,7 +209,11 @@ class CatacombsRunTest {
     }
 
     private void start(CatacombsFloor floor, double catacombsXp) throws Exception {
-        game = new CatacombsGame(floor, 2);
+        start(floor, CatacombsMode.NORMAL, catacombsXp);
+    }
+
+    private void start(CatacombsFloor floor, CatacombsMode mode, double catacombsXp) throws Exception {
+        game = new CatacombsGame(CatacombsAPI.floor(floor, mode), 2);
         game.getReady().get(20, TimeUnit.SECONDS);
         for (String name : List.of("First", "Second")) {
             TestPlayer player = new TestPlayer(name, game);

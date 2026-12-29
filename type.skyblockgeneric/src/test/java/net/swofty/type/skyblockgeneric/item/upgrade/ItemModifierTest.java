@@ -216,6 +216,13 @@ class ItemModifierTest {
         assertEquals(350, player.getLevel());
         SkyBlockItem second = combine(first, ItemType.SECOND_MASTER_STAR);
         assertNull(combine(second, ItemType.THIRD_MASTER_STAR), "not enough levels");
+
+        ItemStatistics extra = ItemStatistics.empty().addBase(ItemStatistic.INTELLIGENCE, 100D);
+        assertEquals(DungeonStatistics.boost(blade, extra, 0).getBase(ItemStatistic.INTELLIGENCE),
+                DungeonStatistics.boost(second, extra, 0, 0, false).getBase(ItemStatistic.INTELLIGENCE), 1e-9);
+        assertEquals(second.getAttributeHandler().getStatistics().getBase(ItemStatistic.STRENGTH) / 1.1 * (1 + 0.5 + 0.1 + 0.1),
+                DungeonStatistics.boost(second, second.getAttributeHandler().getStatistics(), 0, 0, true)
+                        .getBase(ItemStatistic.STRENGTH), 1e-6);
     }
 
     @Test

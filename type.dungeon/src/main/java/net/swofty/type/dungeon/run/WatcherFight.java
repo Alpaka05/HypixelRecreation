@@ -48,7 +48,7 @@ final class WatcherFight {
         this.game = game;
         this.room = room;
         CatacombsFloor floor = game.getFloor().floor();
-        this.stats = CatacombsMobStats.floor(floor);
+        this.stats = CatacombsMobStats.floor(floor, game.getFloor().mode());
         this.intro = floor == CatacombsFloor.ENTRANCE ? ENTRANCE_INTRO : FLOOR_ONE_INTRO;
 
         EntityCreature watcher = new EntityCreature(EntityType.ZOMBIE);

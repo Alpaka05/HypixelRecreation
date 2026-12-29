@@ -14,7 +14,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 246d0d3d1069165a4523a858058a090c70b7429929abc869009cb6ebfcde7506
-      - id: NOT_FINISHED_YET
 
   - id: MASTER_SKULL_TIER_2
     material: PLAYER_HEAD
@@ -46,7 +45,6 @@ items:
             result:
               type: MASTER_SKULL_TIER_2
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MASTER_SKULL_TIER_3
     material: PLAYER_HEAD
@@ -78,7 +76,6 @@ items:
             result:
               type: MASTER_SKULL_TIER_3
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MASTER_SKULL_TIER_4
     material: PLAYER_HEAD
@@ -110,7 +107,6 @@ items:
             result:
               type: MASTER_SKULL_TIER_4
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MASTER_SKULL_TIER_5
     material: PLAYER_HEAD
@@ -142,7 +138,6 @@ items:
             result:
               type: MASTER_SKULL_TIER_5
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MASTER_SKULL_TIER_6
     material: PLAYER_HEAD
@@ -174,7 +169,6 @@ items:
             result:
               type: MASTER_SKULL_TIER_6
               amount: 1
-      - id: NOT_FINISHED_YET
 
   - id: MASTER_SKULL_TIER_7
     material: PLAYER_HEAD
@@ -206,4 +200,3 @@ items:
             result:
               type: MASTER_SKULL_TIER_7
               amount: 1
-      - id: NOT_FINISHED_YET

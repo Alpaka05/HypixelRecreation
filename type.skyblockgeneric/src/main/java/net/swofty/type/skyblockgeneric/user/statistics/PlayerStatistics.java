@@ -635,7 +635,7 @@ public class PlayerStatistics {
                 calculateExtraItemStatisticsToAdd(item, causer, enemy));
         return DungeonStatistics.isInDungeon()
                 ? DungeonStatistics.boost(item, statistics, player.getDungeonData().catacombsLevel(),
-                        AccessoryGrowth.dungeonBasePercent(player)) : statistics;
+                        AccessoryGrowth.dungeonBasePercent(player), player.isInMasterMode()) : statistics;
     }
 
     private ItemStatistics calculateExtraItemStatisticsToAdd(SkyBlockItem item, SkyBlockPlayer causer, LivingEntity enemy) {

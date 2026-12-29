@@ -7,6 +7,7 @@ import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.dungeon.CatacombsQueue;
 import net.swofty.type.skyblockgeneric.dungeon.GUICatacombsGate;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -47,6 +48,6 @@ public class NPCMort extends HypixelNPC {
             sendNPCMessage(player, "You need Combat Level XV before leading a dungeon.");
             return;
         }
-        player.openView(new GUICatacombsGate());
+        player.openView(new GUICatacombsGate(CatacombsMode.NORMAL));
     }
 }

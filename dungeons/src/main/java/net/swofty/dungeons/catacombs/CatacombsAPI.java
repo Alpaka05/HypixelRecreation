@@ -26,6 +26,7 @@ import net.swofty.dungeons.catacombs.run.CatacombsRunState;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -39,6 +40,13 @@ public final class CatacombsAPI {
 
     public static CatacombsFloorDefinition floor(CatacombsFloor floor, CatacombsMode mode) {
         return CATACOMBS_REGISTRY.floor(floor, mode);
+    }
+
+    /** Every floor of both modes, the normal ones first. */
+    public static List<CatacombsFloorDefinition> floors() {
+        return Arrays.stream(CatacombsMode.values())
+                .flatMap(mode -> CATACOMBS_REGISTRY.floors().get(mode).values().stream())
+                .toList();
     }
 
     public static DungeonClassDefinition dungeonClass(DungeonClassType type) {

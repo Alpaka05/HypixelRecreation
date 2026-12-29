@@ -48,6 +48,7 @@ final class BonzoFight {
     private enum Stage { INTRO, SHOWTIME, FAKE_DEATH, FINALE, DEFEATED }
 
     private final CatacombsGame game;
+    private final CatacombsMobStats.BonzoStats stats;
     private final BossFightController controller;
     private final Bonzo bonzo;
     private final AtomicInteger undeadAlive = new AtomicInteger();
@@ -58,6 +59,7 @@ final class BonzoFight {
 
     BonzoFight(CatacombsGame game) {
         this.game = game;
+        this.stats = CatacombsMobStats.bonzo(game.getFloor().mode());
         this.controller = new BossFightController(game.getFloor().boss());
         controller.start();
         bonzo = new Bonzo();
@@ -83,7 +85,7 @@ final class BonzoFight {
             case FAKE_DEATH -> {
                 if (speak(FAKE_DEATH)) {
                     controller.accept(BossFightEvent.FORCE_COMPLETE, 0);
-                    bonzo.setHealth((float) CatacombsMobStats.BONZO.health());
+                    bonzo.setHealth((float) stats.boss().health());
                     bonzo.updateCustomName(bonzo.buildNameTag());
                     bonzo.setInvulnerable(false);
                     say(random(SECOND_PHASE));
@@ -134,7 +136,7 @@ final class BonzoFight {
     private void summon() {
         for (int index = 0; index < SUMMON_COUNT && undeadAlive.get() < MAX_UNDEAD; index++) {
             undeadAlive.incrementAndGet();
-            CatacombsMob mob = new CatacombsMob(game, EntityType.ZOMBIE, CatacombsMobStats.BONZO_UNDEAD, "Undead",
+            CatacombsMob mob = new CatacombsMob(game, EntityType.ZOMBIE, stats.undead(), "Undead",
                     CatacombsMob.Behaviour.MELEE, undeadAlive::decrementAndGet);
             undead.add(mob);
             double angle = game.random().nextDouble() * 2 * Math.PI;
@@ -154,7 +156,7 @@ final class BonzoFight {
     private void shoot(EntityType projectile, Vec direction) {
         if (direction.isZero()) return;
         Vec perTick = direction.normalize().mul(0.6);
-        new DungeonProjectile(bonzo, projectile, perTick, CatacombsMobStats.BONZO_PROJECTILE_DAMAGE)
+        new DungeonProjectile(bonzo, projectile, perTick, stats.projectileDamage())
                 .setInstance(game.instance(), bonzo.getPosition().add(0, 1.6, 0).add(perTick));
     }
 
@@ -168,7 +170,7 @@ final class BonzoFight {
 
     private final class Bonzo extends CatacombsHumanMob {
         private Bonzo() {
-            super(BonzoFight.this.game, CatacombsMobStats.BONZO, "Bonzo", () -> {
+            super(BonzoFight.this.game, BonzoFight.this.stats.boss(), "Bonzo", () -> {
                 undead.forEach(CatacombsMob::despawnQuietly);
                 enter(Stage.DEFEATED);
             });

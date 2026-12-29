@@ -4,6 +4,7 @@ import net.swofty.commons.text.Text;
 import lombok.Getter;
 import net.swofty.commons.StringUtility;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
@@ -83,7 +84,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             if (type == Type.KUUDRA) return KuudraTier.valueOf(category).isCompletedBy(player);
             if (type == Type.DUNGEON_SKILL) return player.getDungeonData().catacombsLevel() >= level;
             if (type == Type.DUNGEON_TIER) {
-                return category.equals("CATACOMBS") && player.getDungeonData().completions(CatacombsFloor.byNumber(level)) > 0;
+                return player.getDungeonData().completions(CatacombsFloor.byNumber(level), dungeonMode()) > 0;
             }
             if (type != Type.SKILL) return true;
             try {
@@ -92,6 +93,10 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             } catch (IllegalArgumentException ignored) {
                 return true;
             }
+        }
+
+        private CatacombsMode dungeonMode() {
+            return category.equals("MASTER_CATACOMBS") ? CatacombsMode.MASTER : CatacombsMode.NORMAL;
         }
 
         /** The line Hypixel shows on the item as long as the requirement is not met. */
@@ -109,8 +114,7 @@ public class ItemRequirementsComponent extends SkyBlockItemComponent {
             return switch (type) {
                 case SKILL -> category.substring(0, 1) + category.substring(1).toLowerCase() + " " + level;
                 case DUNGEON_SKILL -> "Catacombs Skill " + level;
-                case DUNGEON_TIER -> (category.equals("CATACOMBS") ? "" : "Master Mode ")
-                        + "The Catacombs Floor " + StringUtility.getAsRomanNumeral(level) + " Completion";
+                case DUNGEON_TIER -> dungeonMode().displayName() + " Floor " + StringUtility.getAsRomanNumeral(level) + " Completion";
                 case SLAYER -> SlayerType.valueOf(category).categoryName() + " Slayer " + level;
                 case HEART_OF_THE_MOUNTAIN -> "Heart of the Mountain Tier " + level;
                 case KUUDRA -> "Kuudra " + StringUtility.toNormalCase(category) + " Tier Completion";

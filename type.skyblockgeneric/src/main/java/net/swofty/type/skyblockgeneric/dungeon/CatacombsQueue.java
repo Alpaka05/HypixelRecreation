@@ -7,10 +7,8 @@ import net.swofty.commons.ServiceType;
 import net.swofty.commons.party.FullParty;
 import net.swofty.commons.protocol.objects.orchestrator.ChooseGameProtocol;
 import net.swofty.commons.protocol.objects.orchestrator.GetServerForMapProtocol;
-import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsFloorDefinition;
 import net.swofty.dungeons.catacombs.CatacombsMode;
-import net.swofty.dungeons.catacombs.CatacombsAPI;
-import net.swofty.dungeons.catacombs.mob.CatacombsMobStats;
 import net.swofty.proxyapi.ProxyPlayer;
 import net.swofty.proxyapi.ProxyService;
 import net.swofty.type.generic.party.PartyManager;
@@ -35,22 +33,23 @@ public final class CatacombsQueue {
     private static final Set<UUID> QUEUING = ConcurrentHashMap.newKeySet();
 
     /** The unmet requirement of {@code player} for {@code floor}, or null if they may enter. */
-    public static @Nullable String missingRequirement(SkyBlockPlayer player, CatacombsFloor floor) {
+    public static @Nullable String missingRequirement(SkyBlockPlayer player, CatacombsFloorDefinition floor) {
         if (player.getSkills().getCurrentLevel(SkillCategories.COMBAT) < REQUIRED_COMBAT_LEVEL) {
             return "Combat Level " + REQUIRED_COMBAT_LEVEL;
         }
-        int level = floor.requirement(CatacombsMode.NORMAL);
+        int level = floor.requiredLevel();
         return player.getDungeonData().catacombsLevel() < level ? "Catacombs Level " + level : null;
     }
 
-    public static void start(SkyBlockPlayer player, CatacombsFloor floor) {
-        if (!CatacombsMobStats.playable(floor)) {
+    public static void start(SkyBlockPlayer player, CatacombsFloorDefinition floor) {
+        if (!floor.playable()) {
             player.sendMessage("<c>This floor is not available yet!");
             return;
         }
         String missing = missingRequirement(player, floor);
         if (missing != null) {
-            player.sendMessage("<c>You need {} to enter The Catacombs - {}!", missing, floor.displayName());
+            player.sendMessage("<c>You need {} to enter {} - {}!", missing,
+                    floor.mode().displayName(), floor.floor().displayName());
             return;
         }
         if (!QUEUING.add(player.getUuid())) return;
@@ -58,7 +57,7 @@ public final class CatacombsQueue {
             try {
                 queue(player, floor);
             } catch (Exception exception) {
-                Logger.error(exception, "Could not start {} for {}", floor, player.getUsername());
+                Logger.error(exception, "Could not start {} {} for {}", floor.mode(), floor.floor(), player.getUsername());
                 player.sendMessage("<c>Could not create a dungeon instance! Please try again later.");
             } finally {
                 QUEUING.remove(player.getUuid());
@@ -66,14 +65,14 @@ public final class CatacombsQueue {
         });
     }
 
-    private static void queue(SkyBlockPlayer player, CatacombsFloor floor) {
+    private static void queue(SkyBlockPlayer player, CatacombsFloorDefinition floor) {
         FullParty party = PartyManager.getPartyFromPlayer(player);
         if (party != null && !party.getLeader().getUuid().equals(player.getUuid())) {
             player.sendMessage("<c>You are not the party leader!");
             return;
         }
         List<UUID> members = party == null ? List.of(player.getUuid()) : party.getParticipants();
-        var rules = CatacombsAPI.floor(floor, CatacombsMode.NORMAL).rules();
+        var rules = floor.rules();
         // Staff may enter alone, to test floors without a second account.
         boolean tooSmall = members.size() < rules.minimumPartySize() && !player.getRank().isEqualOrHigherThan(Rank.STAFF);
         if (tooSmall || members.size() > rules.maximumPartySize()) {
@@ -83,7 +82,7 @@ public final class CatacombsQueue {
         }
 
         Object answer = ORCHESTRATOR.handleRequest(new GetServerForMapProtocol.GetServerForMapMessage(
-                ServerType.SKYBLOCK_DUNGEON, null, floor.name() + ":" + members.size(), members.size())).join();
+                ServerType.SKYBLOCK_DUNGEON, null, floor.mode() + ":" + floor.floor() + ":" + members.size(), members.size())).join();
         if (!(answer instanceof GetServerForMapProtocol.GetServerForMapResponse response)
                 || response.server() == null || response.gameId() == null) {
             player.sendMessage("<c>No dungeon servers are available! Please try again later.");
@@ -98,7 +97,8 @@ public final class CatacombsQueue {
             ProxyPlayer proxyPlayer = new ProxyPlayer(member);
             if (!proxyPlayer.isOnline().join()) continue;
             proxyPlayer.sendMessage("<sep>");
-            proxyPlayer.sendMessage("{} <e>entered <a>The Catacombs<e>, <e>{}<e>!", player.getFullDisplayName(), floor.displayName());
+            proxyPlayer.sendMessage((floor.mode() == CatacombsMode.MASTER ? "{} <e>entered <c><l>MM</l> The Catacombs<e>, <e>{}<e>!"
+                    : "{} <e>entered <a>The Catacombs<e>, <e>{}<e>!"), player.getFullDisplayName(), floor.floor().displayName());
             proxyPlayer.sendMessage("<sep>");
             proxyPlayer.transferToWithIndication(response.server().uuid());
         }

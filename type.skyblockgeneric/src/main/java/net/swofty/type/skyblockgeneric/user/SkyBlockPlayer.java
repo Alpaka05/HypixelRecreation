@@ -57,6 +57,7 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.*;
 import net.swofty.type.skyblockgeneric.data.monogdb.CoopDatabase;
 import net.swofty.type.generic.entity.drop.ItemDrops;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
 import net.swofty.type.skyblockgeneric.entity.DroppedItemEntityImpl;
 import net.swofty.type.skyblockgeneric.event.actions.player.ActionPlayerChangeHypixelMenuDisplay;
@@ -528,6 +529,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
     /** The dungeon run this player is in, null outside of the Catacombs. */
     public @Nullable DungeonRun getDungeonRun() {
         return null;
+    }
+
+    public boolean isInMasterMode() {
+        DungeonRun run = getDungeonRun();
+        return run != null && run.mode() == CatacombsMode.MASTER;
     }
 
     @Override

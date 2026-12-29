@@ -4,6 +4,7 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.dungeons.catacombs.classes.DungeonClassType;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.commons.skyblock.item.ItemType;
@@ -106,7 +107,11 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
 
     private void maxCatacombs(SkyBlockPlayer player) {
         var dungeons = player.getDungeonData();
-        for (CatacombsFloor floor : CatacombsFloor.values()) dungeons.complete(floor, DungeonClassType.BERSERK, 0, 0);
+        for (CatacombsMode mode : CatacombsMode.values()) {
+            for (CatacombsFloor floor : CatacombsFloor.values()) {
+                if (floor.supports(mode)) dungeons.complete(floor, mode, DungeonClassType.BERSERK, 0, 0, 0);
+            }
+        }
         dungeons.complete(CatacombsFloor.FLOOR_SEVEN, DungeonClassType.BERSERK, CATACOMBS_50_XP, 0);
         player.setDungeonData(dungeons);
     }

@@ -71,14 +71,47 @@ class CatacombsRulesTest {
     void lootStaysInsideTheChestTableAndKeepsGuaranteedEssence() {
         Random random = new Random(1);
         for (int index = 0; index < 2_000; index++) {
-            List<FloorOneLoot.Reward> wood = FloorOneLoot.roll(CatacombsRewardChest.WOOD, false, random);
+            List<FloorOneLoot.Reward> wood = FloorOneLoot.roll(CatacombsMode.NORMAL, CatacombsRewardChest.WOOD, false, random);
             assertTrue(wood.stream().noneMatch(reward -> reward.id().startsWith("BONZO") || reward.addedCost() > 0));
             assertTrue(amount(wood, FloorOneLoot.UNDEAD_ESSENCE) >= 3);
             assertTrue(amount(wood, FloorOneLoot.WITHER_ESSENCE) >= 4);
 
-            List<FloorOneLoot.Reward> obsidian = FloorOneLoot.roll(CatacombsRewardChest.OBSIDIAN, true, random);
+            List<FloorOneLoot.Reward> obsidian = FloorOneLoot.roll(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, true, random);
             assertEquals(obsidian.size(), obsidian.stream().map(FloorOneLoot.Reward::id).distinct().count());
             assertTrue(amount(obsidian, FloorOneLoot.UNDEAD_ESSENCE) < 15 + 10);
+        }
+    }
+
+    @Test
+    void masterSkullsOnlyComeFromTheObsidianChestOfMasterMode() {
+        Random random = new Random(1);
+        int rolls = 50_000;
+        assertEquals(0.03529, share(CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_1", rolls, random), 0.004);
+        assertEquals(0.4957, share(CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "ENCHANTMENT_REJUVENATE_1", rolls, random), 0.01);
+        assertEquals(0.1737, share(CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "NECROMANCER_BROOCH", rolls, random), 0.01);
+        assertEquals(0.4207, share(CatacombsMode.MASTER, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_REJUVENATE_1", rolls, random), 0.01);
+        assertEquals(0, share(CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "MASTER_SKULL_TIER_1", 5_000, random));
+        assertEquals(0, share(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_1", 5_000, random));
+    }
+
+    private static double share(CatacombsMode mode, CatacombsRewardChest chest, String id, int rolls, Random random) {
+        int hits = 0;
+        for (int roll = 0; roll < rolls; roll++) {
+            if (amount(FloorOneLoot.roll(mode, chest, false, random), id) > 0) hits++;
+        }
+        return (double) hits / rolls;
+    }
+
+    @Test
+    void masterModeWantsEverySecretInEightMinutes() {
+        for (CatacombsFloorDefinition floor : CatacombsAPI.floors()) {
+            if (floor.mode() != CatacombsMode.MASTER) continue;
+            assertEquals(1, floor.rules().requiredSecretRatio());
+            assertEquals(switch (floor.floor()) {
+                case FLOOR_SIX -> 600;
+                case FLOOR_SEVEN -> 840;
+                default -> 480;
+            }, floor.rules().speedScoreSeconds());
         }
     }
 

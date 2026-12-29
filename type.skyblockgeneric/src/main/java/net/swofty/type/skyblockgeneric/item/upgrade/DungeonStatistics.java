@@ -15,11 +15,12 @@ import java.util.Set;
 
 /**
  * Inside The Catacombs a Dungeon item gets a boost by the Catacombs level and 10% per star, which are added
- * together. The boost replaces the 2% per star that count everywhere else. Master Stars only work in Master Mode.
+ * together. The boost replaces the 2% per star that count everywhere else. Master Stars add 5% each in Master Mode.
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class DungeonStatistics {
     private static final double BOOST_PER_STAR = 0.1;
+    private static final double BOOST_PER_MASTER_STAR = 0.05;
     private static final Set<ItemStatistic> BOOSTED_BY_STARS_ONLY = EnumSet.of(ItemStatistic.MAGIC_FIND,
             ItemStatistic.TRUE_DEFENSE, ItemStatistic.CRITICAL_CHANCE, ItemStatistic.BONUS_ATTACK_SPEED,
             ItemStatistic.FEROCITY, ItemStatistic.ABILITY_DAMAGE, ItemStatistic.MENDING, ItemStatistic.FISHING_SPEED,
@@ -34,16 +35,18 @@ public final class DungeonStatistics {
 
     /** @param statistics everything the item grants outside of dungeons */
     public static ItemStatistics boost(SkyBlockItem item, ItemStatistics statistics, int catacombsLevel) {
-        return boost(item, statistics, catacombsLevel, 0);
+        return boost(item, statistics, catacombsLevel, 0, false);
     }
 
     /** @param basePercent by how much the base statistics of the item count more */
-    public static ItemStatistics boost(SkyBlockItem item, ItemStatistics statistics, int catacombsLevel, double basePercent) {
+    public static ItemStatistics boost(SkyBlockItem item, ItemStatistics statistics, int catacombsLevel, double basePercent,
+                                       boolean masterMode) {
         ItemAttributeHandler handler = item.getAttributeHandler();
         if (!handler.isDungeonItem()) return statistics;
 
         int stars = handler.getUpgradeLevel();
-        double starMultiplier = 1 + stars * BOOST_PER_STAR;
+        double starMultiplier = 1 + stars * BOOST_PER_STAR
+                + (masterMode ? ItemModifier.masterStars(item) * BOOST_PER_MASTER_STAR : 0);
         double catacombsMultiplier = starMultiplier + CatacombsLevels.statBoost(catacombsLevel) / 100D;
         double starredBase = 1 + stars * ItemAttributeHandler.STATISTICS_PER_UPGRADE_LEVEL;
         ItemStatistics base = handler.getBaseStatistics();

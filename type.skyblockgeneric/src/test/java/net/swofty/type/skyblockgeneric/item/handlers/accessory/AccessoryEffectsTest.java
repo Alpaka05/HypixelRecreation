@@ -34,6 +34,9 @@ import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
+import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
+import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
@@ -307,6 +310,24 @@ class AccessoryEffectsTest {
     }
 
     @Test
+    void masterSkullsOnlyWorkInMasterMode() {
+        carry(ItemType.MASTER_SKULL_TIER_1, ItemType.MASTER_SKULL_TIER_5);
+        assertEquals(1, multiplier(ItemStatistic.HEALTH), 1e-9);
+        player.run = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL, 0);
+        assertEquals(1, multiplier(ItemStatistic.HEALTH), 1e-9);
+
+        player.run = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, 0);
+        assertEquals(1.06, multiplier(ItemStatistic.HEALTH), 1e-9);
+        carry(ItemType.MASTER_SKULL_TIER_7);
+        assertEquals(1.1, multiplier(ItemStatistic.HEALTH), 1e-9);
+        assertEquals(1.1, multiplier(ItemStatistic.STRENGTH), 1e-9);
+    }
+
+    private double multiplier(ItemStatistic statistic) {
+        return AccessoryEffects.statistics(player, null).getMultiplicative(statistic);
+    }
+
+    @Test
     void lightningRodsAndCenturyTalismansStrengthenWeatherAndCakes() {
         assertEquals(1, AccessoryEffects.weatherMultiplier(player));
         carry(ItemType.POCKET_LIGHTNING_ROD, ItemType.OXIDIZED_POCKET_LIGHTNING_ROD, ItemType.CENTURY_RING);
@@ -453,6 +474,7 @@ class AccessoryEffectsTest {
     private static final class TestPlayer extends SkyBlockPlayer {
         private final Instance testInstance = MinecraftServer.getInstanceManager().createInstanceContainer();
         private final TestStatistics testStatistics = new TestStatistics(this);
+        private DungeonRun run;
 
         private TestPlayer() {
             super(new GameProfile(UUID.randomUUID(), "AccessoryTest"), new PlayerConnection() {
@@ -484,6 +506,11 @@ class AccessoryEffectsTest {
         @Override
         public SkyBlockRegion getRegion() {
             return null;
+        }
+
+        @Override
+        public DungeonRun getDungeonRun() {
+            return run;
         }
     }
 

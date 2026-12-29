@@ -3,6 +3,7 @@ package net.swofty.type.dungeon.run;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.dungeons.catacombs.classes.DungeonClassType;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
 import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
@@ -17,10 +18,11 @@ import java.util.Map;
 @Setter
 @RequiredArgsConstructor
 public class DungeonMember {
-    /** Damage needed per class milestone on Floor I. */
-    private static final long[] MILESTONES = {60_000, 300_000, 1_200_000, 3_000_000, 6_000_000, 9_000_000, 12_000_000, 15_000_000, 18_000_000};
+    /** How much more damage each class milestone needs than the first one. */
+    private static final int[] MILESTONES = {1, 5, 20, 50, 100, 150, 200, 250, 300};
 
     private final DungeonPlayer player;
+    private final CatacombsMode mode;
     private DungeonClassType dungeonClass = DungeonClassType.BERSERK;
     private boolean ready;
     private int reviveAtTick;
@@ -30,11 +32,12 @@ public class DungeonMember {
 
     public int milestone() {
         int milestone = 0;
-        while (milestone < MILESTONES.length && damage >= MILESTONES[milestone]) milestone++;
+        while (milestone < MILESTONES.length && damage >= milestoneDamage(milestone + 1)) milestone++;
         return milestone;
     }
 
-    public static long milestoneDamage(int milestone) {
-        return MILESTONES[milestone - 1];
+    /** The damage on Floor I. */
+    public long milestoneDamage(int milestone) {
+        return MILESTONES[milestone - 1] * (mode == CatacombsMode.MASTER ? 850_000L : 60_000L);
     }
 }

@@ -74,6 +74,10 @@ public final class AccessoryEffects {
     private static final Line[] FROG_MAGIC_FIND = {
             new Line(1, APPLICANT_STATEMENT), new Line(2, STUDENT_STUDIES), new Line(3, MASTER_THESIS), new Line(4, PHD_GRIMOIRE)};
     private static final Line[] INTELLIGENCE_PERCENT = {new Line(1, IQ_POINT), new Line(2, TWO_IQ_POINT)};
+    private static final Line[] MASTER_MODE_PERCENT = {
+            new Line(1, MASTER_SKULL_TIER_1), new Line(2, MASTER_SKULL_TIER_2), new Line(3, MASTER_SKULL_TIER_3),
+            new Line(4, MASTER_SKULL_TIER_4), new Line(6, MASTER_SKULL_TIER_5), new Line(8, MASTER_SKULL_TIER_6),
+            new Line(10, MASTER_SKULL_TIER_7)};
     private static final Line[] CROWD_DAMAGE = {new Line(1, BLUETOOTH_RING), new Line(2, BLUERTOOTH_RING)};
     private static final Line[] BAT_STATISTICS = {
             new Line(2, BAT_PERSON_TALISMAN), new Line(5, BAT_PERSON_RING), new Line(10, BAT_PERSON_ARTIFACT)};
@@ -314,6 +318,11 @@ public final class AccessoryEffects {
         }
         double intelligence = best(active, INTELLIGENCE_PERCENT);
         if (intelligence > 0) statistics = statistics.addMultiplicative(ItemStatistic.INTELLIGENCE, intelligence / 100);
+        double masterMode = player.isInMasterMode() ? best(active, MASTER_MODE_PERCENT) : 0;
+        if (masterMode > 0) {
+            statistics = statistics.addMultiplicative(ItemStatistic.HEALTH, masterMode / 100)
+                    .addMultiplicative(ItemStatistic.STRENGTH, masterMode / 100);
+        }
         statistics = ItemStatistics.add(statistics, SeasonalAccessories.statistics(active));
         if (enemy instanceof SkyBlockMob mob) {
             statistics = statistics.addBase(ItemStatistic.MAGIC_FIND, magicFindAgainst(active, mob));

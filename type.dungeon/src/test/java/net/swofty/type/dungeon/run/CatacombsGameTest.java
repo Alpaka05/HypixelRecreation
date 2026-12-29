@@ -14,7 +14,9 @@ import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.dungeons.catacombs.CatacombsAPI;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 import org.junit.jupiter.api.BeforeAll;
@@ -48,7 +50,7 @@ class CatacombsGameTest {
     @EnumSource(value = CatacombsFloor.class, names = {"ENTRANCE", "FLOOR_ONE"})
     void theBuiltFloorIsPopulatedAndWalkable(CatacombsFloor floor) throws Exception {
         for (int run = 0; run < 5; run++) {
-            CatacombsGame game = new CatacombsGame(floor, 2);
+            CatacombsGame game = new CatacombsGame(CatacombsAPI.floor(floor, CatacombsMode.NORMAL), 2);
             game.getReady().get(20, TimeUnit.SECONDS);
             List<CatacombsMob> mobs = mobs(game.instance());
             assertTrue(mobs.size() > 20);
@@ -67,7 +69,7 @@ class CatacombsGameTest {
 
     @Test
     void bonzoReturnsToFullHealthOnceAndOnlyThenDies() throws Exception {
-        CatacombsGame game = new CatacombsGame(CatacombsFloor.FLOOR_ONE, 2);
+        CatacombsGame game = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL), 2);
         game.getReady().get(20, TimeUnit.SECONDS);
         BonzoFight fight = new BonzoFight(game);
         CatacombsMob bonzo = mobs(game.instance()).stream().filter(mob -> mob.getDisplayName().equals("Bonzo")).findFirst().orElseThrow();
