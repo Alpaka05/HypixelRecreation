@@ -1,6 +1,6 @@
 items:
   - id: NIGHT_CRYSTAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Night Crystal"
     rarity: RARE
     lore:
@@ -10,8 +10,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Night Crystal"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/night_crystal
+      - id: SKULL_HEAD
+        texture: 8c46578ad58e976fa05478510889a58735a67c4dd022d398c04d56676f0dc171
       - id: SELLABLE
         value: 52000
       - id: DEFAULT_CRAFTABLE
@@ -38,7 +38,7 @@ items:
               amount: 1
 
   - id: SUNSHINE_CRYSTAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Sunshine Crystal"
     rarity: EPIC
     lore:
@@ -48,8 +48,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Sunshine Crystal"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/sunshine_crystal
+      - id: SKULL_HEAD
+        texture: 13cfc3cbc0cf6f81774fa37b1f6608417c36aa19e5a429c97698ff94dafb3a6
       - id: SELLABLE
         value: 1500000
       - id: DEFAULT_CRAFTABLE

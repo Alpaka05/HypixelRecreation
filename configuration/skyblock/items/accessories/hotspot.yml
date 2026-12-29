@@ -12,7 +12,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/hotspot_talisman
+        item_model: minecraft:prismarine_crystals
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -48,7 +48,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/hotspot_ring
+        item_model: minecraft:sea_lantern
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -88,7 +88,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/hotspot_artifact
+        item_model: minecraft:heart_of_the_sea
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

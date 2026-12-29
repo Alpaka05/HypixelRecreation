@@ -1,6 +1,6 @@
 items:
   - id: AMBER_MATERIAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Amber Material"
     rarity: EPIC
     lore:
@@ -25,12 +25,12 @@ items:
         reforge: "Ambered"
         cost: 250000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/amber_material
+      - id: SKULL_HEAD
+        texture: aace6bb3aa4ccac031168202f6d4532597bcac6351059abd9d10b28610493aeb
       - id: SELLABLE
         value: 1
   - id: AOTE_STONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Warped Stone"
     rarity: EPIC
     lore:
@@ -53,8 +53,8 @@ items:
         reforge: "Warped"
         cost: 250000
         mining_level: 26
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/aote_stone
+      - id: SKULL_HEAD
+        texture: 54d48ac7e65b91467904f2f4d154556776ffa9cd2d526b12a0499bb59cc656c7
       - id: SELLABLE
         value: 1
   - id: BLADE_OIL
@@ -82,11 +82,11 @@ items:
         cost: 100000
         mining_level: 15
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/blade_oil
+        item_model: minecraft:honey_bottle
       - id: SELLABLE
         value: 1
   - id: BLAZEN_SPHERE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Blazen Sphere"
     rarity: RARE
     lore:
@@ -108,11 +108,11 @@ items:
         reforge: "Blazing"
         cost: 100000
         mining_level: 27
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/blazen_sphere
+      - id: SKULL_HEAD
+        texture: b7d57b5bc9ab3f53ec9cc2f94b72c134acde855a643c25e5a26c3e0b2a603add
       - id: NOT_FINISHED_YET
   - id: BLAZE_WAX
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Blaze Wax"
     rarity: RARE
     lore:
@@ -135,8 +135,8 @@ items:
         reforge: "Waxed"
         cost: 100000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/blaze_wax
+      - id: SKULL_HEAD
+        texture: f7bec376ecbec54dc6795cbca4918e12b153dd34a0827abc9ba7be63af87c078
       - id: SELLABLE
         value: 58600
       - id: CRAFTABLE
@@ -159,7 +159,7 @@ items:
               type: BLAZE_WAX
               amount: 1
   - id: BLESSED_FRUIT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Blessed Fruit"
     rarity: RARE
     lore:
@@ -183,8 +183,8 @@ items:
         reforge: "Blessed"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/blessed_fruit
+      - id: SKULL_HEAD
+        texture: d01930cdb6d797da1b31e41dbdb36b34ce9728ffa3f8c1e39728a10b37196b47
       - id: SELLABLE
         value: 1
   - id: BLOOMING_THORNS
@@ -215,7 +215,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/blooming_thorns
       - id: NOT_FINISHED_YET
   - id: BOO_STONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Boo Stone"
     rarity: RARE
     lore:
@@ -235,10 +235,10 @@ items:
         reforge: "Greater Spook"
         cost: 100000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/boo_stone
+      - id: SKULL_HEAD
+        texture: b04ad2524b961d20794575c67da928650a9ade1a0e60e7fde0fb30e577612d84
   - id: BULKY_STONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Bulky Stone"
     rarity: RARE
     lore:
@@ -256,12 +256,12 @@ items:
         reforge: "Bulky"
         cost: 100000
         mining_level: 25
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/bulky_stone
+      - id: SKULL_HEAD
+        texture: f0b87a7e2855751f2950180883cfbcdd86298ee4f7bde09b2f7315462e88c0ef
       - id: SELLABLE
         value: 1
   - id: CANDY_CORN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Candy Corn"
     rarity: UNCOMMON
     lore:
@@ -283,8 +283,8 @@ items:
         reforge: "Candied"
         cost: 25000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/candy_corn
+      - id: SKULL_HEAD
+        texture: fd86767d4f1ca2868b675696c72178cd74c4eb6c28f3c7afc82edd090ca2ca46
       - id: SELLABLE
         value: 770
       - id: NOT_FINISHED_YET
@@ -308,7 +308,7 @@ items:
         cost: 100000
         mining_level: 20
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/crossguard_polish
+        item_model: minecraft:glow_ink_sac
       - id: SELLABLE
         value: 1
       - id: CRAFTABLE
@@ -358,10 +358,10 @@ items:
         cost: 500000
         mining_level: 30
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/daedalus_notes
+        item_model: minecraft:book
       - id: NOT_FINISHED_YET
   - id: DIAMOND_ATOM
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Diamond Atom"
     rarity: EPIC
     lore:
@@ -384,12 +384,12 @@ items:
         reforge: "Perfect"
         cost: 100000
         mining_level: 22
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/diamond_atom
+      - id: SKULL_HEAD
+        texture: 283cf9a2191d569d17bf4babd01f43a17be8d32f115c6c475186e3ec18c2efcf
       - id: SELLABLE
         value: 1
   - id: DIAMONITE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Diamonite"
     rarity: EPIC
     lore:
@@ -413,12 +413,12 @@ items:
         reforge: "Fleet"
         cost: 250000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/diamonite
+      - id: SKULL_HEAD
+        texture: 1e04388c9a71b5941f9cc22d78e69bff96f1df46ae28cf46a997fa258ebe699b
       - id: SELLABLE
         value: 12200
   - id: DIRT_BOTTLE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Bottle of Sand"
     rarity: UNCOMMON
     lore:
@@ -438,12 +438,12 @@ items:
         reforge: "Dirty"
         cost: 25000
         mining_level: 10
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/dirt_bottle
+      - id: SKULL_HEAD
+        texture: 203239f70a3c25358b22a29be1bfd1b985ee95f286348b4e0f22f347409825b8
       - id: SELLABLE
         value: 1
   - id: DWARVEN_TREASURE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dwarven Treasure"
     rarity: UNCOMMON
     lore:
@@ -465,10 +465,10 @@ items:
         reforge: "Royal"
         cost: 25000
         mining_level: 14
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/dwarven_treasure
+      - id: SKULL_HEAD
+        texture: 79e106696aa323367c7beacc075838703a676f8e5c464009d535c30b452a19a
   - id: ENDSTONE_GEODE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "End Stone Geode"
     rarity: RARE
     lore:
@@ -491,12 +491,12 @@ items:
         reforge: "Hyper"
         cost: 100000
         mining_level: 14
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/endstone_geode
+      - id: SKULL_HEAD
+        texture: 7d255fee5f7cf9081f2c0d5a0442ac3f3fd1fc24cb956e3f1d331863d11de176
       - id: SELLABLE
         value: 1
   - id: ENTROPY_SUPPRESSOR
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Entropy Suppressor"
     rarity: EPIC
     lore:
@@ -527,8 +527,8 @@ items:
         reforge: "Coldfused"
         cost: 250000
         mining_level: 20
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/entropy_suppressor
+      - id: SKULL_HEAD
+        texture: 5c8582e37fbfec317f39335ca5816014f32262e26aaa2cb6b70c9e98c3c23991
   - id: EXTREMELY_MILD_ADHESIVE
     material: PAPER
     name: "Extremely Mild Adhesive"
@@ -552,12 +552,12 @@ items:
         cost: 100000
         mining_level: 10
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/reforge_stones/extremely_mild_adhesive
+        item_model: minecraft:slime_ball
       - id: SELLABLE
         value: 25000
       - id: NOT_FINISHED_YET
   - id: FRIGID_HUSK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Frigid Husk"
     rarity: LEGENDARY
     lore:
@@ -582,11 +582,11 @@ items:
         reforge: "Glacial"
         cost: 500000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/frigid_husk
+      - id: SKULL_HEAD
+        texture: 8382182ef076070882ee0b3b8f6dcfae1234af2a5d2208ba8a016589d65189eb
       - id: NOT_FINISHED_YET
   - id: FROZEN_BAUBLE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Frozen Bauble"
     rarity: EPIC
     lore:
@@ -605,8 +605,8 @@ items:
         reforge: "Festive"
         cost: 250000
         mining_level: 20
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/frozen_bauble
+      - id: SKULL_HEAD
+        texture: e0fd13a96a82430621a65ea97e89819ca0b68c034253025da0428bbcad43fd63
       - id: SELLABLE
         value: 1
   - id: FULL_JAW_FANGING_KIT
@@ -637,9 +637,9 @@ items:
         cost: 100000
         mining_level: 13
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/full_jaw_fanging_kit
+        item_model: minecraft:bone_meal
   - id: GEOMETRIC_ODDITY
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Geometric Oddity"
     rarity: RARE
     lore:
@@ -667,13 +667,13 @@ items:
         reforge: "Geometric"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/geometric_oddity
+      - id: SKULL_HEAD
+        texture: 85a6eadab9fb104d1e1821c1d49711b3a7dce2b4ccf2cd0473a23d5f3bcdf0b1
       - id: SELLABLE
         value: 1
       - id: NOT_FINISHED_YET
   - id: GIANT_TOOTH
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Giant Tooth"
     rarity: EPIC
     lore:
@@ -692,12 +692,12 @@ items:
         reforge: "Giant"
         cost: 250000
         mining_level: 25
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/giant_tooth
+      - id: SKULL_HEAD
+        texture: f0c84320f4b0fcd8391b8a20f53bd41612ca6a50e758309525971f77ace2d
       - id: SELLABLE
         value: 1
   - id: GLEAMING_CRYSTAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Gleaming Crystal"
     rarity: EPIC
     lore:
@@ -720,12 +720,12 @@ items:
         reforge: "Lustrous"
         cost: 250000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/gleaming_crystal
+      - id: SKULL_HEAD
+        texture: 61561012982c20d40c604b2db9eddb8479944715b91efbc12dfab1775c8610a
       - id: SELLABLE
         value: 1
   - id: GOLDEN_BALL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Golden Ball"
     rarity: LEGENDARY
     lore:
@@ -747,8 +747,8 @@ items:
         reforge: "Bountiful"
         cost: 500000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/golden_ball
+      - id: SKULL_HEAD
+        texture: 7594ca5dc5c85db3b4a90d485932bede5fbdf4023fc4fbff6fe14be409c1f97
       - id: SELLABLE
         value: 1
   - id: GORDIAN_KNOT
@@ -775,11 +775,11 @@ items:
         cost: 100000
         mining_level: 15
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/gordian_knot
+        item_model: minecraft:lead
       - id: SELLABLE
         value: 1
   - id: HARDENED_WOOD
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Hardened Wood"
     rarity: UNCOMMON
     lore:
@@ -801,13 +801,13 @@ items:
         reforge: "Stiff"
         cost: 25000
         mining_level: 12
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/hardened_wood
+      - id: SKULL_HEAD
+        texture: ba3da17119c4ca06ed0ed9aa0d9352712ee021085484e99cc1c9439d6abcf7ff
       - id: SELLABLE
         value: 1
       - id: NOT_FINISHED_YET
   - id: HASHBROWN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Hashbrown"
     rarity: EPIC
     lore:
@@ -828,11 +828,11 @@ items:
         reforge: "Deep Fried"
         cost: 250000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/hashbrown
+      - id: SKULL_HEAD
+        texture: 7126918f8512e9967911b19c5eaf6d989b2c88e9e206dedc52ecfad0b7eb4a82
       - id: NOT_FINISHED_YET
   - id: HOT_STUFF
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Scorched Topaz"
     rarity: EPIC
     lore:
@@ -856,11 +856,11 @@ items:
         reforge: "Heated"
         cost: 250000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/hot_stuff
+      - id: SKULL_HEAD
+        texture: ae99811569ebca4ebef918ab1e1a668ca06c02f7c25b3a2294860674ee52e152
       - id: NOT_FINISHED_YET
   - id: JADERALD
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Jaderald"
     rarity: EPIC
     lore:
@@ -881,12 +881,12 @@ items:
         reforge: "Jaded"
         cost: 250000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/jaderald
+      - id: SKULL_HEAD
+        texture: 86addbd5dedad40999473be4a7f48f6236a79a0dce971b5dbd7372014ae394d
       - id: SELLABLE
         value: 1000000
   - id: JERRY_STONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Jerry Stone"
     rarity: UNCOMMON
     lore:
@@ -910,12 +910,12 @@ items:
         reforge: "Jerry's"
         cost: 25000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/jerry_stone
+      - id: SKULL_HEAD
+        texture: 5edb6fd749e95b2dd0d2495a85617b5aef3b476417c859bf34c45477ae681
       - id: SELLABLE
         value: 1
   - id: KUUDRA_MANDIBLE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Kuudra Mandible"
     rarity: LEGENDARY
     lore:
@@ -941,13 +941,13 @@ items:
         reforge: "Chomp"
         cost: 500000
         mining_level: 33
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/kuudra_mandible
+      - id: SKULL_HEAD
+        texture: c89b6d34d2e267f159cfac7900e8d0a33e992754147adedf2faad4775022fb17
       - id: SELLABLE
         value: 1
       - id: NOT_FINISHED_YET
   - id: LARGE_WALNUT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Large Walnut"
     rarity: UNCOMMON
     lore:
@@ -967,8 +967,8 @@ items:
         reforge: "Earthy"
         cost: 25000
         mining_level: 12
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/large_walnut
+      - id: SKULL_HEAD
+        texture: 39a1adf65f4cfbef1e1fa1d647426ae1de3085f7d8d7b4b7d3dc41ad32f6c4d2
       - id: SELLABLE
         value: 1
   - id: LIVING_ALLOY
@@ -994,10 +994,10 @@ items:
         cost: 25000
         mining_level: 5
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/living_alloy
+        item_model: minecraft:netherite_scrap
       - id: NOT_FINISHED_YET
   - id: LUCKY_DICE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Lucky Dice"
     rarity: EPIC
     lore:
@@ -1019,12 +1019,12 @@ items:
         reforge: "Lucky"
         cost: 250000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/lucky_dice
+      - id: SKULL_HEAD
+        texture: f88fa973ea444cc808768ea48bf2657ae9a56c0af60275e84463b195629bce
       - id: SELLABLE
         value: 1
   - id: MANGROVE_GEM
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Mangrove Gem"
     rarity: RARE
     lore:
@@ -1041,8 +1041,8 @@ items:
         reforge: "Groovy"
         cost: 100000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/mangrove_gem
+      - id: SKULL_HEAD
+        texture: a3261dbc1d11aaa3ccf4c7faea71ad86bd5f63983a936c39493d70bae0b2c563
       - id: SELLABLE
         value: 1000
       - id: CRAFTABLE
@@ -1089,7 +1089,7 @@ items:
         cost: 25000
         mining_level: 5
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/reforge_stones/marshroom
+        item_model: minecraft:brown_mushroom
       - id: CRAFTABLE
         default-craftable: false
         recipes:
@@ -1114,7 +1114,7 @@ items:
               amount: 1
       - id: NOT_FINISHED_YET
   - id: METEOR_SHARD
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Meteor Chunk"
     rarity: RARE
     lore:
@@ -1136,8 +1136,8 @@ items:
         reforge: "Fortified"
         cost: 100000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/meteor_shard
+      - id: SKULL_HEAD
+        texture: ff379212f42060ae0563c70739a7ec42ad48e70f74210b290d2307a47845ec2c
       - id: SELLABLE
         value: 41150
       - id: CRAFTABLE
@@ -1163,7 +1163,7 @@ items:
               type: METEOR_SHARD
               amount: 1
   - id: MIDAS_JEWEL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Midas Jewel"
     rarity: LEGENDARY
     lore:
@@ -1195,12 +1195,12 @@ items:
         reforge: "Gilded"
         cost: 250000
         mining_level: 25
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/midas_jewel
+      - id: SKULL_HEAD
+        texture: 818386b0efa6f8ccd48fce89e7dc564e6a46974c3ae5727aadf837d3fda65964
       - id: SELLABLE
         value: 1
   - id: MOIL_LOG
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Moil Log"
     rarity: UNCOMMON
     lore:
@@ -1217,8 +1217,8 @@ items:
         reforge: "Moil"
         cost: 25000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/moil_log
+      - id: SKULL_HEAD
+        texture: 82d1a7efe5d9fafce47e1d8986bb6ef5ce64695f067f8ac9dfbc23b5fb572
       - id: SELLABLE
         value: 1
       - id: CRAFTABLE
@@ -1236,7 +1236,7 @@ items:
               type: MOIL_LOG
               amount: 1
   - id: MOONGLADE_JEWEL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Moonglade Jewel"
     rarity: RARE
     lore:
@@ -1254,12 +1254,12 @@ items:
         reforge: "Moonglade"
         cost: 100000
         mining_level: 12
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/moonglade_jewel
+      - id: SKULL_HEAD
+        texture: b2691280602ab2eddbb1a0dc7af0f209353415b1ff4ed5d71f8adabad976f5c8
       - id: SELLABLE
         value: 1000
   - id: MOONSTONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Moonstone"
     rarity: RARE
     lore:
@@ -1277,8 +1277,8 @@ items:
         reforge: "Lunar"
         cost: 100000
         mining_level: 11
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/moonstone
+      - id: SKULL_HEAD
+        texture: 642db68b2b3cc686ada706877cd73554647e1c6cb61c60085ede81dfe6369cb6
       - id: SELLABLE
         value: 1
       - id: CRAFTABLE
@@ -1329,12 +1329,12 @@ items:
         cost: 250000
         mining_level: 5
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/safari/morning_dew
+        item_model: minecraft:ghast_tear
       - id: SELLABLE
         value: 100000
       - id: NOT_FINISHED_YET
   - id: ONYX
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Black Diamond"
     rarity: COMMON
     lore:
@@ -1356,12 +1356,12 @@ items:
         reforge: "Fruitful"
         cost: 5000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/onyx
+      - id: SKULL_HEAD
+        texture: e4eccc280793510a6c10ba088c0e9b8708790e81c60907fd6eb73f33312777a4
       - id: SELLABLE
         value: 1
   - id: OPTICAL_LENS
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Optical Lens"
     rarity: RARE
     lore:
@@ -1388,12 +1388,12 @@ items:
         reforge: "Precise"
         cost: 100000
         mining_level: 22
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/optical_lens
+      - id: SKULL_HEAD
+        texture: d7f16bd457ed2771600d22ab090d62903045571187ced34e4f043a0fa0ba2114
       - id: SELLABLE
         value: 1
   - id: OVERPRICED_DRINK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Overpriced Drink"
     rarity: EPIC
     lore:
@@ -1411,8 +1411,8 @@ items:
         reforge: "Overpriced"
         cost: 250000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/overpriced_drink
+      - id: SKULL_HEAD
+        texture: 84e1ced1d54a53f7db13b7cc10bf850e32ef18aaea42fe221951f61b0c7668bb
   - id: OXIDIZING_SUBSTANCE
     material: PAPER
     name: "Oxidizing Substance"
@@ -1436,9 +1436,9 @@ items:
         cost: 25000
         mining_level: 5
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/oxidizing_substance
+        item_model: minecraft:oxidized_copper
   - id: PETRIFIED_STARFALL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Petrified Starfall"
     rarity: EPIC
     lore:
@@ -1463,13 +1463,13 @@ items:
         reforge: "Stellar"
         cost: 250000
         mining_level: 26
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/petrified_starfall
+      - id: SKULL_HEAD
+        texture: b6a3fd8f2f3e3114f65f9789758bd95951cfa0d5a12ca6db4f2a9adfa249bd
       - id: SELLABLE
         value: 7680
       - id: NOT_FINISHED_YET
   - id: PITCHIN_KOI
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Pitchin' Koi"
     rarity: RARE
     lore:
@@ -1487,12 +1487,12 @@ items:
         reforge: "Pitchin'"
         cost: 100000
         mining_level: 18
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/pitchin_koi
+      - id: SKULL_HEAD
+        texture: fb6b8cedfead4286f6c0bba32bbd365d2a8ca2f1eacd7b9d95147417dbbae9d4
       - id: SELLABLE
         value: 22222
   - id: POCKET_ICEBERG
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Pocket Iceberg"
     rarity: RARE
     lore:
@@ -1517,12 +1517,12 @@ items:
         reforge: "Scraped"
         cost: 100000
         mining_level: 25
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/pocket_iceberg
+      - id: SKULL_HEAD
+        texture: 150cc1563e6ee6ae4f629bd7f9de950a18c4fb4fbb5d82c7eb93064c38e5924
       - id: SELLABLE
         value: 1
   - id: PRECURSOR_GEAR
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Precursor Gear"
     rarity: EPIC
     lore:
@@ -1547,12 +1547,12 @@ items:
         reforge: "Ancient"
         cost: 250000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/precursor_gear
+      - id: SKULL_HEAD
+        texture: adf8909498c25f6e75ef19e376a7f84f61af234525d639ba463f991f4c82d0
       - id: SELLABLE
         value: 1
   - id: PREMIUM_FLESH
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Premium Flesh"
     rarity: UNCOMMON
     lore:
@@ -1580,12 +1580,12 @@ items:
         reforge: "Undead"
         cost: 25000
         mining_level: 16
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/premium_flesh
+      - id: SKULL_HEAD
+        texture: 1a75e8b044c7201a4b2e856be4fc316a5aaec66576169bab5872a88534b80256
       - id: SELLABLE
         value: 1
   - id: PRESUMED_GALLON_OF_RED_PAINT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Presumed Gallon of Red Paint"
     rarity: RARE
     lore:
@@ -1610,10 +1610,10 @@ items:
         reforge: "Blood-Soaked"
         cost: 100000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/presumed_gallon_of_red
+      - id: SKULL_HEAD
+        texture: 590d3c522ce533b6597556c06d80aebeb2640ee0d1bf8c498740a760d8b7c11d
   - id: PURE_MITHRIL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Pure Mithril"
     rarity: EPIC
     lore:
@@ -1638,12 +1638,12 @@ items:
         reforge: "Mithraic"
         cost: 250000
         mining_level: 18
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/pure_mithril
+      - id: SKULL_HEAD
+        texture: 1480d57b0d1d432e074878c6aec5f45a2ce98d9c481fb8cc8382cff171f83699
       - id: SELLABLE
         value: 29000
   - id: RARE_DIAMOND
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Rare Diamond"
     rarity: RARE
     lore:
@@ -1660,12 +1660,12 @@ items:
         reforge: "Reinforced"
         cost: 100000
         mining_level: 8
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/rare_diamond
+      - id: SKULL_HEAD
+        texture: 3a0e8989070f0515b35d6a6372d9c4efde15961968d31ff0225c594269ef7437
       - id: SELLABLE
         value: 1
   - id: RED_SCARF
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Red Scarf"
     rarity: RARE
     lore:
@@ -1692,12 +1692,12 @@ items:
         reforge: "Loving"
         cost: 100000
         mining_level: 21
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/red_scarf
+      - id: SKULL_HEAD
+        texture: 9431a1efe33263fa00efdf479cf40a11c1316db323bc8d7873f8997e8e2f75d9
       - id: SELLABLE
         value: 1
   - id: REFINED_AMBER
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Andesite Whetstone"
     rarity: RARE
     lore:
@@ -1719,12 +1719,12 @@ items:
         reforge: "Refined"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/refined_amber
+      - id: SKULL_HEAD
+        texture: cc58df2f005eda0ea185723f0d267a9144be3188beed83f84129572a7a463a39
       - id: SELLABLE
         value: 1
   - id: ROCK_GEMSTONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dwarven Geode"
     rarity: EPIC
     lore:
@@ -1748,12 +1748,12 @@ items:
         reforge: "Auspicious"
         cost: 250000
         mining_level: 21
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/rock_gemstone
+      - id: SKULL_HEAD
+        texture: 2146d7b2cf9a21784f36f4592151dfc55aa7c6ef9af4a430abd86de0f08b224d
       - id: SELLABLE
         value: 23000
   - id: RUSTY_ANCHOR
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Rusty Anchor"
     rarity: RARE
     lore:
@@ -1776,12 +1776,12 @@ items:
         reforge: "Treacherous"
         cost: 100000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/rusty_anchor
+      - id: SKULL_HEAD
+        texture: 170509a64c496cddba4135e6712bb05d9aad42052a18feeeed7d44da2c3bd0cc
       - id: SELLABLE
         value: 1
   - id: SADAN_BROOCH
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Sadan's Brooch"
     rarity: EPIC
     lore:
@@ -1805,12 +1805,12 @@ items:
         reforge: "Empowered"
         cost: 250000
         mining_level: 25
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/sadan_brooch
+      - id: SKULL_HEAD
+        texture: cc8b47a1a8f10d2958365e17af72ea2e2e9220fefb3d80d8f36116af71eb4ae7
       - id: SELLABLE
         value: 1
   - id: SALMON_OPAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Kaleidoscopic Mineral"
     rarity: UNCOMMON
     lore:
@@ -1835,12 +1835,12 @@ items:
         reforge: "Headstrong"
         cost: 25000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/salmon_opal
+      - id: SKULL_HEAD
+        texture: 5f524166f7ce88a537158766a1c511e322a93a5e11dbf30fa6e85e78da861d8
       - id: SELLABLE
         value: 2000
   - id: SALT_CUBE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Salt Cube"
     rarity: UNCOMMON
     lore:
@@ -1861,12 +1861,12 @@ items:
         reforge: "Salty"
         cost: 25000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/salt_cube
+      - id: SKULL_HEAD
+        texture: 9516adac794e641cd8f2cd65faf2b2c4a025ff4a17dae88e6f1ac173be2b8
       - id: SELLABLE
         value: 1
   - id: SEARING_STONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Searing Stone"
     rarity: RARE
     lore:
@@ -1887,8 +1887,8 @@ items:
         reforge: "Strengthened"
         cost: 100000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/searing_stone
+      - id: SKULL_HEAD
+        texture: 2e0074c69874cc4f28c526da9be0225e858b530c3cde4a1b4ef0fc867c5b3cc3
       - id: SELLABLE
         value: 35650
       - id: CRAFTABLE
@@ -1914,7 +1914,7 @@ items:
               type: SEARING_STONE
               amount: 1
   - id: SHINY_PRISM
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Shiny Prism"
     rarity: RARE
     lore:
@@ -1935,8 +1935,8 @@ items:
         reforge: "Glistening"
         cost: 100000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/shiny_prism
+      - id: SKULL_HEAD
+        texture: 5a86652f9fab53df3967ef110f57011666cf80d23e0c98d4a9ea6c8701ba50de
       - id: SELLABLE
         value: 13800
       - id: CRAFTABLE
@@ -1959,7 +1959,7 @@ items:
               type: SHINY_PRISM
               amount: 1
   - id: SHRIVELED_CORNEA
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Shriveled Cornea"
     rarity: LEGENDARY
     lore:
@@ -1986,8 +1986,8 @@ items:
         reforge: "Bloodshot"
         cost: 500000
         mining_level: 26
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/shriveled_cornea
+      - id: SKULL_HEAD
+        texture: 572391c108c98c05b71412a71ccea774473974263a00c0c84458786816e9b228
       - id: SELLABLE
         value: 1
       - id: CRAFTABLE
@@ -2013,7 +2013,7 @@ items:
               amount: 1
       - id: NOT_FINISHED_YET
   - id: SKYMART_BROCHURE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "SkyMart Brochure"
     rarity: COMMON
     lore:
@@ -2030,8 +2030,8 @@ items:
         reforge: "Bustling"
         cost: 5000
         mining_level: 9
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/skymart_brochure
+      - id: SKULL_HEAD
+        texture: 42a3048f53b24fb36ebac64d858389135883f25874e4546d1fcd89c30bd6f656
       - id: SELLABLE
         value: 1
   - id: SLIMERALD
@@ -2054,7 +2054,7 @@ items:
         cost: 25000
         mining_level: 10
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/slimerald
+        item_model: minecraft:emerald
       - id: SELLABLE
         value: 1
       - id: CRAFTABLE
@@ -2077,7 +2077,7 @@ items:
               type: SLIMERALD
               amount: 1
   - id: SPIRIT_DECOY
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Spirit Stone"
     rarity: EPIC
     lore:
@@ -2106,13 +2106,13 @@ items:
         reforge: "Spiritual"
         cost: 250000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/spirit_decoy
+      - id: SKULL_HEAD
+        texture: b0d5ab21d67eead163317c9a5dc51d409d85df2527667a424a2aff6738b6fc97
       - id: SELLABLE
         value: 1
       - id: NOT_FINISHED_YET
   - id: SUNSTONE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Sunstone"
     rarity: RARE
     lore:
@@ -2130,8 +2130,8 @@ items:
         reforge: "Sunny"
         cost: 100000
         mining_level: 11
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/sunstone
+      - id: SKULL_HEAD
+        texture: 6de4b89a43d6deaed53fd811125a445e32df8be73262ff980073f69e7fa5122f
       - id: SELLABLE
         value: 1
       - id: CRAFTABLE
@@ -2154,7 +2154,7 @@ items:
               type: SUNSTONE
               amount: 1
   - id: SUSPICIOUS_VIAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Suspicious Vial"
     rarity: RARE
     lore:
@@ -2178,12 +2178,12 @@ items:
         reforge: "Suspicious"
         cost: 100000
         mining_level: 23
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/suspicious_vial
+      - id: SKULL_HEAD
+        texture: f19355ea41298327c87be54262d29c54b292cb68a80945dca905c302f06110c6
       - id: SELLABLE
         value: 1
   - id: TERRY_SNOWGLOBE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Terry's Snowglobe"
     rarity: RARE
     lore:
@@ -2201,12 +2201,12 @@ items:
         reforge: "Snowy"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/terry_snowglobe
+      - id: SKULL_HEAD
+        texture: 7bbe8fd1aa39f15076e884dfe6ddb9a3f3761db31e2b1f9940b5dfd34d1c4d
       - id: SELLABLE
         value: 1
   - id: TITANIUM_TESSERACT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Titanium Tesseract"
     rarity: RARE
     lore:
@@ -2228,10 +2228,10 @@ items:
         reforge: "Dimensional"
         cost: 100000
         mining_level: 20
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/titanium_tesseract
+      - id: SKULL_HEAD
+        texture: a88f8b5510b73a5045f59217e1cac48946a7040c419242db9c04e4c5d0bf7a3a
   - id: TOIL_LOG
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Rotting Branch"
     rarity: RARE
     lore:
@@ -2248,8 +2248,8 @@ items:
         reforge: "Toil"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/toil_log
+      - id: SKULL_HEAD
+        texture: 78872537b6ce574659dc176a1d8dfe9c1e599f6f141c1822628347dd538b9e2
       - id: SELLABLE
         value: 1
   - id: WATERMENS_ENCYCLOPEDIA
@@ -2276,11 +2276,11 @@ items:
         cost: 100000
         mining_level: 15
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/watermens_encyclopedia
+        item_model: minecraft:enchanted_book
       - id: SELLABLE
         value: 1
   - id: WITHER_BLOOD
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Wither Blood"
     rarity: EPIC
     lore:
@@ -2301,7 +2301,7 @@ items:
         reforge: "Withered"
         cost: 250000
         mining_level: 30
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/wither_blood
+      - id: SKULL_HEAD
+        texture: bf5d20e0600174dcbab7745d944832fb2063c2bd1490c6505901b28bfaacd8e5
       - id: SELLABLE
         value: 1

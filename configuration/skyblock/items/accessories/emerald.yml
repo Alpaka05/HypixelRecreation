@@ -1,6 +1,6 @@
 items:
   - id: EMERALD_RING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Emerald Ring"
     rarity: UNCOMMON
     lore:
@@ -10,8 +10,8 @@ items:
         display_name: "Emerald Ring"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/emerald_ring
+      - id: SKULL_HEAD
+        texture: a8e50d027da90dbea8a66088aba6f978eac8a7beb6561020f0289fcd43d89c68
       - id: SELLABLE
         value: 7600
       - id: DEFAULT_CRAFTABLE
@@ -35,7 +35,7 @@ items:
               amount: 1
 
   - id: EMERALD_ARTIFACT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Emerald Artifact"
     rarity: RARE
     lore:
@@ -45,8 +45,8 @@ items:
         display_name: "Emerald Artifact"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/emerald_artifact
+      - id: SKULL_HEAD
+        texture: f36b821c1afdd5a5d14e3b3bd0a32263c8df5df5db6e1e88bf65e97b27a8530
       - id: SELLABLE
         value: 7600
       - id: DEFAULT_CRAFTABLE
@@ -73,7 +73,7 @@ items:
               amount: 1
 
   - id: EMERALD_TALISMAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Emerald Talisman"
     rarity: COMMON
     lore:
@@ -83,8 +83,8 @@ items:
         display_name: "Emerald Talisman"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/emerald_talisman
+      - id: SKULL_HEAD
+        texture: a8e50d027da90dbea8a66088aba6f978eac8a7beb6561020f0289fcd43d89c68
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

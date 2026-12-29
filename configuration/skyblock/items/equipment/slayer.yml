@@ -1,6 +1,6 @@
 items:
   - id: SHRIVELED_BRACELET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Shriveled Bracelet"
     rarity: EPIC
     default_statistics:
@@ -13,8 +13,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BRACELET
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/combat_1/shriveled_bracelet
+      - id: SKULL_HEAD
+        texture: 5d1dbfc44cd5512175f0c7a6e084aab0fcca42f2cff63b76c65e3bf2ae61b5b1
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -58,7 +58,7 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: BRACELET
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/blood_injector
+        item_model: minecraft:redstone
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -110,7 +110,7 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/vengeful_monarch_necklace
+        item_model: minecraft:leather
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -144,7 +144,7 @@ items:
               type: VENGEFUL_MONARCH_GLOVES
               amount: 1
   - id: THE_PRIMORDIAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "The Primordial"
     rarity: LEGENDARY
     default_statistics:
@@ -163,8 +163,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BELT
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/spider/accessories/the_primordial
+      - id: SKULL_HEAD
+        texture: bdc12b8df2a09f090d3bf578005d27da0ceddbee4790490e11d14491a393211
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -210,7 +210,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: SPIDER, amount: 1500}]
   - id: DEMONLORD_GAUNTLET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Demonslayer Gauntlet"
     rarity: EPIC
     default_statistics:
@@ -224,8 +224,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: GLOVES
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/blaze/equipment/demonlord_gauntlet
+      - id: SKULL_HEAD
+        texture: 83bd7262790885e2321bc57729e74a9f68eaf26ecce369dbb2fe8f43c2981d29
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -256,7 +256,7 @@ items:
               type: DEMONLORD_GAUNTLET
               amount: 1
   - id: DESTRUCTION_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Destruction Cloak"
     rarity: EPIC
     default_statistics:
@@ -272,8 +272,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CLOAK
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/blaze/equipment/destruction_cloak
+      - id: SKULL_HEAD
+        texture: 42cfc437c4291a81d4d56ea03d20b058d89735a709110ec5d10725d4cee68429
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -301,7 +301,7 @@ items:
               type: DESTRUCTION_CLOAK
               amount: 1
   - id: ANNIHILATION_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Annihilation Cloak"
     rarity: LEGENDARY
     default_statistics:
@@ -317,8 +317,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CLOAK
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/blaze/equipment/annihilation_cloak
+      - id: SKULL_HEAD
+        texture: 344928d114416555882a36b2ba9d4b295c1d16c82bca945d3c813e3aaa94ab3e
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -361,7 +361,7 @@ items:
       - id: ITEM_MODEL
         item_model: minecraft:player_head
   - id: STARRED_THE_PRIMORDIAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "⚚ The Primordial"
     rarity: LEGENDARY
     default_statistics:
@@ -380,8 +380,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BELT
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/spider/accessories/the_primordial
+      - id: SKULL_HEAD
+        texture: bdc12b8df2a09f090d3bf578005d27da0ceddbee4790490e11d14491a393211
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -424,7 +424,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: SPIDER, amount: 1500}]
   - id: STARRED_ANNIHILATION_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "⚚ Annihilation Cloak"
     rarity: LEGENDARY
     default_statistics:
@@ -440,8 +440,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CLOAK
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/blaze/equipment/annihilation_cloak
+      - id: SKULL_HEAD
+        texture: 344928d114416555882a36b2ba9d4b295c1d16c82bca945d3c813e3aaa94ab3e
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -490,7 +490,7 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/vengeful_monarch_necklace
+        item_model: minecraft:leather
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING
@@ -528,7 +528,7 @@ items:
       - id: SELLABLE
         value: 10000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/revenant_fragment
+        item_model: minecraft:rotten_flesh
   - id: TARANTULA_FRAGMENT
     material: PAPER
     name: "Tarantula Fragment"
@@ -537,7 +537,7 @@ items:
       - id: SELLABLE
         value: 10000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/tarantula_fragment
+        item_model: minecraft:string
   - id: SVEN_FRAGMENT
     material: PAPER
     name: "Sven Fragment"
@@ -546,7 +546,7 @@ items:
       - id: SELLABLE
         value: 10000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/sven_fragment
+        item_model: minecraft:bone
   - id: INFERNO_FRAGMENT
     material: PAPER
     name: "Inferno Fragment"
@@ -555,7 +555,7 @@ items:
       - id: SELLABLE
         value: 10000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/inferno_fragment
+        item_model: minecraft:blaze_rod
   - id: VOIDGLOOM_FRAGMENT
     material: PAPER
     name: "Voidgloom Fragment"
@@ -564,4 +564,4 @@ items:
       - id: SELLABLE
         value: 10000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/voidgloom_fragment
+        item_model: minecraft:chorus_fruit

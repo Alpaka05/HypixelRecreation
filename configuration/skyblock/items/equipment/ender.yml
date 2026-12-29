@@ -1,6 +1,6 @@
 items:
   - id: ENDER_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ender Necklace"
     rarity: EPIC
     default_statistics:
@@ -17,15 +17,15 @@ items:
         value: 5000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_necklace
+      - id: SKULL_HEAD
+        texture: 36da7b957b82103b17140e71179114648a00291b05657c27d3f93d726e87e640
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
             skill: COMBAT
             level: 12
   - id: ENDER_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ender Cloak"
     rarity: EPIC
     default_statistics:
@@ -42,15 +42,15 @@ items:
         value: 5000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_cloak
+      - id: SKULL_HEAD
+        texture: c778fb6f2e649c0adabf51ef45c7ce323fe1758f6dac4f8cd13add1e2af29ff6
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
             skill: COMBAT
             level: 12
   - id: ENDER_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ender Belt"
     rarity: EPIC
     default_statistics:
@@ -67,15 +67,15 @@ items:
         value: 5000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_belt
+      - id: SKULL_HEAD
+        texture: 6032a016621e126870fa00c29c51d942afdba5a94a2327f264fe1a9409e455ae
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
             skill: COMBAT
             level: 12
   - id: ENDER_GAUNTLET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ender Gauntlet"
     rarity: EPIC
     default_statistics:
@@ -92,15 +92,15 @@ items:
         value: 10000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_gauntlet
+      - id: SKULL_HEAD
+        texture: 22b8813fbd8a049d0e42a7799f8db69dfed9cdd44e7350caeec5f023c7151c2f
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
             skill: COMBAT
             level: 12
   - id: DRAGONFADE_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dragonfade Cloak"
     rarity: EPIC
     default_statistics:
@@ -118,8 +118,8 @@ items:
         standard_item_type: CLOAK
       - id: SELLABLE
         value: 5000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/dragonfade_cloak
+      - id: SKULL_HEAD
+        texture: c80c84d21f99627576bdaffb7334be8faa1f628e54b5dcf664ee6ae08d01dc6e
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -148,7 +148,7 @@ items:
               type: DRAGONFADE_CLOAK
               amount: 1
   - id: DRAGONFUSE_GLOVE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dragonfuse Glove"
     rarity: EPIC
     default_statistics:
@@ -166,8 +166,8 @@ items:
         standard_item_type: GLOVES
       - id: SELLABLE
         value: 5000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/combat_3/equipment/dragonfuse_glove
+      - id: SKULL_HEAD
+        texture: b24b639c490ed4ea28a0b092ae99f3dde5091e480ecbd1b9084165fc4f5a2d5
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL

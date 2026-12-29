@@ -1,6 +1,6 @@
 items:
   - id: SPIKED_TALISMAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Spiked Talisman"
     rarity: UNCOMMON
     lore:
@@ -10,8 +10,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Spiked Talisman"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/fishing/misc/spiked_talisman
+      - id: SKULL_HEAD
+        texture: df4eeca825dddb7f861352ecb0be2df4615728b63894b7c54418af0105a39172
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -33,7 +33,7 @@ items:
               amount: 1
 
   - id: SPIKED_RING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Spiked Ring"
     rarity: RARE
     lore:
@@ -43,8 +43,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Spiked Ring"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/fishing/misc/spiked_ring
+      - id: SKULL_HEAD
+        texture: df4eeca825dddb7f861352ecb0be2df4615728b63894b7c54418af0105a39172
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -66,7 +66,7 @@ items:
               amount: 1
 
   - id: SPIKED_ATROCITY
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Spiked Atrocity"
     rarity: EPIC
     lore:
@@ -76,8 +76,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Spiked Atrocity"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/fishing/misc/spiked_atrocity
+      - id: SKULL_HEAD
+        texture: df4eeca825dddb7f861352ecb0be2df4615728b63894b7c54418af0105a39172
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

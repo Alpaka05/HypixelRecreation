@@ -39,7 +39,7 @@ items:
       - id: SELLABLE
         value: 512000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/logs/helixis
+        item_model: minecraft:stripped_warped_stem
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -69,7 +69,7 @@ items:
       - id: SELLABLE
         value: 5
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom
+        item_model: minecraft:crimson_fungus
 
   - id: ENCHANTED_RUBY_VEILSHROOM
     material: PAPER
@@ -84,7 +84,7 @@ items:
       - id: SELLABLE
         value: 800
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom
+        item_model: minecraft:crimson_fungus
       - id: ENCHANTED
         recipe_type: FORAGING
         item_id: RUBY_VEILSHROOM
@@ -102,7 +102,7 @@ items:
       - id: SELLABLE
         value: 128000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/resources/veilshroom_bunch
+        item_model: minecraft:crimson_roots
       - id: ENCHANTED
       - id: DEFAULT_CRAFTABLE
         default-craftable: false

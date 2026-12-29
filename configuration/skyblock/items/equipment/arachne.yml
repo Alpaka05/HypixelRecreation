@@ -1,6 +1,6 @@
 items:
   - id: ARACHNE_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Arachne's Necklace"
     rarity: RARE
     default_statistics:
@@ -13,10 +13,10 @@ items:
         value: 2000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/combat_1/arachne_necklace
+      - id: SKULL_HEAD
+        texture: 22ec99fce3ee8ce5f1bb56b8e07fe2576c470425d820acb558c8a5f320bd2b9
   - id: ARACHNE_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Arachne's Cloak"
     rarity: RARE
     default_statistics:
@@ -29,10 +29,10 @@ items:
         value: 2000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/combat_1/arachne_cloak
+      - id: SKULL_HEAD
+        texture: 7ef09549528009ae535a586064f06312fdf415da26fc38ca2cd4773887947edd
   - id: ARACHNE_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Arachne's Belt"
     rarity: RARE
     default_statistics:
@@ -45,10 +45,10 @@ items:
         value: 2000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/combat_1/arachne_belt
+      - id: SKULL_HEAD
+        texture: e127a2c99c60500798fb58826687b3456ebe35c180f506c1e833863817830f81
   - id: ARACHNE_GLOVES
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Arachne's Gloves"
     rarity: RARE
     default_statistics:
@@ -61,5 +61,5 @@ items:
         value: 2000
       - id: DEFAULT_SOULBOUND
         coop_allowed: true
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/combat_1/arachne_gloves
+      - id: SKULL_HEAD
+        texture: bca8fd85640eec4fa975b860c9e145a3e3483f8553d3e4b85d1376061148d1ea

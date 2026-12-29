@@ -12,7 +12,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_talisman
+        item_model: minecraft:honeycomb
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -44,7 +44,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_ring
+        item_model: minecraft:honeycomb_block
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -79,7 +79,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/honey/honeycomb_artifact
+        item_model: minecraft:honey_block
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false

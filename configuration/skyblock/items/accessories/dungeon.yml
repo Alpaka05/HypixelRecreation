@@ -51,7 +51,7 @@ items:
         handler_id: DUNGEON_ACCESSORY_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/catacombs_gobbler
+        item_model: minecraft:bundle
 
   - id: GENERAL_MEDALLION
     material: PLAYER_HEAD
@@ -105,4 +105,4 @@ items:
         handler_id: DUNGEON_ACCESSORY_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/infinipot
+        item_model: minecraft:flower_pot

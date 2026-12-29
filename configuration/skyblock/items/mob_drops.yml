@@ -10,7 +10,7 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Exp Share Core
   - id: LAPIS_CRYSTAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Lapis Crystal"
     rarity: UNCOMMON
     lore:
@@ -30,8 +30,8 @@ items:
         reforge: "Magnetic"
         cost: 25000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/lapis_crystal
+      - id: SKULL_HEAD
+        texture: db9ffd85bf0283a588706e3d27afb9d4917e06f2ba717c1aea68dc79393b91f4
       - id: SELLABLE
         value: 50
       - id: NOT_FINISHED_YET

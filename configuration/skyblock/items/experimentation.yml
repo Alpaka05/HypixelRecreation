@@ -10,7 +10,7 @@ items:
       - id: EXPERIENCE_BOTTLE
         base_experience: 1500
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/consumables/grand_experience_bottle
+        item_model: minecraft:experience_bottle
       - id: SELLABLE
         value: 480
       - id: CRAFTABLE
@@ -47,7 +47,7 @@ items:
       - id: EXPERIENCE_BOTTLE
         base_experience: 250000
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/consumables/titanic_experience_bottle
+        item_model: minecraft:experience_bottle
       - id: SELLABLE
         value: 5000
       - id: CRAFTABLE

@@ -1,6 +1,6 @@
 items:
   - id: FLOWERING_BOUQUET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Flowering Bouquet"
     rarity: RARE
     lore:
@@ -18,8 +18,8 @@ items:
         reforge: "Blooming"
         cost: 100000
         mining_level: 13
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/flowering_bouquet
+      - id: SKULL_HEAD
+        texture: f9fcfac2ce573ca35122a517e431178ca7bf89d0793af765fdf7f949c4dd0b8e
       - id: SELLABLE
         value: 1
   - id: FRUIT_BOWL
@@ -31,7 +31,7 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: OVERGROWN_GRASS
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Overgrown Grass"
     rarity: EPIC
     lore:
@@ -49,8 +49,8 @@ items:
         reforge: "Mossy"
         cost: 250000
         mining_level: 23
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/overgrown_grass
+      - id: SKULL_HEAD
+        texture: 78bf33aeacf8f559d8207a53449b28a7986b41ded482631640dbb1892c654cc7
       - id: SELLABLE
         value: 1
   - id: GREEN_BANDANA

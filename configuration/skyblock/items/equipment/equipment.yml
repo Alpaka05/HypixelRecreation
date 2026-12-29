@@ -44,7 +44,7 @@ items:
       - id: STANDARD_ITEM
         standard_item_type: GLOVES
   - id: ZORROS_CAPE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Zorro's Cape"
     rarity: LEGENDARY
     default_statistics:
@@ -63,8 +63,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CLOAK
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/events/easter/zorros_cape
+      - id: SKULL_HEAD
+        texture: 81f7226a927558d069a6ae343b4e089fbd60fc6037190097c7713208e988faae
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: PENDING

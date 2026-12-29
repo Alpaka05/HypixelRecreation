@@ -49,17 +49,17 @@ items:
       - id: SKULL_HEAD
         texture: aad44b4c4635648d5bd21210dcb6b314d489dcd75bc7932c5690e12d88982a34
   - id: FURBALL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Furball"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/furball
+      - id: SKULL_HEAD
+        texture: b548678e44f9f62d350c24a3e01907c0545bef66810590333e654bd931c187db
       - id: POWER_STONE
   - id: SLAYENT_RING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Slayen't Ring"
     rarity: EPIC
     lore:
@@ -75,8 +75,8 @@ items:
             description: slayer_boss_type=wolf level=6
       - id: SELLABLE
         value: 100000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/slayent_ring
+      - id: SKULL_HEAD
+        texture: 5c577e7d31e5e04c2ce71e13e3962192d80bd54b55efaacaaea12966fe27bf9
   - id: BOWL_OF_FRESH_AIR
     material: PAPER
     name: "Bowl of Fresh Air"
@@ -85,7 +85,7 @@ items:
       - id: SELLABLE
         value: 250000.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/bowl_of_fresh_air
+        item_model: minecraft:bowl
   - id: EVER_REGENERATING_HEART
     material: PAPER
     name: "Ever Regenerating Heart"
@@ -94,7 +94,7 @@ items:
       - id: SELLABLE
         value: 100000.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/ever_regenerating_heart
+        item_model: minecraft:nether_wart
   - id: NATURE_SPIRIT
     material: PAPER
     name: "Nature Spirit"
@@ -103,7 +103,7 @@ items:
       - id: SELLABLE
         value: 1000000.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/nature_spirit
+        item_model: minecraft:oak_sapling
   - id: POINTY_EYE
     material: PAPER
     name: "Pointy Eye"
@@ -123,27 +123,27 @@ items:
       - id: SELLABLE
         value: 1000000.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/pointy_eye
+        item_model: minecraft:spider_eye
   - id: SOUL_OF_THE_OMEGA
     material: PAPER
     name: "Soul of the Omega"
     rarity: LEGENDARY
     components:
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/spirit_of_the_omega
+        item_model: minecraft:soul_lantern
   - id: PLASMA_NUCLEUS
     material: PURPLE_DYE
     name: "Plasma Nucleus"
     rarity: LEGENDARY
   - id: HAZMAT_ENDERMAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Hazmat Enderman"
     rarity: LEGENDARY
     components:
       - id: SELLABLE
         value: 10000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/hazmat_enderman
+      - id: SKULL_HEAD
+        texture: 71e72890a79e500cf13a97d1374c5ac8a4f15a9e0d6885997fc6f2e3c11254c
       - id: POWER_STONE
   - id: POCKET_ESPRESSO_MACHINE
     material: PLAYER_HEAD
@@ -188,14 +188,14 @@ items:
       - id: SELLABLE
         value: 100000.0
   - id: SCORCHED_BOOKS
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Scorched Books"
     rarity: MYTHIC
     components:
       - id: SELLABLE
         value: 10000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/scorched_books
+      - id: SKULL_HEAD
+        texture: 46ee7e906686abd5ec192b079314c45f1fb8171d9e13caa4cf9f63afc2263fd5
       - id: POWER_STONE
   - id: MATCHA_DYE
     material: GREEN_DYE

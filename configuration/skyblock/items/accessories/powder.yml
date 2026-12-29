@@ -11,7 +11,7 @@ items:
         display_name: "Powder of One"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/mining_3/accessories/powder_of_one
+        item_model: minecraft:sugar
 
   - id: POWDER_OF_THE_FEW
     material: PAPER
@@ -25,7 +25,7 @@ items:
         display_name: "Powder of the Few"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/mining_3/accessories/powder_of_the_few
+        item_model: minecraft:gunpowder
 
   - id: POWDER_OF_THE_MANY
     material: PAPER
@@ -43,7 +43,7 @@ items:
         display_name: "Powder of the Many"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/mining_3/accessories/powder_of_the_many
+        item_model: minecraft:glowstone_dust
 
   - id: POWDER_OF_THE_PEOPLE
     material: PAPER
@@ -58,4 +58,4 @@ items:
         display_name: "Powder of the People"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/mining_3/accessories/powder_of_the_people
+        item_model: minecraft:blaze_powder

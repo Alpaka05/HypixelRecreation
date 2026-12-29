@@ -12,7 +12,7 @@ items:
         display_name: "Smelting Talisman"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/smelting_talisman
+        item_model: minecraft:furnace
       - id: INTERACTABLE
         handler_id: ACCESSORY_TOGGLE_INTERACT
       - id: LORE_UPDATE

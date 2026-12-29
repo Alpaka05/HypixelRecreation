@@ -1,6 +1,6 @@
 items:
   - id: WOLF_TALISMAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Wolf Talisman"
     rarity: UNCOMMON
     lore:
@@ -10,13 +10,13 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Wolf Talisman"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/wolf_talisman
+      - id: SKULL_HEAD
+        texture: 69d1d3113ec43ac2961dd59f28175fb4718873c6c448dfca8722317d67
       - id: SELLABLE
         value: 10000
 
   - id: WOLF_RING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Wolf Ring"
     rarity: RARE
     lore:
@@ -26,8 +26,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Wolf Ring"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/wolf_ring
+      - id: SKULL_HEAD
+        texture: f83a2aa9d3734b919ac24c9659e5e0f86ecafbf64d4788cfa433bbec189e8
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:
@@ -52,7 +52,7 @@ items:
               amount: 1
 
   - id: WOLF_ARTIFACT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Wolf Artifact"
     rarity: EPIC
     lore:
@@ -62,8 +62,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Wolf Artifact"
       - id: ACCESSORY
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/wolf_artifact
+      - id: SKULL_HEAD
+        texture: f83a2aa9d3734b919ac24c9659e5e0f86ecafbf64d4788cfa433bbec189e8
       - id: DEFAULT_CRAFTABLE
         default-craftable: true
         recipes:

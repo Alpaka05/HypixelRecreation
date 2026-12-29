@@ -202,7 +202,7 @@ items:
     name: "Lucky Clover Core"
     rarity: EPIC
   - id: LUCKY_HOOF
-    material: LEATHER
+    material: IRON_HORSE_ARMOR
     name: "Lucky Hoof"
     rarity: UNCOMMON
     lore:
@@ -214,7 +214,7 @@ items:
       - id: SELLABLE
         value: 50000
   - id: DEEP_SEA_ORB
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Deep Sea Orb"
     rarity: EPIC
     lore:
@@ -236,8 +236,8 @@ items:
         reforge: "Submerged"
         cost: 250000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/deep_sea_orb
+      - id: SKULL_HEAD
+        texture: 5113ee610841ded215acd2b4caaeef87dfd6e3d4768e7ab4e19eb76b3d8121cf
       - id: SELLABLE
         value: 1
   - id: VAMPIRE_FANG

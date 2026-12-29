@@ -308,7 +308,7 @@ items:
         handler_id: ACCESSORY_TOGGLE_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/autostep_talisman
+        item_model: minecraft:rabbit_foot
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -345,7 +345,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/beastslayers_codex_1
+        item_model: minecraft:enchanted_book
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
 
@@ -569,7 +569,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/exposed_pocket_lightning_rod
+        item_model: minecraft:exposed_lightning_rod
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -643,7 +643,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/four_leaf_clover
+        item_model: minecraft:lily_pad
 
   - id: GRAVITY_TALISMAN
     material: PLAYER_HEAD

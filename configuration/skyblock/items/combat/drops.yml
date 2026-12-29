@@ -155,7 +155,7 @@ items:
       - id: SELLABLE
         value: 10000.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/spider/tarantula_catalyst
+        item_model: hypixel_skyblock:item/combat_1/tarantula_catalyst
   - id: TARANTULA_SILK
     rarity: RARE
     material: COBWEB
@@ -362,16 +362,16 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/tessalated_ender_pearl
   - id: MAGMA_URCHIN
     rarity: EPIC
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Magma Urchin"
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/magma_urchin
+      - id: SKULL_HEAD
+        texture: 1d4041c0334f7b18fe97f7d4cc3826783266ca4e451b4f10a08006c5329854fb
       - id: POWER_STONE
   - id: MOLTEN_CUBE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Molten Cube"
     rarity: RARE
     lore:
@@ -398,8 +398,8 @@ items:
         reforge: "Cubic"
         cost: 100000
         mining_level: 20
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/molten_cube
+      - id: SKULL_HEAD
+        texture: 4664f9c5ed331d7ff4555ff80b088a9e5e111b549bffe32bed6ff29d3a9b4f7f
       - id: SELLABLE
         value: 1
   - id: SCORCHED_POWER_CRYSTAL

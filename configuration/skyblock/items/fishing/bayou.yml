@@ -106,7 +106,7 @@ items:
       - id: DEFAULT_SOULBOUND
         coop_allowed: false
   - id: OVERFLOWING_TRASH_CAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Overflowing Trash Can"
     rarity: UNCOMMON
     lore:
@@ -128,12 +128,12 @@ items:
         reforge: "Trashy"
         cost: 25000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/overflowing_trash_can
+      - id: SKULL_HEAD
+        texture: 81873119ae884b89c086b0cc6eb44cff951a4193509d904062113b5785680c08
       - id: SELLABLE
         value: 10000
   - id: CALCIFIED_HEART
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Calcified Heart"
     rarity: RARE
     lore:
@@ -158,8 +158,8 @@ items:
         reforge: "Calcified"
         cost: 100000
         mining_level: 5
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/calcified_heart
+      - id: SKULL_HEAD
+        texture: 1a3338663effdc3fe139b93174fcfbf4fa36c5b482eab957afdf99abb1e2f416
       - id: SELLABLE
         value: 5000
   - id: POISON_SAMPLE

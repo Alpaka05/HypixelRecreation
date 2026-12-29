@@ -48,13 +48,15 @@ items:
         value: 1000.0
   - id: NETHERRACK_LOOKING_SUNSHADE
     rarity: COMMON
-    material: NETHERRACK
+    material: PLAYER_HEAD
     name: "Netherrack-Looking Sunshade"
     lore:
       - <7>Prevents <c>Dive Ghasts <7>from
       - <7>attacking you.
     components:
       - id: ACCESSORY
+      - id: SKULL_HEAD
+        texture: 6c930b0a2d87f2dddb409a302f9591897184f29ecc97b5ca5cdec1cd69839597
       - id: SELLABLE
         value: 10000.0
   - id: TENTACLE_MEAT

@@ -11,7 +11,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/experience_ring
+        item_model: minecraft:experience_bottle
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -41,7 +41,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/experience_artifact
+        item_model: minecraft:enchanted_book
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

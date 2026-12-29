@@ -1,6 +1,6 @@
 items:
   - id: HUNTER_TALISMAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ethologist Talisman"
     rarity: UNCOMMON
     lore:
@@ -12,8 +12,8 @@ items:
         display_name: "Ethologist Talisman"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/ethologist_necklace
+      - id: SKULL_HEAD
+        texture: 5c577e7d31e5e04c2ce71e13e3962192d80bd54b55efaacaaea12966fe27bf9
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SLAYER
@@ -40,7 +40,7 @@ items:
               amount: 1
 
   - id: HUNTER_RING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ethologist Ring"
     rarity: RARE
     lore:
@@ -52,8 +52,8 @@ items:
         display_name: "Ethologist Ring"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/ethologist_ring
+      - id: SKULL_HEAD
+        texture: 5c577e7d31e5e04c2ce71e13e3962192d80bd54b55efaacaaea12966fe27bf9
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SLAYER
@@ -83,7 +83,7 @@ items:
               amount: 1
 
   - id: ETHOLOGIST_ARTIFACT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ethologist Artifact"
     rarity: EPIC
     lore:
@@ -95,8 +95,8 @@ items:
         display_name: "Ethologist Artifact"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/slayer/wolf/ethologist_artifact
+      - id: SKULL_HEAD
+        texture: 5c577e7d31e5e04c2ce71e13e3962192d80bd54b55efaacaaea12966fe27bf9
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SLAYER

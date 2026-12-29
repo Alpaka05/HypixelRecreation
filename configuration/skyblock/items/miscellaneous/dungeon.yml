@@ -236,7 +236,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: WITHER, amount: 100}]
   - id: BALLOON_SNAKE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Balloon Snake"
     rarity: RARE
     default_statistics:
@@ -247,8 +247,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/balloon_snake
+      - id: SKULL_HEAD
+        texture: 953088de3edfd1b1098d8d8f56f5004a8930551e063c77891fa00703cf031b99
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
@@ -267,7 +267,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: WITHER, amount: 50}]
   - id: RED_NOSE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Red Nose"
     rarity: RARE
     lore:
@@ -294,8 +294,8 @@ items:
         reforge: "Ridiculous"
         cost: 100000
         mining_level: 17
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/red_nose
+      - id: SKULL_HEAD
+        texture: 6b7490b769c90b29c4d083715a752a055878cc19543451ac387f88f749345906
       - id: SELLABLE
         value: 1.0
   - id: IMPLOSION_SCROLL
@@ -455,7 +455,7 @@ items:
       - id: SKULL_HEAD
         texture: 71c8042527f81c8e293e2810113489f4394cc6efe15d1afac431571c73b62dc4
   - id: NECROMANCER_BROOCH
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Necromancer's Brooch"
     rarity: RARE
     lore:
@@ -475,8 +475,8 @@ items:
         reforge: "Necrotic"
         cost: 100000
         mining_level: 19
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/necromancer_brooch
+      - id: SKULL_HEAD
+        texture: f5b6beac57365caf46f037f3d2a3a457f6cafe64757baf14e8993cd2da18cff7
       - id: SELLABLE
         value: 1
   - id: FEL_PEARL

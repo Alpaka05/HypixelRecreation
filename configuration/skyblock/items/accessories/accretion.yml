@@ -12,7 +12,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_talisman
+        item_model: minecraft:ender_pearl
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -47,7 +47,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_ring
+        item_model: minecraft:ender_eye
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -85,7 +85,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/accelerative/accelerative_artifact
+        item_model: minecraft:black_stained_glass
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false

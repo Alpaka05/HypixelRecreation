@@ -432,7 +432,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/oxidized_pocket_lightning_rod
+        item_model: minecraft:oxidized_lightning_rod
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -476,7 +476,7 @@ items:
         texture: fe246925cbd4c05279b9c8dcf7c2fdfc9baf9b1424aa35e501533ebb98e00522
       - id: NOT_FINISHED_YET
   - id: PERSONAL_COMPACTOR_COMBAT_4000
-    material: DROPPER
+    material: CRAFTER
     name: "Personal Combat Compactor 4000"
     rarity: COMMON
     lore:
@@ -511,7 +511,7 @@ items:
               type: PERSONAL_COMPACTOR_COMBAT_4000
               amount: 1
   - id: PERSONAL_COMPACTOR_FARMING_4000
-    material: DROPPER
+    material: CRAFTER
     name: "Personal Farming Compactor 4000"
     rarity: COMMON
     lore:
@@ -546,7 +546,7 @@ items:
               type: PERSONAL_COMPACTOR_FARMING_4000
               amount: 1
   - id: PERSONAL_COMPACTOR_FISHING_4000
-    material: DROPPER
+    material: CRAFTER
     name: "Personal Fishing Compactor 4000"
     rarity: COMMON
     lore:
@@ -581,7 +581,7 @@ items:
               type: PERSONAL_COMPACTOR_FISHING_4000
               amount: 1
   - id: PERSONAL_COMPACTOR_FORAGING_4000
-    material: DROPPER
+    material: CRAFTER
     name: "Personal Foraging Compactor 4000"
     rarity: COMMON
     lore:
@@ -617,7 +617,7 @@ items:
               type: PERSONAL_COMPACTOR_FORAGING_4000
               amount: 1
   - id: PERSONAL_COMPACTOR_HUSBANDRY_4000
-    material: DROPPER
+    material: CRAFTER
     name: "Personal Husbandry Compactor 4000"
     rarity: COMMON
     lore:
@@ -653,7 +653,7 @@ items:
               type: PERSONAL_COMPACTOR_HUSBANDRY_4000
               amount: 1
   - id: PERSONAL_COMPACTOR_MINING_4000
-    material: DROPPER
+    material: CRAFTER
     name: "Personal Mining Compactor 4000"
     rarity: COMMON
     lore:
@@ -730,7 +730,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/pocket_lightning_rod
+        item_model: minecraft:lightning_rod
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -970,7 +970,7 @@ items:
         display_name: "Torrhus Artifact"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/torrhus/torrhus_artifact
+        item_model: minecraft:oxidized_copper
       - id: SELLABLE
         value: 30000
   - id: TORRHUS_RING
@@ -984,7 +984,7 @@ items:
         display_name: "Torrhus Ring"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/torrhus/torrhus_ring
+        item_model: minecraft:copper_block
       - id: SELLABLE
         value: 20000
   - id: TORRHUS_TALISMAN
@@ -998,7 +998,7 @@ items:
         display_name: "Torrhus Talisman"
       - id: ACCESSORY
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/foraging_3/accessories/torrhus/torrhus_talisman
+        item_model: minecraft:copper_ingot
       - id: SELLABLE
         value: 10000
   - id: TRAPPER_CREST
@@ -1159,7 +1159,7 @@ items:
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/weathered_pocket_lightning_rod
+        item_model: minecraft:weathered_lightning_rod
       - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false

@@ -1,33 +1,33 @@
 items:
   - id: VITAMIN_DEATH
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Vitamin Death"
     rarity: LEGENDARY
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/vitamin_death
+      - id: SKULL_HEAD
+        texture: e24d5939c716d47d88345a0ec36f256ddd733ad169d3c64b38c73416d5308599
       - id: POWER_STONE
   - id: MANDRAA
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Mandraa"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/mandraa
+      - id: SKULL_HEAD
+        texture: 94a02e1a4dcf7a61558c79cdabb4f78ed37ae82f965541b612af088cfcff2b1b
       - id: POWER_STONE
   - id: ECCENTRIC_PAINTING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Eccentric Painting"
     rarity: LEGENDARY
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/eccentric_painting
+      - id: SKULL_HEAD
+        texture: 5e44280d42db07b012eb76dee73249c86fc712e8eb14fa2b44847714bbb95f83
       - id: POWER_STONE
   - id: ECCENTRIC_PAINTING_BUNDLE
     material: PLAYER_HEAD
@@ -51,24 +51,24 @@ items:
       - id: INTERACTABLE
         handler_id: ECCENTRIC_PAINTING_BUNDLE_INTERACT
   - id: BUBBA_BLISTER
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Bubba Blister"
     rarity: LEGENDARY
     components:
       - id: SELLABLE
         value: 10000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/bubba_blister
+      - id: SKULL_HEAD
+        texture: 6cb5727b986c36e07582148b886102cf8070b0ee3aa3771b2464393f588a832d
       - id: POWER_STONE
   - id: HORNS_OF_TORMENT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Horns of Torment"
     rarity: EPIC
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/horns_of_torment
+      - id: SKULL_HEAD
+        texture: 1066632f9288912531f957492d7dd69bc6152afa2a847f121f8788f4ca08e0e7
       - id: POWER_STONE
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -90,42 +90,42 @@ items:
               type: HORNS_OF_TORMENT
               amount: 1
   - id: PRECIOUS_PEARL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Precious Pearl"
     rarity: EPIC
     components:
       - id: SELLABLE
         value: 500000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/precious_pearl
+      - id: SKULL_HEAD
+        texture: 74a5db8ea7977c7f96a68dfe1fa49b66eafbecd3811a6b6d3d177dda5f942313
       - id: POWER_STONE
   - id: END_STONE_SHULKER
-    material: PAPER
+    material: PLAYER_HEAD
     name: "End Stone Shulker"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/end_stone_shulker
+      - id: SKULL_HEAD
+        texture: 11760e42d90a7905f4f097cfedd64f508ded52f32cc991bb5be47abef6ce678d
       - id: POWER_STONE
   - id: BEATING_HEART
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Beating Heart"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/beating_heart
+      - id: SKULL_HEAD
+        texture: a338347c8a8456602f3bd9ae78ad383a7de6b569bb60bcf7f7b4345f0ef64045
       - id: POWER_STONE
   - id: SUNFLOWER_BUTTER
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Sunflower Butter"
     rarity: RARE
     components:
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/sunflower_butter
+      - id: SKULL_HEAD
+        texture: 2d9f7135c77ac5ae335578f625dc1fdb88bd4d67b02a5176eafa5fe2e886944e
       - id: POWER_STONE
   - id: CHOCOLATE_CHIP
     material: PAPER
@@ -135,17 +135,17 @@ items:
       - id: SELLABLE
         value: 10000.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/chocolate_chip
+        item_model: minecraft:cookie
       - id: POWER_STONE
   - id: ACACIA_BIRDHOUSE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Acacia Birdhouse"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/acacia_birdhouse
+      - id: SKULL_HEAD
+        texture: 19e316ba48e51c6eb73cb068a2d468f678eed82d4529d4b12eec8bfa7819aa86
       - id: POWER_STONE
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -164,14 +164,14 @@ items:
               type: ACACIA_BIRDHOUSE
               amount: 1
   - id: GLACITE_SHARD
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Glacite Chunk"
     rarity: LEGENDARY
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/glacite_shard
+      - id: SKULL_HEAD
+        texture: e13f9156998b87b4eb022c229a8007b7b9012f8a5ca7b9180e8098b6a86fe850
       - id: POWER_STONE
   - id: DIAMOND_FLESH
     material: PAPER
@@ -181,7 +181,7 @@ items:
       - id: SELLABLE
         value: 1.0
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/diamond_flesh
+        item_model: minecraft:diamond
       - id: POWER_STONE
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -203,14 +203,14 @@ items:
               type: DIAMOND_FLESH
               amount: 1
   - id: OBSIDIAN_TABLET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Obsidian Tablet"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/obsidian_tablet
+      - id: SKULL_HEAD
+        texture: 1a159d9ac2fdb164858b6350e03c1924f17e5aa8611a347d55b6b89820faf094
       - id: POWER_STONE
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
@@ -232,40 +232,40 @@ items:
               type: OBSIDIAN_TABLET
               amount: 1
   - id: DARK_ORB
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dark Orb"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 1.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/dark_orb
+      - id: SKULL_HEAD
+        texture: 97c4036f80bf3609180c7c4a9568853fd815f154ad8438b92f3851019835b070
       - id: POWER_STONE
   - id: ENDER_MONOCLE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ender Monocle"
     rarity: RARE
     components:
       - id: SELLABLE
         value: 5000.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/ender_monocle
+      - id: SKULL_HEAD
+        texture: b8444224af2cd4a5d3909db772c7d0c95b1216c3ac019f4a0e7cdbb8f07f418f
       - id: POWER_STONE
   - id: ROCK_CANDY
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Rock Candy"
     rarity: UNCOMMON
     components:
       - id: SELLABLE
         value: 770.0
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/rock_candy
+      - id: SKULL_HEAD
+        texture: 2b21617d2755bc20f8f7e388f49e48582745fec16bb14c776f7118f98c55e8
       - id: POWER_STONE
   - id: DISPLACED_LEECH
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Displaced Leech"
     rarity: UNCOMMON
     components:
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/power_stones/displaced_leech
+      - id: SKULL_HEAD
+        texture: 4e32ce5ade06aff9d698382080dea539947659fb587e58d4f1d7c1ff9240e3c8
       - id: POWER_STONE

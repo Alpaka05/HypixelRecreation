@@ -1,6 +1,6 @@
 items:
   - id: DAY_CRYSTAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Day Crystal"
     rarity: RARE
     lore:
@@ -11,8 +11,8 @@ items:
         display_name: "Day Crystal"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/day_crystal
+      - id: SKULL_HEAD
+        texture: a51e52b1de97b534358b53cd2c9c45526086d2a6f0e0ae65e4ba2ff5c6290ec
       - id: SELLABLE
         value: 52000
       - id: DEFAULT_CRAFTABLE
@@ -36,7 +36,7 @@ items:
               amount: 1
 
   - id: MOONLIGHT_CRYSTAL
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Moonlight Crystal"
     rarity: EPIC
     lore:
@@ -47,8 +47,8 @@ items:
         display_name: "Moonlight Crystal"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/moonlight_crystal
+      - id: SKULL_HEAD
+        texture: e853cfdb50497486f25ea07e4c6f2a75203fb17a2b5c8482b389478400800de6
       - id: SELLABLE
         value: 1500000
       - id: DEFAULT_CRAFTABLE

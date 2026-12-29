@@ -75,7 +75,7 @@ items:
     name: Dragon Essence
     rarity: COMMON
   - id: DRAGON_SCALE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dragon Scale"
     rarity: RARE
     lore:
@@ -102,12 +102,12 @@ items:
         reforge: "Spiked"
         cost: 100000
         mining_level: 20
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/dragon_scale
+      - id: SKULL_HEAD
+        texture: cadde5c31fbc3cbec9ff66360c4efb6e86584617179632ff38fea1e556649b19
       - id: SELLABLE
         value: 1
   - id: DRAGON_CLAW
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dragon Claw"
     rarity: RARE
     lore:
@@ -132,12 +132,12 @@ items:
         reforge: "Fabled"
         cost: 100000
         mining_level: 22
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/dragon_claw
+      - id: SKULL_HEAD
+        texture: 2b7f9f48726e525b0d9a0868178c3233474ee4ed3da3f7619857449d41a0c63a
       - id: SELLABLE
         value: 1
   - id: DRAGON_HORN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Dragon Horn"
     rarity: EPIC
     lore:
@@ -164,8 +164,8 @@ items:
         reforge: "Renowned"
         cost: 250000
         mining_level: 25
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/dragon_horn
+      - id: SKULL_HEAD
+        texture: 8744c81099c1aebf20f677faed24cace520a294cf46bdeb6a257f436a323a1d8
       - id: SELLABLE
         value: 1
   - id: ENDERMAN_CORTEX_REWRITER

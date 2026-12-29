@@ -1,6 +1,6 @@
 items:
   - id: HASTE_RING
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Haste Ring"
     rarity: RARE
     lore:
@@ -12,8 +12,8 @@ items:
         display_name: "Haste Ring"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/haste_ring
+      - id: SKULL_HEAD
+        texture: 3c26a1ec929d4b144266c56af11d9abaf93f6b274872c96d3e34cb7c7965
       - id: SELLABLE
         value: 20500
       - id: DEFAULT_CRAFTABLE
@@ -37,7 +37,7 @@ items:
               amount: 1
 
   - id: HASTE_ARTIFACT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Haste Artifact"
     rarity: EPIC
     lore:
@@ -49,8 +49,8 @@ items:
         display_name: "Haste Artifact"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/haste_artifact
+      - id: SKULL_HEAD
+        texture: cde620e1800b3bed5b772860d7f5e4c3f8a712ae462bf9a797d504be130da3b8
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -72,7 +72,7 @@ items:
               amount: 1
 
   - id: HASTE_TALISMAN
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Haste Talisman"
     rarity: UNCOMMON
     lore:
@@ -84,8 +84,8 @@ items:
         display_name: "Haste Talisman"
       - id: ACCESSORY
       - id: CONSTANT_STATISTICS
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/haste_talisman
+      - id: SKULL_HEAD
+        texture: 3c26a1ec929d4b144266c56af11d9abaf93f6b274872c96d3e34cb7c7965
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

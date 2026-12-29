@@ -1,6 +1,6 @@
 items:
   - id: MAGMA_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Magma Necklace"
     rarity: RARE
     default_statistics:
@@ -14,8 +14,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 8180
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/magma_necklace
+      - id: SKULL_HEAD
+        texture: 33e2237bef4f4f7e95bb6ea29b4ff6f5de86c0d5f2d8c99c164a0a9848e78704
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -66,7 +66,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: MAGMA_CHUNK, amount: 780}]
   - id: GHAST_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ghast Cloak"
     rarity: RARE
     default_statistics:
@@ -81,8 +81,8 @@ items:
         standard_item_type: CLOAK
       - id: SELLABLE
         value: 8680
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/ghast_cloak
+      - id: SKULL_HEAD
+        texture: 3084f64827db59aa07e88e36c22f222bffe66b9f87a1faae2ead194ab2b684a0
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -133,7 +133,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: TENTACLE_MEAT, amount: 390}]
   - id: BLAZE_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Blaze Belt"
     rarity: RARE
     default_statistics:
@@ -148,8 +148,8 @@ items:
         standard_item_type: BELT
       - id: SELLABLE
         value: 9265
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/blaze_belt
+      - id: SKULL_HEAD
+        texture: 204e5857bcb453ce9de8fad1ad8c0022ad5622e272e41cd5ac890e1fb9897dfa
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -199,7 +199,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 780}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 90}, {type: ITEM, item: BEZOS, amount: 30}]
   - id: GLOWSTONE_GAUNTLET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Glowstone Gauntlet"
     rarity: RARE
     default_statistics:
@@ -210,8 +210,8 @@ items:
         standard_item_type: GLOVES
       - id: SELLABLE
         value: 8160
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/glowstone_gauntlet
+      - id: SKULL_HEAD
+        texture: 25169152a3626a1669bfc388bde7520a3ec5ddf1065fcea33e03b06623220b1a
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -259,7 +259,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 4}]
   - id: VANQUISHED_MAGMA_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Vanquished Magma Necklace"
     rarity: EPIC
     default_statistics:
@@ -273,8 +273,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 243965
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/vanquished_magma_necklace
+      - id: SKULL_HEAD
+        texture: cbd867b196ae5b7d0a188b0c1f831e052c1db478ba9dba4b1c8506700c411f5a
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -328,7 +328,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: MAGMA_CHUNK, amount: 780}]
   - id: VANQUISHED_GHAST_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Vanquished Ghast Cloak"
     rarity: EPIC
     default_statistics:
@@ -343,8 +343,8 @@ items:
         standard_item_type: CLOAK
       - id: SELLABLE
         value: 275340
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/vanquished_ghast_cloak
+      - id: SKULL_HEAD
+        texture: 5774489c94b22bf3168add138c56328e78dcec9135422a621a95d0ff5adf2f73
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -398,7 +398,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: TENTACLE_MEAT, amount: 390}]
   - id: VANQUISHED_BLAZE_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Vanquished Blaze Belt"
     rarity: EPIC
     default_statistics:
@@ -413,8 +413,8 @@ items:
         standard_item_type: BELT
       - id: SELLABLE
         value: 250000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/vanquished_blaze_belt
+      - id: SKULL_HEAD
+        texture: 4c20a86c1f68c7b999ad052c72d8a86c0b6d08d27844876b0cd64d4ca3e40509
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -464,7 +464,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ITEM, item: BLAZE_ASHES, amount: 780}, {type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 90}, {type: ITEM, item: BEZOS, amount: 30}]
   - id: VANQUISHED_GLOWSTONE_GAUNTLET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Vanquished Glowstone Gauntlet"
     rarity: EPIC
     default_statistics:
@@ -475,8 +475,8 @@ items:
         standard_item_type: GLOVES
       - id: SELLABLE
         value: 118720
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/vanquished_glowstone_gauntlet
+      - id: SKULL_HEAD
+        texture: e5fbc470caf4b43094fdead821ec38d57278dca5ff47638af27bce5d423bba9c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -530,7 +530,7 @@ items:
           - level: 10
             requirements: [{type: ESSENCE, essence: CRIMSON, amount: 100}, {type: ITEM, item: ENCHANTED_GLOWSTONE, amount: 4}]
   - id: SCOURGE_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Scourge Cloak"
     rarity: EPIC
     default_statistics:
@@ -545,8 +545,8 @@ items:
         standard_item_type: CLOAK
       - id: SELLABLE
         value: 57000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/scourge_cloak
+      - id: SKULL_HEAD
+        texture: 3c88743209b881ea6f71a0e5d6d7b4e2904554299d5e701bf916be09a93efe60
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -597,7 +597,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: WITHER_SOUL, amount: 400}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
   - id: LAVA_SHELL_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Lava Shell Necklace"
     rarity: EPIC
     default_statistics:
@@ -613,8 +613,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 12500
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/lava_shell_necklace
+      - id: SKULL_HEAD
+        texture: 60d3b1bec6e1cc4b88dff55e4cb7b76f064c20af2972490d171372eef9372447
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -662,7 +662,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: GAZING_PEARL, amount: 30}, {type: ITEM, item: LAVA_SHELL, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
   - id: SCOVILLE_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Scoville Belt"
     rarity: RARE
     default_statistics:
@@ -677,8 +677,8 @@ items:
         standard_item_type: BELT
       - id: SELLABLE
         value: 55000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/scoville_belt
+      - id: SKULL_HEAD
+        texture: d43b284b4443f0fd58b79e1ea099b762aae95df54a636d95c759f9101d01dee2
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -728,7 +728,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: KADA_LEAD, amount: 400}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
   - id: FLAMING_FIST
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Flaming Fist"
     rarity: EPIC
     default_statistics:
@@ -746,8 +746,8 @@ items:
         standard_item_type: GLOVES
       - id: SELLABLE
         value: 12750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/flaming_fist
+      - id: SKULL_HEAD
+        texture: 18719849cef4264d670c6b88e6b5ebd40b32b535a68a2c22892dd08d8bcc13c4
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -778,7 +778,7 @@ items:
       - id: SALVAGEABLE
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 50}, {type: ITEM, item: LEATHER_CLOTH, amount: 3}]
   - id: DELIRIUM_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Delirium Necklace"
     rarity: EPIC
     default_statistics:
@@ -798,8 +798,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 52000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/delirium_necklace
+      - id: SKULL_HEAD
+        texture: d4cbe893e0f82301c5cdce1b8181803b4fb83cbf30304db139a33d569d4ed8c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -850,7 +850,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: GAZING_PEARL, amount: 80}, {type: ITEM, item: REKINDLED_EMBER_FRAGMENT, amount: 20}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 3000}]
   - id: IMPLOSION_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Implosion Belt"
     rarity: EPIC
     default_statistics:
@@ -864,8 +864,8 @@ items:
         standard_item_type: BELT
       - id: SELLABLE
         value: 512640
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/implosion_belt
+      - id: SKULL_HEAD
+        texture: f1d2b036dd664bb90c9d443c1998fb526398ab4dddeb79b8401b16b9a4d10ba3
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -916,7 +916,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: KADA_LEAD, amount: 5120}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 64}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: GAUNTLET_OF_CONTAGION
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Gauntlet of Contagion"
     rarity: EPIC
     default_statistics:
@@ -936,8 +936,8 @@ items:
         standard_item_type: GLOVES
       - id: SELLABLE
         value: 201000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/gauntlet_of_contagion
+      - id: SKULL_HEAD
+        texture: 37d75b8cf7657b0db7c8f12c8c73837aaa41048e20e33fd052e855a47bc09776
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -985,7 +985,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: BEZOS, amount: 80}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 64}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: MOLTEN_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Molten Necklace"
     rarity: EPIC
     default_statistics:
@@ -997,8 +997,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 93750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/molten_necklace
+      - id: SKULL_HEAD
+        texture: 6bc0ca44c678c4fb4ebe73f12717f8ab6df3b5ab868d217e68c36aafe2ad80e4
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1029,7 +1029,7 @@ items:
       - id: SALVAGEABLE
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
   - id: MOLTEN_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Molten Cloak"
     rarity: EPIC
     default_statistics:
@@ -1041,8 +1041,8 @@ items:
         standard_item_type: CLOAK
       - id: SELLABLE
         value: 93750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/molten_cloak
+      - id: SKULL_HEAD
+        texture: 6c18bb0f52f246ec9bff5f05761456be273e730cd276555fd772ba8c3fa0f144
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1073,7 +1073,7 @@ items:
       - id: SALVAGEABLE
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
   - id: MOLTEN_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Molten Belt"
     rarity: EPIC
     default_statistics:
@@ -1085,8 +1085,8 @@ items:
         standard_item_type: BELT
       - id: SELLABLE
         value: 93750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/molten_belt
+      - id: SKULL_HEAD
+        texture: 57f7f57234b9986e85da878fb3b6670f1c70a3570dddbe9fb530913082ba44b5
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1117,7 +1117,7 @@ items:
       - id: SALVAGEABLE
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
   - id: MOLTEN_BRACELET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Molten Bracelet"
     rarity: EPIC
     default_statistics:
@@ -1129,8 +1129,8 @@ items:
         standard_item_type: BRACELET
       - id: SELLABLE
         value: 93750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/molten_bracelet
+      - id: SKULL_HEAD
+        texture: 205294f8915c8da9b6e3829f6dba135f88ab4761b9430e18ff125ef3e950ccdf
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1161,7 +1161,7 @@ items:
       - id: SALVAGEABLE
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
   - id: MAGMA_LORD_GAUNTLET
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Magma Lord Necklace"
     rarity: LEGENDARY
     default_statistics:
@@ -1178,8 +1178,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 93750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/magma_lord_gauntlet
+      - id: SKULL_HEAD
+        texture: 168a2bfe6e56ddea103de8cec000efa83ebb9a959c68d82402543c01d4137d26
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1205,7 +1205,7 @@ items:
               type: MAGMA_LORD_GAUNTLET
               amount: 1
   - id: THUNDERBOLT_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Thunderbolt Necklace"
     rarity: EPIC
     default_statistics:
@@ -1221,8 +1221,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 75000
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/crimson_isle/thunder_armor/thunderbolt_necklace
+      - id: SKULL_HEAD
+        texture: 6ceed3b08fa34982bc3faaa9936941b6cd00abd37173ee67b3ce3b9e18bfca6c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1248,7 +1248,7 @@ items:
               type: THUNDERBOLT_NECKLACE
               amount: 1
   - id: ANCIENT_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Ancient Cloak"
     rarity: EPIC
     default_statistics:
@@ -1262,8 +1262,8 @@ items:
         standard_item_type: CLOAK
       - id: SELLABLE
         value: 93750
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/ancient_cloak
+      - id: SKULL_HEAD
+        texture: 62c0fe4a2058747b49250a0cec0dca79155af86143865ffea8fd9b76596e60ca
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1292,7 +1292,7 @@ items:
               type: ANCIENT_CLOAK
               amount: 1
   - id: TERA_SHELL_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Tera Shell Necklace"
     rarity: EPIC
     default_statistics:
@@ -1309,8 +1309,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/tera_shell_necklace
+      - id: SKULL_HEAD
+        texture: 7c500adb07a734fc4ccd84010aeeb4c0d028c5174b2619cf667570ced5715cd
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1361,7 +1361,7 @@ items:
           - level: 10
             requirements: [{type: ITEM, item: GAZING_PEARL, amount: 30}, {type: ITEM, item: ENCHANTED_MYCELIUM_CUBE, amount: 10}, {type: ITEM, item: ENCHANTED_RED_SAND_CUBE, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 800}]
   - id: SYNTHESIZER_V1
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Synthesizer v1"
     rarity: EPIC
     lore:
@@ -1374,8 +1374,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 3200
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/synthesizer_v1
+      - id: SKULL_HEAD
+        texture: 1494baaaa2176a0402c5271fefe12297a1a5877c8e0bdfdd4be58edecf62cf8c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1401,7 +1401,7 @@ items:
               type: SYNTHESIZER_V1
               amount: 1
   - id: SYNTHESIZER_V2
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Synthesizer v2"
     rarity: EPIC
     lore:
@@ -1415,8 +1415,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 9280
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/synthesizer_v2
+      - id: SKULL_HEAD
+        texture: fdc2c14e0b89350b98a7f84b49d5d7c72c880f47b79f0d9c7d2b616d65b7380c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL
@@ -1442,7 +1442,7 @@ items:
               type: SYNTHESIZER_V2
               amount: 1
   - id: SYNTHESIZER_V3
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Synthesizer v3"
     rarity: EPIC
     lore:
@@ -1456,8 +1456,8 @@ items:
         standard_item_type: NECKLACE
       - id: SELLABLE
         value: 17440
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/synthesizer_v3
+      - id: SKULL_HEAD
+        texture: 412240ab4df5ee6130cd80e10aa7e827e7e86a81386bbfe1aa99d466b3309e7b
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: SKILL

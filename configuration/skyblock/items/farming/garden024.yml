@@ -48,7 +48,7 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: BURROWING_SPORES
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Burrowing Spores"
     rarity: EPIC
     lore:
@@ -66,8 +66,8 @@ items:
         reforge: "Rooted"
         cost: 250000
         mining_level: 24
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/burrowing_spores
+      - id: SKULL_HEAD
+        texture: 62cff87c1abe692cdb20526a5863b6cb75acf36caf053a22c7f1fc6c3696adac
       - id: SELLABLE
         value: 1
   - id: IRIDIUM
@@ -79,7 +79,7 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: BEADY_EYES
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Beady Eyes"
     rarity: RARE
     lore:
@@ -101,13 +101,13 @@ items:
         reforge: "Beady"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/beady_eyes
+      - id: SKULL_HEAD
+        texture: bc67fe81f0bb3ded80ffa7c647ada12a0ff11fd06d3cf3adc241aa7c115b1960
       - id: SELLABLE
         value: 25000
       - id: NOT_FINISHED_YET
   - id: CLIPPED_WINGS
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Clipped Wings"
     rarity: RARE
     lore:
@@ -128,8 +128,8 @@ items:
         reforge: "Buzzing"
         cost: 100000
         mining_level: 15
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/clipped_wings
+      - id: SKULL_HEAD
+        texture: 65e326062cdc949b883027f9a34a77db3e42976b224d936739cb0abd751368d7
       - id: SELLABLE
         value: 25000
       - id: NOT_FINISHED_YET
@@ -159,7 +159,7 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: MANTID_CLAW
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Mantid Claw"
     rarity: EPIC
     lore:
@@ -182,8 +182,8 @@ items:
         reforge: "Mantid"
         cost: 250000
         mining_level: 22
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/mantid_claw
+      - id: SKULL_HEAD
+        texture: 5494f900dc681b6feba12ac746db229f9c0e39cd0da49d9d893ca16233309237
       - id: SELLABLE
         value: 75000
       - id: NOT_FINISHED_YET
@@ -204,7 +204,7 @@ items:
       - id: NOT_FINISHED_YET
 
   - id: SQUEAKY_TOY
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Squeaky Toy"
     rarity: EPIC
     lore:
@@ -227,8 +227,8 @@ items:
         reforge: "Squeaky"
         cost: 250000
         mining_level: 21
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/reforge_stones/squeaky_toy
+      - id: SKULL_HEAD
+        texture: 6e21d00231746e8190be84fb7acca16778da3d6311550dfd32ccaba6cbcff537
       - id: SELLABLE
         value: 50000
   - id: SQUEAKY_MOUSEMAT

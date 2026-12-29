@@ -209,7 +209,7 @@ items:
     components:
       - id: ENCHANTED
       - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/uncategorized/strong_wolf_catalyst
+        item_model: minecraft:bone_block
 
   - id: EMPTY_CHUM_BUCKET
     material: PLAYER_HEAD

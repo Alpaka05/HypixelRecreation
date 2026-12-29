@@ -1,6 +1,6 @@
 items:
   - id: ADAPTIVE_BELT
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Adaptive Belt"
     rarity: EPIC
     default_statistics:
@@ -19,8 +19,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: BELT
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/adaptive_belt
+      - id: SKULL_HEAD
+        texture: 70bf6d76f2a03f319fffe725f82b80b925291efda36d4db25bacd7ea86a657c
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
@@ -39,7 +39,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: WITHER, amount: 75}]
   - id: BONE_NECKLACE
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Bone Necklace"
     rarity: EPIC
     default_statistics:
@@ -58,8 +58,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: NECKLACE
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/bone_necklace
+      - id: SKULL_HEAD
+        texture: 1a361a67b63d045a0a63b525c1a70128f6909ef1ac7bcc6e4631eb895f07502d
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
@@ -78,7 +78,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: WITHER, amount: 150}]
   - id: SHADOW_ASSASSIN_CLOAK
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Shadow Assassin Cloak"
     rarity: EPIC
     default_statistics:
@@ -92,8 +92,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: CLOAK
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/shadow_assassin_cloak
+      - id: SKULL_HEAD
+        texture: fa2431148572fed7bc1eacf0d229ddb2115d1a2ca181d323d3fca5226e516a1d
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
@@ -112,7 +112,7 @@ items:
           - level: 5
             requirements: [{type: ESSENCE, essence: WITHER, amount: 400}]
   - id: SOULWEAVER_GLOVES
-    material: PAPER
+    material: PLAYER_HEAD
     name: "Soulweaver Gloves"
     rarity: EPIC
     default_statistics:
@@ -130,8 +130,8 @@ items:
     components:
       - id: STANDARD_ITEM
         standard_item_type: GLOVES
-      - id: ITEM_MODEL
-        item_model: hypixel_skyblock:item/island_relevant/dungeons/soulweaver_gloves
+      - id: SKULL_HEAD
+        texture: a5228677212be43eaad23d47ed843e15fb1e68384594c09b58b23f82427e549a
       - id: ITEM_REQUIREMENTS
         requirements:
           - type: DUNGEON_TIER
