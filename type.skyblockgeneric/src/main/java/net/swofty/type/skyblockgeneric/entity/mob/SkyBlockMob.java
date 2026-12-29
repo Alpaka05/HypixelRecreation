@@ -117,6 +117,8 @@ public abstract class SkyBlockMob extends EntityCreature {
     private volatile double exposedMultiplier = 1;
     private static final int MAX_BROKEN_DEFENSE_STACKS = 5;
     private volatile int brokenDefenseStacks;
+    private static final double GRAPPLED_DAMAGE_MULTIPLIER = 2;
+    private volatile boolean grappled;
 
     /** Stops the mob from moving and attacking. It still takes damage and knockback. */
     public void freeze(long durationMs) {
@@ -144,8 +146,21 @@ public abstract class SkyBlockMob extends EntityCreature {
         return brokenDefenseStacks * 0.1;
     }
 
+    /** Whether a Moody Grappleshot can hook this mob. */
+    public boolean isGrappleable() {
+        return getEntityType() == EntityType.BLAZE;
+    }
+
+    /** Brings the mob to the ground and makes it take double damage for the rest of its life. */
+    public void grapple() {
+        grappled = true;
+        vanillaNavigator.stop();
+        setNoGravity(false);
+    }
+
     public double getDamageTakenMultiplier() {
-        return System.currentTimeMillis() < exposedUntil ? exposedMultiplier : 1;
+        double exposed = System.currentTimeMillis() < exposedUntil ? exposedMultiplier : 1;
+        return grappled ? exposed * GRAPPLED_DAMAGE_MULTIPLIER : exposed;
     }
 
     @Override

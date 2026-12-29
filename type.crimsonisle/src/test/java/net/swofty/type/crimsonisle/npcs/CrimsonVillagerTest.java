@@ -2,17 +2,25 @@ package net.swofty.type.crimsonisle.npcs;
 
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
+import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
+import net.swofty.type.crimsonisle.gui.GUIShopEngineer;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
+import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.gui.ShopView;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CrimsonVillagerTest {
@@ -21,6 +29,7 @@ class CrimsonVillagerTest {
     @BeforeAll
     static void createVillagers() {
         MinecraftServer.init();
+        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
         villagers = SkyBlockGenericLoader.loopThroughPackage("net.swofty.type.crimsonisle.npcs", HypixelNPC.class)
                 .filter(CrimsonVillager.class::isInstance)
                 .map(CrimsonVillager.class::cast)
@@ -59,6 +68,19 @@ class CrimsonVillagerTest {
     @Test
     void elleHasOneNpcPerPlace() {
         assertEquals(NPCElle.Place.values().length, NPCElle.createAll().size());
+    }
+
+    @Test
+    void desperateEngineerWearsHisOwnSkinAndSellsTheGrappleshot() {
+        HumanConfiguration look = (HumanConfiguration) new NPCDesperateEngineer().getParameters();
+        String skin = new String(Base64.getDecoder().decode(look.texture(null)), StandardCharsets.UTF_8);
+        assertTrue(skin.contains("775ea42050a478f28394884120b42091aa4212154876dc3d72062aea07cac0e9"), skin);
+        assertNull(look.signature(null));
+
+        List<ShopView.ShopItem> items = new GUIShopEngineer("Desperate Engineer").initialState().items();
+        assertEquals(1, items.size());
+        assertEquals(ItemType.MOODY_GRAPPLESHOT, items.getFirst().getItem().getAttributeHandler().getPotentialType());
+        assertEquals("3700000 Coins", items.getFirst().getPrice().getGUIDisplay().getFirst().plain());
     }
 
     private static long countInTown(String firstQuestLine) {
