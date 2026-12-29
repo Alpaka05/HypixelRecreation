@@ -32,14 +32,22 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Every accessory line has one slot, which shows the accessory in the bag or, as gray dye, the one that is missing.
  */
 public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry, GUIAccessoryBag.State> {
+    private static final Map<ItemType, Entry> MISSING = new ConcurrentHashMap<>();
+
     /** @param bagSlot where the accessory is stored in the bag, null if it is missing */
-    public record Entry(SkyBlockItem accessory, @Nullable Integer bagSlot) {
+    public record Entry(SkyBlockItem accessory, @Nullable Integer bagSlot, String name) {
+        private Entry(SkyBlockItem accessory, @Nullable Integer bagSlot) {
+            this(accessory, bagSlot, accessory.getCleanName());
+        }
+
         private ItemType type() {
             return accessory.getAttributeHandler().getPotentialType();
         }
@@ -171,13 +179,13 @@ public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry
             stored.add(AccessoryRegistry.tierOf(accessory.getAttributeHandler().getPotentialType()).family());
         });
         AccessoryCatalog.families().forEach((family, types) -> {
-            if (!stored.contains(family)) entries.add(new Entry(new SkyBlockItem(types.getFirst()), null));
+            if (!stored.contains(family)) entries.add(MISSING.computeIfAbsent(types.getFirst(), type -> new Entry(new SkyBlockItem(type), null)));
         });
 
         String search = query.toLowerCase(Locale.ROOT);
-        Comparator<Entry> byName = Comparator.comparing(entry -> entry.accessory().getCleanName());
+        Comparator<Entry> byName = Comparator.comparing(Entry::name);
         return entries.stream()
-                .filter(entry -> entry.accessory().getCleanName().toLowerCase(Locale.ROOT).contains(search))
+                .filter(entry -> entry.name().toLowerCase(Locale.ROOT).contains(search))
                 .sorted(switch (sort) {
                     case ALPHABETICAL -> byName;
                     case RARITY -> Comparator.comparing((Entry entry) -> AccessoryPower.rarityOf(entry.accessory()))
