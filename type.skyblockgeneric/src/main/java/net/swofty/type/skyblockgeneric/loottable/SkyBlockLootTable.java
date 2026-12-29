@@ -15,6 +15,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -70,7 +71,8 @@ public abstract class SkyBlockLootTable {
                 List<LootEntry.LootModifier<RollContext, LootRecord>> modifiers = new ArrayList<>();
                 modifiers.add((context, ignored, chance) -> context.player() == null
                         ? chance
-                        : adjustChance(context.player(), record, chance));
+                        : adjustChance(context.player(), record, chance)
+                                * AccessoryEffects.dropChanceMultiplier(context.player(), record.itemType));
                 modifiers.add((context, ignored, chance) -> context.player() == null
                         ? chance
                         : context.player().getPetData().dispatch(new PetEvent.LootChance(

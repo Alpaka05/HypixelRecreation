@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryConditionalStatistic;
@@ -63,7 +64,8 @@ public final class ParkRain {
             if (!BOOSTED.add(player)) continue;
             player.getStatistics().boostStatistic(TemporaryConditionalStatistic.builder()
                     .withStatistics(target -> isInBirchPark(target)
-                            ? ItemStatistics.builder().withBase(ItemStatistic.FISHING_SPEED, FISHING_SPEED).build()
+                            ? ItemStatistics.builder().withBase(ItemStatistic.FISHING_SPEED,
+                                    FISHING_SPEED * AccessoryEffects.weatherMultiplier(target)).build()
                             : ItemStatistics.empty())
                     .withExpiry(target -> isRaining())
                     .build());

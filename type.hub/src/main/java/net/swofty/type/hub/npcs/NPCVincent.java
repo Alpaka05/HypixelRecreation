@@ -9,9 +9,11 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.accessory.ClaimedAccessories;
 import net.swofty.type.skyblockgeneric.garden.progression.GardenProgressionReward;
 import net.swofty.type.skyblockgeneric.garden.progression.GardenProgressionSupport;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCVincent extends HypixelNPC {
@@ -60,6 +62,10 @@ public class NPCVincent extends HypixelNPC {
             }
             GardenProgressionSupport.apply(player, GardenProgressionReward.donatedItem("DYE"));
             sendNPCMessage(player, "A lovely color choice. I'll remember your donation.");
+            if (heldType != null && AccessoryEffects.isRareDye(heldType) && !ClaimedAccessories.has(player, ItemType.BUCKET_OF_DYE)) {
+                ClaimedAccessories.mark(player, ItemType.BUCKET_OF_DYE);
+                player.addAndUpdateItem(ItemType.BUCKET_OF_DYE);
+            }
             return;
         }
         if (player.getSkyBlockExperience().getLevel().asInt() < 10) {

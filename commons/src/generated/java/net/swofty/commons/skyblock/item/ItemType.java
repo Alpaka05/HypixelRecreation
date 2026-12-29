@@ -936,6 +936,8 @@ public enum ItemType {
 
   CACTUS_MINION,
 
+  CAKE_SOUL,
+
   CALCIFIED_HEART,
 
   CAMPFIRE_TALISMAN_1,

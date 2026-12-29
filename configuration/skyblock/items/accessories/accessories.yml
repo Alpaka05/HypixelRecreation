@@ -408,8 +408,6 @@ items:
     lore:
       - "<7>Increases your chance of dropping"
       - "<c>D<6>y<e>e<a>s <7>by <a>1%<7>."
-      - ""
-      - "<6>✿ Chocolate Dye Donated"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Bucket of Dye"
@@ -417,7 +415,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: a95e8fe8871697c62bb1714c6f0828b3f474f0ea2e592017bcc0086d1646777b
-      - id: NOT_FINISHED_YET
 
   - id: CARNIVAL_MASK_BAG
     material: PLAYER_HEAD
@@ -570,7 +567,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:exposed_lightning_rod
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

@@ -1,4 +1,16 @@
 items:
+  - id: CAKE_SOUL
+    material: PINK_DYE
+    name: "Cake Soul"
+    rarity: MYTHIC
+    lore:
+      - "<7>Quickly click on a player several"
+      - "<7>times while holding this item to"
+      - "<7>capture their Soul in it!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Cake Soul"
+      - id: NOT_FINISHED_YET
   - id: NEW_YEAR_CAKE
     material: PLAYER_HEAD
     name: "New Year Cake"

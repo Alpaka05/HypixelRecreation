@@ -433,7 +433,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:oxidized_lightning_rod
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -731,7 +730,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:lightning_rod
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -1160,7 +1158,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:weathered_lightning_rod
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

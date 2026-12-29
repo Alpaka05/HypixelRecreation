@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.slayer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.ToDoubleFunction;
 import java.util.random.RandomGenerator;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -16,6 +17,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterState;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -54,7 +56,8 @@ public final class SlayerLoot {
         SlayerRNGMeter meter = SlayerRNGMeter.of(definition, data);
         SlayerRNGMeter.Reward selected = owner ? selected(player, meter) : null;
         double storedXp = selected == null ? 0 : RNGMeterService.get(player, meter).storedXp();
-        for (Result result : roll(definition.drops(), tier.tier(), level, magicFind, selected, storedXp, random)) {
+        for (Result result : roll(definition.drops(), tier.tier(), level, magicFind, selected, storedXp,
+                item -> AccessoryEffects.dropChanceMultiplier(player, item), random)) {
             for (int left = result.amount(); left > 0; left -= MAX_STACK) {
                 int stack = Math.min(left, MAX_STACK);
                 player.giveLoot(result.drop().createItem(stack), stack, position);
@@ -70,13 +73,19 @@ public final class SlayerLoot {
 
     static List<Result> roll(List<SlayerDrop> drops, SlayerTier tier, int level, double magicFind,
                              @Nullable SlayerRNGMeter.Reward selected, double storedXp, RandomGenerator random) {
+        return roll(drops, tier, level, magicFind, selected, storedXp, _ -> 1, random);
+    }
+
+    private static List<Result> roll(List<SlayerDrop> drops, SlayerTier tier, int level, double magicFind,
+                                     @Nullable SlayerRNGMeter.Reward selected, double storedXp,
+                                     ToDoubleFunction<ItemType> chanceMultiplier, RandomGenerator random) {
         List<Result> results = new ArrayList<>();
         for (SlayerDrop drop : drops) {
             SlayerDrop.Roll roll = drop.rolls().get(tier);
             if (roll == null || level < drop.requiredLevel()) {
                 continue;
             }
-            double chance = roll.chancePercent() / 100D;
+            double chance = roll.chancePercent() / 100D * chanceMultiplier.applyAsDouble(drop.item());
             boolean guaranteed = false;
             if (selected != null && selected.drop() == drop) {
                 chance = RNGMeterService.applyDropRate(new RNGMeterState(selected.id(), storedXp), selected, chance);

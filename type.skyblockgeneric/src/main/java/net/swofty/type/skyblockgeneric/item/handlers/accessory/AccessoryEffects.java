@@ -26,6 +26,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.ArmorDyeComponent;
 import net.swofty.type.skyblockgeneric.item.components.AxeComponent;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skilltree.TreePowder;
@@ -98,6 +99,13 @@ public final class AccessoryEffects {
     private static final Line[] PET_EXPERIENCE = {
             new Line(0.2, BEASTMASTER_CREST_UNCOMMON), new Line(0.3, BEASTMASTER_CREST_RARE),
             new Line(0.4, BEASTMASTER_CREST_EPIC), new Line(0.5, BEASTMASTER_CREST_LEGENDARY)};
+    private static final Line[] CAKE_SOULS = {
+            new Line(1, CENTURY_TALISMAN), new Line(2, CENTURY_RING), new Line(3, CENTURY_ARTIFACT)};
+    private static final Line[] WEATHER = {
+            new Line(5, POCKET_LIGHTNING_ROD), new Line(10, EXPOSED_POCKET_LIGHTNING_ROD),
+            new Line(15, WEATHERED_POCKET_LIGHTNING_ROD), new Line(20, OXIDIZED_POCKET_LIGHTNING_ROD)};
+    static final Line[] CONTEST_FORTUNE = {new Line(5, ANITA_TALISMAN), new Line(15, ANITA_RING), new Line(25, ANITA_ARTIFACT)};
+    private static final double BUCKET_OF_DYE_MULTIPLIER = 1.01;
     private static final int CROWD_SIZE = 6;
     private static final double CRIMSON_ISLE_FIRE_PROTECTION = 0.8;
     private static final double AUTO_RECOMBOBULATOR_CHANCE = 1;
@@ -188,6 +196,25 @@ public final class AccessoryEffects {
     public static int votes(SkyBlockPlayer player, int votes) {
         Set<ItemType> active = active(player);
         return (votes + (int) best(active, VOTES)) * (active.contains(ARTIFACT_OF_CONTROL) ? 2 : 1);
+    }
+
+    public static double cakeSoulMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), CAKE_SOULS) / 100;
+    }
+
+    /** How much stronger the weather of an island is for the player. */
+    public static double weatherMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), WEATHER) / 100;
+    }
+
+    public static double dropChanceMultiplier(SkyBlockPlayer player, ItemType drop) {
+        return drop.name().endsWith("_DYE") && active(player).contains(BUCKET_OF_DYE) && isRareDye(drop)
+                ? BUCKET_OF_DYE_MULTIPLIER : 1;
+    }
+
+    /** The dyes that color armor, unlike the vanilla ones. */
+    public static boolean isRareDye(ItemType item) {
+        return new SkyBlockItem(item).hasComponent(ArmorDyeComponent.class);
     }
 
     public static double visitorCopperMultiplier(SkyBlockPlayer player) {
@@ -322,7 +349,7 @@ public final class AccessoryEffects {
                 .max().orElse(0);
     }
 
-    private static double best(Set<ItemType> active, Line... lines) {
+    static double best(Set<ItemType> active, Line... lines) {
         double best = 0;
         for (Line line : lines) {
             if (active.contains(line.accessory())) best = Math.max(best, line.value());

@@ -11,8 +11,9 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
+import org.jetbrains.annotations.Nullable;
 
-/** The Magic 8 Ball and the Atmospheric Filter, whose bonus changes with the SkyBlock season. */
+/** The accessories whose bonus follows the SkyBlock calendar: the season or Jacob's Farming Contests. */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class SeasonalAccessories {
     private static final int MONTHS_PER_SEASON = 3;
@@ -45,6 +46,13 @@ public final class SeasonalAccessories {
         }
     }
 
+    private static final long CONTEST_INTERVAL = 3L * SkyBlockCalendar.DAY;
+    private static final List<ItemStatistic> CONTEST_CROPS = List.of(
+            ItemStatistic.WHEAT_FORTUNE, ItemStatistic.CARROT_FORTUNE, ItemStatistic.POTATO_FORTUNE,
+            ItemStatistic.PUMPKIN_FORTUNE, ItemStatistic.MELON_FORTUNE, ItemStatistic.SUGAR_CANE_FORTUNE,
+            ItemStatistic.CACTUS_FORTUNE, ItemStatistic.COCOA_BEANS_FORTUNE, ItemStatistic.MUSHROOM_FORTUNE,
+            ItemStatistic.NETHER_WART_FORTUNE);
+
     public static Season season() {
         return Season.values()[(SkyBlockCalendar.getMonth() - 1) / MONTHS_PER_SEASON];
     }
@@ -63,7 +71,15 @@ public final class SeasonalAccessories {
             if (season() == Season.SPRING) statistics = statistics.addBase(ItemStatistic.FARMING_FORTUNE, 25D);
             if (season() == Season.SUMMER) statistics = statistics.addBase(ItemStatistic.FARMING_WISDOM, 20D);
         }
-        return statistics;
+        double contestFortune = AccessoryEffects.best(active, AccessoryEffects.CONTEST_FORTUNE);
+        ItemStatistic contestCrop = contestFortune > 0 ? contestCrop(SkyBlockCalendar.getElapsed()) : null;
+        return contestCrop == null ? statistics : statistics.addBase(contestCrop, contestFortune);
+    }
+
+    /** The crop Anita's accessories favor during the current Jacob's Farming Contest, null between contests. */
+    static @Nullable ItemStatistic contestCrop(long elapsed) {
+        if (elapsed % CONTEST_INTERVAL >= SkyBlockCalendar.DAY) return null;
+        return CONTEST_CROPS.get(new Random(elapsed / CONTEST_INTERVAL).nextInt(CONTEST_CROPS.size()));
     }
 
     public static double pestChanceMultiplier(Set<ItemType> active) {

@@ -36,6 +36,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.data.domain.PlayerDataService;
+import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -61,6 +62,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -302,6 +304,33 @@ class AccessoryEffectsTest {
                 assertTrue(item.hasComponent(CraftableComponent.class), String.valueOf(id));
             }
         }
+    }
+
+    @Test
+    void lightningRodsAndCenturyTalismansStrengthenWeatherAndCakes() {
+        assertEquals(1, AccessoryEffects.weatherMultiplier(player));
+        carry(ItemType.POCKET_LIGHTNING_ROD, ItemType.OXIDIZED_POCKET_LIGHTNING_ROD, ItemType.CENTURY_RING);
+        assertEquals(1.2, AccessoryEffects.weatherMultiplier(player), 1e-9);
+        assertEquals(1.02, AccessoryEffects.cakeSoulMultiplier(player), 1e-9);
+    }
+
+    @Test
+    void theBucketOfDyeOnlyHelpsWithDyesThatColorArmor() {
+        assertEquals(1, AccessoryEffects.dropChanceMultiplier(player, ItemType.FLAME_DYE));
+        carry(ItemType.BUCKET_OF_DYE);
+        assertEquals(1.01, AccessoryEffects.dropChanceMultiplier(player, ItemType.FLAME_DYE));
+        assertEquals(1, AccessoryEffects.dropChanceMultiplier(player, ItemType.PINK_DYE));
+        assertEquals(1, AccessoryEffects.dropChanceMultiplier(player, ItemType.BLAZE_ROD));
+    }
+
+    @Test
+    void anitaFavorsOneCropForTheDayOfAContest() {
+        ItemStatistic crop = SeasonalAccessories.contestCrop(0);
+        assertNotNull(crop);
+        assertEquals(crop, SeasonalAccessories.contestCrop(SkyBlockCalendar.DAY - 1));
+        assertNull(SeasonalAccessories.contestCrop(SkyBlockCalendar.DAY));
+        assertNull(SeasonalAccessories.contestCrop(3L * SkyBlockCalendar.DAY - 1));
+        assertNotNull(SeasonalAccessories.contestCrop(3L * SkyBlockCalendar.DAY));
     }
 
     @Test

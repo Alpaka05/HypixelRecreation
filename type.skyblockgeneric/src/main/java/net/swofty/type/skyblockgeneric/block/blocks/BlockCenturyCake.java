@@ -11,12 +11,16 @@ import net.swofty.type.skyblockgeneric.block.SkyBlockBlock;
 import net.swofty.type.skyblockgeneric.block.impl.BlockInteractable;
 import net.swofty.type.skyblockgeneric.furniture.FurnitureLimitPool;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.potion.CenturyCake;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 /** A Century Cake on a private island: everyone, guests too, may eat from it as often as they like. */
 public class BlockCenturyCake extends BlockDecoration implements BlockInteractable {
+    private static final double CAKE_SOUL_CHANCE = 0.001;
 
     @Override
     public void onPlace(PlayerBlockPlaceEvent event, SkyBlockBlock block) {
@@ -57,5 +61,8 @@ public class BlockCenturyCake extends BlockDecoration implements BlockInteractab
         ActiveEffectService.save(player);
         player.sendMessage("<d><l>{}! </l><e>You {} <stat:{}> +{} <e>for <a>48 <e>hours!",
                 refreshed ? "Big Yum" : "Yum", refreshed ? "refresh" : "gain", cake.getStatistic().name(), cake.getAmount());
+        if (!refreshed && ThreadLocalRandom.current().nextDouble() < CAKE_SOUL_CHANCE * AccessoryEffects.cakeSoulMultiplier(player)) {
+            player.addAndUpdateItem(ItemType.CAKE_SOUL);
+        }
     }
 }
