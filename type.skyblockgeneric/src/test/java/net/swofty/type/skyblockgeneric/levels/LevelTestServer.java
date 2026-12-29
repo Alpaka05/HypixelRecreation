@@ -7,6 +7,7 @@ import net.minestom.server.network.player.PlayerConnection;
 import net.swofty.commons.YamlFileUtils;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.generic.data.domain.PlayerDataService;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryRegistry;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
@@ -41,6 +42,7 @@ public final class LevelTestServer {
         SkyBlockLevelRequirement.loadFromYaml();
         SlayerRegistry.loadAll();
         FishingRegistry.loadAll();
+        BestiaryRegistry.loadAll();
         SkyBlockLevelCause.initializeCauses();
         SlayerTestRegistry.unload();
     }

@@ -13,6 +13,7 @@ items:
     components:
       - id: SKULL_HEAD
         texture: e9469a2f7a98593a4b0bd6383d70fcf105904a930beaa0671a999b1930b94953
+      - id: NOT_FINISHED_YET
   - id: JUMBO_BACKPACK_UPGRADE
     material: player_head
     name: "Jumbo Backpack Upgrade"
@@ -38,3 +39,4 @@ items:
     components:
       - id: SKULL_HEAD
         texture: b1e6f0684ba7d51fb7b0a794e4dfa3da7ce2361bd04a76b37629f01b25b96d00
+      - id: NOT_FINISHED_YET

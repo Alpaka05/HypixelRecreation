@@ -22,7 +22,7 @@ import net.swofty.dungeons.catacombs.mob.CatacombsMobStats.Stats;
 import net.swofty.type.dungeon.run.CatacombsGame;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaMeleeAttackGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamagedAttacked;
@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Every hostile creature of a dungeon run. What its death means is decided by the run through {@code onDeath}. */
-public class CatacombsMob extends SkyBlockMob {
+public class CatacombsMob extends BestiaryMob {
     public enum Behaviour {
         MELEE,
         BOW,
@@ -57,7 +57,7 @@ public class CatacombsMob extends SkyBlockMob {
             return CalculationMode.CALCULATE_INDIVIDUAL;
         }
     };
-    private static final double ARMOR_DROP_CHANCE = 2.5;
+    private static final double EQUIPMENT_DROP_CHANCE = 2.5;
 
     @Getter
     private final CatacombsGame game;
@@ -139,6 +139,8 @@ public class CatacombsMob extends SkyBlockMob {
                 .build();
     }
 
+    /** The private island has a Bat family of its own. */
+    @Override public String getMobID() { return getEntityType() == EntityType.BAT ? "DUNGEON_SECRET_BAT" : stats.id(); }
     @Override public String getDisplayName() { return name; }
     @Override public Integer getLevel() { return stats.level(); }
 
@@ -146,10 +148,17 @@ public class CatacombsMob extends SkyBlockMob {
     public @Nullable SkyBlockLootTable getLootTable() {
         if (getEntityType() == EntityType.BAT) return BAT_LOOT;
         return switch (stats.id()) {
-            case "ZOMBIE_GRUNT" -> armorDrops(ItemType.ROTTEN_HELMET, ItemType.ROTTEN_CHESTPLATE,
+            case "ZOMBIE_GRUNT" -> equipmentDrops(ItemType.ROTTEN_HELMET, ItemType.ROTTEN_CHESTPLATE,
                     ItemType.ROTTEN_LEGGINGS, ItemType.ROTTEN_BOOTS);
-            case "SKELETON_GRUNT" -> armorDrops(ItemType.SKELETON_GRUNT_HELMET, ItemType.SKELETON_GRUNT_CHESTPLATE,
+            case "SKELETON_GRUNT" -> equipmentDrops(ItemType.SKELETON_GRUNT_HELMET, ItemType.SKELETON_GRUNT_CHESTPLATE,
                     ItemType.SKELETON_GRUNT_LEGGINGS, ItemType.SKELETON_GRUNT_BOOTS);
+            case "SKELETON_SOLDIER" -> equipmentDrops(ItemType.SKELETON_SOLDIER_HELMET, ItemType.SKELETON_SOLDIER_CHESTPLATE,
+                    ItemType.SKELETON_SOLDIER_LEGGINGS, ItemType.SKELETON_SOLDIER_BOOTS);
+            case "SKELETON_MASTER" -> equipmentDrops(ItemType.SKELETON_MASTER_HELMET, ItemType.SKELETON_MASTER_CHESTPLATE,
+                    ItemType.SKELETON_MASTER_LEGGINGS, ItemType.SKELETON_MASTER_BOOTS, ItemType.MACHINE_GUN_BOW);
+            case "CRYPT_SOULEATER" -> equipmentDrops(ItemType.CRYPT_BOW);
+            case "ANGRY_ARCHAEOLOGIST" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("atom",
+                    new MobLootTable.Drop(ItemType.DIAMOND_ATOM, 1, 0.1, BestiaryDropRarity.RARE)));
             case "LOST_ADVENTURER" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.weighted("fragments", 0,
                     fragments(ItemType.YOUNG_DRAGON_FRAGMENT, 3), fragments(ItemType.UNSTABLE_DRAGON_FRAGMENT, 3),
                     fragments(ItemType.HOLY_DRAGON_FRAGMENT, 3), fragments(ItemType.SUPERIOR_DRAGON_FRAGMENT, 2)));
@@ -161,9 +170,9 @@ public class CatacombsMob extends SkyBlockMob {
         return new MobLootTable.Drop(fragment, 1, maximum, 25, BestiaryDropRarity.RARE);
     }
 
-    private SkyBlockLootTable armorDrops(ItemType... pieces) {
-        return MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("armor", Arrays.stream(pieces)
-                .map(piece -> new MobLootTable.Drop(piece, 1, ARMOR_DROP_CHANCE, BestiaryDropRarity.RARE))
+    private SkyBlockLootTable equipmentDrops(ItemType... pieces) {
+        return MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("equipment", Arrays.stream(pieces)
+                .map(piece -> new MobLootTable.Drop(piece, 1, EQUIPMENT_DROP_CHANCE, BestiaryDropRarity.RARE))
                 .toArray(MobLootTable.Drop[]::new)));
     }
 

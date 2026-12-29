@@ -91,9 +91,10 @@ public class GUITreeSlots extends StatelessView {
                 : selected(data.getLoadouts()[loadout]);
         String[] names = tree == SkillTreeType.HOTM ? data.getHotmNames() : data.getHotfNames();
 
+        int unlockedSlots = LoadoutManager.unlockedTreeSlots(player, tree);
         for (int slot = 0; slot < DatapointLoadouts.TREE_SLOT_COUNT; slot++) {
             int treeSlot = slot;
-            boolean unlocked = slot < 2;
+            boolean unlocked = slot < unlockedSlots;
             boolean active = slot == selected;
             List<Text> lore = new ArrayList<>(diagram(slot));
             lore.add(Text.empty());

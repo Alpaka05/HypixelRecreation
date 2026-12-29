@@ -44,16 +44,6 @@ public class MobObsidianDefender extends EndMob {
     }
 
     @Override
-    protected int endBestiaryTier() {
-        return 25;
-    }
-
-    @Override
-    protected int endBestiaryBracket() {
-        return 5;
-    }
-
-    @Override
     protected List<SkyBlockLootTable.LootRecord> endLoot() {
         return List.of(
                 drop(ItemType.OBSIDIAN, 6, 6, 100),

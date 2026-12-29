@@ -164,6 +164,7 @@ public class AbilityRegistry {
         register(HowlAbility.weirderTuba());
         register(new SplashYoFaceAbility());
         register(new GorillaTacticsAbility());
+        register(new BigPullAbility());
 
         register(new RegisteredPassiveAbility("TEMPEST", "Tempest", (_, item) -> {
             int kills = item.getAttributeHandler().getBowKills();

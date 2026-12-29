@@ -31,6 +31,11 @@ public class MobFlare extends CrimsonIsleMob {
     }
 
     @Override
+    public boolean isGrappleable() {
+        return false;
+    }
+
+    @Override
     public boolean hasCollision() {
         return false;
     }

@@ -147,7 +147,7 @@ public class PlayerItemUpdater {
         }
 
         Rarity rarity = handler.getEffectiveRarity();
-        toReturn.set(DataComponents.TOOLTIP_STYLE, rarity.getTooltipStyle());
+        if (rarity.getTooltipStyle() != null) toReturn.set(DataComponents.TOOLTIP_STYLE, rarity.getTooltipStyle());
 
         GemstoneSlots.initialize(item);
 

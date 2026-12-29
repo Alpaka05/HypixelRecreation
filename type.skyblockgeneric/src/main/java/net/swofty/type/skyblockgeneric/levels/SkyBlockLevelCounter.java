@@ -3,7 +3,8 @@ package net.swofty.type.skyblockgeneric.levels;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointBestiary;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryFamily;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryRegistry;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMuseum;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.skilltree.TreePowder;
@@ -25,7 +26,7 @@ public enum SkyBlockLevelCounter {
     MUSEUM_DONATIONS(player -> player.getMuseumData().getDonationXp(), xp -> xp, DatapointMuseum.MuseumData::getHighestDonationXp, false),
     /** One for every family tier and ten more for every tenth milestone, which are ten tiers each. */
     BESTIARY_TIERS(player -> player.getBestiaryData().getTotalTiers(), tiers -> tiers + tiers / 100 * 10,
-            DatapointBestiary.PlayerBestiary::getHighestTotalTiers, false),
+            () -> BestiaryRegistry.families().stream().mapToInt(BestiaryFamily::maxTier).sum(), false),
     MITHRIL_POWDER(player -> HotmService.totalPowder(player, TreePowder.MITHRIL),
             powder -> powderXp(powder, 2_400, 3.75, 12_500_000), () -> 12_500_000, true),
     GEMSTONE_POWDER(player -> HotmService.totalPowder(player, TreePowder.GEMSTONE),

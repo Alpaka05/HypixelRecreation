@@ -9,6 +9,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.time.Duration;
@@ -19,8 +20,10 @@ public class BoosterCookies {
     private static final int BITS_PER_PAYOUT = 250;
     private static final long PAYOUT_INTERVAL = Duration.ofMinutes(30).toMillis();
     private static final long COOKIE_DURATION = Duration.ofDays(4).toMillis();
+    private static final String COOKIE_EATER = "R25";
     private static final double MAGIC_FIND = 10;
     private static final double WISDOM = 25;
+    private static final double GARDEN_FORTUNE_PER_LEVEL = 4;
     private static final Tag<Boolean> PERMAFLY = Tag.Transient("cookie_permafly");
 
     public static void second(SkyBlockPlayer player, long now) {
@@ -32,7 +35,10 @@ public class BoosterCookies {
         if (!player.isBoosterCookieActive()) lastPayout(player).setValue(now);
         player.setBoosterCookieExpirationDate(Math.max(now, player.getBoosterCookieExpirationDate()) + COOKIE_DURATION);
         DatapointInteger available = available(player);
-        available.setValue(available.getValue() + (int) Math.round(BITS_PER_COOKIE * getMultiplier(player)));
+        int bits = (int) Math.round(BITS_PER_COOKIE * getMultiplier(player));
+        int upFront = (int) (bits * AttributeEffectService.value(player, COOKIE_EATER) / 100);
+        available.setValue(available.getValue() + bits - upFront);
+        if (upFront > 0) player.addBits(upFront);
     }
 
     /**
@@ -63,7 +69,7 @@ public class BoosterCookies {
     }
 
     /**
-     * The cookie buff and the Magic Find account upgrade.
+     * The cookie buff and the account upgrades that grant statistics.
      */
     public static ItemStatistics getStatistics(SkyBlockPlayer player) {
         ItemStatistics.Builder statistics = ItemStatistics.builder();
@@ -71,6 +77,10 @@ public class BoosterCookies {
         if (player.isBoosterCookieActive()) {
             magicFind += MAGIC_FIND;
             ItemStatistic.WISDOM_STATS.forEach(wisdom -> statistics.withBase(wisdom, WISDOM));
+        }
+        int gardenLevel = CommunityUpgrades.getLevel(player, CommunityUpgrade.GARDEN_FARMING_FORTUNE);
+        if (gardenLevel > 0 && HypixelConst.isGarden()) {
+            statistics.withBase(ItemStatistic.FARMING_FORTUNE, GARDEN_FORTUNE_PER_LEVEL * gardenLevel);
         }
         return statistics.withBase(ItemStatistic.MAGIC_FIND, magicFind).build();
     }

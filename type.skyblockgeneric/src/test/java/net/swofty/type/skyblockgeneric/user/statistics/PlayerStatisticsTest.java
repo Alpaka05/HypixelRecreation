@@ -12,7 +12,9 @@ import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.island.MobCow;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.theend.MobEnderman_50;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.junit.jupiter.api.AfterEach;
@@ -34,6 +36,7 @@ class PlayerStatisticsTest {
     static void initialize() {
         MinecraftServer.init();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
+        BestiaryRegistry.loadAll();
     }
 
     @BeforeEach
@@ -66,8 +69,16 @@ class PlayerStatisticsTest {
         player.getBestiaryData().getMobs().put(cow.getMobID(), 1_000_000);
         ItemStatistics bonus = player.getStatistics().getBestiaryStatistics(player, cow);
 
-        assertTrue(bonus.getOverall(ItemStatistic.STRENGTH) > 0);
-        assertTrue(bonus.getOverall(ItemStatistic.MAGIC_FIND) > 0);
+        assertEquals(15, bonus.getOverall(ItemStatistic.STRENGTH));
+        assertEquals(15, bonus.getOverall(ItemStatistic.MAGIC_FIND));
+    }
+
+    @Test
+    void killsOfAnyMobOfAFamilyCountForAllOfThem() {
+        player.getBestiaryData().getMobs().put("ENDERMAN_42", 5);
+
+        assertEquals(12, player.getStatistics().getBestiaryStatistics(player, new MobEnderman_50())
+                .getOverall(ItemStatistic.STRENGTH));
     }
 
     @Test

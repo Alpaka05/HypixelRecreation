@@ -20,6 +20,7 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
+import java.util.NavigableSet;
 
 public class GUIStoragePage extends StatelessView {
     private final int page;
@@ -33,9 +34,7 @@ public class GUIStoragePage extends StatelessView {
         return ViewConfiguration.withText(
                 (_, ctx) -> {
                     SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-                    int highestPage = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.STORAGE, DatapointStorage.class)
-                            .getValue().getHighestPage();
-                    return Text.key("gui_sbmenu.storage.page.title", page, highestPage);
+                    return Text.key("gui_sbmenu.storage.page.title", page, EnderChestPages.accessible(player).last());
                 },
                 InventoryType.CHEST_6_ROW
         );
@@ -44,8 +43,9 @@ public class GUIStoragePage extends StatelessView {
     @Override
     public void layout(ViewLayout<DefaultState> layout, DefaultState state, ViewContext ctx) {
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-        int highestPage = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.STORAGE, DatapointStorage.class)
-                .getValue().getHighestPage();
+        NavigableSet<Integer> pages = EnderChestPages.accessible(player);
+        Integer nextPage = pages.higher(page);
+        Integer previousPage = pages.lower(page);
 
         // Fill top row with glass panes
         for (int i = 0; i < 9; i++) {
@@ -59,23 +59,23 @@ public class GUIStoragePage extends StatelessView {
                         Text.keyLines("gui_sbmenu.storage.page.go_back.lore")),
                 (_, c) -> c.player().openView(new GUIStorage()));
 
-        if (page != highestPage) {
+        if (nextPage != null) {
             layout.slot(8, (s, c) -> ItemStacks.head("1ceb50d0d79b9fb790a7392660bc296b7ad2f856c5cbe1c566d99cfec191e668",
                             Text.key("gui_sbmenu.storage.page.last_page"), List.of()),
                     (click, c) -> {
                         saveItems((SkyBlockPlayer) c.player(), c);
-                        c.player().openView(new GUIStoragePage(highestPage));
+                        c.player().openView(new GUIStoragePage(pages.last()));
                     });
 
             layout.slot(7, (s, c) -> ItemStacks.head("848ca732a6e35dafd15e795ebc10efedd9ef58ff2df9b17af6e3d807bdc0708b",
                             Text.key("gui_sbmenu.storage.page.next_page"), List.of()),
                     (click, c) -> {
                         saveItems((SkyBlockPlayer) c.player(), c);
-                        c.player().openView(new GUIStoragePage(page + 1));
+                        c.player().openView(new GUIStoragePage(nextPage));
                     });
         }
 
-        if (page != 1) {
+        if (previousPage != null) {
             layout.slot(5, (s, c) -> ItemStacks.head("8af22a97292de001079a5d98a0ae3a82c427172eabc370ed6d4a31c7e3a0024f",
                             Text.key("gui_sbmenu.storage.page.first_page"), List.of()),
                     (click, c) -> {
@@ -87,7 +87,7 @@ public class GUIStoragePage extends StatelessView {
                             Text.key("gui_sbmenu.storage.page.previous_page"), List.of()),
                     (click, c) -> {
                         saveItems((SkyBlockPlayer) c.player(), c);
-                        c.player().openView(new GUIStoragePage(page - 1));
+                        c.player().openView(new GUIStoragePage(previousPage));
                     });
         }
 

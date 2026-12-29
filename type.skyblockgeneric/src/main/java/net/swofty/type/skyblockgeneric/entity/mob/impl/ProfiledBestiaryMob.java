@@ -56,8 +56,6 @@ public abstract class ProfiledBestiaryMob extends BestiaryMob implements RegionP
     public boolean canPopulate(Instance instance) {
         return true;
     }
-    @Override public int getMaxBestiaryTier() { return definition.maxBestiaryTier(); }
-    @Override public int getBestiaryBracket() { return definition.bestiaryBracket(); }
     @Override public String getMobID() { return definition.mobId(); }
     @Override public GUIMaterial getGuiMaterial() { return definition.guiMaterial(); }
 

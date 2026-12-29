@@ -444,17 +444,19 @@ class SkyBlockLevelSteps {
         return steps;
     }
 
+    /** Only the tiers that cost no Gems are worth SkyBlock XP. */
     static List<SkyBlockLevelStep> communityUpgrades() {
-        List<SkyBlockLevelStep> steps = new ArrayList<>(communityUpgrade(CommunityUpgrade.ISLAND_SIZE, 1));
-        steps.addAll(communityUpgrade(CommunityUpgrade.MINION_SLOTS, 5));
-        steps.addAll(communityUpgrade(CommunityUpgrade.COINS_ALLOWANCE, 5));
-        steps.add(SkyBlockLevelStep.of("community-upgrade-GUESTS_COUNT-1", 10, "Guests Count", "Guests Count I", null));
+        List<SkyBlockLevelStep> steps = new ArrayList<>();
+        for (CommunityUpgrade upgrade : CommunityUpgrade.values()) {
+            if (upgrade.getScope() != CommunityUpgrade.Scope.PROFILE) continue;
+            for (int tier = 1; tier <= upgrade.getTiers().size(); tier++) {
+                if (upgrade.getTiers().get(tier - 1).gems() > 0) continue;
+                int required = tier;
+                steps.add(SkyBlockLevelStep.of(SkyBlockLevelCause.communityUpgradeKey(upgrade, tier), 10, upgrade.getDisplayName(),
+                        upgrade.getDisplayName() + " " + roman(tier), player -> CommunityUpgrades.getLevel(player, upgrade) >= required));
+            }
+        }
         return steps;
-    }
-
-    private static List<SkyBlockLevelStep> communityUpgrade(CommunityUpgrade upgrade, int tiers) {
-        return levels("community-upgrade-" + upgrade.name(), upgrade.getDisplayName(), 1, repeat(10, tiers),
-                player -> CommunityUpgrades.getLevel(player, upgrade));
     }
 
     static List<SkyBlockLevelStep> mobTypes() {

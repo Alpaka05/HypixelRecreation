@@ -42,16 +42,6 @@ public class MobGlaciteWalker extends BestiaryMob implements RegionPopulator {
 	}
 
 	@Override
-	public int getMaxBestiaryTier() {
-		return 15;
-	}
-
-	@Override
-	public int getBestiaryBracket() {
-		return 2;
-	}
-
-	@Override
 	public String getMobID() {
 		return "ICE_WALKER";
 	}

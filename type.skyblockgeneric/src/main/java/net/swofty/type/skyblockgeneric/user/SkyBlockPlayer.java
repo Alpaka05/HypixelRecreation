@@ -119,6 +119,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Getter
     private final PlayerStatistics statistics = new PlayerStatistics(this);
     public float health = 100;
+    private float absorption;
     @Setter
     public boolean isBankDelayed = false;
     @Setter
@@ -861,7 +862,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     /**
      * Send a clickable notification that an item was added to the stash.
      */
-    private void sendStashNotification(String stashType) {
+    public void sendStashNotification(String stashType) {
         sendMessage("<e>One or more items didn't fit in your inventory and were added to your {0} stash! "
                 + "<click:run:'/pickupstash {0}'><6>Click here <e>to pick them up!</click>", stashType);
     }
@@ -1339,6 +1340,22 @@ public class SkyBlockPlayer extends HypixelPlayer {
         this.health = health;
         EnchantmentLastStand.onHealthLost(this, healthBefore, health, maxHealth);
         this.sendPacket(new UpdateHealthPacket((health / maxHealth) * 20, 20, 20));
+    }
+
+    @Override
+    public float getAdditionalHearts() {
+        return this.absorption;
+    }
+
+    @Override
+    public void setAdditionalHearts(float absorption) {
+        this.absorption = absorption;
+        refreshAbsorptionHearts(getMaxHealth());
+    }
+
+    /** Shows the absorption on the scale of the red hearts, at most one row of it. */
+    public void refreshAbsorptionHearts(float maxHealth) {
+        super.setAdditionalHearts(absorption > 0 ? Math.min(20, (absorption / maxHealth) * 20) : 0);
     }
 
     @Override

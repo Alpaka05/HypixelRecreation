@@ -15,8 +15,6 @@ import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class CoinDropHandler implements HypixelEventClass {
-    BestiaryData bestiaryData = new BestiaryData();
-
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(PlayerKilledSkyBlockMobEvent event) {
 
@@ -38,8 +36,7 @@ public class CoinDropHandler implements HypixelEventClass {
         //Bestiary Boost (multiplicative)
         float bestiaryBoost = 1;
         if (mob instanceof BestiaryMob bestiaryMob) {
-            int tier = bestiaryData.getCurrentBestiaryTier(bestiaryMob, player.getBestiaryData().getAmount(bestiaryMob));
-            bestiaryBoost += (float) bestiaryData.getTotalExtraCoinPercentage(tier) / 100;
+            bestiaryBoost += BestiaryData.coinPercentage(player.getBestiaryData().getTier(bestiaryMob)) / 100F;
         }
 
         coinsDropped = (int) Math.round((baseCoins + scavengedCoins + AccessoryEffects.scavengedCoins(player, mob)) * bestiaryBoost);

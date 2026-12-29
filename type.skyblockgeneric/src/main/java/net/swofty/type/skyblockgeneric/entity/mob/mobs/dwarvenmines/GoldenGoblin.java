@@ -33,16 +33,6 @@ public class GoldenGoblin extends OwnedGoblin {
 	}
 
 	@Override
-	public int getMaxBestiaryTier() {
-		return 15;
-	}
-
-	@Override
-	public int getBestiaryBracket() {
-		return 5;
-	}
-
-	@Override
 	public String getMobID() {
 		return "GOBLIN";
 	}

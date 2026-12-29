@@ -137,16 +137,6 @@ public class MobSneakyCreeper extends BestiaryMob implements RegionPopulator {
 	}
 
 	@Override
-	public int getMaxBestiaryTier() {
-		return 10;
-	}
-
-	@Override
-	public int getBestiaryBracket() {
-		return 1;
-	}
-
-	@Override
 	public String getMobID() {
         return "SNEAKY_CREEPER";
 	}

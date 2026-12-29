@@ -7,6 +7,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.jetbrains.annotations.Nullable;
 
 @Getter
 @AllArgsConstructor
@@ -17,14 +18,15 @@ public enum Rarity {
     EPIC(NamedTextColor.DARK_PURPLE, "hypixel_skyblock:epic"),
     LEGENDARY(NamedTextColor.GOLD, "hypixel_skyblock:legendary"),
     MYTHIC(NamedTextColor.LIGHT_PURPLE, "hypixel_skyblock:mythic"),
-    DIVINE(NamedTextColor.AQUA, "hypixel_skyblock:divine"),
+    DIVINE(NamedTextColor.AQUA, null),
     SPECIAL(NamedTextColor.RED, "hypixel_skyblock:special", false),
     VERY_SPECIAL(NamedTextColor.RED, "hypixel_skyblock:very_special", false),
     ADMIN(NamedTextColor.DARK_RED, "hypixel_skyblock:admin", false),
     ;
 
     private final TextColor color;
-    private final String tooltipStyle;
+    /** Null for the vanilla tooltip, where the resource pack has no textures for the rarity. */
+    private final @Nullable String tooltipStyle;
     private final boolean canReforge;
 
     Rarity(TextColor color, String tooltipStyle) {

@@ -2,7 +2,14 @@ package net.swofty.type.skyblockgeneric.levels;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
+import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
+import net.swofty.dungeons.catacombs.classes.DungeonClassType;
+import net.swofty.type.generic.data.datapoints.DatapointMapStringLong;
 import net.swofty.type.generic.data.domain.PlayerDataService;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryMilestones;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryRegistry;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
@@ -21,10 +28,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -207,6 +216,41 @@ class SkyBlockLevelTest {
         assertEquals(99, SkyBlockLevelCounter.BESTIARY_TIERS.xp(99));
         assertEquals(110, SkyBlockLevelCounter.BESTIARY_TIERS.xp(100));
         assertEquals(3_640, SkyBlockLevelCounter.BESTIARY_TIERS.xp(3_310));
+    }
+
+    @Test
+    void familyTiersFromBeforePayWhatTheBestiaryPromises() {
+        BestiaryRegistry.families().stream().limit(15).forEach(family ->
+                player.getBestiaryData().set(family.mobIds().getFirst(), family.maxKills()));
+        int tiers = player.getBestiaryData().getTotalTiers();
+        int milestones = IntStream.rangeClosed(1, player.getBestiaryData().getMilestone()).map(BestiaryMilestones::skyBlockXp).sum();
+        assertTrue(milestones > 0);
+
+        PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
+        experience.refresh(SkyBlockLevelTask.BESTIARY_PROGRESS);
+        experience.refresh(SkyBlockLevelTask.BESTIARY_PROGRESS);
+        assertEquals(tiers + milestones, experience.getTotalXP());
+    }
+
+    @Test
+    void communityUpgradesCountOnceWhoeverFindsThemFirst() {
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.PROFILE_UPGRADES, DatapointMapStringLong.class)
+                .setValue(new HashMap<>(Map.of("MINION_SLOTS", 3L, "GUESTS_LIMIT", 2L)));
+        CommunityUpgrades.awardExperience(player);
+        assertEquals(40, player.getSkyBlockExperience().getTotalXP());
+        player.getSkyBlockExperience().refreshAll();
+        CommunityUpgrades.awardExperience(player);
+        assertEquals(40, player.getSkyBlockExperience().getTotalXP());
+    }
+
+    @Test
+    void normalAndMasterModeFloorsAreSeparate() {
+        player.getDungeonData().complete(CatacombsFloor.FLOOR_TWO, CatacombsMode.MASTER, DungeonClassType.MAGE, 0, 0, 0);
+        player.getSkyBlockExperience().refresh(SkyBlockLevelTask.COMPLETE_DUNGEONS);
+        assertEquals(50, player.getSkyBlockExperience().getTotalXP());
+        player.getDungeonData().complete(CatacombsFloor.FLOOR_TWO, CatacombsMode.NORMAL, DungeonClassType.MAGE, 0, 0, 0);
+        player.getSkyBlockExperience().refresh(SkyBlockLevelTask.COMPLETE_DUNGEONS);
+        assertEquals(70, player.getSkyBlockExperience().getTotalXP());
     }
 
     @Test

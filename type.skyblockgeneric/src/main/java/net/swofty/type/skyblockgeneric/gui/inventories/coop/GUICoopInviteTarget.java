@@ -32,7 +32,10 @@ public class GUICoopInviteTarget extends HypixelInventoryGUI {
                     2, List.of(12, 14),
                     3, List.of(11, 13, 15),
                     4, List.of(10, 12, 14, 16),
-                    5, List.of(11, 12, 13, 14, 15)
+                    5, List.of(11, 12, 13, 14, 15),
+                    6, List.of(10, 11, 12, 14, 15, 16),
+                    7, List.of(10, 11, 12, 13, 14, 15, 16),
+                    8, List.of(10, 11, 12, 13, 14, 15, 16, 22)
             )
     );
 
@@ -44,7 +47,7 @@ public class GUICoopInviteTarget extends HypixelInventoryGUI {
         fill(ItemStacks.named(Material.BLACK_STAINED_GLASS_PANE, ""));
 
         int amountInProfile = coop.memberInvites().size() + coop.members().size();
-        int[] slots = SLOTS_MAP.get(Math.clamp(amountInProfile, 1, 5)).stream().mapToInt(Integer::intValue).toArray();
+        int[] slots = SLOTS_MAP.get(Math.clamp(amountInProfile, 1, 8)).stream().mapToInt(Integer::intValue).toArray();
 
         // Put everyone who is a member as TRUE and ones only invited as FALSE
         Map<UUID, Boolean> invites = new HashMap<>();

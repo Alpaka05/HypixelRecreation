@@ -20,6 +20,7 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Map;
+import java.util.Set;
 
 public class GUIStorage extends StatelessView {
 
@@ -43,15 +44,7 @@ public class GUIStorage extends StatelessView {
                 Text.keyLines("gui_sbmenu.storage.backpacks.lore")));
 
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-        DatapointStorage.PlayerStorage storage = player.getSkyblockDataHandler().get(
-                SkyBlockDataHandler.Data.STORAGE, DatapointStorage.class
-        ).getValue();
-
-        if (!storage.hasPage(1)) {
-            storage.addPage(1);
-            storage.addPage(2);
-        }
-
+        Set<Integer> pages = EnderChestPages.accessible(player);
         for (int enderSlot = 9; enderSlot < 18; enderSlot++) {
             int page = enderSlot - 8;
 
@@ -61,7 +54,7 @@ public class GUIStorage extends StatelessView {
                         SkyBlockDataHandler.Data.STORAGE, DatapointStorage.class
                 ).getValue();
 
-                if (!playerStorage.hasPage(page))
+                if (!pages.contains(page))
                     return ItemStacks.item(Material.RED_STAINED_GLASS_PANE, 1,
                             Text.key("gui_sbmenu.storage.locked_page"),
                             Text.keyLines("gui_sbmenu.storage.locked_page.lore"));
@@ -73,11 +66,7 @@ public class GUIStorage extends StatelessView {
                         Text.keyLines("gui_sbmenu.storage.ender_chest_page.lore"));
             }, (click, c) -> {
                 SkyBlockPlayer p = (SkyBlockPlayer) c.player();
-                DatapointStorage.PlayerStorage playerStorage = p.getSkyblockDataHandler().get(
-                        SkyBlockDataHandler.Data.STORAGE, DatapointStorage.class
-                ).getValue();
-
-                if (!playerStorage.hasPage(page)) return;
+                if (!pages.contains(page)) return;
 
                 if (click.click() instanceof Click.Right) {
                     p.openView(new GUIStorageIconSelection(page), GUIStorageIconSelection.initialState());

@@ -121,7 +121,8 @@ public class NonPlayerItemUpdater {
         }
 
         ItemAttributeRarity rarityAttribute = (ItemAttributeRarity) item.getAttribute("rarity");
-        stack.set(DataComponents.TOOLTIP_STYLE, rarityAttribute.value.getTooltipStyle());
+        String tooltipStyle = rarityAttribute.value.getTooltipStyle();
+        if (tooltipStyle != null) stack.set(DataComponents.TOOLTIP_STYLE, tooltipStyle);
 
         GemstoneSlots.initialize(item);
 

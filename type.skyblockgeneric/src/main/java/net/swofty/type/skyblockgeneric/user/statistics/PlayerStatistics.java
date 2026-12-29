@@ -34,6 +34,7 @@ import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.accessory.BagPower;
 import net.swofty.type.skyblockgeneric.accessory.TuningStat;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryMilestones;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
@@ -120,7 +121,6 @@ public class PlayerStatistics {
     private volatile List<SkyBlockItem> activeAccessoryItems = List.of();
     private final List<TemporaryStatistic> temporaryStatistics = Collections.synchronizedList(new ArrayList<>());
     private final List<TemporaryConditionalStatistic> temporaryConditionalStatistics = Collections.synchronizedList(new ArrayList<>());
-    BestiaryData bestiaryData = new BestiaryData();
 
     public PlayerStatistics(SkyBlockPlayer player) {
         this.player = player;
@@ -276,6 +276,7 @@ public class PlayerStatistics {
         ItemStatistics spare = ItemStatistics.builder().build();
 
         spare = ItemStatistics.add(spare, bestiaryMilestoneStatistics());
+        spare = ItemStatistics.add(spare, pestBestiaryStatistics());
         spare = ItemStatistics.add(spare, catacombsStatistics());
         spare = ItemStatistics.add(spare, petScoreStatistics());
 
@@ -301,7 +302,13 @@ public class PlayerStatistics {
     }
 
     private ItemStatistics bestiaryMilestoneStatistics() {
-        return ItemStatistics.empty().addBase(ItemStatistic.HEALTH, (double) player.getBestiaryData().getMilestone());
+        return ItemStatistics.empty().addBase(ItemStatistic.HEALTH,
+                (double) player.getBestiaryData().getMilestone() * BestiaryMilestones.HEALTH_PER_MILESTONE);
+    }
+
+    private ItemStatistics pestBestiaryStatistics() {
+        return ItemStatistics.empty().addBase(ItemStatistic.FARMING_FORTUNE,
+                BestiaryData.farmingFortune(player.getBestiaryData().getPestTiers()));
     }
 
     private ItemStatistics catacombsStatistics() {
@@ -548,6 +555,8 @@ public class PlayerStatistics {
 
         addModifier(modifiers, "Bestiary Milestones", bestiaryMilestoneStatistics(), StatisticSourceType.BESTIARY,
             StatisticModifierType.PROGRESSION, null, Material.WRITTEN_BOOK, null);
+        addModifier(modifiers, "Pest Bestiary", pestBestiaryStatistics(), StatisticSourceType.BESTIARY,
+            StatisticModifierType.PROGRESSION, null, Material.WRITTEN_BOOK, null);
         addModifier(modifiers, "Catacombs", catacombsStatistics(), StatisticSourceType.SKILL,
             StatisticModifierType.PROGRESSION, null, Material.WITHER_SKELETON_SKULL, null);
         addModifier(modifiers, "Pet Score", petScoreStatistics(), StatisticSourceType.PET,
@@ -725,10 +734,9 @@ public class PlayerStatistics {
     ItemStatistics getBestiaryStatistics(SkyBlockPlayer causer, BestiaryMob enemy) {
         ItemStatistics statistics = ItemStatistics.builder().build();
 
-        int kills = causer.getBestiaryData().getAmount(enemy);
-        int tier = bestiaryData.getCurrentBestiaryTier(enemy, kills);
-        double magicFind = bestiaryData.getTotalMagicFind(tier);
-        double strength = bestiaryData.getTotalStrength(tier);
+        int tier = causer.getBestiaryData().getTier(enemy);
+        double magicFind = BestiaryData.magicFind(tier);
+        double strength = BestiaryData.strength(tier);
 
         return statistics.addBase(ItemStatistic.MAGIC_FIND, magicFind).addBase(ItemStatistic.STRENGTH, strength);
     }
@@ -923,6 +931,7 @@ public class PlayerStatistics {
                 double defense = statistics.getOverall(ItemStatistic.DEFENSE);
                 float maxMana = (float) (100 + statistics.getOverall(ItemStatistic.INTELLIGENCE));
 
+                player.refreshAbsorptionHearts(maxHealth);
                 float absorption = player.getAdditionalHearts();
                 int hearts = Math.round(player.getHealth() + absorption);
                 int maxHearts = Math.round(maxHealth);

@@ -282,8 +282,6 @@ public abstract class CrimsonMinibossMob extends BestiaryMob {
     @Override public SkyBlockLootTable getLootTable() { return CrimsonMinibossLoot.of(kind()); }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.COMBAT; }
     @Override public long damageCooldown() { return 500; }
-    @Override public int getMaxBestiaryTier() { return 15; }
-    @Override public int getBestiaryBracket() { return 7; }
     @Override public String getMobID() { return kind().getMobId(); }
     @Override public GUIMaterial getGuiMaterial() { return new GUIMaterial(kind().getIcon()); }
     @Override public List<GoalSelector> getGoalSelectors() { return List.of(); }

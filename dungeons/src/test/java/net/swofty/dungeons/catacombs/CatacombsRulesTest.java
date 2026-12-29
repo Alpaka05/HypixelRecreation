@@ -2,7 +2,7 @@ package net.swofty.dungeons.catacombs;
 
 import net.swofty.dungeons.catacombs.classes.DungeonClassType;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
-import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
+import net.swofty.dungeons.catacombs.loot.CatacombsLoot;
 import net.swofty.dungeons.catacombs.run.CatacombsRunConfig;
 import net.swofty.dungeons.catacombs.run.CatacombsRunState;
 import net.swofty.dungeons.catacombs.run.DungeonRoomState;
@@ -71,14 +71,14 @@ class CatacombsRulesTest {
     void lootStaysInsideTheChestTableAndKeepsGuaranteedEssence() {
         Random random = new Random(1);
         for (int index = 0; index < 2_000; index++) {
-            List<FloorOneLoot.Reward> wood = FloorOneLoot.roll(CatacombsMode.NORMAL, CatacombsRewardChest.WOOD, false, random);
+            List<CatacombsLoot.Reward> wood = CatacombsLoot.roll(CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL, CatacombsRewardChest.WOOD, false, random);
             assertTrue(wood.stream().noneMatch(reward -> reward.id().startsWith("BONZO") || reward.addedCost() > 0));
-            assertTrue(amount(wood, FloorOneLoot.UNDEAD_ESSENCE) >= 3);
-            assertTrue(amount(wood, FloorOneLoot.WITHER_ESSENCE) >= 4);
+            assertTrue(amount(wood, CatacombsLoot.UNDEAD_ESSENCE) >= 3);
+            assertTrue(amount(wood, CatacombsLoot.WITHER_ESSENCE) >= 4);
 
-            List<FloorOneLoot.Reward> obsidian = FloorOneLoot.roll(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, true, random);
-            assertEquals(obsidian.size(), obsidian.stream().map(FloorOneLoot.Reward::id).distinct().count());
-            assertTrue(amount(obsidian, FloorOneLoot.UNDEAD_ESSENCE) < 15 + 10);
+            List<CatacombsLoot.Reward> obsidian = CatacombsLoot.roll(CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, true, random);
+            assertEquals(obsidian.size(), obsidian.stream().map(CatacombsLoot.Reward::id).distinct().count());
+            assertTrue(amount(obsidian, CatacombsLoot.UNDEAD_ESSENCE) < 15 + 10);
         }
     }
 
@@ -86,18 +86,37 @@ class CatacombsRulesTest {
     void masterSkullsOnlyComeFromTheObsidianChestOfMasterMode() {
         Random random = new Random(1);
         int rolls = 50_000;
-        assertEquals(0.03529, share(CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_1", rolls, random), 0.004);
-        assertEquals(0.4957, share(CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "ENCHANTMENT_REJUVENATE_1", rolls, random), 0.01);
-        assertEquals(0.1737, share(CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "NECROMANCER_BROOCH", rolls, random), 0.01);
-        assertEquals(0.4207, share(CatacombsMode.MASTER, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_REJUVENATE_1", rolls, random), 0.01);
-        assertEquals(0, share(CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "MASTER_SKULL_TIER_1", 5_000, random));
-        assertEquals(0, share(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_1", 5_000, random));
+        assertEquals(0.03529, share(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_1", rolls, random), 0.004);
+        assertEquals(0.4957, share(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "ENCHANTMENT_REJUVENATE_1", rolls, random), 0.01);
+        assertEquals(0.1737, share(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "NECROMANCER_BROOCH", rolls, random), 0.01);
+        assertEquals(0.4207, share(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_REJUVENATE_1", rolls, random), 0.01);
+        assertEquals(0, share(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "MASTER_SKULL_TIER_1", 5_000, random));
+        assertEquals(0, share(CatacombsFloor.FLOOR_ONE, CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_1", 5_000, random));
     }
 
-    private static double share(CatacombsMode mode, CatacombsRewardChest chest, String id, int rolls, Random random) {
+    @Test
+    void floorTwoChestsMatchThePublishedDropChances() {
+        Random random = new Random(1);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.WOOD, "ENCHANTMENT_FEATHER_FALLING_6", 0.31496, random);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.GOLD, "SCARFS_STUDIES", 0.0103, random);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_ULTIMATE_WISE_1", 0.23516, random);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.EMERALD, "ENCHANTMENT_REJUVENATE_1", 0.48233, random);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, "STONE_BLADE", 0.03225, random);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, "ADAPTIVE_BELT", 0.06462, random);
+        assertFloorTwo(CatacombsMode.NORMAL, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_2", 0, random);
+        assertFloorTwo(CatacombsMode.MASTER, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_REJUVENATE_1", 0.43867, random);
+        assertFloorTwo(CatacombsMode.MASTER, CatacombsRewardChest.EMERALD, "ENCHANTMENT_COMBO_1", 0.18605, random);
+        assertFloorTwo(CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_2", 0.05881, random);
+    }
+
+    private static void assertFloorTwo(CatacombsMode mode, CatacombsRewardChest chest, String id, double chance, Random random) {
+        assertEquals(chance, share(CatacombsFloor.FLOOR_TWO, mode, chest, id, 50_000, random), 0.01, mode + " " + chest + " " + id);
+    }
+
+    private static double share(CatacombsFloor floor, CatacombsMode mode, CatacombsRewardChest chest, String id, int rolls, Random random) {
         int hits = 0;
         for (int roll = 0; roll < rolls; roll++) {
-            if (amount(FloorOneLoot.roll(mode, chest, false, random), id) > 0) hits++;
+            if (amount(CatacombsLoot.roll(floor, mode, chest, false, random), id) > 0) hits++;
         }
         return (double) hits / rolls;
     }
@@ -115,7 +134,7 @@ class CatacombsRulesTest {
         }
     }
 
-    private static int amount(List<FloorOneLoot.Reward> rewards, String id) {
-        return rewards.stream().filter(reward -> reward.id().equals(id)).mapToInt(FloorOneLoot.Reward::amount).sum();
+    private static int amount(List<CatacombsLoot.Reward> rewards, String id) {
+        return rewards.stream().filter(reward -> reward.id().equals(id)).mapToInt(CatacombsLoot.Reward::amount).sum();
     }
 }

@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.levels;
 
 import lombok.NonNull;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapter;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -106,6 +107,14 @@ public class SkyBlockLevelCause {
     /** @param variant the name of the dragon type, e.g. SUPERIOR */
     public static String dragonKey(String variant) {
         return "dragon-" + variant;
+    }
+
+    public static @Nullable SkyBlockLevelCauseAbstr getCommunityUpgradeCause(CommunityUpgrade upgrade, int level) {
+        return CAUSES.get(communityUpgradeKey(upgrade, level));
+    }
+
+    static String communityUpgradeKey(CommunityUpgrade upgrade, int level) {
+        return "community-upgrade-" + upgrade.name() + "-" + level;
     }
 
     public static @Nullable SkyBlockLevelCauseAbstr getCause(String key) {

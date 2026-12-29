@@ -6,13 +6,13 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryFamily;
 import net.swofty.type.skyblockgeneric.elections.ElectionManager;
 import net.swofty.type.skyblockgeneric.elections.SkyBlockMayor;
 import net.swofty.type.skyblockgeneric.event.custom.BestiaryUpdateEvent;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience.PlayerSkyBlockExperience;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
-import net.swofty.type.skyblockgeneric.fishing.registry.SeaCreatureDefinition;
 import net.swofty.type.skyblockgeneric.fishing.tag.EventTag;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCounter;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelRanking;
@@ -56,9 +56,13 @@ public class ActionTrackLevelProgress implements HypixelEventClass {
 
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void onKill(BestiaryUpdateEvent event) {
-        if (event.getNewTotalValue() != event.getOldTotalValue() + 1 || !EventTag.SHARK.activeCheck().getAsBoolean()) return;
-        SeaCreatureDefinition creature = FishingRegistry.getSeaCreature(event.getBestiaryMob().getMobID());
-        if (creature == null || !creature.hasTag("SHARK")) return;
-        event.getPlayer().getSkyBlockExperience().increaseCounter(SkyBlockLevelCounter.FISHING_FESTIVAL_SHARKS);
+        PlayerSkyBlockExperience experience = event.getPlayer().getSkyBlockExperience();
+        BestiaryFamily family = event.getFamily();
+        if (family.tier(event.getNewKills()) > family.tier(event.getOldKills())) experience.refresh(SkyBlockLevelTask.BESTIARY_PROGRESS);
+
+        if (event.getNewKills() != event.getOldKills() + 1 || !EventTag.SHARK.activeCheck().getAsBoolean()) return;
+        boolean shark = family.mobIds().stream().map(FishingRegistry::getSeaCreature)
+                .anyMatch(creature -> creature != null && creature.hasTag("SHARK"));
+        if (shark) experience.increaseCounter(SkyBlockLevelCounter.FISHING_FESTIVAL_SHARKS);
     }
 }

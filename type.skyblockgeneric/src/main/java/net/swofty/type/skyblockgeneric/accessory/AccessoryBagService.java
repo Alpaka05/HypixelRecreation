@@ -52,6 +52,21 @@ public final class AccessoryBagService {
                 + attributeSlots(player.getHuntingData());
     }
 
+    public static boolean hasFreeSlot(SkyBlockPlayer player) {
+        return player.getAccessoryBag().getAccessoryMap().size() < totalSlots(player);
+    }
+
+    /** Grants every slot of the Redstone collection, Jacobus and Elizabeth. The caller has to save. */
+    public static void unlockAllSlots(SkyBlockPlayer player) {
+        for (CustomCollectionAward award : COLLECTION_UPGRADES) {
+            Map.Entry<ItemType, Integer> requirement = CustomCollectionAward.AWARD_CACHE.get(award);
+            if (requirement == null || player.hasCustomCollectionAward(award)) continue;
+            player.getCollection().set(requirement.getKey(), requirement.getValue());
+        }
+        player.getAccessoryPowers().setJacobusUpgrades(MAX_JACOBUS_UPGRADES);
+        CommunityUpgrades.complete(player, CommunityUpgrade.ACCESSORY_BAG);
+    }
+
     private static int attributeSlots(DatapointHunting.HuntingData data) {
         return data.level(ACCESSORY_SIZE_ATTRIBUTE) == 0 ? 0
                 : (int) AttributeEffectService.value(data, ACCESSORY_SIZE_ATTRIBUTE);
@@ -127,9 +142,19 @@ public final class AccessoryBagService {
     }
 
     public static void savePowers(SkyBlockPlayer player) {
+        storePowers(player);
+        player.getStatistics().updateAccessoryStatistics();
+    }
+
+    /** Saves the bag and its powers with a single recalculation of the statistics. */
+    public static void saveAll(SkyBlockPlayer player) {
+        storePowers(player);
+        save(player);
+    }
+
+    private static void storePowers(SkyBlockPlayer player) {
         player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ACCESSORY_POWERS, DatapointAccessoryPowers.class)
                 .setValue(player.getAccessoryPowers());
-        player.getStatistics().updateAccessoryStatistics();
     }
 
     private static void save(SkyBlockPlayer player) {

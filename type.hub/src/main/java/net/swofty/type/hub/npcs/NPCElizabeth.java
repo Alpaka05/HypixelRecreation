@@ -10,6 +10,7 @@ import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.hub.gui.elizabeth.GUIBitsShop;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelRequirement;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -53,6 +54,7 @@ public class NPCElizabeth extends HypixelNPC {
         SkyBlockLevelRequirement lvl = player.getSkyBlockExperience().getLevel();
         if (lvl.asInt() >= 3) {
             giveFreeCookie(player);
+            CommunityUpgrades.collectWelcomeGems(player);
             new GUIBitsShop().open(player);
             return;
         }

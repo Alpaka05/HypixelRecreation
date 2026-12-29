@@ -20,6 +20,7 @@ import net.swofty.type.skyblockgeneric.wardrobe.WardrobeService;
 
 public final class LoadoutManager {
     public static final long TREE_SWAP_COOLDOWN = 10 * 60 * 1000L;
+    private static final int FREE_TREE_SLOTS = 2;
 
     private LoadoutManager() {
     }
@@ -40,6 +41,11 @@ public final class LoadoutManager {
     public static int unlockedEquipmentSets(SkyBlockPlayer player) {
         return Math.min(DatapointLoadouts.EQUIPMENT_SET_COUNT, WardrobeService.equipmentRankSlots(player.getRank())
                 + CommunityUpgrades.getLevel(player, CommunityUpgrade.EQUIPMENT_WARDROBE));
+    }
+
+    public static int unlockedTreeSlots(SkyBlockPlayer player, SkillTreeType tree) {
+        return FREE_TREE_SLOTS + CommunityUpgrades.getLevel(player, tree == SkillTreeType.HOTM
+                ? CommunityUpgrade.HOTM_SLOTS : CommunityUpgrade.HOTF_SLOTS);
     }
 
     public static boolean equip(SkyBlockPlayer player, int index) {
@@ -168,7 +174,7 @@ public final class LoadoutManager {
     }
 
     public static boolean switchTree(SkyBlockPlayer player, SkillTreeType tree, int slot) {
-        if (slot < 0 || slot >= 2) return false;
+        if (slot < 0 || slot >= unlockedTreeSlots(player, tree)) return false;
         DatapointLoadouts.LoadoutsData data = data(player);
         int active = activeSlot(data, tree);
         if (slot == active) return true;

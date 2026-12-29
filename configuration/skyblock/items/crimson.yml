@@ -241,3 +241,16 @@ items:
     components:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/heavy_pearl
+  - id: MOODY_GRAPPLESHOT
+    material: TRIPWIRE_HOOK
+    name: "Moody Grappleshot"
+    rarity: EPIC
+    components:
+      - id: ABILITY
+        abilities:
+          - BIG_PULL
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: EXPERT
+        donation_xp: 8
+      - id: TRACKED_UNIQUE

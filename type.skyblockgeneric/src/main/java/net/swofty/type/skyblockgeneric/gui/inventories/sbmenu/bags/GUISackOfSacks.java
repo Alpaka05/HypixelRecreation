@@ -15,6 +15,8 @@ import net.swofty.type.generic.gui.v2.ViewSession;
 import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSackOfSacks;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -27,6 +29,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 public class GUISackOfSacks implements StatefulView<GUISackOfSacks.SackOfSacksState> {
+    private static final int SLOTS_PER_COMMUNITY_UPGRADE = 2;
     private static final SortedMap<CustomCollectionAward, Integer> SLOTS_PER_UPGRADE = new TreeMap<>(Map.of(
             CustomCollectionAward.SACK_OF_SACKS, 3,
             CustomCollectionAward.SACK_OF_SACKS_UPGRADE_1, 6,
@@ -85,7 +88,7 @@ public class GUISackOfSacks implements StatefulView<GUISackOfSacks.SackOfSacksSt
 
         // Locked slots
         for (int i = totalSlots; i < slotsPerPage; i++) {
-            CustomCollectionAward nextUpgrade = getUpgradeNeededForSlotIndex(i);
+            CustomCollectionAward nextUpgrade = getUpgradeNeededForSlotIndex(i - getCommunitySlots(player));
             if (nextUpgrade != null) {
                 layout.slot(i, (s, c) -> ItemStacks.item(Material.RED_STAINED_GLASS_PANE, 1,
                     Text.key("gui_sbmenu.bags.sack_of_sacks.locked_slot"),
@@ -138,7 +141,11 @@ public class GUISackOfSacks implements StatefulView<GUISackOfSacks.SackOfSacksSt
                 totalSlots = Math.max(totalSlots, SLOTS_PER_UPGRADE.get(entry));
             }
         }
-        return totalSlots;
+        return totalSlots == 0 ? 0 : totalSlots + getCommunitySlots(player);
+    }
+
+    private static int getCommunitySlots(SkyBlockPlayer player) {
+        return SLOTS_PER_COMMUNITY_UPGRADE * CommunityUpgrades.getLevel(player, CommunityUpgrade.SACK_OF_SACKS);
     }
 
     private CustomCollectionAward getUpgradeNeededForSlotIndex(int slotIndex) {

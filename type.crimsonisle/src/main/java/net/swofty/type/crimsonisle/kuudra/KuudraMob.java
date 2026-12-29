@@ -11,7 +11,7 @@ import net.minestom.server.utils.time.TimeUnit;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaMeleeAttackGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** One of Kuudra's minions. What it does besides walking and hitting is decided by {@link KuudraWaves}. */
 @Getter
-public class KuudraMob extends SkyBlockMob {
+public class KuudraMob extends BestiaryMob {
     private static final double BLAZE_STRENGTH_PER_HIT = 0.1;
     private static final int EXPERIENCE_ORBS = 100;
 
@@ -128,6 +128,7 @@ public class KuudraMob extends SkyBlockMob {
                 .build();
     }
 
+    @Override public String getMobID() { return type.mobId(); }
     @Override public String getDisplayName() { return type.getDisplayName(); }
     @Override public Integer getLevel() { return run.getTier().number() * 100; }
     @Override public @Nullable SkyBlockLootTable getLootTable() { return null; }

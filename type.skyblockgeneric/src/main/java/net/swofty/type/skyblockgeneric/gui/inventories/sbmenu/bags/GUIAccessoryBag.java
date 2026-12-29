@@ -37,7 +37,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Every accessory line has one slot, which shows the accessory in the bag or, as gray dye, the one that is missing.
+ * Every accessory line has one place, which shows the accessory in the bag or, as gray dye, the one that is missing.
+ * Missing ones are shown locked while all unlocked slots are in use.
  */
 public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry, GUIAccessoryBag.State> {
     private static final Map<ItemType, Entry> MISSING = new ConcurrentHashMap<>();
@@ -124,11 +125,13 @@ public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry
     protected ItemStack.Builder renderItem(Entry entry, int index, HypixelPlayer viewer) {
         SkyBlockPlayer player = (SkyBlockPlayer) viewer;
         ItemStack.Builder item = PlayerItemUpdater.playerUpdate(player, entry.accessory().getItemStack());
+        boolean locked = entry.bagSlot() == null && !AccessoryBagService.hasFreeSlot(player);
         if (entry.bagSlot() == null) {
-            item = ItemStacks.item(Material.GRAY_DYE, 1, ItemStacks.nameText(item), ItemStacks.loreText(item));
+            item = ItemStacks.item(locked ? Material.RED_STAINED_GLASS_PANE : Material.GRAY_DYE, 1, ItemStacks.nameText(item), ItemStacks.loreText(item));
         }
         List<Text> footer = new ArrayList<>();
         footer.add(Text.empty());
+        if (locked) footer.add(Text.key("gui_sbmenu.bags.accessory.no_slot"));
         if (entry.bagSlot() != null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_remove"));
         if (recipeOf(entry) != null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_recipes"));
         return footer.size() == 1 ? item : ItemStacks.appendLore(item, footer);

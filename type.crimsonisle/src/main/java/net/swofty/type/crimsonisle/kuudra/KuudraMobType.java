@@ -4,6 +4,8 @@ import lombok.Getter;
 import net.minestom.server.entity.EntityType;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 
+import java.util.Locale;
+
 /** Kuudra's minions with their figures per tier. The looks of the Follower, Berserker, Imp, Landmine and Slasher are not documented. */
 @Getter
 public enum KuudraMobType {
@@ -41,6 +43,10 @@ public enum KuudraMobType {
         this.combatXp = combatXp;
         this.millionHealth = millionHealth;
         this.damage = damage;
+    }
+
+    public String mobId() {
+        return displayName.toUpperCase(Locale.ROOT).replace(' ', '_');
     }
 
     public double health(KuudraTier tier) {

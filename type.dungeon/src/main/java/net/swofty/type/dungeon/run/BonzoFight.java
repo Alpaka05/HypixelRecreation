@@ -1,16 +1,12 @@
 package net.swofty.type.dungeon.run;
 
-import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.damage.Damage;
-import net.swofty.dungeons.catacombs.boss.state.BossFightController;
 import net.swofty.dungeons.catacombs.boss.state.BossFightEvent;
 import net.swofty.dungeons.catacombs.mob.CatacombsMobStats;
 import net.swofty.type.dungeon.entity.CatacombsHumanMob;
 import net.swofty.type.dungeon.entity.CatacombsMob;
-import net.swofty.type.dungeon.entity.DungeonProjectile;
-import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,7 +15,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** Floor I boss. Bonzo fakes his first death, returns to full health and swaps skulls for balloons. */
-final class BonzoFight {
+final class BonzoFight extends BossFight {
     private static final int LINE_TICKS = 40;
     private static final int SHOT_TICKS = 40;
     private static final int SUMMON_TICKS = 200;
@@ -47,43 +43,34 @@ final class BonzoFight {
 
     private enum Stage { INTRO, SHOWTIME, FAKE_DEATH, FINALE, DEFEATED }
 
-    private final CatacombsGame game;
     private final CatacombsMobStats.BonzoStats stats;
-    private final BossFightController controller;
     private final Bonzo bonzo;
     private final AtomicInteger undeadAlive = new AtomicInteger();
     private final List<CatacombsMob> undead = new ArrayList<>();
     private volatile Stage stage = Stage.INTRO;
-    private int ticks;
-    private volatile boolean stageChanged;
 
     BonzoFight(CatacombsGame game) {
-        this.game = game;
+        super(game);
         this.stats = CatacombsMobStats.bonzo(game.getFloor().mode());
-        this.controller = new BossFightController(game.getFloor().boss());
-        controller.start();
         bonzo = new Bonzo();
         bonzo.setInvulnerable(true);
         bonzo.setInstance(game.instance(), CatacombsWorld.ARENA_CENTER);
     }
 
-    void tick() {
-        if (stageChanged) {
-            stageChanged = false;
-            ticks = 0;
-        }
+    @Override
+    protected void tickStage() {
         switch (stage) {
             case INTRO -> {
-                if (speak(INTRO)) enter(Stage.SHOWTIME);
+                if (speak(INTRO, LINE_TICKS)) enter(Stage.SHOWTIME);
             }
             case SHOWTIME -> {
                 if (ticks == 0) bonzo.setInvulnerable(false);
                 if (ticks % SUMMON_TICKS == 0) summon();
-                if (ticks % SHOT_TICKS == SHOT_TICKS - 1) shootNearest(EntityType.WITHER_SKULL);
+                if (ticks % SHOT_TICKS == SHOT_TICKS - 1) shootNearest(bonzo, EntityType.WITHER_SKULL, stats.projectileDamage());
                 if (ticks % CHATTER_TICKS == CHATTER_TICKS - 1) say(random(SHOWTIME_CHATTER));
             }
             case FAKE_DEATH -> {
-                if (speak(FAKE_DEATH)) {
+                if (speak(FAKE_DEATH, LINE_TICKS)) {
                     controller.accept(BossFightEvent.FORCE_COMPLETE, 0);
                     bonzo.setHealth((float) stats.boss().health());
                     bonzo.updateCustomName(bonzo.buildNameTag());
@@ -94,20 +81,18 @@ final class BonzoFight {
             }
             case FINALE -> tickFinale();
             case DEFEATED -> {
-                if (speak(DEFEAT)) {
+                if (speak(DEFEAT, LINE_TICKS)) {
                     controller.accept(BossFightEvent.FORCE_COMPLETE, 0);
                     game.onBossDefeated();
-                    return;
                 }
             }
         }
-        if (!stageChanged) ticks++;
     }
 
     private void tickFinale() {
         int inCycle = ticks % BARRAGE_TICKS;
         if (inCycle < BARRAGE_TICKS - BARRAGE_DURATION) {
-            if (inCycle % SHOT_TICKS == SHOT_TICKS - 1) shootNearest(EntityType.EGG);
+            if (inCycle % SHOT_TICKS == SHOT_TICKS - 1) shootNearest(bonzo, EntityType.EGG, stats.projectileDamage());
             return;
         }
         if (inCycle == BARRAGE_TICKS - BARRAGE_DURATION) {
@@ -118,19 +103,13 @@ final class BonzoFight {
         double offset = game.random().nextDouble() * Math.PI;
         for (int index = 0; index < BARRAGE_BALLOONS; index++) {
             double angle = offset + 2 * Math.PI * index / BARRAGE_BALLOONS;
-            shoot(EntityType.EGG, new Vec(Math.cos(angle), 0, Math.sin(angle)));
+            shoot(bonzo, EntityType.EGG, new Vec(Math.cos(angle), 0, Math.sin(angle)), stats.projectileDamage());
         }
-    }
-
-    /** Says one line per interval; true once the last one had its time. */
-    private boolean speak(List<String> lines) {
-        if (ticks % LINE_TICKS == 0 && ticks / LINE_TICKS < lines.size()) say(lines.get(ticks / LINE_TICKS));
-        return ticks >= lines.size() * LINE_TICKS;
     }
 
     private void enter(Stage next) {
         stage = next;
-        stageChanged = true;
+        restartTicks();
     }
 
     private void summon() {
@@ -144,33 +123,9 @@ final class BonzoFight {
         }
     }
 
-    private void shootNearest(EntityType projectile) {
-        Pos from = bonzo.getPosition().add(0, 1.6, 0);
-        game.livingPlayers().stream()
-                .filter(player -> CatacombsWorld.inArena(player.getPosition()))
-                .min(java.util.Comparator.comparingDouble(player -> player.getDistanceSquared(bonzo)))
-                .map(DungeonPlayer::getPosition)
-                .ifPresent(target -> shoot(projectile, target.add(0, 1, 0).sub(from).asVec()));
-    }
-
-    private void shoot(EntityType projectile, Vec direction) {
-        if (direction.isZero()) return;
-        Vec perTick = direction.normalize().mul(0.6);
-        new DungeonProjectile(bonzo, projectile, perTick, stats.projectileDamage())
-                .setInstance(game.instance(), bonzo.getPosition().add(0, 1.6, 0).add(perTick));
-    }
-
-    private String random(List<String> lines) {
-        return lines.get(game.random().nextInt(lines.size()));
-    }
-
-    private void say(String line) {
-        game.broadcast("<c>[BOSS] Bonzo<f>: {}", line);
-    }
-
     private final class Bonzo extends CatacombsHumanMob {
         private Bonzo() {
-            super(BonzoFight.this.game, BonzoFight.this.stats.boss(), "Bonzo", () -> {
+            super(BonzoFight.this.game, BonzoFight.this.stats.boss(), "Bonzo", Behaviour.MELEE, () -> {
                 undead.forEach(CatacombsMob::despawnQuietly);
                 enter(Stage.DEFEATED);
             });

@@ -16,9 +16,9 @@ import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-public class VanillaExperienceHandler implements HypixelEventClass {
-    BestiaryData bestiaryData = new BestiaryData();
+import java.util.concurrent.ThreadLocalRandom;
 
+public class VanillaExperienceHandler implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(PlayerKilledSkyBlockMobEvent event) {
 
@@ -32,11 +32,9 @@ public class VanillaExperienceHandler implements HypixelEventClass {
         // Base XP Orbs (additive)
         long baseXpOrbs = mob.getOtherLoot().getXpOrbAmount();
 
-        // Bestiary Boost (multiplicative)
-        float bestiaryBoost = 1;
+        // Bestiary Boost (additive)
         if (mob instanceof BestiaryMob bestiaryMob) {
-            int tier = bestiaryData.getCurrentBestiaryTier(bestiaryMob, player.getBestiaryData().getAmount(bestiaryMob));
-            bestiaryBoost += (float) bestiaryData.getTotalExtraXPPercentage(tier) / 100;
+            baseXpOrbs += BestiaryData.rollExtraOrbs(player.getBestiaryData().getTier(bestiaryMob), ThreadLocalRandom.current());
         }
 
         // Experience enchantment (multiplicative)
@@ -49,7 +47,7 @@ public class VanillaExperienceHandler implements HypixelEventClass {
             }
         }
 
-        xpOrbsDropped = Math.round((baseXpOrbs) * bestiaryBoost * experienceEnchBoost
+        xpOrbsDropped = Math.round(baseXpOrbs * experienceEnchBoost
                 * ActiveEffectService.experienceOrbMultiplier(player));
 
         player.addExperience(xpOrbsDropped);
