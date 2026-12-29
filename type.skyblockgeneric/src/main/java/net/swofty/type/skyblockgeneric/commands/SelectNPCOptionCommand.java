@@ -34,8 +34,8 @@ public class SelectNPCOptionCommand extends HypixelCommand {
 
 			for (NPCOption.Option opt : data.options()) {
 				if (opt.key().equalsIgnoreCase(option)) {
-					opt.action().accept(player);
 					NPCOption.options.remove(player);
+					opt.action().accept(player);
 					break;
 				}
 			}

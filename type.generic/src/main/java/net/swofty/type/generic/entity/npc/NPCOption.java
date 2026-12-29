@@ -68,10 +68,11 @@ public class NPCOption {
 		}
 
 		player.sendMessage(optionMessage);
-		options.put(player, new OptionData(id, message));
+		OptionData sent = new OptionData(id, message);
+		options.put(player, sent);
 
 		ScheduleUtility.delay(
-				() -> options.remove(player),
+				() -> options.remove(player, sent),
 				20 * 60 * 5 // 5 minutes
 		);
 	}
