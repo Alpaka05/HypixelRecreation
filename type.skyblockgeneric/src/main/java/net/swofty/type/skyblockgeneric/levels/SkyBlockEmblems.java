@@ -28,7 +28,7 @@ public enum SkyBlockEmblems {
             new SkyBlockEmblem("Combat Explosion", Material.STONE_SWORD, "<7>❁",
                     SkyBlockLevelCause.getSkillCause(SkillCategories.COMBAT, 50)),
             new SkyBlockEmblem("Combat Master", Material.GOLDEN_SWORD, "<6>❁",
-                    SkyBlockLevelCause.getSkillCause(SkillCategories.COMBAT, 50)),
+                    SkyBlockLevelCause.getSkillCause(SkillCategories.COMBAT, 60)),
             new SkyBlockEmblem("Foraging Leaf", Material.STONE_AXE, "<7>⸙",
                     SkyBlockLevelCause.getSkillCause(SkillCategories.FORAGING, 50)),
             new SkyBlockEmblem("Fishing Fish", Material.COD, "<7>α",
@@ -37,18 +37,15 @@ public enum SkyBlockEmblems {
                     SkyBlockLevelCause.getSkillCause(SkillCategories.ENCHANTING, 50)),
             new SkyBlockEmblem("Enchanting Master", Material.ENCHANTING_TABLE, "<6>✎",
                     SkyBlockLevelCause.getSkillCause(SkillCategories.ENCHANTING, 60)),
-            //new SkyBlockEmblem("Alchemy Brew", Material.BREWING_STAND, "<7>☕",
-            //        SkyBlockLevelCause.getSkillCause(SkillCategories.ALCHEMY, 50)),
             new SkyBlockEmblem("Carpentry House", Material.CRAFTING_TABLE, "<7>☖",
-                    SkyBlockLevelCause.getSkillCause(SkillCategories.CARPENTRY, 50))
-            //new SkyBlockEmblem("Taming Clover", Material.WOLF_SPAWN_EGG, "<7>♣",
-            //        SkyBlockLevelCause.getSkillCause(SkillCategories.TAMING, 50)),
-            //new SkyBlockEmblem("Taming Master", Material.WOLF_SPAWN_EGG, "<6>♣",
-            //        SkyBlockLevelCause.getSkillCause(SkillCategories.TAMING, 60)),
-            //new SkyBlockEmblem("Social Statement", Material.EMERALD, "<7>℻",
-            //        SkyBlockLevelCause.getSkillCause(SkillCategories.SOCIAL, 15)),
-            //new SkyBlockEmblem("Social Master", Material.EMERALD, "<6>℻",
-            //        SkyBlockLevelCause.getSkillCause(SkillCategories.SOCIAL, 25)) //Skills not there rn, would throw an error
+                    SkyBlockLevelCause.getSkillCause(SkillCategories.CARPENTRY, 50)),
+            // Profiles store the position of their emblem, so new ones go to the end.
+            new SkyBlockEmblem("Alchemy Brew", Material.BREWING_STAND, "<7>☕",
+                    SkyBlockLevelCause.getSkillCause(SkillCategories.ALCHEMY, 50)),
+            new SkyBlockEmblem("Taming Clover", Material.WOLF_SPAWN_EGG, "<7>♣",
+                    SkyBlockLevelCause.getSkillCause(SkillCategories.TAMING, 50)),
+            new SkyBlockEmblem("Taming Master", Material.WOLF_SPAWN_EGG, "<6>♣",
+                    SkyBlockLevelCause.getSkillCause(SkillCategories.TAMING, 60))
     )),
     LEVELING(new GUIMaterial("3255327dd8e90afad681a19231665bea2bd06065a09d77ac1408837f9e0b242"), List.of("<7>These symbols are unlocked by", "<7>leveling up your SkyBlock Level."), List.of(
             new SkyBlockEmblem("Diamond", Material.NAME_TAG, "<7>◆",
@@ -126,6 +123,10 @@ public enum SkyBlockEmblems {
         return StringUtility.toNormalCase(name());
     }
 
+    public static int countUnlockedByLevel(SkyBlockPlayer player) {
+        return (int) getEmblemsWithLevelCause().stream().filter(emblem -> player.hasUnlockedXPCause(emblem.cause())).count();
+    }
+
     public static List<SkyBlockEmblem> getEmblemsWithLevelCause() {
         List<SkyBlockEmblem> emblems = new ArrayList<>();
         Arrays.stream(values()).forEach(emblem -> {
@@ -133,17 +134,6 @@ public enum SkyBlockEmblems {
         });
 
         return emblems;
-    }
-
-    public static SkyBlockEmblems getCategoryFromEmblem(SkyBlockEmblem emblem) {
-        for (SkyBlockEmblems emblems : values()) {
-            for (SkyBlockEmblem emblem1 : emblems.emblems) {
-                if (emblem1.equals(emblem)) {
-                    return emblems;
-                }
-            }
-        }
-        return null;
     }
 
     public record SkyBlockEmblem(String displayName, Material displayMaterial, String emblemMarkup, SkyBlockLevelCauseAbstr cause) {

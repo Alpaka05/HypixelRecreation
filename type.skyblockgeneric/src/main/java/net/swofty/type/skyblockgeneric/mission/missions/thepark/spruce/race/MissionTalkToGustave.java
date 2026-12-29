@@ -41,4 +41,9 @@ public class MissionTalkToGustave extends SkyBlockMission implements LocationAss
 	public Set<RegionType> getValidRegions() {
 		return Set.of(RegionType.SPRUCE_WOODS);
 	}
+
+	@Override
+	public Double getAttachedSkyBlockXP() {
+		return 5D;
+	}
 }

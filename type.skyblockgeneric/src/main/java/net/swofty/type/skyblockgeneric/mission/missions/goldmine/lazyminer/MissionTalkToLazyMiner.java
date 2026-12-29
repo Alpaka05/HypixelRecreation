@@ -40,4 +40,9 @@ public class MissionTalkToLazyMiner extends SkyBlockMission {
     public Set<RegionType> getValidRegions() {
         return Set.of(RegionType.GOLD_MINE);
     }
+
+    @Override
+    public Double getAttachedSkyBlockXP() {
+        return 5D;
+    }
 }

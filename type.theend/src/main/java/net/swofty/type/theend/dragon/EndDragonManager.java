@@ -26,6 +26,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -484,6 +485,7 @@ public final class EndDragonManager {
             if (player == null) continue;
             int eyes = Collections.frequency(eyePlacers.values(), uuid);
             int quality = DragonLoot.quality(eyes, index + 1, damagers.get(index).getValue() / damagers.getFirst().getValue());
+            player.getSkyBlockExperience().addExperience(SkyBlockLevelCause.getCause(SkyBlockLevelCause.dragonKey(dragon.getVariant().name())));
             Essence.DRAGON.add(player, dragon.getVariant() == EndDragonVariant.SUPERIOR ? 10 : 5);
             double magicFind = player.getStatistics().allStatistics().getOverall(ItemStatistic.MAGIC_FIND);
             DragonLoot.roll(dragon.getVariant(), quality, eyes, magicFind, ThreadLocalRandom.current())

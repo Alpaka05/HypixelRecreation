@@ -4,7 +4,6 @@ import lombok.Getter;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.museum.MuseumRewards;
 import net.swofty.type.skyblockgeneric.museum.rewards.MuseumXPReward;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 @Getter
 public class MuseumLevelCause extends SkyBlockLevelCauseAbstr {
@@ -23,10 +22,5 @@ public class MuseumLevelCause extends SkyBlockLevelCauseAbstr {
         }
 
         return 0;
-    }
-
-    @Override
-    public boolean shouldDisplayMessage(SkyBlockPlayer player) {
-        return false;
     }
 }

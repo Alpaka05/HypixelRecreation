@@ -58,4 +58,9 @@ public class MissionTalkToFarmHand extends SkyBlockMission {
     public Set<RegionType> getValidRegions() {
         return Set.of(RegionType.THE_BARN);
     }
+
+    @Override
+    public Double getAttachedSkyBlockXP() {
+        return 5D;
+    }
 }

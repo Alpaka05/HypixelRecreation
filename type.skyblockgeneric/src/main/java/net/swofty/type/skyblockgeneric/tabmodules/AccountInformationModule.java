@@ -78,7 +78,8 @@ public class AccountInformationModule extends TablistModule {
                 DatapointBankData.BankData bank = data.get(SkyBlockDataHandler.Data.BANK_DATA, DatapointBankData.class).getValue();
                 entries.add(entry("§e§lProfile: §a" + data.get(SkyBlockDataHandler.Data.PROFILE_NAME, DatapointString.class).getValue()));
                 if (options.showSkyBlockLevel())
-                    entries.add(entry("§f SB Level: §b" + player.getSkyBlockExperience().getLevel()));
+                    entries.add(new TablistEntry(Text.of("<f> SB Level: <8>[" + player.getSkyBlockExperience().getLevel().getColor() + "{}<8>] <b>{}<3>/<b>100 XP",
+                        player.getSkyBlockExperience().getLevel(), player.getSkyBlockExperience().getLevelXP()), TablistSkinRegistry.GRAY));
                 if (options.showBankBalance())
                     entries.add(entry("§f Bank: §6" + StringUtility.shortenNumber(bank.getAmount())));
             }

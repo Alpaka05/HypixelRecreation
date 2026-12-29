@@ -5,7 +5,6 @@ import net.swofty.type.skyblockgeneric.levels.abstr.CauseEmblem;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skill.SkillCategory;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 @Getter
 public class SkillLevelCause extends SkyBlockLevelCauseAbstr implements CauseEmblem {
@@ -24,7 +23,7 @@ public class SkillLevelCause extends SkyBlockLevelCauseAbstr implements CauseEmb
                 return ((SkillCategory.XPReward) unlock).getXP();
             }
         }
-        return 5;
+        return 0;
     }
 
     @Override
@@ -35,10 +34,5 @@ public class SkillLevelCause extends SkyBlockLevelCauseAbstr implements CauseEmb
     @Override
     public String emblemEisplayName() {
         return category.toString() + " Skill " + level;
-    }
-
-    @Override
-    public boolean shouldDisplayMessage(SkyBlockPlayer player) {
-        return false; // This is handled by the Skill up message
     }
 }

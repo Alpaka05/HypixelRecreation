@@ -2,8 +2,8 @@ package net.swofty.type.skyblockgeneric.levels.causes;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+/** Marks an accessory as found. Its SkyBlock XP comes with the Magical Power it adds to the bag. */
 public class NewAccessoryLevelCause extends SkyBlockLevelCauseAbstr {
     public ItemType itemTypeLinker;
 
@@ -13,11 +13,6 @@ public class NewAccessoryLevelCause extends SkyBlockLevelCauseAbstr {
 
     @Override
     public double xpReward() {
-        return 1;
-    }
-
-    @Override
-    public boolean shouldDisplayMessage(SkyBlockPlayer player) {
-        return true;
+        return 0;
     }
 }

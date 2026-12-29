@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.levels;
 
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
+import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -14,8 +15,9 @@ import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.levels.emblem.GUIEmblems;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.levels.rewards.GUILevelRewards;
 import net.swofty.type.skyblockgeneric.levels.LevelsGuide;
-import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelRanking;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelRequirement;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelTask;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -59,31 +61,39 @@ public class GUISkyBlockLevels extends StatelessView {
 
             return ItemStacks.item(Material.CHEST, 1, Text.key("gui_sbmenu.levels.main.level_rewards"),
                     Text.keyLines("gui_sbmenu.levels.main.level_rewards.lore", display));
-        }, (click, c) -> c.player().openView(new GUILevelRewards()));
+        }, (click, c) -> c.push(new GUILevelRewards()));
 
         // Your SkyBlock Level Ranking
         layout.slot(4, (s, c) -> {
             SkyBlockPlayer player = (SkyBlockPlayer) c.player();
             SkyBlockLevelRequirement level = player.getSkyBlockExperience().getLevel();
-            int completedChallenges = player.getSkyBlockExperience().getCompletedExperienceCauses().size();
-            int totalChallenges = SkyBlockLevelCause.getAmountOfCauses();
+            int rank = SkyBlockLevelRanking.get(player);
+            Text ranking = level.asInt() < SkyBlockLevelRanking.REQUIRED_LEVEL
+                    ? Text.key("gui_sbmenu.levels.main.ranking.locked", SkyBlockLevelRanking.REQUIRED_LEVEL)
+                    : rank > 0 ? Text.key("gui_sbmenu.levels.main.ranking.rank", StringUtility.commaify(rank))
+                    : Text.key("gui_sbmenu.levels.main.ranking.unknown");
 
             return ItemStacks.item(Material.PAINTING, 1, Text.key("gui_sbmenu.levels.main.ranking"),
                     Text.keyLines("gui_sbmenu.levels.main.ranking.lore",
                             Text.parse(level.getColor() + level.toString()),
                             Math.round(player.getSkyBlockExperience().getTotalXP()),
-                            new java.text.DecimalFormat("##.##").format((double) completedChallenges / totalChallenges * 100)));
+                            LevelProgressLore.percent(SkyBlockLevelTask.getTotalProgress(player.getSkyBlockExperience())), ranking));
         });
 
         // SkyBlock Guide
         layout.slot(25, (s, c) -> ItemStacks.item(Material.FILLED_MAP, 1, Text.key("gui_sbmenu.levels.main.guide"),
                         Text.keyLines("gui_sbmenu.levels.main.guide.lore")),
-                (click, c) -> c.player().openView(new GUILevelsGuide(LevelsGuide.STARTER)));
+                (click, c) -> c.push(new GUILevelsGuide(LevelsGuide.currentStage((SkyBlockPlayer) c.player()))));
+
+        // Ways to Level Up
+        layout.slot(16, (s, c) -> ItemStacks.item(Material.EXPERIENCE_BOTTLE, 1, Text.key("gui_sbmenu.levels.main.ways"),
+                        Text.keyLines("gui_sbmenu.levels.main.ways.lore")),
+                (click, c) -> c.push(new GUILevelCategories(null)));
 
         // Prefix Emblems
         layout.slot(43, (s, c) -> ItemStacks.item(Material.NAME_TAG, 1, Text.key("gui_sbmenu.levels.main.emblems"),
                         Text.keyLines("gui_sbmenu.levels.main.emblems.lore")),
-                (click, c) -> c.player().openView(new GUIEmblems()));
+                (click, c) -> c.push(new GUIEmblems()));
 
         // Level progression slots
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
@@ -127,7 +137,7 @@ public class GUISkyBlockLevels extends StatelessView {
                 lore.add(Text.key("gui_sbmenu.levels.main.click_to_view"));
 
                 return ItemStacks.item(material, 1, Text.key("gui_sbmenu.levels.main.level", level.asInt()), lore);
-            }, (click, c) -> c.player().openView(new GUISkyBlockLevel(level)));
+            }, (click, c) -> c.push(new GUISkyBlockLevel(level)));
         }
 
         // Next Milestone Level
@@ -142,14 +152,14 @@ public class GUISkyBlockLevels extends StatelessView {
                 currentMilestone.getUnlocks().forEach(unlock -> lore.addAll(unlock.getDisplay(p, currentMilestone.asInt())));
                 lore.add(Text.literal(" "));
                 lore.add(Text.key("gui_sbmenu.levels.main.xp_left",
-                        (long) (currentMilestone.getCumulativeExperience() - p.getSkyBlockExperience().getTotalXP()),
-                        (int) (p.getSkyBlockExperience().getTotalXP() / currentMilestone.getCumulativeExperience() * 100)));
+                        (long) (currentMilestone.getExperience() - p.getSkyBlockExperience().getTotalXP()),
+                        (int) (p.getSkyBlockExperience().getTotalXP() / currentMilestone.getExperience() * 100)));
                 lore.add(Text.literal(" "));
                 lore.add(Text.key("gui_sbmenu.levels.main.click_to_view"));
 
                 return ItemStacks.item(Material.PURPLE_STAINED_GLASS_PANE, 1,
                         Text.key("gui_sbmenu.levels.main.level", currentMilestone.asInt()), lore);
-            }, (click, c) -> c.player().openView(new GUISkyBlockLevel(currentMilestone)));
+            }, (click, c) -> c.push(new GUISkyBlockLevel(currentMilestone)));
         }
     }
 }

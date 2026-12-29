@@ -9,7 +9,6 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperien
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -41,11 +40,6 @@ class NewProfileTest {
                     @Override
                     public double xpReward() {
                         return 100;
-                    }
-
-                    @Override
-                    public boolean shouldDisplayMessage(SkyBlockPlayer player) {
-                        return false;
                     }
                 });
 

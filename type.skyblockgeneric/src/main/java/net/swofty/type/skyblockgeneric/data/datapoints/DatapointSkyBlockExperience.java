@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
@@ -10,32 +11,37 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
 import net.swofty.type.skyblockgeneric.event.custom.SkyBlockXPModificationEvent;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockEmblems;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCounter;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelRequirement;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelStep;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelTask;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
+import net.swofty.type.skyblockgeneric.levels.causes.LevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyBlockExperience.PlayerSkyBlockExperience> {
     private static final Serializer<PlayerSkyBlockExperience> serializer = new Serializer<>() {
         @Override
         public String serialize(PlayerSkyBlockExperience value) {
-            List<String> serialized = new ArrayList<>();
+            JSONObject json = new JSONObject();
+            json.put("values", value.getCompletedExperienceCauses().stream().map(SkyBlockLevelCause::getKey).toList());
 
-            value.getCompletedExperienceCauses().forEach((cause) -> {
-                serialized.add(SkyBlockLevelCause.getKey(cause));
-            });
+            JSONObject counters = new JSONObject();
+            value.counters.forEach((counter, amount) -> counters.put(counter.name(), amount));
+            json.put("counters", counters);
 
-            if (value.getCurrentEmblem() == null) return new JSONObject(new HashMap<>(Map.of(
-                    "values", serialized
-            ))).toString();
-
-            return new JSONObject(new HashMap<>(Map.of(
-                    "values", serialized,
-                    "emblem", value.getCurrentEmblem().getKey().name() + ":" + value.getCurrentEmblem().getValue()
-            ))).toString();
+            Map.Entry<SkyBlockEmblems, Integer> emblem = value.getCurrentEmblem();
+            if (emblem != null) json.put("emblem", emblem.getKey().name() + ":" + emblem.getValue());
+            return json.toString();
         }
 
         @Override
@@ -48,16 +54,27 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
                 if (cause != null) experience.add(cause);
             });
 
-            if (!jsonObject.has("emblem") || jsonObject.isNull("emblem")) return new PlayerSkyBlockExperience(experience, null);
-            String[] emblem = jsonObject.getString("emblem").split(":");
-            AbstractMap.SimpleEntry<SkyBlockEmblems, Integer> currentEmblem = new HashMap.SimpleEntry<>(SkyBlockEmblems.valueOf(emblem[0]), Integer.parseInt(emblem[1]));
+            Map.Entry<SkyBlockEmblems, Integer> currentEmblem = null;
+            if (jsonObject.has("emblem") && !jsonObject.isNull("emblem")) {
+                String[] emblem = jsonObject.getString("emblem").split(":");
+                currentEmblem = Map.entry(SkyBlockEmblems.valueOf(emblem[0]), Integer.parseInt(emblem[1]));
+            }
 
-            return new PlayerSkyBlockExperience(experience, currentEmblem);
+            PlayerSkyBlockExperience value = new PlayerSkyBlockExperience(experience, currentEmblem);
+            JSONObject counters = jsonObject.optJSONObject("counters");
+            if (counters != null) {
+                for (SkyBlockLevelCounter counter : SkyBlockLevelCounter.values()) {
+                    if (counters.has(counter.name())) value.setCounter(counter, counters.getLong(counter.name()));
+                }
+            }
+            return value;
         }
 
         @Override
         public PlayerSkyBlockExperience clone(PlayerSkyBlockExperience value) {
-            return new PlayerSkyBlockExperience(new ArrayList<>(value.getCompletedExperienceCauses()), value.getCurrentEmblem());
+            PlayerSkyBlockExperience clone = new PlayerSkyBlockExperience(value.getCompletedExperienceCauses(), value.getCurrentEmblem());
+            value.counters.forEach(clone::setCounter);
+            return clone;
         }
     };
 
@@ -72,24 +89,20 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
     @NoArgsConstructor
     @Getter
     public static class PlayerSkyBlockExperience {
-        private List<SkyBlockLevelCauseAbstr> completedExperienceCauses = new ArrayList<>();
+        /** The statistics of the level are calculated on another thread. */
+        private final Set<SkyBlockLevelCauseAbstr> completedExperienceCauses = ConcurrentHashMap.newKeySet();
+        @Getter(AccessLevel.NONE)
+        private final Map<SkyBlockLevelCounter, Long> counters = new ConcurrentHashMap<>();
         private Map.Entry<SkyBlockEmblems, Integer> currentEmblem = null;
         @Setter
         private SkyBlockPlayer attachedPlayer = null;
+        @Getter(AccessLevel.NONE)
+        private volatile @Nullable CachedXp cachedXp;
 
-        public PlayerSkyBlockExperience(List<SkyBlockLevelCauseAbstr> completedExperienceCauses, Map.Entry<SkyBlockEmblems, Integer> currentEmblem) {
-            this.completedExperienceCauses = completedExperienceCauses;
+        public PlayerSkyBlockExperience(Collection<SkyBlockLevelCauseAbstr> completedExperienceCauses,
+                                        Map.Entry<SkyBlockEmblems, Integer> currentEmblem) {
+            this.completedExperienceCauses.addAll(completedExperienceCauses);
             this.currentEmblem = currentEmblem;
-        }
-
-        /**
-         * Retrieves a list of completed experience causes that are instances of the specified class type.
-         *
-         * @param type the {@link Class} to filter the completed experience causes by.
-         * @return a list of {@link SkyBlockLevelCauseAbstr} instances that match the specified type.
-         */
-        public List<SkyBlockLevelCauseAbstr> getOfType(Class type) {
-            return completedExperienceCauses.stream().filter(type::isInstance).toList();
         }
 
         /**
@@ -109,17 +122,18 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
          * @param emblem the {@link SkyBlockEmblems.SkyBlockEmblem} to be set.
          */
         public void setEmblem(SkyBlockEmblems emblems, SkyBlockEmblems.SkyBlockEmblem emblem) {
-            currentEmblem = new HashMap.SimpleEntry<>(SkyBlockEmblems.getCategoryFromEmblem(emblem),
-                    emblems.getEmblems().indexOf(emblem));
+            currentEmblem = Map.entry(emblems, emblems.getEmblems().indexOf(emblem));
         }
 
         /**
-         * Checks if the player has already gained experience for the specified cause.
+         * Checks if the player has already gained experience for the specified cause. Levels are causes too, they are
+         * reached rather than completed.
          *
          * @param cause the {@link SkyBlockLevelCauseAbstr} representing the experience cause.
          * @return true if the cause has been completed, false otherwise.
          */
         public boolean hasExperienceFor(SkyBlockLevelCauseAbstr cause) {
+            if (cause instanceof LevelCause level) return getLevel().asInt() >= level.getLevel();
             return completedExperienceCauses.contains(cause);
         }
 
@@ -130,17 +144,56 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
          * @param cause the {@link SkyBlockLevelCauseAbstr} to be added.
          */
         public void addExperience(@NonNull SkyBlockLevelCauseAbstr cause) {
-            if (completedExperienceCauses.contains(cause)) return;
-            String causeKey = SkyBlockLevelCause.getKey(cause);
-            if (completedExperienceCauses.stream().anyMatch((c) -> SkyBlockLevelCause.getKey(c).equals(causeKey))) return;
-
             double oldXP = getTotalXP();
-            completedExperienceCauses.add(cause);
-            double newXP = getTotalXP();
+            if (completedExperienceCauses.add(cause)) announce(SkyBlockLevelTask.of(cause), oldXP);
+        }
 
-            if (getAttachedPlayer() != null)
-                HypixelEventHandler.callCustomEvent(new SkyBlockXPModificationEvent(
-                        getAttachedPlayer(), cause, oldXP, newXP));
+        public long getCounter(SkyBlockLevelCounter counter) {
+            return counters.getOrDefault(counter, 0L);
+        }
+
+        public void setCounter(SkyBlockLevelCounter counter, long amount) {
+            counters.put(counter, amount);
+            cachedXp = null;
+        }
+
+        public void increaseCounter(SkyBlockLevelCounter counter) {
+            setCounter(counter, getCounter(counter) + 1);
+        }
+
+        /** Adds what the player did for the task since the last time, announcing it as one gain. */
+        public void refresh(SkyBlockLevelTask task) {
+            double oldXP = getTotalXP();
+            if (collect(task)) announce(task, oldXP);
+        }
+
+        /** Brings a profile up to date with everything it already did, whether or not that was worth anything back then. */
+        public void refreshAll() {
+            double oldXP = getTotalXP();
+            boolean changed = false;
+            for (SkyBlockLevelTask task : SkyBlockLevelTask.values()) changed |= collect(task);
+            if (changed) announce(null, oldXP);
+        }
+
+        private boolean collect(SkyBlockLevelTask task) {
+            boolean changed = false;
+            for (SkyBlockLevelStep step : task.getSteps()) {
+                if (step.completed() == null || completedExperienceCauses.contains(step.cause())) continue;
+                if (step.completed().test(attachedPlayer)) changed |= completedExperienceCauses.add(step.cause());
+            }
+            for (SkyBlockLevelCounter counter : task.getCounters()) {
+                long stored = getCounter(counter);
+                long measured = counter.measure(attachedPlayer, stored);
+                if (measured == stored) continue;
+                setCounter(counter, measured);
+                changed = true;
+            }
+            return changed;
+        }
+
+        private void announce(@Nullable SkyBlockLevelTask task, double oldXP) {
+            if (attachedPlayer == null || getTotalXP() <= oldXP) return;
+            HypixelEventHandler.callCustomEvent(new SkyBlockXPModificationEvent(attachedPlayer, task, oldXP, getTotalXP()));
         }
 
         /**
@@ -150,30 +203,38 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
          * @return a String representation of the next level's progress or "<c>MAX" if the maximum level is reached.
          */
         public String getNextLevelDisplay() {
-            SkyBlockLevelRequirement nextLevel = getLevel().getNextLevel();
-            if (nextLevel == null) return "<c>MAX";
-
-            int nextLevelXP = nextLevel.getExperience() - nextLevel.getExperienceOfAllPreviousLevels();
-            double totalXP = getTotalXP() - nextLevel.getExperienceOfAllPreviousLevels();
+            SkyBlockLevelRequirement level = getLevel();
+            if (level.getNextLevel() == null) return "<c>MAX";
 
             String baseLoadingBar = "─────────────────";
-            int maxBarLength = baseLoadingBar.length();
-            int completedLength = (int) ((totalXP / (double) nextLevelXP) * maxBarLength);
+            int completedLength = (int) ((double) getLevelXP() / level.getExperienceToNextLevel() * baseLoadingBar.length());
 
-            String completedLoadingBar = baseLoadingBar.substring(0, Math.min(completedLength, maxBarLength));
-            String uncompletedLoadingBar = baseLoadingBar.substring(Math.min(completedLoadingBar.length(), maxBarLength));
+            return "<7><3><m>" + baseLoadingBar.substring(0, completedLength) + "<f>" + baseLoadingBar.substring(completedLength)
+                    + "<r> <b>" + getLevelXP() + "<3>/<b>" + level.getExperienceToNextLevel() + " XP";
+        }
 
-            return "<7><3><m>" + completedLoadingBar + "<f>" + uncompletedLoadingBar + "<r> <b>" + Math.round(totalXP) + "<3>/<b>" + nextLevelXP;
+        /** The experience gained since the current level was reached. */
+        public int getLevelXP() {
+            return (int) (getTotalXP() - getLevel().getExperience());
         }
 
         /**
-         * Calculates and returns the total experience earned from all completed experience causes.
+         * Calculates and returns the total experience earned from all completed experience causes and counters.
          *
          * @return the total experience points as a {@link Double}.
          */
         public Double getTotalXP() {
-            if (completedExperienceCauses.isEmpty()) return 0.0;
-            return completedExperienceCauses.stream().mapToDouble(SkyBlockLevelCauseAbstr::xpReward).sum();
+            int completed = completedExperienceCauses.size();
+            CachedXp cached = cachedXp;
+            if (cached == null || cached.completedCauses() != completed) {
+                double xp = completedExperienceCauses.stream().mapToDouble(SkyBlockLevelCauseAbstr::xpReward).sum();
+                for (Map.Entry<SkyBlockLevelCounter, Long> counter : counters.entrySet()) {
+                    xp += counter.getKey().xp(counter.getValue());
+                }
+                cached = new CachedXp(completed, xp);
+                cachedXp = cached;
+            }
+            return cached.xp();
         }
 
         /**
@@ -183,6 +244,9 @@ public class DatapointSkyBlockExperience extends SkyBlockDatapoint<DatapointSkyB
          */
         public SkyBlockLevelRequirement getLevel() {
             return SkyBlockLevelRequirement.getFromTotalXP(getTotalXP());
+        }
+
+        private record CachedXp(int completedCauses, double xp) {
         }
     }
 }

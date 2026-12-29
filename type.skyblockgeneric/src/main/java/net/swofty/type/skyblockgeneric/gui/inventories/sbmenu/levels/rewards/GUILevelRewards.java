@@ -63,7 +63,7 @@ public class GUILevelRewards extends StatelessView {
             lore.add(Text.key("gui_sbmenu.levels.rewards.click_to_view"));
 
             return ItemStacks.item(Material.NETHER_STAR, 1, Text.key("gui_sbmenu.levels.rewards.feature"), lore);
-        }, (click, c) -> c.player().openView(new GUILevelFeatureRewards()));
+        }, (click, c) -> c.push(new GUILevelFeatureRewards()));
 
         // Prefix Color Rewards
         layout.slot(12, (s, c) -> {
@@ -90,7 +90,7 @@ public class GUILevelRewards extends StatelessView {
             lore.add(Text.key("gui_sbmenu.levels.rewards.click_to_view"));
 
             return ItemStacks.item(Material.GRAY_DYE, 1, Text.key("gui_sbmenu.levels.rewards.prefix"), lore);
-        }, (click, c) -> c.player().openView(new GUILevelPrefixRewards()));
+        }, (click, c) -> c.push(new GUILevelPrefixRewards()));
 
         // Emblem Rewards
         layout.slot(13, (s, c) -> {
@@ -117,23 +117,30 @@ public class GUILevelRewards extends StatelessView {
 
             lore.add(Text.literal(" "));
             lore.addAll(getAsDisplay(
-                    player.getSkyBlockExperience().getOfType(LevelCause.class).size(),
+                    SkyBlockEmblems.countUnlockedByLevel(player),
                     levelEmblems.size()
             ));
             lore.add(Text.literal(" "));
             lore.add(Text.key("gui_sbmenu.levels.rewards.click_to_view"));
 
             return ItemStacks.item(Material.NAME_TAG, 1, Text.key("gui_sbmenu.levels.rewards.emblem"), lore);
-        }, (click, c) -> c.player().openView(new GUILevelEmblemRewards()));
+        }, (click, c) -> c.push(new GUILevelEmblemRewards()));
 
         // Statistic Rewards
         layout.slot(14, (s, c) -> {
             SkyBlockPlayer player = (SkyBlockPlayer) c.player();
             SkyBlockLevelRequirement nextLevel = player.getSkyBlockExperience().getLevel().getNextLevel();
 
+            List<Text> nextRewards = new ArrayList<>();
+            if (nextLevel == null) {
+                nextRewards.add(Text.key("gui_sbmenu.levels.rewards.no_more"));
+            } else {
+                nextLevel.getStatisticUnlocks().forEach(unlock -> nextRewards.addAll(unlock.getDisplay(player, nextLevel.asInt())));
+                nextRewards.add(Text.key("gui_sbmenu.levels.rewards.at_level", nextLevel.asInt()));
+            }
+
             return ItemStacks.item(Material.DIAMOND_HELMET, 1, Text.key("gui_sbmenu.levels.rewards.statistic"),
-                    Text.keyLines("gui_sbmenu.levels.rewards.statistic.lore",
-                            nextLevel == null ? Text.of("<c>MAX") : Text.literal(String.valueOf(nextLevel.asInt()))));
+                    Text.keyLines("gui_sbmenu.levels.rewards.statistic.lore", Text.join(Text.literal("\n"), nextRewards)));
         });
 
         layout.slot(15, (_, c) -> {
@@ -164,7 +171,7 @@ public class GUILevelRewards extends StatelessView {
         int amountToReturn = 0;
         amountToReturn += CustomLevelAward.getFromLevel(player.getSkyBlockExperience().getLevel().asInt()).size();
         amountToReturn += player.getSkyBlockExperience().getLevel().getPreviousPrefixChanges().size();
-        amountToReturn += player.getSkyBlockExperience().getOfType(LevelCause.class).size();
+        amountToReturn += SkyBlockEmblems.countUnlockedByLevel(player);
         return amountToReturn;
     }
 

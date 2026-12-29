@@ -172,11 +172,11 @@ slayers:
     unlock: { type: SVEN_PACKMASTER, tier: II }
     targetMobTypes: [UNDEAD]
     levels:
-      - { level: 1, requiredXp: 20, title: Noob }
-      - { level: 2, requiredXp: 75, title: Novice }
-      - { level: 3, requiredXp: 240, title: Alum }
-      - { level: 4, requiredXp: 840, title: Heartpiercer }
-      - { level: 5, requiredXp: 2400, title: Lord of Night }
+      - { level: 1, requiredXp: 20, title: Noob, skyblockXp: 15 }
+      - { level: 2, requiredXp: 75, title: Novice, skyblockXp: 25 }
+      - { level: 3, requiredXp: 240, title: Alum, skyblockXp: 35 }
+      - { level: 4, requiredXp: 840, title: Heartpiercer, skyblockXp: 50 }
+      - { level: 5, requiredXp: 2400, title: Lord of Night, skyblockXp: 75 }
     tiers: []
 
   - id: INFERNO_DEMONLORD

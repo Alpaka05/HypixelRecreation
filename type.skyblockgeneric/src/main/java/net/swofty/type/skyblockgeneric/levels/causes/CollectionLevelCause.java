@@ -5,7 +5,6 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
-import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 @Getter
 public class CollectionLevelCause extends SkyBlockLevelCauseAbstr {
@@ -39,10 +38,5 @@ public class CollectionLevelCause extends SkyBlockLevelCauseAbstr {
             }
         }
         return 5;
-    }
-
-    @Override
-    public boolean shouldDisplayMessage(SkyBlockPlayer player) {
-        return false; // This is handled by the Collection Level up message
     }
 }

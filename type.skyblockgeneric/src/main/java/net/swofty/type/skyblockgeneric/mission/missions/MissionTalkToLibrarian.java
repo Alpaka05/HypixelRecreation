@@ -50,4 +50,9 @@ public class MissionTalkToLibrarian extends SkyBlockMission {
     public Set<RegionType> getValidRegions() {
         return Collections.singleton(RegionType.LIBRARY);
     }
+
+    @Override
+    public Double getAttachedSkyBlockXP() {
+        return 5D;
+    }
 }

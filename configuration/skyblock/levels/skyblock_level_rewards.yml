@@ -532,7 +532,7 @@ levels:
   isMilestone: true
   prefix: <f>
   prefixDisplay: White Level Prefix
-  prefixItem: Material.BONE_MEAL
+  prefixItem: bone_meal
   unlocks:
   - type: statistic
     data:
@@ -1055,7 +1055,7 @@ levels:
   isMilestone: true
   prefix: <e>
   prefixDisplay: Yellow Level Prefix
-  prefixItem: Material.YELLOW_DYE
+  prefixItem: yellow_dye
   unlocks:
   - type: statistic
     data:
@@ -1578,7 +1578,7 @@ levels:
   isMilestone: true
   prefix: <a>
   prefixDisplay: Green Level Prefix
-  prefixItem: Material.LIME_DYE
+  prefixItem: lime_dye
   unlocks:
   - type: statistic
     data:
@@ -2098,7 +2098,7 @@ levels:
   isMilestone: true
   prefix: <2>
   prefixDisplay: Dark Green Level Prefix
-  prefixItem: Material.GREEN_DYE
+  prefixItem: green_dye
   unlocks:
   - type: statistic
     data:
@@ -2618,7 +2618,7 @@ levels:
   isMilestone: true
   prefix: <b>
   prefixDisplay: Aqua Level Prefix
-  prefixItem: Material.LIGHT_BLUE_DYE
+  prefixItem: light_blue_dye
   unlocks:
   - type: statistic
     data:
@@ -3138,7 +3138,7 @@ levels:
   isMilestone: true
   prefix: <3>
   prefixDisplay: Cyan Level Prefix
-  prefixItem: Material.CYAN_DYE
+  prefixItem: cyan_dye
   unlocks:
   - type: statistic
     data:
@@ -3658,7 +3658,7 @@ levels:
   isMilestone: true
   prefix: <9>
   prefixDisplay: Blue Level Prefix
-  prefixItem: Material.LAPIS_LAZULI
+  prefixItem: lapis_lazuli
   unlocks:
   - type: statistic
     data:
@@ -4178,7 +4178,7 @@ levels:
   isMilestone: true
   prefix: <d>
   prefixDisplay: Pink Level Prefix
-  prefixItem: Material.PINK_DYE
+  prefixItem: pink_dye
   unlocks:
   - type: statistic
     data:
@@ -4698,7 +4698,7 @@ levels:
   isMilestone: true
   prefix: <5>
   prefixDisplay: Purple Level Prefix
-  prefixItem: Material.PURPLE_DYE
+  prefixItem: purple_dye
   unlocks:
   - type: statistic
     data:
@@ -5218,7 +5218,7 @@ levels:
   isMilestone: true
   prefix: <6>
   prefixDisplay: Gold Level Prefix
-  prefixItem: Material.ORANGE_DYE
+  prefixItem: orange_dye
   unlocks:
   - type: statistic
     data:
@@ -5738,7 +5738,7 @@ levels:
   isMilestone: true
   prefix: <c>
   prefixDisplay: Red Level Prefix
-  prefixItem: Material.RED_DYE
+  prefixItem: red_dye
   unlocks:
   - type: statistic
     data:
@@ -6258,7 +6258,7 @@ levels:
   isMilestone: true
   prefix: <4>
   prefixDisplay: Dark Red Level Prefix
-  prefixItem: Material.REDSTONE
+  prefixItem: redstone
   unlocks:
   - type: statistic
     data:

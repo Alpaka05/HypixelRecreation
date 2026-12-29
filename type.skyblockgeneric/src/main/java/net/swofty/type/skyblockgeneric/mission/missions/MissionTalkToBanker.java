@@ -51,4 +51,9 @@ public class MissionTalkToBanker extends SkyBlockMission {
     public Set<RegionType> getValidRegions() {
         return Collections.singleton(RegionType.BANK);
     }
+
+    @Override
+    public Double getAttachedSkyBlockXP() {
+        return 5D;
+    }
 }

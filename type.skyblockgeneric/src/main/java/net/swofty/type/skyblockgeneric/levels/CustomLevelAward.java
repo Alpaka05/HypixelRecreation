@@ -80,11 +80,8 @@ public enum CustomLevelAward {
     }
 
     public static void addToCache(int level, CustomLevelAward award) {
-        if (!CACHE.containsKey(level)) {
-            CACHE.put(level, new ArrayList<>(List.of(award)));
-        } else {
-            CACHE.get(level).add(award);
-        }
+        List<CustomLevelAward> awards = CACHE.computeIfAbsent(level, _ -> new ArrayList<>());
+        if (!awards.contains(award)) awards.add(award);
     }
 
     public static List<CustomLevelAward> getFromLevel(int level) {

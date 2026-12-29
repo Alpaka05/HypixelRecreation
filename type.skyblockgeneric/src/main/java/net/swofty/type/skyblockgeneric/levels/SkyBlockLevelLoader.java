@@ -1,7 +1,6 @@
 package net.swofty.type.skyblockgeneric.levels;
 
 import lombok.Data;
-import net.kyori.adventure.key.InvalidKeyException;
 import net.minestom.server.item.Material;
 import net.swofty.commons.YamlFileUtils;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -103,20 +102,7 @@ public class SkyBlockLevelLoader {
             }
         }
 
-        // Parse prefix item if provided
-        Material prefixItem = null;
-        String entryPrefixItem = entry.prefixItem;
-        if (entryPrefixItem != null) {
-            try {
-                prefixItem = Material.fromKey(entryPrefixItem.toUpperCase());
-            } catch (IllegalArgumentException | InvalidKeyException e) {
-                // Try to find by key value
-                prefixItem = Material.values().stream()
-                        .filter(material -> material.key().value().equalsIgnoreCase(entryPrefixItem))
-                        .findFirst()
-                        .orElse(null);
-            }
-        }
+        Material prefixItem = entry.prefixItem == null ? null : Material.fromKey(entry.prefixItem);
 
         return createSkyBlockLevelRequirement(
                 entry.level,

@@ -14,7 +14,6 @@ import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
-import net.swofty.type.skyblockgeneric.levels.causes.TrophyFishLevelCause;
 import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -133,7 +132,7 @@ public sealed interface CatchPayload {
 
             for (TrophyTier reached : TrophyTier.values()) {
                 if (reached.compareTo(tier) > 0) break;
-                SkyBlockLevelCauseAbstr cause = SkyBlockLevelCause.getCause(TrophyFishLevelCause.key(fish.id(), reached));
+                SkyBlockLevelCauseAbstr cause = SkyBlockLevelCause.getCause(SkyBlockLevelCause.trophyFishKey(fish.id(), reached));
                 if (cause != null) player.getSkyBlockExperience().addExperience(cause);
             }
             if (tier == TrophyTier.GOLD) BoosterCookies.earn(player, GOLD_BITS);

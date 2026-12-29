@@ -127,13 +127,21 @@ public class DatapointMuseum extends SkyBlockDatapoint<DatapointMuseum.MuseumDat
 
         /** Every 100 SkyBlock XP earned from donations are one Museum Milestone. */
         public int getMilestone() {
-            return donationXp(getAllItems().stream().map(SkyBlockItem::getItemType)) / XP_PER_MILESTONE;
+            return getDonationXp() / XP_PER_MILESTONE;
+        }
+
+        public int getDonationXp() {
+            return donationXp(getAllItems().stream().map(SkyBlockItem::getItemType));
         }
 
         /** The milestone of a player who donated everything the museum accepts. */
         public static int getHighestMilestone() {
+            return getHighestDonationXp() / XP_PER_MILESTONE;
+        }
+
+        public static int getHighestDonationXp() {
             return donationXp(Arrays.stream(MuseumableItemCategory.values())
-                    .flatMap(category -> category.getItems().stream())) / XP_PER_MILESTONE;
+                    .flatMap(category -> category.getItems().stream()));
         }
 
         /** An armor set is donated as a whole, so its pieces count once. */

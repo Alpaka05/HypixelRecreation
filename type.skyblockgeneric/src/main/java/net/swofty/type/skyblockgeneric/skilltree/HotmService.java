@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -143,6 +144,24 @@ public final class HotmService {
         data.addExperience(amount);
         save(player, data);
         awardLevelCauses(player, "heart-of-the-mountain-", data.getTier());
+    }
+
+    public static int coreLevel(SkyBlockPlayer player) {
+        return Arrays.stream(data(player).getTreeStates()).mapToInt(state -> state.level(CORE)).max().orElse(0);
+    }
+
+    /** All powder a player ever collected: what is left and what the perks of every tree cost. */
+    public static long totalPowder(SkyBlockPlayer player, TreePowder powder) {
+        DatapointHOTM.PlayerHOTMData data = data(player);
+        long total = data.getPowder(powder);
+        for (SkillTreeState state : data.getTreeStates()) {
+            for (TreeNodeDefinition node : DEFINITION.nodes()) {
+                for (int level = 1; level < state.level(node.id()); level++) {
+                    if (node.powder(level) == powder) total += node.cost(level);
+                }
+            }
+        }
+        return total;
     }
 
     private static void awardLevelCauses(SkyBlockPlayer player, String causePrefix, int level) {

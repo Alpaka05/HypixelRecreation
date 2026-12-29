@@ -2516,6 +2516,7 @@ items:
               amount: 1
       - id: MUSEUM
         museum_category: WEAPONS
+        donation_xp: 5
       - id: TRACKED_UNIQUE
       - id: STANDARD_ITEM
         standard_item_type: SWORD

@@ -191,7 +191,7 @@ rewards:
     unlocks:
       - type: XP
         data:
-          amount: 5
+          amount: 10
       - type: COINS
         data:
           amount: 30000

@@ -22,6 +22,7 @@ public class SkyBlockLevelRequirement {
     private static boolean isLoaded = false;
 
     private final int level;
+    /** The total experience at which the level is reached. */
     private final int experience;
     private final boolean isMilestone;
     private final List<SkyBlockLevelUnlock> unlocks;
@@ -91,16 +92,10 @@ public class SkyBlockLevelRequirement {
         }
     }
 
-    // Instance methods (equivalent to the original enum methods)
-    public int getCumulativeExperience() {
-        int cumulative = 0;
-        for (SkyBlockLevelRequirement requirement : values()) {
-            cumulative += requirement.experience;
-            if (requirement.level == this.level) {
-                return cumulative;
-            }
-        }
-        return 0;
+    /** What is left between reaching this level and the next one, 0 at the highest level. */
+    public int getExperienceToNextLevel() {
+        SkyBlockLevelRequirement next = getNextLevel();
+        return next == null ? 0 : next.experience - experience;
     }
 
     public SkyBlockLevelRequirement getNextMilestoneLevel() {
@@ -124,7 +119,7 @@ public class SkyBlockLevelRequirement {
     }
 
     public String getColor() {
-        return "<7>";
+        return prefix;
     }
 
     public @Nullable SkyBlockLevelRequirement getNextLevel() {
@@ -137,13 +132,13 @@ public class SkyBlockLevelRequirement {
     }
 
     public Map<SkyBlockLevelRequirement, String> getPreviousPrefixChanges() {
-        Map<SkyBlockLevelRequirement, String> toReturn = new HashMap<>();
+        Map<SkyBlockLevelRequirement, String> toReturn = new LinkedHashMap<>();
 
         SkyBlockLevelRequirement last = getLevel(0);
         if (last == null) return toReturn;
 
         for (SkyBlockLevelRequirement requirement : values()) {
-            if (requirement.level < this.level && !requirement.prefix.equals(last.prefix)) {
+            if (requirement.level <= this.level && !requirement.prefix.equals(last.prefix)) {
                 toReturn.put(requirement, requirement.prefix);
             }
             last = requirement;
@@ -161,17 +156,10 @@ public class SkyBlockLevelRequirement {
         return null;
     }
 
-    public int getExperienceOfAllPreviousLevels() {
-        return Arrays.stream(values())
-                .filter(requirement -> requirement.level < this.level)
-                .mapToInt(SkyBlockLevelRequirement::getExperience)
-                .sum();
-    }
-
     // Static utility methods
     public static Map<SkyBlockLevelRequirement, String> getAllPrefixChanges() {
         ensureLoaded();
-        Map<SkyBlockLevelRequirement, String> toReturn = new HashMap<>();
+        Map<SkyBlockLevelRequirement, String> toReturn = new LinkedHashMap<>();
 
         SkyBlockLevelRequirement last = getLevel(0);
         if (last == null) return toReturn;
@@ -188,17 +176,12 @@ public class SkyBlockLevelRequirement {
 
     public static SkyBlockLevelRequirement getFromTotalXP(double xp) {
         ensureLoaded();
-        SkyBlockLevelRequirement toReturn = getLevel(0);
-        if (toReturn == null) return null;
-
-        for (SkyBlockLevelRequirement requirement : values()) {
-            if (xp < requirement.experience) {
-                return toReturn;
-            } else {
-                toReturn = requirement;
-            }
+        SkyBlockLevelRequirement reached = getLevel(0);
+        for (SkyBlockLevelRequirement requirement : LEVELS.values()) {
+            if (xp < requirement.experience) break;
+            reached = requirement;
         }
-        return toReturn;
+        return reached;
     }
 
     // Reload method for runtime configuration changes

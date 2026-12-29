@@ -403,11 +403,6 @@ class InfernoDemonlordSimulationTest {
                 public double xpReward() {
                     return skyBlockXp;
                 }
-
-                @Override
-                public boolean shouldDisplayMessage(SkyBlockPlayer player) {
-                    return false;
-                }
             });
             // Infernal Ruler and Warrior
             for (String attribute : List.of("E18", "E27")) {

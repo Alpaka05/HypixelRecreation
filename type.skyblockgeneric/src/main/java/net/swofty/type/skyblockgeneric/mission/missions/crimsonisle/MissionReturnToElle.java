@@ -37,4 +37,9 @@ public class MissionReturnToElle extends SkyBlockMission {
     public Set<RegionType> getValidRegions() {
         return Set.of(RegionType.DRAGONTAIL, RegionType.DRAGONTAIL_TOWNSQUARE, RegionType.CHIEFS_HUT, RegionType.SCARLETON, RegionType.SCARLETON_PLAZA, RegionType.SCARLETON_COMMUNITY_CENTER);
     }
+
+    @Override
+    public Double getAttachedSkyBlockXP() {
+        return 5D;
+    }
 }
