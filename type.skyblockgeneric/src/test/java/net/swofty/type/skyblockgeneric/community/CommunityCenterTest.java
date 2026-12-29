@@ -4,24 +4,34 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.network.packet.server.SendablePacket;
 import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
+import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
+import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
+import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentTestPlayer;
+import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
+import net.swofty.type.skyblockgeneric.skilltree.SkillTreeType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CommunityCenterTest {
@@ -142,5 +152,78 @@ class CommunityCenterTest {
         assertEquals(0, CommunityUpgrades.collectAllowance(player, now));
         assertEquals(10_000, CommunityUpgrades.collectAllowance(player, now + DAY));
         assertEquals(coins + 20_000, player.getCoins());
+    }
+
+    @Test
+    void someUpgradesAreCheaperToSkip() {
+        CommunityUpgrades.start(player, CommunityUpgrade.ISLAND_SIZE, now);
+        assertEquals(144, CommunityUpgrades.getSkipPrice(player, CommunityUpgrade.ISLAND_SIZE, now));
+        CommunityUpgrades.start(player, CommunityUpgrade.SACK_OF_SACKS, now);
+        assertEquals(360, CommunityUpgrades.getSkipPrice(player, CommunityUpgrade.SACK_OF_SACKS, now));
+    }
+
+    @Test
+    void coopSlotsAreActiveAtOnce() {
+        assertFalse(CommunityUpgrades.start(player, CommunityUpgrade.COOP_SLOTS, now));
+        player.setGems(1200);
+        assertTrue(CommunityUpgrades.start(player, CommunityUpgrade.COOP_SLOTS, now));
+        assertTrue(CommunityUpgrades.start(player, CommunityUpgrade.COOP_SLOTS, now));
+        assertEquals(2, CommunityUpgrades.getLevel(player, CommunityUpgrade.COOP_SLOTS));
+        assertNull(CommunityUpgrades.getUnderway(player, CommunityUpgrade.Scope.PROFILE));
+        assertEquals(0, player.getGems());
+    }
+
+    @Test
+    void elizabethGivesHerGemsOnlyOnce() {
+        CommunityUpgrades.collectWelcomeGems(player);
+        CommunityUpgrades.collectWelcomeGems(player);
+        assertEquals(75, player.getGems());
+    }
+
+    @Test
+    void treeSlotsAreUnlockedPerTree() {
+        assertEquals(2, LoadoutManager.unlockedTreeSlots(player, SkillTreeType.HOTM));
+        assertFalse(LoadoutManager.switchTree(player, SkillTreeType.HOTM, 2));
+        player.setGems(150);
+        CommunityUpgrades.start(player, CommunityUpgrade.HOTM_SLOTS, now - 6 * DAY);
+        CommunityUpgrades.claim(player, CommunityUpgrade.HOTM_SLOTS, now);
+        assertEquals(3, LoadoutManager.unlockedTreeSlots(player, SkillTreeType.HOTM));
+        assertEquals(2, LoadoutManager.unlockedTreeSlots(player, SkillTreeType.HOTF));
+        assertTrue(LoadoutManager.switchTree(player, SkillTreeType.HOTM, 2));
+    }
+
+    @Test
+    void theOldUpgradesCostSixThousandAndFiftyGems() {
+        int gems = EnumSet.range(CommunityUpgrade.ISLAND_SIZE, CommunityUpgrade.GARDEN_FARMING_FORTUNE).stream()
+                .flatMap(upgrade -> upgrade.getTiers().stream()).mapToInt(CommunityUpgrade.Tier::gems).sum();
+        assertEquals(6050, gems);
+    }
+
+    @Test
+    void twelveProfileTiersAreFree() {
+        long free = Arrays.stream(CommunityUpgrade.values())
+                .filter(upgrade -> upgrade.getScope() == CommunityUpgrade.Scope.PROFILE)
+                .flatMap(upgrade -> upgrade.getTiers().stream()).filter(tier -> tier.gems() == 0).count();
+        assertEquals(12, free);
+    }
+
+    @Test
+    void theGardenUpgradeOnlyWorksInTheGarden() {
+        CommunityUpgrades.start(player, CommunityUpgrade.GARDEN_FARMING_FORTUNE, now - 3 * DAY);
+        CommunityUpgrades.claim(player, CommunityUpgrade.GARDEN_FARMING_FORTUNE, now);
+        EquipmentTestPlayer.setServer(ServerType.SKYBLOCK_HUB);
+        assertEquals(0, BoosterCookies.getStatistics(player).getOverall(ItemStatistic.FARMING_FORTUNE));
+        EquipmentTestPlayer.setServer(ServerType.SKYBLOCK_GARDEN);
+        assertEquals(4, BoosterCookies.getStatistics(player).getOverall(ItemStatistic.FARMING_FORTUNE));
+        EquipmentTestPlayer.setServer(ServerType.SKYBLOCK_HUB);
+    }
+
+    @Test
+    void cookieEaterPaysAShareOfTheBitsUpFront() throws IOException {
+        AttributeRegistry.load(Path.of("../configuration/skyblock/shards.yml"));
+        player.getHuntingData().getSyphoned().put("R25", 1);
+        BoosterCookies.consume(player, now);
+        assertEquals(240, player.getBits());
+        assertEquals(4560, BoosterCookies.getAvailable(player));
     }
 }

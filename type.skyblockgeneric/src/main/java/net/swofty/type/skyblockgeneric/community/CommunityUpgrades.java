@@ -2,6 +2,9 @@ package net.swofty.type.skyblockgeneric.community;
 
 import lombok.experimental.UtilityClass;
 import net.swofty.type.generic.data.datapoints.DatapointMapStringLong;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,11 +21,16 @@ import java.util.Map;
 public class CommunityUpgrades {
     private static final String READY_AT = ".readyAt";
     private static final String LAST_ALLOWANCE = "COINS_ALLOWANCE.lastDay";
-    private static final int SKIP_GEMS_PER_HOUR = 6;
+    private static final String WELCOME_GEMS = "WELCOME_GEMS";
+    private static final int WELCOME_GEMS_AMOUNT = 75;
     private static final int ALLOWANCE_PER_LEVEL = 10_000;
 
     public static int getLevel(SkyBlockPlayer player, CommunityUpgrade upgrade) {
-        return (int) read(player, upgrade.getScope(), upgrade.name());
+        return getLevel(player.getSkyblockDataHandler(), upgrade);
+    }
+
+    public static int getLevel(SkyBlockDataHandler data, CommunityUpgrade upgrade) {
+        return (int) read(data, upgrade.getScope(), upgrade.name());
     }
 
     /**
@@ -49,6 +57,7 @@ public class CommunityUpgrades {
         if (tier == null || getUnderway(player, upgrade.getScope()) != null) return false;
         if (!CommunityShop.spendGems(player, tier.gems())) return false;
         write(player, upgrade.getScope(), Map.of(upgrade.name() + READY_AT, now + Duration.ofDays(tier.days()).toMillis()));
+        if (tier.days() == 0) claim(player, upgrade, now);
         return true;
     }
 
@@ -58,6 +67,7 @@ public class CommunityUpgrades {
         write(player, upgrade.getScope(), Map.of(
                 upgrade.name() + READY_AT, 0L,
                 upgrade.name(), getLevel(player, upgrade) + 1L));
+        awardExperience(player);
         if (upgrade == CommunityUpgrade.ISLAND_SIZE && player.getSkyBlockIsland() != null) {
             player.getSkyBlockIsland().updateSize(player);
         }
@@ -72,8 +82,10 @@ public class CommunityUpgrades {
     }
 
     public static int getSkipPrice(SkyBlockPlayer player, CommunityUpgrade upgrade, long now) {
+        CommunityUpgrade.Tier tier = getNextTier(player, upgrade);
+        if (tier == null) return 0;
         long left = Math.max(0, getReadyAt(player, upgrade) - now);
-        return (int) Math.ceilDiv(left, Duration.ofHours(1).toMillis()) * SKIP_GEMS_PER_HOUR;
+        return (int) Math.ceilDiv(left, Duration.ofHours(1).toMillis()) * tier.skipGemsPerHour();
     }
 
     public static boolean skip(SkyBlockPlayer player, CommunityUpgrade upgrade, long now) {
@@ -95,22 +107,47 @@ public class CommunityUpgrades {
         return coins;
     }
 
+    /**
+     * Hands out the gems of the first talk with Elizabeth, once per account.
+     */
+    public static void collectWelcomeGems(SkyBlockPlayer player) {
+        if (read(player, CommunityUpgrade.Scope.ACCOUNT, WELCOME_GEMS) > 0) return;
+        write(player, CommunityUpgrade.Scope.ACCOUNT, Map.of(WELCOME_GEMS, 1L));
+        player.addGems(WELCOME_GEMS_AMOUNT);
+    }
+
+    /**
+     * Covers every claimed tier, because co-op members share upgrades that only one of them claimed.
+     */
+    public static void awardExperience(SkyBlockPlayer player) {
+        for (CommunityUpgrade upgrade : CommunityUpgrade.values()) {
+            for (int level = 1; level <= getLevel(player, upgrade); level++) {
+                SkyBlockLevelCauseAbstr cause = SkyBlockLevelCause.getCommunityUpgradeCause(upgrade, level);
+                if (cause != null) player.getSkyBlockExperience().addExperience(cause);
+            }
+        }
+    }
+
     // Small numbers come back from the database as integers
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static long read(SkyBlockPlayer player, CommunityUpgrade.Scope scope, String key) {
-        Map<String, ? extends Number> values = (Map) datapoint(player, scope).getValue();
+    private static long read(SkyBlockDataHandler data, CommunityUpgrade.Scope scope, String key) {
+        Map<String, ? extends Number> values = (Map) datapoint(data, scope).getValue();
         Number value = values.get(key);
         return value == null ? 0 : value.longValue();
     }
 
+    private static long read(SkyBlockPlayer player, CommunityUpgrade.Scope scope, String key) {
+        return read(player.getSkyblockDataHandler(), scope, key);
+    }
+
     private static void write(SkyBlockPlayer player, CommunityUpgrade.Scope scope, Map<String, Long> changes) {
-        DatapointMapStringLong datapoint = datapoint(player, scope);
+        DatapointMapStringLong datapoint = datapoint(player.getSkyblockDataHandler(), scope);
         Map<String, Long> values = new HashMap<>(datapoint.getValue());
         values.putAll(changes);
         datapoint.setValue(values);
     }
 
-    private static DatapointMapStringLong datapoint(SkyBlockPlayer player, CommunityUpgrade.Scope scope) {
-        return player.getSkyblockDataHandler().get(scope.getData(), DatapointMapStringLong.class);
+    private static DatapointMapStringLong datapoint(SkyBlockDataHandler data, CommunityUpgrade.Scope scope) {
+        return data.get(scope.getData(), DatapointMapStringLong.class);
     }
 }

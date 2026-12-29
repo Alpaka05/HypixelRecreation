@@ -4,6 +4,7 @@ import lombok.NonNull;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.crimson.KuudraCollection;
 import net.swofty.type.skyblockgeneric.crimson.ReputationTier;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
@@ -75,6 +76,15 @@ public class SkyBlockLevelCause {
 
         for (BayouChapter chapter : BayouChapter.values()) {
             CAUSES.put("bayou-chapter-" + chapter.name(), new BayouChapterLevelCause(chapter));
+        }
+
+        // Register the free tiers of the community shop's profile upgrades
+        for (CommunityUpgrade upgrade : CommunityUpgrade.values()) {
+            if (upgrade.getScope() != CommunityUpgrade.Scope.PROFILE) continue;
+            for (int level = 1; level <= upgrade.getTiers().size(); level++) {
+                if (upgrade.getTiers().get(level - 1).gems() > 0) continue;
+                CAUSES.put(communityUpgradeKey(upgrade, level), new FixedLevelCause(10));
+            }
         }
 
         // Register all collection causes
@@ -251,6 +261,14 @@ public class SkyBlockLevelCause {
 
     private static String slayerKey(SlayerType type, int level) {
         return "slayer-" + type.name() + "-" + level;
+    }
+
+    public static @Nullable SkyBlockLevelCauseAbstr getCommunityUpgradeCause(CommunityUpgrade upgrade, int level) {
+        return CAUSES.get(communityUpgradeKey(upgrade, level));
+    }
+
+    private static String communityUpgradeKey(CommunityUpgrade upgrade, int level) {
+        return "community-upgrade-" + upgrade.name() + "-" + level;
     }
 
     public static @Nullable SkyBlockLevelCauseAbstr getCause(String key) {

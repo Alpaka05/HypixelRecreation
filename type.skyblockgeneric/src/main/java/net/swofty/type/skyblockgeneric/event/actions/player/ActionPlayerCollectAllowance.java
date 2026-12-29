@@ -16,6 +16,7 @@ public class ActionPlayerCollectAllowance implements HypixelEventClass {
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
         int coins = CommunityUpgrades.collectAllowance(player, System.currentTimeMillis());
         if (coins > 0) player.sendMessage("<a>You received <6>{:,} coins <a>from your daily Coins Allowance!", coins);
+        CommunityUpgrades.awardExperience(player);
         if (player.getSkyBlockIsland() != null) player.getSkyBlockIsland().updateSize(player);
     }
 }
