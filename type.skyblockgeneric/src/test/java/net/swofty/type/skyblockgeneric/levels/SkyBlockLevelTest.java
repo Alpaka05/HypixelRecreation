@@ -1,12 +1,6 @@
 package net.swofty.type.skyblockgeneric.levels;
 
-import net.minestom.server.MinecraftServer;
-import net.minestom.server.network.packet.server.SendablePacket;
-import net.minestom.server.network.player.GameProfile;
-import net.minestom.server.network.player.PlayerConnection;
-import net.swofty.commons.YamlFileUtils;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -14,13 +8,10 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience.PlayerSkyBlockExperience;
-import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
-import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.levels.causes.FixedLevelCause;
 import net.swofty.type.skyblockgeneric.levels.causes.LevelCause;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
-import net.swofty.type.skyblockgeneric.slayer.SlayerRegistry;
 import net.swofty.type.skyblockgeneric.slayer.SlayerTier;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -29,15 +20,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
 import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.SocketAddress;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -49,33 +36,13 @@ class SkyBlockLevelTest {
     private SkyBlockPlayer player;
 
     @BeforeAll
-    @SuppressWarnings("unchecked")
     static void loadLikeTheServer() throws IOException {
-        MinecraftServer.init();
-        if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
-        List<Map<String, Object>> pets = (List<Map<String, Object>>) YamlFileUtils.loadYaml(new File("./configuration/skyblock/items/pets.yml")).get("items");
-        pets.stream().filter(pet -> "BEE_PET".equals(pet.get("id"))).forEach(ItemConfigParser::parseItem);
-        SkyBlockLevelRequirement.loadFromYaml();
-        SlayerRegistry.loadAll();
-        FishingRegistry.loadAll();
-        SkyBlockLevelCause.initializeCauses();
+        LevelTestServer.load();
     }
 
     @BeforeEach
     void createPlayer() {
-        player = new SkyBlockPlayer(new GameProfile(UUID.randomUUID(), "LevelTest"), new PlayerConnection() {
-            @Override
-            public void sendPacket(SendablePacket packet) {
-            }
-
-            @Override
-            public SocketAddress getRemoteAddress() {
-                return new InetSocketAddress(0);
-            }
-        });
-        SkyBlockDataHandler handler = SkyBlockDataHandler.initUserWithDefaultData(player.getUuid(), UUID.randomUUID());
-        for (SkyBlockDataHandler.Data data : SkyBlockDataHandler.Data.values()) handler.get(data).setUser(null);
-        PlayerDataService.store(SkyBlockDomain.KEY, player.getUuid(), handler);
+        player = LevelTestServer.player();
     }
 
     @AfterEach
@@ -262,8 +229,6 @@ class SkyBlockLevelTest {
         long start = System.nanoTime();
         for (int i = 0; i < 100; i++) experience.refreshAll();
         double millis = (System.nanoTime() - start) / 100 / 1e6;
-        System.out.println("refresh of an empty profile: " + millis + " ms, steps: "
-                + java.util.Arrays.stream(SkyBlockLevelTask.values()).mapToInt(task -> task.getSteps().size()).sum());
         assertTrue(millis < 10, millis + " ms");
     }
 }
