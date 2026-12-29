@@ -11,7 +11,10 @@ import net.swofty.type.generic.data.datapoints.DatapointRank;
 import net.swofty.type.generic.data.mongodb.ProfilesDatabase;
 import net.swofty.type.generic.data.mongodb.UserDatabase;
 import net.swofty.type.generic.user.categories.Rank;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
+import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
 import net.swofty.type.skyblockgeneric.data.ProfileSwitcher;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.monogdb.CoopDatabase;
 import net.swofty.type.skyblockgeneric.data.monogdb.IslandDatabase;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -102,7 +105,7 @@ public final class IslandVisits {
             player.sendMessage("<c>You were kicked from this island!");
             return false;
         }
-        if (!player.getRank().isStaff() && island.getGuests().size() >= getGuestLimit(getHighestRank(visit))) {
+        if (!player.getRank().isStaff() && isFull(island, visit)) {
             island.releaseUnloaded();
             player.sendMessage("<c>This island is full!");
             return false;
@@ -132,7 +135,15 @@ public final class IslandVisits {
         player.setReadyForEvents();
     }
 
-    static int getGuestLimit(Rank rank) {
+    private static boolean isFull(SkyBlockIsland island, Visit visit) {
+        int guests = island.getGuests().size();
+        int rankLimit = getGuestLimit(getHighestRank(visit));
+        if (guests < rankLimit) return false;
+        SkyBlockDataHandler profile = SkyBlockDataHandler.getProfileOfOfflinePlayer(visit.owner(), visit.profileId());
+        return guests >= rankLimit + CommunityUpgrades.getLevel(profile, CommunityUpgrade.GUESTS_LIMIT);
+    }
+
+    public static int getGuestLimit(Rank rank) {
         return switch (rank) {
             case STAFF, YOUTUBE -> 15;
             case MVP_PLUS_PLUS -> 7;

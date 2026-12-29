@@ -6,7 +6,6 @@ import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.type.hub.gui.elizabeth.GUIBitsShop;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
@@ -17,9 +16,12 @@ import net.swofty.type.generic.user.HypixelPlayer;
 public class GUIBitsConfirmBuy extends HypixelInventoryGUI {
 
     private final CommunityShopItem item;
-    public GUIBitsConfirmBuy(CommunityShopItem item) {
+    private final HypixelInventoryGUI shop;
+
+    public GUIBitsConfirmBuy(CommunityShopItem item, HypixelInventoryGUI shop) {
         super("Confirm", InventoryType.CHEST_3_ROW);
         this.item = item;
+        this.shop = shop;
     }
 
     public void onOpen(InventoryGUIOpenEvent e) {
@@ -30,7 +32,7 @@ public class GUIBitsConfirmBuy extends HypixelInventoryGUI {
             public void run(InventoryPreClickEvent e, HypixelPlayer p) {
                 SkyBlockPlayer player = (SkyBlockPlayer) p; 
                 item.buy(player);
-                new GUIBitsShop().open(player);
+                shop.open(player);
             }
 
             @Override
@@ -39,7 +41,7 @@ public class GUIBitsConfirmBuy extends HypixelInventoryGUI {
                 return ItemStacks.item(Material.LIME_TERRACOTTA, """
                         <a>Confirm
                         <7>Buying: {}
-                        <7>Cost: <b>{:,}""", item.createItem().getDisplayName(), item.getPrice());
+                        <7>Cost: <b>{:,} Bits""", item.createItem().getDisplayNameText(), item.getPrice());
             }
         });
         set(new GUIClickableItem(15) {
