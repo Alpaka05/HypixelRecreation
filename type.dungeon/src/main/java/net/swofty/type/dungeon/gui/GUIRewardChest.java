@@ -6,7 +6,7 @@ import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.text.Text;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
-import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
+import net.swofty.dungeons.catacombs.loot.CatacombsLoot;
 import net.swofty.type.dungeon.run.CatacombsGame;
 import net.swofty.type.dungeon.run.DungeonMember;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
@@ -37,7 +37,7 @@ public class GUIRewardChest extends StatelessView {
     public void layout(ViewLayout<DefaultState> layout, DefaultState state, ViewContext ctx) {
         Components.fill(layout);
         Components.close(layout, 49);
-        List<FloorOneLoot.Reward> rewards = member.getChests().get(chest);
+        List<CatacombsLoot.Reward> rewards = member.getChests().get(chest);
         List<Text> lore = new ArrayList<>();
         lore.add(Text.of("<7>Purchase this chest to receive the"));
         lore.add(Text.of("<7>rewards above. You can only open one"));
@@ -45,7 +45,7 @@ public class GUIRewardChest extends StatelessView {
         lore.add(Text.literal(" "));
         lore.add(Text.of("<7>Contents"));
         int slot = FIRST_REWARD_SLOT;
-        for (FloorOneLoot.Reward reward : rewards) {
+        for (CatacombsLoot.Reward reward : rewards) {
             Text text = CatacombsGame.rewardText(reward);
             if (text == null) continue;
             lore.add(text);
@@ -63,9 +63,9 @@ public class GUIRewardChest extends StatelessView {
         });
     }
 
-    private static Material icon(FloorOneLoot.Reward reward) {
+    private static Material icon(CatacombsLoot.Reward reward) {
         return switch (reward.id()) {
-            case FloorOneLoot.UNDEAD_ESSENCE, FloorOneLoot.WITHER_ESSENCE -> Material.WITHER_SKELETON_SKULL;
+            case CatacombsLoot.UNDEAD_ESSENCE, CatacombsLoot.WITHER_ESSENCE -> Material.WITHER_SKELETON_SKULL;
             default -> CatacombsGame.item(reward).getMaterial();
         };
     }

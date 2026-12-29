@@ -8,8 +8,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** A dungeon enemy with a player model. No skins are available for them, so they show the default one. */
 public class CatacombsHumanMob extends CatacombsMob implements MobPlayerSkin {
-    public CatacombsHumanMob(CatacombsGame game, Stats stats, String name, Runnable onDeath) {
-        super(game, EntityType.PLAYER, stats, name, Behaviour.MELEE, onDeath);
+    public CatacombsHumanMob(CatacombsGame game, Stats stats, String name, Behaviour behaviour, Runnable onDeath) {
+        super(game, EntityType.PLAYER, stats, name, behaviour, onDeath);
     }
 
     @Override

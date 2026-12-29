@@ -7,7 +7,7 @@ import net.minestom.server.entity.EntityType;
 import net.minestom.server.instance.Instance;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 
-/** Bonzo's skulls and balloons: straight flight, hurts the first living player it touches. */
+/** A boss' skulls, balloons and other shots: straight flight, hurts the first living player it touches. */
 public class DungeonProjectile extends Entity {
     private static final int MAX_AGE_TICKS = 80;
     private final CatacombsMob shooter;
