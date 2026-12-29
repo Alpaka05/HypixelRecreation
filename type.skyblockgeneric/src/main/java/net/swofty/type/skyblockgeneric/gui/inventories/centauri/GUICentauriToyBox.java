@@ -68,6 +68,7 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
                 (p, amount) -> updateGarden(p, garden -> garden.setExperience(garden.getExperience() + (long) amount)));
         action(layout, 32, Material.MAGMA_CREAM, "<6>Max Kuudra", "<8>No keys required.", "<7>Complete every Kuudra Tier once.", p -> KuudraTier.INFERNAL.addCompletion(p));
         action(layout, 33, Material.WITHER_SKELETON_SKULL, "<c>Max Catacombs", "<8>Watch out for the Watcher.", "<7>Complete every floor and reach <c>Catacombs 50<7>.", this::maxCatacombs);
+        action(layout, 34, Material.REDSTONE_BLOCK, "<6>Max Accessory Bag", "<8>Jacobus hates this trick.", "<7>Fill your bag with the best accessories.", CentauriAccessoryMaximizer::maximize);
         info(layout, 50, Material.OAK_SIGN, "<a>Got Suggestions?", "<7>Share Alpha Network utility ideas in our discord!");
         Components.back(layout, 48, ctx);
         Components.close(layout, 49);

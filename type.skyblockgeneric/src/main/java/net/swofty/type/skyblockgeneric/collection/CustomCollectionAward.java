@@ -4,8 +4,8 @@ import lombok.Getter;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Getter
 public enum CustomCollectionAward {
@@ -86,7 +86,8 @@ public enum CustomCollectionAward {
     MANGROVE_FORAGING_LEVEL_CAP("<a>Foraging Level Cap <7>(+1)"),
     ;
 
-    public static final Map<CustomCollectionAward, Map.Entry<ItemType, Integer>> AWARD_CACHE = new HashMap<>();
+    /** Filled from several threads at once. */
+    public static final Map<CustomCollectionAward, Map.Entry<ItemType, Integer>> AWARD_CACHE = new ConcurrentHashMap<>();
 
     private final Text display;
 
