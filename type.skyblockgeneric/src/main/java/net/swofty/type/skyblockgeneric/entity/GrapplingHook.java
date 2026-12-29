@@ -67,7 +67,7 @@ public class GrapplingHook extends Entity {
         player.setVelocity(pull(player.getPosition(), active.getPosition(), power));
     }
 
-    static Vec pull(Pos from, Pos hook, double power) {
+    public static Vec pull(Pos from, Pos hook, double power) {
         Vec rope = hook.sub(from).asVec();
         if (rope.isZero()) return Vec.ZERO;
         double speed = Math.min(MAX_PULL, rope.length() * PULL_PER_BLOCK) * power;

@@ -70,6 +70,11 @@ public class AshfangMob extends CrimsonMinibossMob {
     }
 
     @Override
+    public boolean isGrappleable() {
+        return false;
+    }
+
+    @Override
     public List<TargetSelector> getTargetSelectors() {
         return List.of();
     }
@@ -215,6 +220,11 @@ public class AshfangMob extends CrimsonMinibossMob {
         }
 
         protected abstract boolean isVulnerableTo(Damage damage);
+
+        @Override
+        public boolean isGrappleable() {
+            return false;
+        }
 
         private void beAbsorbed() {
             if (absorbed) return;

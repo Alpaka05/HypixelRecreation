@@ -154,6 +154,11 @@ public final class SlayerBossMob extends SkyBlockMob {
     }
 
     @Override
+    public boolean isGrappleable() {
+        return false;
+    }
+
+    @Override
     public boolean hasCollision() {
         return !frozen;
     }

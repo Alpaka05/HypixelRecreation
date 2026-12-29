@@ -49,10 +49,11 @@ public class ActionItemAbilityBlockRightUse implements HypixelEventClass {
     }
 
     /**
-     * The client flattens or tills these blocks on its own and then never sends the item-use packet that
-     * {@link ActionItemAbilityRightUse} listens for.
+     * The client flattens or tills these blocks, or tries to place the tripwire hook, on its own and then
+     * never sends the item-use packet that {@link ActionItemAbilityRightUse} listens for.
      */
     private static boolean consumesUseOnBlock(Material material, PlayerBlockInteractEvent event) {
+        if (material == Material.TRIPWIRE_HOOK) return true;
         if (event.getBlockFace() == BlockFace.BOTTOM) return false;
         Set<String> tillable = switch (material.key().value()) {
             case String name when name.endsWith("_shovel") -> FLATTENED_BY_SHOVEL;
