@@ -77,14 +77,4 @@ public abstract class CrimsonBlazeMob extends BestiaryMob implements RegionPopul
     public long damageCooldown() {
         return 500;
     }
-
-    @Override
-    public int getMaxBestiaryTier() {
-        return 15;
-    }
-
-    @Override
-    public int getBestiaryBracket() {
-        return 4;
-    }
 }

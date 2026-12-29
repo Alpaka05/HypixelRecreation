@@ -35,7 +35,7 @@ public class MobShinyPig extends ProfiledBestiaryMob {
                     new MobLootTable.Drop(ItemType.ENCHANTED_GRILLED_PORK, 1, 0.4805, BestiaryDropRarity.LEGENDARY),
                     new MobLootTable.Drop(ItemType.BLOOD_GOD_CREST, 1, 0.0961, BestiaryDropRarity.LEGENDARY),
                     new MobLootTable.Drop(ItemType.POTATO_TALISMAN, 1, 0.0481, BestiaryDropRarity.RNGESUS)))
-            .gui(new GUIMaterial("621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4")).bestiary(15, 5).build();
+            .gui(new GUIMaterial("621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4")).build();
     private static final Set<RegionType> HOMES = Set.of(RegionType.VILLAGE, RegionType.FOREST, RegionType.MOUNTAIN);
     private static final int POPULATION = 4;
     private static final int YEAR_CHECK_TICKS = 100;

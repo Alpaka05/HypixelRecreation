@@ -118,6 +118,7 @@ public final class GardenPestHunt {
                         active.getPestId().equals(pest.getPestId()) && active.getSpawnedAt() == pest.getSpawnedAt()));
         GardenData.GardenPestsData pests = GardenGuiSupport.pests(player);
         pests.setStoredPests(pests.getStoredPests() + 1);
+        player.getBestiaryData().increase("PEST_" + pest.getPestId(), 1);
 
         String crop = GardenConfigRegistry.getString(definition(pest), "crop", "");
         ItemStatistics statistics = player.getStatistics().allStatistics();

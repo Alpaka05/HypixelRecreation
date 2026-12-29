@@ -43,16 +43,6 @@ public class MobSeer extends EndMob {
     }
 
     @Override
-    protected int endBestiaryTier() {
-        return 10;
-    }
-
-    @Override
-    protected int endBestiaryBracket() {
-        return 2;
-    }
-
-    @Override
     protected List<SkyBlockLootTable.LootRecord> endLoot() {
         return List.of(
                 drop(ItemType.ENDER_PEARL, 1, 2, 100),

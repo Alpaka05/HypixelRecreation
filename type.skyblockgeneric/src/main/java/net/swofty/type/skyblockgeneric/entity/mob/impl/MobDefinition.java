@@ -22,8 +22,6 @@ public record MobDefinition(
         List<MobType> mobTypes,
         SkyBlockLootTable lootTable,
         GUIMaterial guiMaterial,
-        int maxBestiaryTier,
-        int bestiaryBracket,
         RegionType targetRegion,
         boolean attacks,
         boolean targetsPlayers,
@@ -41,9 +39,6 @@ public record MobDefinition(
         }
         if (level < 1 || health <= 0 || damage < 0 || speed < 0) {
             throw new IllegalArgumentException("Mob stats must be non-negative and health/level must be positive");
-        }
-        if (maxBestiaryTier < 1 || bestiaryBracket < 1) {
-            throw new IllegalArgumentException("Bestiary tier and bracket must be positive");
         }
         if (population < 1) {
             throw new IllegalArgumentException("Population must be positive");
@@ -72,8 +67,6 @@ public record MobDefinition(
         private List<MobType> mobTypes = List.of();
         private SkyBlockLootTable lootTable;
         private GUIMaterial guiMaterial;
-        private int maxBestiaryTier = 5;
-        private int bestiaryBracket = 1;
         private RegionType targetRegion;
         private boolean attacks;
         private boolean targetsPlayers;
@@ -91,13 +84,12 @@ public record MobDefinition(
         public Builder types(MobType... values) { mobTypes = List.of(values); return this; }
         public Builder loot(SkyBlockLootTable value) { lootTable = value; return this; }
         public Builder gui(GUIMaterial value) { guiMaterial = value; return this; }
-        public Builder bestiary(int maxTier, int bracket) { maxBestiaryTier = maxTier; bestiaryBracket = bracket; return this; }
         public Builder behaviour(RegionType region, boolean attacks, boolean targetsPlayers) { targetRegion = region; this.attacks = attacks; this.targetsPlayers = targetsPlayers; return this; }
         public Builder population(int value) { population = value; return this; }
 
         public MobDefinition build() {
             return new MobDefinition(displayName, mobId, entityType, level, health, damage, speed, otherLoot,
-                    mobTypes, lootTable, guiMaterial, maxBestiaryTier, bestiaryBracket, targetRegion, attacks,
+                    mobTypes, lootTable, guiMaterial, targetRegion, attacks,
                     targetsPlayers, population);
         }
     }

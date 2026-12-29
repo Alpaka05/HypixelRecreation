@@ -68,7 +68,7 @@ public final class SpookyMobDefinitions {
                     drop(ItemType.GREEN_CANDY, 100, COMMON), drop(ItemType.PURPLE_CANDY, 100, COMMON),
                     drop(ItemType.SPOOKY_SHARD, 100, COMMON), drop(ItemType.MIDNIGHT_DYE, 0.01, RNGESUS)))
             .gui(new GUIMaterial("4c6570f1242992f6eba23ee582598c39e3e745383273deef8b3977583fe3cf5"))
-            .bestiary(15, 7).behaviour(null, true, false).build();
+            .behaviour(null, true, false).build();
 
     private static MobDefinition festivalMob(String id, String name, EntityType entityType, int level, long xp,
                                              int coins, int orbs, String head, double purpleCandyChance,
@@ -83,7 +83,7 @@ public final class SpookyMobDefinitions {
         return MobDefinition.builder(id, name, entityType).level(level).stats(SHIELDED_HITS, DAMAGE, 100)
                 .rewards(xp, coins, orbs).types(MobType.SPOOKY, MobType.SHIELDED)
                 .loot(new MobLootTable(id, drops.toArray(MobLootTable.Drop[]::new)))
-                .gui(new GUIMaterial(head)).bestiary(15, 6)
+                .gui(new GUIMaterial(head))
                 .behaviour(RegionType.WILDERNESS, true, true).population(POPULATION).build();
     }
 

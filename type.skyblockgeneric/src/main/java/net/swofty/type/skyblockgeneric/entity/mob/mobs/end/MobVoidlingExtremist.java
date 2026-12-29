@@ -43,16 +43,6 @@ public class MobVoidlingExtremist extends EndMob {
     }
 
     @Override
-    protected int endBestiaryTier() {
-        return 15;
-    }
-
-    @Override
-    protected int endBestiaryBracket() {
-        return 3;
-    }
-
-    @Override
     protected List<SkyBlockLootTable.LootRecord> endLoot() {
         return List.of(
                 drop(ItemType.ENDER_PEARL, 32, 32, 100),

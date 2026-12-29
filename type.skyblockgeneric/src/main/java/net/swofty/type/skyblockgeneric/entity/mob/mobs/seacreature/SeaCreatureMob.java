@@ -109,8 +109,6 @@ public final class SeaCreatureMob extends BestiaryMob {
     @Override public long damageCooldown() { return live().damageCooldownMs(); }
     @Override public @Nullable SkyBlockLootTable getLootTable() { return ability.dropsLoot() ? live().lootTable() : null; }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.FISHING; }
-    @Override public int getMaxBestiaryTier() { return live().bestiaryTiers(); }
-    @Override public int getBestiaryBracket() { return live().bestiaryBracket(); }
     @Override public String getMobID() { return live().id(); }
 
     @Override

@@ -31,7 +31,7 @@ dependencies {
 
 val testConfiguration by tasks.registering(Copy::class) {
     from(rootDir.resolve("configuration/skyblock")) {
-        include("shards.yml", "items/kuudra.yml", "items/crimson_faction_shop.yml", "levels/*.yml", "collections/*.yml")
+        include("shards.yml", "bestiary.yml", "items/kuudra.yml", "items/crimson_faction_shop.yml", "levels/*.yml", "collections/*.yml")
     }
     into(layout.buildDirectory.dir("tmp/test/configuration/skyblock"))
 }

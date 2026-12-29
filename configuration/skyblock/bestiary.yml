@@ -1,0 +1,522 @@
+brackets:
+  1: [20, 40, 60, 100, 200, 400, 800, 1400, 2000, 3000, 6000, 12000, 20000, 30000, 40000, 50000, 60000, 72000, 86000, 100000, 200000, 400000, 600000, 800000, 1000000]
+  2: [5, 10, 15, 25, 50, 100, 200, 350, 500, 750, 1500, 3000, 5000, 7500, 10000, 12500, 15000, 18000, 21500, 25000, 50000, 100000, 150000, 200000, 250000]
+  3: [4, 8, 12, 16, 20, 40, 80, 140, 200, 300, 600, 1200, 2000, 3000, 4000, 5000, 6000, 7200, 8600, 10000, 20000, 40000, 60000, 80000, 100000]
+  4: [2, 4, 6, 10, 15, 20, 25, 35, 50, 75, 150, 300, 500, 750, 1000, 1350, 1650, 2000, 2500, 3000, 5000, 10000, 15000, 20000, 25000]
+  5: [1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 60, 120, 200, 300, 400, 500, 600, 720, 860, 1000, 2000, 4000, 6000, 8000, 10000]
+  6: [1, 2, 3, 5, 7, 9, 12, 16, 20, 25, 50, 80, 125, 175, 250, 325, 425, 525, 625, 750, 1500, 3000, 4500, 6000, 7500]
+  7: [1, 2, 3, 5, 7, 9, 11, 14, 17, 20, 30, 40, 55, 75, 100, 150, 200, 275, 375, 500, 1000, 1500, 2000, 2500, 3000]
+  8: [1, 2, 3, 4, 5, 8, 11, 14, 17, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200]
+critter_brackets:
+  1: [1, 5, 10, 20, 35, 50, 65, 85, 105, 125]
+  2: [1, 5, 10, 15, 25, 40, 55, 70, 85, 100]
+  3: [1, 5, 10, 15, 20, 25, 35, 45, 60, 75]
+  4: [1, 3, 6, 10, 15, 20, 25, 30, 40, 50]
+  5: [1, 2, 3, 4, 6, 8, 10, 15, 20, 25]
+categories:
+  - id: YOUR_ISLAND
+    name: "<a>Your Island"
+    texture: c9c8881e42915a9d29bb61a16fb26d059913204d265df5b439b3d792acd56
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed on <a>Your Island<7>." ]
+    families:
+      - { name: "Bat", texture: 382fc3f71b41769376a9e92fe3adbaac3772b999b219c9d6b4680ba9983e527, bracket: 2, cap: 50, description: "Can be found hanging around.", mobs: [ BAT ] }
+      - { name: "Creeper", texture: a68224cf8ed4c03b457bf49beb6f544193679268b8421b01ffce6d27b25ac32d, bracket: 2, cap: 50, description: "Look out for their hiss!", mobs: [ CREEPER ] }
+      - { name: "Enderman", texture: 96c0b36d53fff69a49c7d6f3932f2b0fe948e032226d5e8045ec58408a36e951, bracket: 2, cap: 50, description: "Don't like making eye contact.", mobs: [ ENDERMAN ] }
+      - { name: "Skeleton", texture: 88eb68a4d38e9f446b8e99275f160302f366ef10216abf948487e582512bd0f3, bracket: 2, cap: 50, description: "Just a normal skelly.", mobs: [ SKELETON ] }
+      - { name: "Slime", texture: 895aeec6b842ada8669f846d65bc49762597824ab944f22f45bf3bbb941abe6c, bracket: 2, cap: 50, description: "World's loudest creatures.", mobs: [ SLIME ] }
+      - { name: "Spider", texture: cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1, bracket: 2, cap: 50, description: "Likes to climb.", mobs: [ SPIDER ] }
+      - { name: "Witch", texture: fce6604157fc4ab5591e4bcf507a749918ee9c41e357d47376e0ee7342074c90, bracket: 2, cap: 50, description: "Masters of alchemy.", mobs: [ WITCH ] }
+      - { name: "Zombie", texture: b3666d1bdf4558b0d16990b241e8185cbf58c3e03c24d904544e8cc65b1c38d1, bracket: 2, cap: 50, description: "Brains.", mobs: [ ZOMBIE_01, ZOMBIE_02 ] }
+  - id: HUB
+    name: "<a>Hub"
+    texture: d7cc6687423d0570d556ac53e0676cb563bbdd9717cd8269bdebed6f6d4e7bf8
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <a>Hub<7>." ]
+    families:
+      - { name: "Crypt Ghoul", texture: b3666d1bdf4558b0d16990b241e8185cbf58c3e03c24d904544e8cc65b1c38d1, bracket: 2, cap: 25000, description: "Long buried, newly unburied.", mobs: [ CRYPT_GHOUL ] }
+      - { name: "Golden Ghoul", color: "<6>", texture: 69be1cf0639c6b7db506686f26af222671ce52321e1c921b296933cd40ac4c62, bracket: 4, cap: 1000, description: "A ghoul that fell into molten gold.", mobs: [ GOLDEN_GHOUL ] }
+      - { name: "Graveyard Zombie", texture: b3666d1bdf4558b0d16990b241e8185cbf58c3e03c24d904544e8cc65b1c38d1, bracket: 1, cap: 200, description: "Brains.", mobs: [ GRAVEYARD_ZOMBIE ] }
+      - { name: "Old Wolf", texture: d359537c15534f61c1cd886bc118774ed22280e7cdab6613870160aad4ca39, bracket: 5, cap: 400, description: "Wolves older than the island itself.", mobs: [ OLD_WOLF ] }
+      - { name: "Shiny Pig", texture: 621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4, bracket: 5, cap: 400, description: "Found all around the Hub during the Year of the Pig!", mobs: [ SHINY_PIG ] }
+      - { name: "Wolf", texture: 69d1d3113ec43ac2961dd59f28175fb4718873c6c448dfca8722317d67, bracket: 3, cap: 4000, description: "Roaming the remains of a Castle far from its best days.", mobs: [ RUIN_WOLF ] }
+      - { name: "Zombie Villager", texture: e5e08a8776c1764c3fe6a6ddd412dfcb87f41331dad479ac96c21df4bf3ac89c, bracket: 1, cap: 200, description: "The real enemy isn't the dead - it's the living.", mobs: [ ZOMBIE_VILLAGER ] }
+  - id: THE_FARMING_ISLANDS
+    name: "<a>The Farming Islands"
+    texture: 4d3a6bd98ac1833c664c4909ff8d2dc62ce887bdcf3cc5b3848651ae5af6b
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in <a>The Farming", "<a>Islands<7>." ]
+    families:
+      - { name: "Chicken", texture: ca3582ce4889333dad329e4e24372a03a5daa2c34280c56256af5283edb043f8, bracket: 1, cap: 200, mobs: [ CHICKEN ] }
+      - { name: "Cow", texture: 5d6c6eda942f7f5f71c3161c7306f4aed307d82895f9d2b07ab4525718edc5, bracket: 1, cap: 200, description: "Natural predator of grass.", mobs: [ COW ] }
+      - { name: "Mushroom Cow", texture: a163bc416b8e6058f92b231e9a524b7fe118eb6e7eeab4ad16d1b52a3ec04fcd, bracket: 1, cap: 200 }
+      - { name: "Pig", texture: 621668ef7cb79dd9c22ce3d1f3f4cb6e2559893b6df4a469514e667c16aa4, bracket: 1, cap: 200, description: "Smells like Bacon.", mobs: [ PIG ] }
+      - { name: "Rabbit", texture: 8652c62a166203db8e1edee6039b4962224690b1e25b1fe00ca2338c2bf5fb78, bracket: 1, cap: 200 }
+      - { name: "Sheep", texture: 30f50394c6d7dbc03ea59fdf504020dc5d6548f9d3bc9dcac896bb5ca08587a, bracket: 1, cap: 200, mobs: [ SHEEP ] }
+  - id: GARDEN
+    name: "<b>Garden"
+    texture: f4880d2c1e7b86e87522e20882656f45bafd42f94932b2c5e0d6ecaa490cb4c
+    lore: [ "<7>View all of the <6>Pests <7>that you've", "<7>killed on the <b>Garden<7>." ]
+    pests: true
+    families:
+      - { name: "Beetle", texture: 70a1e836bf1968b2eaa4837227a19204f17295d870ee9e754bd6b6d60ddbed3c, bracket: 6, cap: 250, description: "A particularly gross pest.", mobs: [ PEST_BEETLE ] }
+      - { name: "Cricket", texture: a24c69f96ce556221e195c8ef2bfad71ebf7f95f5ae914a484a8d0ec21672674, bracket: 6, cap: 250, description: "Usually just a hop, skip, and a jump away.", mobs: [ PEST_CRICKET ] }
+      - { name: "Earthworm", texture: 6403ba4027a333d8d2fd32ab59d1cfdbaa7d908d80d2381db2a69cbe65450ad8, bracket: 6, cap: 250, description: "Big, scary, and pink.", mobs: [ PEST_EARTHWORM ] }
+      - { name: "Dragonfly", texture: 254aff4c0b2dce3a672349cc0ee9e6f3a9deebe4b3556e84611eca250a7821bf, bracket: 6, cap: 250, mobs: [ PEST_DRAGONFLY ] }
+      - { name: "Field Mouse", texture: f379e09252817314bd0b694f7d53b48af2c7fa8499109802a41bb294d2f93e3e, bracket: 7, cap: 100, mobs: [ PEST_FIELD_MOUSE ] }
+      - { name: "Fly", texture: 9d90e777826a52461368e26d1b2e19bfa1ba582d602483e545f4124d0f731842, bracket: 6, cap: 250, description: "A common pest, known for its big eyes.", mobs: [ PEST_FLY ] }
+      - { name: "Locust", texture: 4b24a482a32db1ea78fb98060b0c2fa4a373cbd18a68edddeb7419455a59cda9, bracket: 6, cap: 250, description: "Pretty loud, and pretty annoying.", mobs: [ PEST_LOCUST ] }
+      - { name: "Lunar Moth", texture: bee4fcc5aac27bdbb0be210df08b05bca5aebc89bf2821f608a55fd2cf0434be, bracket: 7, cap: 100 }
+      - { name: "Mite", texture: be6baf6431a9daa2ca604d5a3c26e9a761d5952f0817174a4fe0b764616e21ff, bracket: 6, cap: 250, description: "Try and you just mite.", mobs: [ PEST_MITE ] }
+      - { name: "Mosquito", texture: 52a9fe05bc663efcd12e56a3ccc5ec035bf577b78708548b6f4ffcf1d30eccfe, bracket: 6, cap: 250, description: "One of nature's most useless creatures.", mobs: [ PEST_MOSQUITO ] }
+      - { name: "Moth", texture: 65485c4b34e5b5470be94de100e61f7816f81bc5a11dfdf0eccf890172da5d0a, bracket: 6, cap: 250, description: "Fluttering around a Garden near you.", mobs: [ PEST_MOTH ] }
+      - { name: "Praying Mantis", texture: 1e04bb6367caa4e88f5fd0ee80f0745d137a6060223dbbc42a16471fdf64bb83, bracket: 6, cap: 250, mobs: [ PEST_PRAYING_MANTIS ] }
+      - { name: "Firefly", texture: 4ce79e90adf34718f313ec24d6c6135b69b3788c618498446ccc83ca640c0b14, bracket: 6, cap: 250, mobs: [ PEST_FIREFLY ] }
+      - { name: "Rat", texture: a8abb471db0ab78703011979dc8b40798a941f3a4dec3ec61cbeec2af8cffe8, bracket: 6, cap: 250, description: "Quick, yet nasty.", mobs: [ PEST_RAT ] }
+      - { name: "Slug", texture: 7a79d0fd677b54530961117ef84adc206e2cc5045c1344d61d776bf8ac2fe1ba, bracket: 6, cap: 250, description: "Methodical in movement, ineffective in survival.", mobs: [ PEST_SLUG ] }
+      - { name: "Timestalk Clone", texture: 1b9add43e0e770b7c4ccdcf6708f8b9e875ff13b2a75ab63ff69f2f0e57af9e5, bracket: 7, cap: 20 }
+      - { name: "Zombuddy", texture: b2c4994b7a1c45231b623b8245c117382b267c8856c57cffa2d808c241027a51, bracket: 7, cap: 100 }
+  - id: SPIDERS_DEN
+    name: "<c>Spider's Den"
+    texture: c754318a3376f470e481dfcd6c83a59aa690ad4b4dd7577fdad1c2ef08d8aee6
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <c>Spider's Den<7>." ]
+    families:
+      - { name: "Arachne", texture: cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1, bracket: 7, cap: 100, description: "The strongest spider in the den.", mobs: [ ARACHNE_300, ARACHNE_500 ] }
+      - { name: "Arachne's Brood", texture: cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1, bracket: 4, cap: 1000, description: "Brood of Arachne.", mobs: [ ARACHNE_BROOD_100, ARACHNE_BROOD_200 ] }
+      - { name: "Arachne's Keeper", texture: cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1, bracket: 6, cap: 250, description: "Keeper of Arachne.", mobs: [ ARACHNE_KEEPER ] }
+      - { name: "Broodmother", texture: cf0622b3998d42b34d5bc760bb2c83fdbc6e68fab05b7ea17b35097ed81190d6, bracket: 7, cap: 100, description: "The Broodmother to end all Broodmothers.", mobs: [ BROOD_MOTHER_SPIDER_12 ] }
+      - { name: "Dasher Spider", texture: cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1, bracket: 2, cap: 10000, description: "Dashingly striking, watch out for this spider's long jumps!", mobs: [ DASHER_SPIDER_04 ] }
+      - { name: "Flint Skeleton", texture: 88eb68a4d38e9f446b8e99275f160302f366ef10216abf948487e582512bd0f3, bracket: 4, cap: 1000, description: "These Skeletons just never stay dead.", mobs: [ RESPAWNING_SKELETON ] }
+      - { name: "Rain Slime", texture: 895aeec6b842ada8669f846d65bc49762597824ab944f22f45bf3bbb941abe6c, bracket: 4, cap: 1000, description: "These Slimes enjoy rain...and jumping to their deaths.", mobs: [ RAIN_SLIME ] }
+      - { name: "Silverfish", texture: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540, bracket: 2, cap: 10000, description: "Although weak alone, they find strength in numbers.", mobs: [ SILVERFISH ] }
+      - { name: "Spider Jockey", texture: 70939373cafe4b1f5397aafd09f3bb1663e7b629a41a75fbdc1860b6bf8b475f, bracket: 4, cap: 1000 }
+      - { name: "Splitter Spider", texture: 2acf69fc7af5497a1741891d1e5bf32b96ae0d6c0bbd3c14758ea44a03c57283, bracket: 4, cap: 3000, description: "If you think you've killed this spider, think again.", mobs: [ SPLITTER_SPIDER_02 ] }
+      - { name: "Voracious Spider", texture: 8300986ed0a04ea79904f6ae53f49ed3a0ff5b1df62bba622ecbd3777f156df8, bracket: 4, cap: 3000, description: "This spider is quite voracious.", mobs: [ VORACIOUS_SPIDER_10 ] }
+      - { name: "Weaver Spider", texture: 921438f646dc04515967e8195ccc3d31e23b02f9aa0ac914edc2822f98394b86, bracket: 4, cap: 3000, description: "Spins a web of lies.", mobs: [ WEAVER_SPIDER_03 ] }
+  - id: THE_END
+    name: "<d>The End"
+    texture: 7840b87d52271d2a755dedc82877e0ed3df67dcc42ea479ec146176b02779a5
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in <d>The End<7>." ]
+    families:
+      - { name: "Dragon", material: dragon_egg, bracket: 6, cap: 250 }
+      - { name: "Enderman", texture: 96c0b36d53fff69a49c7d6f3932f2b0fe948e032226d5e8045ec58408a36e951, bracket: 7, cap: 3000, description: "Not your mother's endermen.", mobs: [ ENDERMAN_42, ENDERMAN_45, ENDERMAN_50 ] }
+      - { name: "Endermite", texture: 5a1a0831aa03afb4212adcbb24e5dfaa7f476a1173fce259ef75a85855, bracket: 7, cap: 3000, description: "Hidden in the stone of The End.", mobs: [ ENDERMITE_37, ENDERMITE_40, NEST_ENDERMITE ] }
+      - { name: "End Stone Protector", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 8, cap: 100 }
+      - { name: "Obsidian Defender", material: obsidian, bracket: 7, cap: 3000, description: "Forged from the forces of hot and cold.", mobs: [ OBSIDIAN_DEFENDER ] }
+      - { name: "Voidling Extremist", color: "<d>", texture: eb07594e2df273921a77c101d0bfdfa1115abed5b9b2029eb496ceba9bdbb4b3, bracket: 4, cap: 1000, description: "The top lieutenants of the void heraldry.", mobs: [ VOIDLING_EXTREMIST ] }
+      - { name: "Voidling Fanatic", texture: e53b7bcd56f0b95f87dd79ed17636beb9d8346744014228ea2f6b110b148c1, bracket: 5, cap: 10000, description: "A step beyond zealotry.", mobs: [ VOIDLING_FANATIC ] }
+      - { name: "Seer", texture: daa8fc8de6417b48d48c80b443cf5326e3d9da4dbe9b25fcd49549d96168fc0, bracket: 7, cap: 3000, description: "Always watching.", mobs: [ SEER ] }
+      - { name: "Zealot", material: ender_chest, bracket: 5, cap: 10000, description: "Unwavering to their devotion to the Dragon.", mobs: [ ZEALOT, ZEALOT_BRUISER, SPECIAL_ZEALOT ] }
+  - id: CRIMSON_ISLE
+    name: "<c>Crimson Isle"
+    texture: c3687e25c632bce8aa61e0d64c24e694c3eea629ea944f4cf30dcfb4fbce071
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <c>Crimson Isle<7>." ]
+    families:
+      - { name: "Ashfang", texture: 3d2a5b4b109bd788edba0171d0aab8a55305ac2f56184df70a319cd488a36c3e, bracket: 7, cap: 100, description: "They also call themselves 'The Twins'.", mobs: [ ASHFANG_200 ] }
+      - { name: "Barbarian Duke X", texture: fee9fc7c181e2f630f6b1af85d4951359cafcfa82ff5ea3bc283e0e6088c6e54, bracket: 7, cap: 100, description: "He's got anger issues.", mobs: [ BARBARIAN_DUKE_X_200 ] }
+      - { name: "Bladesoul", texture: 7f5f3384384d7f03bf97a73099b0bafb72c538fc0415ac8613b664f87579a379, bracket: 7, cap: 100, description: "Used to be a prince.", mobs: [ BLADESOUL_200 ] }
+      - { name: "Blaze", texture: b78ef2e4cf2c41a2d14bfde9caff10219f5b1bf5b35a49eb51c6467882cb5f0, bracket: 4, cap: 1000, description: "They started the fire.", mobs: [ CRIMSON_BLAZE, MUTATED_BLAZE, BEZAL ] }
+      - { name: "Flaming Spider", texture: 5a65ef23ea35047150d33880473a47fe635f0c0e3c823bd76dc849cb02441655, bracket: 3, cap: 10000, description: "Can't stop burning.", mobs: [ FLAMING_SPIDER ] }
+      - { name: "Flare", texture: b78ef2e4cf2c41a2d14bfde9caff10219f5b1bf5b35a49eb51c6467882cb5f0, bracket: 3, cap: 10000, description: "Oh baby, a triple!", mobs: [ FLARE ] }
+      - { name: "Ghast", texture: de8a38e9afbd3da10d19b577c55c7bfd6b4f2e407e44d4017b23be9167abff02, bracket: 5, cap: 1000, description: "Their screams can be heard from miles away.", mobs: [ GHAST, DIVE_GHAST ] }
+      - { name: "Kada Knight", texture: 74e9c6e98582ffd8ff8feb3322cd1849c43fb16b158abb11ca7b42eda7743eb, bracket: 4, cap: 3000, description: "A short walk for you is a long walk for them.", mobs: [ KADA_KNIGHT ] }
+      - { name: "Mage Outlaw", color: "<5><l>", texture: ebec99b3a050fd277528407676366e20b92006ad88d14727a4d99eb8cb273b62, bracket: 7, cap: 100, description: "Ate too much Sulphur.", mobs: [ MAGE_OUTLAW_200 ] }
+      - { name: "Magma Boss", color: "<4><l>", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 7, cap: 100, description: "Like a Magma Cube, but bigger.", mobs: [ MAGMA_CUBE_BOSS_100 ] }
+      - { name: "Magma Cube", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 4, cap: 3000, description: "Like Slime, but hotter.", mobs: [ MAGMA_CUBE, PACK_MAGMA_CUBE ] }
+      - { name: "Magma Cube Rider", texture: 74e9c6e98582ffd8ff8feb3322cd1849c43fb16b158abb11ca7b42eda7743eb, bracket: 4, cap: 3000, description: "Relatively docile...until you push them.", mobs: [ MAGMA_CUBE_RIDER ] }
+      - { name: "Matcho", texture: ef2daabb78a1f7aa12d145d88c0ca46b9e856f5534e9286e555faf0c291f4fd5, bracket: 6, cap: 250, description: "Has quite an explosive temper.", mobs: [ MATCHO ] }
+      - { name: "Millennia-Aged Blaze", color: "<4>", texture: b78ef2e4cf2c41a2d14bfde9caff10219f5b1bf5b35a49eb51c6467882cb5f0, bracket: 4, cap: 1000, description: "Blazes rarely live past the age of 900.", mobs: [ MILLENNIA_AGED_BLAZE ] }
+      - { name: "Mushroom Bull", texture: a163bc416b8e6058f92b231e9a524b7fe118eb6e7eeab4ad16d1b52a3ec04fcd, bracket: 4, cap: 3000, description: "Born with digestive problems.", mobs: [ CHARGING_MUSHROOM_COW ] }
+      - { name: "Smoldering Blaze", texture: b78ef2e4cf2c41a2d14bfde9caff10219f5b1bf5b35a49eb51c6467882cb5f0, bracket: 3, cap: 10000, description: "It's on fire. But more than usual.", mobs: [ SMOLDERING_BLAZE ] }
+      - { name: "Tentacle", texture: 199c3470ba4317913717ab36b626aec0b563266e28b3a517d71e9a0af0c90f96, bracket: 6, cap: 250 }
+      - { name: "Vanquisher", color: "<5>", texture: 3f86b3affbf65a91faf084a0cd70e40455130ea99b2b3844d2510e1c8b3a5746, bracket: 6, cap: 250, description: "The embodiment of vengeful souls that come for revenge.", mobs: [ VANQUISHER ] }
+      - { name: "Wither Skeleton", texture: 7953b6c68448e7e6b6bf8fb273d7203acd8e1be19e81481ead51f45de59a8, bracket: 5, cap: 1000, description: "Keepers of the Crimson Isle.", mobs: [ WITHER_SKELETON ] }
+      - { name: "Wither Spectre", texture: 7f5f3384384d7f03bf97a73099b0bafb72c538fc0415ac8613b664f87579a379, bracket: 4, cap: 3000, description: "Hasn't seen light in ages.", mobs: [ WITHER_SPECTRE ] }
+  - id: DEEP_CAVERNS
+    name: "<b>Deep Caverns"
+    texture: 569a1f114151b4521373f34bc14c2963a5011cdc25a6554c48c708cd96ebfc
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <b>Deep Caverns<7>." ]
+    families:
+      - { name: "Emerald Slime", texture: 5774e86aa4cff792395b77add57b00bb1a102f8f0f0980f4d55b3d7aff1e6da9, bracket: 1, cap: 200, description: "It is said that these slimes absorb emeralds to grow larger.", mobs: [ EMERALD_SLIME_05, EMERALD_SLIME_10, EMERALD_SLIME_15 ] }
+      - { name: "Lapis Zombie", texture: e9f7979b25001087969d58c06e14d00b8dab57dab060b4c8b483c1b7f869940, bracket: 1, cap: 200, description: "These zombies adapted to their environment, using the lapis around them as a defense mechanism.", mobs: [ lapis_zombie ] }
+      - { name: "Miner Skeleton", texture: 836bbc4215cea1b6a484e893b116e73459ef36bffc622741e577e9493a41e6e, bracket: 1, cap: 200, description: "These skeletons have crafted gear from the diamonds around them - resulting in a look both fashionable and protective.", mobs: [ DIAMOND_SKELETON_15, DIAMOND_SKELETON_20 ] }
+      - { name: "Miner Zombie", texture: d28d9ff54188a1afee65b94f3bfcce321c643a34590c14b192b2e3ec2f525d3, bracket: 1, cap: 200, description: "Like their skeleton counterparts, these zombies have bedazzled themselves throughout the years.", mobs: [ DIAMOND_ZOMBIE_15, DIAMOND_ZOMBIE_20 ] }
+      - { name: "Redstone Piglin", texture: 74e9c6e98582ffd8ff8feb3322cd1849c43fb16b158abb11ca7b42eda7743eb, bracket: 1, cap: 200, mobs: [ REDSTONE_PIGMAN ] }
+      - { name: "Sneaky Creeper", texture: a68224cf8ed4c03b457bf49beb6f544193679268b8421b01ffce6d27b25ac32d, bracket: 2, cap: 50, description: "They be creepin'.", mobs: [ SNEAKY_CREEPER ] }
+  - id: DWARVEN_MINES
+    name: "<2>Dwarven Mines"
+    texture: 6b20b23c1aa2be0270f016b4c90d6ee6b8330a17cfef87869d6ad60b2ffbf3b5
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <2>Dwarven Mines<7>." ]
+    families:
+      - { name: "Diamond Goblin", texture: 81d2116827a41a713660bb52c9ba3bc6dd038175afb74a473b85f0cf60ff70e2, bracket: 8, cap: 50, description: "Does nothing but steal, even from its fellow goblins.", mobs: [ GOBLIN_2 ] }
+      - { name: "Ghost", texture: 981977918a1180e0dec879e6bcd1aa39494977bb913be2ab01aff1db1fa4, bracket: 2, cap: 25000 }
+      - { name: "Glacite Bowman", texture: d2a0057edd8e8480f0ea2a78c1ad88e401c4844f4458aeb4e33ac93a58b8c11a, bracket: 4, cap: 1000 }
+      - { name: "Glacite Caver", texture: d2a0057edd8e8480f0ea2a78c1ad88e401c4844f4458aeb4e33ac93a58b8c11a, bracket: 4, cap: 1000 }
+      - { name: "Glacite Mage", texture: d2a0057edd8e8480f0ea2a78c1ad88e401c4844f4458aeb4e33ac93a58b8c11a, bracket: 4, cap: 1000 }
+      - { name: "Glacite Mutt", texture: 69d1d3113ec43ac2961dd59f28175fb4718873c6c448dfca8722317d67, bracket: 4, cap: 1000 }
+      - { name: "Glacite Walker", material: packed_ice, bracket: 1, cap: 3000, description: "Guardians to the Gate to the icy caves below.", mobs: [ ICE_WALKER ] }
+      - { name: "Goblin", texture: 172850906b7f0d952c0e508073cc439fd3374ccf5b889c06f7e8d90cc0cc255c, bracket: 4, cap: 3000, description: "The Goblins have plagued the Dwarven Mines for centuries.", mobs: [ GOBLIN_WEAKLING_MELEE_2, GOBLIN_FIRESLINGER, GOBLIN_KNIFE_THROWER, GOBLIN_FLAMETHROWER ] }
+      - { name: "Goblin Raiders", texture: 172850906b7f0d952c0e508073cc439fd3374ccf5b889c06f7e8d90cc0cc255c, bracket: 4, cap: 1000, description: "If it moves, it gets smashed.", mobs: [ GOBLIN_RAIDER ] }
+      - { name: "Golden Goblin", texture: 29d9fbe74cbd9ebeda4d571a4176c66e298ec409dc10510f6ddf1496f48840b1, bracket: 6, cap: 250, description: "Take the things you love in life, and run with them.", mobs: [ GOBLIN ] }
+      - { name: "Littlefoot", texture: 6cce41cd32db68f699c281f83f20766c83c97fd49664eb8c7584b9f343d960d1, bracket: 2, cap: 50 }
+      - { name: "Powder Ghast", texture: de8a38e9afbd3da10d19b577c55c7bfd6b4f2e407e44d4017b23be9167abff02, bracket: 8, cap: 50 }
+      - { name: "Star Sentry", color: "<5>", texture: d87b8f3cf1c1014883276f230501d5af1397699071bfab1ee294c861722cc2f, bracket: 6, cap: 250 }
+      - { name: "Treasure Hoarder", texture: b2b12a814ced8af02cddf29a37e7f3011e430e8a18b38b706f27c6bd31650b65, bracket: 4, cap: 1000, description: "The real treasure was the gold we found along the way.", mobs: [ TREASURE_HOARDER ] }
+  - id: CRYSTAL_HOLLOWS
+    name: "<5>Crystal Hollows"
+    texture: 21dbe30b027acbceb612563bd877cd7ebb719ea6ed1399027dcee58bb9049d4a
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <5>Crystal", "<5>Hollows<7>." ]
+    families:
+      - { name: "Automaton", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 1, cap: 3000 }
+      - { name: "Bal", color: "<c><l>", texture: a1c97a06efde04d00287bf20416404ab2103e10f08623087e1b0c1264a1c0f0c, bracket: 6, cap: 250 }
+      - { name: "Boss Corleone", texture: faf0b0360f5629a38a074cd929b59f2769b2d0752a5d372c5469a372a567d918, bracket: 7, cap: 100 }
+      - { name: "Butterfly", color: "<e>", texture: 9fd806defdfdf59b1f2609c8ee364666de66127a623415b5430c9358c601ef7c, bracket: 7, cap: 100 }
+      - { name: "Grunt", texture: ef5e03b8de119f8589a808224cbea737f5dcf24235799b7378ac5bf06abf6dd4, bracket: 1, cap: 3000 }
+      - { name: "Key Guardian", texture: 9cc4ceba514d0f192ad43665ff07ffc1611b588f01f6bdd73d43e20b7c4adb24, bracket: 7, cap: 100 }
+      - { name: "Sludge", texture: 895aeec6b842ada8669f846d65bc49762597824ab944f22f45bf3bbb941abe6c, bracket: 1, cap: 3000 }
+      - { name: "Thyst", texture: 5a1a0831aa03afb4212adcbb24e5dfaa7f476a1173fce259ef75a85855, bracket: 5, cap: 400 }
+      - { name: "Stoneworm", texture: 81807fd066600290842afc30f0152ab9d8528312463c6b57c8db6503a9d95397, bracket: 6, cap: 250 }
+      - { name: "Yog", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 1, cap: 3000 }
+  - id: THE_PARK
+    name: "<3>The Park"
+    texture: a221f813dacee0fef8c59f76894dbb26415478d9ddfc44c2e708a6d3b7549b
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in <3>The Park<7>." ]
+    families:
+      - { name: "Park Spirits", color: "<b>", texture: 8f0b221786f193c06dd19a7875a903635113f84523927bb69764237fe20703de, bracket: 3, cap: 4000, mobs: [ PACK_SPIRIT, HOWLING_SPIRIT ] }
+      - { name: "Soul of the Alpha", color: "<3>", texture: 17ddc51faebda8a8e9101a900e1aef337819a8d0e3e915660f6f37df9a398a49, bracket: 5, cap: 400, description: "Ghastly leader of the pack.", mobs: [ SOUL_OF_THE_ALPHA ] }
+  - id: MOONGLADE_MARSH
+    name: "<2>Moonglade Marsh"
+    texture: a211ac81698c229d8ef2fae89f62a6a961b30d8b82b97161863090e90bff02a5
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <2>Moonglade", "<2>Marsh<7>." ]
+    families:
+      - { name: "Azure", texture: dc7590766e9370e9e6f2b998a34e93315d8d334eafc0f7e3894b9061d9e5c6d7, bracket: 1, critter: true, cap: 125 }
+      - { name: "Bambuleaf", texture: c5d80d20d21e2ca37f68df91aff9974cb51a9d590c0fa141b544d7ef90568232, bracket: 2, critter: true, cap: 100 }
+      - { name: "Birries", texture: 987035f5352334c2cba6ac4c65c2b9059739d6d0e839c1dd98d75d2e77957847, bracket: 1, critter: true, cap: 125 }
+      - { name: "Bogged", texture: a3b9003ba2d05562c75119b8a62185c67130e9282f7acbac4bc2824c21eb95d9, bracket: 4, cap: 1000, mobs: [ BOGGED ] }
+      - { name: "Chill", texture: 6572747a639d2240feeae5c81c6874e6ee7547b599e74546490dc75fa2089186, bracket: 2, critter: true, cap: 100, mobs: [ CHILLBLADE, CHILLSHOT ] }
+      - { name: "Cod", texture: a5eef52a468f681fab6a56bf5cc9986c1868ff0795d115c6ab0009d8faf972a4, bracket: 1, critter: true, cap: 125 }
+      - { name: "Coralot", texture: ec63397634f7a2289050e116c5a5fce7c32c76968affac27afd11603b6808dd7, bracket: 1, critter: true, cap: 125 }
+      - { name: "Dreadwing", texture: da36e7a90f5a7d7e31529e9389fca11e3a260efa5efcced812bf9604e9532e76, bracket: 3, critter: true, cap: 75 }
+      - { name: "Ent", texture: 30519f79e5829136c3df10b6bd727db255717c87e5c102892ef67e7f46929515, bracket: 7, cap: 500, mobs: [ ENT ] }
+      - { name: "Hewver", texture: a3a034e7ed269fb4b7d3cd8662cd997be84605e029b9e70c184b7e597eb41b36, bracket: 4, critter: true, cap: 50 }
+      - { name: "Hideonleaf", texture: 90b3bdc981b81754a25635bea2def93f992c0407981cd7c500ad49d1cada04af, bracket: 1, critter: true, cap: 125 }
+      - { name: "Honeyhog", texture: 287be45e453b832f9accee5709b94313f716554e93bfadb6d367a83e43ad6d97, bracket: 2, critter: true, cap: 100 }
+      - { name: "Honeymite", texture: 32192070b09dd85f7660965a70474f628c877c07aff14df56f37bd61df2e08c2, bracket: 3, critter: true, cap: 75 }
+      - { name: "Invisibug", texture: 1b944a5ecf2401d4826cf8380a3ad540e517dcd4461869092552043ec10fbfae, bracket: 3, critter: true, cap: 75 }
+      - { name: "Joydive", texture: fa598af8c48573ad794fd7e25818a355a9793c2a4c791cb3a29a15206a8cbdc3, bracket: 3, critter: true, cap: 75 }
+      - { name: "Lumisquid", texture: c6be40b70d739cf821b032d79000bcf17f833dc4ecc4a3030d9acf67c920294e, bracket: 3, critter: true, cap: 75 }
+      - { name: "Mochibear", texture: f6c747f23bf1b13a1adb4a6accefdd93ae8ec10d30d94cd1f1ad4c37a6c73b91, bracket: 2, critter: true, cap: 100 }
+      - { name: "Mossybit", texture: a6b344c726cd93979ff5004909a1c1e52b5a41d56d2f4da51e6f69e42838238a, bracket: 2, critter: true, cap: 100 }
+      - { name: "Murkbat", texture: aea3b0020d03a3aef72ba18f9b190939683a6a5a02c13023eea67fafaae66d4, bracket: 4, critter: true, cap: 50 }
+      - { name: "Nessie", texture: 3d6c9f43510cb90d24493e07b7cf8ca9f54132d09a257f20b7048022e3b1b707, bracket: 8, cap: 50, mobs: [ NESSIE ] }
+      - { name: "Phanflare", texture: 413be22d27756501bf11acab0b89ededd05d19397bc2cf7f922a698f51aa2f1b, bracket: 1, critter: true, cap: 125 }
+      - { name: "Phanpyre", texture: e31cc7118e4c40b398ff80d23f5ee50797fc4c2609fed903fe5eb7528baba110, bracket: 1, critter: true, cap: 125 }
+      - { name: "Poochtergeist", color: "<9>", texture: c5dc599bf72c11e70919f3748b1cddb85e0dd2ad099c2ce5a5e2f476760d90e0, bracket: 5, cap: 400, description: "The strongest wolf, surpassed only by the Packmaster and its Alpha Chiefs.", mobs: [ POOCHTERGEIST ] }
+      - { name: "Restless Spirit", color: "<3>", texture: 17ddc51faebda8a8e9101a900e1aef337819a8d0e3e915660f6f37df9a398a49, bracket: 3, cap: 4000 }
+      - { name: "Salmon", texture: d4d001589b86c22cf24f1618fe7efef12932aa9148b5e4fc6ff4a614b990ae12, bracket: 2, critter: true, cap: 100 }
+      - { name: "Shellwise", texture: a32ab5cb3b9310fdce0852ef4f3218477778fc4d2cb23bc2b15083456043c88b, bracket: 4, critter: true, cap: 50 }
+      - { name: "Spike", texture: 292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931, bracket: 5, critter: true, cap: 25 }
+      - { name: "Stag Beetle", texture: 754b54e5bfffe7250aa3a091b68f1dd3f51ffc7697d2e3f21ad0392589eb6131, bracket: 2, critter: true, cap: 100 }
+      - { name: "Stridersurfer", texture: 620971f4dd71592a6065944487da2adf22987d5d0cccf6085dff7a6767d1b21a, bracket: 6, cap: 750 }
+      - { name: "Tadgang", texture: 1608d86ffb297bf93b7190d24bc3b2dc094f8086740f7541a752fbe661f175fc, bracket: 6, cap: 750, mobs: [ TADGANG ] }
+      - { name: "The Loch Emperor", texture: 46c15b527e4872249c91797435521cb77651b567e57518304f5f131e49ded652, bracket: 6, cap: 250, mobs: [ THE_LOCH_EMPEROR ] }
+      - { name: "Tidetot", texture: 862f40833734f7d9ffa5e81005e9b31234815188628980077267f13c0e560ec6, bracket: 4, critter: true, cap: 50 }
+      - { name: "Verdant", texture: 957b16a1fb82bafde0d7875641ad48dc80ee4b471574d5bf6a5a1e4c16c37555, bracket: 1, critter: true, cap: 125 }
+      - { name: "Wetwing", texture: dbc0f7c9e926c320ba472d4a88763ef932a660c470f786ac0c04c15a78fd505f, bracket: 4, cap: 1000, mobs: [ WETWING ] }
+      - { name: "Woodlouse", texture: 70556d44c1a9cb5e49abe4db81d5b7750d8f018f3abd16efecb9e72ea8e8a7c8, bracket: 3, critter: true, cap: 75 }
+  - id: LOTUS_ATOLL
+    name: "<a>Lotus Atoll"
+    texture: 67bfd7f90468e5c6ac14ca14bfad982f90770d0a9efa1df9f66f91a05c81fef7
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <a>Lotus Atoll<7>." ]
+    families:
+      - { name: "Atoll Croaker", texture: a6b344c726cd93979ff5004909a1c1e52b5a41d56d2f4da51e6f69e42838238a, bracket: 4, cap: 1000 }
+      - { name: "Drowned Captain", texture: 468db13895743fd4d4f899ef910042b830c02ae7770e49a00990ae8202a1be8f, bracket: 7, cap: 500 }
+      - { name: "Flipflopper", texture: 1415d2c543e34bb88ede94d79b9427691fc9be72daad8831a9ef297180546e18, bracket: 2, critter: true, cap: 100 }
+      - { name: "Frog Prince", texture: eb0bc941005a8a6eacd2fa04881cf3126aa3d68793488dac34a6d30b76447a19, bracket: 8, cap: 50 }
+      - { name: "Lotum", texture: de38c0c937c225bee2ab8df6bf7473341925bc24b41a923195584785f147fc34, bracket: 2, critter: true, cap: 100 }
+      - { name: "Lotus Guardian", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 4, cap: 1000 }
+      - { name: "Lotusfish", texture: c5c024aeec1c8dc98f2b42add5b0f020788c3f980dff5e863636761e60c5effe, bracket: 1, critter: true, cap: 125 }
+      - { name: "Puddle Jumper", texture: 471a243e531008b83938d02671e6f2644ad5dd53305babba2be124c5be2c1f11, bracket: 6, cap: 250 }
+      - { name: "Seashine", texture: bc81af1d913c170994f0a1a3b6d323e479936d81715976344d22e3899831562c, bracket: 2, cap: 50 }
+      - { name: "Tewtil", texture: a32ab5cb3b9310fdce0852ef4f3218477778fc4d2cb23bc2b15083456043c88b, bracket: 2, cap: 50 }
+      - { name: "gorF", texture: b332de5ef7d18cad0173d88032e533c1d4fa0364bde4381c6528cc6284bd1b96, bracket: 6, cap: 750 }
+  - id: TORRHUS_CANYON
+    name: "<a>Torrhus Canyon"
+    texture: d9a143ba380c167f976fd5f42397feb6aa46b602d3331df7c99b49aaf4a3e6e3
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in the <a>Torrhus", "<a>Canyon<7>." ]
+    families:
+      - { name: "Ant", texture: 88a51208885548fbbe08271148db3691f59e275a8d723be094b44d34ccfd9c85, bracket: 1, critter: true, cap: 125 }
+      - { name: "Beeheemoth", texture: 7a9632c18bfe5bdb0205366b5b08ec1b2c9a968aa6cdb88bb7f83e8898e3aad0, bracket: 4, critter: true, cap: 50 }
+      - { name: "Blue Jay", texture: 5a8c405ca17f8a96d7a08814f02f0a7c72dcb0e3f6605fbbcd90e56cc1c28650, bracket: 1, critter: true, cap: 125 }
+      - { name: "Brineling", texture: 18ddf45f2a16e662c667541422cbbd944398b1a90c500b03308b1c99c10003d3, bracket: 4, cap: 1000 }
+      - { name: "Bunbun", texture: 63187a774f746b59f143bc05c46845117a695402ab6a901cdb662bd53aec918f, bracket: 1, critter: true, cap: 125 }
+      - { name: "Drybark", texture: fbad692faf604509e8ce346be9798162c13696dbbe03eff7c6f442b29d14c776, bracket: 3, critter: true, cap: 75 }
+      - { name: "Dustybit", texture: 9bcb6540869212c0f96261f71c6f199675b223447385a2654a11f41dc56a377e, bracket: 2, critter: true, cap: 100 }
+      - { name: "Ember", texture: 6f51dc48f14107235da406018762e8b319c1036c7858ab74599efb93d3af70ef, bracket: 2, critter: true, cap: 100 }
+      - { name: "Firefox", texture: 322fc024810164588fc153a8e5160e1d03c7509dbbf88b870addbe6f5a292647, bracket: 1, critter: true, cap: 125 }
+      - { name: "Giant Isopod", texture: 3fcb203b029aac4958407daf4072a01a353105162373ce7e559c669d78325bcb, bracket: 8, cap: 50 }
+      - { name: "Grizzly Bear", texture: 5406108aa6bdda73df122454aa4250ec0cd457fd318a893d9d7c54d9c0761168, bracket: 5, critter: true, cap: 25 }
+      - { name: "Groundhog", texture: 5c71ad1742a51378559b0521e44ddbd5c788c734ae5fbdd58d10443cf09677c8, bracket: 1, critter: true, cap: 125 }
+      - { name: "Haggard", texture: 837be7781a3ae4454f4670e1686dc17a07dd321d6f670ba80f91e391f0763321, bracket: 4, cap: 1000 }
+      - { name: "Hideonsun", texture: 633781da53be04cd7b48335de7211215d79968dc762270aaa992c3e354d70451, bracket: 1, critter: true, cap: 125 }
+      - { name: "Hivethief", texture: 60c7aae21ef8807f69a7ec8e2945e62eae249692bbbe93b33c8dae1500b93857, bracket: 4, critter: true, cap: 50 }
+      - { name: "Honeybuzz", texture: 890efc8aa5aac2742ab04564501c4f56e9c7169b272d0530f78c209865577928, bracket: 2, critter: true, cap: 100 }
+      - { name: "Mountain Goat", texture: fb4ddfe6b8b5cfb03be6a173bbb7dfc4ad5dc9b7fd34dc8e84fa7f71c1b85a01, bracket: 4, critter: true, cap: 50 }
+      - { name: "Pangolin", texture: 5380c1015a19a4b6f2f45c2bc78e878752eda2fc263a68da39876afdd0b049dd, bracket: 3, critter: true, cap: 75 }
+      - { name: "Parched", texture: 3bab26ea1e954681e5fd82f73d015c53702121cc1cc218eba51cb7cfb1061abc, bracket: 3, critter: true, cap: 75 }
+      - { name: "Pollendart", texture: 8150aba106944804c390e7dc702da36455efdc01696f33df14d7f144669ab1a6, bracket: 2, critter: true, cap: 100 }
+      - { name: "Puck", texture: 46902abbf5267e985e3e0d4eba0358093133441bb08cee44ed3136878d307af8, bracket: 3, critter: true, cap: 75 }
+      - { name: "Queen Ant", texture: 321fcf90d9090de8fd720cb2817a4dfdc2283e828fd44f8bfdc7ff9a8505cc, bracket: 2, cap: 50 }
+      - { name: "Sepialot", texture: 76ae1d9fe7b6ac50ea46541fa01d6ff75a236f2a337d84565e91878f2e79fede, bracket: 2, critter: true, cap: 100 }
+      - { name: "Silkbreeze", texture: 2630c3171c4028544ff979ba87fa03102aacbc1e917ace9984d8ee51a9bbd5ba, bracket: 6, cap: 250 }
+      - { name: "Solar", texture: 7b6b187df67414b5e922b34f0b0f7aa5801c31ac6e211234cef09fc6ec892628, bracket: 2, critter: true, cap: 100 }
+      - { name: "Sprawl", texture: 6bbe6a78b8b9b1bee4458fae633deca7dc9da31589b98903c9e871efcb416aea, bracket: 6, cap: 750 }
+      - { name: "Tiki", texture: d0fad0c1eb42633610df7e3f27d7c38ca9c3e6530bfe1bab5a3d5238824a7307, bracket: 2, critter: true, cap: 100 }
+      - { name: "Timil", texture: c5c024aeec1c8dc98f2b42add5b0f020788c3f980dff5e863636761e60c5effe, bracket: 1, critter: true, cap: 125 }
+      - { name: "Torrid", texture: 9da145254a59efce57186e6c99b64ba0e86803a4496cdbe8c96cc13dda71aa24, bracket: 7, cap: 500 }
+      - { name: "Water Snake", texture: 1b06d15155c60d0f0f267be05c8436c5a1e764a8c8aca236bb37223f49d9a1d0, bracket: 2, critter: true, cap: 100 }
+  - id: CRITTER_SAFARI
+    name: "<a>Critter Safari"
+    texture: 667c30927359d4ad26d070b63a8311bc319b6ef5ff1b5ec96821596f21f632bb
+    lore: [ "<7>View all of the mobs that you've", "<7>found in the <a>Critter Safari<7>." ]
+    subcategories:
+      - id: CRITTER_SAFARI_CAVERN_BIOME
+        name: "<a>Cavern Biome"
+        texture: 28f4e1a7c9078f3b882f72b5c1c562fc08c9880b17654ccd302b9e04cfaa0386
+        families:
+          - { name: "Cavernfish", texture: f11eb51c44f20a6648679fe9ef9840decce43231a6aa2163f0b3a111b097ccc6, bracket: 1, critter: true, cap: 125 }
+          - { name: "Chuckwalla", texture: fc63cd0d480971a7beae5fd503e5d51658cd906330843cbad92018f5b98b4fe5, bracket: 3, critter: true, cap: 75 }
+          - { name: "Driftling", texture: f4c4f8e5fce1ec2d299cb8a395792ecddc497a1d8af86faaa5e20373016c7225, bracket: 2, critter: true, cap: 100 }
+          - { name: "Flitter", texture: a89a76deedd42b410344100df2fa79b6eeac7e6f287745d656179368340ffade, bracket: 1, critter: true, cap: 125 }
+          - { name: "Gemzie", texture: cfec981213f7e5b6c3bf9700df949742eee382ebfd83d847f94a6c529868d053, bracket: 4, critter: true, cap: 50 }
+          - { name: "Rockmite", texture: 5dbaab74d1acd0abe9d04abe9928725de5d4495fcb63b647228caf6944c20800, bracket: 3, critter: true, cap: 75 }
+          - { name: "Scrappy", texture: bc0412fe081058b67c70bae1a543b53a5feeeb34f6d7861f6e3487f077d0afad, bracket: 3, critter: true, cap: 75 }
+          - { name: "Shyworm", texture: b4287b8a0a642dac535a6ee29459efd17d5cee1eb359e436bc8e7abba3da14b7, bracket: 1, critter: true, cap: 125 }
+          - { name: "Snoozle", texture: 6f1a3e699081d63df71c5cb1fa0cd4357935d80c69e07f12f18108931ffc64ef, bracket: 3, critter: true, cap: 75 }
+      - id: CRITTER_SAFARI_FOREST_BIOME
+        name: "<a>Forest Biome"
+        texture: fc323194d08ed1e46fb213ff602b0108f5dff2c69492093cffb68a65a423de61
+        families:
+          - { name: "Bluebird", texture: 2bdb27b35a5eab52134a1a337ef518676415b9ed840183175d059bc157bea72b, bracket: 2, critter: true, cap: 100 }
+          - { name: "Fluffling", texture: e0be21ca17413346f26bc0e2659f6f957d9fa37c6e808c7938ef471f4e6e3f4f, bracket: 3, critter: true, cap: 75 }
+          - { name: "Foxtrot", texture: 8f1a6afbf65a8717425f804c95f9de503d95b43dbe4974613bf42788e3cdcad6, bracket: 1, critter: true, cap: 125 }
+          - { name: "Hideonfloor", texture: 65db0a6d0cbd788f8f7332a660d889ccf88e2a03f508d3f90d935391956960b0, bracket: 3, critter: true, cap: 75 }
+          - { name: "Honeybug", texture: 763ac656e2ad477e81215d50cf578341985b9ee4073ee7f1d3ed5a8a6f4e6fc1, bracket: 2, critter: true, cap: 100 }
+          - { name: "Macaw", texture: ad7acbd9cd6fd6ec75ebe2e7c2b42d4bb0dedf9fbbd3c6f5a2a933db3870e0d3, bracket: 5, critter: true, cap: 25 }
+          - { name: "Parakeet", texture: 7f39c3cd96772c4eed3ccb5dd0fcd1fc9664a92f5b22283ae05aaaebaf77f254, bracket: 3, critter: true, cap: 75 }
+          - { name: "Treefrog", texture: ee895a756c71381a40b94923acc9c68687c9a41a34c9530655c4e4b0c2494c19, bracket: 2, critter: true, cap: 100 }
+          - { name: "Woodchucker", texture: 52a2b4674c4735aceeaf56bc1c832306ccb7d58c0a3d6d23a09521cca4f678fc, bracket: 2, critter: true, cap: 100 }
+      - id: CRITTER_SAFARI_HAUNTED_BIOME
+        name: "<a>Haunted Biome"
+        texture: c07f19c316bab4e3f74816c9e99ded918587145dfb503eb2f6c5bc7dbdbedc
+        families:
+          - { name: "Areita", texture: c38cc10ce2f1185f3d21eb1f0106fefac50dd80be0967f934ad71a107e04cbf4, bracket: 2, critter: true, cap: 100 }
+          - { name: "Bloodbat", texture: 88d9e98eda6e2087be6a368a8754e5052688f770268e083fb47066d3ff5519c4, bracket: 2, critter: true, cap: 100 }
+          - { name: "Doomspiral", texture: 3a1ba6b2b49f3c12bae223513be8a8e96055e38ec68ab13fb89db1b2ef664321, bracket: 5, critter: true, cap: 25 }
+          - { name: "Duplico", texture: 697bb94d511f412fb683d5c73924dd7c9dc8dfc64b439f50466f5a10c9aed393, bracket: 2, critter: true, cap: 100 }
+          - { name: "Gazer", texture: 407b3c3d2c3fe259d69207a14ca5cd99713c7096ba122bb40326f3489e5d0d6c, bracket: 2, critter: true, cap: 100 }
+          - { name: "Gimmiegold", texture: 8b329e108ac28b0bec8d47b7cdce253df1db80b46052b5915d963e1bcbab0db4, bracket: 3, critter: true, cap: 75 }
+          - { name: "Hideonwall", texture: 682f650fcf1657b5515214b0973144ef9809c89bc68f54a76b9a2f8931f0f176, bracket: 3, critter: true, cap: 75 }
+          - { name: "Hideyho", texture: 3504f1f2327a5110e643bb8667082512815fa434a29ed37f4ca83bb16d2db533, bracket: 4, critter: true, cap: 50 }
+          - { name: "Litterbug", texture: d878c579771b80247030c0fea12211f3e006a2d9e65d4ed896ba6e5a1ed961da, bracket: 2, critter: true, cap: 100 }
+          - { name: "Solsnatcher", texture: 195d858ca94634e515b105d5ee45269f7c4675d877b338ac5c1c38158e547058, bracket: 2, critter: true, cap: 100 }
+      - id: CRITTER_SAFARI_ICY_BIOME
+        name: "<a>Icy Biome"
+        texture: e923a6280874a5920737b58e8d990cdae4af98590cda69b694ddf8e9ddb0c694
+        families:
+          - { name: "Billygoat", texture: f1978b0e77b2a66e4a9420ddf1fc3911381ec7b2cd960074545f4926a9d50dfb, bracket: 3, critter: true, cap: 75 }
+          - { name: "Mantis Shrimp", texture: 9924c105aa431dabd47952dc1dddd6f751f883423f4db1487d9bacc2cfe99c7a, bracket: 3, critter: true, cap: 75 }
+          - { name: "Nozzlenose", texture: 560883fd8f9b5e8f421a3a8b0918ac0dd7e6a3dedb31a3b288327d6da896c0c9, bracket: 3, critter: true, cap: 75 }
+          - { name: "Polaris", texture: 941458db27210e8905795b0f3368015cd0f27f688fb0a14f58b7a447079aed8f, bracket: 2, critter: true, cap: 100 }
+          - { name: "Shuddersquid", texture: 5a4dfb0b6ca7ea12ebf406c29101cce6187fb8fadfe4e82664a225f4574e29e9, bracket: 2, critter: true, cap: 100 }
+          - { name: "Strongarm", texture: 6cd265c4b9a1326253e66b3f9cf1e0b8de8d077eb5cbda87654c6dbac875c8db, bracket: 1, critter: true, cap: 125 }
+          - { name: "Tepid", texture: 9a4293f2a8a7aaf2ff0fd5e88ef3f5349fd6594015d5f975862a2a9b5856b25a, bracket: 1, critter: true, cap: 125 }
+          - { name: "Troodon", texture: 53de4135a3b19a2187029c86a0020e58c907c7bdd4e37b7643f120e16a0aa9ab, bracket: 3, critter: true, cap: 75 }
+          - { name: "Wumpa", texture: 81f99e05b23756dc044a8bc228965f5995d1ef49750227d5e481636caab693b1, bracket: 5, critter: true, cap: 25 }
+  - id: SPOOKY_FESTIVAL
+    name: "<6>Spooky Festival"
+    material: jack_o_lantern
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed during the <6>Spooky", "<6>Festival<7>." ]
+    families:
+      - { name: "Crazy Witch", color: "<8>", texture: fce6604157fc4ab5591e4bcf507a749918ee9c41e357d47376e0ee7342074c90, bracket: 6, cap: 250, description: "This witch is brewing up trouble.", mobs: [ CRAZY_WITCH ] }
+      - { name: "Headless Horseman", color: "<6>", texture: 4c6570f1242992f6eba23ee582598c39e3e745383273deef8b3977583fe3cf5, bracket: 7, cap: 100, description: "Some say he lost his mind long before he lost his head.", mobs: [ HEADLESS_HORSEMAN ] }
+      - { name: "Phantom Spirit", color: "<c>", texture: 653b2f7c5e177bd67cead30d0ee53425c7684c975c8c2a5273a09ca49a1f6cdd, bracket: 6, cap: 250, description: "Possess the supernatural ability to...possess...you..", mobs: [ PHANTOM_SPIRIT ] }
+      - { name: "Scary Jerry", color: "<6>", texture: df202dc24d15f7ce36e02fb4b3e8153b146ab9c1724aaa5d484c741da0eeb6fd, bracket: 6, cap: 250, description: "He's very scary.", mobs: [ SCARY_JERRY ] }
+      - { name: "Trick or Treater", color: "<e>", texture: d7cbe061b445b88cb2df59accc8d2c1c12118fe0b2127e6e75813550adac67cf, bracket: 6, cap: 250, description: "It's always a trick.", mobs: [ TRICK_OR_TREATER ] }
+      - { name: "Wither Gourd", color: "<6>", texture: 68f2ffc6fb4e9959b9a7a317f51a6775a159ddc2241dbd6c774d3ac08b6, bracket: 6, cap: 250, description: "Who throws a pumpkin? Honestly!", mobs: [ WITHER_GOURD ] }
+      - { name: "Wraith", color: "<8>", texture: aeabc3075cf41f38e6df1236b95caafcba1bee22c49d804b9427488c2f6e0efc, bracket: 6, cap: 250, description: "Haunting SkyBlock islands everywhere.", mobs: [ WRAITH ] }
+  - id: CATACOMBS
+    name: "<c>The Catacombs"
+    texture: 964e1c3e315c8d8fffc37985b6681c5bd16a6f97ffd07199e8a05efbef103793
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed in <c>The Catacombs<7>." ]
+    families:
+      - { name: "Angry Archaeologist", color: "<d><l>", texture: c48c783458e4cf8518e8ab5863fbc4cb948f90568eeb9a60d16c4fde2b96c033, bracket: 5, cap: 1000, description: "Angered by what he's found below.", mobs: [ ANGRY_ARCHAEOLOGIST ] }
+      - { name: "Bat", texture: 382fc3f71b41769376a9e92fe3adbaac3772b999b219c9d6b4680ba9983e527, bracket: 4, cap: 1000, description: "Likes to keep to themselves.", mobs: [ DUNGEON_SECRET_BAT ] }
+      - { name: "Cellar Spider", texture: 41645dfd77d09923107b3496e94eeb5c30329f97efc96ed76e226e98224, bracket: 5, cap: 400, description: "Creepy crawler.", mobs: [ CELLAR_SPIDER ] }
+      - { name: "Lonely Spider", texture: cd541541daaff50896cd258bdbdd4cf80c3ba816735726078bfe393927e57f1, bracket: 3, cap: 4000, description: "So lonely.", mobs: [ LONELY_SPIDER ] }
+      - { name: "Crypt Dreadlord", texture: 66f349270a3b851896cdad842f5eec6e140bd9119b75c074955c3be7865e27c7, bracket: 5, cap: 10000, description: "Taught in the dark art of wither magic.", mobs: [ CRYPT_DREADLORD ] }
+      - { name: "Crypt Lurker", texture: b3666d1bdf4558b0d16990b241e8185cbf58c3e03c24d904544e8cc65b1c38d1, bracket: 2, cap: 10000, description: "Lurking in the shadows.", mobs: [ CRYPT_LURKER ] }
+      - { name: "Crypt Souleater", texture: 66f349270a3b851896cdad842f5eec6e140bd9119b75c074955c3be7865e27c7, bracket: 5, cap: 10000, description: "A soul a day keeps the doctor away.", mobs: [ CRYPT_SOULEATER ] }
+      - { name: "Fels", texture: bc6a4072c72e27b03234d650b0e52815d84657536daa23d1140b4c7b7f8d1dde, bracket: 3, cap: 4000, description: "Hide and Seek Champion.", mobs: [ FEL ] }
+      - { name: "Golem", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 4, cap: 1000 }
+      - { name: "King Midas", color: "<d><l>", texture: 62bca085750043503f5df9f7def824a2e3acfc27842bcd09d2b6695881e832f5, bracket: 7, cap: 500, description: "He loves gold.", mobs: [ KING_MIDAS ] }
+      - { name: "Lost Adventurer", color: "<d><l>", texture: 1e0329f42192ee7c1a0c704f82dbbbe7c00fbfa3f020c1067a208630b991b988, bracket: 7, cap: 3000, description: "Long lost to the depths of the Catacombs.", mobs: [ LOST_ADVENTURER ] }
+      - { name: "Mimic", texture: e19c12543bc7792605ef68e1f8749ae8f2a381d9085d4d4b780ba1282d3597a0, bracket: 4, cap: 1000, description: "Classic RPG trope, in block form.", mobs: [ MIMIC ] }
+      - { name: "Scared Skeleton", texture: 88eb68a4d38e9f446b8e99275f160302f366ef10216abf948487e582512bd0f3, bracket: 5, cap: 1000, description: "Scared of its own shadow.", mobs: [ SCARED_SKELETON ] }
+      - { name: "Shadow Assassin", color: "<d><l>", texture: 3399e00f404411e465d74388df132d51fe868ecf86f1c073faffa1d9172ec0f3, bracket: 7, cap: 3000, description: "Silent, but deadly.", mobs: [ SHADOW_ASSASSIN ] }
+      - { name: "Skeleton Grunt", texture: 70471677b37ae842c2bd232e16eeb84d5a493231eecec072da38be3127dd5c8, bracket: 3, cap: 4000, description: "Just more grunts in the platoon.", mobs: [ SKELETON_GRUNT ] }
+      - { name: "Skeleton Lord", texture: 2d16de24cc605243df322a75dcdb90ea65fbec5e45f2f10beda5640a9e5f0626, bracket: 5, cap: 1000 }
+      - { name: "Skeleton Master", texture: 74e95e1b7dc82ba7845a68fc6a312f4cd90ee2f6cce26a68c88b04b1072d879, bracket: 5, cap: 10000, description: "Leader of the Catacombs' skeleton army.", mobs: [ SKELETON_MASTER ] }
+      - { name: "Skeleton Soldier", texture: 219688e0c2f05aeb979d6a1b8c911957b7d3657e14b57af93c5ef6f6a59569dd, bracket: 3, cap: 10000, description: "Defenders of the Catacombs.", mobs: [ SKELETON_SOLDIER ] }
+      - { name: "Skeletor", texture: 89d074ad9b9971879eb325bddff3675f7224856bd6d569fc8d483c133d73005d, bracket: 3, cap: 4000, description: "I am Skeletor.", mobs: [ SKELETOR ] }
+      - { name: "Sniper", texture: b18c071f080dba50a62a6263ff724edc157ce4fb4883cceff2491d5bbde830c1, bracket: 4, cap: 1000, description: "Said to have sniped adventurers from floors away.", mobs: [ SNIPER ] }
+      - { name: "Super Archer", texture: dcae6db0b59a64305076d966d8e7b9a97be46dae3a807714fa86d37848f6, bracket: 3, cap: 4000, description: "Bouncy, yet dangerous.", mobs: [ SUPER_ARCHER ] }
+      - { name: "Super Tank Zombie", texture: b3666d1bdf4558b0d16990b241e8185cbf58c3e03c24d904544e8cc65b1c38d1, bracket: 2, cap: 10000, description: "Heftiest zombie.", mobs: [ SUPER_TANK_ZOMBIE ] }
+      - { name: "Tank Zombie", texture: b3666d1bdf4558b0d16990b241e8185cbf58c3e03c24d904544e8cc65b1c38d1, bracket: 3, cap: 4000, description: "Hefty zombie.", mobs: [ TANK_ZOMBIE ] }
+      - { name: "Terracotta", texture: 6570a2d2a362adeeb05e6f25edcd54cac335f22f0e4669e9c1ebd9a02573bcab, bracket: 2, cap: 10000 }
+      - { name: "Undead", color: "<4><l>", texture: f4624a9a8c69ca204504abb043d47456cd9b09749a36357462303f276a229d4, bracket: 2, cap: 10000, description: "The Watcher's personal henchmen.", mobs: [ WATCHER_UNDEAD ] }
+      - { name: "Undead Skeleton", texture: 88eb68a4d38e9f446b8e99275f160302f366ef10216abf948487e582512bd0f3, bracket: 5, cap: 10000, description: "Redundant name.", mobs: [ UNDEAD_SKELETON ] }
+      - { name: "Wither Guard", texture: f5ec964645a8efac76be2f160d7c9956362f32b6517390c59c3085034f050cff, bracket: 5, cap: 10000 }
+      - { name: "Wither Husk", texture: f5ec964645a8efac76be2f160d7c9956362f32b6517390c59c3085034f050cff, bracket: 5, cap: 10000 }
+      - { name: "Wither Miner", texture: f5ec964645a8efac76be2f160d7c9956362f32b6517390c59c3085034f050cff, bracket: 4, cap: 25000 }
+      - { name: "Withermancer", texture: f5ec964645a8efac76be2f160d7c9956362f32b6517390c59c3085034f050cff, bracket: 5, cap: 10000 }
+      - { name: "Zombie Commander", texture: e3976ef4f9d68cfc0f24f6b313713a5f2abbcfff32a27c514c1392dfe619191e, bracket: 4, cap: 3000 }
+      - { name: "Zombie Grunt", texture: e3976ef4f9d68cfc0f24f6b313713a5f2abbcfff32a27c514c1392dfe619191e, bracket: 3, cap: 4000, description: "Just more grunts in the platoon.", mobs: [ ZOMBIE_GRUNT ] }
+      - { name: "Zombie Knight", texture: 25d2f31ba162fe6272e831aed17f53213db6fa1c4cbe4fc827f3963cc98b9, bracket: 3, cap: 4000 }
+      - { name: "Zombie Lord", texture: e3976ef4f9d68cfc0f24f6b313713a5f2abbcfff32a27c514c1392dfe619191e, bracket: 5, cap: 1000 }
+      - { name: "Zombie Soldier", texture: e3976ef4f9d68cfc0f24f6b313713a5f2abbcfff32a27c514c1392dfe619191e, bracket: 3, cap: 10000, description: "Defenders of the Catacombs.", mobs: [ ZOMBIE_SOLDIER ] }
+  - id: FISHING
+    name: "<3>Fishing"
+    material: fishing_rod
+    lore: [ "<7>View all of the <3>Sea Creatures <7>that", "<7>you've killed while fishing." ]
+    subcategories:
+      - id: FISHING_FISHING
+        name: "<a>Fishing"
+        texture: d88ba8bb50b79e441e47b7e452764d5fff6693779d2dadd9f7f52f98d7ea0
+        families:
+          - { name: "Abyssal Miner", texture: 58be05cfae2c6a7d47da2ce88b3e00c72a145cc3218f041b3dd5bd5fa5ca827, bracket: 6, cap: 250 }
+          - { name: "Agarimoo", texture: 3d597f77cde32c9ac9b06f82fcf7c9cb500facc14bff166222b24be39962f0ef, bracket: 6, cap: 750 }
+          - { name: "Blue Ringed Octopus", texture: b2b6074d0c9d6b89a494cf4f74158282a64ee23ba8a0725633ad70932ada1a8f, bracket: 6, cap: 250, mobs: [ BLUE_RINGED_OCTOPUS ] }
+          - { name: "Carrot King", texture: 1f59851de93f4c6547f809ca3aed189e94bbf4f888f1f75208e94c3733852a1, bracket: 6, cap: 250, description: "Has a vicious streak a mile wide.", mobs: [ CARROT_KING ] }
+          - { name: "Catfish", texture: e18f77331b2cab64e2b430fa8e4273e4db7f78fcdfa4b1a9a418af47375056eb, bracket: 6, cap: 750, description: "Looked different in the pictures.", mobs: [ CATFISH ] }
+          - { name: "Outpost Protector", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 7, cap: 500, description: "No one knows what it protects.", mobs: [ OUTPOST_PROTECTOR ] }
+          - { name: "Frog Man", texture: 6157f19da077a3df49b2925fb6e8b400222ba6e559e86815f9b296d9e9667dd7, bracket: 4, cap: 1000, mobs: [ FROG_MAN ] }
+          - { name: "Hub Guardian", texture: 221025434045bda7025b3e514b316a4b770c6faa4ba9adb4be3809526db77f9d, bracket: 7, cap: 500, description: "Defends the sea.", mobs: [ HUB_GUARDIAN ] }
+          - { name: "Manta Ray", texture: e31cc7118e4c40b398ff80d23f5ee50797fc4c2609fed903fe5eb7528baba110, bracket: 7, cap: 500, mobs: [ MANTA_RAY ] }
+          - { name: "Mithril Grubber", texture: 811a1173af3bead305e6339f555662e990d5faadb87e07299fa68ca828a6d2fb, bracket: 3, cap: 300, mobs: [ MITHRIL_GRUBBER, MEDIUM_MITHRIL_GRUBBER, LARGE_MITHRIL_GRUBBER, BLOATED_MITHRIL_GRUBBER ] }
+          - { name: "Inkling", texture: d8705624daa2956aa45956c81bab5f4fdb2c74a596051e24192039aea3a8b8, bracket: 4, cap: 1000, description: "Just a lowly squid...at night!", mobs: [ INKLING ] }
+          - { name: "Oasis Rabbit", texture: 1f59851de93f4c6547f809ca3aed189e94bbf4f888f1f75208e94c3733852a1, bracket: 3, cap: 300, description: "Loyal subject of the Carrot King.", mobs: [ OASIS_RABBIT ] }
+          - { name: "Oasis Sheep", texture: 292df216ecd27624ac771bacfbfe006e1ed84a79e9270be0f88e9c8791d1ece4, bracket: 3, cap: 300, description: "A test subject to see if a sheep shrinks when it dries.", mobs: [ OASIS_SHEEP ] }
+          - { name: "Poisoned Water Worm", texture: 5a1a0831aa03afb4212adcbb24e5dfaa7f476a1173fce259ef75a85855, bracket: 6, cap: 750 }
+          - { name: "Rider of the Deep", texture: cfb7dbbe002f69463768113c1e925848197f59b62694ce105792dd5a52dc17a1, bracket: 4, cap: 1000, description: "The chicken is the one in charge.", mobs: [ RIDER_OF_THE_DEEP ] }
+          - { name: "Sea Archer", texture: 88eb68a4d38e9f446b8e99275f160302f366ef10216abf948487e582512bd0f3, bracket: 4, cap: 1000, description: "Though a gifted archer, has a love for fist fights.", mobs: [ SEA_ARCHER ] }
+          - { name: "Sea Leech", texture: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540, bracket: 6, cap: 750, description: "See, a leech!", mobs: [ SEA_LEECH ] }
+          - { name: "Sea Walker", texture: d88ba8bb50b79e441e47b7e452764d5fff6693779d2dadd9f7f52f98d7ea0, bracket: 4, cap: 1000, description: "Why swim when you can just walk?", mobs: [ SEA_WALKER ] }
+          - { name: "Sea Witch", texture: fce6604157fc4ab5591e4bcf507a749918ee9c41e357d47376e0ee7342074c90, bracket: 4, cap: 1000, description: "She'll turn you into a newt!", mobs: [ SEA_WITCH ] }
+          - { name: "Snapping Turtle", texture: e08fc1ae87a7035d32b0b0da58de4801463aaf8b238618024aacb0c515ae3bba, bracket: 6, cap: 750, mobs: [ SNAPPING_TURTLE ] }
+          - { name: "Squid", texture: d8705624daa2956aa45956c81bab5f4fdb2c74a596051e24192039aea3a8b8, bracket: 4, cap: 1000, description: "Just a lowly squid.", mobs: [ SQUID ] }
+          - { name: "Water Hydra", texture: 21ffbda92442873d54051e4e17ea47278cb3b747d798070ba83bc4a9de58dd, bracket: 6, cap: 250, description: "Unlike a regular hydra, this one grows another body as well!", mobs: [ WATER_HYDRA ] }
+          - { name: "Water Worm", texture: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540, bracket: 6, cap: 750 }
+          - { name: "Wiki Tiki", texture: f3c802e580bfefc18c4af94cceb82968b5b4aeab0d832346a633a7473a41dfac, bracket: 8, cap: 50, mobs: [ WIKI_TIKI ] }
+      - id: FISHING_LAVA
+        name: "<a>Lava"
+        texture: 1642a06cd75ef307c1913ba7a224fb2082d8a2c5254fd1bf006125a087a9a868
+        families:
+          - { name: "Fiery Scuttler", texture: 55b194025806687642e2bc239895d646a6d8c193d9253b61bfce908f6ce1b84a, bracket: 6, cap: 250, mobs: [ FIERY_SCUTTLER ] }
+          - { name: "Fire Eel", texture: c63704a7fc7d437f7b923e23e9a08ae3bbe28937df4dafa9e3e8725b2ce4afa5, bracket: 6, cap: 750, description: "Tastes like battery acid.", mobs: [ FIRE_EEL ] }
+          - { name: "Fireproof Witch", texture: fce6604157fc4ab5591e4bcf507a749918ee9c41e357d47376e0ee7342074c90, bracket: 6, cap: 750, mobs: [ FIREPROOF_WITCH ] }
+          - { name: "Flaming Worm", texture: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540, bracket: 6, cap: 750 }
+          - { name: "Fried Chicken", material: cooked_chicken, bracket: 4, cap: 1000, mobs: [ FRIED_CHICKEN ] }
+          - { name: "Lava Blaze", texture: b78ef2e4cf2c41a2d14bfde9caff10219f5b1bf5b35a49eb51c6467882cb5f0, bracket: 7, cap: 500 }
+          - { name: "Lava Flame", texture: b78ef2e4cf2c41a2d14bfde9caff10219f5b1bf5b35a49eb51c6467882cb5f0, bracket: 6, cap: 750, description: "Incarnation of pure heat.", mobs: [ LAVA_FLAME ] }
+          - { name: "Lava Leech", texture: 5a1a0831aa03afb4212adcbb24e5dfaa7f476a1173fce259ef75a85855, bracket: 6, cap: 750, description: "It's hard to love-a leech.", mobs: [ LAVA_LEECH ] }
+          - { name: "Lava Pigman", texture: 74e9c6e98582ffd8ff8feb3322cd1849c43fb16b158abb11ca7b42eda7743eb, bracket: 7, cap: 500 }
+          - { name: "Lord Jawbus", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 8, cap: 50, description: "The mighty magma lord.", mobs: [ LORD_JAWBUS ] }
+          - { name: "Magma Pillar", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 7, cap: 500, mobs: [ MAGMA_PILLAR ] }
+          - { name: "Magma Slug", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 4, cap: 1000, description: "Moves. Very. Slowly.", mobs: [ MAGMA_SLUG ] }
+          - { name: "Moogma", texture: 2b52841f2fd589e0bc84cbabf9e1c27cb70cac98f8d6b3dd065e55a4dcb70d77, bracket: 4, cap: 1000, description: "Produces 100% fresh magma on a daily basis!", mobs: [ MOOGMA ] }
+          - { name: "Plhlegblast", texture: d8705624daa2956aa45956c81bab5f4fdb2c74a596051e24192039aea3a8b8, bracket: 7, cap: 7, description: "Hard to spell, even harder to find.", mobs: [ PLHLEGBLAST ] }
+          - { name: "Pyroclastic Worm", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 6, cap: 750, description: "Travels up to 10 miles downhill during eruptions.", mobs: [ PYROCLASTIC_WORM ] }
+          - { name: "Ragnarok", texture: a8e1fe214b71f6ea69c541a861c64bafda7bf9b85de5dd17ab2b6ccd1d32b039, bracket: 8, cap: 50, mobs: [ RAGNAROK ] }
+          - { name: "Taurus", texture: 1642a06cd75ef307c1913ba7a224fb2082d8a2c5254fd1bf006125a087a9a868, bracket: 7, cap: 500, description: "Could never date a Pisces.", mobs: [ TAURUS ] }
+          - { name: "Thunder", texture: e92089618435a0ef63e95ee95a92b83073f8c33fa77dc5365199bad33b6256, bracket: 6, cap: 250, description: "This is what happens on a bad forecast.", mobs: [ THUNDER ] }
+          - { name: "Volcanic Snail", texture: 9bf9d3bd4c3dcca350a438804dd42fae2b3474dc0928fa0ad547ad40702acf71, bracket: 4, cap: 1000, mobs: [ VOLCANIC_SNAIL ] }
+      - id: FISHING_SPOOKY_FESTIVAL
+        name: "<a>Spooky Festival"
+        material: pumpkin
+        families:
+          - { name: "Grim Reaper", texture: 68a6194a5b217b9f5a3dfecce5f3efe6967405039b82fa0c4e8959175f32e75a, bracket: 8, cap: 50, description: "An old friend.", mobs: [ GRIM_REAPER ] }
+          - { name: "Jumpin' Jack", material: pumpkin, bracket: 4, cap: 1000, mobs: [ JUMPIN_JACK ] }
+          - { name: "Nightmare", texture: 578211e1b4d99d1c7bfda4838e48fc884c3eae376f58d932bc2f78b0a919f8e7, bracket: 6, cap: 750, description: "The end is neigh.", mobs: [ NIGHTMARE ] }
+          - { name: "Phantom Fisher", texture: 6c9bc01f299f98d565a27ba10a1293915ae8beeefb8a67845e2331dbe6fd6fd6, bracket: 6, cap: 250, description: "Who is fishing who?", mobs: [ PHANTOM_FISHER ] }
+          - { name: "Scarecrow", material: pumpkin, bracket: 4, cap: 1000, description: "Also found at a yellow brick road.", mobs: [ SCARECROW ] }
+          - { name: "Werewolf", texture: ce4606c6d973a999aec1687c7e075f7d37db8185e88b844507f16b3e2b3eb690, bracket: 7, cap: 500, description: "A very careful and aware wolf.", mobs: [ WEREWOLF ] }
+      - id: FISHING_FISHING_FESTIVAL
+        name: "<a>Fishing Festival"
+        texture: ea575977e6bd0c7add94e2d8fdcc2af77e36c44d6b4c67788862a94000be6399
+        families:
+          - { name: "Blue Shark", texture: 381e1d06e5f0654a682a3264905b5dc4b8e7b613ab6697ac45f2e0da3bc9b4fd, bracket: 6, cap: 750, description: "Camouflages well with his environment.", mobs: [ BLUE_SHARK ] }
+          - { name: "Great White Shark", texture: de2e5865429dd2520bbc703e4a9f2f1abd5e1cc5d31b8a9acbf74b7a97c937aa, bracket: 6, cap: 250, description: "Most famous of all sharks.", mobs: [ GREAT_WHITE_SHARK ] }
+          - { name: "Nurse Shark", texture: 2067ccefba5d811f47e3e18438556b704393aafcafccedd5d0981999286f598a, bracket: 4, cap: 1000, description: "Still studying to become a doctor.", mobs: [ NURSE_SHARK ] }
+          - { name: "Tiger Shark", texture: ea575977e6bd0c7add94e2d8fdcc2af77e36c44d6b4c67788862a94000be6399, bracket: 7, cap: 500, description: "Like a regular tiger, but swims.", mobs: [ TIGER_SHARK ] }
+      - id: FISHING_WINTER
+        name: "<a>Winter"
+        texture: 4dd2d3c6d01c276226c7b0d377122e1a647b2ffb5b9b54fa98eac37bb1d09d3a
+        families:
+          - { name: "Frosty", material: pumpkin, bracket: 4, cap: 1000, mobs: [ FROSTY ] }
+          - { name: "Frozen Steve", texture: 54690f5aa6d0e800f9b8d1890fc158b921819a81dfd7342a2170e7efc46b9ed7, bracket: 4, cap: 1000, description: "'Fell' into Jerry's Pond.", mobs: [ FROZEN_STEVE ] }
+          - { name: "Grinch", texture: 2508e4a2f88502c019652b2437b76c82fedff9091389d88118ecc673f628b547, bracket: 6, cap: 750, description: "How the Grinch Stole Jerry Season.", mobs: [ GRINCH ] }
+          - { name: "Nutcracker", texture: c2407e66c81b1443c2e7dfc4d6583eb19c622fa22f34fbf99fe6c45f76a, bracket: 7, cap: 500, description: "A toy brought to life.", mobs: [ NUTCRACKER ] }
+          - { name: "Reindrake", material: dragon_egg, bracket: 8, cap: 50, description: "A Reindrake forms from the depths.", mobs: [ REINDRAKE ] }
+          - { name: "Yeti", texture: 4dd2d3c6d01c276226c7b0d377122e1a647b2ffb5b9b54fa98eac37bb1d09d3a, bracket: 6, cap: 250, description: "The cooler cousin of bigfoot.", mobs: [ YETI ] }
+      - id: FISHING_BACKWATER_BAYOU
+        name: "<a>Backwater Bayou"
+        texture: 1c0cd33590f64d346d98cdd01606938742e715dda6737353306a44f81c8ba426
+        families:
+          - { name: "Alligator", texture: af27a546bb8f2ee3664e4d156bec075c7bde1d6245e7265047ec0b4b1a736c75, bracket: 6, cap: 250, mobs: [ ALLIGATOR ] }
+          - { name: "Banshee", texture: 30ccc3c9a06de657b98f881e23a57ecaeb252c364ddb7b92564f5ed2b8087e3b, bracket: 6, cap: 750, mobs: [ BANSHEE ] }
+          - { name: "Bayou Sludge", texture: 895aeec6b842ada8669f846d65bc49762597824ab944f22f45bf3bbb941abe6c, bracket: 7, cap: 500, mobs: [ BAYOU_SLUDGE ] }
+          - { name: "Dumpster Diver", texture: f5c5eb5ee072c06580986d12a029e28010c1290875534810c53140bc76dabfeb, bracket: 4, cap: 1000, mobs: [ DUMPSTER_DIVER ] }
+          - { name: "Titanoboa", texture: 645f2c0bbfe3b8b19b7452072db69a5f59da38ff61415545156e5701e1be756d, bracket: 8, cap: 50, mobs: [ TITANOBOA ] }
+          - { name: "Trash Gobbler", texture: 18ae7046da98dcb33f3ed42f1dc41d08ac8dfa5db3a3860de5b1b5c056804187, bracket: 4, cap: 1000, mobs: [ TRASH_GOBBLER ] }
+  - id: MYTHOLOGICAL_CREATURES
+    name: "<b>Mythological Creatures"
+    texture: 83cc1cf672a4b2540be346ead79ac2d9ed19d95b6075bf95be0b6d0da61377be
+    lore: [ "<7>View all of the <b>Mythological", "<b>Creatures <7>that you've killed." ]
+    families:
+      - { name: "Gaia Construct", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 6, cap: 750 }
+      - { name: "Minos Champion", texture: eefcd13d5877ee4edd83a342088520a9cf2265484bfb93aa135cacd651b4fe85, bracket: 7, cap: 500 }
+      - { name: "Minos Hunter", texture: db705068740cd6b4c2b0263daeab6103d652b9efbcaad8acbabee68e6fd1c4b4, bracket: 5, cap: 1000 }
+      - { name: "Minos Inquisitor", texture: 19aac356dbbef3ea7ee3440d7b3ab9efc2965e259fadcb9b0851b0b244347b7d, bracket: 7, cap: 500 }
+      - { name: "Minotaur", texture: 7f92d814b997fb7a676fc8cd15df23b7d485d6111060b3f1de3dd1b9cfa8111c, bracket: 7, cap: 500 }
+      - { name: "Siamese Lynx", texture: e18f77331b2cab64e2b430fa8e4273e4db7f78fcdfa4b1a9a418af47375056eb, bracket: 5, cap: 1000 }
+      - { name: "Cretan Bull", texture: 5d6c6eda942f7f5f71c3161c7306f4aed307d82895f9d2b07ab4525718edc5, bracket: 5, cap: 1000 }
+      - { name: "Harpy", texture: 470ee91ee1a0059331d7ec924a09b86480bd96dae1914ff85c2cd3b7134ab683, bracket: 6, cap: 750 }
+      - { name: "King Minos", texture: c84cd85a049fa9b3256baa34894ec07d858c4f324c30ebd80435f2c4ca9869d5, bracket: 8, cap: 50 }
+      - { name: "Manticore", texture: 9e057e819907a638975760b9cd935cb8a57dbf2816954ac8d944196a4e8b02ca, bracket: 8, cap: 50 }
+      - { name: "Sphinx", texture: cbba3f3ae5e3577e0ae37c302e8bf838d344359a7c7698c236687b74bc573a1a, bracket: 7, cap: 500 }
+      - { name: "Stranded Nymph", texture: 5596b05a16b34310a448526238b2fc655c8955c856698c7d6b1db9ad9e4227fb, bracket: 5, cap: 1000 }
+  - id: JERRY
+    name: "<6>Jerry"
+    texture: 45f729736996a38e186fe9fe7f5a04b387ed03f3871ecc82fa78d8a2bdd31109
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed while fighting <6>Jerry<7>." ]
+    families:
+      - { name: "Blue Jerry", color: "<9>", texture: 822d8e751c8f2fd4c8942c44bdb2f5ca4d8ae8e575ed3eb34c18a86e93b, bracket: 5, cap: 30 }
+      - { name: "Golden Jerry", color: "<6>", texture: 822d8e751c8f2fd4c8942c44bdb2f5ca4d8ae8e575ed3eb34c18a86e93b, bracket: 7, cap: 20 }
+      - { name: "Green Jerry", texture: 822d8e751c8f2fd4c8942c44bdb2f5ca4d8ae8e575ed3eb34c18a86e93b, bracket: 4, cap: 75 }
+      - { name: "Purple Jerry", color: "<5>", texture: 822d8e751c8f2fd4c8942c44bdb2f5ca4d8ae8e575ed3eb34c18a86e93b, bracket: 6, cap: 25 }
+  - id: KUUDRA
+    name: "<c>Kuudra"
+    texture: 5051c83d9ebf69013f1ec8c9efc979ec2d925a921cc877ff64abe09aadd2f6cc
+    lore: [ "<7>View all of the mobs that you've", "<7>found and killed while fighting <c>Kuudra<7>." ]
+    families:
+      - { name: "Blazing Golem", texture: 22bcaceeb4162f400d44743315932ac820d3119ac8986a0161a726161ccc93fc, bracket: 6, cap: 25, description: "Trained by Lord Jawbus to serve Kuudra.", mobs: [ BLAZING_GOLEM ] }
+      - { name: "Blight", texture: ae2ff1efd2ef35a9b685caa1788580237eaf0a1e54a12568ad606c9453ee6c68, bracket: 3, cap: 10000, description: "A blight upon the lands of SkyBlock.", mobs: [ BLIGHT ] }
+      - { name: "Dropship", texture: de8a38e9afbd3da10d19b577c55c7bfd6b4f2e407e44d4017b23be9167abff02, bracket: 6, cap: 25, description: "Contrary to popular belief, does not actually drop ships.", mobs: [ DROPSHIP ] }
+      - { name: "Explosive Imp", texture: deebb8b03cd27d3435e115616b8ed35dcb427af5b0b1cc526d3265a72d493e, bracket: 4, cap: 3000, description: "Has an explosive temper.", mobs: [ EXPLOSIVE_IMP ] }
+      - { name: "Inferno Magma Cube", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 3, cap: 10000, description: "So hot, it has to be measured in Kelvin.", mobs: [ INFERNO_MAGMA_CUBE ] }
+      - { name: "Kuudra Berserker", texture: 32f94e36f698649bc3d58dfde1b2b6552d068200bfd8b1372e33d4566e6a78d8, bracket: 3, cap: 10000, description: "A single look at Kuudra drove him into a frenzy.", mobs: [ KUUDRA_BERSERKER ] }
+      - { name: "Kuudra Follower", texture: 935541523f14c78d8de98cc296c798f0b867ba85344ed77f6dae12455a174, bracket: 2, cap: 25000, description: "Believes in the return of Kuudra.", mobs: [ KUUDRA_FOLLOWER ] }
+      - { name: "Kuudra Knocker", texture: 95fb2df754c98b742d35e7b81a1eeac9d37c69fc8cfecd3e91c67983516f, bracket: 3, cap: 10000, description: "He is the one who knocks.", mobs: [ KUUDRA_KNOCKER ] }
+      - { name: "Kuudra Landmine", texture: a76a2811d1e176a07b6d0a657b910f134896ce30850f6e80c7c83732d85381ea, bracket: 3, cap: 10000, description: "Stepping on them seems to cause no harm!", mobs: [ KUUDRA_LANDMINE ] }
+      - { name: "Kuudra Slasher", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 6, cap: 25, description: "Hash-slinging.", mobs: [ KUUDRA_SLASHER ] }
+      - { name: "Magma Follower", texture: 38957d5023c937c4c41aa2412d43410bda23cf79a9f6ab36b76fef2d7c429, bracket: 6, cap: 25, description: "Follows magma, wherever it flows.", mobs: [ MAGMA_FOLLOWER ] }
+      - { name: "Wandering Blaze", texture: 3d2a5b4b109bd788edba0171d0aab8a55305ac2f56184df70a319cd488a36c3e, bracket: 4, cap: 3000, description: "Lacks the legs to actually wander around, flies instead.", mobs: [ WANDERING_BLAZE ] }
+      - { name: "Wither Sentry", texture: f5ec964645a8efac76be2f160d7c9956362f32b6517390c59c3085034f050cff, bracket: 6, cap: 25, description: "Sentry down!", mobs: [ WITHER_SENTRY ] }

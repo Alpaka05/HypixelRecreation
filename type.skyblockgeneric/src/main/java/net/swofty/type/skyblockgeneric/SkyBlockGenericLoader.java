@@ -71,6 +71,7 @@ import net.swofty.type.skyblockgeneric.data.monogdb.*;
 import net.swofty.type.skyblockgeneric.elections.ElectionManager;
 import net.swofty.type.skyblockgeneric.entity.PetEntityImpl;
 import net.swofty.type.skyblockgeneric.entity.ServerCrystalImpl;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
@@ -215,6 +216,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         FishingRegistry.loadAll();
         TreasureRegistry.loadAll();
         SlayerRegistry.loadAll();
+        BestiaryRegistry.loadAll();
         BazaarRegistry.loadAll();
 
         /**

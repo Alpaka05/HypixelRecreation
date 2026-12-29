@@ -1,21 +1,16 @@
 package net.swofty.type.skyblockgeneric.event.custom;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.minestom.server.event.trait.PlayerInstanceEvent;
-import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
+import net.swofty.type.skyblockgeneric.bestiary.BestiaryFamily;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 @Getter
+@AllArgsConstructor
 public class BestiaryUpdateEvent implements PlayerInstanceEvent {
     private final SkyBlockPlayer player;
-    private final BestiaryMob bestiaryMob;
-    private final int oldTotalValue;
-    private final int newTotalValue;
-
-    public BestiaryUpdateEvent(SkyBlockPlayer player, BestiaryMob bestiaryMob, int oldTotalValue, int newTotalValue) {
-        this.player = player;
-        this.bestiaryMob = bestiaryMob;
-        this.oldTotalValue = oldTotalValue;
-        this.newTotalValue = newTotalValue;
-    }
+    private final BestiaryFamily family;
+    private final int oldKills;
+    private final int newKills;
 }

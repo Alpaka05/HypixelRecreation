@@ -55,10 +55,8 @@ public class DatapointDeaths extends SkyBlockDatapoint<DatapointDeaths.PlayerDea
         }
 
         private String getCauseAsString(Damage damage) {
-            return switch (damage.getType().name()) {
-                case "minecraft:mob_attack" -> ((BestiaryMob) ((EntityDamage) damage).getSource()).getMobID();
-                default -> damage.getType().name();
-            };
+            return damage instanceof EntityDamage entityDamage && entityDamage.getSource() instanceof BestiaryMob mob
+                    ? mob.getMobID() : damage.getType().name();
         }
 
         public void set(Damage deathCause, int amount) {

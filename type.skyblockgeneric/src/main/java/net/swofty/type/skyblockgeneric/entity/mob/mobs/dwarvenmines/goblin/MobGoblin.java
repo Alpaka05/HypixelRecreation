@@ -41,16 +41,6 @@ public class MobGoblin extends BestiaryMob implements RegionPopulator, MobPlayer
 	}
 
 	@Override
-	public int getMaxBestiaryTier() {
-		return 20;
-	}
-
-	@Override
-	public int getBestiaryBracket() {
-		return 2;
-	}
-
-	@Override
 	public String getMobID() {
 		return "GOBLIN_WEAKLING_MELEE_2";
 	}

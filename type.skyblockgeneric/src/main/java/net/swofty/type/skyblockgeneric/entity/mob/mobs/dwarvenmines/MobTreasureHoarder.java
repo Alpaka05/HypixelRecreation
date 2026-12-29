@@ -10,7 +10,6 @@ import net.minestom.server.utils.time.TimeUnit;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
-import net.swofty.type.generic.gui.inventory.item.GUIMaterial;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.ClosestEntityRegionTarget;
@@ -35,23 +34,8 @@ public class MobTreasureHoarder extends BestiaryMob implements RegionPopulator {
 	}
 
 	@Override
-	public int getMaxBestiaryTier() {
-		return 15;
-	}
-
-	@Override
-	public int getBestiaryBracket() {
-		return 4;
-	}
-
-	@Override
 	public String getMobID() {
 		return "TREASURE_HOARDER";
-	}
-
-	@Override
-	public GUIMaterial getGuiMaterial() {
-		return null;
 	}
 
 	@Override

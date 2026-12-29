@@ -46,10 +46,6 @@ public abstract class EndMob extends BestiaryMob implements RegionPopulator {
 
     protected abstract RegionType endRegion();
 
-    protected abstract int endBestiaryTier();
-
-    protected abstract int endBestiaryBracket();
-
     protected List<SkyBlockLootTable.LootRecord> endLoot() {
         return List.of();
     }
@@ -171,16 +167,6 @@ public abstract class EndMob extends BestiaryMob implements RegionPopulator {
     @Override
     public List<MobType> getMobTypes() {
         return List.of(MobType.ENDER);
-    }
-
-    @Override
-    public int getMaxBestiaryTier() {
-        return endBestiaryTier();
-    }
-
-    @Override
-    public int getBestiaryBracket() {
-        return endBestiaryBracket();
     }
 
     @Override

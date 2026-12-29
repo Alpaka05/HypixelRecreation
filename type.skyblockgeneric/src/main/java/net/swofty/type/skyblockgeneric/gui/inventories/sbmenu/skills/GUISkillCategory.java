@@ -3,7 +3,6 @@ package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.skills;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
 import net.swofty.commons.text.Text;
-import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
 import net.swofty.type.generic.gui.v2.DefaultState;
@@ -13,6 +12,7 @@ import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.gui.inventories.fishing.GUISeaCreatureGuide;
+import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bestiary.BestiaryLore;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bestiary.GUIBestiary;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.skills.GUIHeartOfTheMountain;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -53,14 +53,10 @@ public class GUISkillCategory extends StatelessView {
         Integer nextLevel = skills.getNextLevel(category);
 
         // Bestiary button for combat
-        if (category == SkillCategories.COMBAT && player.getToggles().get(DatapointToggles.Toggles.ToggleType.HAS_SPOKEN_TO_BRAMASS_BEASTSLAYER)) {
+        if (category == SkillCategories.COMBAT) {
             layout.slot(39, (s, c) -> {
                 SkyBlockPlayer p = (SkyBlockPlayer) c.player();
-                List<String> raw = new ArrayList<>();
-                p.getBestiaryData().getTotalDisplay(raw);
-
-                List<Text> lore = new ArrayList<>();
-                raw.forEach(entry -> lore.add(Text.parse(entry)));
+                List<Text> lore = BestiaryLore.overview(p.getBestiaryData());
                 lore.add(Text.empty());
                 lore.add(Text.key("gui_sbmenu.skills.category.bestiary.click"));
 
