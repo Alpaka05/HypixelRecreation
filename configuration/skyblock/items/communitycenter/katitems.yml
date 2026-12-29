@@ -9,6 +9,7 @@ items:
       - id: ENCHANTED
       - id: SELLABLE
         value: 1.0
+      - id: NOT_FINISHED_YET
   - id: KAT_FLOWER
     material: poppy
     name: "Kat Flower"
@@ -19,3 +20,4 @@ items:
       - id: ENCHANTED
       - id: SELLABLE
         value: 1.0
+      - id: NOT_FINISHED_YET
