@@ -19,7 +19,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition WITHER_SKELETON = mob("WITHER_SKELETON", "Wither Skeleton",
             EntityType.WITHER_SKELETON, 144, 300_000, 2_000)
             .rewards(216, 48, 158).types(MobType.WITHER, MobType.SKELETAL)
-            .gui(new GUIMaterial(Material.WITHER_SKELETON_SKULL)).bestiary(20, 5)
+            .gui(new GUIMaterial(Material.WITHER_SKELETON_SKULL))
             .behaviour(RegionType.STRONGHOLD, true, true)
             .loot(new MobLootTable("WITHER_SKELETON",
                     new MobLootTable.Drop(ItemType.COAL, 8, 9, 100, BestiaryDropRarity.COMMON),
@@ -32,7 +32,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition WITHER_SPECTRE = mob("WITHER_SPECTRE", "Wither Spectre",
             EntityType.CREEPER, 144, 300_000, 2_000)
             .rewards(216, 48, 158).types(MobType.WITHER, MobType.ARCANE)
-            .gui(new GUIMaterial(Material.GUNPOWDER)).bestiary(20, 4)
+            .gui(new GUIMaterial(Material.GUNPOWDER))
             .behaviour(RegionType.STRONGHOLD, true, true)
             .loot(new MobLootTable("WITHER_SPECTRE",
                     drop(ItemType.GUNPOWDER, 1, 100), drop(ItemType.SPECTRE_DUST, 1, 20),
@@ -43,7 +43,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition MAGMA_CUBE = mob("MAGMA_CUBE", "Magma Cube",
             EntityType.MAGMA_CUBE, 151, 400_000, 2_000)
             .rewards(226, 50, 166).types(MobType.CUBIC, MobType.INFERNAL)
-            .gui(new GUIMaterial(Material.MAGMA_CREAM)).bestiary(20, 4)
+            .gui(new GUIMaterial(Material.MAGMA_CREAM))
             .behaviour(RegionType.CRIMSON_FIELDS, true, true)
             .loot(new MobLootTable("MAGMA_CUBE",
                     drop(ItemType.MAGMA_CREAM, 1, 100), drop(ItemType.MAGMA_CHUNK, 1, 20),
@@ -54,7 +54,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition PACK_MAGMA_CUBE = mob("PACK_MAGMA_CUBE", "Pack Magma Cube",
             EntityType.MAGMA_CUBE, 170, 600_000, 2_750)
             .rewards(255, 56, 187).types(MobType.CUBIC, MobType.INFERNAL)
-            .gui(new GUIMaterial(Material.MAGMA_CREAM)).bestiary(20, 4)
+            .gui(new GUIMaterial(Material.MAGMA_CREAM))
             .behaviour(RegionType.MAGMA_CHAMBER, true, true)
             .loot(new MobLootTable("PACK_MAGMA_CUBE",
                     drop(ItemType.MAGMA_CREAM, 8, 100), drop(ItemType.MAGMAG, 1, 10),
@@ -64,7 +64,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition MAGMA_CUBE_RIDER = mob("MAGMA_CUBE_RIDER", "Magma Cube Rider",
             EntityType.MAGMA_CUBE, 160, 750_000, 1_500)
             .rewards(240, 53, 176).types(MobType.UNDEAD, MobType.CUBIC, MobType.INFERNAL)
-            .gui(new GUIMaterial(Material.MAGMA_CREAM)).bestiary(20, 4)
+            .gui(new GUIMaterial(Material.MAGMA_CREAM))
             .behaviour(RegionType.BURNING_DESERT, true, true)
             .loot(new MobLootTable("MAGMA_CUBE_RIDER",
                     drop(ItemType.RAW_PORKCHOP, 8, 100), drop(ItemType.MAGMA_CREAM, 8, 100),
@@ -76,7 +76,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition FLAMING_SPIDER = mob("FLAMING_SPIDER", "Flaming Spider",
             EntityType.SPIDER, 140, 500_000, 1_000)
             .rewards(125, 46, 154).types(MobType.ARTHROPOD, MobType.INFERNAL)
-            .gui(new GUIMaterial(Material.SPIDER_EYE)).bestiary(20, 3)
+            .gui(new GUIMaterial(Material.SPIDER_EYE))
             .behaviour(RegionType.BURNING_DESERT, true, true)
             .loot(new MobLootTable("FLAMING_SPIDER",
                     drop(ItemType.STRING, 8, 100), drop(ItemType.SPIDER_EYE, 8, 100),
@@ -86,7 +86,7 @@ public final class CrimsonIsleMobDefinitions {
 
     public static final MobDefinition FLARE = mob("FLARE", "Flare", EntityType.BLAZE, 240, 5_000_000, 3_500)
             .rewards(360, 80, 264).types(MobType.INFERNAL)
-            .gui(new GUIMaterial(Material.BLAZE_POWDER)).bestiary(20, 3)
+            .gui(new GUIMaterial(Material.BLAZE_POWDER))
             .behaviour(RegionType.MAGMA_CHAMBER, true, true)
             .loot(new MobLootTable("FLARE",
                     drop(ItemType.BLAZE_ROD, 8, 100), drop(ItemType.GAZING_PEARL, 1, 5),
@@ -96,7 +96,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition KADA_KNIGHT = mob("KADA_KNIGHT", "Kada Knight",
             EntityType.CHICKEN, 178, 800_000, 2_750)
             .rewards(267, 59, 195).types(MobType.ANIMAL, MobType.UNDEAD)
-            .gui(new GUIMaterial(Material.LEAD)).bestiary(20, 4)
+            .gui(new GUIMaterial(Material.LEAD))
             .behaviour(RegionType.MAGMA_CHAMBER, true, true)
             .loot(new MobLootTable("KADA_KNIGHT",
                     drop(ItemType.RAW_PORKCHOP, 1, 100), drop(ItemType.FEATHER, 1, 100),
@@ -108,7 +108,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition MUSHROOM_BULL = mob("CHARGING_MUSHROOM_COW", "Mushroom Bull",
             EntityType.MOOSHROOM, 167, 1_000_000, 1_500)
             .rewards(250, 55, 183).types(MobType.ANIMAL)
-            .gui(new GUIMaterial(Material.RED_MUSHROOM)).bestiary(20, 4)
+            .gui(new GUIMaterial(Material.RED_MUSHROOM))
             .behaviour(RegionType.MYSTIC_MARSH, true, true)
             .loot(new MobLootTable("CHARGING_MUSHROOM_COW",
                     drop(ItemType.RAW_BEEF, 8, 100), drop(ItemType.RED_MUSHROOM, 8, 100),
@@ -122,7 +122,7 @@ public final class CrimsonIsleMobDefinitions {
 
     public static final MobDefinition MATCHO = mob("MATCHO", "Matcho", EntityType.PLAYER, 203, 750_000, 7_000)
             .rewards(304, 67, 223).types(MobType.HUMANOID, MobType.INFERNAL)
-            .gui(new GUIMaterial(Material.COAL_BLOCK)).bestiary(15, 6)
+            .gui(new GUIMaterial(Material.COAL_BLOCK))
             .behaviour(null, true, false)
             .loot(new MobLootTable("MATCHO",
                     drop(ItemType.MATCH_STICKS, 1, 100), drop(ItemType.SULPHUR, 1, 100),
@@ -132,7 +132,7 @@ public final class CrimsonIsleMobDefinitions {
     public static final MobDefinition VANQUISHER = mob("VANQUISHER", "Vanquisher",
             EntityType.WITHER, 235, 5_000_000, 3_000)
             .rewards(352, 78, 258).types(MobType.WITHER, MobType.ELUSIVE)
-            .gui(new GUIMaterial(Material.NETHER_STAR)).bestiary(15, 6)
+            .gui(new GUIMaterial(Material.NETHER_STAR))
             .behaviour(null, true, false)
             .loot(new MobLootTable("VANQUISHER",
                     drop(ItemType.CORRUPTED_NETHER_STAR, 2, 100), drop(ItemType.CYCLAMEN_DYE, 1, RARE_MOB_DYE)))
@@ -173,7 +173,7 @@ public final class CrimsonIsleMobDefinitions {
     private static MobDefinition ghast(String id, String name, int level, double damage, long xp, int coins, int orbs) {
         return mob(id, name, EntityType.GHAST, level, 100_000, damage)
                 .rewards(xp, coins, orbs).types(MobType.CUBIC, MobType.AIRBORNE)
-                .gui(new GUIMaterial(Material.GHAST_TEAR)).bestiary(20, 5)
+                .gui(new GUIMaterial(Material.GHAST_TEAR))
                 .behaviour(RegionType.THE_WASTELAND, true, true)
                 .loot(new MobLootTable(id,
                         drop(ItemType.GHAST_TEAR, 1, 100), drop(ItemType.TENTACLE_MEAT, 1, 20),

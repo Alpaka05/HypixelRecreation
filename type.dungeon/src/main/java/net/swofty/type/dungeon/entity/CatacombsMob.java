@@ -22,7 +22,7 @@ import net.swofty.dungeons.catacombs.mob.CatacombsMobStats.Stats;
 import net.swofty.type.dungeon.run.CatacombsGame;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
-import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaMeleeAttackGoal;
 import net.swofty.type.skyblockgeneric.entity.mob.ai.VanillaRandomStrollGoal;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamagedAttacked;
@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Every hostile creature of a dungeon run. What its death means is decided by the run through {@code onDeath}. */
-public class CatacombsMob extends SkyBlockMob {
+public class CatacombsMob extends BestiaryMob {
     public enum Behaviour {
         MELEE,
         BOW,
@@ -139,6 +139,8 @@ public class CatacombsMob extends SkyBlockMob {
                 .build();
     }
 
+    /** The private island has a Bat family of its own. */
+    @Override public String getMobID() { return getEntityType() == EntityType.BAT ? "DUNGEON_SECRET_BAT" : stats.id(); }
     @Override public String getDisplayName() { return name; }
     @Override public Integer getLevel() { return stats.level(); }
 

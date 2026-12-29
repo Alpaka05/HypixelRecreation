@@ -92,14 +92,4 @@ public class MobSmolderingBlaze extends CrimsonBlazeMob {
     public List<Populator> getPopulators() {
         return List.of(new Populator(RegionType.SMOLDERING_TOMB, 10));
     }
-
-    @Override
-    public int getMaxBestiaryTier() {
-        return 20;
-    }
-
-    @Override
-    public int getBestiaryBracket() {
-        return 3;
-    }
 }

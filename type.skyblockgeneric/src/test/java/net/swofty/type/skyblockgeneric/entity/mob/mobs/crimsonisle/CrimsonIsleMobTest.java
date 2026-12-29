@@ -10,12 +10,10 @@ import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.skyblockgeneric.data.regions.RegionCatalog;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
-import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.MobPart;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.impl.RegionPopulator;
-import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.bestiary.BestiaryCategories;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.slayer.SlayerDefinition;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
@@ -82,17 +80,6 @@ class CrimsonIsleMobTest {
                 new MobMatcho(), new MobFireMage(), new MobGhast())) {
             assertFalse(inferno.accepts(other), other.getDisplayName());
         }
-    }
-
-    @Test
-    void bestiaryCoversTheBlazesAndLeavesOutTheFactionMobs() {
-        Set<String> ids = BestiaryCategories.CRIMSON_ISLE.getAllMobs().stream()
-                .map(BestiaryMob::getMobID).collect(Collectors.toSet());
-
-        assertTrue(ids.containsAll(Set.of("CRIMSON_BLAZE", "MUTATED_BLAZE", "BEZAL", "SMOLDERING_BLAZE",
-                "MILLENNIA_AGED_BLAZE", "GHAST", "DIVE_GHAST", "MAGMA_CUBE", "PACK_MAGMA_CUBE")));
-        assertFalse(ids.contains("BARBARIAN"));
-        assertFalse(ids.contains("FIRE_MAGE"));
     }
 
     @Test

@@ -117,16 +117,6 @@ public class MobGraveyardZombie extends BestiaryMob implements RegionPopulator {
     }
 
     @Override
-    public int getMaxBestiaryTier() {
-        return 5;
-    }
-
-    @Override
-    public int getBestiaryBracket() {
-        return 1;
-    }
-
-    @Override
     public String getMobID() {
         return "GRAVEYARD_ZOMBIE";
     }

@@ -98,16 +98,6 @@ public class MobRedstonePigman extends BestiaryMob implements RegionPopulator {
 	}
 
 	@Override
-	public int getMaxBestiaryTier() {
-		return 10;
-	}
-
-	@Override
-	public int getBestiaryBracket() {
-		return 1;
-	}
-
-	@Override
 	public String getMobID() {
 		return "REDSTONE_PIGMAN";
 	}

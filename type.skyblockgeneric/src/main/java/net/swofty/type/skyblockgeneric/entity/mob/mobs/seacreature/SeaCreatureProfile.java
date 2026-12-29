@@ -45,8 +45,6 @@ public record SeaCreatureProfile(
         boolean wearsHead,
         @Nullable Material heldItem,
         Supplier<SeaCreatureAbility> ability,
-        int bestiaryTiers,
-        int bestiaryBracket,
         SeaCreatureAppearance appearance
 ) {
 
@@ -89,8 +87,6 @@ public record SeaCreatureProfile(
         private boolean wearsHead;
         private Material heldItem;
         private Supplier<SeaCreatureAbility> ability = () -> SeaCreatureAbility.NONE;
-        private int bestiaryTiers = 15;
-        private int bestiaryBracket = 4;
         private PlayerSkin skin = null;
         private Map<EquipmentSlot, ItemStack> equipment = Map.of();
         private int slimeSize = 0;
@@ -122,7 +118,6 @@ public record SeaCreatureProfile(
         public Builder wearsHead() { this.wearsHead = true; return this; }
         public Builder heldItem(Material heldItem) { this.heldItem = heldItem; return this; }
         public Builder ability(Supplier<SeaCreatureAbility> ability) { this.ability = ability; return this; }
-        public Builder bestiary(int tiers, int bracket) { this.bestiaryTiers = tiers; this.bestiaryBracket = bracket; return this; }
 
         public Builder skin(PlayerSkin skin) { this.skin = skin; return this; }
         public Builder equipment(Map<EquipmentSlot, ItemStack> equipment) { this.equipment = equipment; return this; }
@@ -135,7 +130,6 @@ public record SeaCreatureProfile(
                     health, damage, speed, damageCooldownMs,
                     fishingXpReward, xpOrbs, mobTypes, behaviour, lootTable,
                     defense, coins, rarity, catchMessage, headTexture, wearsHead, heldItem, ability,
-                    bestiaryTiers, bestiaryBracket,
                     new SeaCreatureAppearance(skin, equipment, slimeSize, invisible)
             );
         }

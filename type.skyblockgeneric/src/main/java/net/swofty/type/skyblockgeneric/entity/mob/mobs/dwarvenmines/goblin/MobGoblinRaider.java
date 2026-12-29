@@ -8,6 +8,11 @@ import java.util.List;
 public class MobGoblinRaider extends MobGoblin {
 
 	@Override
+	public String getMobID() {
+		return "GOBLIN_RAIDER";
+	}
+
+	@Override
 	public String getDisplayName() {
 		return "Goblin Raider";
 	}

@@ -121,16 +121,6 @@ public class MobRuinsOldWolf extends BestiaryMob implements RegionPopulator {
     }
 
     @Override
-    public int getMaxBestiaryTier() {
-        return 15;
-    }
-
-    @Override
-    public int getBestiaryBracket() {
-        return 3;
-    }
-
-    @Override
     public String getMobID() {
         return "OLD_WOLF";
     }
