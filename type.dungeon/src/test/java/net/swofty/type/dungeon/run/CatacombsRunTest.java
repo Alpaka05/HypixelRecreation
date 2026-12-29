@@ -27,6 +27,7 @@ import net.swofty.commons.text.TextBody;
 import net.swofty.dungeons.catacombs.CatacombsAPI;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.CatacombsMode;
+import net.swofty.dungeons.catacombs.loot.CatacombsLoot;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
 import net.swofty.type.dungeon.TypeDungeonLoader;
 import net.swofty.type.dungeon.entity.CatacombsMob;
@@ -46,6 +47,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
@@ -64,7 +67,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Plays whole runs by driving the game tick and the player events by hand. */
 class CatacombsRunTest {
+    private static final double LEVEL_3_XP = 235;
     private static final double LEVEL_24_XP = 488_640;
+    private static final double LEVEL_26_XP = 911_640;
 
     private final List<TestPlayer> players = new ArrayList<>();
     private CatacombsGame game;
@@ -160,6 +165,46 @@ class CatacombsRunTest {
         assertEquals(1, first.count("Milestone ❾: You have dealt 255,000,000 Total Damage"));
         assertTrue(game.member(first).getChests().get(CatacombsRewardChest.WOOD).stream()
                 .anyMatch(reward -> reward.id().equals("WITHER_ESSENCE") && reward.amount() >= 15));
+    }
+
+    @ParameterizedTest
+    @EnumSource(CatacombsMode.class)
+    void floorTwoFromReadyUpToRewardChest(CatacombsMode mode) throws Exception {
+        boolean master = mode == CatacombsMode.MASTER;
+        double xpBefore = master ? LEVEL_26_XP : LEVEL_3_XP;
+        start(CatacombsFloor.FLOOR_TWO, mode, xpBefore);
+        TestPlayer first = players.getFirst();
+
+        killRoomMobs(first);
+        assertEquals(2, first.count("has obtained Wither Key"));
+        assertEquals(1, first.count("has obtained Blood Key"));
+        clickAll(first, Block.COAL_BLOCK);
+        clickAll(first, Block.RED_TERRACOTTA);
+        clearBloodRoom(first);
+        assertEquals(1, first.count("[BOSS] The Watcher: Ah, we meet again..."));
+        first.position = find(Block.CRYING_OBSIDIAN).get(4).add(0, 1, 0).asPos().add(0.5, 0, 0.5);
+        game.tick();
+        assertTrue(CatacombsWorld.inArena(first.position));
+
+        tickUntil(3_000, () -> {
+            killMobs(first);
+            return !game.isRunning();
+        });
+        for (String line : List.of("ARISE, MY CREATIONS!", "Those toys are not strong enough I see.",
+                "Did you forget? I was taught by the best! Let's dance.", "His technique.. is too advanced..")) {
+            assertEquals(1, first.count("[BOSS] Scarf: " + line));
+        }
+        assertEquals(1, first.count(mode.displayName() + " - Floor II"));
+        assertEquals(1, first.count("Defeated Scarf in"));
+        assertEquals(xpBefore + (master ? 20_000 : 160) * 1.4, first.getDungeonData().getCatacombsXp(), 0.001);
+        assertEquals(1, first.getDungeonData().completions(CatacombsFloor.FLOOR_TWO, mode));
+        assertEquals(1, first.count("Milestone ❶: You have dealt " + (master ? "950,000" : "100,000") + " Total Damage"));
+
+        DungeonMember member = game.member(first);
+        List<CatacombsLoot.Reward> wood = member.getChests().get(CatacombsRewardChest.WOOD);
+        assertTrue(wood.stream().anyMatch(reward -> reward.id().equals("WITHER_ESSENCE") && reward.amount() >= (master ? 17 : 6)));
+        game.claim(member, CatacombsRewardChest.WOOD);
+        assertEquals(wood.stream().filter(reward -> reward.id().equals("UNDEAD_ESSENCE")).findFirst().orElseThrow().amount(), essence(first));
     }
 
     @Test
@@ -286,7 +331,7 @@ class CatacombsRunTest {
 
     private List<BlockVec> find(Block block) {
         List<BlockVec> found = new ArrayList<>();
-        for (int x = CatacombsWorld.ORIGIN; x < -72; x++) {
+        for (int x = CatacombsWorld.ORIGIN; x < -40; x++) {
             for (int z = CatacombsWorld.ORIGIN; z < -40; z++) {
                 for (int y = CatacombsWorld.FLOOR_Y; y <= CatacombsWorld.FLOOR_Y + 4; y++) {
                     if (game.instance().isChunkLoaded(new Pos(x, y, z))

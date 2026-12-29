@@ -2,6 +2,7 @@ package net.swofty.dungeons.catacombs.loot;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.CatacombsMode;
 
 import java.util.ArrayList;
@@ -9,11 +10,11 @@ import java.util.List;
 import java.util.random.RandomGenerator;
 
 /**
- * Reward chests of The Catacombs - Floor I. A chest has a quality budget: rewards are drawn by weight among
+ * Reward chests of the playable floors. A chest has a quality budget: rewards are drawn by weight among
  * those still affordable until nothing fits, and what is left over turns into Undead Essence.
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public final class FloorOneLoot {
+public final class CatacombsLoot {
     public static final String WITHER_ESSENCE = "WITHER_ESSENCE";
     public static final String UNDEAD_ESSENCE = "UNDEAD_ESSENCE";
     private static final double S_PLUS_QUALITY = 1.05;
@@ -26,7 +27,7 @@ public final class FloorOneLoot {
     /** The arrays are indexed by chest as well. */
     private record Table(int[] quality, int[] guaranteedUndead, int[] guaranteedWither, List<Entry> entries) {}
 
-    private static final Table NORMAL = new Table(new int[]{110, 160, 200, 240, 300},
+    private static final Table FLOOR_ONE = new Table(new int[]{110, 160, 200, 240, 300},
             new int[]{3, 5, 8, 12, 15}, new int[]{4, 5, 6, 6, 6}, List.of(
             new Entry("RECOMBOBULATOR_3000", 250, 5_000_000, 0, 0, 0, 0, 3),
             new Entry("BONZO_STAFF", 240, 2_000_000, 0, 0, 0, 1, 1),
@@ -45,7 +46,7 @@ public final class FloorOneLoot {
             new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 40, 35, 30, 18, 8),
             new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
 
-    private static final Table MASTER = new Table(new int[]{120, 170, 215, 255, 320},
+    private static final Table MASTER_FLOOR_ONE = new Table(new int[]{120, 170, 215, 255, 320},
             new int[]{10, 24, 34, 45, 60}, new int[]{15, 21, 25, 32, 40}, List.of(
             new Entry("RECOMBOBULATOR_3000", 250, 5_000_000, 0, 0, 0, 0, 4),
             new Entry("MASTER_SKULL_TIER_1", 250, 0, 0, 0, 0, 0, 3),
@@ -65,15 +66,57 @@ public final class FloorOneLoot {
             new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 40, 35, 25, 14, 6),
             new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
 
-    public static List<Reward> roll(CatacombsMode mode, CatacombsRewardChest chest, boolean sPlus, RandomGenerator random) {
-        return roll(mode, chest, sPlus, 1, random);
+    private static final Table FLOOR_TWO = new Table(new int[]{120, 170, 210, 250, 320},
+            new int[]{5, 8, 12, 15, 20}, new int[]{6, 7, 8, 10, 12}, List.of(
+            new Entry("RECOMBOBULATOR_3000", 250, 5_000_000, 0, 0, 0, 0, 2),
+            new Entry("STONE_BLADE", 250, 1_000_000, 0, 0, 0, 1, 2),
+            new Entry("ADAPTIVE_BELT", 240, 0, 0, 0, 0, 0, 3),
+            new Entry("FUMING_POTATO_BOOK", 220, 1_000_000, 0, 0, 0, 2, 3),
+            new Entry("RED_SCARF", 210, 0, 0, 0, 1, 1, 1),
+            new Entry("SCARFS_STUDIES", 170, 0, 0, 2, 3, 4, 4),
+            new Entry("HOT_POTATO_BOOK", 160, 0, 0, 5, 7, 7, 5),
+            new Entry("ENCHANTMENT_COMBO_1", 120, 0, 0, 18, 15, 10, 5),
+            new Entry("ENCHANTMENT_NO_PAIN_NO_GAIN_1", 120, 0, 0, 18, 15, 10, 5),
+            new Entry("NECROMANCER_BROOCH", 110, 0, 1, 14, 14, 10, 5),
+            new Entry("ENCHANTMENT_BANK_1", 100, 0, 20, 15, 10, 5, 2),
+            new Entry("ENCHANTMENT_ULTIMATE_WISE_1", 100, 0, 0, 20, 20, 20, 10),
+            new Entry("ENCHANTMENT_ULTIMATE_JERRY_1", 100, 0, 1, 1, 1, 1, 0),
+            new Entry("ENCHANTMENT_REJUVENATE_1", 80, 0, 30, 45, 35, 25, 15),
+            new Entry("ENCHANTMENT_FEATHER_FALLING_6", 80, 0, 40, 30, 20, 10, 0),
+            new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 35, 25, 15, 5, 0),
+            new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
+
+    private static final Table MASTER_FLOOR_TWO = new Table(new int[]{130, 180, 225, 265, 340},
+            new int[]{12, 28, 40, 50, 65}, new int[]{17, 24, 30, 36, 45}, List.of(
+            new Entry("RECOMBOBULATOR_3000", 250, 5_000_000, 0, 0, 0, 0, 3),
+            new Entry("MASTER_SKULL_TIER_2", 250, 0, 0, 0, 0, 0, 3),
+            new Entry("STONE_BLADE", 250, 1_000_000, 0, 0, 0, 1, 2),
+            new Entry("ADAPTIVE_BELT", 240, 0, 0, 0, 0, 0, 3),
+            new Entry("FUMING_POTATO_BOOK", 220, 1_000_000, 0, 0, 0, 2, 3),
+            new Entry("RED_SCARF", 210, 0, 0, 0, 1, 1, 1),
+            new Entry("SCARFS_STUDIES", 170, 0, 0, 2, 3, 4, 4),
+            new Entry("HOT_POTATO_BOOK", 160, 0, 0, 5, 7, 7, 5),
+            new Entry("ENCHANTMENT_COMBO_1", 120, 0, 0, 18, 15, 10, 5),
+            new Entry("ENCHANTMENT_NO_PAIN_NO_GAIN_1", 120, 0, 0, 18, 15, 10, 5),
+            new Entry("NECROMANCER_BROOCH", 110, 0, 1, 14, 14, 10, 5),
+            new Entry("ENCHANTMENT_BANK_1", 100, 0, 20, 15, 10, 5, 2),
+            new Entry("ENCHANTMENT_ULTIMATE_WISE_1", 100, 0, 0, 20, 20, 20, 10),
+            new Entry("ENCHANTMENT_ULTIMATE_JERRY_1", 100, 0, 1, 1, 1, 1, 0),
+            new Entry("ENCHANTMENT_REJUVENATE_1", 80, 0, 30, 45, 35, 20, 10),
+            new Entry("ENCHANTMENT_FEATHER_FALLING_6", 80, 0, 40, 30, 20, 10, 0),
+            new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 35, 25, 15, 5, 0),
+            new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
+
+    public static List<Reward> roll(CatacombsFloor floor, CatacombsMode mode, CatacombsRewardChest chest, boolean sPlus,
+                                    RandomGenerator random) {
+        return roll(floor, mode, chest, sPlus, 1, random);
     }
 
-    public static List<Reward> roll(CatacombsMode mode, CatacombsRewardChest chest, boolean sPlus, double qualityMultiplier,
-                                    RandomGenerator random) {
-        Table table = mode == CatacombsMode.MASTER ? MASTER : NORMAL;
+    public static List<Reward> roll(CatacombsFloor floor, CatacombsMode mode, CatacombsRewardChest chest, boolean sPlus,
+                                    double qualityMultiplier, RandomGenerator random) {
+        Table table = table(floor, mode);
         int index = chest.ordinal();
-        if (index >= table.quality().length) throw new IllegalArgumentException(chest + " does not exist on Floor I");
+        if (index >= table.quality().length) throw new IllegalArgumentException(chest + " does not exist on " + floor.displayName());
 
         int quality = (int) Math.floor(table.quality()[index] * (sPlus ? S_PLUS_QUALITY : 1) * qualityMultiplier);
         int witherEssence = table.guaranteedWither()[index];
@@ -104,5 +147,14 @@ public final class FloorOneLoot {
         rewards.add(new Reward(UNDEAD_ESSENCE, table.guaranteedUndead()[index] + quality, 0));
         rewards.add(new Reward(WITHER_ESSENCE, witherEssence, 0));
         return List.copyOf(rewards);
+    }
+
+    private static Table table(CatacombsFloor floor, CatacombsMode mode) {
+        boolean master = mode == CatacombsMode.MASTER;
+        return switch (floor) {
+            case FLOOR_ONE -> master ? MASTER_FLOOR_ONE : FLOOR_ONE;
+            case FLOOR_TWO -> master ? MASTER_FLOOR_TWO : FLOOR_TWO;
+            default -> throw new IllegalArgumentException(floor.displayName() + " has no reward chests yet");
+        };
     }
 }

@@ -28,6 +28,10 @@ final class WatcherFight {
             "I have been watching you closely since we last met.",
             "I don't know if you are ready for what's behind this door.",
             "So I will decide if you are strong enough.");
+    private static final List<String> FLOOR_TWO_INTRO = List.of(
+            "Ah, we meet again...",
+            "I have done some experiments to develop new abilities for my Skulls.",
+            "Let's see how you handle this!");
     private static final List<String> SPAWN_LINES = List.of("This guy looks like a fighter.", "Go and live again!",
             "Not bad.", "You'll do.", "Go, fight!", "Hmmm... this one!", "Let's see how you can handle this.");
     private static final List<String> KILL_LINES = List.of("I'm impressed.", "That one was weak anyway.",
@@ -49,7 +53,11 @@ final class WatcherFight {
         this.room = room;
         CatacombsFloor floor = game.getFloor().floor();
         this.stats = CatacombsMobStats.floor(floor, game.getFloor().mode());
-        this.intro = floor == CatacombsFloor.ENTRANCE ? ENTRANCE_INTRO : FLOOR_ONE_INTRO;
+        this.intro = switch (floor) {
+            case ENTRANCE -> ENTRANCE_INTRO;
+            case FLOOR_ONE -> FLOOR_ONE_INTRO;
+            default -> FLOOR_TWO_INTRO;
+        };
 
         EntityCreature watcher = new EntityCreature(EntityType.ZOMBIE);
         watcher.setInvulnerable(true);

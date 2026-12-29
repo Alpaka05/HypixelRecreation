@@ -37,7 +37,7 @@ import net.swofty.dungeons.catacombs.generation.CatacombsFloorPlan.Door;
 import net.swofty.dungeons.catacombs.generation.CatacombsFloorPlan.DoorType;
 import net.swofty.dungeons.catacombs.generation.CatacombsFloorPlan.Room;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
-import net.swofty.dungeons.catacombs.loot.FloorOneLoot;
+import net.swofty.dungeons.catacombs.loot.CatacombsLoot;
 import net.swofty.dungeons.catacombs.mob.CatacombsMobStats;
 import net.swofty.dungeons.catacombs.puzzle.CatacombsPuzzle;
 import net.swofty.dungeons.catacombs.run.CatacombsRunConfig;
@@ -133,7 +133,7 @@ public class CatacombsGame {
     @Getter
     private volatile @Nullable DungeonRun dungeonRun;
     private WatcherFight watcher;
-    private BonzoFight boss;
+    private BossFight boss;
 
     public CatacombsGame(CatacombsFloorDefinition floor, int expectedPlayers) {
         this.floor = floor;
@@ -204,14 +204,17 @@ public class CatacombsGame {
                     for (int index = 0; index < room.cells().size() * 2; index++) secrets.add(createSecret(room));
                     for (int index = 0; index < room.cells().size() * MOBS_PER_CELL; index++) {
                         CatacombsMobStats.Stats mob = stats.roomMobs().get(random.nextInt(stats.roomMobs().size()));
-                        boolean skeleton = mob.id().equals("SKELETON_GRUNT");
+                        boolean skeleton = mob.id().startsWith("SKELETON_");
                         spawnRoomMob(room, runnable -> new CatacombsMob(this, skeleton ? EntityType.SKELETON : EntityType.ZOMBIE,
                                 mob, "✯ " + mob.displayName(),
                                 skeleton ? CatacombsMob.Behaviour.BOW : CatacombsMob.Behaviour.MELEE, runnable));
                     }
                 }
-                case MINI_BOSS -> spawnRoomMob(room, runnable ->
-                        new CatacombsHumanMob(this, stats.miniboss(), stats.miniboss().displayName(), runnable));
+                case MINI_BOSS -> {
+                    CatacombsMobStats.Stats miniboss = stats.minibosses().get(random.nextInt(stats.minibosses().size()));
+                    spawnRoomMob(room, runnable -> new CatacombsHumanMob(this, miniboss, miniboss.displayName(),
+                            CatacombsMob.Behaviour.MELEE, runnable));
+                }
                 case PUZZLE -> puzzles.add(switch (room.puzzle()) {
                     case CREEPER_BEAMS -> new CreeperBeams(this, room);
                     case THREE_WEIRDOS -> new ThreeWeirdos(this, room);
@@ -283,7 +286,7 @@ public class CatacombsGame {
             player.sendTo(ServerType.SKYBLOCK_DUNGEON_HUB);
             return;
         }
-        DungeonMember member = new DungeonMember(player, floor.mode());
+        DungeonMember member = new DungeonMember(player, floor);
         member.setDungeonClass(player.getDungeonData().getSelectedClass());
         members.put(player.getUuid(), member);
         player.leaveGhostState();
@@ -605,7 +608,7 @@ public class CatacombsGame {
         if (boss != null) return;
         run.enterBoss();
         members.values().stream().filter(member -> member.getPlayer().isGhost()).forEach(this::revive);
-        boss = new BonzoFight(this);
+        boss = BossFight.of(this);
     }
 
     void onBossDefeated() {
@@ -698,7 +701,7 @@ public class CatacombsGame {
 
     private void awardExperience(DungeonMember member, DungeonScoreRank rank) {
         DungeonPlayer player = member.getPlayer();
-        double base = floor.mode() == CatacombsMode.MASTER ? 15_200 : floor.floor() == CatacombsFloor.ENTRANCE ? 50 : 80;
+        double base = baseExperience();
         DungeonClassType dungeonClass = member.getDungeonClass();
         DatapointDungeons.DungeonData data = player.getDungeonData();
         int levelBefore = data.catacombsLevel();
@@ -720,6 +723,16 @@ public class CatacombsGame {
         }
     }
 
+    private double baseExperience() {
+        boolean master = floor.mode() == CatacombsMode.MASTER;
+        return switch (floor.floor()) {
+            case ENTRANCE -> 50;
+            case FLOOR_ONE -> master ? 15_200 : 80;
+            case FLOOR_TWO -> master ? 20_000 : 160;
+            default -> throw new IllegalStateException(floor.floor() + " has no base experience");
+        };
+    }
+
     /** The share of extra Catacombs XP from Hecatomb, which also grows by finishing runs with an S rank. */
     private static double hecatombBoost(DungeonPlayer player, DungeonScoreRank rank) {
         List<Integer> levels = player.getEnchantmentHandler().getArmorLevels(EnchantmentType.HECATOMB);
@@ -737,7 +750,7 @@ public class CatacombsGame {
         for (DungeonMember member : members.values()) {
             List<CatacombsRewardChest> available = CatacombsRewardChest.availableChests(floor.floor(), score.total(), member.milestone());
             if (available.isEmpty()) member.getPlayer().sendMessage("<c>You need Class Milestone 2 to open reward chests!");
-            available.forEach(chest -> member.getChests().put(chest, FloorOneLoot.roll(floor.mode(), chest, sPlus,
+            available.forEach(chest -> member.getChests().put(chest, CatacombsLoot.roll(floor.floor(), floor.mode(), chest, sPlus,
                     AccessoryEffects.chestQualityMultiplier(member.getPlayer()), random)));
         }
         int offset = -4;
@@ -752,7 +765,7 @@ public class CatacombsGame {
     /** Pays for a chest and hands out its contents. */
     public synchronized void claim(DungeonMember member, CatacombsRewardChest chest) {
         DungeonPlayer player = member.getPlayer();
-        List<FloorOneLoot.Reward> rewards = member.getChests().get(chest);
+        List<CatacombsLoot.Reward> rewards = member.getChests().get(chest);
         if (rewards == null) return;
         if (member.isChestClaimed()) {
             player.sendMessage("<c>You can't open another chest!");
@@ -765,10 +778,10 @@ public class CatacombsGame {
         }
         member.setChestClaimed(true);
         player.removeCoins(cost);
-        for (FloorOneLoot.Reward reward : rewards) {
+        for (CatacombsLoot.Reward reward : rewards) {
             switch (reward.id()) {
-                case FloorOneLoot.UNDEAD_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.UNDEAD_ESSENCE, reward.amount());
-                case FloorOneLoot.WITHER_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.WITHER_ESSENCE, reward.amount());
+                case CatacombsLoot.UNDEAD_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.UNDEAD_ESSENCE, reward.amount());
+                case CatacombsLoot.WITHER_ESSENCE -> addEssence(player, SkyBlockDataHandler.Data.WITHER_ESSENCE, reward.amount());
                 default -> {
                     SkyBlockItem item = item(reward);
                     if (item != null) player.addAndUpdateItem(item);
@@ -782,13 +795,13 @@ public class CatacombsGame {
         player.sendMessage("<sep>");
     }
 
-    public int cost(CatacombsRewardChest chest, List<FloorOneLoot.Reward> rewards) {
+    public int cost(CatacombsRewardChest chest, List<CatacombsLoot.Reward> rewards) {
         return chest.baseCost(floor.floor()) + rewards.stream()
-                .filter(reward -> item(reward) != null).mapToInt(FloorOneLoot.Reward::addedCost).sum();
+                .filter(reward -> item(reward) != null).mapToInt(CatacombsLoot.Reward::addedCost).sum();
     }
 
     /** Rewards that do not exist yet, such as the books of missing enchantments, resolve to null. */
-    public static @Nullable SkyBlockItem item(FloorOneLoot.Reward reward) {
+    public static @Nullable SkyBlockItem item(CatacombsLoot.Reward reward) {
         SkyBlockEnchantment enchantment = enchantment(reward);
         if (enchantment != null) {
             SkyBlockItem book = new SkyBlockItem(ItemType.ENCHANTED_BOOK, reward.amount());
@@ -800,7 +813,7 @@ public class CatacombsGame {
     }
 
     /** Books are listed under their Hypixel id, for example {@code ENCHANTMENT_FEATHER_FALLING_6}. */
-    private static @Nullable SkyBlockEnchantment enchantment(FloorOneLoot.Reward reward) {
+    private static @Nullable SkyBlockEnchantment enchantment(CatacombsLoot.Reward reward) {
         Matcher book = ENCHANTED_BOOK_ID.matcher(reward.id());
         if (!book.matches()) return null;
         return Arrays.stream(EnchantmentType.values())
@@ -810,10 +823,10 @@ public class CatacombsGame {
                 .orElse(null);
     }
 
-    public static @Nullable Text rewardText(FloorOneLoot.Reward reward) {
+    public static @Nullable Text rewardText(CatacombsLoot.Reward reward) {
         return switch (reward.id()) {
-            case FloorOneLoot.UNDEAD_ESSENCE -> Text.of("<d>Undead Essence <8>x{}", reward.amount());
-            case FloorOneLoot.WITHER_ESSENCE -> Text.of("<d>Wither Essence <8>x{}", reward.amount());
+            case CatacombsLoot.UNDEAD_ESSENCE -> Text.of("<d>Undead Essence <8>x{}", reward.amount());
+            case CatacombsLoot.WITHER_ESSENCE -> Text.of("<d>Wither Essence <8>x{}", reward.amount());
             default -> {
                 SkyBlockEnchantment enchantment = enchantment(reward);
                 if (enchantment != null) {
