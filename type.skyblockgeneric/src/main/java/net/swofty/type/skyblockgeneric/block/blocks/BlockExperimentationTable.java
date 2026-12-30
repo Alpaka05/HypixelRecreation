@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.block.blocks;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import lombok.NonNull;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.entity.GameMode;
@@ -104,7 +106,7 @@ public final class BlockExperimentationTable implements CustomSkyBlockBlock, Blo
         if (!HypixelConst.isIslandServer()) return;
 
         event.setBlockingItemUse(true);
-        ((SkyBlockPlayer) event.getPlayer()).openView(new GUIExperiments());
+        openExperiments((SkyBlockPlayer) event.getPlayer());
     }
 
     @Override
@@ -132,10 +134,15 @@ public final class BlockExperimentationTable implements CustomSkyBlockBlock, Blo
         try {
             if (((SkyBlockPlayer) event.getPlayer()).getSkyBlockIsland().getFurnitureManager()
                     .hasPlacement(UUID.fromString(tableId))) {
-                ((SkyBlockPlayer) event.getPlayer()).openView(new GUIExperiments());
+                openExperiments((SkyBlockPlayer) event.getPlayer());
             }
         } catch (IllegalArgumentException ignored) {
         }
+    }
+
+    private static void openExperiments(SkyBlockPlayer player) {
+        Autopet.fire(player, AutopetTrigger.EXPERIMENTATION_TABLE);
+        player.openView(new GUIExperiments());
     }
 
     @Override

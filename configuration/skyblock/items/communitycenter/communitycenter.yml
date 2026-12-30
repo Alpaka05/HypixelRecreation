@@ -12,12 +12,25 @@ items:
     material: player_head
     name: "Autopet Rules 2 Pack"
     rarity: SPECIAL
+    lore:
+      - "<7>Adds <b>+2 <7>rules to your <c>Autopet<7>!"
+      - ""
+      - "<7>The <c>Autopet <7>allows you to"
+      - "<a>automatically <7>equip pets"
+      - "<7>depending on rules you choose."
+      - ""
+      - "<e>Hold and click to consume!"
+      - ""
+      - "<8>Find the Autopet in your Pets"
+      - "<8>menu after unlocking at least 1"
+      - "<8>rule."
     components:
       - id: SKULL_HEAD
         texture: c316a8b96cb9aeea5140dd936c6ebb964efcbfd71ae217d9f70888efb14e7c0
       - id: CUSTOM_DISPLAY_NAME
         display_name: Autopet Rules 2-Pack
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: AUTOPET_RULES_INTERACT
   - id: BLOCK_ZAPPER
     material: flint
     name: "Block Zapper"

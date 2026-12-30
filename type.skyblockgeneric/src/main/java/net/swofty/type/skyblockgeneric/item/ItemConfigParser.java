@@ -74,6 +74,7 @@ import net.swofty.type.skyblockgeneric.item.components.MetaphysicalSerumComponen
 import net.swofty.type.skyblockgeneric.item.components.NewYearCakeComponent;
 import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
+import net.swofty.type.skyblockgeneric.item.components.PetFoodComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetSkinComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.PickaxeComponent;
@@ -564,8 +565,11 @@ public class ItemConfigParser {
 						safeConfig.getDouble("all_statistics_percent", 0D),
 						safeConfig.getDouble("pet_growth", 0D),
 						safeConfig.containsKey("pet_growth_skill")
-								? SkillCategories.valueOf(safeConfig.getString("pet_growth_skill")) : null
+								? SkillCategories.valueOf(safeConfig.getString("pet_growth_skill")) : null,
+						safeConfig.getInt("deployable_duration", 1)
 				);
+				case "PET_FOOD" -> new PetFoodComponent(safeConfig.getDouble("experience"),
+						safeConfig.getBoolean("candy", false));
 				case "PICKAXE" -> new PickaxeComponent();
 				case "PLACEABLE" -> {
 					String blockType = safeConfig.getString("block_type");
@@ -893,16 +897,15 @@ public class ItemConfigParser {
 		if (config == null || config.isEmpty()) return null;
 
 		SafeConfig safeConfig = SafeConfig.of(config);
-		Long time = safeConfig.getLong("time");
-		Integer coins = safeConfig.getInt("coins");
+		long time = safeConfig.getLong("time");
+		int coins = safeConfig.getInt("coins");
 
-		if (safeConfig.containsKey("item")) {
-			String item = safeConfig.getString("item");
-			Integer amount = safeConfig.getInt("amount");
-			return KatUpgrade.WithItem(time, coins, ItemType.valueOf(item), amount);
+		Map<ItemType, Integer> items = new EnumMap<>(ItemType.class);
+		if (safeConfig.containsKey("items")) {
+			SafeConfig itemConfig = safeConfig.getNested("items");
+			for (String item : itemConfig.getKeys()) items.put(ItemType.valueOf(item), itemConfig.getInt(item));
 		}
-
-		return KatUpgrade.OnlyCoins(time, coins);
+		return new KatUpgrade(time, coins, items);
 	}
 
 	private static List<GemstoneComponent.GemstoneSlot> parseGemstoneEntries(List<Map<String, Object>> gemstoneEntries) {

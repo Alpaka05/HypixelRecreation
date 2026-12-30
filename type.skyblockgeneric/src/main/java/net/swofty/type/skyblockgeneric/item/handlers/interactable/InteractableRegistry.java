@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
 import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIDungeonAccessory;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
@@ -88,6 +89,9 @@ public class InteractableRegistry {
         register("BOX_OF_JUNK_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, skyBlockItem) -> BoxOfJunk.open(player)
         ).build());
+        register("AUTOPET_RULES_INTERACT", InteractableItemConfig.builder().rightClickHandler((player, item) -> {
+            if (Autopet.consumePack(player)) consumeHeld(player, item);
+        }).build());
         register("MATRIARCHS_PERFUME", InteractableItemConfig.builder().rightClickHandler((player, item) -> {
             if (CrimsonIsleService.applyPerfume(player)) consumeHeld(player, item);
         }).build());

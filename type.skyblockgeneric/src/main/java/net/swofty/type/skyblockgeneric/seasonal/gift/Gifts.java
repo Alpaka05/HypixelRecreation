@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.seasonal.gift;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import lombok.experimental.UtilityClass;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Entity;
@@ -54,6 +56,7 @@ public class Gifts {
     }
 
     private static void open(SkyBlockPlayer giver, SkyBlockPlayer recipient, GiftType gift) {
+        Autopet.fire(recipient, AutopetTrigger.OPEN_GIFT);
         reward(recipient, giver, gift);
         if (!giver.isOnline()) return;
         reward(giver, recipient, gift);

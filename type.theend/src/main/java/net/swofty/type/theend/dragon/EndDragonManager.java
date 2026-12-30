@@ -1,5 +1,8 @@
 package net.swofty.type.theend.dragon;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetOptions;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
@@ -256,6 +259,8 @@ public final class EndDragonManager {
                 BossBar.Color.PURPLE, BossBar.Overlay.PROGRESS);
         showBossBar();
         broadcast("§5⇒ §5§l" + variant.name() + " DRAGON §5Dragon Spawned!");
+        SkyBlockGenericLoader.getLoadedPlayers().forEach(player -> Autopet.fire(player, AutopetTrigger.BOSS_SPAWN,
+                AutopetOptions.ANY_BOSS, AutopetOptions.ANY_DRAGON, AutopetOptions.dragon(variant.name())));
         behaviorTask = MinecraftServer.getSchedulerManager().buildTask(this::behaviorTick)
                 .repeat(TaskSchedule.tick(1)).schedule();
     }

@@ -4,10 +4,8 @@ import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetExperience;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
-import net.swofty.type.skyblockgeneric.entity.PetEntityImpl;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributePetData;
-import net.swofty.commons.text.Text;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
@@ -46,18 +44,6 @@ public class ActionSkillPetLevel implements HypixelEventClass {
         petExperience = player.getPetData()
                 .dispatch(new PetEvent.PetExperience(player, null, petExperience)).amount()
                 * AccessoryEffects.petExperienceMultiplier(player);
-        boolean hasLeveled = petData.addExperience(petExperience, enabledPet.getAttributeHandler().getRarity());
-
-        if (hasLeveled) {
-            player.sendMessage(
-                    "<a>Your {} <a>leveled up to level <9>{}<a>!",
-                    Text.of("<color:{}>{}",
-                            enabledPet.getAttributeHandler().getRarity().getColor(),
-                            pet.getPetName()),
-                    petData.getAsLevel(enabledPet.getAttributeHandler().getRarity())
-            );
-            PetEntityImpl entity = player.getPetData().getEnabledPetEntityImpl();
-            if (entity != null) entity.refreshName();
-        }
+        PetExperience.add(player, enabledPet, petExperience);
     }
 }

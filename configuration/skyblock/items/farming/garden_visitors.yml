@@ -148,10 +148,19 @@ items:
   - id: PET_CAKE
     material: cake
     rarity: COMMON
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<7>Feeding this to your pets gives them"
+      - "<7>a boost of <a>10,000 Exp<7>!"
+      - ""
+      - "<e>Right-click on your summoned pet to"
+      - "<e>feed it!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Pet Cake
-      - id: NOT_FINISHED_YET
+      - id: PET_FOOD
+        experience: 10000
 
   - id: ARACHNE_FRAGMENT
     material: player_head

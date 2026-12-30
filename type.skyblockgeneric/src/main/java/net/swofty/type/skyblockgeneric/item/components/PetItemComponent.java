@@ -30,14 +30,17 @@ public class PetItemComponent extends SkyBlockItemComponent {
     private final double allStatisticsPercent;
     private final double petGrowth;
     private final @Nullable SkillCategories petGrowthSkill;
+    private final int deployableDuration;
 
     public PetItemComponent(Map<ItemStatistic, Double> flatStatistics, Map<ItemStatistic, Double> percentStatistics,
-                            double allStatisticsPercent, double petGrowth, @Nullable SkillCategories petGrowthSkill) {
+                            double allStatisticsPercent, double petGrowth, @Nullable SkillCategories petGrowthSkill,
+                            int deployableDuration) {
         this.flatStatistics = Map.copyOf(flatStatistics);
         this.percentStatistics = Map.copyOf(percentStatistics);
         this.allStatisticsPercent = allStatisticsPercent;
         this.petGrowth = petGrowth;
         this.petGrowthSkill = petGrowthSkill;
+        this.deployableDuration = deployableDuration;
 
         addInheritedComponent(new ExtraRarityComponent("PET ITEM"));
         addInheritedComponent(new ExtraUnderNameComponent("Consumed on use"));
@@ -59,7 +62,8 @@ public class PetItemComponent extends SkyBlockItemComponent {
     }
 
     public boolean hasEffect() {
-        return !flatStatistics.isEmpty() || !percentStatistics.isEmpty() || allStatisticsPercent != 0 || petGrowth != 0;
+        return !flatStatistics.isEmpty() || !percentStatistics.isEmpty() || allStatisticsPercent != 0 || petGrowth != 0
+                || deployableDuration != 1;
     }
 
     /**
@@ -87,6 +91,13 @@ public class PetItemComponent extends SkyBlockItemComponent {
         player.sendMessage("<a>Your pet is now holding {}<a>.", item.getDisplayNameText());
         player.playSound(Sound.sound(Key.key("entity.experience_orb.pickup"), Sound.Source.PLAYER, 1f, 1f));
         return true;
+    }
+
+    /** What the summoned pet's item multiplies the duration of deployables with. */
+    public static int deployableDuration(SkyBlockPlayer player) {
+        SkyBlockItem pet = player.getPetData().getEnabledPet();
+        PetItemComponent heldItem = pet == null ? null : getHeldBy(pet);
+        return heldItem == null ? 1 : heldItem.getDeployableDuration();
     }
 
     public double getPetGrowth(SkillCategories skill) {
@@ -119,6 +130,10 @@ public class PetItemComponent extends SkyBlockItemComponent {
         if (petGrowth != 0) {
             String skill = petGrowthSkill == null ? "" : StringUtility.toNormalCase(petGrowthSkill.name()) + " ";
             lore.add("<7>Gives <a>+" + StringUtility.decimalify(petGrowth, 1) + "% <7>pet exp for " + skill + "Skill XP.");
+        }
+        if (deployableDuration != 1) {
+            lore.add("<7>Your pet fuses its power with placed");
+            lore.add("<9>Deployables <7>to give them <a>" + deployableDuration + "x <7>duration.");
         }
         return lore;
     }

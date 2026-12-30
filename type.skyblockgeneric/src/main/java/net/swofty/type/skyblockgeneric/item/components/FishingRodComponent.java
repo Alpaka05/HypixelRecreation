@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.swofty.type.skyblockgeneric.entity.FishingHook;
@@ -39,6 +41,7 @@ public class FishingRodComponent extends SkyBlockItemComponent {
 							return;
 						}
 						new FishingHook(player, item).spawn(player.getInstance());
+						Autopet.fire(player, AutopetTrigger.THROW_HOOK);
 					}
 				},
 				null

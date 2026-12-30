@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.data;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.network.packet.server.play.UpdateHealthPacket;
 import net.swofty.commons.ServerType;
@@ -209,6 +210,7 @@ public final class SkyBlockDomain implements PlayerDataDomain<SkyBlockDataHandle
             MathUtility.delay(() -> {
                 if (!player.isOnline()) return;
                 player.getPetData().updatePetEntityImpl(player);
+                Autopet.onJoin(player);
             }, 20);
 
             TravelScrollIslands island = TravelScrollIslands.getFromType(HypixelConst.getTypeLoader().getType());

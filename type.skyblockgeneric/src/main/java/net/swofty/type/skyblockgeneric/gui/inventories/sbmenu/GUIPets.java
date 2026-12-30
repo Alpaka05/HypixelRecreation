@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.gui.inventories.sbmenu;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAutopet;
+import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.autopet.GUIAutopet;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
@@ -156,6 +159,20 @@ public class GUIPets extends PaginatedView<SkyBlockItem, GUIPets.PetsState> {
                 Text.key("gui_sbmenu.pets.info"),
                 Text.keyLines("gui_sbmenu.pets.info.lore", selectedPet));
         });
+
+        if (Autopet.data((SkyBlockPlayer) ctx.player()).getUnlockedRules() > 0) {
+            layout.slot(46, (_, c) -> {
+                DatapointAutopet.AutopetData autopet = Autopet.data((SkyBlockPlayer) c.player());
+                return ItemStacks.head("c316a8b96cb9aeea5140dd936c6ebb964efcbfd71ae217d9f70888efb14e7c0", """
+                        <c>Autopet
+                        <7>Automatically equip pets
+                        <7>depending on rules you choose.
+
+                        <7>Rules: <b>{}<7>/<b>{}
+
+                        <e>Click to view!""", autopet.getRules().size(), autopet.getUnlockedRules());
+            }, (_, c) -> c.push(new GUIAutopet()));
+        }
 
         layout.slot(47, (s, c) -> {
             Text status = s.convertToItem() ? Text.of("<a>Enabled") : Text.of("<c>Disabled");

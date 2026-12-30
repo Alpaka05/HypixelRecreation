@@ -1,31 +1,18 @@
 package net.swofty.type.skyblockgeneric.item.handlers.pet;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import net.swofty.commons.skyblock.item.ItemType;
 
-@RequiredArgsConstructor
-@Getter
-public class KatUpgrade {
-    private final Long time;
-    private final Integer coins;
-    @Setter
-    private ItemType item;
-    private Integer amount;
+import java.util.Collections;
+import java.util.Map;
 
-    public KatUpgrade(Long time, Integer coins, ItemType item, Integer amount) {
-        this.time = time;
-        this.coins = coins;
-        this.item = item;
-        this.amount = amount;
+public record KatUpgrade(long time, int coins, Map<ItemType, Integer> items) {
+    private static final double DISCOUNT_PER_LEVEL = 0.003;
+
+    public KatUpgrade {
+        items = Collections.unmodifiableMap(items);
     }
 
-    public static KatUpgrade OnlyCoins(Long time, Integer coins) {
-        return new KatUpgrade(time, coins);
-    }
-
-    public static KatUpgrade WithItem(Long time, Integer coins, ItemType item, Integer amount) {
-        return new KatUpgrade(time, coins, item, amount);
+    public int coinsAtLevel(int petLevel) {
+        return (int) Math.round(coins * (1 - DISCOUNT_PER_LEVEL * petLevel));
     }
 }

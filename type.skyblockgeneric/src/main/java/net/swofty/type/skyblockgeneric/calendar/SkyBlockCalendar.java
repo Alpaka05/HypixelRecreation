@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.calendar;
 
+import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import lombok.Getter;
 import lombok.Setter;
 import net.minestom.server.timer.Scheduler;
@@ -100,6 +103,8 @@ public final class SkyBlockCalendar {
             stillRunning.add(event.id());
             if (firedEvents.add(event.id())) {
                 event.action().accept(time, year);
+                SkyBlockGenericLoader.getLoadedPlayers().forEach(player ->
+                        Autopet.fire(player, AutopetTrigger.EVENT_START, event.id()));
             }
         }
 

@@ -145,6 +145,11 @@ public class PetComponent extends SkyBlockItemComponent {
             lore.addAll(heldItem.getEffectLore());
         }
 
+        if (!petData.isCandyHidden(rarity)) {
+            lore.add(" ");
+            lore.add("<a>(" + petData.getCandyUsed() + "/" + PetFoodComponent.MAX_CANDY + ") Pet Candy Used");
+        }
+
         if (level < maxLevel) {
             double experience = petData.getExperienceInCurrentLevel(rarity);
             int nextLevel = level + 1;

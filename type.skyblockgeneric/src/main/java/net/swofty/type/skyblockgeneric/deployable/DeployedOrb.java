@@ -8,6 +8,7 @@ import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.metadata.other.ArmorStandMeta;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
+import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /** The floating head of a Power Orb with its seconds left, or a flare that rises into the sky. */
@@ -27,7 +28,7 @@ class DeployedOrb extends LivingEntity {
         this.owner = owner;
         this.deployable = deployable;
         this.centre = owner.getPosition().withView(0, 0);
-        this.secondsLeft = deployable.getSeconds();
+        this.secondsLeft = deployable.getSeconds() * PetItemComponent.deployableDuration(owner);
 
         setNoGravity(true);
         hasPhysics = false;
