@@ -10,7 +10,11 @@ import net.swofty.type.generic.gui.v2.*;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointLoadouts;
 import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
+import net.swofty.type.skyblockgeneric.skilltree.HotfService;
+import net.swofty.type.skyblockgeneric.skilltree.SkillTreeDefinition;
+import net.swofty.type.skyblockgeneric.skilltree.SkillTreeState;
 import net.swofty.type.skyblockgeneric.skilltree.SkillTreeType;
+import net.swofty.type.skyblockgeneric.skilltree.TreeNodeDefinition;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -38,26 +42,6 @@ public class GUITreeSlots extends StatelessView {
             Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> "),
             Text.of("<f>███████"),
             Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><a>█<r><a><l> <r><0> <r><f>█<r><f><l> <r><0> "),
-            Text.of("<f>███████"),
-            Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> "),
-            Text.of("<l> <r><0> <r><f>█████<r><f><l> <r><0> "),
-            Text.of("<l> <r><0> <r><0><l> <r><0> <r><0><l> <r><0> <r><f>█<r><f><l> <r><0> <r><0><l> <r><0> <r><0><l> <r><0> "));
-
-    private static final List<Text> HOTF_TREE_ONE = List.of(
-            Text.empty(),
-            Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> "),
-            Text.of("<6>█<r><e>███<r><f>███"),
-            Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><6>█<r><6><l> <r><0> <r><f>█<r><f><l> <r><0> "),
-            Text.of("<f>███<r><e>█<r><f>█<r><6>█<r><f>█"),
-            Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><6>█<r><6><l> <r><0> <r><e>█<r><e><l> <r><0> "),
-            Text.of("<l> <r><0> <r><f>██<r><6>█<r><e>██<r><e><l> <r><0> "),
-            Text.of("<l> <r><0> <r><0><l> <r><0> <r><0><l> <r><0> <r><6>█<r><6><l> <r><0> <r><0><l> <r><0> <r><0><l> <r><0> "));
-
-    private static final List<Text> HOTF_EMPTY = List.of(
-            Text.empty(),
-            Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> "),
-            Text.of("<f>███████"),
-            Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><6>█<r><6><l> <r><0> <r><f>█<r><f><l> <r><0> "),
             Text.of("<f>███████"),
             Text.of("<l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> <r><f>█<r><f><l> <r><0> "),
             Text.of("<l> <r><0> <r><f>█████<r><f><l> <r><0> "),
@@ -96,7 +80,7 @@ public class GUITreeSlots extends StatelessView {
             int treeSlot = slot;
             boolean unlocked = slot < unlockedSlots;
             boolean active = slot == selected;
-            List<Text> lore = new ArrayList<>(diagram(slot));
+            List<Text> lore = new ArrayList<>(diagram(player, slot));
             lore.add(Text.empty());
             if (!unlocked) {
                 lore.add(Text.of("<c>Unlock more {} <c>Slots from", tree.name()));
@@ -176,9 +160,22 @@ public class GUITreeSlots extends StatelessView {
         return tree == SkillTreeType.HOTM ? loadout.getHotmSlot() : loadout.getHotfSlot();
     }
 
-    private List<Text> diagram(int slot) {
+    private List<Text> diagram(SkyBlockPlayer player, int slot) {
         if (tree == SkillTreeType.HOTM) return slot == 0 ? HOTM_TREE_ONE : HOTM_EMPTY;
-        return slot == 0 ? HOTF_TREE_ONE : HOTF_EMPTY;
+        SkillTreeDefinition definition = HotfService.definition();
+        SkillTreeState state = HotfService.data(player).getTreeStates()[slot];
+        List<Text> diagram = new ArrayList<>(List.of(Text.empty()));
+        for (int y = 0; y <= definition.maxY(); y++) {
+            StringBuilder row = new StringBuilder();
+            for (int x = 0; x < 7; x++) {
+                TreeNodeDefinition node = definition.nodeAt(x, y);
+                int level = node == null ? 0 : state.level(node.id());
+                row.append(node == null ? "<l> </l><0> "
+                        : (level == 0 ? "<f>" : level < node.maxLevel() ? "<e>" : "<6>") + "█");
+            }
+            diagram.add(Text.of(row.toString()));
+        }
+        return diagram;
     }
 
     private String title() {

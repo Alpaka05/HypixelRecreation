@@ -24,6 +24,7 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.tab.TablistManager;
 import net.swofty.type.generic.tab.TablistModule;
+import net.swofty.type.skyblockgeneric.foraging.PrecisionCutting;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.entity.TextDisplayEntity;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
@@ -62,6 +63,7 @@ public class TypeTheParkLoader implements SkyBlockTypeLoader, RaceInstance {
 	@Override
 	public void afterInitialize(MinecraftServer server) {
 		ParkRain.start();
+		PrecisionCutting.start();
 		List<Point> trapBlocks = List.of(
 				new BlockVec(-466, 119, -54),
 				new BlockVec(-449, 120, -65),

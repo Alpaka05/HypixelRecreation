@@ -15,6 +15,7 @@ import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.fishing.catches.CatchPayload;
+import net.swofty.type.skyblockgeneric.skilltree.HotfPerks;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -109,6 +110,7 @@ public final class AgathaContest {
 
     private static void addPoints(SkyBlockPlayer player, double amount) {
         if (HypixelConst.getTypeLoader().getType() != ServerType.SKYBLOCK_GALATEA) return;
+        amount *= HotfPerks.contestPointMultiplier(player);
         double points = POINTS.merge(player.getUuid(), amount, Double::sum);
         Bracket before = Bracket.of(points - amount);
         Bracket reached = Bracket.of(points);

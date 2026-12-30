@@ -51,6 +51,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointExperimentation;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointFairySouls;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointForge;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTF;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
@@ -507,6 +508,9 @@ public class SkyBlockDataHandler extends DataHandler {
 
         HOTF_EXPERIENCE("hotf_experience", false, false, false,
                 DatapointLong.class, new DatapointLong("hotf_experience", 0L)),
+
+        HOTF("hotf", false, false, false,
+                DatapointHOTF.class, new DatapointHOTF("hotf")),
 
         MINION_DATA("minions", false, true, false,
                 DatapointMinionData.class, new DatapointMinionData("minions")),

@@ -1474,11 +1474,11 @@
       "description": "Your Axe gains +3 <sbstat:sweep> on throws",
       "effects": [
         {
-          "type": "STATISTIC_PER_LEVEL",
-          "statistic": "SWEEP",
+          "type": "ABILITY_VALUE",
           "minimum": 3,
           "maximum": 30,
-          "condition": "ALWAYS"
+          "condition": "ALWAYS",
+          "key": "U25"
         }
       ],
       "sources": [

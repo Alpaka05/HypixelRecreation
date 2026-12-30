@@ -43,7 +43,10 @@ import net.swofty.type.skyblockgeneric.levels.causes.MissionLevelCause;
 import net.swofty.type.skyblockgeneric.levels.causes.SkillLevelCause;
 import net.swofty.type.skyblockgeneric.minion.MinionRegistry;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
+import net.swofty.type.skyblockgeneric.skilltree.HotfService;
+import net.swofty.type.skyblockgeneric.skilltree.HotfSkillTree;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
+import net.swofty.type.skyblockgeneric.skilltree.TreeTierDefinition;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.slayer.SlayerDefinition;
 import net.swofty.type.skyblockgeneric.slayer.SlayerLevelReward;
@@ -72,7 +75,6 @@ class SkyBlockLevelSteps {
     private static final int[] BOSS_COLLECTION = {15, 15, 15, 25, 25, 25, 25};
     private static final int[] CORE_OF_THE_MOUNTAIN = {25, 35, 50, 65, 75, 100, 125, 150, 175, 200};
     private static final int[] COMMISSION_MILESTONES = {20, 30, 30, 50, 50, 75};
-    private static final int[] HEART_OF_THE_FOREST = {35, 45, 60, 75, 90, 110, 130};
     private static final int[] DOJO_BELTS = {20, 30, 50, 75, 100, 150};
     private static final int[] ROCK_MILESTONES = {2_500, 7_500, 20_000, 100_000, 250_000};
     private static final int[] DOLPHIN_MILESTONES = {250, 1_000, 2_500, 5_000, 10_000};
@@ -399,7 +401,13 @@ class SkyBlockLevelSteps {
     }
 
     static List<SkyBlockLevelStep> heartOfTheForest() {
-        return levels("heart-of-the-forest", "Heart of the Forest", 1, HEART_OF_THE_FOREST, null);
+        int[] xp = HotfService.definition().tiers().stream().mapToInt(TreeTierDefinition::skyBlockExperienceReward).toArray();
+        return levels("heart-of-the-forest", "Heart of the Forest", 1, xp,
+                player -> HotfService.experience(player) > 0 ? HotfService.tier(player) : 0);
+    }
+
+    static List<SkyBlockLevelStep> centerOfTheForest() {
+        return levels("center-of-the-forest", "Center of the Forest", 1, HotfSkillTree.centerSkyBlockXp(), HotfService::centerLevel);
     }
 
     static List<SkyBlockLevelStep> accessoryBagUpgrades() {

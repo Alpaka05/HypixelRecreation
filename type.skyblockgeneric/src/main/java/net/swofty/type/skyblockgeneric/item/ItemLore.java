@@ -42,6 +42,8 @@ import net.swofty.type.skyblockgeneric.potion.ActiveEffect;
 import net.swofty.type.skyblockgeneric.potion.Brew;
 import net.swofty.type.skyblockgeneric.potion.PotionEffectType;
 import net.swofty.type.skyblockgeneric.text.LoreText;
+import net.swofty.type.skyblockgeneric.skilltree.HotfAbilityService;
+import net.swofty.type.skyblockgeneric.skilltree.HotfService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.skilltree.TreeNodeDefinition;
@@ -112,6 +114,7 @@ public class ItemLore {
 		fillAbilities(lore);
 		fillStatsBook(lore);
 		fillPickaxeAbility(lore);
+		fillAxeAbility(lore);
 		fillBlazeDagger(lore);
 		fillFullSetBonus(lore);
 		fillReforgeBonus(lore);
@@ -418,6 +421,17 @@ public class ItemLore {
 		int core = HotmService.level(viewer, HotmService.node("core_of_the_mountain"));
 		ability.renderLore(1, HotmService.data(viewer).getTier(), core).stream()
 				.dropWhile(String::isEmpty)
+				.forEach(line -> section.line(Text.of(line)));
+	}
+
+	private static void fillAxeAbility(LoreText lore) {
+		SkyBlockPlayer viewer = lore.viewer();
+		if (viewer == null || !lore.item().hasComponent(AxeComponent.class)) return;
+		TreeNodeDefinition ability = HotfAbilityService.selectedAbility(viewer);
+		if (ability == null) return;
+
+		TextBody.Section section = lore.section(LoreText.Sections.ABILITIES).child("axe_ability").separated();
+		ability.renderLore(1, HotfService.tier(viewer), HotfService.activeTree(viewer).level(HotfService.CENTER))
 				.forEach(line -> section.line(Text.of(line)));
 	}
 

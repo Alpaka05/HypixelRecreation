@@ -170,6 +170,7 @@ public class DatapointHOTM extends SkyBlockDatapoint<DatapointHOTM.PlayerHOTMDat
 				case MITHRIL -> mithrilPowder;
 				case GEMSTONE -> gemstonePowder;
 				case GLACITE -> glacitePowder;
+				case FOREST_WHISPERS -> 0;
 			};
 		}
 

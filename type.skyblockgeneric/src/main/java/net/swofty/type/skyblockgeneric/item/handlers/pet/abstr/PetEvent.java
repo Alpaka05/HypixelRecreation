@@ -509,6 +509,21 @@ public abstract sealed class PetEvent {
     }
 
     /**
+     * when a thrown axe hits a tree
+     */
+    @Getter
+    @Setter
+    @Accessors(fluent = true)
+    public static final class AxeThrow extends PetEvent {
+        private double sweep;
+        private double foragingFortune;
+
+        public AxeThrow(SkyBlockPlayer player, SkyBlockItem pet) {
+            super(player, pet);
+        }
+    }
+
+    /**
      * when the chance of a Trophy Fish tier is calculated
      */
     @Getter

@@ -108,6 +108,8 @@ public final class AccessoryEffects {
     private static final Line[] WEATHER = {
             new Line(5, POCKET_LIGHTNING_ROD), new Line(10, EXPOSED_POCKET_LIGHTNING_ROD),
             new Line(15, WEATHERED_POCKET_LIGHTNING_ROD), new Line(20, OXIDIZED_POCKET_LIGHTNING_ROD)};
+    private static final Line[] AXE_THROW_COOLDOWN = {
+            new Line(5, LUMBERJACK_TALISMAN), new Line(10, LUMBERJACK_RING), new Line(15, LUMBERJACK_ARTIFACT)};
     static final Line[] CONTEST_FORTUNE = {new Line(5, ANITA_TALISMAN), new Line(15, ANITA_RING), new Line(25, ANITA_ARTIFACT)};
     private static final double BUCKET_OF_DYE_MULTIPLIER = 1.01;
     private static final int CROWD_SIZE = 6;
@@ -186,6 +188,10 @@ public final class AccessoryEffects {
 
     public static double shardChanceMultiplier(SkyBlockPlayer player, SkyBlockMob mob) {
         return mob instanceof SeaCreatureMob ? 1 + best(active(player), FISHING_SHARDS) / 100 : 1;
+    }
+
+    public static double axeThrowCooldownMultiplier(SkyBlockPlayer player) {
+        return 1 - best(active(player), AXE_THROW_COOLDOWN) / 100;
     }
 
     public static double chocolatePerSecond(SkyBlockPlayer player) {
@@ -276,6 +282,7 @@ public final class AccessoryEffects {
             case GEMSTONE -> best(active, new Line(5, POWDER_OF_THE_FEW),
                     new Line(7.5, POWDER_OF_THE_MANY), new Line(10, POWDER_OF_THE_PEOPLE));
             case GLACITE -> best(active, new Line(7.5, POWDER_OF_THE_MANY), new Line(10, POWDER_OF_THE_PEOPLE));
+            case FOREST_WHISPERS -> 0;
         };
         return 1 + percent / 100;
     }

@@ -13,7 +13,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:wooden_axe
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -45,7 +44,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:stone_axe
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:
@@ -83,7 +81,6 @@ items:
       - id: CONSTANT_STATISTICS
       - id: ITEM_MODEL
         item_model: minecraft:iron_axe
-      - id: NOT_FINISHED_YET
       - id: DEFAULT_CRAFTABLE
         default-craftable: false
         recipes:

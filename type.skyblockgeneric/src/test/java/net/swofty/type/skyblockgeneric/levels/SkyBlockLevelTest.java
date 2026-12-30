@@ -118,6 +118,7 @@ class SkyBlockLevelTest {
                 Map.entry(SkyBlockLevelTask.SLAYER_LEVEL_UP, 3_825), Map.entry(SkyBlockLevelTask.SLAY_DRAGONS, 200),
                 Map.entry(SkyBlockLevelTask.DEFEAT_KUUDRA, 300), Map.entry(SkyBlockLevelTask.DEFEAT_ARACHNE, 60),
                 Map.entry(SkyBlockLevelTask.HEART_OF_THE_MOUNTAIN, 2_818), Map.entry(SkyBlockLevelTask.CORE_OF_THE_MOUNTAIN, 1_000),
+                Map.entry(SkyBlockLevelTask.HEART_OF_THE_FOREST, 1_345), Map.entry(SkyBlockLevelTask.CENTER_OF_THE_FOREST, 250),
                 Map.entry(SkyBlockLevelTask.COMMISSION_MILESTONES, 255), Map.entry(SkyBlockLevelTask.CRYSTAL_NUCLEUS, 200),
                 Map.entry(SkyBlockLevelTask.FOSSIL_RESEARCH, 80), Map.entry(SkyBlockLevelTask.ROCK_MILESTONES, 100),
                 Map.entry(SkyBlockLevelTask.ANITA_SHOP_UPGRADES, 250), Map.entry(SkyBlockLevelTask.TROPHY_FISH, 1_080),

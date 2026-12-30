@@ -153,7 +153,7 @@ public final class HotmPerks {
         return SkyMallBuff.forDay(player.getUuid(), SkyBlockCalendar.getElapsed() / SkyBlockCalendar.DAY);
     }
 
-    private static double scaled(SkillTreeState tree, String perk, double base, double perLevel) {
+    static double scaled(SkillTreeState tree, String perk, double base, double perLevel) {
         int level = level(tree, perk);
         return level == 0 ? 0 : base + level * perLevel;
     }
