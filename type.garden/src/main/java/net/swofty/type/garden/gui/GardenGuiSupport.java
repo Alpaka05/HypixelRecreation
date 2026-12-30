@@ -32,6 +32,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenVisitors;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.trapper.Pelts;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -411,7 +412,7 @@ public final class GardenGuiSupport {
                 personal(player).getVisitorRequirementCounters().merge(("powder_" + reward.getKey()).toLowerCase(), amount, Long::sum);
             case "ESSENCE" ->
                 personal(player).getVisitorRequirementCounters().merge(("essence_" + reward.getKey()).toLowerCase(), amount, Long::sum);
-            case "PELTS" -> personal(player).getVisitorRequirementCounters().merge("pelts", amount, Long::sum);
+            case "PELTS" -> Pelts.add(player, Math.toIntExact(amount));
             case "FAIRY_SOUL" ->
                 personal(player).getVisitorRequirementCounters().merge("fairy_souls", amount, Long::sum);
             default -> {

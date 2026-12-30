@@ -114,6 +114,7 @@ public class AbilityRegistry {
         for (Deployable deployable : Deployable.values()) register(new DeployAbility(deployable));
         register(new BuildersWandAbility());
         CrimsonWeapons.registerAll();
+        register(new TheodoliteAbility());
         register(new SoulcryAbility(EndermanKatana.VOIDEDGE));
         register(new SoulcryAbility(EndermanKatana.VORPAL));
         register(new SoulcryAbility(EndermanKatana.ATOMSPLIT));

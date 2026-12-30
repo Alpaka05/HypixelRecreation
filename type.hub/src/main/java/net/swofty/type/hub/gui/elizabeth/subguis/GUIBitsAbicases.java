@@ -41,7 +41,7 @@ public class GUIBitsAbicases extends HypixelInventoryGUI {
 
                 <e>Click to view models!"""),
                 List.of(
-                        new CommunityShopItem(ItemType.SUMSUNG_G3_ABICASE, 15000, 1),
+                        new CommunityShopItem(ItemType.SUMSUNG_G3_ABICASE, 5000, 1),
                         new CommunityShopItem(ItemType.SUMSUNG_GG_ABICASE, 25000, 1, ItemType.SUMSUNG_G3_ABICASE)
                 )),
         REZAR_ABICASES("Rezar Abicase", ItemStacks.head("b2128f48d997186563fbc5b47a88c0d0aac92fa2c285cd1fae420c34fa8f2010", """

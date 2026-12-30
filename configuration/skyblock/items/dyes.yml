@@ -31,6 +31,18 @@ items:
         from_color: '#301934'
         display_color: '<5>'
 
+  - id: PELT_DYE
+    material: PLAYER_HEAD
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: '<7>Pelt Dye'
+      - id: SKULL_HEAD
+        texture: 6ff0a1171af85b48605871bb66d1d04c9f60531b61cb0b181f4c096f05dc2e54
+      - id: ARMOR_DYE
+        from_color: '#50414C'
+        display_color: '<7>'
+
   - id: NADESHIKO_DYE
     material: PINK_DYE
     rarity: LEGENDARY

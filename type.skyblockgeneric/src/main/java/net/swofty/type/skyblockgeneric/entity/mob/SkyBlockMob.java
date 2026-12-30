@@ -8,6 +8,7 @@ import net.minestom.server.entity.attribute.AttributeModifier;
 import net.minestom.server.entity.attribute.AttributeInstance;
 import java.time.Duration;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -118,6 +119,9 @@ public abstract class SkyBlockMob extends EntityCreature {
     private volatile int brokenDefenseStacks;
     private static final double GRAPPLED_DAMAGE_MULTIPLIER = 2;
     private volatile boolean grappled;
+    @Getter
+    @Setter(AccessLevel.NONE)
+    private boolean runic;
 
     /** Stops the mob from moving and attacking. It still takes damage and knockback. */
     public void freeze(long durationMs) {
@@ -291,8 +295,21 @@ public abstract class SkyBlockMob extends EntityCreature {
         return true;
     }
 
+    /** Turns the mob into its runic form, which has more health, hits harder and drops runes. Called once, on spawn. */
+    public void makeRunic() {
+        runic = true;
+        double health = getAttributeValue(Attribute.MAX_HEALTH) * RunicMobs.HEALTH_MULTIPLIER;
+        getAttribute(Attribute.MAX_HEALTH).setBaseValue(health);
+        setHealth((float) health);
+    }
+
     public ItemStatistics getStatistics() {
         ItemStatistics statistics = getBaseStatistics().clone();
+        if (runic) {
+            statistics = statistics
+                    .addBase(ItemStatistic.HEALTH, statistics.getOverall(ItemStatistic.HEALTH) * (RunicMobs.HEALTH_MULTIPLIER - 1))
+                    .addBase(ItemStatistic.DAMAGE, statistics.getOverall(ItemStatistic.DAMAGE) * (RunicMobs.DAMAGE_MULTIPLIER - 1));
+        }
         ItemStatistics toSubtract = ItemStatistics.builder()
             .withBase(ItemStatistic.HEALTH, (double) getHealth())
             .build();
@@ -373,6 +390,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         if (looter == null) return;
         awardDrops(looter, getLootTable(), false);
         awardLootShares(looter);
+        if (runic) RunicMobs.reward(looter, this);
     }
 
     /** What the kill itself is worth, apart from the drops of {@link #lootRecipient}. */
@@ -536,7 +554,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         return Text.of("<8>[<7>Lv{}<8>] {} <c>{} <a>{}<f>/<a>{}<c>❤",
                 getLevel(),
                 Text.parse(symbols.toString()),
-                getDisplayName(),
+                runic ? Text.of("<5>{}", getDisplayName()) : getDisplayName(),
                 healthText(getHealth()),
                 healthText(max));
     }

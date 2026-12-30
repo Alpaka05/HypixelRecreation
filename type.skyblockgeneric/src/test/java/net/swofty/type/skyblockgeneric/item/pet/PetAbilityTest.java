@@ -105,6 +105,25 @@ class PetAbilityTest {
     }
 
     @Test
+    void noPetHasMagicFindAmongItsBaseStatistics() {
+        for (ItemType type : List.of(ItemType.GOLDEN_DRAGON_PET, ItemType.JADE_DRAGON_PET, ItemType.BLACK_CAT_PET,
+                ItemType.MEGALODON_PET, ItemType.GOBLIN_PET, ItemType.MOLE_PET)) {
+            SkyBlockItem pet = summon(type, Rarity.LEGENDARY, 100);
+            ItemStatistics statistics = pet.getComponent(PetComponent.class).getStatistics(pet);
+            assertEquals(0, statistics.getOverall(ItemStatistic.MAGIC_FIND), type.name());
+        }
+    }
+
+    @Test
+    void bloodScentOnlySmellsSharks() {
+        SkyBlockItem megalodon = summon(ItemType.MEGALODON_PET, Rarity.LEGENDARY, 100);
+        for (PetAbility ability : pets.getAbilities(megalodon)) {
+            assertEquals(0, ability.getStatistics(player, megalodon, new MobEnderman_42())
+                    .getOverall(ItemStatistic.MAGIC_FIND), ability.getName());
+        }
+    }
+
+    @Test
     void heldItemRaisesPetStatistics() {
         SkyBlockItem pet = summon(ItemType.TIGER_PET, Rarity.LEGENDARY, 100);
         PetComponent component = pet.getComponent(PetComponent.class);

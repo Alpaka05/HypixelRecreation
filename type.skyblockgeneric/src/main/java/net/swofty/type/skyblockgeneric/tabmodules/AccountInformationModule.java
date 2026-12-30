@@ -1,6 +1,8 @@
 package net.swofty.type.skyblockgeneric.tabmodules;
 
 import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
+import net.swofty.type.skyblockgeneric.trapper.Pelts;
+import net.swofty.type.skyblockgeneric.trapper.Trapper;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -116,6 +118,15 @@ public class AccountInformationModule extends TablistModule {
                 if (quests.isEmpty()) return;
                 entries.add(entry("§e§lFaction Quests:"));
                 for (FactionQuest quest : quests) entries.add(entry(factionQuestLine(quest)));
+            }
+            case TRAPPER -> {
+                entries.add(entry("§e§lTrapper:"));
+                entries.add(entry("§f Pelts: §5" + StringUtility.commaify(Pelts.get(player))));
+                Trapper.Hunt hunt = Trapper.huntOf(player);
+                if (hunt == null) return;
+                long seconds = hunt.millisLeft() / 1000;
+                entries.add(entry("§f Location: §e" + hunt.animal().getLocation().getDisplayName()));
+                entries.add(entry("§f Time Left: §b" + seconds / 60 + "m " + seconds % 60 + "s"));
             }
             case ACCESSORY_BAG -> {
                 entries.add(entry("§e§lAccessory Bag:"));

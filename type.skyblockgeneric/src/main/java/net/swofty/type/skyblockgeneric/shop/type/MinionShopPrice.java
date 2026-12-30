@@ -1,4 +1,4 @@
-package net.swofty.type.crimsonisle.gui;
+package net.swofty.type.skyblockgeneric.shop.type;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 /** One minion of an exact tier. */
-record MinionShopPrice(ItemType minion, int tier) implements ShopPrice {
+public record MinionShopPrice(ItemType minion, int tier) implements ShopPrice {
 
     @Override
     public List<Text> getGUIDisplay() {

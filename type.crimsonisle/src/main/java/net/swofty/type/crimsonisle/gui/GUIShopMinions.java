@@ -7,6 +7,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.shop.type.CoinShopPrice;
 import net.swofty.type.skyblockgeneric.shop.type.CombinedShopPrice;
 import net.swofty.type.skyblockgeneric.shop.type.ItemShopPrice;
+import net.swofty.type.skyblockgeneric.shop.type.MinionShopPrice;
 
 import java.util.List;
 
