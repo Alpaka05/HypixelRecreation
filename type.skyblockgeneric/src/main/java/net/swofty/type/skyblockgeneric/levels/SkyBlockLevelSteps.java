@@ -37,6 +37,8 @@ import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
+import net.swofty.type.skyblockgeneric.harp.HarpSong;
+import net.swofty.type.skyblockgeneric.harp.HarpSongs;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
 import net.swofty.type.skyblockgeneric.levels.causes.CollectionLevelCause;
 import net.swofty.type.skyblockgeneric.levels.causes.MissionLevelCause;
@@ -432,14 +434,13 @@ class SkyBlockLevelSteps {
                         player -> CrimsonIsleService.getData(player).getClaimedBelts().contains(belt))).toList();
     }
 
-    /** Every song pays out in four equal parts, the last one for playing it perfectly. */
+    /** Every song pays out in four equal parts, the last one for mastering it. */
     static List<SkyBlockLevelStep> harpSongs() {
         List<SkyBlockLevelStep> steps = new ArrayList<>();
-        Object[] songs = {"Hymn to the Joy", 1, "Frère Jacques", 1, "Amazing Grace", 1, "Brahms' Lullaby", 2, "Happy Birthday to You", 2,
-                "Greensleeves", 2, "Geothermy?", 4, "Minuet", 4, "Joy to the World", 4, "Godly Imagination", 7, "La Vie en Rose", 7,
-                "Through the Campfire", 12, "Pachelbel", 12};
-        for (int index = 0; index < songs.length; index += 2) {
-            steps.addAll(levels("harp-song-" + (index / 2 + 1), (String) songs[index], 1, repeat((int) songs[index + 1], 4), null));
+        for (HarpSong song : HarpSong.values()) {
+            steps.addAll(levels("harp-song-" + (song.ordinal() + 1), song.getDisplayName(), 1,
+                    repeat(song.getDifficulty().getXpPerScore(), HarpSongs.XP_SCORES.length),
+                    song.isPlayable() ? player -> HarpSongs.getReachedScores(player, song) : null));
         }
         return steps;
     }

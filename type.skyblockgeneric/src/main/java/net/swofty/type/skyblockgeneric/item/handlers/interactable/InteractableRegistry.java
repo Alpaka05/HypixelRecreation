@@ -14,6 +14,7 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.garden.VinylSet;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIPersonalAutomation;
+import net.swofty.type.skyblockgeneric.harp.MelodyHair;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUISynthesizer;
 import net.swofty.type.skyblockgeneric.entity.GrapplingHook;
@@ -63,6 +64,9 @@ public class InteractableRegistry {
                 .rightClickHandler(GUIDungeonAccessory::open).build());
         register("RELIC_MAGNET_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(SpiderRelics::pointToNearest).build());
+        register("MELODY_HAIR_INTERACT", InteractableItemConfig.builder()
+                .leftClickHandler((player, _) -> MelodyHair.tuneUp(player))
+                .rightClickHandler((player, _) -> MelodyHair.playNote(player)).build());
         register("VINYL_SET_INTERACT", InteractableItemConfig.builder().rightClickHandler(VinylSet::fill).build());
         register("PERSONAL_AUTOMATION_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(GUIPersonalAutomation::open).build());

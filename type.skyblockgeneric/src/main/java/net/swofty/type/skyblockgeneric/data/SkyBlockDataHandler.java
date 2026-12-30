@@ -657,6 +657,12 @@ public class SkyBlockDataHandler extends DataHandler {
         ACCOUNT_UPGRADES("account_upgrades", true, false, false,
                 DatapointMapStringLong.class, new DatapointMapStringLong("account_upgrades")),
 
+        CITY_PROJECTS("city_projects", true, false, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("city_projects")),
+
+        HARP_SONGS("harp_songs", false, false, false,
+                DatapointMapStringLong.class, new DatapointMapStringLong("harp_songs")),
+
         PROFILE_UPGRADES("profile_upgrades", false, true, false,
                 DatapointMapStringLong.class, new DatapointMapStringLong("profile_upgrades")),
 
