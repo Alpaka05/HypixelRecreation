@@ -59,6 +59,8 @@ public class InteractableRegistry {
         ).build());
         register("ACCESSORY_TOGGLE_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(AccessoryToggle::toggle).build());
+        register("REVIVE_STONE_INTERACT", InteractableItemConfig.builder()
+                .rightClickHandler((player, _) -> player.useReviveStone()).build());
         register("DUNGEON_ACCESSORY_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(GUIDungeonAccessory::open).build());
         register("RELIC_MAGNET_INTERACT", InteractableItemConfig.builder()

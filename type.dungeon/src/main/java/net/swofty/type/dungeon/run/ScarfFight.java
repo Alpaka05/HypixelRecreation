@@ -198,9 +198,7 @@ final class ScarfFight extends BossFight {
 
     private static void heal(CatacombsMob mob) {
         if (mob.isDead()) return;
-        double maximum = mob.getAttributeValue(Attribute.MAX_HEALTH);
-        mob.setHealth((float) Math.min(maximum, mob.getHealth() + maximum * HEAL_SHARE));
-        mob.updateCustomName(mob.buildNameTag());
+        mob.heal(mob.getAttributeValue(Attribute.MAX_HEALTH) * HEAL_SHARE);
     }
 
     /** The Warrior goes for whoever hurt the Priest the most, or else the other students. */

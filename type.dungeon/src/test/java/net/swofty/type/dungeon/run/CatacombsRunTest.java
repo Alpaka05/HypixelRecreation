@@ -19,6 +19,7 @@ import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
 import net.minestom.server.world.DimensionType;
 import net.swofty.commons.ServerType;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -30,6 +31,7 @@ import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.dungeons.catacombs.loot.CatacombsLoot;
 import net.swofty.dungeons.catacombs.loot.CatacombsRewardChest;
 import net.swofty.type.dungeon.TypeDungeonLoader;
+import net.swofty.type.dungeon.entity.CatacombsFairy;
 import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.user.DungeonPlayer;
 import net.swofty.type.dungeon.world.CatacombsWorld;
@@ -253,6 +255,87 @@ class CatacombsRunTest {
         assertEquals(1, first.count("Your party failed the dungeon!"));
     }
 
+    @Test
+    void fairiesReviveGhostsAndLeaveAReviveStoneOtherwise() throws Exception {
+        start(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, LEVEL_24_XP);
+        TestPlayer first = players.getFirst();
+        TestPlayer second = players.getLast();
+        assertEquals(4, fairies().size());
+
+        CatacombsMob fairy = fairies().getFirst();
+        for (int hit = 0; hit < 3; hit++) kill(fairy, first);
+        assertFalse(fairy.isDead(), "every hit takes one of four hearts");
+        kill(fairy, first);
+        assertEquals(3, fairies().size());
+        assertEquals(1, first.count("Genevieve the Fairy: You killed me! Take this Revive Stone so that my death is not in vain!"));
+        assertEquals(1, first.reviveStones());
+
+        second.kill();
+        killFairy(first);
+        assertFalse(second.isGhost());
+        assertEquals(1, first.count("I'll revive your friend Second so that my death is not in vain!"));
+        assertEquals(1, first.reviveStones());
+
+        second.kill();
+        killFairy(second);
+        assertFalse(second.isGhost());
+        assertEquals(1, second.count("I'll revive you so that my death is not in vain!"));
+        assertEquals(2, first.count("Second was revived by Genevieve the Fairy!"));
+    }
+
+    @Test
+    void reviveStonesWorkOnceForTheirOwnerOrATeammate() throws Exception {
+        start(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER, LEVEL_24_XP);
+        TestPlayer first = players.getFirst();
+        TestPlayer second = players.getLast();
+        second.addAndUpdateItem(ItemType.REVIVE_STONE);
+        second.kill();
+        assertTrue(second.isGhost());
+        assertEquals(0, second.reviveStones());
+        tick(99);
+        assertTrue(second.isGhost());
+        tick(1);
+        assertFalse(second.isGhost());
+
+        first.useReviveStone();
+        assertEquals(1, first.count("There are no players available to revive right now!"));
+        second.kill();
+        game.reviveWithStone(first, second);
+        tick(200);
+        assertTrue(second.isGhost(), "nobody has a stone");
+        first.addAndUpdateItem(ItemType.REVIVE_STONE);
+        game.reviveWithStone(first, second);
+        assertTrue(game.revivablePlayers().isEmpty());
+        tick(100);
+        assertFalse(second.isGhost());
+        assertEquals(0, first.reviveStones());
+
+        first.addAndUpdateItem(ItemType.REVIVE_STONE);
+        second.addAndUpdateItem(ItemType.REVIVE_STONE);
+        second.kill();
+        first.kill();
+        assertFalse(game.isRunning(), "a stone does not save the last living player");
+        assertEquals(0, first.reviveStones() + second.reviveStones());
+    }
+
+    @Test
+    void reviveStonesAreLeftBehindWhenLeaving() throws Exception {
+        start(CatacombsFloor.ENTRANCE, 0);
+        TestPlayer second = players.getLast();
+        second.addAndUpdateItem(ItemType.REVIVE_STONE);
+        game.leave(second);
+        assertEquals(0, second.reviveStones());
+    }
+
+    private List<CatacombsMob> fairies() {
+        return mobs().stream().filter(CatacombsFairy.class::isInstance).toList();
+    }
+
+    private void killFairy(TestPlayer player) {
+        CatacombsMob fairy = fairies().getFirst();
+        while (!fairy.isDead()) kill(fairy, player);
+    }
+
     private void start(CatacombsFloor floor, double catacombsXp) throws Exception {
         start(floor, CatacombsMode.NORMAL, catacombsXp);
     }
@@ -298,7 +381,7 @@ class CatacombsRunTest {
     }
 
     private void killMobs(TestPlayer player) {
-        mobs().stream().filter(mob -> !mob.getDisplayName().equals("Bat")).forEach(mob -> kill(mob, player));
+        mobs().stream().filter(mob -> !mob.getDisplayName().equals("Bat") && !(mob instanceof CatacombsFairy)).forEach(mob -> kill(mob, player));
     }
 
     private static void kill(CatacombsMob mob, TestPlayer player) {
@@ -346,7 +429,7 @@ class CatacombsRunTest {
         return player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.UNDEAD_ESSENCE, DatapointLong.class).getValue();
     }
 
-    private static final class TestPlayer extends DungeonPlayer {
+    static final class TestPlayer extends DungeonPlayer {
         private final List<String> messages = new ArrayList<>();
         private final Instance world;
         private final PlayerStatistics statistics = new PlayerStatistics(this) {
@@ -355,9 +438,9 @@ class CatacombsRunTest {
                 return ItemStatistic.getOfAllBaseValues();
             }
         };
-        private Pos position;
+        Pos position;
 
-        private TestPlayer(String name, CatacombsGame game) {
+        TestPlayer(String name, CatacombsGame game) {
             super(new GameProfile(UUID.randomUUID(), name), new PlayerConnection() {
                 @Override
                 public void sendPacket(SendablePacket packet) {
@@ -376,7 +459,11 @@ class CatacombsRunTest {
             setGame(game);
         }
 
-        private long count(String text) {
+        private int reviveStones() {
+            return getAmountInInventory(ItemType.REVIVE_STONE);
+        }
+
+        long count(String text) {
             return messages.stream().filter(message -> message.contains(text)).count();
         }
 
@@ -447,6 +534,7 @@ class CatacombsRunTest {
 
         @Override
         public void addAndUpdateItem(SkyBlockItem item) {
+            if (item.getAttributeHandler().getPotentialType() == ItemType.REVIVE_STONE) getInventory().addItemStack(item.getItemStack());
         }
 
         @Override

@@ -46,8 +46,12 @@ import net.swofty.dungeons.catacombs.run.DungeonRoomState;
 import net.swofty.dungeons.catacombs.run.DungeonScoreBreakdown;
 import net.swofty.dungeons.catacombs.run.DungeonScoreRank;
 import net.swofty.dungeons.catacombs.secret.CatacombsSecretType;
+import net.swofty.type.dungeon.entity.AngryArchaeologist;
+import net.swofty.type.dungeon.entity.CatacombsFairy;
 import net.swofty.type.dungeon.entity.CatacombsHumanMob;
 import net.swofty.type.dungeon.entity.CatacombsMob;
+import net.swofty.type.dungeon.entity.LostAdventurer;
+import net.swofty.type.dungeon.gui.GUIReviveStone;
 import net.swofty.type.dungeon.gui.GUIRewardChest;
 import net.swofty.type.dungeon.npcs.NPCDungeonMort;
 import net.swofty.type.dungeon.user.DungeonPlayer;
@@ -71,6 +75,7 @@ import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -92,6 +97,8 @@ public class CatacombsGame {
     private static final Pattern ENCHANTED_BOOK_ID = Pattern.compile("ENCHANTMENT_(\\w+)_(\\d+)");
     private static final List<CatacombsPuzzle> PLAYABLE_PUZZLES = List.of(CatacombsPuzzle.CREEPER_BEAMS, CatacombsPuzzle.THREE_WEIRDOS);
     private static final int REVIVE_TICKS = 50 * 20;
+    private static final int REVIVE_STONE_TICKS = 5 * 20;
+    private static final int FAIRIES = 4;
     private static final int COUNTDOWN_SECONDS = 4;
     private static final int PARTY_WAIT_TICKS = 60 * 20;
     private static final int CLOSE_AFTER_SUCCESS_TICKS = 120 * 20;
@@ -212,8 +219,17 @@ public class CatacombsGame {
                 }
                 case MINI_BOSS -> {
                     CatacombsMobStats.Stats miniboss = stats.minibosses().get(random.nextInt(stats.minibosses().size()));
-                    spawnRoomMob(room, runnable -> new CatacombsHumanMob(this, miniboss, miniboss.displayName(),
-                            CatacombsMob.Behaviour.MELEE, runnable));
+                    spawnRoomMob(room, runnable -> switch (miniboss.id()) {
+                        case "LOST_ADVENTURER" -> new LostAdventurer(this, miniboss, runnable);
+                        case "ANGRY_ARCHAEOLOGIST" -> new AngryArchaeologist(this, miniboss, runnable);
+                        default -> new CatacombsHumanMob(this, miniboss, miniboss.displayName(),
+                                CatacombsMob.Behaviour.MELEE, runnable);
+                    });
+                }
+                case FAIRY -> {
+                    for (int index = 0; index < FAIRIES; index++) {
+                        new CatacombsFairy(this, this::onFairyDeath).setInstance(instance(), freeFloor(room).add(0, 1, 0));
+                    }
                 }
                 case PUZZLE -> puzzles.add(switch (room.puzzle()) {
                     case CREEPER_BEAMS -> new CreeperBeams(this, room);
@@ -290,6 +306,7 @@ public class CatacombsGame {
         member.setDungeonClass(player.getDungeonData().getSelectedClass());
         members.put(player.getUuid(), member);
         player.leaveGhostState();
+        removeReviveStones(player);
         mort.sendNPCMessage(player, "Talk to me to change your class and ready up.");
     }
 
@@ -354,7 +371,8 @@ public class CatacombsGame {
         }
         for (DungeonMember member : List.copyOf(members.values())) {
             DungeonPlayer player = member.getPlayer();
-            if (player.isGhost() && floor.rules().automaticGhostRevive() && tick >= member.getReviveAtTick()) {
+            if (player.isGhost() && (floor.rules().automaticGhostRevive() || member.isReviving())
+                    && tick >= member.getReviveAtTick()) {
                 revive(member);
             }
             if (!player.isGhost()) tickPosition(player);
@@ -364,10 +382,75 @@ public class CatacombsGame {
         if (boss != null && closesAtTick < 0) boss.tick();
     }
 
+    // ------------------------------------------------------------------ reviving
+
     private void revive(DungeonMember member) {
         member.getPlayer().leaveGhostState();
         broadcast(" <a>❣ {} <a>was revived!", member.getPlayer().getFullDisplayName());
     }
+
+    /** Ghosts who are not on their way back yet, the longest dead one first. */
+    private List<DungeonMember> revivableMembers() {
+        return members.values().stream()
+                .filter(member -> member.getPlayer().isGhost() && !member.isReviving())
+                .sorted(Comparator.comparingInt(DungeonMember::getReviveAtTick))
+                .toList();
+    }
+
+    public synchronized List<DungeonPlayer> revivablePlayers() {
+        return revivableMembers().stream().map(DungeonMember::getPlayer).toList();
+    }
+
+    /** A fairy revives the ghost who killed it or a dead teammate, and leaves a Revive Stone if nobody is dead. */
+    private synchronized void onFairyDeath(CatacombsFairy fairy, DungeonPlayer killer) {
+        DungeonMember member = member(killer);
+        if (member == null || !isRunning()) return;
+        if (killer.isGhost()) {
+            fairy.say(killer, "You killed me! I'll revive you so that my death is not in vain!");
+        } else {
+            List<DungeonMember> dead = revivableMembers();
+            if (dead.isEmpty()) {
+                fairy.say(killer, "You killed me! Take this <6>Revive Stone <f>so that my death is not in vain!");
+                killer.addAndUpdateItem(ItemType.REVIVE_STONE);
+                broadcast("{} <e>has obtained <6>Revive Stone<e>!", killer.getFullDisplayName());
+                return;
+            }
+            member = dead.getFirst();
+            fairy.say(killer, "You killed me! I'll revive your friend {} <f>so that my death is not in vain!",
+                    member.getPlayer().getFullDisplayName());
+        }
+        fairy.say(killer, "Have a great life!");
+        member.getPlayer().leaveGhostState();
+        broadcast(" <a>❣ {} <a>was revived by <d>{} the Fairy<a>!", member.getPlayer().getFullDisplayName(), fairy.getDisplayName());
+    }
+
+    public synchronized void openReviveMenu(DungeonPlayer player) {
+        if (player.isGhost() || !isRunning()) return;
+        if (revivableMembers().isEmpty()) {
+            player.sendMessage("<c>There are no players available to revive right now!");
+            return;
+        }
+        player.openView(new GUIReviveStone(this));
+    }
+
+    public synchronized void reviveWithStone(DungeonPlayer player, DungeonPlayer target) {
+        DungeonMember member = member(target);
+        if (player.isGhost() || !isRunning() || member == null || !revivableMembers().contains(member)) return;
+        useReviveStone(player, member);
+    }
+
+    private void useReviveStone(DungeonPlayer owner, DungeonMember ghost) {
+        if (owner.takeItem(ItemType.REVIVE_STONE, 1) == null) return;
+        ghost.setReviving(true);
+        int revivedAt = tick + REVIVE_STONE_TICKS;
+        ghost.setReviveAtTick(floor.rules().automaticGhostRevive() ? Math.min(ghost.getReviveAtTick(), revivedAt) : revivedAt);
+    }
+
+    private static void removeReviveStones(DungeonPlayer player) {
+        player.takeItem(ItemType.REVIVE_STONE, player.getAmountInInventory(ItemType.REVIVE_STONE));
+    }
+
+    // ------------------------------------------------------------------ rooms
 
     private void tickPosition(DungeonPlayer player) {
         Pos position = player.getPosition();
@@ -640,9 +723,11 @@ public class CatacombsGame {
         if (member == null || player.isGhost() || !isRunning()) return;
         run.recordDeath(false);
         becomeGhost(member, "died");
+        if (isRunning()) useReviveStone(player, member);
     }
 
     private void becomeGhost(DungeonMember member, String reason) {
+        member.setReviving(false);
         member.setReviveAtTick(tick + REVIVE_TICKS);
         member.getPlayer().becomeGhost();
         for (DungeonMember viewer : members.values()) {
@@ -656,6 +741,7 @@ public class CatacombsGame {
         DungeonMember member = members.remove(player.getUuid());
         player.setGame(null);
         if (member == null) return;
+        removeReviveStones(player);
         if (run == null) {
             expectedPlayers--;
             return;
@@ -680,6 +766,7 @@ public class CatacombsGame {
         for (DungeonMember member : members.values()) {
             DungeonPlayer player = member.getPlayer();
             if (player.isGhost()) player.leaveGhostState();
+            removeReviveStones(player);
             player.sendMessage("<sep>");
             player.sendMessage("                <c>{} <8>- <e>{}", floor.mode().displayName(), floor.floor().displayName());
             player.sendMessage(" ");

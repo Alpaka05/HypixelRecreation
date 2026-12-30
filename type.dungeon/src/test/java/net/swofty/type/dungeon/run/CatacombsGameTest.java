@@ -17,6 +17,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.dungeons.catacombs.CatacombsAPI;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.CatacombsMode;
+import net.swofty.type.dungeon.entity.CatacombsFairy;
 import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 import org.junit.jupiter.api.BeforeAll;
@@ -62,7 +63,7 @@ class CatacombsGameTest {
             assertTrue(closed.size() < 31 * 31, "the start room has to be shut before the run");
             Set<BlockVec> open = walk(game.instance(), game.spawnPosition(), true);
             for (CatacombsMob mob : mobs) {
-                if (mob.getDisplayName().equals("Bat")) continue;
+                if (mob.getDisplayName().equals("Bat") || mob instanceof CatacombsFairy) continue;
                 assertTrue(open.contains(mob.getPosition().asBlockVec()), mob.getDisplayName()
                         + " is out of reach at " + mob.getPosition() + " in " + game.instance().getBlock(mob.getPosition()));
                 assertFalse(closed.contains(mob.getPosition().asBlockVec()));

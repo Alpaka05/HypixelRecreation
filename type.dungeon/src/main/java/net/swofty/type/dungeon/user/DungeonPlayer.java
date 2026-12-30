@@ -11,6 +11,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.TextBody;
+import net.swofty.type.dungeon.entity.WatcherUndead;
 import net.swofty.type.dungeon.run.CatacombsGame;
 import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
@@ -57,7 +58,15 @@ public class DungeonPlayer extends SkyBlockPlayer {
     public boolean damage(@NotNull Damage damage) {
         CatacombsGame current = game;
         if (ghost || current == null || !current.isRunning()) return false;
-        return super.damage(damage);
+        boolean damaged = super.damage(damage);
+        if (damaged && damage.getAttacker() instanceof WatcherUndead undead) undead.onHit(this);
+        return damaged;
+    }
+
+    @Override
+    public void useReviveStone() {
+        CatacombsGame current = game;
+        if (current != null) current.openReviveMenu(this);
     }
 
     @Override

@@ -11,6 +11,7 @@ import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
 import net.minestom.server.entity.ai.goal.RangedAttackGoal;
 import net.minestom.server.entity.ai.target.ClosestEntityTarget;
+import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
@@ -35,6 +36,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -84,13 +86,22 @@ public class CatacombsMob extends BestiaryMob {
     @Override
     public boolean damage(@NotNull Damage damage) {
         if (invulnerable || dead.get()) return false;
-        if (damage.getAttacker() instanceof DungeonPlayer player && player.isGhost()) return false;
+        if (damage.getAttacker() instanceof DungeonPlayer player && player.isGhost() && !canBeHitByGhosts()) return false;
         float before = getHealth();
         boolean applied = super.damage(damage);
         if (applied && damage.getAttacker() instanceof DungeonPlayer player) {
             game.recordDamage(player, Math.max(0, before - getHealth()));
         }
         return applied;
+    }
+
+    protected boolean canBeHitByGhosts() {
+        return false;
+    }
+
+    public void heal(double amount) {
+        setHealth((float) Math.min(getAttributeValue(Attribute.MAX_HEALTH), getHealth() + amount * getHealingMultiplier()));
+        updateCustomName(buildNameTag());
     }
 
     /** Hits a player for a different amount than the melee damage, through the usual defense calculation. */
@@ -124,9 +135,18 @@ public class CatacombsMob extends BestiaryMob {
         return behaviour == Behaviour.PASSIVE ? List.of() : List.of(new ClosestEntityTarget(this, 16D, this::canTarget));
     }
 
-    private boolean canTarget(Entity entity) {
+    protected final boolean canTarget(Entity entity) {
         return entity instanceof DungeonPlayer player && !player.isGhost()
                 && Math.abs(player.getPosition().y() - getPosition().y()) < 8 && game.sameRoom(this, player);
+    }
+
+    /** The players it can attack within a range, closest first. */
+    protected final List<DungeonPlayer> targetsWithin(double range) {
+        return getInstance().getNearbyEntities(getPosition(), range).stream()
+                .filter(this::canTarget)
+                .map(DungeonPlayer.class::cast)
+                .sorted(Comparator.comparingDouble(player -> player.getDistanceSquared(this)))
+                .toList();
     }
 
     @Override
@@ -157,17 +177,13 @@ public class CatacombsMob extends BestiaryMob {
             case "SKELETON_MASTER" -> equipmentDrops(ItemType.SKELETON_MASTER_HELMET, ItemType.SKELETON_MASTER_CHESTPLATE,
                     ItemType.SKELETON_MASTER_LEGGINGS, ItemType.SKELETON_MASTER_BOOTS, ItemType.MACHINE_GUN_BOW);
             case "CRYPT_SOULEATER" -> equipmentDrops(ItemType.CRYPT_BOW);
-            case "ANGRY_ARCHAEOLOGIST" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("atom",
+            case "ANGRY_ARCHAEOLOGIST" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("drops",
+                    new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 3, 100, BestiaryDropRarity.COMMON),
+                    new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 1, 70, BestiaryDropRarity.COMMON),
+                    new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 1, 50, BestiaryDropRarity.COMMON),
                     new MobLootTable.Drop(ItemType.DIAMOND_ATOM, 1, 0.1, BestiaryDropRarity.RARE)));
-            case "LOST_ADVENTURER" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.weighted("fragments", 0,
-                    fragments(ItemType.YOUNG_DRAGON_FRAGMENT, 3), fragments(ItemType.UNSTABLE_DRAGON_FRAGMENT, 3),
-                    fragments(ItemType.HOLY_DRAGON_FRAGMENT, 3), fragments(ItemType.SUPERIOR_DRAGON_FRAGMENT, 2)));
             default -> null;
         };
-    }
-
-    private static MobLootTable.Drop fragments(ItemType fragment, int maximum) {
-        return new MobLootTable.Drop(fragment, 1, maximum, 25, BestiaryDropRarity.RARE);
     }
 
     private SkyBlockLootTable equipmentDrops(ItemType... pieces) {

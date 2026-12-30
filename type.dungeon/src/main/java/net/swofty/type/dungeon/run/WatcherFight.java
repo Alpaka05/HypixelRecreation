@@ -7,7 +7,7 @@ import net.swofty.commons.text.Text;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.generation.CatacombsFloorPlan.Room;
 import net.swofty.dungeons.catacombs.mob.CatacombsMobStats;
-import net.swofty.type.dungeon.entity.CatacombsMob;
+import net.swofty.type.dungeon.entity.WatcherUndead;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 
 import java.util.List;
@@ -36,8 +36,7 @@ final class WatcherFight {
             "Not bad.", "You'll do.", "Go, fight!", "Hmmm... this one!", "Let's see how you can handle this.");
     private static final List<String> KILL_LINES = List.of("I'm impressed.", "That one was weak anyway.",
             "Aw, I liked that one.", "Very nice.", "Not bad.");
-    private static final List<String> UNDEAD = List.of("Mr. Dead", "Revoker", "Tear", "Skull", "Walker", "Cannibal",
-            "Frost", "Putrid", "Reaper", "Vader", "Flamer", "Freak", "Leech", "Mute", "Ooze", "Parasite", "Psycho");
+    private static final List<WatcherUndead.Kind> UNDEAD = List.of(WatcherUndead.Kind.values());
 
     private final CatacombsGame game;
     private final Room room;
@@ -86,9 +85,9 @@ final class WatcherFight {
     private void spawn() {
         spawned++;
         if (game.random().nextInt(3) == 0) say(SPAWN_LINES.get(game.random().nextInt(SPAWN_LINES.size())));
-        String name = UNDEAD.get(game.random().nextInt(UNDEAD.size()));
+        WatcherUndead.Kind kind = UNDEAD.get(game.random().nextInt(UNDEAD.size()));
         Pos position = CatacombsWorld.randomFloor(room, game.random());
-        new CatacombsMob(game, EntityType.ZOMBIE, stats.bloodMob(), name, CatacombsMob.Behaviour.MELEE, () -> {
+        new WatcherUndead(game, kind, stats.bloodMob(), () -> {
             if (killed.incrementAndGet() < stats.bloodMobCount() && game.random().nextInt(3) == 0) {
                 say(KILL_LINES.get(game.random().nextInt(KILL_LINES.size())));
             }

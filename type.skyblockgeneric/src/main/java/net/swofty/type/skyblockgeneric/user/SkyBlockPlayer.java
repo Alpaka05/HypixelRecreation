@@ -532,6 +532,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return null;
     }
 
+    /** Right-clicking a Revive Stone, which only works in the Catacombs. */
+    public void useReviveStone() {
+    }
+
     public boolean isInMasterMode() {
         DungeonRun run = getDungeonRun();
         return run != null && run.mode() == CatacombsMode.MASTER;

@@ -28,6 +28,8 @@ public class DungeonMember {
     private DungeonClassType dungeonClass = DungeonClassType.BERSERK;
     private boolean ready;
     private int reviveAtTick;
+    /** Whether a Revive Stone is bringing this ghost back. */
+    private boolean reviving;
     private double damage;
     private boolean chestClaimed;
     private final Map<CatacombsRewardChest, List<CatacombsLoot.Reward>> chests = new EnumMap<>(CatacombsRewardChest.class);

@@ -41,6 +41,25 @@ items:
         value: 2.0
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/superboom_tnt
+  - id: REVIVE_STONE
+    material: PLAYER_HEAD
+    name: "Revive Stone"
+    rarity: LEGENDARY
+    lore:
+      - "<6>Ability: Revive <e><l>RIGHT CLICK"
+      - "<7>Revive a player who has died in a dungeon."
+      - "<7>ONE TIME USE."
+      - ""
+      - "<e>This item will vanish from your"
+      - "<e>inventory at the end of the Dungeon!"
+    components:
+      - id: SKULL_HEAD
+        texture: b6a76cc22e7c2ab9c540d1244eadba581f5dd9e18f9adacf05280a5b48b8f618
+      - id: INTERACTABLE
+        handler_id: REVIVE_STONE_INTERACT
+      - id: SELLABLE
+        value: 1
+      - id: DUNGEON_ITEM
   - id: JUDGEMENT_CORE
     rarity: LEGENDARY
     material: PLAYER_HEAD
