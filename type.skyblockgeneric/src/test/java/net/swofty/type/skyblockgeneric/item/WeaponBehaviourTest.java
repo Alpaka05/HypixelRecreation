@@ -41,7 +41,11 @@ import net.swofty.type.skyblockgeneric.item.events.AbilityIncomingDamageEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.PlayerDamagedByMobValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.item.events.WeaponPassiveDamageEvent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityDamage;
+import net.swofty.type.skyblockgeneric.event.actions.custom.ActionShadowstepKill;
+import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.AbilityRegistry;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.GorillaTacticsAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.SalvationAbility;
@@ -324,6 +328,30 @@ class WeaponBehaviourTest {
         assertEquals(170 + 225, damageStatistic() - unarmed, 0.001);
         assertEquals(225, fragged.getAttributeHandler().getExtraDynamicStatistics().getOverall(ItemStatistic.STRENGTH)
                 + WeaponPassives.statistics(player, fragged).getOverall(ItemStatistic.STRENGTH));
+    }
+
+    @Test
+    void shadowstepGoesBehindTheEnemyInSightAndIsReadyAgainAfterAKill() {
+        SkyBlockItem dagger = hold(ItemType.SILENT_DEATH);
+        assertFalse(dagger.hasComponent(NotFinishedYetComponent.class));
+        while (player.getDungeonData().catacombsLevel() < 20) {
+            player.getDungeonData().complete(CatacombsFloor.FLOOR_ONE, DungeonClassType.MAGE, 100_000, 0);
+        }
+        RegisteredAbility shadowstep = AbilityRegistry.getAbility("SHADOWSTEP");
+        double strength = statistic(ItemStatistic.STRENGTH);
+        spawn(21);
+        assertFalse(shadowstep.execute(player, dagger), "out of range");
+
+        StubMob mob = spawn(10);
+        player.getAbilityHandler().cast(dagger, shadowstep, null, null);
+        assertEquals(mob.getPosition().z() + 1, player.teleportedTo.z(), 0.001);
+        assertEquals(strength + 25, statistic(ItemStatistic.STRENGTH));
+        assertEquals(60_000, player.getAbilityHandler().getRemainingCooldown(dagger, shadowstep), 5_000);
+
+        new ActionShadowstepKill().run(new PlayerKilledSkyBlockMobEvent(player, mob));
+        assertEquals(0, player.getAbilityHandler().getRemainingCooldown(dagger, shadowstep));
+        player.getAbilityHandler().cast(dagger, shadowstep, null, null);
+        assertEquals(strength + 25, statistic(ItemStatistic.STRENGTH), "the boost does not stack");
     }
 
     @Test

@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.user;
 import lombok.Getter;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.instance.block.BlockFace;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
@@ -10,7 +11,6 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.upgrade.PowerScrolls;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -18,7 +18,7 @@ public class PlayerAbilityHandler {
     private static final int VISIBLE_COOLDOWN_TICKS = 20;
 
     private final SkyBlockPlayer player;
-    private final Map<String, Long> abilityCooldowns = new HashMap<>();
+    private final Map<String, Long> abilityCooldowns = new ConcurrentHashMap<>();
     private final Map<String, Buff> buffs = new ConcurrentHashMap<>();
     private volatile long disabledUntil;
     /** The item whose ability is being cast right now. */
@@ -64,13 +64,13 @@ public class PlayerAbilityHandler {
         }
 
         if (ability.execute(player, item, targetedBlock, blockFace)) {
-            abilityCooldowns.put(cooldownKey(item, ability), System.currentTimeMillis());
+            abilityCooldowns.put(cooldownKey(item.getAttributeHandler().getTypeAsString(), ability.getId()), System.currentTimeMillis());
             if (ability.getActivation() == RegisteredAbility.AbilityActivation.RIGHT_CLICK) PowerScrolls.trigger(player, item);
         }
     }
 
     public long getRemainingCooldown(SkyBlockItem item, RegisteredAbility ability) {
-        Long lastUsedTime = abilityCooldowns.get(cooldownKey(item, ability));
+        Long lastUsedTime = abilityCooldowns.get(cooldownKey(item.getAttributeHandler().getTypeAsString(), ability.getId()));
         if (lastUsedTime == null) return 0;
         long passed = System.currentTimeMillis() - lastUsedTime;
         return Math.max(0, (long) effectiveCooldown(item, ability.getCooldownTicks()) - passed);
@@ -93,8 +93,12 @@ public class PlayerAbilityHandler {
         buffs.remove(id);
     }
 
-    private static String cooldownKey(SkyBlockItem item, RegisteredAbility ability) {
-        return item.getAttributeHandler().getTypeAsString() + ":" + ability.getId();
+    public void resetCooldown(ItemType item, String abilityId) {
+        abilityCooldowns.remove(cooldownKey(item.name(), abilityId));
+    }
+
+    private static String cooldownKey(String item, String abilityId) {
+        return item + ":" + abilityId;
     }
 
     private double effectiveCooldown(SkyBlockItem item, int coolDownDurationTicks) {

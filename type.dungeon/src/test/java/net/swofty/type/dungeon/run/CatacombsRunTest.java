@@ -78,6 +78,7 @@ class CatacombsRunTest {
     private static final double LEVEL_28_XP = 1_684_641;
 
     private final List<TestPlayer> players = new ArrayList<>();
+    private final List<String> slain = new ArrayList<>();
     private CatacombsGame game;
 
     @BeforeAll
@@ -188,6 +189,7 @@ class CatacombsRunTest {
         clickAll(first, Block.RED_TERRACOTTA);
         clearBloodRoom(first);
         assertEquals(1, first.count("[BOSS] The Watcher: Ah, we meet again..."));
+        assertFalse(slain.contains("Bonzo"));
         first.position = find(Block.CRYING_OBSIDIAN).get(4).add(0, 1, 0).asPos().add(0.5, 0, 0.5);
         game.tick();
         assertTrue(CatacombsWorld.inArena(first.position));
@@ -239,6 +241,9 @@ class CatacombsRunTest {
         clickAll(first, Block.RED_TERRACOTTA);
         clearBloodRoom(first);
         assertEquals(1, first.count("[BOSS] The Watcher: So you made it this far... interesting."));
+        slain.removeAll(List.of("Lost Adventurer", "Angry Archaeologist", "Shadow Assassin"));
+        assertEquals("Bonzo", slain.getFirst(), "opens the Watcher's fight");
+        assertEquals(1, slain.stream().filter("Bonzo"::equals).count());
         first.position = find(Block.CRYING_OBSIDIAN).get(4).add(0, 1, 0).asPos().add(0.5, 0, 0.5);
         game.tick();
         assertTrue(CatacombsWorld.inArena(first.position));
@@ -415,8 +420,13 @@ class CatacombsRunTest {
         start(CatacombsFloor.ENTRANCE, 0);
         TestPlayer second = players.getLast();
         second.addAndUpdateItem(ItemType.REVIVE_STONE);
+        second.addToStash(new SkyBlockItem(ItemType.REVIVE_STONE));
+        second.getStash().addToItemStash(new SkyBlockItem(ItemType.REVIVE_STONE));
+        second.getStash().addToItemStash(new SkyBlockItem(ItemType.SILENT_DEATH));
         game.leave(second);
         assertEquals(0, second.reviveStones());
+        assertEquals(0, second.getStash().getMaterialStashCount());
+        assertEquals(1, second.getStash().getItemStashCount());
     }
 
     private List<CatacombsMob> fairies() {
@@ -473,7 +483,10 @@ class CatacombsRunTest {
     }
 
     private void killMobs(TestPlayer player) {
-        mobs().stream().filter(mob -> !mob.getDisplayName().equals("Bat") && !(mob instanceof CatacombsFairy)).forEach(mob -> kill(mob, player));
+        mobs().stream().filter(mob -> !mob.getDisplayName().equals("Bat") && !(mob instanceof CatacombsFairy)).forEach(mob -> {
+            slain.add(mob.getDisplayName());
+            kill(mob, player);
+        });
     }
 
     private static void kill(CatacombsMob mob, TestPlayer player) {

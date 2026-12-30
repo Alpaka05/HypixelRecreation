@@ -30,6 +30,10 @@ public final class CatacombsMobStats {
             new Stats("BONZO", "Bonzo", 221, 200_000_000, 350_000, 0, 1_657, 552, 663), 350_000,
             new Stats("BONZO_SUMMON_UNDEAD", "Undead", 99, 15_000_000, 40_000, 0, 0, 0, 0));
 
+    private static final Stats WATCHER_BONZO = new Stats("WATCHER_BONZO", "Bonzo", 3, 295_000, 3_200, 0, 200, 1, 30);
+    private static final Stats MASTER_WATCHER_BONZO =
+            new Stats("WATCHER_BONZO", "Bonzo", 3, 45_000_000, 60_000, 0, 300, 1, 30);
+
     public record ScarfStats(Stats boss, Stats warrior, Stats priest, Stats mage, Stats archer) {}
 
     private static final ScarfStats SCARF = new ScarfStats(
@@ -148,6 +152,11 @@ public final class CatacombsMobStats {
 
     public static BonzoStats bonzo(CatacombsMode mode) {
         return mode == CatacombsMode.MASTER ? MASTER_BONZO : BONZO;
+    }
+
+    /** The Bonzo the Watcher raises on Floor III. */
+    public static Stats watcherBonzo(CatacombsMode mode) {
+        return mode == CatacombsMode.MASTER ? MASTER_WATCHER_BONZO : WATCHER_BONZO;
     }
 
     public static ScarfStats scarf(CatacombsMode mode) {

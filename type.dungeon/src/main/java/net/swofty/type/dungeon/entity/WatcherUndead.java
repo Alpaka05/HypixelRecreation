@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.sound.SoundStop;
-import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
@@ -36,7 +35,6 @@ public final class WatcherUndead extends CatacombsMob {
     private static final double FREAK_DAMAGE_MULTIPLIER = 1.2;
     private static final double LEECH_REGENERATION_SHARE = 0.02;
     private static final int PSYCHO_TELEPORT_ODDS = 3;
-    private static final double PSYCHO_TELEPORT_DISTANCE = 1.5;
     private static final double FLAMER_RADIUS = 5;
     private static final double FLAMER_DAMAGE_SHARE = 0.01;
     private static final int MUTE_TICKS = 100;
@@ -118,14 +116,6 @@ public final class WatcherUndead extends CatacombsMob {
             teleportBehind(player);
         }
         return applied;
-    }
-
-    private void teleportBehind(DungeonPlayer player) {
-        Pos position = player.getPosition();
-        Pos behind = position.sub(position.withPitch(0).direction().mul(PSYCHO_TELEPORT_DISTANCE));
-        if (getInstance().getBlock(behind).solid() || getInstance().getBlock(behind.add(0, 1, 0)).solid()) return;
-        getVanillaNavigator().stop();
-        teleport(behind);
     }
 
     @Override
