@@ -30,6 +30,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.slayer.zombie.ZombieSlayerWeapon;
@@ -69,6 +70,7 @@ public class PlayerActionDamageMob implements HypixelEventClass {
         boolean critical = hit.getValue();
         damage *= ReforgeBonuses.meleeMultiplier(player, heldItem, mob, critical);
         damage *= WeaponPassives.criticalMultiplier(heldItem, player, mob, critical);
+        damage += EssencePerk.openingDamage(player, mob);
 
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(
                 (SkyBlockPlayer) event.getEntity(), (float) damage, mob);

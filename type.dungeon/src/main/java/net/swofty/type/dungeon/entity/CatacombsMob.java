@@ -180,13 +180,17 @@ public class CatacombsMob extends BestiaryMob {
                     ItemType.SKELETON_MASTER_LEGGINGS, ItemType.SKELETON_MASTER_BOOTS, ItemType.MACHINE_GUN_BOW);
             case "CRYPT_SOULEATER" -> equipmentDrops(ItemType.CRYPT_BOW);
             case "SHADOW_ASSASSIN" -> equipmentDrops(ItemType.SILENT_DEATH);
-            case "ANGRY_ARCHAEOLOGIST" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("drops",
-                    new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 3, 100, BestiaryDropRarity.COMMON),
-                    new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 1, 70, BestiaryDropRarity.COMMON),
-                    new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 1, 50, BestiaryDropRarity.COMMON),
-                    new MobLootTable.Drop(ItemType.DIAMOND_ATOM, 1, 0.1, BestiaryDropRarity.RARE)));
+            case "ANGRY_ARCHAEOLOGIST" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("atom",
+                    new MobLootTable.Drop(ItemType.DIAMOND_ATOM, 1, 0.1, BestiaryDropRarity.RARE)), essence(ItemType.DIAMOND_ESSENCE));
             default -> null;
         };
+    }
+
+    protected static MobLootTable.Pool essence(ItemType essence) {
+        return MobLootTable.Pool.independent("essence",
+                new MobLootTable.Drop(essence, 3, 100, BestiaryDropRarity.COMMON),
+                new MobLootTable.Drop(essence, 1, 70, BestiaryDropRarity.COMMON),
+                new MobLootTable.Drop(essence, 1, 50, BestiaryDropRarity.COMMON));
     }
 
     private SkyBlockLootTable equipmentDrops(ItemType... pieces) {

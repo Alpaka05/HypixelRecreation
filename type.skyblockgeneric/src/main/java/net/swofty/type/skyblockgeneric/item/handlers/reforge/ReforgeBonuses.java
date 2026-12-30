@@ -23,6 +23,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMo
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 import net.swofty.type.skyblockgeneric.region.mining.MiningBlockClassification;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
@@ -97,6 +98,7 @@ public final class ReforgeBonuses {
         return switch (reforge.getId()) {
             case "Withered" -> base(ItemStatistic.STRENGTH, player.getDungeonData().catacombsLevel());
             case "Ancient" -> base(ItemStatistic.CRITICAL_DAMAGE, player.getDungeonData().catacombsLevel());
+            case "Spiked" -> base(ItemStatistic.BONUS_ATTACK_SPEED, EssencePerk.TWO_HEADED_STRIKE.getValue(player));
             case "Suspicious" -> base(ItemStatistic.DAMAGE, 15);
             case "Loving" -> base(ItemStatistic.ABILITY_DAMAGE, 5);
             case "Perfect" -> percent(ItemStatistic.DEFENSE, 2);
@@ -104,7 +106,7 @@ public final class ReforgeBonuses {
             case "Renowned" -> {
                 ItemStatistics.Builder combat = ItemStatistics.builder();
                 ItemStatistic.COMBAT_STATS.forEach(statistic -> combat.withAdditivePercentage(statistic, 1D));
-                yield combat.build();
+                yield combat.withBase(ItemStatistic.BONUS_ATTACK_SPEED, EssencePerk.TWO_HEADED_STRIKE.getValue(player)).build();
             }
             case "Coldfused" -> hasWispPet(player) ? ItemStatistics.builder()
                     .withBase(ItemStatistic.STRENGTH, 75D)

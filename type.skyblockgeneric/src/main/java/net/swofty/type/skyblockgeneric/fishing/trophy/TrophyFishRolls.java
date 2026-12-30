@@ -10,12 +10,14 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointTrophyFish;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
+import java.util.function.ToDoubleFunction;
 
 @UtilityClass
 public class TrophyFishRolls {
@@ -28,6 +30,12 @@ public class TrophyFishRolls {
 
     public static Optional<TrophyCatch> roll(List<TrophyFishDefinition> fish, TrophyConditions conditions,
                                              DatapointTrophyFish.TrophyFishData data, double trophyChance, Supplier<TrophyTier> tier) {
+        return roll(fish, conditions, data, trophyChance, tier, _ -> 1);
+    }
+
+    public static Optional<TrophyCatch> roll(List<TrophyFishDefinition> fish, TrophyConditions conditions,
+                                             DatapointTrophyFish.TrophyFishData data, double trophyChance, Supplier<TrophyTier> tier,
+                                             ToDoubleFunction<TrophyFishDefinition> fishMultiplier) {
         double multiplier = 1 + Math.min(MAX_TROPHY_CHANCE, trophyChance) / 100;
         List<TrophyFishDefinition> catchable = fish.stream()
                 .filter(conditions::allow)
@@ -35,7 +43,7 @@ public class TrophyFishRolls {
                 .toList();
         List<LootEntry<Void, TrophyFishDefinition>> entries = catchable.stream()
                 .map(entry -> new LootEntry<Void, TrophyFishDefinition>(key("trophy/" + entry.id()), entry,
-                        Math.clamp(conditions.baseChance(entry) * multiplier / 100, 0, 1)))
+                        Math.clamp(conditions.baseChance(entry) * multiplier * fishMultiplier.applyAsDouble(entry) / 100, 0, 1)))
                 .toList();
         return firstSuccess("trophy_fish", entries).map(caught ->
                 pity(catchable, data).orElseGet(() -> new TrophyCatch(caught, tier.get())));
@@ -69,7 +77,8 @@ public class TrophyFishRolls {
         List<LootEntry<Void, TrophyTier>> entries = List.of(TrophyTier.values()).reversed().stream()
                 .map(tier -> new LootEntry<Void, TrophyTier>(key("tier/" + tier.name()), tier,
                         player.getPetData().dispatch(new PetEvent.TrophyTierChance(
-                                player, null, tier, tierChance(tier, charmLevel))).chance()))
+                                player, null, tier, tierChance(tier, charmLevel))).chance()
+                                * EssencePerk.trophyTierMultiplier(player, tier)))
                 .toList();
         return firstSuccess("trophy_tier", entries).orElse(TrophyTier.BRONZE);
     }

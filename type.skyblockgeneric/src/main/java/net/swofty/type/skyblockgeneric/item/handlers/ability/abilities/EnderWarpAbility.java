@@ -24,7 +24,7 @@ public class EnderWarpAbility extends RegisteredAbility {
     public EnderWarpAbility() {
         super("ENDER_WARP", "Ender Warp",
                 (_, _) -> "<7>Shoots an Ender Pearl. Upon landing you deal damage to all Monsters in a <a>8 <7>block radius for <a>10% <7>of their <c>❤ Health<7>. <8>(Max 500 damage)",
-                AbilityActivation.LEFT_CLICK, 100, new AbilityManaCost(50),
+                AbilityActivation.LEFT_CLICK, 100, new AbilityMovementManaCost(50),
                 (player, _, _, _) -> {
                     AbilityProjectile.ofItem(player, Material.ENDER_PEARL, BLOCKS_PER_TICK)
                             .gravityPerTick(GRAVITY_PER_TICK)

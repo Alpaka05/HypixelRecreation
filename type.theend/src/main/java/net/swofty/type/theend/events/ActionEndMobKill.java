@@ -11,6 +11,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobSpecialZealot;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobZealot;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.end.MobZealotBruiser;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 
@@ -43,7 +44,8 @@ public class ActionEndMobKill implements HypixelEventClass {
                 ? BRUISER_SPECIAL_ZEALOT_CHANCE
                 : killedMob instanceof MobZealot ? SPECIAL_ZEALOT_CHANCE : 0;
         if (chance == 0) return;
-        chance = player.getPetData().dispatch(new PetEvent.SpecialZealotChance(player, null, chance)).chance();
+        chance = player.getPetData().dispatch(new PetEvent.SpecialZealotChance(player, null, chance)).chance()
+                * EssencePerk.ZEALUCK.getMultiplier(player);
         if (ThreadLocalRandom.current().nextDouble() >= chance) return;
         if (killedMob.getInstance() == null) return;
 

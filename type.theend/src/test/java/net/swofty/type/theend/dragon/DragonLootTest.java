@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -40,5 +41,18 @@ class DragonLootTest {
     void lowQualityOnlyGivesFragmentsAndPearls() {
         assertEquals(Map.of(ItemType.OLD_DRAGON_FRAGMENT, 3, ItemType.ENDER_PEARL, 2),
                 DragonLoot.roll(EndDragonVariant.OLD, 78, 0, 0, new Random(1)));
+    }
+
+    @Test
+    void dragonPiperOnlyRaisesTheChanceOfASuperiorDragon() {
+        assertEquals(400, countVariants(1, EndDragonVariant.SUPERIOR));
+        assertEquals(440, countVariants(1.1, EndDragonVariant.SUPERIOR), 1);
+        assertEquals(1_600, countVariants(1, EndDragonVariant.PROTECTOR), 1);
+        assertEquals(1_593, countVariants(1.1, EndDragonVariant.STRONG), 1);
+    }
+
+    private static long countVariants(double superiorMultiplier, EndDragonVariant variant) {
+        return IntStream.range(0, 10_000).filter(roll ->
+                EndDragonVariant.choose(superiorMultiplier, roll / 10_000D) == variant).count();
     }
 }

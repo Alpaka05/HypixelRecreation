@@ -95,7 +95,7 @@ public final class AttackService {
         }
     }
 
-    static int calculateExtraHits(double ferocity, double chanceRoll) {
+    public static int calculateExtraHits(double ferocity, double chanceRoll) {
         double effectiveFerocity = Math.max(0D, Math.min(MAX_FEROCITY, ferocity));
         int extraHits = (int) (effectiveFerocity / 100D);
         double remainingChance = effectiveFerocity % 100D;

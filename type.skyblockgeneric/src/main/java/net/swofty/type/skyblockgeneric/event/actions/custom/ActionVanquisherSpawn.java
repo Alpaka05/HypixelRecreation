@@ -9,9 +9,9 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.MobVanquisher;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Map;
@@ -32,7 +32,7 @@ public class ActionVanquisherSpawn implements HypixelEventClass {
         SkyBlockPlayer player = event.getPlayer();
         int kills = KILLS_WITHOUT_VANQUISHER.merge(player.getUuid(), 1, Integer::sum);
         if (ThreadLocalRandom.current().nextDouble()
-                >= spawnChance(kills) * (1 + (CrimsonEssencePerk.WITHER_PIPER.getValue(player)
+                >= spawnChance(kills) * (1 + (EssencePerk.WITHER_PIPER.getValue(player)
                 + AttributeEffectService.value(player, "R59")) / 100)) return;
 
         KILLS_WITHOUT_VANQUISHER.remove(player.getUuid());

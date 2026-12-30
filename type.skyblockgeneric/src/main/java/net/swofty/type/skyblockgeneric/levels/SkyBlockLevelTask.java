@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.levels;
 import lombok.Getter;
 import net.minestom.server.item.Material;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkyBlockExperience.PlayerSkyBlockExperience;
+import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
 import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,28 +49,23 @@ public enum SkyBlockLevelTask {
             SkyBlockLevelSteps::dungeonFloors),
 
     UNDEAD_ESSENCE_SHOP(ESSENCE_SHOP, "Undead Essence Shop", Material.ROTTEN_FLESH, "Buy perks with Undead Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("UNDEAD", "Boss Luck", 4, "Looting", 5, "Help of the Fairies", 1,
-                    "Health Essence", 5, "Defense Essence", 5, "Strength Essence", 5, "Intelligence Essence", 5, "Critical Essence", 5)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.UNDEAD)),
     WITHER_ESSENCE_SHOP(ESSENCE_SHOP, "Wither Essence Shop", Material.WITHER_SKELETON_SKULL, "Buy perks with Wither Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("WITHER", "Forbidden Health", 5, "Forbidden Defense", 5, "Forbidden Speed", 2,
-                    "Forbidden Intelligence", 5, "Forbidden Strength", 5, "Forbidden Blessing", 10, "Echos of the Lost", 5)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.WITHER)),
     DRAGON_ESSENCE_SHOP(ESSENCE_SHOP, "Dragon Essence Shop", Material.DRAGON_BREATH, "Buy perks with Dragon Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("DRAGON", "One Punch", 5, "Recharge", 10, "Rageborn", 5, "Zealuck", 5,
-                    "Ender Training", 3, "Infused Dragon", 5, "Two-Headed Strike", 5, "Dragon Piper", 1, "Unbridled Rage", 5)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.DRAGON)),
     SPIDER_ESSENCE_SHOP(ESSENCE_SHOP, "Spider Essence Shop", Material.SPIDER_EYE, "Buy perks with Spider Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("SPIDER", "Empowered Agility", 10, "Vermin Control", 5, "Bane", 5,
-                    "Spider Training", 3, "Toxophilite", 5)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.SPIDER)),
     ICE_ESSENCE_SHOP(ESSENCE_SHOP, "Ice Essence Shop", Material.ICE, "Buy perks with Ice Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("ICE", "Cold Efficiency", 5, "Cooled Forges", 5, "Frozen Skin", 5,
-                    "Season of Joy", 10, "Drake Piper", 1)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.ICE)),
     CRIMSON_ESSENCE_SHOP(ESSENCE_SHOP, "Crimson Essence Shop", Material.BLAZE_POWDER, "Buy perks with Crimson Essence.",
-            SkyBlockLevelSteps::crimsonEssenceShop),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.CRIMSON)),
     GOLD_ESSENCE_SHOP(ESSENCE_SHOP, "Gold Essence Shop", Material.GOLD_INGOT, "Buy perks with Gold Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("GOLD", "Heart of Gold", 5, "Treasure of the Earth", 5, "Dwarven Training", 3,
-                    "Unbreaking", 5, "Eager Miner", 10, "Midas Lure", 10)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.GOLD)),
     DIAMOND_ESSENCE_SHOP(ESSENCE_SHOP, "Diamond Essence Shop", Material.DIAMOND, "Buy perks with Diamond Essence.",
-            () -> SkyBlockLevelSteps.essenceShop("DIAMOND", "Radiant Fisher", 10, "Diamond in the Rough", 5,
-                    "Rhinestone Infusion", 10, "Under Pressure", 5, "High Roller", 1, "Return to Sender", 10)),
+            () -> SkyBlockLevelSteps.essenceShop(Essence.DIAMOND)),
+    FOREST_ESSENCE_SHOP(ESSENCE_SHOP, "Forest Essence Shop", Material.OAK_SAPLING, "Buy perks with Forest Essence.",
+            () -> SkyBlockLevelSteps.essenceShop(Essence.FOREST)),
 
     SLAYER_LEVEL_UP(SLAYING, "Slayer Level Up", Material.ROTTEN_FLESH, "Level up your Slayers.", SkyBlockLevelSteps::slayerLevels),
     BOSS_COLLECTIONS(SLAYING, "Boss Collections", Material.WITHER_SKELETON_SKULL, "Unlock tiers of your Boss Collections.",

@@ -6,6 +6,7 @@ import net.minestom.server.coordinate.Point;
 import net.minestom.server.instance.block.BlockFace;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.race.RaceManager;
 import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -190,6 +191,22 @@ public class RegisteredAbility {
     }
 
 
+    /** The mana cost of an ability that moves the player, which Empowered Agility lowers. */
+    public static class AbilityMovementManaCost extends AbilityManaCost {
+        public AbilityMovementManaCost(int cost) {
+            super(cost);
+        }
+
+        @Override
+        protected int baseCost(SkyBlockPlayer player) {
+            return movementManaCost(player, super.baseCost(player));
+        }
+    }
+
+    protected static int movementManaCost(SkyBlockPlayer player, int cost) {
+        return (int) Math.ceil(cost * (1 - EssencePerk.EMPOWERED_AGILITY.getValue(player) / 100));
+    }
+
     public static class AbilityManaSoulflowCost extends AbilityCost {
         private final int cost;
         private final int soulflow;
@@ -248,8 +265,12 @@ public class RegisteredAbility {
             return "<8>Soulflow Cost: <3>" + soulflow + "\n<8>Mana Cost: <3>" + cost;
         }
 
+        protected int baseCost(SkyBlockPlayer player) {
+            return cost;
+        }
+
         private int effectiveCost(SkyBlockPlayer player) {
-            return effectiveManaCost(player, AttributeCombat.modifyManaCost(player, cost));
+            return effectiveManaCost(player, AttributeCombat.modifyManaCost(player, baseCost(player)));
         }
     }
 

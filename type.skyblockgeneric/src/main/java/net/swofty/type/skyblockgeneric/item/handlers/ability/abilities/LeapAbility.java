@@ -29,7 +29,7 @@ public class LeapAbility extends RegisteredAbility {
         super(id, "Leap",
                 (_, _) -> "<7>Leap into the air and deal <c>" + StringUtility.commaify(damage)
                         + " <7>damage to nearby enemies upon landing on the ground. Damaged enemies will also be frozen for <a>1 <7>second.",
-                AbilityActivation.RIGHT_CLICK, 20, new AbilityManaCost(50),
+                AbilityActivation.RIGHT_CLICK, 20, new AbilityMovementManaCost(50),
                 (player, _, _, _) -> {
                     leap(player, AbilityDamage.initial(player, damage, SCALING));
                     return true;

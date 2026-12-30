@@ -7,11 +7,13 @@ import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.UpgradesComponent.UpgradeRequirement;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemUpgrades;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class GUISalvageItem extends ItemSlotView {
     public GUISalvageItem() {
@@ -45,6 +47,10 @@ public class GUISalvageItem extends ItemSlotView {
         List<UpgradeRequirement> rewards = ItemUpgrades.salvageRewards(item);
         replaceItem(player, ctx, new SkyBlockItem(Material.AIR));
         ItemUpgrades.give(player, rewards);
+        if (ThreadLocalRandom.current().nextDouble(100) < EssencePerk.COOLED_FORGES.getValue(player)) {
+            ItemUpgrades.give(player, rewards.stream()
+                    .filter(reward -> reward.type() == UpgradeRequirement.RequirementType.ESSENCE).toList());
+        }
         player.playSuccessSound();
     }
 }

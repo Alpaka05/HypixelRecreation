@@ -141,6 +141,7 @@ public final class LostAdventurer extends CatacombsHumanMob {
     @Override
     public SkyBlockLootTable getLootTable() {
         return MobLootTable.withPools(getMobID(), MobLootTable.Pool.independent("fragments",
-                new MobLootTable.Drop(armor.fragment, 1, armor.maximumFragments, 100, BestiaryDropRarity.RARE)));
+                new MobLootTable.Drop(armor.fragment, 1, armor.maximumFragments, 100, BestiaryDropRarity.RARE)),
+                essence(ItemType.DRAGON_ESSENCE));
     }
 }

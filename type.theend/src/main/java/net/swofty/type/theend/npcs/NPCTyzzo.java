@@ -5,7 +5,8 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.data.datapoints.DatapointToggles;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
-import net.swofty.type.theend.gui.GUIShopTyzzo;
+import net.swofty.type.skyblockgeneric.gui.inventories.essence.EssenceShop;
+import net.swofty.type.skyblockgeneric.gui.inventories.essence.GUIEssencePerkShop;
 import net.swofty.type.theend.service.EndProgress;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -43,7 +44,7 @@ public class NPCTyzzo extends EndNpc {
             return;
         }
 
-        player.openView(new GUIShopTyzzo());
+        player.openView(new GUIEssencePerkShop(EssenceShop.DRAGON));
     }
 
     @Override

@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.dwarvenmines.GoldenGoblin
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
@@ -42,7 +43,8 @@ public class ActionGoblinSpawn implements HypixelEventClass {
         if (ThreadLocalRandom.current().nextDouble() >= chance) return;
 
         Pos position = freeSpot(player.getInstance(), player.getPosition());
-        boolean diamond = ThreadLocalRandom.current().nextDouble() < DIAMOND_CHANCE;
+        boolean diamond = ThreadLocalRandom.current().nextDouble()
+                < DIAMOND_CHANCE * EssencePerk.RETURN_TO_SENDER.getMultiplier(player);
         OwnedGoblin goblin = diamond ? new DiamondGoblin() : new GoldenGoblin();
         goblin.setOwner(player.getUuid());
         goblin.setInstance(player.getInstance(), position);

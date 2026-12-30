@@ -1,7 +1,8 @@
 package net.swofty.type.crimsonisle.npcs;
 
 import net.minestom.server.coordinate.Pos;
-import net.swofty.type.crimsonisle.gui.GUICrimsonEssenceShop;
+import net.swofty.type.skyblockgeneric.gui.inventories.essence.EssenceShop;
+import net.swofty.type.skyblockgeneric.gui.inventories.essence.GUIEssencePerkShop;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCVulcan extends CrimsonVillager {
@@ -14,6 +15,6 @@ public class NPCVulcan extends CrimsonVillager {
 
     @Override
     protected void onTalk(SkyBlockPlayer player) {
-        player.openView(new GUICrimsonEssenceShop());
+        player.openView(new GUIEssencePerkShop(EssenceShop.CRIMSON));
     }
 }
