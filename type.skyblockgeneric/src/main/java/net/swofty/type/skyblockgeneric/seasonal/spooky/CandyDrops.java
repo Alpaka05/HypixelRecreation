@@ -4,8 +4,10 @@ import lombok.experimental.UtilityClass;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.black_cat.CandyLoverAbility;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -19,7 +21,8 @@ public class CandyDrops {
 
     /** What the chance of a mob to drop candy is multiplied with for this player. */
     public static double chanceMultiplier(SkyBlockPlayer player) {
-        return SpookyFestival.isActive() ? chanceMultiplier(player.getStatistics().getActiveAccessories()) : 1;
+        return SpookyFestival.isActive() ? chanceMultiplier(player.getStatistics().getActiveAccessories())
+                * blackCatMultiplier(player.getPetData().getEnabledPet()) : 1;
     }
 
     static double chanceMultiplier(Set<ItemType> accessories) {
@@ -27,6 +30,12 @@ public class CandyDrops {
         if (accessories.contains(ItemType.CANDY_ARTIFACT)) return 1.15;
         if (accessories.contains(ItemType.CANDY_RING)) return 1.1;
         return accessories.contains(ItemType.CANDY_TALISMAN) ? 1.05 : 1;
+    }
+
+    static double blackCatMultiplier(@Nullable SkyBlockItem pet) {
+        if (pet == null || pet.getAttributeHandler().getPotentialType() != ItemType.BLACK_CAT_PET) return 1;
+        int level = pet.getAttributeHandler().getPetData().getAsLevel(pet.getAttributeHandler().getRarity());
+        return 1 + CandyLoverAbility.PERCENT_PER_LEVEL * level / 100;
     }
 
     public static boolean isCandy(ItemType type) {

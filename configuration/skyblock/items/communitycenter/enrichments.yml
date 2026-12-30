@@ -1,4 +1,18 @@
 items:
+  - id: ACCESSORY_ENRICHMENT
+    material: player_head
+    name: "Accessory Enrichment"
+    rarity: SPECIAL
+    lore:
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
+    components:
+      - id: SKULL_HEAD
+        texture: 9ea1bf47064a8f4832eb0d96e7a7718bbe1938dc22b86c43a042a87f9bbc796b
+      - id: ENCHANTED
+      - id: ANVIL_COMBINABLE
+        handler_id: ITEM_MODIFIER
   - id: ACCESSORY_ENRICHMENT_SWAPPER
     material: comparator
     name: "Accessory Enrichment Swapper"
@@ -22,13 +36,9 @@ items:
     name: "Attack Speed Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <e>+0.5 Attack Speed <7>when"
-      - "<7>applied to a <6>Legendary <7>or <d>Mythic"
-      - "<7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: deccdd619394bffa25354617ec6b327eede45e2c73f1cf7afa3c11ac10ee1a0f
@@ -42,13 +52,9 @@ items:
     name: "Critical Chance Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <9>+1 Crit Chance <7>when"
-      - "<7>applied to a <6>Legendary <7>or <d>Mythic"
-      - "<7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: 9e95293acbcd4f55faf5947bfc5135038b275a7ab81087341b9ec6e453e839
@@ -62,13 +68,9 @@ items:
     name: "Critical Damage Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <9>+1 Crit Damage <7>when"
-      - "<7>applied to a <6>Legendary <7>or <d>Mythic"
-      - "<7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: 163bcaf6d2679d8d7d9bf6a474a48a77a8e91747a1084c09256ebc86cb74811
@@ -82,12 +84,9 @@ items:
     name: "Defense Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <a>+1 Defense <7>when applied"
-      - "<7>to a <6>Legendary <7>or <d>Mythic <7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: 32fa8f38c7b22096619c3a6d6498b405530e48d5d4f91e2aacea578844d5c67
@@ -101,13 +100,9 @@ items:
     name: "Ferocity Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <c>+0.3 Ferocity <7>when"
-      - "<7>applied to a <6>Legendary <7>or <d>Mythic"
-      - "<7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: f1e8771719abdeb11b864c0104b3bd7fc5d26d21f0f0d8ab47d13e65cb74c40
@@ -121,12 +116,9 @@ items:
     name: "Health Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <c>+3 Health <7>when applied to"
-      - "<7>a <6>Legendary <7>or <d>Mythic <7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: faff2eb498e5c6a04484f0c9f785b448479ab213df95ec91176a308a12add70
@@ -140,13 +132,9 @@ items:
     name: "Intelligence Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <b>+2 Intelligence <7>when"
-      - "<7>applied to a <6>Legendary <7>or <d>Mythic"
-      - "<7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: dc9365642c6eddcfedf5b5e14e2bc71257d9e4a3363d123c6f33c55cafbf6d
@@ -160,13 +148,9 @@ items:
     name: "Magic Find Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <b>+0.5 Magic Find <7>when"
-      - "<7>applied to a <6>Legendary <7>or <d>Mythic"
-      - "<7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: ad3b4a30aedc8040815778f778a7395909c4ccce6fd55c6e3e47ab5da531952b
@@ -180,13 +164,9 @@ items:
     name: "Sea Creature Chance Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <3>+0.3 Sea Creature"
-      - "<3>Chance <7>when applied to a <6>Legendary"
-      - "<7>or <d>Mythic <7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: 92c77045a46982b40621bfc5b058159e961340d1076c81b96517664745eb8ccf
@@ -200,12 +180,9 @@ items:
     name: "Speed Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <f>+1 Speed <7>when applied to"
-      - "<7>a <6>Legendary <7>or <d>Mythic <7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: cbfb41f866e7e8e593659986c9d6e88cd37677b3f7bd44253e5871e66d1d424
@@ -219,12 +196,9 @@ items:
     name: "Strength Enrichment"
     rarity: SPECIAL
     lore:
-      - "<7>Enriches an accessory with the"
-      - "<7>power of <c>+1 Strength <7>when applied"
-      - "<7>to a <6>Legendary <7>or <d>Mythic <7>accessory."
-      - " "
-      - "<7>Only <7><l>ONE <7>enrichment can be applied"
-      - "<7>to a given accessory."
+      - "<7>Grants <e>+1 Tuning Point <7>when applied"
+      - "<7>to a <6><l>LEGENDARY</l> <7>or <d><l>MYTHIC</l>"
+      - "<7>Accessory. Can be applied once."
     components:
       - id: SKULL_HEAD
         texture: 14d844fee24d5f27ddb669438528d83b684d901b75a6889fe7488dfc4cf7a1c

@@ -16,7 +16,6 @@ import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
-import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.accessory.BagPowerText;
 import net.swofty.type.skyblockgeneric.accessory.TuningStat;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAccessoryPowers;
@@ -65,7 +64,7 @@ public class GUIStatsTuning extends StatelessView {
     private static void changePoints(ViewContext ctx, TuningStat stat, Click click) {
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
         Map<TuningStat, Integer> tuning = new EnumMap<>(TuningStat.class);
-        tuning.putAll(TuningStat.limit(player.getAccessoryPowers().getTuning(), points(player)));
+        tuning.putAll(TuningStat.limit(player.getAccessoryPowers().getTuning(), player.getTuningPoints()));
         int current = tuning.getOrDefault(stat, 0);
         int changed = switch (click) {
             case Click.Right _ -> current + 1;
@@ -74,7 +73,7 @@ public class GUIStatsTuning extends StatelessView {
             case Click.LeftShift _ -> current - 10;
             default -> current;
         };
-        int available = current + points(player) - TuningStat.points(tuning);
+        int available = current + player.getTuningPoints() - TuningStat.points(tuning);
         int assigned = Math.clamp(changed, 0, available);
         if (assigned == current) return;
         tuning.put(stat, assigned);
@@ -106,7 +105,7 @@ public class GUIStatsTuning extends StatelessView {
         } else if (saved.isEmpty()) {
             return;
         } else {
-            powers.setTuning(TuningStat.limit(saved, points(player)));
+            powers.setTuning(TuningStat.limit(saved, player.getTuningPoints()));
         }
         AccessoryBagService.savePowers(player);
         player.playSuccessSound();
@@ -115,7 +114,7 @@ public class GUIStatsTuning extends StatelessView {
 
     private static ItemStack.Builder statItem(SkyBlockPlayer player, TuningStat stat) {
         ItemStatistic statistic = stat.getStatistic();
-        Map<TuningStat, Integer> tuning = TuningStat.limit(player.getAccessoryPowers().getTuning(), points(player));
+        Map<TuningStat, Integer> tuning = TuningStat.limit(player.getAccessoryPowers().getTuning(), player.getTuningPoints());
         int assigned = tuning.getOrDefault(stat, 0);
         double bonus = assigned * stat.getPerPoint();
         double total = player.getStatistics().allStatistics().getOverall(statistic);
@@ -131,7 +130,7 @@ public class GUIStatsTuning extends StatelessView {
         lore.add(Text.of("<7>Stat has: {} points", assigned == 0 ? Text.of("<c>0") : Text.of("<e>{}", assigned)));
         lore.add(Text.of("<7>Per point: <color:{}>{}", statistic.getDisplayColor(),
                 BagPowerText.signed(stat.getPerPoint())));
-        lore.add(Text.of("<7>Points left: {}", points(player) - TuningStat.points(tuning)));
+        lore.add(Text.of("<7>Points left: {}", player.getTuningPoints() - TuningStat.points(tuning)));
         lore.add(Text.empty());
         lore.add(Text.of("<e>Right-Click to add a point!"));
         if (assigned > 0) lore.add(Text.of("<e>Left-Click to remove a point!"));
@@ -172,9 +171,5 @@ public class GUIStatsTuning extends StatelessView {
         lore.add(Text.of("<e>Left-Click to load!"));
         return ItemStacks.item(saved.isEmpty() ? Material.PAPER : Material.FILLED_MAP, 1,
                 Text.of("<a>Tuning Template #{}", template), lore);
-    }
-
-    private static int points(SkyBlockPlayer player) {
-        return player.getMagicalPower() / AccessoryPower.POWER_PER_TUNING_POINT;
     }
 }

@@ -29,7 +29,7 @@ public final class SuperiorDragonSuperiorBloodEffect extends ArmorSetEffect {
         ItemStatistics.Builder builder = ItemStatistics.builder();
         for (ItemStatistic statistic : List.of(HEALTH, DEFENSE, STRENGTH, INTELLIGENCE, CRITICAL_CHANCE,
                 CRITICAL_DAMAGE, BONUS_ATTACK_SPEED, ABILITY_DAMAGE, TRUE_DEFENSE, FEROCITY, HEALTH_REGENERATION,
-                VITALITY, MENDING, SWING_RANGE, SPEED, MAGIC_FIND)) {
+                VITALITY, MENDING, SWING_RANGE, SPEED)) {
             builder.withAdditivePercentage(statistic, 5D);
         }
         return builder.build();

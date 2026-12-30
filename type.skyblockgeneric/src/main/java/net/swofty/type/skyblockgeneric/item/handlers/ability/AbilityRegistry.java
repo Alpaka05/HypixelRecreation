@@ -120,6 +120,7 @@ public class AbilityRegistry {
                 RegisteredAbility.AbilityActivation.RIGHT_CLICK_BLOCK, 0, new RegisteredAbility.NoAbilityCost(),
                 (player, _, block, _) -> BlockZapper.zap(player, block)));
         CrimsonWeapons.registerAll();
+        register(new TheodoliteAbility());
         register(new SoulcryAbility(EndermanKatana.VOIDEDGE));
         register(new SoulcryAbility(EndermanKatana.VORPAL));
         register(new SoulcryAbility(EndermanKatana.ATOMSPLIT));

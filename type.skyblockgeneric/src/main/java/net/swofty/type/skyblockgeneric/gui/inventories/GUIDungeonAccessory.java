@@ -9,9 +9,11 @@ import net.swofty.type.generic.gui.v2.View;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -19,11 +21,15 @@ import java.util.List;
 public class GUIDungeonAccessory implements View<GUIDungeonAccessory.State> {
     private static final int FIRST_SLOT = 10;
 
-    public record State(ItemType accessory) {
+    public record State(ItemType accessory, @Nullable Integer bagSlot) {
     }
 
     public static void open(SkyBlockPlayer player, SkyBlockItem accessory) {
-        player.openView(new GUIDungeonAccessory(), new State(accessory.getAttributeHandler().getPotentialType()));
+        open(player, accessory, null);
+    }
+
+    public static void open(SkyBlockPlayer player, SkyBlockItem accessory, @Nullable Integer bagSlot) {
+        player.openView(new GUIDungeonAccessory(), new State(accessory.getAttributeHandler().getPotentialType(), bagSlot));
     }
 
     @Override
@@ -44,7 +50,7 @@ public class GUIDungeonAccessory implements View<GUIDungeonAccessory.State> {
                 SkyBlockItem accessory = held(c);
                 if (accessory.getAttributeHandler().getPotentialType() != click.state().accessory()) return;
                 DungeonAccessories.choose(accessory, choice);
-                ((SkyBlockPlayer) c.player()).setItemInHand(accessory);
+                AccessoryBagService.saveConfigurable((SkyBlockPlayer) c.player(), click.state().bagSlot(), accessory);
                 c.session(State.class).refresh();
             });
         }
@@ -62,6 +68,6 @@ public class GUIDungeonAccessory implements View<GUIDungeonAccessory.State> {
     }
 
     private static SkyBlockItem held(ViewContext ctx) {
-        return new SkyBlockItem(ctx.player().getItemInMainHand());
+        return AccessoryBagService.configurable((SkyBlockPlayer) ctx.player(), ctx.session(State.class).state().bagSlot());
     }
 }

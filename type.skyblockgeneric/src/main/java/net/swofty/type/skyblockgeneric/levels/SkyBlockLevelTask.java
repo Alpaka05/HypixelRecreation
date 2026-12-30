@@ -112,8 +112,6 @@ public enum SkyBlockLevelTask {
     CENTER_OF_THE_FOREST(FORAGING, "Center of the Forest", Material.MANGROVE_WOOD, "Upgrade the Center of the Forest.",
             SkyBlockLevelSteps::centerOfTheForest),
 
-    ACCESSORY_BAG_UPGRADES(MISCELLANEOUS, "Accessory Bag Upgrades", Material.REDSTONE_BLOCK, "Buy slots for your Accessory Bag from Jacobus.",
-            SkyBlockLevelSteps::accessoryBagUpgrades),
     CONSUMABLE_ITEMS(MISCELLANEOUS, "Consumable Items", Material.POTION, "Consume items with permanent effects.",
             SkyBlockLevelSteps::consumables),
     TIMECHARMS(MISCELLANEOUS, "Timecharms", Material.CLOCK, "Secure Timecharms in the Rift Gallery.",

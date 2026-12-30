@@ -827,18 +827,17 @@ items:
       - "<7>Increase rarity and gain <3>+1☯"
       - "<3>Runecrafting Wisdom <7>for each digit"
       - "<7>on the counter. <8>(Max 4 digits)"
-      - ""
-      - "<7>Counter: <c>None yet!"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Runebook"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: ACCESSORY_COUNTER
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: b05cd67221faa4b91f6847157398787f1b00365ba2b4a7a62ea2f63270401489
       - id: SELLABLE
         value: 10000
-      - id: NOT_FINISHED_YET
   - id: SAFETY_BADGE
     material: PLAYER_HEAD
     name: "Safety Badge"
@@ -1003,21 +1002,15 @@ items:
     material: PLAYER_HEAD
     name: "Trapper Crest"
     rarity: COMMON
-    lore:
-      - "<7>Earn <5>x1.1 Pelts <7>from tracker quests."
-      - ""
-      - "<7>Collect <5>100 Pelts <7>to upgrade this"
-      - "<7>accessory to <a><l>UNCOMMON<7>."
-      - ""
-      - "<7>Collected: <5>0 pelts"
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Trapper Crest"
       - id: ACCESSORY
+      - id: LORE_UPDATE
+        handler_id: TRAPPER_CREST
       - id: CONSTANT_STATISTICS
       - id: SKULL_HEAD
         texture: 3ae0da20c8598e91f322b6e8a7b0ee2c81f1b61e74386c437e75f446ffccc5e
-      - id: NOT_FINISHED_YET
   - id: TWO_IQ_POINT
     material: PLAYER_HEAD
     name: "Two IQ Points"

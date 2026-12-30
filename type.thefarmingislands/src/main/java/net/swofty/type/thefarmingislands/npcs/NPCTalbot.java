@@ -4,12 +4,14 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.minestom.server.coordinate.Pos;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.thefarmingislands.gui.GUIShopTalbot;
 import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 
-public class NPCTalbot extends HypixelNPC { //only there if Finnegan is mayor
+public class NPCTalbot extends HypixelNPC {
     public NPCTalbot() {
         super(new HumanConfiguration() {
             @Override
@@ -41,6 +43,6 @@ public class NPCTalbot extends HypixelNPC { //only there if Finnegan is mayor
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        e.player().notImplemented();
+        ((SkyBlockPlayer) e.player()).openView(new GUIShopTalbot());
     }
 }

@@ -9,7 +9,6 @@ import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.dungeons.catacombs.classes.DungeonClassType;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.data.datapoints.DatapointStringList;
-import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.accessory.BagPower;
 import net.swofty.type.skyblockgeneric.bank.BankAccountTier;
 import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
@@ -398,11 +397,6 @@ class SkyBlockLevelSteps {
 
     static List<SkyBlockLevelStep> centerOfTheForest() {
         return levels("center-of-the-forest", "Center of the Forest", 1, HotfSkillTree.centerSkyBlockXp(), HotfService::centerLevel);
-    }
-
-    static List<SkyBlockLevelStep> accessoryBagUpgrades() {
-        return levels("accessory-bag-upgrade", "Accessory Bag Upgrades", 1, repeat(2, AccessoryBagService.MAX_JACOBUS_UPGRADES),
-                player -> player.getAccessoryPowers().getJacobusUpgrades());
     }
 
     static List<SkyBlockLevelStep> consumables() {

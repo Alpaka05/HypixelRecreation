@@ -78,9 +78,8 @@ public final class CentauriAccessoryMaximizer {
                 && AccessoryPower.of(rarity.upgrade()) > AccessoryPower.of(rarity)) {
             accessory.getAttributeHandler().setRecombobulated(true);
         }
-        if (ItemModifier.appliedOf(accessory, ItemModifier.Group.ENRICHMENT) == null
-                && ItemModifier.STRENGTH_ENRICHMENT.canApplyTo(accessory)) {
-            ItemModifier.STRENGTH_ENRICHMENT.applyTo(accessory);
+        if (ItemModifier.ACCESSORY_ENRICHMENT.canApplyTo(accessory)) {
+            ItemModifier.ACCESSORY_ENRICHMENT.applyTo(accessory);
         }
         return accessory;
     }

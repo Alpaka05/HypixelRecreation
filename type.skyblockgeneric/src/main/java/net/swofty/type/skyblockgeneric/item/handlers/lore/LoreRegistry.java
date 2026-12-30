@@ -66,6 +66,8 @@ public class LoreRegistry {
         }, null, LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("ACCESSORY_COUNTER", new LoreConfig(AccessoryGrowth::lore, null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("TRAPPER_CREST", new LoreConfig(AccessoryGrowth::crestLore, null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("DUNGEON_ACCESSORY", new LoreConfig(DungeonAccessories::lore, null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("RELIC_MAGNET", new LoreConfig(SpiderRelics::lore, null,

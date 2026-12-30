@@ -400,6 +400,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ABIPHONE_CONTACT_TRIOS, DatapointInteger.class);
     }
 
+    public int getTuningPoints() {
+        return AccessoryPower.tuningPoints(getAccessoryBag().getAllAccessories(), getMagicalPower());
+    }
+
     public int getAbiphoneContacts() {
         return Stream.of(getAllInventoryItems())
                 .filter(item -> item.hasComponent(AbiphoneComponent.class))

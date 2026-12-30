@@ -7,6 +7,7 @@ import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 
 import java.util.Collection;
 import java.util.Comparator;
@@ -19,7 +20,7 @@ import java.util.Map;
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class AccessoryPower {
-    public static final int POWER_PER_TUNING_POINT = 10;
+    private static final int POWER_PER_TUNING_POINT = 10;
     private static final int CONTACTS_PER_POWER = 2;
     private static final Comparator<SkyBlockItem> BY_TIER_AND_RARITY = Comparator
             .<SkyBlockItem>comparingInt(item -> AccessoryRegistry.tierOf(typeOf(item)).tier())
@@ -55,8 +56,9 @@ public final class AccessoryPower {
 
     public static int of(Rarity rarity) {
         return switch (rarity) {
-            case COMMON, SPECIAL -> 3;
-            case UNCOMMON, VERY_SPECIAL -> 5;
+            case SPECIAL, VERY_SPECIAL -> 0;
+            case COMMON -> 3;
+            case UNCOMMON -> 5;
             case RARE -> 8;
             case EPIC -> 12;
             case LEGENDARY -> 16;
@@ -80,6 +82,13 @@ public final class AccessoryPower {
     public static int total(Collection<SkyBlockItem> accessories, int abiphoneContacts, boolean insideDungeon) {
         return effective(accessories).stream()
                 .mapToInt(accessory -> of(accessory, abiphoneContacts, insideDungeon)).sum();
+    }
+
+    /** One point for every 10 Accessory Power and one for every enriched accessory that counts. */
+    public static int tuningPoints(Collection<SkyBlockItem> accessories, int accessoryPower) {
+        int enrichments = (int) effective(accessories).stream()
+                .filter(accessory -> ItemModifier.appliedOf(accessory, ItemModifier.Group.ENRICHMENT) != null).count();
+        return accessoryPower / POWER_PER_TUNING_POINT + enrichments;
     }
 
     public static double statMultiplier(int accessoryPower) {

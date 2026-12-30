@@ -110,7 +110,7 @@ public enum SkyBlockMayor {
     public enum Perk {
         SLASHED_PRICING("SLASHED Pricing", "<7>Starting slayer quests is <e>half price</e>."),
         SLAYER_XP_BUFF("Slayer XP Buff", "<7>Earn <d>25% </d>more Slayer XP."),
-        PATHFINDER("Pathfinder", "<7>Gain rare drops <d>20% </d>more often."),
+        PATHFINDER("Pathfinder", "<7>Grants <b>+20✯ Magic Find<7>, doubled on <4>Slayer Bosses<7>."),
 
         PROSPECTION("Prospection", "<7>Mining minions work <a>25% </a>faster."),
         MINING_XP_BUFF("Mining XP Buff", "<7>Get <3>+60☯ Mining Wisdom </3>on public islands."),

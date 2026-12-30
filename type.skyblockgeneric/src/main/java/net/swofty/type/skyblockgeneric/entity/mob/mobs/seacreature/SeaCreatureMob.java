@@ -111,6 +111,10 @@ public final class SeaCreatureMob extends BestiaryMob {
     @Override public SkillCategories getSkillCategory() { return SkillCategories.FISHING; }
     @Override public String getMobID() { return live().id(); }
 
+    public boolean isShark() {
+        return getMobID().endsWith("_SHARK");
+    }
+
     @Override
     protected SkyBlockItem createLoot(SkyBlockLootTable.LootRecord drop) {
         return live() == LavaSeaCreatureProfiles.THUNDER && drop.getItemType() == ItemType.ENCHANTED_BOOK

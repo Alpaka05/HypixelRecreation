@@ -1108,9 +1108,6 @@ collections:
     - type: XP
       data:
         xp: 4
-    - type: CUSTOM_AWARD
-      data:
-        customAward: LUCK_DISCOUNT
   - amount: 5000
     rewards:
     - type: XP

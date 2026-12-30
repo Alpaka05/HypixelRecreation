@@ -30,9 +30,8 @@ public final class NetherEmbodimentAbility implements PetAbility {
         double value = PER_LEVEL.getForRarity(rarity) * level;
 
         return List.of(
-                "<7>Increases <c>Combat <7>and <d>Miscellaneous",
-                "<7>stats by <a>" + decimalify(value, 2) + "% <7>while on the <c>Crimson",
-                "<c>Isle<7>."
+                "<7>Increases <c>Combat <7>stats by <a>" + decimalify(value, 2) + "% <7>while",
+                "<7>on the <c>Crimson Isle<7>."
         );
     }
 
@@ -45,9 +44,6 @@ public final class NetherEmbodimentAbility implements PetAbility {
 
         ItemStatistics.Builder builder = ItemStatistics.builder();
         for (ItemStatistic stat : ItemStatistic.COMBAT_STATS) {
-            builder.withAdditivePercentage(stat, percent);
-        }
-        for (ItemStatistic stat : ItemStatistic.MISC_STATS) {
             builder.withAdditivePercentage(stat, percent);
         }
         return builder.build();

@@ -14,21 +14,27 @@ import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.gui.ShopView;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomation;
 import net.swofty.type.skyblockgeneric.item.updater.NonPlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 /** The configuration menu of the Personal Compactor or Deletor in the player's hand. */
 public class GUIPersonalAutomation implements View<GUIPersonalAutomation.State> {
     private static final int[] FILTER_SLOTS = ShopView.DEFAULT;
 
-    public record State(ItemType accessory) {
+    public record State(ItemType accessory, @Nullable Integer bagSlot) {
     }
 
     public static void open(SkyBlockPlayer player, SkyBlockItem accessory) {
-        player.openView(new GUIPersonalAutomation(), new State(accessory.getAttributeHandler().getPotentialType()));
+        open(player, accessory, null);
+    }
+
+    public static void open(SkyBlockPlayer player, SkyBlockItem accessory, @Nullable Integer bagSlot) {
+        player.openView(new GUIPersonalAutomation(), new State(accessory.getAttributeHandler().getPotentialType(), bagSlot));
     }
 
     @Override
@@ -72,7 +78,7 @@ public class GUIPersonalAutomation implements View<GUIPersonalAutomation.State> 
         }, (click, c) -> {
             SkyBlockItem accessory = held(c);
             if (accessory.getAttributeHandler().getPotentialType() != click.state().accessory()) return;
-            AccessoryToggle.toggle((SkyBlockPlayer) c.player(), accessory);
+            AccessoryToggle.toggle((SkyBlockPlayer) c.player(), accessory, click.state().bagSlot());
             refresh(c);
         });
     }
@@ -97,17 +103,16 @@ public class GUIPersonalAutomation implements View<GUIPersonalAutomation.State> 
     }
 
     private static SkyBlockItem held(ViewContext ctx) {
-        return new SkyBlockItem(ctx.player().getItemInMainHand());
+        return AccessoryBagService.configurable((SkyBlockPlayer) ctx.player(), ctx.session(State.class).state().bagSlot());
     }
 
     private static void save(ViewContext ctx, SkyBlockItem accessory, State state) {
         if (held(ctx).getAttributeHandler().getPotentialType() != state.accessory()) return;
-        ((SkyBlockPlayer) ctx.player()).setItemInHand(accessory);
+        AccessoryBagService.saveConfigurable((SkyBlockPlayer) ctx.player(), state.bagSlot(), accessory);
         refresh(ctx);
     }
 
     private static void refresh(ViewContext ctx) {
-        ((SkyBlockPlayer) ctx.player()).getStatistics().updateAccessoryStatistics();
         ctx.session(State.class).refresh();
     }
 }

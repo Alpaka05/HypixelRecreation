@@ -27,8 +27,7 @@ public final class SuperiorAbility implements PetAbility {
         double value = PER_LEVEL * level;
 
         return Arrays.asList(
-                "<7>Increases all <c>Combat <7>stats and ",
-                "<stat:magic_find> <7>by <a>" + decimalify(value, 1) + "%<7>."
+                "<7>Increases all <c>Combat Stats <7>by <a>" + decimalify(value, 1) + "%<7>."
         );
     }
 
@@ -40,7 +39,6 @@ public final class SuperiorAbility implements PetAbility {
         for (ItemStatistic stat : ItemStatistic.COMBAT_STATS) {
             builder.withAdditivePercentage(stat, percent);
         }
-        builder.withAdditivePercentage(ItemStatistic.MAGIC_FIND, percent);
 
         return builder.build();
     }

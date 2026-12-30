@@ -699,15 +699,11 @@ items:
         base_statistics: {}
         per_level_statistics:
           legendary:
-            intelligence: 1
-            speed: 1.25
-            magic_find: 0.15
-            pet_luck: 0.15
+            bonus_attack_speed: 0.4
+            speed: 0.75
           mythic:
-            intelligence: 1
-            speed: 1.25
-            magic_find: 0.15
-            pet_luck: 0.15
+            bonus_attack_speed: 0.4
+            speed: 0.75
         particle: 3
         skill_category: COMBAT
         skull_texture: e4b45cbaa19fe3d68c856cd3846c03b5f59de81a480eec921ab4fa3cd81317
@@ -1118,7 +1114,6 @@ items:
         base_statistics: {}
         per_level_statistics:
           legendary:
-            magic_find: 0.07
             ore_fortune: 1
         particle: 3
         skill_category: MINING
@@ -1143,12 +1138,10 @@ items:
         base_statistics:
           strength: 25
           bonus_attack_speed: 25
-          magic_find: 5
         per_level_statistics:
           legendary:
             strength: 0.25
             bonus_attack_speed: 0.25
-            magic_find: 0.05
         particle: 3
         skill_category: COMBAT
         skull_texture: 2e9f9b1fc014166cb46a093e5349b2bf6edd201b680d62e48dbf3af9b0459116
@@ -1498,12 +1491,10 @@ items:
           rest: 0
         base_statistics:
           strength: 25
-          magic_find: 5
           foraging_fortune: 25
         per_level_statistics:
           legendary:
             strength: 0.25
-            magic_find: 0.05
             foraging_fortune: 0.25
         particle: 3
         skill_category: FORAGING
@@ -1801,13 +1792,11 @@ items:
           epic:
             strength: 0.5
             ferocity: 0.05
-            magic_find: 0.1
             fishing_speed: 0.3
             sea_creature_chance: 0.05
           legendary:
             strength: 0.5
             ferocity: 0.05
-            magic_find: 0.1
             fishing_speed: 0.3
             sea_creature_chance: 0.05
         particle: 3
@@ -1895,7 +1884,6 @@ items:
         per_level_statistics:
           legendary:
             intelligence: 1
-            magic_find: 0.05
             mining_speed: 1.5
         particle: 3
         skill_category: MINING

@@ -349,7 +349,7 @@ public final class AccessoryEffects {
     static double magicFindAgainst(Set<ItemType> active, SkyBlockMob mob) {
         double magicFind = 0;
         if (mob.getMobTypes().contains(MobType.MAGMATIC)) magicFind += best(active, MAGMATIC_MAGIC_FIND);
-        if (mob instanceof SeaCreatureMob creature && creature.getMobID().endsWith("_SHARK")) {
+        if (mob instanceof SeaCreatureMob creature && creature.isShark()) {
             magicFind += best(active, SHARK_MAGIC_FIND);
         }
         if (mob.getMobTypes().contains(MobType.ANIMAL)) magicFind += best(active, FROG_MAGIC_FIND);

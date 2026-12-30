@@ -17,6 +17,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.levels.causes.NewAccessoryLevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -133,6 +134,23 @@ public final class AccessoryBagService {
         player.addAndUpdateItem(accessory);
         save(player);
         return true;
+    }
+
+    /** @param bagSlot null for the accessory in the main hand */
+    public static SkyBlockItem configurable(SkyBlockPlayer player, @Nullable Integer bagSlot) {
+        if (bagSlot == null) return new SkyBlockItem(player.getItemInMainHand());
+        SkyBlockItem accessory = player.getAccessoryBag().getInSlot(bagSlot);
+        return accessory == null ? new SkyBlockItem(ItemStack.AIR) : accessory;
+    }
+
+    /** Stores what was changed on the accessory from {@link #configurable}. */
+    public static void saveConfigurable(SkyBlockPlayer player, @Nullable Integer bagSlot, SkyBlockItem accessory) {
+        if (bagSlot == null) {
+            player.setItemInHand(accessory);
+            player.getStatistics().updateAccessoryStatistics();
+        } else {
+            save(player);
+        }
     }
 
     public static void learn(SkyBlockPlayer player, BagPower power) {

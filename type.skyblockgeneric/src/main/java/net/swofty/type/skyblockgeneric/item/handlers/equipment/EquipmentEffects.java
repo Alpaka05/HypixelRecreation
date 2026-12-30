@@ -33,6 +33,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
+import net.swofty.type.skyblockgeneric.trapper.Trapper;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.AbilityDamage;
 import org.jetbrains.annotations.Nullable;
@@ -83,6 +84,9 @@ public final class EquipmentEffects {
         }
         if (worn.contains(ItemType.SHRIVELED_BRACELET) && isSpiderBoss(enemy)) {
             total = total.addBase(ItemStatistic.MAGIC_FIND, 5D);
+        }
+        if (worn.contains(ItemType.PELT_BELT) && Trapper.isInDesert(player)) {
+            total = total.addBase(ItemStatistic.SPEED, 30D);
         }
         if (isLavaSeaCreature(enemy)) {
             int pieces = ArmorSetRegistry.MAGMA_LORD.getWornPieceCount(ArmorSetContext.getWornItems(player));

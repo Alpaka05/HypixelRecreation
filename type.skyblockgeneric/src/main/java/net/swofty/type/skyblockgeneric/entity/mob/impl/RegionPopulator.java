@@ -5,6 +5,7 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
+import net.swofty.type.skyblockgeneric.entity.mob.RunicMobs;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
@@ -26,6 +27,7 @@ public interface RegionPopulator {
         if (randomPosition == null) return;
 
         SkyBlockMob mob = registry.asMob();
+        RunicMobs.onRegionSpawn(mob);
         mob.setInstance(HypixelConst.getInstanceContainer(), randomPosition);
     }
 

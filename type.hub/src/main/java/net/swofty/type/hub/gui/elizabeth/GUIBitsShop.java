@@ -114,24 +114,13 @@ public class GUIBitsShop extends GUICommunityShop {
         ENRICHMENTS(41, "Enrichments",
                 new GUIMaterial("32fa8f38c7b22096619c3a6d6498b405530e48d5d4f91e2aacea578844d5c67"), false, """
                 <d>Enrichments
-                <7>Add a <d>boost </d>of a stat of your choice
-                <7>to your accessories.
+                <7>Add <e>+1 Tuning Point <7>to your
+                <7>accessories.
 
                 <7>Only one enrichment may be
                 <7>applied per item.""",
                 List.of(
-                        new CommunityShopItem(ItemType.SPEED_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.INTELLIGENCE_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.CRITICAL_DAMAGE_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.CRITICAL_CHANCE_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.STRENGTH_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.DEFENSE_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.HEALTH_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.MAGIC_FIND_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.FEROCITY_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.SEA_CREATURE_CHANCE_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.ATTACK_SPEED_ENRICHMENT, 5000, 1),
-                        new CommunityShopItem(ItemType.ACCESSORY_ENRICHMENT_SWAPPER, 200, 1)
+                        new CommunityShopItem(ItemType.ACCESSORY_ENRICHMENT, 5000, 1)
                 )),
         ;
 

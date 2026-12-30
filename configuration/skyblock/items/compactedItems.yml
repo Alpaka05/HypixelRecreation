@@ -386,6 +386,17 @@ items:
         effect_duration: 180
         effect_amplifier: 4
         alchemy_xp: 15000
+  - id: ENCHANTED_COOKED_RABBIT
+    material: COOKED_RABBIT
+    name: "Enchanted Cooked Rabbit"
+    rarity: RARE
+    default_statistics: {}
+    components:
+      - id: ENCHANTED
+        recipe_type: FARMING
+        item_id: ENCHANTED_RAW_RABBIT
+      - id: SELLABLE
+        value: 102400
   - id: ENCHANTED_COOKED_SALMON
     material: COOKED_SALMON
     name: "Enchanted Cooked Salmon"

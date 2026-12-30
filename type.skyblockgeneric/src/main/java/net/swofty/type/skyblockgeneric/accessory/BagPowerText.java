@@ -36,7 +36,7 @@ public final class BagPowerText {
 
     public static ItemStack.Builder tuningItem(SkyBlockPlayer player) {
         int accessoryPower = player.getMagicalPower();
-        int points = accessoryPower / AccessoryPower.POWER_PER_TUNING_POINT;
+        int points = player.getTuningPoints();
         Map<TuningStat, Integer> tuning = TuningStat.limit(player.getAccessoryPowers().getTuning(), points);
         ItemStack.Builder item = ItemStacks.item(Material.COMPARATOR, """
                 <a>Stats Tuning

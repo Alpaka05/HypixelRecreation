@@ -238,7 +238,7 @@ public final class HotmSkillTree {
     private static TreeNodeDefinition minersBlessing() {
         return node("miners_blessing", "Miner's Blessing", 0, 2, 1)
                 .powder(TreePowder.GLACITE)
-                .lore("<7>Grants <b>+30✯ Magic Find<7> on all <b>Mining", "<b>Islands<7>.").build();
+                .lore("<7>Grants <a>+1 <7>drop from the <5>Crystal", "<5>Nucleus<7>.").build();
     }
 
     private static TreeNodeDefinition noStoneUnturned() {

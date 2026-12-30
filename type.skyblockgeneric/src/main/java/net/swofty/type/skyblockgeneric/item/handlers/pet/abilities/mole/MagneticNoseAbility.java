@@ -11,10 +11,10 @@ import java.util.List;
 import static net.swofty.commons.StringUtility.decimalify;
 
 @PetAbilityRegistration(pet = PetHandler.MOLE, minimumRarity = Rarity.LEGENDARY, order = 1,
-        implemented = false, notImplementedReason = "awaits an Automaton mob drop system")
+        implemented = false, notImplementedReason = "awaits Automaton mobs")
 public final class MagneticNoseAbility implements PetAbility {
-    private static final RarityValue<Double> DROP_RATE_PER_LEVEL =
-            new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0);
+    private static final RarityValue<Double> MAGIC_FIND_PER_LEVEL =
+            new RarityValue<>(0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0);
 
     @Override
     public String getName() {
@@ -23,11 +23,11 @@ public final class MagneticNoseAbility implements PetAbility {
 
     @Override
     public List<String> getDescription(Rarity rarity, int level) {
-        String percent = decimalify(DROP_RATE_PER_LEVEL.getForRarity(rarity) * level, 1);
+        String magicFind = decimalify(MAGIC_FIND_PER_LEVEL.getForRarity(rarity) * level, 1);
 
         return List.of(
-                "<9>Automatons <7>drop their parts <a>" + percent + "%",
-                "<7>more frequently."
+                "<7>Grants <b>+" + magicFind + " <stat:magic_find> <7>on",
+                "<9>Automatons<7>."
         );
     }
 }

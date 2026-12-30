@@ -16,6 +16,7 @@ import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import static net.swofty.commons.StringUtility.commaify;
 
@@ -25,14 +26,10 @@ public final class KillComboAbility implements PetAbility {
     private long lastProc;
     private long effectGeneration;
 
-    private static final RarityValue<Integer> MAGIC_FIND_5 = new RarityValue<>(1, 1, 2, 2, 3, 3, 0);
-    private static final RarityValue<Integer> MAGIC_FIND_15 = new RarityValue<>(1, 1, 2, 2, 3, 3, 0);
-    private static final RarityValue<Integer> MAGIC_FIND_25 = new RarityValue<>(1, 1, 2, 2, 3, 3, 0);
+    private static final RarityValue<Integer> COMBAT_WISDOM = new RarityValue<>(2, 2, 3, 4, 5, 5, 0);
 
-    private static final RarityValue<Integer> COINS_10 = new RarityValue<>(2, 4, 6, 8, 10, 10, 0);
-    private static final RarityValue<Integer> COINS_30 = new RarityValue<>(2, 4, 6, 8, 10, 10, 0);
+    private static final RarityValue<Integer> COINS = new RarityValue<>(2, 4, 6, 8, 10, 10, 0);
 
-    private static final RarityValue<Integer> COMBAT_WISDOM_20 = new RarityValue<>(5, 7, 9, 12, 15, 15, 0);
 
     private static final double[] BASE_DURATIONS = {8.00, 6.00, 4.00, 3.00, 3.00, 2.00};
     private static final double[] DURATION_PER_LEVEL = {0.02, 0.02, 0.02, 0.02, 0.01, 0.01};
@@ -52,29 +49,25 @@ public final class KillComboAbility implements PetAbility {
         String d25 = commaify(BASE_DURATIONS[4] + level * DURATION_PER_LEVEL[4]);
         String d30 = commaify(BASE_DURATIONS[5] + level * DURATION_PER_LEVEL[5]);
 
-        int mf5 = MAGIC_FIND_5.getForRarity(rarity);
-        int mf15 = MAGIC_FIND_15.getForRarity(rarity);
-        int mf25 = MAGIC_FIND_25.getForRarity(rarity);
-        int coins10 = COINS_10.getForRarity(rarity);
-        int coins30 = COINS_30.getForRarity(rarity);
-        int wisdom20 = COMBAT_WISDOM_20.getForRarity(rarity);
+        int coins = COINS.getForRarity(rarity);
+        int wisdom = COMBAT_WISDOM.getForRarity(rarity);
 
         return Arrays.asList(
                 "<7>Gain buffs for combo kills. Effects",
                 "<7>stack as you increase your combo.",
                 "",
                 "<a>5 Combo <8>(lasts <a>" + d5 + "<8>s)",
-                " <stat:magic_find:+" + mf5 + "%>",
+                " <stat:combat_wisdom:+" + wisdom + ">",
                 "<a>10 Combo <8>(lasts " + d10 + "s)",
-                " <8>+<6>" + coins10 + " <7>coins per kill",
+                " <8>+<6>" + coins + " <7>coins per kill",
                 "<a>15 Combo <8>(lasts " + d15 + "s)",
-                " <stat:magic_find:+" + mf15 + "%>",
+                " <stat:combat_wisdom:+" + wisdom + ">",
                 "<a>20 Combo <8>(lasts " + d20 + "s)",
-                " <stat:combat_wisdom:+" + wisdom20 + ">",
+                " <8>+<6>" + coins + " <7>coins per kill",
                 "<a>25 Combo <8>(lasts " + d25 + "s)",
-                " <stat:magic_find:+" + mf25 + "%>",
+                " <stat:combat_wisdom:+" + wisdom + ">",
                 "<a>30 Combo <8>(lasts " + d30 + "s)",
-                " <8>+<6>" + coins30 + " <7>coins per kill"
+                " <8>+<6>" + coins + " <7>coins per kill"
         );
     }
 
@@ -111,22 +104,12 @@ public final class KillComboAbility implements PetAbility {
 
         stacks++;
         lastProc = now;
-        if (stacks >= 10) {
-            kill.player().addCoins(COINS_10.getForRarity(rarity));
-        }
-        if (stacks >= 30) {
-            kill.player().addCoins(COINS_30.getForRarity(rarity));
-        }
+        long coinTiers = IntStream.of(10, 20, 30).filter(threshold -> stacks >= threshold).count();
+        if (coinTiers > 0) kill.player().addCoins(coinTiers * COINS.getForRarity(rarity));
+        long wisdomTiers = IntStream.of(5, 15, 25).filter(threshold -> stacks >= threshold).count();
 
-        double totalMf = 0;
-        int totalWisdom = 0;
-        if (stacks >= 5) totalMf += MAGIC_FIND_5.getForRarity(rarity);
-        if (stacks >= 15) totalMf += MAGIC_FIND_15.getForRarity(rarity);
-        if (stacks >= 25) totalMf += MAGIC_FIND_25.getForRarity(rarity);
-        if (stacks >= 20) totalWisdom += COMBAT_WISDOM_20.getForRarity(rarity);
         ItemStatistics snapshot = ItemStatistics.builder()
-                .withAdditivePercentage(ItemStatistic.MAGIC_FIND, totalMf)
-                .withBase(ItemStatistic.COMBAT_WISDOM, (double) totalWisdom)
+                .withBase(ItemStatistic.COMBAT_WISDOM, (double) wisdomTiers * COMBAT_WISDOM.getForRarity(rarity))
                 .build();
         long generation = ++effectGeneration;
         long expiresAt = now + activeDuration(rarity, level, stacks);
