@@ -30,7 +30,7 @@ public class ActionRegionBlockPlace implements HypixelEventClass {
                 if (garden != null) garden.getDeniedBuildMessage(event.getBlockPosition()).ifPresent(player::sendMessage);
                 return;
             }
-            event.setBlock(event.getBlock().withTag(PLAYER_PLACED_TAG, true));
+            event.setBlock(event.getBlock().withTag(BuildingBlocks.PLAYER_PLACED_TAG, true));
             return;
         }
 

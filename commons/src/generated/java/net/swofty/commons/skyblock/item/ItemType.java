@@ -72,6 +72,8 @@ public enum ItemType {
 
   ACACIA_WOOD,
 
+  ACCESSORY_ENRICHMENT,
+
   ACCESSORY_ENRICHMENT_SWAPPER,
 
   ACCRETION_ARTIFACT,
@@ -115,6 +117,8 @@ public enum ItemType {
   ALLIGATOR_SKIN,
 
   ALLIUM,
+
+  ALL_IN_ALOE,
 
   ALL_SKILLS_EXP_BOOST,
 
@@ -190,6 +194,10 @@ public enum ItemType {
 
   AQUAMARINE_DYE,
 
+  AQUAMASTER_HYDROMAX,
+
+  AQUAMASTER_X,
+
   ARACHNE_BELT,
 
   ARACHNE_BOOTS,
@@ -261,6 +269,8 @@ public enum ItemType {
   ARTISANAL_SHORTBOW,
 
   ASCENSION_ROPE,
+
+  ASHWREATH,
 
   ASPECT_OF_THE_DRAGON,
 
@@ -578,6 +588,8 @@ public enum ItemType {
 
   BLADE_OIL,
 
+  BLASTBERRY,
+
   BLAST_O_LANTERN,
 
   BLAZEN_SPHERE,
@@ -854,6 +866,8 @@ public enum ItemType {
 
   BUBBLEGUM,
 
+  BUCKET,
+
   BUCKET_OF_DYE,
 
   BUDGET_HOPPER,
@@ -1110,6 +1124,8 @@ public enum ItemType {
 
   CHEAP_TUXEDO_LEGGINGS,
 
+  CHEESEBITE,
+
   CHEETAH_TALISMAN,
 
   CHERRY_BOAT,
@@ -1170,7 +1186,15 @@ public enum ItemType {
 
   CHISELED_STONE_BRICKS,
 
+  CHLORONITE,
+
+  CHOCOBERRY,
+
   CHOCOLATE_CHIP,
+
+  CHOCONUT,
+
+  CHORUS_FRUIT,
 
   CHRONO_PICKAXE,
 
@@ -1181,6 +1205,8 @@ public enum ItemType {
   CHUM_ROD,
 
   CHUM_SINKER,
+
+  CINDERSHADE,
 
   CLAY,
 
@@ -1291,6 +1317,8 @@ public enum ItemType {
   CRACKED_STONE_BRICKS,
 
   CRAFTING_TABLE,
+
+  CREAMBLOOM,
 
   CREEPER_LEGGINGS,
 
@@ -1510,6 +1538,8 @@ public enum ItemType {
 
   DEAD_BUSH_OF_LOVE,
 
+  DEAD_PLANT,
+
   DEATH_BOW,
 
   DECENT_BOW,
@@ -1577,6 +1607,8 @@ public enum ItemType {
   DESTRUCTION_CLOAK,
 
   DETECTOR_RAIL,
+
+  DEVOURER,
 
   DEVOUR_RING,
 
@@ -1738,6 +1770,8 @@ public enum ItemType {
 
   DOLPHIN_PET,
 
+  DO_NOT_EAT_SHROOM,
+
   DRACONIC_ARTIFACT,
 
   DRACONIC_RING,
@@ -1786,7 +1820,11 @@ public enum ItemType {
 
   DUNG_DYE,
 
+  DUSKBLOOM,
+
   DUSK_DYE,
+
+  DUSTGRAIN,
 
   DWARF_TURTLE_SHELMET,
 
@@ -1933,6 +1971,8 @@ public enum ItemType {
   ENCHANTED_COOKED_MUTTON,
 
   ENCHANTED_COOKED_PUFFERFISH,
+
+  ENCHANTED_COOKED_RABBIT,
 
   ENCHANTED_COOKED_SALMON,
 
@@ -2626,9 +2666,13 @@ public enum ItemType {
 
   FLAWLESS_TOPAZ_GEM,
 
+  FLESHTRAP,
+
   FLEXBONE,
 
   FLINT,
+
+  FLINT_AND_STEEL,
 
   FLINT_ARROW,
 
@@ -2832,6 +2876,8 @@ public enum ItemType {
 
   GLASS,
 
+  GLASSCORN,
+
   GLASS_BOTTLE,
 
   GLASS_PANE,
@@ -2841,6 +2887,8 @@ public enum ItemType {
   GLISTENING_SCALE,
 
   GLISTERING_MELON,
+
+  GLOOMGOURD,
 
   GLOOMLOCK_GRIMOIRE,
 
@@ -2881,6 +2929,8 @@ public enum ItemType {
   GOBLIN_LEGGINGS,
 
   GOBLIN_PET,
+
+  GODSEED,
 
   GOD_POTION,
 
@@ -3410,6 +3460,12 @@ public enum ItemType {
 
   HYDRA_HEART,
 
+  HYDRO_CAN_1000,
+
+  HYDRO_CAN_TURBO_2000,
+
+  HYDRO_CAN_ULTRA_3000,
+
   HYPERCHARGE_GARDEN_CHIP,
 
   HYPERGOLIC_GABAGOOL,
@@ -3608,6 +3664,8 @@ public enum ItemType {
 
   JACK_O_LANTERN,
 
+  JACOBS_TICKET,
+
   JACOBUS_REGISTER,
 
   JADERALD,
@@ -3623,6 +3681,8 @@ public enum ItemType {
   JELLY,
 
   JELLYFISH_PET,
+
+  JERRYFLOWER,
 
   JERRY_DYE,
 
@@ -3800,6 +3860,8 @@ public enum ItemType {
 
   LARGE_MINING_SACK,
 
+  LARGE_MUTATIONS_SACK,
+
   LARGE_PIG_EAR,
 
   LARGE_WALNUT,
@@ -3932,6 +3994,8 @@ public enum ItemType {
 
   LOCKED_BALLOT_BOX,
 
+  LONELILY,
+
   LUCKY_CLOVER_CORE,
 
   LUCKY_DICE,
@@ -3995,6 +4059,8 @@ public enum ItemType {
   MAGIC_FIND_ENRICHMENT,
 
   MAGIC_FIND_POTION_1,
+
+  MAGIC_JELLYBEAN,
 
   MAGMAFISH,
 
@@ -4146,6 +4212,8 @@ public enum ItemType {
 
   MEDIUM_MINING_SACK,
 
+  MEDIUM_MUTATIONS_SACK,
+
   MEDIUM_PIG_EAR,
 
   MEGALODON_PET,
@@ -4165,6 +4233,8 @@ public enum ItemType {
   MELON_LEGGINGS,
 
   MELON_MINION,
+
+  MELON_SEEDS,
 
   MELON_SLICE,
 
@@ -4450,6 +4520,8 @@ public enum ItemType {
 
   NIGHT_VISION_POTION,
 
+  NOCTILUME,
+
   NOPE_THE_FISH,
 
   NOTE_BLOCK,
@@ -4660,6 +4732,10 @@ public enum ItemType {
 
   PEARLESCENT_DYE,
 
+  PELT_BELT,
+
+  PELT_DYE,
+
   PENGUIN_PET,
 
   PEONY,
@@ -4838,6 +4914,8 @@ public enum ItemType {
 
   PET_LUCK_POTION_1,
 
+  PHANTOMLEAF,
+
   PHANTOM_HOOK,
 
   PHANTOM_ROD,
@@ -4893,6 +4971,8 @@ public enum ItemType {
   PITCHER_PLANT,
 
   PITCHIN_KOI,
+
+  PLANTBOY_ADVANCE,
 
   PLANT_MATTER,
 
@@ -5060,6 +5140,8 @@ public enum ItemType {
 
   PROTECTOR_DRAGON_LEGGINGS,
 
+  PUFFERCLOUD,
+
   PUFFERFISH,
 
   PULPOUS_ORANGE_JUICE,
@@ -5081,6 +5163,8 @@ public enum ItemType {
   PUMPKIN_LEGGINGS,
 
   PUMPKIN_MINION,
+
+  PUMPKIN_SEEDS,
 
   PUNCHCARD_ARTIFACT,
 
@@ -5554,6 +5638,8 @@ public enum ItemType {
 
   SCOURGE_CLOAK,
 
+  SCOURROOT,
+
   SCOVILLE_BELT,
 
   SCUTTLER_SHELL,
@@ -5597,6 +5683,8 @@ public enum ItemType {
   SEVERED_HAND,
 
   SEVERED_PINCER,
+
+  SHADEVINE,
 
   SHADOW_ASSASSIN_BOOTS,
 
@@ -6038,6 +6126,8 @@ public enum ItemType {
 
   SHEEP_PET,
 
+  SHELLFRUIT,
+
   SHENS_REGALIA,
 
   SHIMMERING_LIGHT_HOOD,
@@ -6244,6 +6334,8 @@ public enum ItemType {
 
   SMALL_MINING_SACK,
 
+  SMALL_MUTATIONS_SACK,
+
   SMALL_PIG_EAR,
 
   SMELTING_TALISMAN,
@@ -6269,6 +6361,8 @@ public enum ItemType {
   SNIPER_BOW,
 
   SNIPER_HELMET,
+
+  SNOOZLING,
 
   SNORKELING_BOOTS,
 
@@ -6297,6 +6391,8 @@ public enum ItemType {
   SNOW_SUIT_HELMET,
 
   SNOW_SUIT_LEGGINGS,
+
+  SOGGYBUD,
 
   SOGGY_SKULL,
 
@@ -6650,6 +6746,8 @@ public enum ItemType {
 
   STARTER_LAVA_ROD,
 
+  STARTLEVINE,
+
   STEAK_STAKE,
 
   STEEL_CHESTPLATE,
@@ -6699,6 +6797,8 @@ public enum ItemType {
   STONE_SWORD,
 
   STONK,
+
+  STOPLIGHT_PETAL,
 
   STRENGTH_ENRICHMENT,
 
@@ -6874,6 +6974,8 @@ public enum ItemType {
 
   TACTICIAN_SWORD,
 
+  TALBOTS_THEODOLITE,
+
   TALL_GRASS,
 
   TANK_WITHER_BOOTS,
@@ -6962,9 +7064,13 @@ public enum ItemType {
 
   THORNLEAF_SCYTHE,
 
+  THORNSHADE,
+
   THORNY_VINES,
 
   THUNDERBOLT_NECKLACE,
+
+  THUNDERLING,
 
   THUNDER_BOOTS,
 
@@ -6983,6 +7089,8 @@ public enum ItemType {
   TIGHTLY_TIED_HAY_BALE,
 
   TIKI_MASK,
+
+  TIMESTALK,
 
   TIME_KNIFE,
 
@@ -7062,6 +7170,8 @@ public enum ItemType {
 
   TUNGSTEN_PLATE,
 
+  TURTLELLINI,
+
   TURTLE_PET,
 
   TUTTI_FRUTTI_POISON,
@@ -7125,6 +7235,8 @@ public enum ItemType {
   VANQUISHED_GLOWSTONE_GAUNTLET,
 
   VANQUISHED_MAGMA_NECKLACE,
+
+  VEILSHROOM,
 
   VEILSHROOM_BUNCH,
 
@@ -7404,6 +7516,8 @@ public enum ItemType {
 
   WITCH_TALISMAN,
 
+  WITHERBLOOM,
+
   WITHER_ARTIFACT,
 
   WITHER_BLOOD,
@@ -7603,6 +7717,8 @@ public enum ItemType {
   ZOMBIE_SWORD,
 
   ZOMBIE_TALISMAN,
+
+  ZOMBUD,
 
   ZORROS_CAPE;
 
