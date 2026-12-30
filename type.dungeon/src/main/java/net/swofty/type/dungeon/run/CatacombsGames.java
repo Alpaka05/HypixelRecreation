@@ -3,10 +3,13 @@ package net.swofty.type.dungeon.run;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.minestom.server.MinecraftServer;
+import net.minestom.server.entity.Player;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.dungeons.catacombs.CatacombsAPI;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.CatacombsMode;
+import net.swofty.type.dungeon.user.DungeonPlayer;
+import net.swofty.type.generic.redis.service.GameInformationHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
@@ -44,8 +47,20 @@ public final class CatacombsGames {
         return Math.max(0, MAX_GAMES - GAMES.size());
     }
 
+    /** Players who start their next run from inside a dungeon are on this server already and never connect to it. */
+    private static void moveAssignedPlayers() {
+        for (Player online : MinecraftServer.getConnectionManager().getOnlinePlayers()) {
+            String gameId = GameInformationHandler.game.get(online.getUuid());
+            CatacombsGame game = gameId == null ? null : GAMES.get(UUID.fromString(gameId));
+            if (game == null || !(online instanceof DungeonPlayer player)) continue;
+            GameInformationHandler.game.remove(player.getUuid());
+            player.moveTo(game);
+        }
+    }
+
     public static void startCleanupTask() {
         MinecraftServer.getSchedulerManager().buildTask(() -> {
+            moveAssignedPlayers();
             for (CatacombsGame game : GAMES.values()) {
                 if (game.disposeIfEmpty()) GAMES.remove(game.getId());
             }

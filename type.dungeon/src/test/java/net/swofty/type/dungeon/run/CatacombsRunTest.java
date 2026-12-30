@@ -46,6 +46,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
+import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.RepeatedTest;
@@ -307,6 +308,25 @@ class CatacombsRunTest {
     }
 
     @Test
+    void theNextRunCanStartFromInsideTheLastOne() throws Exception {
+        start(CatacombsFloor.ENTRANCE, 0);
+        TestPlayer first = players.getFirst();
+        CatacombsGame last = game;
+        first.getStatistics().boostStatistic(TemporaryStatistic.builder()
+                .withStatistics(ItemStatistics.builder().withBase(ItemStatistic.STRENGTH, 20D).build())
+                .withExpirationInMs(60_000).withDisplayName("Blessing").build());
+
+        CatacombsGame next = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.ENTRANCE, CatacombsMode.NORMAL), 1);
+        next.getReady().get(20, TimeUnit.SECONDS);
+        first.moveTo(next);
+        assertEquals(List.of(first.getUuid()), next.memberIds());
+        assertFalse(last.memberIds().contains(first.getUuid()));
+        assertEquals(next, first.getGame());
+        assertEquals(next.spawnPosition(), first.position);
+        assertTrue(first.getStatistics().getDisplayableActiveEffects().isEmpty());
+    }
+
+    @Test
     void masterModeNeedsCatacombsLevel24() {
         game = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.FLOOR_ONE, CatacombsMode.MASTER), 1);
         TestPlayer player = new TestPlayer("Beginner", game);
@@ -536,7 +556,7 @@ class CatacombsRunTest {
 
     static final class TestPlayer extends DungeonPlayer {
         private final List<String> messages = new ArrayList<>();
-        private final Instance world;
+        private Instance world;
         private final PlayerStatistics statistics = new PlayerStatistics(this) {
             @Override
             public ItemStatistics allNonPetStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
@@ -589,6 +609,13 @@ class CatacombsRunTest {
         @Override
         public Instance getInstance() {
             return world;
+        }
+
+        @Override
+        public CompletableFuture<Void> setInstance(Instance instance, Pos spawnPosition) {
+            world = instance;
+            position = spawnPosition;
+            return CompletableFuture.completedFuture(null);
         }
 
         @Override

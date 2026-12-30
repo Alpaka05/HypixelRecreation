@@ -99,6 +99,15 @@ public class DungeonPlayer extends SkyBlockPlayer {
         if (current != null) current.appendSidebar(section);
     }
 
+    /** Goes from one run to another without leaving the server, which would drop the blessings by itself. */
+    public void moveTo(CatacombsGame next) {
+        CatacombsGame previous = game;
+        if (previous != null) previous.leave(this);
+        getStatistics().clearTemporaryStatistics();
+        setGame(next);
+        setInstance(next.instance(), next.spawnPosition()).thenRun(() -> next.join(this));
+    }
+
     public void becomeGhost() {
         ghost = true;
         setInvisible(true);

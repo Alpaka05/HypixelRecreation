@@ -837,6 +837,10 @@ public class PlayerStatistics {
         barCache.remove(player);
     }
 
+    public void clearTemporaryStatistics() {
+        temporaryStatistics.clear();
+    }
+
     public void boostStatistic(TemporaryStatistic temporaryStatistic) {
         temporaryStatistics.add(temporaryStatistic);
     }

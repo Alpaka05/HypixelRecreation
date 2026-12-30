@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.ServiceType;
+import net.swofty.commons.UnderstandableProxyServer;
 import net.swofty.commons.party.FullParty;
 import net.swofty.commons.protocol.objects.orchestrator.ChooseGameProtocol;
 import net.swofty.commons.protocol.objects.orchestrator.GetServerForMapProtocol;
@@ -100,7 +101,10 @@ public final class CatacombsQueue {
             proxyPlayer.sendMessage((floor.mode() == CatacombsMode.MASTER ? "{} <e>entered <c><l>MM</l> The Catacombs<e>, <e>{}<e>!"
                     : "{} <e>entered <a>The Catacombs<e>, <e>{}<e>!"), player.getFullDisplayName(), floor.floor().displayName());
             proxyPlayer.sendMessage("<sep>");
-            proxyPlayer.transferToWithIndication(response.server().uuid());
+            UnderstandableProxyServer current = proxyPlayer.getServer().join();
+            if (current == null || !current.uuid().equals(response.server().uuid())) {
+                proxyPlayer.transferToWithIndication(response.server().uuid());
+            }
         }
     }
 }
