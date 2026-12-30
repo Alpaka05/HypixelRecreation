@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.skyblockgeneric.harp.HarpSongs;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryMovement;
 import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
@@ -289,6 +290,7 @@ public class PlayerStatistics {
         spare = ItemStatistics.add(spare, skills.getSkillStatistics());
         spare = ItemStatistics.add(spare, SlayerRewards.statistics(player.getSlayerData()));
         spare = ItemStatistics.add(spare, ReaperPepper.getStatistics(player));
+        spare = ItemStatistics.add(spare, HarpSongs.getStatistics(player));
 
         DatapointSkyBlockExperience.PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
         for (int i = 1; i <= experience.getLevel().asInt(); i++) {
@@ -571,6 +573,8 @@ public class PlayerStatistics {
             StatisticModifierType.PROGRESSION, null, Material.BONE, null);
         addModifier(modifiers, "Reaper Pepper", ReaperPepper.getStatistics(player),
             StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.PROGRESSION, null, Material.RED_DYE, null);
+        addModifier(modifiers, "Melody's Harp", HarpSongs.getStatistics(player),
+            StatisticSourceType.OTHER, StatisticModifierType.PROGRESSION, null, Material.NOTE_BLOCK, null);
     }
 
     private void addTemporaryModifiers(List<StatisticModifier> modifiers) {

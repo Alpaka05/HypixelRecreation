@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.mission.missions.thepark.savanna.MissionC
 import net.swofty.type.skyblockgeneric.mission.missions.thepark.savanna.MissionCollectAcaciaLogs;
 import net.swofty.type.skyblockgeneric.mission.missions.thepark.savanna.MissionGiveMelodyAcaciaLogs;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.thepark.gui.MelodyView;
 
 import java.util.List;
 
@@ -84,6 +85,10 @@ public class NPCMelody extends HypixelNPC {
 			player.openView(new ClaimRewardView(), new ClaimRewardView.State(ItemType.MELODY_SHOES, () -> {
 				player.getMissionData().endMission(MissionGiveMelodyAcaciaLogs.class);
 			}));
+			return;
+		}
+		if (data.hasCompleted(MissionGiveMelodyAcaciaLogs.class)) {
+			player.openView(new MelodyView(), new MelodyView.State(null));
 		}
 	}
 

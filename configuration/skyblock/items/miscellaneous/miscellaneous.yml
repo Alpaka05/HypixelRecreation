@@ -290,3 +290,33 @@ items:
       - "<8><o>personal use to fuel her candidacy."
     components:
       - id: ENCHANTED
+  - id: MAGICAL_WATER_BUCKET
+    material: WATER_BUCKET
+    name: "Magical Water Bucket"
+    rarity: COMMON
+    lore:
+      - "<7>This Magical Water Bucket will never"
+      - "<7>run out of water, no matter how"
+      - "<7>many times it is emptied."
+    components:
+      - id: ENCHANTED
+      - id: NOT_FINISHED_YET
+      - id: SELLABLE
+        value: 40
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "ABA"
+              - " A "
+            ingredients:
+              A:
+                type: IRON_INGOT
+                amount: 1
+              B:
+                type: ENCHANTED_ICE
+                amount: 1
+            result:
+              type: MAGICAL_WATER_BUCKET
+              amount: 1

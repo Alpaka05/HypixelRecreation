@@ -33,7 +33,7 @@ public class CommunityShop {
         return FameRank.of(getFame(player));
     }
 
-    private static void addFame(SkyBlockPlayer player, long amount) {
+    public static void addFame(SkyBlockPlayer player, long amount) {
         FameRank before = getRank(player);
         // Bits that were already earned keep their value, only what is still in the pool grows with the rank
         player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.FAME, DatapointLong.class).setValue(getFame(player) + amount);

@@ -833,6 +833,8 @@ items:
       - id: CUSTOM_DISPLAY_NAME
         display_name: "Melody's Hair"
       - id: ACCESSORY
+      - id: INTERACTABLE
+        handler_id: MELODY_HAIR_INTERACT
       - id: CONSTANT_STATISTICS
       - id: ENCHANTED
       - id: DEFAULT_SOULBOUND

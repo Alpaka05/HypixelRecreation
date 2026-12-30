@@ -15,10 +15,15 @@ import net.swofty.type.generic.data.HypixelDataHandler;
 import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.generic.data.domain.AccountDomain;
 import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
+import net.swofty.type.hub.gui.elizabeth.subguis.GUICityProject;
+import net.swofty.type.hub.gui.elizabeth.subguis.GUIPreviousCityProjects;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
+import net.swofty.type.skyblockgeneric.community.project.CityProject;
+import net.swofty.type.skyblockgeneric.community.project.CityProjectRegistry;
+import net.swofty.type.skyblockgeneric.community.project.CityProjectTestRegistry;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
@@ -144,6 +149,38 @@ class CommunityShopTabsTest {
         assertTrue(upgradeLore(30).contains("Current: 2 pages"));
         CommunityUpgrades.start(player, CommunityUpgrade.MAGIC_FIND, 0);
         assertTrue(upgradeLore(33).contains("Click to claim!"));
+    }
+
+    @Test
+    void theCurrentProjectIsShownUntilItIsReleased() throws Exception {
+        CityProjectTestRegistry.load();
+        try {
+            CityProject project = CityProjectRegistry.getProjects().getFirst();
+            GUICityProjects tab = new GUICityProjects();
+            render(tab);
+            assertTrue(lore(tab, 31).contains("Contributions: 0/500,000"));
+            assertTrue(lore(tab, 50).contains("completed 0 projects"));
+
+            GUICityProject menu = new GUICityProject(project);
+            render(menu);
+            assertEquals("City Project", lore(menu, 4).lines().findFirst().orElseThrow());
+            for (int slot : new int[]{28, 30, 32, 34}) assertTrue(lore(menu, slot).endsWith("Cannot afford this!"));
+            assertTrue(lore(menu, 28).contains("earn 200 Fame"));
+            assertTrue(lore(menu, 28).contains("x512"));
+            assertTrue(lore(menu, 34).contains("100 Bits"));
+
+            CityProjectTestRegistry.release(project);
+            GUICityProjects next = new GUICityProjects();
+            render(next);
+            assertEquals(Material.ANVIL, stack(next, 31).material());
+            assertTrue(lore(next, 50).contains("completed 1 project\n"));
+            GUIPreviousCityProjects previous = new GUIPreviousCityProjects();
+            render(previous);
+            assertEquals(Material.BRICKS, stack(previous, 10).material());
+            assertTrue(stack(previous, 11).isAir());
+        } finally {
+            CityProjectTestRegistry.unload();
+        }
     }
 
     private String upgradeLore(int slot) {

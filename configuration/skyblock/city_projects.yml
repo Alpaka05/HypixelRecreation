@@ -1,0 +1,281 @@
+# The City Projects of Hypixel in the order they were released, with their real costs, Fame and goals.
+# The next project starts by itself as soon as the one before it was released.
+#
+# goal_multiplier scales every goal below. 1.0 keeps the goals of Hypixel, which were met by thousands of players a
+# day, so a small server has to lower it to ever complete a project (0.0001 turns 500,000 contributions into 50).
+# building_hours is how long a completed project is being built before it is released.
+goal_multiplier: 1.0
+building_hours: 24
+
+projects:
+  - id: BUILDERS_HOUSE
+    name: "Builder's House"
+    material: BRICKS
+    goal: 500000
+    description:
+      - "The Builder shop NPC will move from"
+      - "a stall to its own house, with <e>tons</e> of"
+      - "new blocks for sale without a daily"
+      - "limit."
+    components:
+      - name: "Plenty of Cobble"
+        items: { COBBLESTONE: 512 }
+        fame: 200
+      - name: "Dyes"
+        items: { ENCHANTED_INK_SAC: 1, ENCHANTED_CACTUS_GREEN: 32, ENCHANTED_LAPIS_LAZULI: 32 }
+        fame: 200
+      - name: "New Building"
+        items: { ENCHANTED_OAK_LOG: 64, ENCHANTED_QUARTZ_BLOCK: 1 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_PUMPKIN: 64, ENCHANTED_MELON_BLOCK: 2 }
+        bits: 100
+        fame: 600
+    bonuses:
+      - { contributions: 1, shop: BUILDER, discount: 5 }
+      - { contributions: 2, shop: BUILDER, discount: 10 }
+      - { contributions: 3, shop: BUILDER, discount: 15 }
+      - { contributions: 4, shop: BUILDER, discount: 30 }
+
+  - id: BLACKSMITH_WORKSPACE
+    name: "Blacksmith Workspace"
+    material: ANVIL
+    goal: 500000
+    description:
+      - "Add <a>3</a> new reforges to the"
+      - "Blacksmith and make his workspace"
+      - "more comfortable."
+    components:
+      - name: "Renovations"
+        items: { SPRUCE_LOG: 64, SAND: 128 }
+        fame: 200
+      - name: "New Anvils"
+        items: { ENCHANTED_IRON_INGOT: 32, GRAND_EXP_BOTTLE: 1 }
+        fame: 200
+      - name: "Fuel for Years"
+        items: { ENCHANTED_COAL_BLOCK: 1, CATALYST: 1 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_RAW_BEEF: 64, ENCHANTED_MELON_BLOCK: 2 }
+        bits: 100
+        fame: 600
+    bonuses:
+      - { contributions: 1, headstart_days: 1 }
+      - { contributions: 2, headstart_days: 3 }
+      - { contributions: 3, headstart_days: 5 }
+      - { contributions: 4, headstart_days: 7 }
+
+  - id: FARM_MERCHANTS_DWELLING
+    name: "Farm Merchant's Dwelling"
+    material: HAY_BLOCK
+    goal: 400000
+    description:
+      - "Upgrade the farm merchant's"
+      - "dwelling, adding new tools both to"
+      - "build farms and harvest them quicker!"
+    components:
+      - name: "Building Foundations"
+        items: { ENCHANTED_JUNGLE_LOG: 2, DIRT: 200, HAY_BALE: 64 }
+        fame: 200
+      - name: "Share of Harvests"
+        items: { ENCHANTED_HAY_BALE: 1, ENCHANTED_SEEDS: 64 }
+        fame: 200
+      - name: "Towering Cacti"
+        items: { ENCHANTED_CACTUS: 1 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_MUTTON: 8, ENCHANTED_MELON: 64 }
+        bits: 100
+        fame: 600
+    bonuses:
+      - { contributions: 4, headstart_days: 1 }
+      - { contributions: 8, headstart_days: 2 }
+      - { contributions: 16, shop: FARM_MERCHANT, discount: 5 }
+      - { contributions: 24, shop: FARM_MERCHANT, discount: 10 }
+
+  - id: BARTENDERS_BREWERY
+    name: "Bartender's Brewery"
+    texture: "d672c57f4c7b9e962b45b55dd7bd7886880d7eef26db6c2cce03c8ff8c48"
+    goal: 1000000
+    description:
+      - "Upgrade the Bartender's brewery,"
+      - "offering new drinks and a new tier"
+      - "of Zombie slayer."
+    components:
+      - name: "Building & Machinery"
+        items: { ENCHANTED_BIRCH_LOG: 2, ENCHANTED_IRON_INGOT: 1 }
+        fame: 200
+      - name: "Sugary Drinks"
+        items: { ENCHANTED_SUGAR: 32, MAGICAL_WATER_BUCKET: 8 }
+        fame: 200
+      - name: "Slavic Recipes"
+        items: { ENCHANTED_POTATO: 64, MAGICAL_WATER_BUCKET: 8 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_TROPICAL_FISH: 4, ENCHANTED_MELON: 64 }
+        bits: 100
+        fame: 600
+    bonuses:
+      - { contributions: 4, shop: BARTENDER, discount: 5 }
+      - { contributions: 8, shop: BARTENDER, discount: 10 }
+      - { contributions: 16, shop: BARTENDER, discount: 15 }
+      - { contributions: 24, shop: MADDOX, discount: 5 }
+
+  - id: WEAPONSMITH_WORKSHOP
+    name: "Weaponsmith Workshop"
+    material: BOW
+    goal: 1000000
+    description:
+      - "Upgrade the Weaponsmith Workshop,"
+      - "offering brand new arrow items and"
+      - "starter gear for beginner players!"
+    components:
+      - name: "Foundation Improvements"
+        items: { OAK_LOG: 64, ENCHANTED_COBBLESTONE: 1 }
+        fame: 200
+      - name: "Basement Addition"
+        items: { ENCHANTED_SAND: 32, ENCHANTED_COBBLESTONE: 16, ENCHANTED_REDSTONE: 96 }
+        fame: 200
+      - name: "Arrow Supplies"
+        items: { ENCHANTED_MITHRIL: 64, ENCHANTED_IRON_INGOT: 64, STICK: 128 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_MUTTON: 8, ENCHANTED_MELON: 64 }
+        bits: 200
+        fame: 1350
+    bonuses:
+      - { contributions: 4, headstart_days: 1 }
+      - { contributions: 8, headstart_days: 2 }
+      - { contributions: 16, shop: JAX, discount: 5 }
+      - { contributions: 24, shop: JAX, discount: 10 }
+
+  - id: REPAIR_WIZARD_PORTAL
+    name: "Repair Wizard Portal"
+    material: END_PORTAL_FRAME
+    goal: 1000000
+    description:
+      - "Help out <9>Barry</9> with the last efforts"
+      - "to open the <d>Wizard Portal</d>."
+    components:
+      - name: "Raw Magic"
+        items: { ENCHANTED_LAPIS_LAZULI_BLOCK: 1 }
+        fame: 200
+      - name: "Bunch of Rocks"
+        items: { ENCHANTED_COBBLESTONE: 128, ENCHANTED_SAND: 32 }
+        fame: 200
+      - name: "A Sample of the Future"
+        items: { ENCHANTED_MYCELIUM: 32, GRAND_EXP_BOTTLE: 32 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_MELON: 64 }
+        bits: 200
+        fame: 1200
+    bonuses:
+      - { contributions: 10, memento: WIZARD_PORTAL_MEMENTO }
+
+  - id: PET_CARE_EXPANSION
+    name: "Pet Care Expansion"
+    material: EGG
+    goal: 263000
+    description:
+      - "Introduces <d>Pet Care</d>, adding ways to"
+      - "train and level up your <a>pets</a>!"
+    components:
+      - name: "Candy Fundings"
+        items: { ENCHANTED_CARROT: 160 }
+        fame: 200
+      - name: "Lot's of Toys"
+        items: { ENCHANTED_PUFFERFISH: 64 }
+        fame: 200
+      - name: "Training Material"
+        items: { ENCHANTED_BONE_BLOCK: 1 }
+        fame: 300
+      - name: "Constructions"
+        items: { ENCHANTED_BIRCH_LOG: 128 }
+        bits: 200
+        fame: 200
+    bonuses:
+      - { contributions: 20, memento: GOLDEN_COLLAR }
+
+  - id: COMMUNITY_CENTER_REFURBISHMENT
+    name: "Community Center Refurbishment"
+    material: CLOCK
+    goal: 400000
+    components:
+      - name: "Lots of Bricks"
+        items: { ENCHANTED_CLAY_BALL: 320 }
+        fame: 200
+      - name: "Sand Pile"
+        items: { ENCHANTED_SAND: 160 }
+        fame: 200
+      - name: "Clock Mechanism"
+        items: { ENCHANTED_REDSTONE_BLOCK: 2, ENCHANTED_GOLD_BLOCK: 8 }
+        fame: 200
+      - name: "Labor"
+        items: { ENCHANTED_SUGAR_CANE: 2 }
+        bits: 200
+        fame: 600
+    bonuses:
+      - { contributions: 20, memento: LOCKED_BALLOT_BOX }
+
+  - id: ARTISTS_ABODE
+    name: "Artist's Abode"
+    material: PAINTING
+    goal: 750000
+    components:
+      - name: "Welcome Basket"
+        items: { ENCHANTED_HAY_BALE: 16, TASTY_CHEESE: 8 }
+        fame: 200
+      - name: "Stained Glass Windows"
+        items: { FINE_SAPPHIRE_GEM: 1, FINE_TOPAZ_GEM: 1 }
+        fame: 200
+      - name: "Reading Material"
+        items: { HOT_POTATO_BOOK: 1 }
+        fame: 200
+      - name: "Art Supplies"
+        items: { ENCHANTED_INK_SAC: 1, ENCHANTED_LAPIS_LAZULI: 16 }
+        bits: 200
+        fame: 1000
+    bonuses:
+      - { contributions: 20, memento: PAINTERS_PALETTE }
+
+  - id: FISHING_OUTPOST
+    name: "Fishing Outpost"
+    material: OAK_BOAT
+    goal: 500000
+    components:
+      - name: "Ship Helm"
+        items: { ENCHANTED_SPRUCE_LOG: 16, ENCHANTED_BIRCH_LOG: 16 }
+        fame: 200
+      - name: "Ship Hull"
+        items: { ENCHANTED_IRON_INGOT: 64 }
+        fame: 200
+      - name: "Outpost Foundations"
+        items: { ENCHANTED_OAK_LOG: 16, ENCHANTED_COBBLESTONE: 32 }
+        fame: 200
+      - name: "Ship Engine"
+        items: { ENCHANTED_LAVA_BUCKET: 1, ENCHANTED_REDSTONE: 16 }
+        bits: 200
+        fame: 1000
+    bonuses:
+      - { contributions: 20, memento: MEDIOCRE_FISH_DRAWING }
+
+  - id: HUB_REVAMP
+    name: "Hub Revamp"
+    material: GRASS_BLOCK
+    goal: 400000
+    components:
+      - name: "Combat Settlement"
+        items: { ENCHANTED_OAK_LOG: 8, ENCHANTED_COBBLESTONE: 8 }
+        fame: 200
+      - name: "Community Center Touch-Ups"
+        items: { ENCHANTED_ACACIA_LOG: 16 }
+        fame: 200
+      - name: "Museum Restructure"
+        items: { ENCHANTED_GOLD_INGOT: 32 }
+        fame: 200
+      - name: "Sewer System"
+        items: { ENCHANTED_IRON_BLOCK: 1, MAGICAL_WATER_BUCKET: 1 }
+        fame: 1000
+    bonuses:
+      - { contributions: 20, memento: VILLAGER_DOLL }

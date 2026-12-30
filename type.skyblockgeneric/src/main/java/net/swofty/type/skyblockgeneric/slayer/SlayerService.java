@@ -23,6 +23,8 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.user.categories.Rank;
 import net.swofty.type.generic.utility.ScheduleUtility;
+import net.swofty.type.skyblockgeneric.community.project.CityProject;
+import net.swofty.type.skyblockgeneric.community.project.CityProjects;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
@@ -135,7 +137,8 @@ public final class SlayerService {
     public static int questCost(SkyBlockPlayer player, SlayerTierDefinition tier) {
         int cost = SlayerRewards.questCost(player.getSlayerData(), tier,
             ElectionManager.isPerkActive(SkyBlockMayor.Perk.SLASHED_PRICING));
-        return (int) Math.round(cost * (1 - AttributeEffectService.value(player, "L54") / 100));
+        return (int) Math.round(cost * (1 - AttributeEffectService.value(player, "L54") / 100)
+            * CityProjects.getPriceMultiplier(player, CityProject.Shop.MADDOX, System.currentTimeMillis()));
     }
 
     /** What the player still needs for this boss and tier, or null. */

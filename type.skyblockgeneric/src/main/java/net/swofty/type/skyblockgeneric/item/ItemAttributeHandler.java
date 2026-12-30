@@ -543,6 +543,14 @@ public class ItemAttributeHandler {
         ((ItemAttributeBreakingPower) item.getAttribute("breaking-power")).setValue(breakingPower);
     }
 
+    public String getMemento() {
+        return ((ItemAttributeMemento) item.getAttribute("memento")).getValue();
+    }
+
+    public void setMemento(String memento) {
+        ((ItemAttributeMemento) item.getAttribute("memento")).setValue(memento);
+    }
+
     public int getNewYearCakeYear() {
         return ((ItemAttributeNewYearCakeYear) item.getAttribute("new-year-cake-year")).getValue();
     }

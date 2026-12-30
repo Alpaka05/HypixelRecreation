@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.gui.inventories.builder;
 
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.community.project.CityProject;
 import net.swofty.type.skyblockgeneric.gui.ShopView;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.shop.type.CoinShopPrice;
@@ -9,6 +10,11 @@ import net.swofty.type.skyblockgeneric.shop.type.CoinShopPrice;
 public class GUIShopBuilderVariety extends ShopView {
     public GUIShopBuilderVariety() {
         super(Text.key("gui_builder.variety.title"), VARIETY);
+    }
+
+    @Override
+    protected CityProject.Shop cityProjectShop() {
+        return CityProject.Shop.BUILDER;
     }
 
     @Override
