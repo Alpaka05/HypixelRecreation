@@ -20,6 +20,8 @@ import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.community.project.CityProject;
+import net.swofty.type.skyblockgeneric.community.project.CityProjects;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.gui.inventories.shop.TradingOptionsView;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -27,6 +29,7 @@ import net.swofty.type.skyblockgeneric.item.components.SellableComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.shop.ShopPrice;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 import org.tinylog.Logger;
 
 import java.util.ArrayList;
@@ -282,7 +285,17 @@ public abstract class ShopView extends StatefulPaginatedView<ShopView.ShopItem, 
     }
 
     protected ShopPrice priceFor(ShopItem item, SkyBlockPlayer player) {
-        return item.price.discountFor(player);
+        CityProject.Shop shop = cityProjectShop();
+        ShopPrice price = item.price.discountFor(player);
+        return shop == null ? price
+                : price.divide(1 / CityProjects.getPriceMultiplier(player, shop, System.currentTimeMillis()));
+    }
+
+    /**
+     * @return what City Projects know this shop as, null if none of them grants a discount in it
+     */
+    protected CityProject.@Nullable Shop cityProjectShop() {
+        return null;
     }
 
     @Override

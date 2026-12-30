@@ -1,0 +1,89 @@
+# What the City Projects hand out for enough contributions, see city_projects.yml.
+items:
+  - id: WIZARD_PORTAL_MEMENTO
+    material: PLAYER_HEAD
+    name: "Piece of Wizard Portal"
+    rarity: SPECIAL
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Piece of Wizard Portal"
+      - id: SKULL_HEAD
+        texture: 4365780e89ee27a53950e02bce7af6cb5a04cdf5d1fd3ac00cf56f7156faa31c
+      - id: LORE_UPDATE
+        handler_id: MEMENTO
+      - id: EXTRA_RARITY
+        display: MEMENTO
+  - id: GOLDEN_COLLAR
+    material: PLAYER_HEAD
+    name: "Golden Collar"
+    rarity: SPECIAL
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Golden Collar"
+      - id: SKULL_HEAD
+        texture: 1ddb37784d83dbb607096a36ffa1a278f633b0770d162741e988627043ffb197
+      - id: LORE_UPDATE
+        handler_id: MEMENTO
+      - id: EXTRA_RARITY
+        display: MEMENTO
+  - id: LOCKED_BALLOT_BOX
+    material: PLAYER_HEAD
+    name: "Locked Ballot Box"
+    rarity: SPECIAL
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Locked Ballot Box"
+      - id: SKULL_HEAD
+        texture: 526cac100a88aaf5ec42a29bcf78b94a2b580434edc135a13d31e74fc78d8825
+      - id: LORE_UPDATE
+        handler_id: MEMENTO
+      - id: EXTRA_RARITY
+        display: MEMENTO
+  - id: PAINTERS_PALETTE
+    material: PLAYER_HEAD
+    name: "Painter's Palette"
+    rarity: SPECIAL
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Painter's Palette"
+      - id: SKULL_HEAD
+        texture: 633548c69b8f5cd0931da6b11ed4c1756c15f0f896e109561e75aab42444dc29
+      - id: LORE_UPDATE
+        handler_id: MEMENTO
+      - id: EXTRA_RARITY
+        display: MEMENTO
+  - id: MEDIOCRE_FISH_DRAWING
+    material: FILLED_MAP
+    name: "Mediocre Drawing of a Fish"
+    rarity: SPECIAL
+    lore:
+      - "<8><o>Found underneath the fridge in the</o>"
+      - "<8><o>Fisherman's Hut during renovations.</o>"
+      - "<8><o>Though it leaves a lot to be desired,</o>"
+      - "<8><o>visually speaking, a lot of love was</o>"
+      - "<8><o>probably put into it.</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Mediocre Drawing of a Fish"
+      - id: LORE_UPDATE
+        handler_id: MEMENTO
+      - id: EXTRA_RARITY
+        display: MEMENTO
+  - id: VILLAGER_DOLL
+    material: PLAYER_HEAD
+    name: "Villager Doll"
+    rarity: SPECIAL
+    lore:
+      - "<8><o>An ugly doll of a villager. Holding it</o>"
+      - "<8><o>evokes suppressed memories of</o>"
+      - "<8><o>walking aimlessly in circles around</o>"
+      - "<8><o>the Hub for hours on end.</o>"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Villager Doll"
+      - id: SKULL_HEAD
+        texture: 2125484eb621c13b9d6813fe96c05df38858ae997fcf5c0f4dcd900935ae1695
+      - id: LORE_UPDATE
+        handler_id: MEMENTO
+      - id: EXTRA_RARITY
+        display: MEMENTO

@@ -974,6 +974,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: MAGICAL_WATER_BUCKET
   - amount: 5000
     rewards:
     - type: XP

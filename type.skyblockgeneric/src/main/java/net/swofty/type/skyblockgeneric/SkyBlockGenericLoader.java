@@ -60,6 +60,8 @@ import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
+import net.swofty.type.skyblockgeneric.community.project.CityProjectRegistry;
+import net.swofty.type.skyblockgeneric.community.project.CityProjects;
 import net.swofty.type.generic.data.PlayerWipeService;
 import net.swofty.type.generic.data.domain.AccountDomain;
 import net.swofty.type.generic.data.domain.PlayerDataService;
@@ -218,6 +220,8 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         SlayerRegistry.loadAll();
         BestiaryRegistry.loadAll();
         BazaarRegistry.loadAll();
+        CityProjectRegistry.load();
+        CityProjects.start(MinecraftServer.getSchedulerManager());
 
         /**
          * Register commands

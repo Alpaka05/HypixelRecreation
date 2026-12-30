@@ -2,6 +2,7 @@ package net.swofty.type.hub.gui;
 
 import net.minestom.server.item.Material;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.community.project.CityProject;
 import net.swofty.type.skyblockgeneric.gui.ShopView;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.shop.type.CoinShopPrice;
@@ -9,6 +10,11 @@ import net.swofty.type.skyblockgeneric.shop.type.CoinShopPrice;
 public class GUIShopFarmMerchant extends ShopView {
     public GUIShopFarmMerchant() {
         super("Farm Merchant", DEFAULT);
+    }
+
+    @Override
+    protected CityProject.Shop cityProjectShop() {
+        return CityProject.Shop.FARM_MERCHANT;
     }
 
     @Override
