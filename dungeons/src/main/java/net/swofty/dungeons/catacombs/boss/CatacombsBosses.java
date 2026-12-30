@@ -39,7 +39,9 @@ public final class CatacombsBosses {
                 phase("PROFESSOR_GUARDIANS", "Guardian Experiment", BossPhaseTrigger.ENTER_BOSS_ROOM, 0,
                         "Four guardians protect the professor",
                         "Guardians must be defeated close together"),
-                phase("PROFESSOR_GIANT", "Frenzy", BossPhaseTrigger.ADDS_DEFEATED, 0,
+                phase("PROFESSOR_DUEL", "The Professor", BossPhaseTrigger.ADDS_DEFEATED, 0,
+                        "The professor fights on his own once his barrier is gone"),
+                phase("PROFESSOR_GIANT", "Frenzy", BossPhaseTrigger.BOSS_HEALTH_THRESHOLD, 25,
                         "Professor enters a giant guardian body",
                         "Arena floods during the final phase"));
     }

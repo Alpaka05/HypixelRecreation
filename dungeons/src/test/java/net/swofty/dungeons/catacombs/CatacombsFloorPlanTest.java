@@ -37,6 +37,13 @@ class CatacombsFloorPlanTest {
             assertEquals(definition.puzzleRooms(),
                     plan.rooms().stream().filter(room -> room.type() == DungeonRoomType.PUZZLE).count());
 
+            List<CatacombsFloorPlan.Room> traps = plan.rooms().stream().filter(room -> room.type() == DungeonRoomType.TRAP).toList();
+            assertEquals(definition.trapRooms(), traps.size());
+            for (CatacombsFloorPlan.Room trap : traps) {
+                assertEquals(1, plan.doors().stream().filter(door -> plan.roomAt(door.from()) == trap || plan.roomAt(door.to()) == trap).count());
+                assertEquals(trap, plan.roomAt(plan.doorOf(trap).from()));
+            }
+
             for (int stage = 1; stage <= 3; stage++) {
                 Set<CatacombsFloorPlan.Room> open = plan.reachable(stage);
                 assertFalse(plan.keyRooms(stage).isEmpty());

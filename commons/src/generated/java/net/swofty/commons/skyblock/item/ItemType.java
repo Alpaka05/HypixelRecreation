@@ -5328,6 +5328,8 @@ public enum ItemType {
 
   REVIVED_HEART,
 
+  REVIVE_STONE,
+
   REZAR_ABICASE,
 
   RICH_CHOCOLATE_CHUNK,

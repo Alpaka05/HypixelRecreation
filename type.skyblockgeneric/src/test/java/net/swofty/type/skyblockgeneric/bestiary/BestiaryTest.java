@@ -77,7 +77,7 @@ class BestiaryTest {
         for (Map<String, Object> pest : pests) {
             assertTrue(BestiaryRegistry.family("PEST_" + pest.get("id")).pest(), pest.toString());
         }
-        for (CatacombsFloor floor : List.of(CatacombsFloor.ENTRANCE, CatacombsFloor.FLOOR_ONE, CatacombsFloor.FLOOR_TWO)) {
+        for (CatacombsFloor floor : List.of(CatacombsFloor.ENTRANCE, CatacombsFloor.FLOOR_ONE, CatacombsFloor.FLOOR_TWO, CatacombsFloor.FLOOR_THREE)) {
             CatacombsMobStats.FloorMobs mobs = CatacombsMobStats.floor(floor, CatacombsMode.NORMAL);
             mobs.roomMobs().forEach(mob -> assertNotNull(BestiaryRegistry.family(mob.id()), mob.id()));
             mobs.minibosses().forEach(mob -> assertNotNull(BestiaryRegistry.family(mob.id()), mob.id()));

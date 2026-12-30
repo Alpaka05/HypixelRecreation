@@ -47,6 +47,11 @@ public enum CatacombsFloor {
         return masterRequirement;
     }
 
+    /** Blessings are 20% stronger from Floor III on. */
+    public double blessingMultiplier() {
+        return ordinal() >= FLOOR_THREE.ordinal() ? 1.2 : 1;
+    }
+
     public boolean supports(CatacombsMode mode) {
         return mode == CatacombsMode.NORMAL || masterRequirement >= 0;
     }

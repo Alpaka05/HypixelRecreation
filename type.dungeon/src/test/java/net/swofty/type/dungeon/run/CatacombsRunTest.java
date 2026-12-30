@@ -25,6 +25,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.commons.text.TextBody;
+import net.swofty.dungeons.DungeonRoomType;
 import net.swofty.dungeons.catacombs.CatacombsAPI;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.CatacombsMode;
@@ -64,14 +65,17 @@ import java.util.function.BooleanSupplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Plays whole runs by driving the game tick and the player events by hand. */
 class CatacombsRunTest {
     private static final double LEVEL_3_XP = 235;
+    private static final double LEVEL_5_XP = 625;
     private static final double LEVEL_24_XP = 488_640;
     private static final double LEVEL_26_XP = 911_640;
+    private static final double LEVEL_28_XP = 1_684_641;
 
     private final List<TestPlayer> players = new ArrayList<>();
     private CatacombsGame game;
@@ -207,6 +211,94 @@ class CatacombsRunTest {
         assertTrue(wood.stream().anyMatch(reward -> reward.id().equals("WITHER_ESSENCE") && reward.amount() >= (master ? 17 : 6)));
         game.claim(member, CatacombsRewardChest.WOOD);
         assertEquals(wood.stream().filter(reward -> reward.id().equals("UNDEAD_ESSENCE")).findFirst().orElseThrow().amount(), essence(first));
+    }
+
+    @ParameterizedTest
+    @EnumSource(CatacombsMode.class)
+    void floorThreeFromReadyUpToRewardChest(CatacombsMode mode) throws Exception {
+        boolean master = mode == CatacombsMode.MASTER;
+        double xpBefore = master ? LEVEL_28_XP : LEVEL_5_XP;
+        start(CatacombsFloor.FLOOR_THREE, mode, xpBefore);
+        TestPlayer first = players.getFirst();
+        TestPlayer second = players.getLast();
+
+        second.kill();
+        tick(1_100);
+        assertTrue(second.isGhost(), "nobody is revived automatically from Floor III on");
+
+        killRoomMobs(first);
+        assertEquals(2, first.count("has obtained Wither Key"));
+        assertEquals(1, first.count("has obtained Blood Key"));
+        BlockVec trapChest = trapBlocks(Block.CHEST).getFirst();
+        first.position = trapChest.add(0, 1, 0).asPos();
+        game.tick();
+        game.onBlockClick(first, trapChest);
+        assertEquals(1, first.count("DUNGEON BUFF! You found a"));
+
+        clickAll(first, Block.COAL_BLOCK);
+        clickAll(first, Block.RED_TERRACOTTA);
+        clearBloodRoom(first);
+        assertEquals(1, first.count("[BOSS] The Watcher: So you made it this far... interesting."));
+        first.position = find(Block.CRYING_OBSIDIAN).get(4).add(0, 1, 0).asPos().add(0.5, 0, 0.5);
+        game.tick();
+        assertTrue(CatacombsWorld.inArena(first.position));
+        assertFalse(second.isGhost());
+
+        tickUntil(3_000, () -> {
+            killMobs(first);
+            return !game.isRunning();
+        });
+        for (String line : List.of("The Professor: I was burdened with terrible news recently...",
+                "The Professor: Oh? You found my Guardians' one weakness?",
+                "The Professor: The process is irreversible, but I'll be stronger than a Wither now!",
+                "The Professor: What?! My Guardian power is unbeatable!", "Necron: That is enough, fool!")) {
+            assertEquals(1, first.count("[BOSS] " + line), line);
+        }
+        assertEquals(1, first.count(mode.displayName() + " - Floor III"));
+        assertEquals(1, first.count("Defeated The Professor in"));
+        assertEquals(1, first.count("Deaths: 1"));
+        assertEquals(xpBefore + (master ? 35_000 : 400) * 1.4, first.getDungeonData().getCatacombsXp(), 0.001);
+        assertEquals(1, first.getDungeonData().completions(CatacombsFloor.FLOOR_THREE, mode));
+        assertEquals(1, first.count(master ? "Milestone ❾: You have dealt 315,000,000 Total Damage"
+                : "Milestone ❶: You have dealt 150,000 Total Damage"));
+
+        DungeonMember member = game.member(first);
+        List<CatacombsLoot.Reward> wood = member.getChests().get(CatacombsRewardChest.WOOD);
+        assertTrue(wood.stream().anyMatch(reward -> reward.id().equals("WITHER_ESSENCE") && reward.amount() >= (master ? 10 : 8)));
+        game.claim(member, CatacombsRewardChest.WOOD);
+        assertEquals(wood.stream().filter(reward -> reward.id().equals("UNDEAD_ESSENCE")).findFirst().orElseThrow().amount(), essence(first));
+    }
+
+    @Test
+    void theTrapRoomHurtsAndItsChestCompletesIt() throws Exception {
+        start(CatacombsFloor.FLOOR_THREE, LEVEL_5_XP);
+        TestPlayer first = players.getFirst();
+        Pos crusher = trapBlocks(Block.IRON_BLOCK).getFirst().withY(CatacombsWorld.FLOOR_Y + 1).asPos().add(0.5, 0, 0.5);
+        first.position = crusher;
+        tickUntil(60, () -> !first.position.equals(crusher));
+        assertEquals(90F, first.getHealth());
+        assertTrue(first.getAbilityHandler().areAbilitiesDisabled());
+        assertEquals(DungeonRoomType.TRAP, game.getWorld().roomAt(first.position).type());
+
+        first.position = first.position.withY(CatacombsWorld.FLOOR_Y - 2);
+        game.tick();
+        assertEquals(80F, first.getHealth());
+        assertEquals(CatacombsWorld.FLOOR_Y + 1, first.position.y());
+
+        String before = cleared();
+        game.onBlockClick(first, trapBlocks(Block.CHEST).getFirst());
+        assertNotEquals(before, cleared());
+        assertEquals(1, first.count("DUNGEON BUFF! You found a"));
+    }
+
+    private String cleared() {
+        TextBody body = new TextBody();
+        game.appendSidebar(body.section("server"));
+        return body.renderJoined(Text.of("\n")).plain();
+    }
+
+    private List<BlockVec> trapBlocks(Block block) {
+        return find(block).stream().filter(position -> game.getWorld().roomAt(position).type() == DungeonRoomType.TRAP).toList();
     }
 
     @Test

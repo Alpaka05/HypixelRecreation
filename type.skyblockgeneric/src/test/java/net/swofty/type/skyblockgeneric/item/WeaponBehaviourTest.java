@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.item;
 
+import net.swofty.dungeons.catacombs.CatacombsFloor;
+import net.swofty.dungeons.catacombs.CatacombsMode;
+import net.swofty.type.skyblockgeneric.dungeon.DungeonRun;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
@@ -324,6 +327,18 @@ class WeaponBehaviourTest {
     }
 
     @Test
+    void theZombieSoldierCutlassOnlyHealsInDungeons() {
+        SkyBlockItem cutlass = hold(ItemType.ZOMBIE_SOLDIER_CUTLASS);
+        StubMob mob = spawn(1);
+        player.setHealth(50);
+        WeaponPassives.afterMeleeHit(player, cutlass, mob, 1, false);
+        assertEquals(50, player.getHealth());
+        player.dungeonRun = new DungeonRun(UUID.randomUUID(), CatacombsFloor.FLOOR_THREE, CatacombsMode.NORMAL, 0);
+        WeaponPassives.afterMeleeHit(player, cutlass, mob, 1, false);
+        assertEquals(60, player.getHealth());
+    }
+
+    @Test
     void anUpgradedDaggerKeepsItsEnchantments() {
         SkyBlockItem firedust = new SkyBlockItem(ItemType.FIREDUST_DAGGER);
         firedust.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(EnchantmentType.SHARPNESS, 5));
@@ -509,6 +524,7 @@ class WeaponBehaviourTest {
         private SkyBlockDataHandler dataHandler;
         private float health = 100;
         private Pos teleportedTo;
+        private DungeonRun dungeonRun;
 
         /** Everything but the sources that read their configuration relative to the server's folder. */
         private final PlayerStatistics statistics = new PlayerStatistics(this) {
@@ -532,6 +548,11 @@ class WeaponBehaviourTest {
                 }
             });
             this.testInstance = instance;
+        }
+
+        @Override
+        public DungeonRun getDungeonRun() {
+            return dungeonRun;
         }
 
         private void alwaysCrit() {

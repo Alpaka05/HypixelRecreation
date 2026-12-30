@@ -15,6 +15,7 @@ import java.util.Random;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CatacombsRulesTest {
@@ -109,8 +110,51 @@ class CatacombsRulesTest {
         assertFloorTwo(CatacombsMode.MASTER, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_2", 0.05881, random);
     }
 
+    @Test
+    void floorThreeChestsMatchThePublishedDropChances() {
+        Random random = new Random(1);
+        CatacombsMode normal = CatacombsMode.NORMAL;
+        CatacombsMode master = CatacombsMode.MASTER;
+        assertFloorThree(normal, CatacombsRewardChest.WOOD, "NECROMANCER_BROOCH", 0.01694, random);
+        assertFloorThree(master, CatacombsRewardChest.WOOD, "ENCHANTMENT_FEATHER_FALLING_6", 0.2966, random);
+        assertFloorThree(normal, CatacombsRewardChest.DIAMOND, "ADAPTIVE_HELMET", 0.0129, random);
+        assertFloorThree(normal, CatacombsRewardChest.DIAMOND, "SUSPICIOUS_VIAL", 0.03225, random);
+        assertFloorThree(normal, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_WISDOM_1", 0.26812, random);
+        assertFloorThree(master, CatacombsRewardChest.DIAMOND, "ENCHANTMENT_REJUVENATE_1", 0.38479, random);
+        assertFloorThree(normal, CatacombsRewardChest.EMERALD, "ENCHANTMENT_COMBO_1", 0.14219, random);
+        assertFloorThree(normal, CatacombsRewardChest.EMERALD, "NECROMANCER_BROOCH", 0.07503, random);
+        assertFloorThree(master, CatacombsRewardChest.EMERALD, "ENCHANTMENT_REJUVENATE_2", 0.14277, random);
+        assertFloorThree(master, CatacombsRewardChest.EMERALD, "ENCHANTMENT_BANK_1", 0.30572, random);
+        assertFloorThree(normal, CatacombsRewardChest.OBSIDIAN, "ADAPTIVE_CHESTPLATE", 0.01162, random);
+        assertFloorThree(normal, CatacombsRewardChest.OBSIDIAN, "FUMING_POTATO_BOOK", 0.06068, random);
+        assertFloorThree(normal, CatacombsRewardChest.OBSIDIAN, "HOT_POTATO_BOOK", 0.11478, random);
+        assertFloorThree(normal, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_3", 0, random);
+        assertFloorThree(master, CatacombsRewardChest.OBSIDIAN, "FIRST_MASTER_STAR", 0.02564, random);
+        assertFloorThree(master, CatacombsRewardChest.OBSIDIAN, "MASTER_SKULL_TIER_3", 0.07689, random);
+        assertFloorThree(master, CatacombsRewardChest.OBSIDIAN, "ENCHANTMENT_LAST_STAND_1", 0.29344, random);
+    }
+
+    @Test
+    void floorThreeWantsHalfTheSecretsAndNeverRevivesGhosts() {
+        CatacombsFloorDefinition normal = CatacombsAPI.floor(CatacombsFloor.FLOOR_THREE, CatacombsMode.NORMAL);
+        CatacombsFloorDefinition master = CatacombsAPI.floor(CatacombsFloor.FLOOR_THREE, CatacombsMode.MASTER);
+        assertEquals(0.5, normal.rules().requiredSecretRatio());
+        assertEquals(600, normal.rules().speedScoreSeconds());
+        assertEquals(5, normal.requiredLevel());
+        assertEquals(28, master.requiredLevel());
+        for (CatacombsFloorDefinition floor : List.of(normal, master)) {
+            assertTrue(floor.playable());
+            assertEquals(1, floor.trapRooms());
+            assertFalse(floor.rules().automaticGhostRevive());
+        }
+    }
+
     private static void assertFloorTwo(CatacombsMode mode, CatacombsRewardChest chest, String id, double chance, Random random) {
         assertEquals(chance, share(CatacombsFloor.FLOOR_TWO, mode, chest, id, 50_000, random), 0.01, mode + " " + chest + " " + id);
+    }
+
+    private static void assertFloorThree(CatacombsMode mode, CatacombsRewardChest chest, String id, double chance, Random random) {
+        assertEquals(chance, share(CatacombsFloor.FLOOR_THREE, mode, chest, id, 50_000, random), 0.01, mode + " " + chest + " " + id);
     }
 
     private static double share(CatacombsFloor floor, CatacombsMode mode, CatacombsRewardChest chest, String id, int rolls, Random random) {

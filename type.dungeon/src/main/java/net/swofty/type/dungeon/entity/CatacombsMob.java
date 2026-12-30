@@ -170,6 +170,8 @@ public class CatacombsMob extends BestiaryMob {
         return switch (stats.id()) {
             case "ZOMBIE_GRUNT" -> equipmentDrops(ItemType.ROTTEN_HELMET, ItemType.ROTTEN_CHESTPLATE,
                     ItemType.ROTTEN_LEGGINGS, ItemType.ROTTEN_BOOTS);
+            case "ZOMBIE_SOLDIER" -> equipmentDrops(ItemType.ZOMBIE_SOLDIER_HELMET, ItemType.ZOMBIE_SOLDIER_CHESTPLATE,
+                    ItemType.ZOMBIE_SOLDIER_LEGGINGS, ItemType.ZOMBIE_SOLDIER_BOOTS, ItemType.ZOMBIE_SOLDIER_CUTLASS);
             case "SKELETON_GRUNT" -> equipmentDrops(ItemType.SKELETON_GRUNT_HELMET, ItemType.SKELETON_GRUNT_CHESTPLATE,
                     ItemType.SKELETON_GRUNT_LEGGINGS, ItemType.SKELETON_GRUNT_BOOTS);
             case "SKELETON_SOLDIER" -> equipmentDrops(ItemType.SKELETON_SOLDIER_HELMET, ItemType.SKELETON_SOLDIER_CHESTPLATE,
@@ -177,6 +179,7 @@ public class CatacombsMob extends BestiaryMob {
             case "SKELETON_MASTER" -> equipmentDrops(ItemType.SKELETON_MASTER_HELMET, ItemType.SKELETON_MASTER_CHESTPLATE,
                     ItemType.SKELETON_MASTER_LEGGINGS, ItemType.SKELETON_MASTER_BOOTS, ItemType.MACHINE_GUN_BOW);
             case "CRYPT_SOULEATER" -> equipmentDrops(ItemType.CRYPT_BOW);
+            case "SHADOW_ASSASSIN" -> equipmentDrops(ItemType.SILENT_DEATH);
             case "ANGRY_ARCHAEOLOGIST" -> MobLootTable.withPools(stats.id(), MobLootTable.Pool.independent("drops",
                     new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 3, 100, BestiaryDropRarity.COMMON),
                     new MobLootTable.Drop(ItemType.DIAMOND_ESSENCE, 1, 70, BestiaryDropRarity.COMMON),

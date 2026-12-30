@@ -52,6 +52,14 @@ public record CatacombsFloorPlan(int width, int height, List<Room> rooms, List<D
         return rooms.stream().filter(room -> room.type() == type).findFirst().orElseThrow();
     }
 
+    /** The only door of a special room, seen from inside: {@code from} is the room's own cell. */
+    public Door doorOf(Room room) {
+        Cell cell = room.cells().getFirst();
+        Door door = doors.stream().filter(candidate -> candidate.from().equals(cell) || candidate.to().equals(cell))
+                .findFirst().orElseThrow();
+        return door.from().equals(cell) ? door : new Door(door.id(), cell, door.from(), door.type());
+    }
+
     /** Rooms whose monsters may carry the key for the locked door that ends {@code stage}. */
     public List<Room> keyRooms(int stage) {
         return rooms.stream()
