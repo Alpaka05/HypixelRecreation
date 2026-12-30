@@ -26,6 +26,10 @@ public final class GardenAssetRegistry {
         return GardenConfigRegistry.CONFIG_DIR.resolve(fileName);
     }
 
+    public static boolean hasBarnSkinSchematic(GardenBarnSkinDefinition definition) {
+        return Files.exists(getBarnSkinSchematicPath(definition.schematicFile()));
+    }
+
     public static Schematic getBarnSkinSchematic(GardenBarnSkinDefinition definition) {
         return BARN_SCHEMATICS.computeIfAbsent(definition.id(), ignored -> loadSchematic(definition));
     }

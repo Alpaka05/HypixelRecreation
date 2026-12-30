@@ -2,7 +2,6 @@ package net.swofty.type.garden.events.custom;
 
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.garden.GardenCropRegistry;
 import net.swofty.type.garden.GardenServices;
@@ -14,6 +13,7 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
+import net.swofty.type.skyblockgeneric.farming.FarmingCrop;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
@@ -22,6 +22,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
 
 public class ActionGardenBlockBreak implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true)
@@ -30,6 +31,11 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
         if (!player.isOnGarden() || Boolean.TRUE.equals(event.getPlayerPlaced())) {
             return;
         }
+
+        event.getDrops().stream().filter(drop -> FarmingCrop.of(drop.getAttributeHandler().getPotentialType()) != null)
+            .collect(Collectors.groupingBy(drop -> FarmingCrop.of(drop.getAttributeHandler().getPotentialType()),
+                Collectors.summingLong(SkyBlockItem::getAmount)))
+            .forEach((harvested, amount) -> GardenServices.milestones().advanceCropMilestone(player, harvested.name(), amount));
 
         GardenCropRegistry.CropContext crop = GardenCropRegistry.fromMaterial(event.getMaterial());
         if (crop == null) {
@@ -50,25 +56,7 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             GardenServices.chips().calculateGardenSowdust(totalFortune, crop.doubleBreakCrop()))).amount()
             * (ReforgeBonuses.has(new SkyBlockItem(player.getItemInMainHand()), "Earthy") ? 1.05 : 1)));
 
-        long harvestedAmount = getHarvestedAmount(event, crop.cropId());
-        GardenServices.milestones().advanceCropMilestone(player, crop.cropId(), harvestedAmount);
         trySpawnPest(player, crop, now);
-    }
-
-    private long getHarvestedAmount(CustomBlockBreakEvent event, String cropId) {
-        return event.getDrops().stream()
-            .filter(drop -> {
-                ItemType type = drop.getAttributeHandler().getPotentialType();
-                if (type == null) {
-                    return false;
-                }
-                if ("MUSHROOM".equalsIgnoreCase(cropId)) {
-                    return type.name().contains("MUSHROOM");
-                }
-                return type.name().equalsIgnoreCase(cropId);
-            })
-            .mapToLong(SkyBlockItem::getAmount)
-            .sum();
     }
 
     private void trySpawnPest(SkyBlockPlayer player, GardenCropRegistry.CropContext crop, long now) {

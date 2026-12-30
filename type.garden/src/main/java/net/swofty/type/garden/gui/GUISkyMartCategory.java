@@ -61,6 +61,10 @@ public class GUISkyMartCategory extends StatelessView {
                     player.sendMessage("§eYou already bought that SkyMart unlock.");
                     return;
                 }
+                if (GardenGuiSupport.greenhouse(player).getDnaMilestone() < GardenConfigRegistry.getInt(entry, "dna_milestone", 0)) {
+                    player.sendMessage("§cYou haven't unlocked this item yet!");
+                    return;
+                }
                 if (copper < price) {
                     player.sendMessage("§cYou don't have enough Copper.");
                     return;
@@ -125,6 +129,8 @@ public class GUISkyMartCategory extends StatelessView {
             lore.add("§8Runtime item data pending");
             lore.add("");
             lore.add("§cUnavailable");
+        } else if (GardenGuiSupport.greenhouse(player).getDnaMilestone() < GardenConfigRegistry.getInt(entry, "dna_milestone", 0)) {
+            lore.add("§cRequires DNA Milestone " + StringUtility.getAsRomanNumeral(GardenConfigRegistry.getInt(entry, "dna_milestone", 0)) + "!");
         } else if (!repeatable && owned) {
             lore.add("§aPURCHASED");
         } else {
@@ -144,7 +150,7 @@ public class GUISkyMartCategory extends StatelessView {
 
     private boolean isRepeatable(String id) {
         ItemType type = ItemType.get(id);
-        return id.endsWith("_GARDEN_CHIP") || id.endsWith("_VACUUM") || id.startsWith("COPPER_")
+        return id.endsWith("_GARDEN_CHIP") || id.endsWith("_VACUUM") || id.startsWith("HYDRO_CAN_") || id.startsWith("AQUAMASTER_") || id.startsWith("COPPER_")
             || type != null && new SkyBlockItem(type).hasComponent(ReforgeStoneComponent.class);
     }
 }

@@ -1,6 +1,7 @@
 package net.swofty.type.garden.milestone;
 
 import net.swofty.commons.StringUtility;
+import net.swofty.type.garden.GardenServices;
 import net.swofty.type.garden.config.GardenConfigRegistry;
 import net.swofty.type.garden.gui.GardenGuiSupport;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
@@ -14,6 +15,8 @@ import java.util.Map;
 import java.util.Objects;
 
 public class GardenMilestoneService {
+    private static final String SEPARATOR = "§3§l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬";
+
     private Map<String, Object> config = Map.of();
     private final Map<String, CropMilestoneDefinition> cropDefinitions = new LinkedHashMap<>();
     private final Map<String, VisitorMilestoneTrack> visitorTracks = new LinkedHashMap<>();
@@ -111,7 +114,7 @@ public class GardenMilestoneService {
             && updatedProgress >= definition.tiers().get(currentTier).cumulativeAmount()) {
             MilestoneTier unlocked = definition.tiers().get(currentTier);
             unlockedTiers.add(unlocked);
-            awardMilestone(player, unlocked, definition.displayName(), "Crop");
+            awardMilestone(player, unlocked, definition.displayName());
             currentTier++;
         }
 
@@ -144,7 +147,7 @@ public class GardenMilestoneService {
             && updatedProgress >= track.tiers().get(currentTier).cumulativeAmount()) {
             MilestoneTier unlocked = track.tiers().get(currentTier);
             unlockedTiers.add(unlocked);
-            awardMilestone(player, unlocked, track.displayName(), "Visitor");
+            awardMilestone(player, unlocked, track.displayName());
             currentTier++;
         }
 
@@ -183,15 +186,17 @@ public class GardenMilestoneService {
         return buildProgress(progress, completedTiers, track.tiers());
     }
 
-    private void awardMilestone(SkyBlockPlayer player, MilestoneTier tier, String displayName, String category) {
-        GardenData.GardenCoreData core = GardenGuiSupport.core(player);
-        core.setExperience(core.getExperience() + tier.gardenXp());
+    private void awardMilestone(SkyBlockPlayer player, MilestoneTier tier, String displayName) {
+        player.sendMessage(SEPARATOR);
+        player.sendMessage("  §b§lGARDEN MILESTONE §3" + displayName + " §8" + (tier.tier() - 1) + "➜§3" + tier.tier());
+        player.sendMessage("");
+        player.sendMessage("  §a§lREWARDS");
+        player.sendMessage("    §8+§3" + StringUtility.commaify(tier.farmingXp()) + " §7Farming XP");
+        player.sendMessage("    §8+§2" + tier.gardenXp() + " §7Garden Experience");
+        player.sendMessage("    §8+§b" + tier.skyblockXp() + " SkyBlock XP");
+        player.sendMessage(SEPARATOR);
         player.getSkills().increase(player, SkillCategories.FARMING, (double) tier.farmingXp());
-
-        player.sendMessage("§a" + category + " Milestone §e" + displayName + " §7reached Tier §6"
-            + StringUtility.getAsRomanNumeral(tier.tier()) + "§7!");
-        player.sendMessage("§8+§3" + StringUtility.commaify(tier.farmingXp()) + " Farming XP §8| §2+"
-            + tier.gardenXp() + " Garden XP");
+        GardenServices.levels().addExperience(player, tier.gardenXp());
         player.playSuccessSound();
     }
 

@@ -391,10 +391,11 @@ registry:
   - id: carpenter
     display_name: Carpenter
     rarity: RARE
+    garden_level: 7
     wanted_items:
       - MELON_SLICE
       - COCOA_BEANS
-    guaranteed_rewards:
+    unique_rewards:
       - { type: ITEM, key: GREENHOUSE_BLUEPRINT, amount: 1, first_visit_only: true }
   - id: chantelle
     display_name: Chantelle

@@ -1,12 +1,14 @@
 crop_groups:
   small_30:
     thresholds: [ 30, 50, 80, 200, 350, 700, 1500, 2500, 3500, 5000, 6500, 8000, 10000, 20000, 35000, 50000, 75000, 100000, 175000, 250000, 325000, 400000, 500000, 650000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000 ]
+  moonflower:
+    thresholds: [ 30, 50, 80, 200, 700, 700, 1500, 2500, 3500, 5000, 6500, 8000, 10000, 20000, 35000, 50000, 75000, 100000, 175000, 250000, 325000, 400000, 500000, 650000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000, 800000 ]
   large_60:
     thresholds: [ 60, 100, 160, 400, 700, 1400, 3000, 5000, 7000, 10000, 13000, 16000, 20000, 40000, 70000, 100000, 150000, 200000, 350000, 500000, 650000, 800000, 1000000, 1300000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000, 1600000 ]
   large_90:
-    thresholds: [ 90, 150, 250, 600, 1000, 2000, 4000, 6000, 9000, 12000, 15000, 18000, 22000, 44000, 77000, 110000, 165000, 220000, 385000, 550000, 715000, 880000, 1100000, 1430000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000 ]
+    thresholds: [ 90, 150, 240, 600, 1050, 2100, 4500, 7500, 10500, 15000, 19500, 24000, 30000, 60000, 105000, 150000, 225000, 300000, 525000, 750000, 1125000, 1200000, 1350000, 1950000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000, 2400000 ]
   large_100:
-    thresholds: [ 100, 150, 250, 500, 1000, 2000, 4000, 6000, 9000, 12000, 15000, 18000, 22000, 44000, 77000, 110000, 165000, 220000, 385000, 550000, 715000, 880000, 1100000, 1430000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000, 1760000 ]
+    thresholds: [ 100, 150, 250, 500, 1000, 2000, 4500, 9000, 12000, 15000, 20000, 25000, 35000, 70000, 120000, 180000, 250000, 350000, 600000, 850000, 1100000, 1400000, 1800000, 2200000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000, 2600000 ]
   large_150:
     thresholds: [ 150, 250, 400, 1000, 1750, 3500, 7500, 12500, 17500, 25000, 32500, 40000, 50000, 100000, 175000, 250000, 375000, 500000, 875000, 1250000, 1625000, 2000000, 2500000, 3250000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000 ]
 
@@ -54,7 +56,7 @@ crop_milestones:
   - id: MOONFLOWER
     display_name: Moonflower
     icon: MOONFLOWER
-    group: small_30
+    group: moonflower
   - id: SUNFLOWER
     display_name: Sunflower
     icon: SUNFLOWER
@@ -154,32 +156,32 @@ visitor_tracks:
     icon: WHEAT
     tiers:
       - { tier: 1, amount: 1, farming_xp: 500, garden_xp: 30, skyblock_xp: 3 }
-      - { tier: 2, amount: 4, farming_xp: 1000, garden_xp: 60, skyblock_xp: 3 }
-      - { tier: 3, amount: 5, farming_xp: 2000, garden_xp: 90, skyblock_xp: 3 }
-      - { tier: 4, amount: 10, farming_xp: 3000, garden_xp: 120, skyblock_xp: 3 }
-      - { tier: 5, amount: 10, farming_xp: 5000, garden_xp: 150, skyblock_xp: 3 }
-      - { tier: 6, amount: 20, farming_xp: 7500, garden_xp: 180, skyblock_xp: 3 }
-      - { tier: 7, amount: 25, farming_xp: 15000, garden_xp: 210, skyblock_xp: 3 }
-      - { tier: 8, amount: 75, farming_xp: 20000, garden_xp: 240, skyblock_xp: 3 }
-      - { tier: 9, amount: 100, farming_xp: 25000, garden_xp: 270, skyblock_xp: 3 }
-      - { tier: 10, amount: 150, farming_xp: 30000, garden_xp: 300, skyblock_xp: 3 }
-      - { tier: 11, amount: 250, farming_xp: 30000, garden_xp: 330, skyblock_xp: 3 }
-      - { tier: 12, amount: 350, farming_xp: 30000, garden_xp: 360, skyblock_xp: 3 }
-      - { tier: 13, amount: 500, farming_xp: 30000, garden_xp: 390, skyblock_xp: 3 }
-      - { tier: 14, amount: 500, farming_xp: 30000, garden_xp: 420, skyblock_xp: 3 }
-      - { tier: 15, amount: 500, farming_xp: 30000, garden_xp: 450, skyblock_xp: 3 }
-      - { tier: 16, amount: 500, farming_xp: 30000, garden_xp: 480, skyblock_xp: 3 }
-      - { tier: 17, amount: 500, farming_xp: 30000, garden_xp: 510, skyblock_xp: 3 }
-      - { tier: 18, amount: 500, farming_xp: 30000, garden_xp: 540, skyblock_xp: 3 }
-      - { tier: 19, amount: 500, farming_xp: 30000, garden_xp: 570, skyblock_xp: 3 }
-      - { tier: 20, amount: 500, farming_xp: 30000, garden_xp: 600, skyblock_xp: 3 }
-      - { tier: 21, amount: 500, farming_xp: 30000, garden_xp: 630, skyblock_xp: 3 }
-      - { tier: 22, amount: 500, farming_xp: 30000, garden_xp: 660, skyblock_xp: 3 }
-      - { tier: 23, amount: 500, farming_xp: 30000, garden_xp: 690, skyblock_xp: 3 }
-      - { tier: 24, amount: 500, farming_xp: 30000, garden_xp: 720, skyblock_xp: 3 }
-      - { tier: 25, amount: 500, farming_xp: 30000, garden_xp: 750, skyblock_xp: 3 }
-      - { tier: 26, amount: 500, farming_xp: 30000, garden_xp: 780, skyblock_xp: 3 }
-      - { tier: 27, amount: 500, farming_xp: 30000, garden_xp: 810, skyblock_xp: 3 }
-      - { tier: 28, amount: 500, farming_xp: 30000, garden_xp: 840, skyblock_xp: 3 }
-      - { tier: 29, amount: 500, farming_xp: 30000, garden_xp: 870, skyblock_xp: 3 }
-      - { tier: 30, amount: 500, farming_xp: 30000, garden_xp: 900, skyblock_xp: 3 }
+      - { tier: 2, amount: 1, farming_xp: 1000, garden_xp: 60, skyblock_xp: 3 }
+      - { tier: 3, amount: 1, farming_xp: 2000, garden_xp: 90, skyblock_xp: 3 }
+      - { tier: 4, amount: 2, farming_xp: 3000, garden_xp: 120, skyblock_xp: 3 }
+      - { tier: 5, amount: 3, farming_xp: 5000, garden_xp: 150, skyblock_xp: 3 }
+      - { tier: 6, amount: 5, farming_xp: 7500, garden_xp: 180, skyblock_xp: 3 }
+      - { tier: 7, amount: 6, farming_xp: 15000, garden_xp: 210, skyblock_xp: 3 }
+      - { tier: 8, amount: 19, farming_xp: 20000, garden_xp: 240, skyblock_xp: 3 }
+      - { tier: 9, amount: 25, farming_xp: 25000, garden_xp: 270, skyblock_xp: 3 }
+      - { tier: 10, amount: 37, farming_xp: 30000, garden_xp: 300, skyblock_xp: 3 }
+      - { tier: 11, amount: 63, farming_xp: 30000, garden_xp: 330, skyblock_xp: 3 }
+      - { tier: 12, amount: 87, farming_xp: 30000, garden_xp: 360, skyblock_xp: 3 }
+      - { tier: 13, amount: 125, farming_xp: 30000, garden_xp: 390, skyblock_xp: 3 }
+      - { tier: 14, amount: 125, farming_xp: 30000, garden_xp: 420, skyblock_xp: 3 }
+      - { tier: 15, amount: 125, farming_xp: 30000, garden_xp: 450, skyblock_xp: 3 }
+      - { tier: 16, amount: 125, farming_xp: 30000, garden_xp: 480, skyblock_xp: 3 }
+      - { tier: 17, amount: 125, farming_xp: 30000, garden_xp: 510, skyblock_xp: 3 }
+      - { tier: 18, amount: 125, farming_xp: 30000, garden_xp: 540, skyblock_xp: 3 }
+      - { tier: 19, amount: 125, farming_xp: 30000, garden_xp: 570, skyblock_xp: 3 }
+      - { tier: 20, amount: 125, farming_xp: 30000, garden_xp: 600, skyblock_xp: 3 }
+      - { tier: 21, amount: 125, farming_xp: 30000, garden_xp: 630, skyblock_xp: 3 }
+      - { tier: 22, amount: 125, farming_xp: 30000, garden_xp: 660, skyblock_xp: 3 }
+      - { tier: 23, amount: 125, farming_xp: 30000, garden_xp: 690, skyblock_xp: 3 }
+      - { tier: 24, amount: 125, farming_xp: 30000, garden_xp: 720, skyblock_xp: 3 }
+      - { tier: 25, amount: 125, farming_xp: 30000, garden_xp: 750, skyblock_xp: 3 }
+      - { tier: 26, amount: 125, farming_xp: 30000, garden_xp: 780, skyblock_xp: 3 }
+      - { tier: 27, amount: 125, farming_xp: 30000, garden_xp: 810, skyblock_xp: 3 }
+      - { tier: 28, amount: 125, farming_xp: 30000, garden_xp: 840, skyblock_xp: 3 }
+      - { tier: 29, amount: 125, farming_xp: 30000, garden_xp: 870, skyblock_xp: 3 }
+      - { tier: 30, amount: 125, farming_xp: 30000, garden_xp: 900, skyblock_xp: 3 }

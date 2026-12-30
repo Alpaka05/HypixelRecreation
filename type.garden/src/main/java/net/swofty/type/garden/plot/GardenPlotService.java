@@ -13,6 +13,7 @@ import net.swofty.type.garden.config.GardenRegion;
 import net.swofty.type.garden.user.SkyBlockGarden;
 import net.swofty.type.garden.world.GardenAssetRegistry;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -85,6 +86,10 @@ public class GardenPlotService {
         return plot.defaultUnlocked() || coreData.getUnlockedPlots().contains(plot.id());
     }
 
+    public @Nullable GardenPlotDefinition getPlot(String id) {
+        return plots.get(id);
+    }
+
     public GardenPlotDefinition getPlotAt(Point point) {
         for (GardenPlotDefinition definition : plots.values()) {
             if (definition.region().contains(point)) {
@@ -116,6 +121,10 @@ public class GardenPlotService {
             return future;
         }
 
+        if (!GardenAssetRegistry.hasBarnSkinSchematic(definition)) {
+            future.completeExceptionally(new IllegalStateException("This Barn Skin is not installed"));
+            return future;
+        }
         Schematic schematic = GardenAssetRegistry.getBarnSkinSchematic(definition);
         int delayTicks = Math.max(1, Math.round((30f * 20f) / barnSwapRegion.width()));
         final int[] currentX = {barnSwapRegion.minX()};
@@ -177,6 +186,19 @@ public class GardenPlotService {
         }
         skins.sort(Comparator.comparing(GardenBarnSkinDefinition::id));
         return skins;
+    }
+
+    /** The price rises with every plot unlocked in the same ring, one ring after the other. */
+    public Cost getCost(GardenPlotDefinition plot, GardenData.GardenCoreData core) {
+        List<GardenPlotDefinition> priced = plots.values().stream().filter(other -> !other.defaultUnlocked()).toList();
+        long before = priced.stream().filter(other -> other.group().compareTo(plot.group()) < 0).count();
+        long unlocked = priced.stream().filter(other -> other.group().equals(plot.group()) && core.getUnlockedPlots().contains(other.id())).count();
+        Map<String, Object> requirements = GardenConfigRegistry.getSection(GardenConfigRegistry.getConfig("plots.yml"), "unlock_requirements");
+        Map<String, Object> cost = GardenConfigRegistry.getMapList(requirements, "cost_curve").get((int) (before + unlocked));
+        return new Cost(GardenConfigRegistry.getString(cost, "item", "COMPOST"), GardenConfigRegistry.getInt(cost, "amount", 1));
+    }
+
+    public record Cost(String item, int amount) {
     }
 
     public List<GardenPlotDefinition> getPlots() {

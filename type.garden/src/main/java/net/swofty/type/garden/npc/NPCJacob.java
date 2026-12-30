@@ -1,7 +1,7 @@
 package net.swofty.type.garden.npc;
 
-import net.swofty.type.garden.gui.GUIJacobSFarmingContests;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
+import net.swofty.type.skyblockgeneric.gui.inventories.farming.GUIJacobContests;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCJacob extends AbstractGardenNpc {
@@ -22,7 +22,7 @@ public class NPCJacob extends AbstractGardenNpc {
             setDialogue(player, "hello").thenRun(() -> markSpoken(player));
             return;
         }
-        player.openView(new GUIJacobSFarmingContests());
+        player.openView(new GUIJacobContests());
     }
 
     @Override

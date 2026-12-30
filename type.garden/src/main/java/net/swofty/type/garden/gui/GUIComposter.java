@@ -85,7 +85,7 @@ public class GUIComposter extends StatelessView {
             "§7Cost Reduction: §e" + data.getUpgrades().getOrDefault("cost_reduction", 0),
             "",
             "§eClick to view upgrades!"
-        ));
+        ), (click, c) -> c.push(new GUIComposterUpgrades()));
 
         layout.slot(39, ItemStackCreator.getStack(
             "§aInsert Crops from Sacks",

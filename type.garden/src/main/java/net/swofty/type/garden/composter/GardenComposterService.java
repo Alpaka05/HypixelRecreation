@@ -11,7 +11,7 @@ public class GardenComposterService {
     private final Map<String, Map<String, Object>> branches = new HashMap<>();
     private final Map<String, Double> organicMatterValues = new HashMap<>();
     private final Map<String, Double> fuelValues = new HashMap<>();
-    private List<Map<String, Object>> upgradeTiers = List.of();
+    private Map<String, Object> upgrades = Map.of();
 
     public void reload() {
         config = GardenConfigRegistry.getConfig("composter.yml");
@@ -31,7 +31,7 @@ public class GardenComposterService {
         GardenConfigRegistry.getSection(config, "fuel_values")
             .forEach((key, value) -> fuelValues.put(key, Double.parseDouble(String.valueOf(value))));
 
-        upgradeTiers = GardenConfigRegistry.getMapList(config, "upgrade_tiers");
+        upgrades = GardenConfigRegistry.getSection(config, "upgrades");
     }
 
     public long getBaseProductionSeconds() {
@@ -78,8 +78,14 @@ public class GardenComposterService {
         return multiDropTier * 0.03D;
     }
 
-    public List<Map<String, Object>> getUpgradeTiers() {
-        return upgradeTiers;
+    /** @return the costs of a tier, empty above the last one */
+    public Map<String, Object> getUpgrade(String branch, int tier) {
+        return GardenConfigRegistry.getMapList(upgrades, branch).stream()
+            .filter(entry -> GardenConfigRegistry.getInt(entry, "tier", 0) == tier).findFirst().orElse(Map.of());
+    }
+
+    public int getMaximumTier(String branch) {
+        return GardenConfigRegistry.getMapList(upgrades, branch).size();
     }
 
     public int getBranchUnlockGardenLevel(String branch) {

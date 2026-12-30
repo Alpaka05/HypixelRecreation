@@ -1,4 +1,10 @@
 unlock_garden_level: 7
+growth_cycle_hours: 4
+unique_crop_bonus:
+  per_crop_percent: 2.5
+  maximum_crops: 10
+starting_slots: 16
+decay_hours: 72
 unlock_visitor: CARPENTER
 unlock_item: GREENHOUSE_BLUEPRINT
 greenhouse_unlock_costs:
@@ -11,103 +17,99 @@ ethereal_vine_chances:
   RARE: 0.25
   EPIC: 0.30
   LEGENDARY: 0.40
-harvest_bounty:
-  - BURROWING_SPORES
-  - ETHEREAL_VINE
-  - EVERGREEN_GARDEN_CHIP
-  - IRIDIUM
-  - OVERGROWN_GRASS
-  - SYNTHESIS_GARDEN_CHIP
 crops:
   - id: WHEAT
     base_yield:
-      WHEAT: 128
-      SEEDS: 1
+      WHEAT: 72
     growth_cycles: 8
-    buffs:
-      - HARVEST_BOOST_20
+    effects:
+      - HARVEST_BOOST
   - id: CARROT
     base_yield:
-      CARROT: 280
+      CARROT: 175
     growth_cycles: 8
-    buffs:
-      - XP_BOOST_20
+    effects:
+      - XP_BOOST
   - id: POTATO
     base_yield:
-      POTATO: 240
+      POTATO: 150
     growth_cycles: 8
-    buffs:
+    effects:
       - IMMUNITY
   - id: PUMPKIN
     base_yield:
-      PUMPKIN: 108
+      PUMPKIN: 68
     growth_cycles: 11
-    buffs:
+    effects:
       - BONUS_DROPS
   - id: SUGAR_CANE
     base_yield:
-      SUGAR_CANE: 160
+      SUGAR_CANE: 136
     growth_cycles: 8
-    buffs:
-      - IMPROVED_XP_BOOST_30
-      - HARVEST_LOSS_20
+    effects:
+      - IMPROVED_XP_BOOST
+      - HARVEST_LOSS
   - id: MELON_SLICE
     base_yield:
-      MELON_SLICE: 512
+      MELON_SLICE: 320
     growth_cycles: 11
-    buffs:
-      - IMPROVED_WATER_RETAIN_100
+    effects:
+      - IMPROVED_WATER_RETAIN
   - id: CACTUS
+    surface: SAND
     base_yield:
-      CACTUS: 120
+      CACTUS: 132
     growth_cycles: 8
-    buffs:
-      - IMPROVED_WATER_RETAIN_100
-      - HARVEST_LOSS_20
+    effects:
+      - IMPROVED_WATER_RETAIN
+      - HARVEST_LOSS
   - id: COCOA_BEANS
     base_yield:
-      COCOA_BEANS: 160
+      COCOA_BEANS: 120
     growth_cycles: 6
-    buffs:
+    effects:
       - IMMUNITY
   - id: RED_MUSHROOM
+    surface: MYCELIUM
     base_yield:
-      RED_MUSHROOM: 121
+      RED_MUSHROOM: 30
     growth_cycles: 6
-    buffs:
-      - IMPROVED_HARVEST_BOOST_30
-      - WATER_DRAIN_30
+    effects:
+      - IMPROVED_HARVEST_BOOST
+      - WATER_DRAIN
   - id: BROWN_MUSHROOM
+    surface: MYCELIUM
     base_yield:
-      BROWN_MUSHROOM: 121
+      BROWN_MUSHROOM: 30
     growth_cycles: 6
-    buffs:
-      - IMPROVED_HARVEST_BOOST_30
-      - WATER_DRAIN_30
+    effects:
+      - IMPROVED_HARVEST_BOOST
+      - WATER_DRAIN
   - id: NETHER_WART
+    surface: SOUL_SAND
     base_yield:
-      NETHER_WART: 240
+      NETHER_WART: 108
     growth_cycles: 8
-    buffs:
-      - IMPROVED_HARVEST_BOOST_30
-      - XP_LOSS_20
+    effects:
+      - IMPROVED_HARVEST_BOOST
+      - XP_LOSS
   - id: SUNFLOWER
     base_yield:
-      SUNFLOWER: 256
+      SUNFLOWER: 232
     growth_cycles: 15
-    buffs:
+    effects:
       - BONUS_DROPS
   - id: MOONFLOWER
     base_yield:
-      MOONFLOWER: 256
+      MOONFLOWER: 232
     growth_cycles: 15
-    buffs:
+    effects:
       - BONUS_DROPS
   - id: WILD_ROSE
     base_yield:
-      WILD_ROSE: 256
+      WILD_ROSE: 200
     growth_cycles: 15
-    buffs:
+    effects:
       - EFFECT_SPREAD
 dna_milestones:
   - level: 1
