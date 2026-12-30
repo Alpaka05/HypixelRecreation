@@ -14,7 +14,7 @@ public class ActionPlayerSetupMining implements HypixelEventClass {
     public void onSpawn(PlayerSpawnEvent event) {
         var player = event.getPlayer();
 
-        if (HypixelConst.isIslandServer()) return;
+        if (HypixelConst.isIslandServer() || HypixelConst.isGarden()) return;
 
         player.getAttribute(Attribute.BLOCK_BREAK_SPEED).clearModifiers();
         player.getAttribute(Attribute.BLOCK_BREAK_SPEED).setBaseValue(0D);
