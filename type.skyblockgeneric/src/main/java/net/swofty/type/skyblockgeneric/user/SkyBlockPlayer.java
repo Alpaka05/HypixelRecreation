@@ -393,6 +393,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return AccessoryPower.total(getAccessoryBag().getAllAccessories(), getAbiphoneContacts(), isInsideDungeon());
     }
 
+    public int getTuningPoints() {
+        return AccessoryPower.tuningPoints(getAccessoryBag().getAllAccessories(), getMagicalPower());
+    }
+
     public int getAbiphoneContacts() {
         return Stream.of(getAllInventoryItems())
                 .filter(item -> item.hasComponent(AbiphoneComponent.class))

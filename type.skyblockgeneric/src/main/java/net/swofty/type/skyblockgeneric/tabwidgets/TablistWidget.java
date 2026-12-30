@@ -30,7 +30,8 @@ public enum TablistWidget {
     REPUTATION("Reputation", Material.GOLDEN_HELMET, "Shows faction reputation."), TROPHY_FISH("Trophy Fish", Material.TROPICAL_FISH, "Shows Trophy Fishing progress."),
     MINIONS("Minions", Material.COBBLESTONE, "Shows placed Minions."), TRAPPER("Trapper", Material.OAK_TRAPDOOR, "Shows pelts and the tracked animal."),
     FROZEN_CORPSES("Frozen Corpses", Material.SKELETON_SKULL, "Shows Frozen Corpses in the current mineshaft."), BARRY("Barry", Material.PLAYER_HEAD, "Barry is the best mayor SkyBlock has ever had."),
-    RIFT("Rift", Material.ENDER_EYE, "Shows Rift information.");
+    RIFT("Rift", Material.ENDER_EYE, "Shows Rift information."),
+    ACCESSORY_BAG("Accessory Bag", Material.HOPPER, "Shows your Accessory Power, selected power, Tuning Points and slots.");
 
     public final String display;
     public final Material material;
@@ -43,7 +44,7 @@ public enum TablistWidget {
     }
 
     public static Set<TablistWidget> available(TablistLocation l) {
-        EnumSet<TablistWidget> out = EnumSet.of(GENERAL_INFO, PROFILE, PET, FIRE_SALES, ELECTION, EVENTS, SKILLS, STATS, BESTIARY, COLLECTIONS, DAILY_QUESTS, EFFECTS, FORGE, PITY, TIMERS, TRACKERS);
+        EnumSet<TablistWidget> out = EnumSet.of(GENERAL_INFO, PROFILE, PET, FIRE_SALES, ELECTION, EVENTS, SKILLS, STATS, BESTIARY, COLLECTIONS, DAILY_QUESTS, EFFECTS, FORGE, PITY, TIMERS, TRACKERS, ACCESSORY_BAG);
         if (EnumSet.of(TablistLocation.HUB, TablistLocation.DUNGEON_HUB, TablistLocation.DWARVEN_MINES,
                 TablistLocation.CRYSTAL_HOLLOWS, TablistLocation.CRIMSON_ISLE).contains(l)) out.add(ESSENCE);
         if (l == TablistLocation.DUNGEON_HUB) out.addAll(EnumSet.of(CATACOMBS, PARTY));

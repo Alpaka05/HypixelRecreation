@@ -149,8 +149,10 @@ class CentauriAccessoryMaximizerTest {
             Rarity rarity = accessory.getAttributeHandler().getRarity();
             assertEquals(rarity != Rarity.DIVINE, accessory.getAttributeHandler().isRecombobulated());
             assertEquals(AccessoryPower.rarityOf(accessory).isAtLeast(Rarity.LEGENDARY),
-                    ItemModifier.STRENGTH_ENRICHMENT.countOn(accessory) == 1);
+                    ItemModifier.ACCESSORY_ENRICHMENT.countOn(accessory) == 1);
         }
+        assertEquals(player.getMagicalPower() / 10 + accessories.stream()
+                .filter(accessory -> AccessoryPower.rarityOf(accessory).isAtLeast(Rarity.LEGENDARY)).count(), player.getTuningPoints());
         assertEquals(1, player.recalculations);
 
         int power = player.getMagicalPower();

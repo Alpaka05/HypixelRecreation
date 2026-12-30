@@ -19,7 +19,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import java.util.List;
 
 public class GUIEnrichmentSwapper extends StatelessView {
-    private static final int[] SLOTS = {11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 31};
+    private static final int[] SLOTS = {11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 30, 32};
 
     @Override
     public ViewConfiguration<DefaultState> configuration() {

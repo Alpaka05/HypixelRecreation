@@ -114,8 +114,6 @@ public enum SkyBlockLevelTask {
     HEART_OF_THE_FOREST(FORAGING, "Heart of the Forest", Material.OAK_SAPLING, "Unlock tiers of the Heart of the Forest.",
             SkyBlockLevelSteps::heartOfTheForest),
 
-    ACCESSORY_BAG_UPGRADES(MISCELLANEOUS, "Accessory Bag Upgrades", Material.REDSTONE_BLOCK, "Buy slots for your Accessory Bag from Jacobus.",
-            SkyBlockLevelSteps::accessoryBagUpgrades),
     CONSUMABLE_ITEMS(MISCELLANEOUS, "Consumable Items", Material.POTION, "Consume items with permanent effects.",
             SkyBlockLevelSteps::consumables),
     TIMECHARMS(MISCELLANEOUS, "Timecharms", Material.CLOCK, "Secure Timecharms in the Rift Gallery.",

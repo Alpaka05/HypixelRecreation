@@ -64,17 +64,18 @@ public enum ItemModifier {
     AMBER_POWER_SCROLL(ItemType.AMBER_POWER_SCROLL, Group.POWER_SCROLL, ItemModifier::hasRightClickAbility, Map.of()),
     OPAL_POWER_SCROLL(ItemType.OPAL_POWER_SCROLL, Group.POWER_SCROLL, ItemModifier::hasRightClickAbility, Map.of()),
 
-    SPEED_ENRICHMENT(ItemType.SPEED_ENRICHMENT, ItemStatistic.SPEED, 1),
-    INTELLIGENCE_ENRICHMENT(ItemType.INTELLIGENCE_ENRICHMENT, ItemStatistic.INTELLIGENCE, 2),
-    CRITICAL_DAMAGE_ENRICHMENT(ItemType.CRITICAL_DAMAGE_ENRICHMENT, ItemStatistic.CRITICAL_DAMAGE, 1),
-    CRITICAL_CHANCE_ENRICHMENT(ItemType.CRITICAL_CHANCE_ENRICHMENT, ItemStatistic.CRITICAL_CHANCE, 1),
-    STRENGTH_ENRICHMENT(ItemType.STRENGTH_ENRICHMENT, ItemStatistic.STRENGTH, 1),
-    DEFENSE_ENRICHMENT(ItemType.DEFENSE_ENRICHMENT, ItemStatistic.DEFENSE, 1),
-    HEALTH_ENRICHMENT(ItemType.HEALTH_ENRICHMENT, ItemStatistic.HEALTH, 3),
-    MAGIC_FIND_ENRICHMENT(ItemType.MAGIC_FIND_ENRICHMENT, ItemStatistic.MAGIC_FIND, 0.5),
-    FEROCITY_ENRICHMENT(ItemType.FEROCITY_ENRICHMENT, ItemStatistic.FEROCITY, 0.3),
-    SEA_CREATURE_CHANCE_ENRICHMENT(ItemType.SEA_CREATURE_CHANCE_ENRICHMENT, ItemStatistic.SEA_CREATURE_CHANCE, 0.3),
-    ATTACK_SPEED_ENRICHMENT(ItemType.ATTACK_SPEED_ENRICHMENT, ItemStatistic.BONUS_ATTACK_SPEED, 0.5),
+    ACCESSORY_ENRICHMENT(ItemType.ACCESSORY_ENRICHMENT),
+    SPEED_ENRICHMENT(ItemType.SPEED_ENRICHMENT),
+    INTELLIGENCE_ENRICHMENT(ItemType.INTELLIGENCE_ENRICHMENT),
+    CRITICAL_DAMAGE_ENRICHMENT(ItemType.CRITICAL_DAMAGE_ENRICHMENT),
+    CRITICAL_CHANCE_ENRICHMENT(ItemType.CRITICAL_CHANCE_ENRICHMENT),
+    STRENGTH_ENRICHMENT(ItemType.STRENGTH_ENRICHMENT),
+    DEFENSE_ENRICHMENT(ItemType.DEFENSE_ENRICHMENT),
+    HEALTH_ENRICHMENT(ItemType.HEALTH_ENRICHMENT),
+    MAGIC_FIND_ENRICHMENT(ItemType.MAGIC_FIND_ENRICHMENT),
+    FEROCITY_ENRICHMENT(ItemType.FEROCITY_ENRICHMENT),
+    SEA_CREATURE_CHANCE_ENRICHMENT(ItemType.SEA_CREATURE_CHANCE_ENRICHMENT),
+    ATTACK_SPEED_ENRICHMENT(ItemType.ATTACK_SPEED_ENRICHMENT),
 
     FIRST_MASTER_STAR(ItemType.FIRST_MASTER_STAR, 1, 300),
     SECOND_MASTER_STAR(ItemType.SECOND_MASTER_STAR, 2, 350),
@@ -135,8 +136,8 @@ public enum ItemModifier {
         this(item, 1, group, applicableTo, statistics, 0);
     }
 
-    ItemModifier(ItemType item, ItemStatistic statistic, double amount) {
-        this(item, Group.ENRICHMENT, ItemModifier::isEnrichable, Map.of(statistic, amount));
+    ItemModifier(ItemType item) {
+        this(item, Group.ENRICHMENT, ItemModifier::isEnrichable, Map.of());
     }
 
     ItemModifier(ItemType item, int star, int levelCost) {
@@ -241,7 +242,8 @@ public enum ItemModifier {
 
     private static boolean isEnrichable(SkyBlockItem item) {
         ItemAttributeHandler handler = item.getAttributeHandler();
-        return item.hasComponent(AccessoryComponent.class) && handler.getEffectiveRarity().isAtLeast(Rarity.LEGENDARY);
+        return item.hasComponent(AccessoryComponent.class) && handler.getEffectiveRarity().isAtLeast(Rarity.LEGENDARY)
+                && appliedOf(item, Group.ENRICHMENT) == null;
     }
 
     private static boolean hasRightClickAbility(SkyBlockItem item) {

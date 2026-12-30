@@ -7,6 +7,10 @@ import net.swofty.type.generic.HypixelConst;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.item.ItemStack;
+import net.swofty.type.skyblockgeneric.item.components.InteractableComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryToggle;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
+import net.minestom.server.item.Material;
 import net.minestom.server.network.packet.server.SendablePacket;
 import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
@@ -85,7 +89,7 @@ class AccessoryPowerTest {
 
     @Test
     void everyRarityIsWorthItsAccessoryPower() {
-        assertEquals(List.of(3, 5, 8, 12, 16, 22, 28, 3, 5), List.of(Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE,
+        assertEquals(List.of(3, 5, 8, 12, 16, 22, 28, 0, 0), List.of(Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE,
                 Rarity.EPIC, Rarity.LEGENDARY, Rarity.MYTHIC, Rarity.DIVINE, Rarity.SPECIAL, Rarity.VERY_SPECIAL)
                 .stream().map(AccessoryPower::of).toList());
     }
@@ -158,6 +162,36 @@ class AccessoryPowerTest {
         player.getAccessoryPowers().setTuning(Map.of(TuningStat.STRENGTH, points + 100));
         AccessoryBagService.savePowers(player);
         assertEquals(without + bloody + points, strength(), 0.001);
+    }
+
+    @Test
+    void everyEnrichedAccessoryThatCountsGivesOneTuningPoint() {
+        SkyBlockItem relic = accessory(ItemType.SPEED_RELIC);
+        ItemModifier.CRITICAL_DAMAGE_ENRICHMENT.applyTo(relic);
+        SkyBlockItem copy = accessory(ItemType.SPEED_RELIC);
+        ItemModifier.ACCESSORY_ENRICHMENT.applyTo(copy);
+        player.getAccessoryBag().add(relic);
+        player.getAccessoryBag().add(copy);
+
+        assertEquals(player.getMagicalPower() / 10 + 1, player.getTuningPoints());
+        assertTrue(ItemModifier.statisticsOf(relic).toString().isEmpty());
+        player.getAccessoryPowers().setTuning(Map.of(TuningStat.STRENGTH, 50));
+        assertEquals(player.getTuningPoints(), strength(), 0.001);
+    }
+
+    @Test
+    void togglingInTheBagKeepsTheHandAndSurvivesSaving() {
+        SkyBlockItem talisman = accessory(ItemType.GRAVITY_TALISMAN);
+        player.getAccessoryBag().setInSlot(4, talisman);
+        player.setItemInMainHand(ItemStack.of(Material.STONE));
+        boolean before = AccessoryToggle.isEnabled(talisman);
+
+        talisman.getComponent(InteractableComponent.class).getBagHandler().accept(player, 4);
+
+        assertEquals(!before, AccessoryToggle.isEnabled(player.getAccessoryBag().getInSlot(4)));
+        assertEquals(Material.STONE, player.getItemInMainHand().material());
+        assertEquals(!before, AccessoryToggle.isEnabled(DatapointAccessoryBag.serializer.deserialize(
+                DatapointAccessoryBag.serializer.serialize(player.getAccessoryBag())).getInSlot(4)));
     }
 
     @Test

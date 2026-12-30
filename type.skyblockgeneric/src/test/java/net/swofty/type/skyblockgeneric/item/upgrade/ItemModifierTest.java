@@ -185,10 +185,11 @@ class ItemModifierTest {
 
         SkyBlockItem enriched = combine(legendary, ItemType.STRENGTH_ENRICHMENT);
         assertNull(combine(enriched, ItemType.STRENGTH_ENRICHMENT));
-        assertEquals(1, ItemModifier.statisticsOf(enriched).getOverall(ItemStatistic.STRENGTH));
-        ItemStatistics replaced = ItemModifier.statisticsOf(combine(enriched, ItemType.HEALTH_ENRICHMENT));
-        assertEquals(0, replaced.getOverall(ItemStatistic.STRENGTH));
-        assertEquals(3, replaced.getOverall(ItemStatistic.HEALTH));
+        assertNull(combine(enriched, ItemType.ACCESSORY_ENRICHMENT), "one enrichment per accessory");
+        assertEquals(0, ItemModifier.statisticsOf(enriched).getOverall(ItemStatistic.STRENGTH));
+        assertEquals(1, player.getTuningPoints());
+        player.getAccessoryBag().setInSlot(0, enriched);
+        assertEquals(2, player.getTuningPoints());
     }
 
     @Test

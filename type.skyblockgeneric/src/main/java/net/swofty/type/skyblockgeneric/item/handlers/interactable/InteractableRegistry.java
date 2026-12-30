@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIDungeonAccessory;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
@@ -58,14 +59,17 @@ public class InteractableRegistry {
                 (player, skyBlockItem) -> player.openView(new GUIEnrichmentSwapper())
         ).build());
         register("ACCESSORY_TOGGLE_INTERACT", InteractableItemConfig.builder()
-                .rightClickHandler(AccessoryToggle::toggle).build());
+                .rightClickHandler(AccessoryToggle::toggle)
+                .bagHandler((player, slot) -> AccessoryToggle.toggle(player, AccessoryBagService.configurable(player, slot), slot)).build());
         register("DUNGEON_ACCESSORY_INTERACT", InteractableItemConfig.builder()
-                .rightClickHandler(GUIDungeonAccessory::open).build());
+                .rightClickHandler(GUIDungeonAccessory::open)
+                .bagHandler((player, slot) -> GUIDungeonAccessory.open(player, AccessoryBagService.configurable(player, slot), slot)).build());
         register("RELIC_MAGNET_INTERACT", InteractableItemConfig.builder()
                 .rightClickHandler(SpiderRelics::pointToNearest).build());
         register("VINYL_SET_INTERACT", InteractableItemConfig.builder().rightClickHandler(VinylSet::fill).build());
         register("PERSONAL_AUTOMATION_INTERACT", InteractableItemConfig.builder()
-                .rightClickHandler(GUIPersonalAutomation::open).build());
+                .rightClickHandler(GUIPersonalAutomation::open)
+                .bagHandler((player, slot) -> GUIPersonalAutomation.open(player, AccessoryBagService.configurable(player, slot), slot)).build());
         registerBaitBox("COMMON", ItemType.COMMON_BAIT);
         registerBaitBox("UNCOMMON", ItemType.UNCOMMON_BAIT);
         registerBaitBox("RARE", ItemType.RARE_BAIT);

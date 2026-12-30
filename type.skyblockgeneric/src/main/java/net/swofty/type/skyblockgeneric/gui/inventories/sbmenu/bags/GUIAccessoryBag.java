@@ -22,6 +22,7 @@ import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.recipe.GUIRecipe;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.InteractableComponent;
 import net.swofty.type.skyblockgeneric.item.crafting.SkyBlockRecipe;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -35,6 +36,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiConsumer;
 
 /**
  * Every accessory line has one place, which shows the accessory in the bag or, as gray dye, the one that is missing.
@@ -133,19 +135,26 @@ public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry
         footer.add(Text.empty());
         if (locked) footer.add(Text.key("gui_sbmenu.bags.accessory.no_slot"));
         if (entry.bagSlot() != null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_remove"));
-        if (recipeOf(entry) != null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_recipes"));
+        if (recipeOf(entry) != null && bagHandler(entry) == null) footer.add(Text.key("gui_sbmenu.bags.accessory.click_recipes"));
         return footer.size() == 1 ? item : ItemStacks.appendLore(item, footer);
     }
 
     @Override
     protected void onItemClick(ClickContext<State> click, ViewContext ctx, Entry entry, int index) {
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
+        boolean stored = entry.bagSlot() != null && player.getAccessoryBag().getInSlot(entry.bagSlot()) == entry.accessory();
         if (isRightClick(click.click())) {
+            BiConsumer<SkyBlockPlayer, Integer> handler = stored ? bagHandler(entry) : null;
+            if (handler != null) {
+                handler.accept(player, entry.bagSlot());
+                ctx.session(State.class).refresh();
+                return;
+            }
             ItemType recipe = recipeOf(entry);
             if (recipe != null) ctx.push(new GUIRecipe(recipe));
             return;
         }
-        if (entry.bagSlot() == null || player.getAccessoryBag().getInSlot(entry.bagSlot()) != entry.accessory()) return;
+        if (!stored) return;
         if (!AccessoryBagService.takeOut(player, entry.bagSlot())) {
             player.sendMessage(Text.key("gui_sbmenu.bags.accessory.msg.inventory_full"));
             return;
@@ -199,6 +208,12 @@ public class GUIAccessoryBag extends StatefulPaginatedView<GUIAccessoryBag.Entry
                     case MISSING_FIRST -> Comparator.comparing((Entry entry) -> entry.bagSlot() != null)
                             .thenComparing(byName);
                 }).toList();
+    }
+
+    /** Accessories in the bag that can be switched or opened do that on a right-click, the others show their recipe. */
+    private static @Nullable BiConsumer<SkyBlockPlayer, Integer> bagHandler(Entry entry) {
+        return entry.bagSlot() != null && entry.accessory().hasComponent(InteractableComponent.class)
+                ? entry.accessory().getComponent(InteractableComponent.class).getBagHandler() : null;
     }
 
     private static @Nullable ItemType recipeOf(Entry entry) {

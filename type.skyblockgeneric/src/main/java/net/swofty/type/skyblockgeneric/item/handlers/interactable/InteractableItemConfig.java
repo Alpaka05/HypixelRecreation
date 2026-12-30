@@ -16,13 +16,17 @@ public class InteractableItemConfig {
     private BiConsumer<SkyBlockPlayer, SkyBlockItem> rightClickHandler;
     private BiConsumer<SkyBlockPlayer, SkyBlockItem> leftClickHandler;
     private BiFunction<SkyBlockPlayer, SkyBlockItem, Boolean> inventoryInteractHandler;
+    /** Right-click on the accessory in this slot of the Accessory Bag. */
+    private BiConsumer<SkyBlockPlayer, Integer> bagHandler;
 
     public InteractableItemConfig(BiConsumer<SkyBlockPlayer, SkyBlockItem> rightClickHandler,
                                   BiConsumer<SkyBlockPlayer, SkyBlockItem> leftClickHandler,
-                                  BiFunction<SkyBlockPlayer, SkyBlockItem, Boolean> inventoryInteractHandler) {
+                                  BiFunction<SkyBlockPlayer, SkyBlockItem, Boolean> inventoryInteractHandler,
+                                  BiConsumer<SkyBlockPlayer, Integer> bagHandler) {
         this.rightClickHandler = rightClickHandler;
         this.leftClickHandler = leftClickHandler;
         this.inventoryInteractHandler = inventoryInteractHandler;
+        this.bagHandler = bagHandler;
     }
 
     public void onRightClick(SkyBlockPlayer player, SkyBlockItem item) {

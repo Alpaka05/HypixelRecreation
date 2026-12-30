@@ -54,6 +54,9 @@ import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
 import net.swofty.type.skyblockgeneric.fishing.ship.FishingShipService;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
 import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
+import net.swofty.type.skyblockgeneric.elections.ElectionManager;
+import net.swofty.type.skyblockgeneric.elections.SkyBlockMayor;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.item.components.ConstantStatisticsComponent;
@@ -104,6 +107,7 @@ import java.util.stream.Collectors;
 public class PlayerStatistics {
     private static final Map<Player, BossBar> barCache = new ConcurrentHashMap<>();
     /** Pet Scores that grant one more Magic Find each. */
+    private static final double PATHFINDER_MAGIC_FIND = 20;
     private static final int[] PET_SCORE_MAGIC_FIND = {10, 25, 50, 75, 100, 130, 175, 225, 275, 325, 375, 450, 500};
 
     private final SkyBlockPlayer player;
@@ -448,7 +452,7 @@ public class PlayerStatistics {
         int accessoryPower = player.getMagicalPower();
         addModifier(modifiers, power.getDisplayName(), power.statistics(accessoryPower),
             StatisticSourceType.THAUMATURGIST_POWER, StatisticModifierType.PROGRESSION, null, Material.LAPIS_LAZULI, null);
-        addModifier(modifiers, "Tuning", tuningStatistics(accessoryPower),
+        addModifier(modifiers, "Tuning", tuningStatistics(),
             StatisticSourceType.TUNING, StatisticModifierType.PROGRESSION, null, Material.COMPARATOR, null);
         modifiers.add(new StatisticModifier("Base Value", Material.NETHER_STAR, null,
             ItemStatistic.getOfAllBaseValues(), StatisticSourceType.INNATE, StatisticModifierType.INNATE, null));
@@ -472,9 +476,8 @@ public class PlayerStatistics {
         return item.hasComponent(ConstantStatisticsComponent.class) || item.hasComponent(AccessoryComponent.class);
     }
 
-    private ItemStatistics tuningStatistics(int accessoryPower) {
-        return TuningStat.statistics(TuningStat.limit(player.getAccessoryPowers().getTuning(),
-                accessoryPower / AccessoryPower.POWER_PER_TUNING_POINT));
+    private ItemStatistics tuningStatistics() {
+        return TuningStat.statistics(TuningStat.limit(player.getAccessoryPowers().getTuning(), player.getTuningPoints()));
     }
 
     private void addItemModifiers(List<StatisticModifier> modifiers, SkyBlockItem item, StatisticSourceType sourceType) {
@@ -618,13 +621,16 @@ public class PlayerStatistics {
         }
         total = ItemStatistics.add(total, CrimsonEquipment.getStatistics(player));
         total = ItemStatistics.add(total, EquipmentEffects.getStatistics(player, enemy));
+        if (ElectionManager.isPerkActive(SkyBlockMayor.Perk.PATHFINDER)) {
+            total = total.addBase(ItemStatistic.MAGIC_FIND, enemy instanceof SlayerBossMob ? 2 * PATHFINDER_MAGIC_FIND : PATHFINDER_MAGIC_FIND);
+        }
         return total;
     }
 
     public void updateAccessoryStatistics() {
         int accessoryPower = player.getMagicalPower();
         List<SkyBlockItem> accessories = player.getEffectiveAccessories();
-        ItemStatistics total = ItemStatistics.add(tuningStatistics(accessoryPower),
+        ItemStatistics total = ItemStatistics.add(tuningStatistics(),
                 player.getAccessoryPowers().getSelected().statistics(accessoryPower));
         for (SkyBlockItem item : accessories) {
             if (!AccessoryToggle.isEnabled(item)) continue;

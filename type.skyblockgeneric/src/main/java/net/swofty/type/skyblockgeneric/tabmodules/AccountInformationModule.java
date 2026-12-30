@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.tabmodules;
 
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -115,6 +116,14 @@ public class AccountInformationModule extends TablistModule {
                 if (quests.isEmpty()) return;
                 entries.add(entry("§e§lFaction Quests:"));
                 for (FactionQuest quest : quests) entries.add(entry(factionQuestLine(quest)));
+            }
+            case ACCESSORY_BAG -> {
+                entries.add(entry("§e§lAccessory Bag:"));
+                entries.add(entry("§f Accessory Power: §6" + StringUtility.commaify(player.getMagicalPower())));
+                entries.add(entry("§f Power: §a" + player.getAccessoryPowers().getSelected().getDisplayName()));
+                entries.add(entry("§f Tuning Points: §e" + player.getTuningPoints()));
+                entries.add(entry("§f Slots: §a" + player.getAccessoryBag().getAccessoryMap().size()
+                        + "§7/§a" + AccessoryBagService.totalSlots(player)));
             }
             default -> { /* No fabricated values for systems without a server-side provider. */ }
         }

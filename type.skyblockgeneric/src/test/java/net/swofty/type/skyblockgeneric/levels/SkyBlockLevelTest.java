@@ -124,7 +124,7 @@ class SkyBlockLevelTest {
                 Map.entry(SkyBlockLevelTask.BANK_UPGRADES, 200), Map.entry(SkyBlockLevelTask.PERSONAL_BANK_UPGRADES, 110),
                 Map.entry(SkyBlockLevelTask.THE_DOJO, 425), Map.entry(SkyBlockLevelTask.HARP_SONGS, 236),
                 Map.entry(SkyBlockLevelTask.COMMUNITY_SHOP_UPGRADES, 120), Map.entry(SkyBlockLevelTask.UPGRADED_RELAYS, 45),
-                Map.entry(SkyBlockLevelTask.ACCESSORY_BAG_UPGRADES, 198), Map.entry(SkyBlockLevelTask.TIMECHARMS, 800),
+                Map.entry(SkyBlockLevelTask.TIMECHARMS, 800),
                 Map.entry(SkyBlockLevelTask.CONSUMABLE_ITEMS, 135), Map.entry(SkyBlockLevelTask.COLLECT_MOB_TYPES, 33),
                 Map.entry(SkyBlockLevelTask.MINING_FIESTA, 200), Map.entry(SkyBlockLevelTask.FISHING_FESTIVAL, 100),
                 Map.entry(SkyBlockLevelTask.JACOBS_CONTEST, 100), Map.entry(SkyBlockLevelTask.SPOOKY_FESTIVAL, 225),

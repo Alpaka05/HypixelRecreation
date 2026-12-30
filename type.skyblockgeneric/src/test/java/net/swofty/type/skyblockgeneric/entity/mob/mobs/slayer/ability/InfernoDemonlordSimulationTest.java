@@ -432,7 +432,7 @@ class InfernoDemonlordSimulationTest {
                 getAccessoryBag().setInSlot(i, finished.get(i));
             }
             getAccessoryPowers().setSelected(BagPower.BLOODY);
-            getAccessoryPowers().setTuning(Map.of(TuningStat.CRIT_DAMAGE, getMagicalPower() / AccessoryPower.POWER_PER_TUNING_POINT));
+            getAccessoryPowers().setTuning(Map.of(TuningStat.CRIT_DAMAGE, getTuningPoints()));
             getStatistics().updateAccessoryStatistics();
         }
 

@@ -6,6 +6,7 @@ import java.util.Set;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -23,9 +24,13 @@ public final class AccessoryToggle {
     }
 
     public static void toggle(SkyBlockPlayer player, SkyBlockItem item) {
+        toggle(player, item, null);
+    }
+
+    public static void toggle(SkyBlockPlayer player, SkyBlockItem item, @Nullable Integer bagSlot) {
         boolean enabled = !isEnabled(item);
         item.getAttribute(ATTRIBUTE).setValue(enabled ? "ON" : "OFF");
-        player.setItemInHand(item);
+        AccessoryBagService.saveConfigurable(player, bagSlot, item);
         player.sendMessage(enabled ? "<a>Enabled your {}!" : "<c>Disabled your {}!", item.getDisplayName());
     }
 
