@@ -1,0 +1,465 @@
+items:
+  - id: JACOBS_TICKET
+    material: paper
+    name: "Jacob's Ticket"
+    rarity: UNCOMMON
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Jacob's Ticket"
+
+  - id: DEAD_PLANT
+    material: dead_bush
+    name: "Dead Plant"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Once full of life, now a reminder of"
+      - "<7>your terrible gardening skills."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Dead Plant"
+
+  - id: PUMPKIN_SEEDS
+    material: pumpkin_seeds
+    name: "Pumpkin Seeds"
+    rarity: COMMON
+    components:
+      - id: "SELLABLE"
+        value: 1.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - A
+            ingredients:
+              A:
+                type: PUMPKIN
+                amount: 1
+            result:
+              type: PUMPKIN_SEEDS
+              amount: 4
+
+  - id: MELON_SEEDS
+    material: melon_seeds
+    name: "Melon Seeds"
+    rarity: COMMON
+    components:
+      - id: "SELLABLE"
+        value: 1.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - A
+            ingredients:
+              A:
+                type: MELON_SLICE
+                amount: 1
+            result:
+              type: MELON_SEEDS
+              amount: 1
+
+  - id: FLINT_AND_STEEL
+    material: flint_and_steel
+    name: "Flint and Steel"
+    rarity: COMMON
+    components:
+      - id: "SELLABLE"
+        value: 1.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - AB
+            ingredients:
+              A:
+                type: IRON_INGOT
+                amount: 1
+              B:
+                type: FLINT
+                amount: 1
+            result:
+              type: FLINT_AND_STEEL
+              amount: 1
+
+  - id: BUCKET
+    material: bucket
+    name: "Bucket"
+    rarity: COMMON
+    components:
+      - id: "SELLABLE"
+        value: 1.0
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - AOA
+              - OAO
+            ingredients:
+              A:
+                type: IRON_INGOT
+                amount: 1
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: BUCKET
+              amount: 1
+
+  - id: HYDRO_CAN_1000
+    material: carrot_on_a_stick
+    name: "HydroCan™ 1000"
+    rarity: COMMON
+    lore:
+      - "<7>Use it on plants in the <a>Greenhouse"
+      - "<7>to keep them watered."
+      - ""
+      - "<6>Ability: Hydrate <e><l>HOLD RIGHT CLICK"
+      - "<7>Aim and hold in the direction of a"
+      - "<2>plant <7>to water it. Dispenses <b>150"
+      - "<7>water per second."
+      - ""
+      - "<6>Ability: Fill <e><l>RIGHT CLICK"
+      - "<7>When aiming at a water source, fills"
+      - "<7>your can back up with water."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "HydroCan™ 1000"
+      - id: "EXTRA_RARITY"
+        display: "WATERING CAN"
+      - id: LORE_UPDATE
+        handler_id: WATERING_CAN
+
+  - id: HYDRO_CAN_TURBO_2000
+    material: carrot_on_a_stick
+    name: "HydroCan™ Turbo 2000"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Use it on plants in the <a>Greenhouse"
+      - "<7>to keep them watered."
+      - ""
+      - "<6>Ability: Hydrate <e><l>HOLD RIGHT CLICK"
+      - "<7>Aim and hold in the direction of a"
+      - "<2>plant <7>to water it. Dispenses <b>200"
+      - "<7>water per second."
+      - ""
+      - "<6>Ability: Fill <e><l>RIGHT CLICK"
+      - "<7>When aiming at a water source, fills"
+      - "<7>your can back up with water."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "HydroCan™ Turbo 2000"
+      - id: "EXTRA_RARITY"
+        display: "WATERING CAN"
+      - id: LORE_UPDATE
+        handler_id: WATERING_CAN
+
+  - id: HYDRO_CAN_ULTRA_3000
+    material: carrot_on_a_stick
+    name: "HydroCan™ Ultra 3000"
+    rarity: RARE
+    lore:
+      - "<7>Use it on plants in the <a>Greenhouse"
+      - "<7>to keep them watered."
+      - ""
+      - "<6>Ability: Hydrate <e><l>HOLD RIGHT CLICK"
+      - "<7>Aim and hold in the direction of a"
+      - "<2>plant <7>to water it. Dispenses <b>250"
+      - "<7>water per second."
+      - ""
+      - "<6>Ability: Fill <e><l>RIGHT CLICK"
+      - "<7>When aiming at a water source, fills"
+      - "<7>your can back up with water."
+      - ""
+      - "<6>Ability: Aquaburst"
+      - "<7>Spreads water in a larger area at"
+      - "<7>once."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "HydroCan™ Ultra 3000"
+      - id: "EXTRA_RARITY"
+        display: "WATERING CAN"
+      - id: LORE_UPDATE
+        handler_id: WATERING_CAN
+
+  - id: AQUAMASTER_X
+    material: carrot_on_a_stick
+    name: "AquaMaster™ X"
+    rarity: EPIC
+    lore:
+      - "<7>Use it on plants in the <a>Greenhouse"
+      - "<7>to keep them watered."
+      - ""
+      - "<6>Ability: Hydrate <e><l>HOLD RIGHT CLICK"
+      - "<7>Aim and hold in the direction of a"
+      - "<2>plant <7>to water it. Dispenses <b>300"
+      - "<7>water per second."
+      - ""
+      - "<6>Ability: Fill <e><l>RIGHT CLICK"
+      - "<7>When aiming at a water source, fills"
+      - "<7>your can back up with water."
+      - ""
+      - "<6>Ability: Aquaburst"
+      - "<7>Spreads water in a larger area at"
+      - "<7>once."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "AquaMaster™ X"
+      - id: "EXTRA_RARITY"
+        display: "WATERING CAN"
+      - id: LORE_UPDATE
+        handler_id: WATERING_CAN
+
+  - id: AQUAMASTER_HYDROMAX
+    material: carrot_on_a_stick
+    name: "AquaMaster™ Hydromax"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Use it on plants in the <a>Greenhouse"
+      - "<7>to keep them watered."
+      - ""
+      - "<6>Ability: Hydrate <e><l>HOLD RIGHT CLICK"
+      - "<7>Aim and hold in the direction of a"
+      - "<2>plant <7>to water it. Dispenses <b>350"
+      - "<7>water per second."
+      - ""
+      - "<6>Ability: Fill <e><l>RIGHT CLICK"
+      - "<7>When aiming at a water source, fills"
+      - "<7>your can back up with water."
+      - ""
+      - "<6>Ability: Aquaburst EX"
+      - "<7>Spreads water in a larger area at"
+      - "<7>once."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "AquaMaster™ Hydromax"
+      - id: "EXTRA_RARITY"
+        display: "WATERING CAN"
+      - id: LORE_UPDATE
+        handler_id: WATERING_CAN
+
+  - id: SMALL_MUTATIONS_SACK
+    material: player_head
+    name: "Small Mutations Sack"
+    rarity: UNCOMMON
+    components:
+      - id: "SKULL_HEAD"
+        texture: "be7499fce45d0b8d7a9e9936594dcc4b51b0328fd39aa53284683943dca431bc"
+      - id: SACK
+        valid_items:
+          - ASHWREATH
+          - CHOCONUT
+          - DUSTGRAIN
+          - GLOOMGOURD
+          - LONELILY
+          - SCOURROOT
+          - SHADEVINE
+          - VEILSHROOM
+          - WITHERBLOOM
+          - CHOCOBERRY
+          - CINDERSHADE
+          - COALROOT
+          - CREAMBLOOM
+          - DUSKBLOOM
+          - THORNSHADE
+          - BLASTBERRY
+          - CHEESEBITE
+          - CHLORONITE
+          - DO_NOT_EAT_SHROOM
+          - FLESHTRAP
+          - MAGIC_JELLYBEAN
+          - NOCTILUME
+          - SNOOZLING
+          - SOGGYBUD
+          - CHORUS_FRUIT
+          - PLANTBOY_ADVANCE
+          - PUFFERCLOUD
+          - SHELLFRUIT
+          - STARTLEVINE
+          - STOPLIGHT_PETAL
+          - THUNDERLING
+          - TURTLELLINI
+          - ZOMBUD
+          - ALL_IN_ALOE
+          - DEVOURER
+          - GLASSCORN
+          - GODSEED
+          - JERRYFLOWER
+          - PHANTOMLEAF
+          - TIMESTALK
+        max_capacity: 64
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - ABA
+              - BCB
+              - ABA
+            ingredients:
+              A:
+                type: VEILSHROOM
+                amount: 1
+              B:
+                type: DUSTGRAIN
+                amount: 1
+              C:
+                type: ENCHANTED_LEATHER
+                amount: 1
+            result:
+              type: SMALL_MUTATIONS_SACK
+              amount: 1
+
+  - id: MEDIUM_MUTATIONS_SACK
+    material: player_head
+    name: "Medium Mutations Sack"
+    rarity: RARE
+    components:
+      - id: "SKULL_HEAD"
+        texture: "e186a37c25142b0f69e87d8ab204e080e49c9d91b9211fb42c504d4ee515d594"
+      - id: SACK
+        valid_items:
+          - ASHWREATH
+          - CHOCONUT
+          - DUSTGRAIN
+          - GLOOMGOURD
+          - LONELILY
+          - SCOURROOT
+          - SHADEVINE
+          - VEILSHROOM
+          - WITHERBLOOM
+          - CHOCOBERRY
+          - CINDERSHADE
+          - COALROOT
+          - CREAMBLOOM
+          - DUSKBLOOM
+          - THORNSHADE
+          - BLASTBERRY
+          - CHEESEBITE
+          - CHLORONITE
+          - DO_NOT_EAT_SHROOM
+          - FLESHTRAP
+          - MAGIC_JELLYBEAN
+          - NOCTILUME
+          - SNOOZLING
+          - SOGGYBUD
+          - CHORUS_FRUIT
+          - PLANTBOY_ADVANCE
+          - PUFFERCLOUD
+          - SHELLFRUIT
+          - STARTLEVINE
+          - STOPLIGHT_PETAL
+          - THUNDERLING
+          - TURTLELLINI
+          - ZOMBUD
+          - ALL_IN_ALOE
+          - DEVOURER
+          - GLASSCORN
+          - GODSEED
+          - JERRYFLOWER
+          - PHANTOMLEAF
+          - TIMESTALK
+        max_capacity: 256
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - ABA
+              - CDC
+              - ABA
+            ingredients:
+              A:
+                type: CHOCOBERRY
+                amount: 2
+              B:
+                type: CREAMBLOOM
+                amount: 2
+              C:
+                type: COALROOT
+                amount: 2
+              D:
+                type: SMALL_MUTATIONS_SACK
+                amount: 1
+            result:
+              type: MEDIUM_MUTATIONS_SACK
+              amount: 1
+
+  - id: LARGE_MUTATIONS_SACK
+    material: player_head
+    name: "Large Mutations Sack"
+    rarity: EPIC
+    components:
+      - id: "SKULL_HEAD"
+        texture: "9bcc8397cef3bca4465fec9344f5c478cbc2ac457e919ff8452e2ded85d8fc90"
+      - id: SACK
+        valid_items:
+          - ASHWREATH
+          - CHOCONUT
+          - DUSTGRAIN
+          - GLOOMGOURD
+          - LONELILY
+          - SCOURROOT
+          - SHADEVINE
+          - VEILSHROOM
+          - WITHERBLOOM
+          - CHOCOBERRY
+          - CINDERSHADE
+          - COALROOT
+          - CREAMBLOOM
+          - DUSKBLOOM
+          - THORNSHADE
+          - BLASTBERRY
+          - CHEESEBITE
+          - CHLORONITE
+          - DO_NOT_EAT_SHROOM
+          - FLESHTRAP
+          - MAGIC_JELLYBEAN
+          - NOCTILUME
+          - SNOOZLING
+          - SOGGYBUD
+          - CHORUS_FRUIT
+          - PLANTBOY_ADVANCE
+          - PUFFERCLOUD
+          - SHELLFRUIT
+          - STARTLEVINE
+          - STOPLIGHT_PETAL
+          - THUNDERLING
+          - TURTLELLINI
+          - ZOMBUD
+          - ALL_IN_ALOE
+          - DEVOURER
+          - GLASSCORN
+          - GODSEED
+          - JERRYFLOWER
+          - PHANTOMLEAF
+          - TIMESTALK
+        max_capacity: 1024
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - ABA
+              - CDC
+              - ABA
+            ingredients:
+              A:
+                type: FLESHTRAP
+                amount: 4
+              B:
+                type: BLASTBERRY
+                amount: 4
+              C:
+                type: CHEESEBITE
+                amount: 4
+              D:
+                type: MEDIUM_MUTATIONS_SACK
+                amount: 1
+            result:
+              type: LARGE_MUTATIONS_SACK
+              amount: 1
+

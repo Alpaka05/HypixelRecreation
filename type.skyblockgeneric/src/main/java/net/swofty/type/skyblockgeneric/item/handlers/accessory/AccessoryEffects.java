@@ -103,6 +103,8 @@ public final class AccessoryEffects {
     private static final Line[] PET_EXPERIENCE = {
             new Line(0.2, BEASTMASTER_CREST_UNCOMMON), new Line(0.3, BEASTMASTER_CREST_RARE),
             new Line(0.4, BEASTMASTER_CREST_EPIC), new Line(0.5, BEASTMASTER_CREST_LEGENDARY)};
+    private static final Line[] MUTATION_CHANCE = {
+            new Line(5, BIOANALYSIS_TALISMAN), new Line(10, BIOANALYSIS_RING), new Line(15, BIOANALYSIS_ARTIFACT)};
     private static final Line[] CAKE_SOULS = {
             new Line(1, CENTURY_TALISMAN), new Line(2, CENTURY_RING), new Line(3, CENTURY_ARTIFACT)};
     private static final Line[] WEATHER = {
@@ -178,6 +180,10 @@ public final class AccessoryEffects {
 
     public static double chestQualityMultiplier(SkyBlockPlayer player) {
         return 1 + best(active(player), CHEST_QUALITY) / 100;
+    }
+
+    public static double mutationChanceMultiplier(SkyBlockPlayer player) {
+        return 1 + best(active(player), MUTATION_CHANCE) / 100;
     }
 
     public static double petExperienceMultiplier(SkyBlockPlayer player) {

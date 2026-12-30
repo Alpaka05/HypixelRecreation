@@ -299,6 +299,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
          * Handle server attributes
          */
         SkyBlockCalendar.tick(MinecraftServer.getSchedulerManager());
+        net.swofty.type.skyblockgeneric.farming.contest.JacobContests.start();
         SkyBlockServerAttributes.loadAttributes(AttributeDatabase.getDocument("attributes"));
         SkyBlockServerAttributes.saveAttributeLoop();
         /**

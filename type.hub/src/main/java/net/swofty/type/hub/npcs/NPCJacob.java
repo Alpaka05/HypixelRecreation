@@ -5,6 +5,10 @@ import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.garden.progression.GardenProgressionReward;
+import net.swofty.type.skyblockgeneric.garden.progression.GardenProgressionSupport;
+import net.swofty.type.skyblockgeneric.gui.inventories.farming.GUIJacobContests;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCJacob extends HypixelNPC {
 
@@ -39,6 +43,8 @@ public class NPCJacob extends HypixelNPC {
 
     @Override
     public void onClick(NPCInteractEvent e) {
-        e.player().notImplemented();
+        SkyBlockPlayer player = (SkyBlockPlayer) e.player();
+        GardenProgressionSupport.apply(player, GardenProgressionReward.spokenNpc("jacob"));
+        player.openView(new GUIJacobContests());
     }
 }

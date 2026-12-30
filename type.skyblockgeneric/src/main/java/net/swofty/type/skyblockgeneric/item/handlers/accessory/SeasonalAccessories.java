@@ -11,6 +11,8 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
+import net.swofty.type.skyblockgeneric.farming.FarmingCrop;
+import net.swofty.type.skyblockgeneric.farming.contest.JacobContests;
 import org.jetbrains.annotations.Nullable;
 
 /** The accessories whose bonus follows the SkyBlock calendar: the season or Jacob's Farming Contests. */
@@ -79,7 +81,9 @@ public final class SeasonalAccessories {
     /** The crop Anita's accessories favor during the current Jacob's Farming Contest, null between contests. */
     static @Nullable ItemStatistic contestCrop(long elapsed) {
         if (elapsed % CONTEST_INTERVAL >= SkyBlockCalendar.DAY) return null;
-        return CONTEST_CROPS.get(new Random(elapsed / CONTEST_INTERVAL).nextInt(CONTEST_CROPS.size()));
+        List<ItemStatistic> scheduled = JacobContests.cropsAt(elapsed).stream().map(FarmingCrop::getFortune).toList();
+        List<ItemStatistic> crops = scheduled.isEmpty() ? CONTEST_CROPS : scheduled;
+        return crops.get(new Random(elapsed / CONTEST_INTERVAL).nextInt(crops.size()));
     }
 
     public static double pestChanceMultiplier(Set<ItemType> active) {

@@ -1,0 +1,654 @@
+items:
+  - id: ASHWREATH
+    material: player_head
+    name: "Ashwreath"
+    rarity: COMMON
+    lore:
+      - "<7>It rises from ashen ground, gray"
+      - "<7>and whispering."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Ashwreath"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "5890f50780fdecedaa85aa40bf3399e9439ee68594c6d022688165608171681d"
+
+  - id: CHOCONUT
+    material: player_head
+    name: "Choconut"
+    rarity: COMMON
+    lore:
+      - "<7>Its shell is tough, but inside, it's"
+      - "<7>filled with pure chocolate."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Choconut"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "2a8d74b77a0e510d058c544c7292a8844e70b9293880caffc562ce5ab5a49ad8"
+
+  - id: DUSTGRAIN
+    material: player_head
+    name: "Dustgrain"
+    rarity: COMMON
+    lore:
+      - "<7>Fragile and dry, it crumbles with the"
+      - "<7>slightest touch."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Dustgrain"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "8698331f183a586ae7258d6b3c83ccd3620bb2411d803123bd6706444c1efdf3"
+
+  - id: GLOOMGOURD
+    material: player_head
+    name: "Gloomgourd"
+    rarity: COMMON
+    lore:
+      - "<7>Heavy and strange, it seems to"
+      - "<7>carry a hidden weight."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Gloomgourd"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "7f693e42ba3b763292e7de26fd2b0a08fcee3bec2e017075dc66dfc4a932aa64"
+
+  - id: LONELILY
+    material: player_head
+    name: "Lonelily"
+    rarity: COMMON
+    lore:
+      - "<7>A delicate flower that only blooms"
+      - "<7>when left alone, thriving in the"
+      - "<7>stillness of its own space."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Lonelily"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "f4672d5fb128c63197da27f40d7143818d318665b3ab2335121e9ae8f9ecc2e3"
+
+  - id: SCOURROOT
+    material: player_head
+    name: "Scourroot"
+    rarity: COMMON
+    lore:
+      - "<7>Bitter to the core, as if cursed by"
+      - "<7>the soil."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Scourroot"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "a9da3b8dcffbb5dd9708b83e54746fced475f0ee16c6c0ce4668cca7999c4d1e"
+
+  - id: SHADEVINE
+    material: player_head
+    name: "Shadevine"
+    rarity: COMMON
+    lore:
+      - "<7>Tough and tangled, it grows where"
+      - "<7>few others can."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Shadevine"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "c3c6d9dcb8fbd73de6171a2c2155314d097a9c99d09c9fce9cba068d7e5aedf7"
+
+  - id: VEILSHROOM
+    material: player_head
+    name: "Veilshroom"
+    rarity: COMMON
+    lore:
+      - "<7>It hides from the light, shrouded in"
+      - "<7>mystery."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Veilshroom"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "266754af4859ef6f0adb03e6c58e9e348a507debce6b5a7f660d1269401de674"
+
+  - id: WITHERBLOOM
+    material: player_head
+    name: "Witherbloom"
+    rarity: COMMON
+    lore:
+      - "<7>A plant that only thrives in the"
+      - "<7>presence of decay, its petals"
+      - "<7>growing strong where life once was."
+      - "<7>Only death thrives the living."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Witherbloom"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "ef831051cf18a4c3ea7a2a83311f218f43b032712799cc81910ab67ee7397b32"
+
+  - id: CHOCOBERRY
+    material: player_head
+    name: "Chocoberry"
+    rarity: UNCOMMON
+    lore:
+      - "<7>It looks incredibly tasty, taking a"
+      - "<7>small bite wouldn't hurt the plant,"
+      - "<7>right? Right?"
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Chocoberry"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "167bb9880a3ab37435a21b1f135a01a96cca45b49daeb4a1e91baf358e37d89d"
+
+  - id: CINDERSHADE
+    material: player_head
+    name: "Cindershade"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A hazy flower that glows like dying"
+      - "<7>embers, stuck somewhere between"
+      - "<7>fire and life."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Cindershade"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "a0646bc0558155207204711cf5d3d07920e0e98c9b2be0b6107becb409a97427"
+
+  - id: COALROOT
+    material: player_head
+    name: "Coalroot"
+    rarity: UNCOMMON
+    lore:
+      - "<8>Machine Fuel"
+      - ""
+      - "<7>Adds <2>+5,000 Fuel <7>to a refuelable"
+      - "<7>machine."
+      - ""
+      - "<7>A smoldering root that oddly can"
+      - "<7>also be used as fuel."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Coalroot"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "f946443fa0039354edd31a70c749c4f963464744dc20b79137bd9910356ee90"
+
+  - id: CREAMBLOOM
+    material: player_head
+    name: "Creambloom"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A flower so soft and creamy, it could"
+      - "<7>almost pass for milk. Just don't be"
+      - "<7>tempted to try drinking it."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Creambloom"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "60e98c0b598e2f5ce7c5ee8183ed157c5436a00585da711f8a87f24ea1ff055b"
+
+  - id: DUSKBLOOM
+    material: player_head
+    name: "Duskbloom"
+    rarity: UNCOMMON
+    lore:
+      - "<7>It turns to neither day nor night,"
+      - "<7>lost somewhere in between."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Duskbloom"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "7dca7951b36f5f749e883758b379c8008ca55f245987e4ef0c3788cf0c903d5"
+
+  - id: THORNSHADE
+    material: player_head
+    name: "Thornshade"
+    rarity: UNCOMMON
+    lore:
+      - "<7>A rose with thick vines and thorns"
+      - "<7>sharper than they should be."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Thornshade"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "dcc9a4a7aadb373adc3be05242924c8985e2f993dd8e4d96f20721052ff7e7a8"
+
+  - id: BLASTBERRY
+    material: player_head
+    name: "Blastberry"
+    rarity: RARE
+    lore:
+      - "<7>Only harvest at your own risk."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Blastberry"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "bacae0e87ffeadb750260c2e6531004d69d14473376cb22577fafe70569349f3"
+
+  - id: CHEESEBITE
+    material: player_head
+    name: "Cheesebite"
+    rarity: RARE
+    lore:
+      - "<7>A smell so aromatic that even"
+      - "<7>rodents can't resist."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Cheesebite"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "411f19c783959807338e2bf7080b1e34abb8c452464c0dce5bdf434cdc250717"
+
+  - id: CHLORONITE
+    material: player_head
+    name: "Chloronite"
+    rarity: RARE
+    lore:
+      - "<7>A plant that hardens into a shining"
+      - "<7>green gemstone as it matures, ready"
+      - "<7>to be mined."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Chloronite"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "98056b960ff385c20cffc3d1524500fcd3bf8c31b6dcafd8520f41dfa749dd28"
+
+  - id: DO_NOT_EAT_SHROOM
+    material: player_head
+    name: "Do-not-eat-shroom"
+    rarity: RARE
+    lore:
+      - "<7>It's clearly labeled, but who can"
+      - "<7>resist? Eat at your own risk - things"
+      - "<7>get strange when this one's"
+      - "<7>consumed."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Do-not-eat-shroom"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "3f22178e2e72d6929a6ef9199795a93cfbad999bbee0aba235b277d0b18e0e94"
+
+  - id: FLESHTRAP
+    material: player_head
+    name: "Fleshtrap"
+    rarity: RARE
+    lore:
+      - "<7>A twisted version of the Venus"
+      - "<7>flytrap, this plant thrives on feeding"
+      - "<7>its insatiable hunger for flesh. It"
+      - "<7>requires regular offerings to stay"
+      - "<7>alive, or it withers away."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Fleshtrap"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "c7f45f6cb2e4bbf45c5537c4dc3055a323021d62db7d91cc60beb02956401fb9"
+
+  - id: MAGIC_JELLYBEAN
+    material: player_head
+    name: "Magic Jellybean"
+    rarity: RARE
+    lore:
+      - "<7>A strange bean that starts growing"
+      - "<7>in unexpected ways, stretching"
+      - "<7>higher and higher."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Magic Jellybean"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "c526a56b80f56a6870f891d1d46fa7f8c71494cad24e94326da84b3829417b81"
+
+  - id: NOCTILUME
+    material: player_head
+    name: "Noctilume"
+    rarity: RARE
+    lore:
+      - "<7>A delicate flower that needs just"
+      - "<7>the right balance of day and night,"
+      - "<7>changing colors to show when it's"
+      - "<7>craving more light or darkness."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Noctilume"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "b1b18493d50ff8972f7ef359893d9063fdc54cb822c679002957c294fc8b0005"
+
+  - id: SNOOZLING
+    material: player_head
+    name: "Snoozling"
+    rarity: RARE
+    lore:
+      - "<7>This sluggish plant takes its sweet"
+      - "<7>time to grow. Every now and then,"
+      - "<7>you'll need to give it a little nudge"
+      - "<7>(or punch) to keep it from dozing"
+      - "<7>off for too long."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Snoozling"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "24c64afa58bef69ff567b012a2b1638cf475c5bdb050d382308399ffa0b06a8d"
+
+  - id: SOGGYBUD
+    material: player_head
+    name: "Soggybud"
+    rarity: RARE
+    lore:
+      - "<7>A plant that drinks it all in, then"
+      - "<7>expands like a water balloon."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Soggybud"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "b4bdf477d2f417f75798ad6377b131aca787be9bc05a2fddc1972d81d40c7356"
+
+  - id: CHORUS_FRUIT
+    material: player_head
+    name: "Chorus Fruit"
+    rarity: EPIC
+    lore:
+      - "<7>This tricky plant has a mind of its"
+      - "<7>own, teleporting to a new spot every"
+      - "<7>time you think you've found it."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Chorus Fruit"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "e044238503102f64f30f4d58f0843b215d8dd54fc9f1f70cc17d8dd891bb3e5e"
+
+  - id: PLANTBOY_ADVANCE
+    material: player_head
+    name: "PlantBoy Advance"
+    rarity: EPIC
+    lore:
+      - "<7>This plant loves a good challenge."
+      - "<7>Every time you harvest it, it'll"
+      - "<7>challenge you to a quick game. Win,"
+      - "<7>and it thrives. Lose, though, and it's"
+      - "<7>game over for this little guy."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "PlantBoy Advance"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "765accb195aad0d7212eedd647e3f80ed5d4acdffe4329ead074f7587f366457"
+
+  - id: PUFFERCLOUD
+    material: player_head
+    name: "Puffercloud"
+    rarity: EPIC
+    lore:
+      - "<7>Puffercloud looks harmless, but step"
+      - "<7>too close and it releases a toxic"
+      - "<7>cloud. Probably best to stay away."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Puffercloud"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "9a488340c3d9131b6e97bae6279aac852037367cb93a6b50c60a7d328aec173e"
+
+  - id: SHELLFRUIT
+    material: player_head
+    name: "Shellfruit"
+    rarity: EPIC
+    lore:
+      - "<7>When the shell cracks open, sweet,"
+      - "<7>refreshing juice spills out, revealing"
+      - "<7>the fruit inside."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Shellfruit"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "72d802cd207f1971a2eb826f1a7477740833c920db00cd5c992176c67672dbf5"
+
+  - id: STARTLEVINE
+    material: player_head
+    name: "Startlevine"
+    rarity: EPIC
+    lore:
+      - "<7>This skittish plant bolts the moment"
+      - "<7>you get too close, disappearing into"
+      - "<7>the ground. You'll need to figure out"
+      - "<7>how to get near without scaring it off."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Startlevine"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "62e94fc2b6024db86b82266fedef39696af591b27830973199fe9097acc340a0"
+
+  - id: STOPLIGHT_PETAL
+    material: player_head
+    name: "Stoplight Petal"
+    rarity: EPIC
+    lore:
+      - "<7>This flower switches between green"
+      - "<7>and red as you try to harvest it."
+      - "<7>Break it when it's green, but don't"
+      - "<7>touch it when it turns red or it'll"
+      - "<7>wither!"
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Stoplight Petal"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "4c2b797e7172a05169e313739908515864d6b372f9a5ecc772f81d9c4e402a54"
+
+  - id: THUNDERLING
+    material: player_head
+    name: "Thunderling"
+    rarity: EPIC
+    lore:
+      - "<7>This plant hums with electricity"
+      - "<7>growing more volatile the longer it's"
+      - "<7>left unchecked. If you don't release"
+      - "<7>its charge in time, it'll shock anything"
+      - "<7>nearby, yourself included."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Thunderling"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "63650fc953438755b13b6d0b72e77e43d183cf8d911f8fe12ca4d66168308d46"
+
+  - id: TURTLELLINI
+    material: player_head
+    name: "Turtlellini"
+    rarity: RARE
+    lore:
+      - "<7>Outside, it's smooth, but there's more"
+      - "<7>to it than meets the eye."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Turtlellini"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "1d1bd06a6738d0da5053eae49a1362b89489d1ac004c222504536f7bcd07679d"
+
+  - id: ZOMBUD
+    material: player_head
+    name: "Zombud"
+    rarity: EPIC
+    lore:
+      - "<7>No one really understands how it"
+      - "<7>works, but somehow this flower can"
+      - "<7>bring the dead back to life,"
+      - "<7>transforming them into... well, zombies."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Zombud"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "c7c683a98b7d62c109ca3cd428459de57085366c2e4e59436e161ff74c0b0d4a"
+
+  - id: ALL_IN_ALOE
+    material: player_head
+    name: "All-in Aloe"
+    rarity: LEGENDARY
+    lore:
+      - "<7>This bold plant grows bigger the"
+      - "<7>longer you wait, but wait too long and"
+      - "<7>it's gone. Time your harvest right"
+      - "<7>for big rewards."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "All-in Aloe"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "241163612258d30dc6ef63b21f61ba89c622e5dcebd99fd36a3b507e80cdc725"
+
+  - id: DEVOURER
+    material: player_head
+    name: "Devourer"
+    rarity: LEGENDARY
+    lore:
+      - "<7>A relentless plant that spreads its"
+      - "<7>root far and wide, consuming and"
+      - "<7>destroying everything in its path."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Devourer"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "4100d3b81c8dd0af22af3b42c97045bd844438d2f0297b0f267a46bd35ffb33f"
+
+  - id: GLASSCORN
+    material: player_head
+    name: "Glasscorn"
+    rarity: LEGENDARY
+    lore:
+      - "<7>This delicate, crystal-like corn"
+      - "<7>needs to be handled with care. If not"
+      - "<7>harvested at the right time, it will"
+      - "<7>shatter into a million pieces."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Glasscorn"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "297de27338b9f876e570d1cc01fe1beccfc940467c5c97c467e93e79c81c25ee"
+
+  - id: GODSEED
+    material: player_head
+    name: "Godseed"
+    rarity: LEGENDARY
+    lore:
+      - "<7>A seed so powerful, it feels like it"
+      - "<7>shouldn't exist. Its growth knows no"
+      - "<7>limits."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Godseed"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "9d6bdd07abe3f398720e5f010648c2c194a2ba0f5ef3e27013b0670336eb4f3c"
+
+  - id: JERRYFLOWER
+    material: player_head
+    name: "Jerryflower"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Jerryflower never sleeps,"
+      - "<7>Jerryflower never stops,"
+      - "<7>Jerryflower is always watching."
+      - ""
+      - ""
+      - "<8><l>* <8>Co-op Soulbound <8><l>*"
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Jerryflower"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "185f06d98a3f44adb8968ca490b5a7190a7d7472b00a3016a840b944ba917b72"
+      - id: "NOT_FINISHED_YET"
+
+  - id: PHANTOMLEAF
+    material: player_head
+    name: "Phantomleaf"
+    rarity: LEGENDARY
+    lore:
+      - "<7>It hides in plain sight, blending in with"
+      - "<7>its surroundings until it's ready to"
+      - "<7>reveal itself. If you listen closely,"
+      - "<7>you can hear its pulse guiding you"
+      - "<7>to the right spot."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Phantomleaf"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "e1c206ab05cbac4a22f54f8778c3bfbd870f19c380176f288614c77d19b5d122"
+
+  - id: TIMESTALK
+    material: player_head
+    name: "Timestalk"
+    rarity: LEGENDARY
+    lore:
+      - "<7>The timestalk is a mysterious plant"
+      - "<7>that defies time itself, starting fully"
+      - "<7>grown and slowly aging backwards."
+    components:
+      - id: "CUSTOM_DISPLAY_NAME"
+        display_name: "Timestalk"
+      - id: "EXTRA_RARITY"
+        display: "MUTATION"
+      - id: "SKULL_HEAD"
+        texture: "1b9add43e0e770b7c4ccdcf6708f8b9e875ff13b2a75ab63ff69f2f0e57af9e5"
+

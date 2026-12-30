@@ -105,6 +105,8 @@ public enum SkyBlockLevelTask {
     VISITOR_MILESTONES(FARMING, "Visitor Milestones", Material.EMERALD, "Serve the visitors of your Garden.",
             SkyBlockLevelSteps::visitorMilestones),
     GARDEN_PLOTS(FARMING, "Unlocked Plots", Material.OAK_FENCE, "Unlock the plots of your Garden.", SkyBlockLevelSteps::gardenPlots),
+    DNA_MILESTONES(FARMING, "DNA Milestones", Material.SPYGLASS, "Analyze the mutations of your Greenhouse.",
+            SkyBlockLevelSteps::dnaMilestones),
     ANITA_SHOP_UPGRADES(FARMING, "Anita's Shop Upgrades", Material.GOLD_NUGGET, "Buy the upgrades in Anita's shop.",
             SkyBlockLevelSteps::anitaUpgrades),
 

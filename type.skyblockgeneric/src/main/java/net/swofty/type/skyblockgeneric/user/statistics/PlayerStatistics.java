@@ -50,6 +50,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
 import net.swofty.type.skyblockgeneric.event.value.events.RegenerationValueUpdateEvent;
+import net.swofty.type.skyblockgeneric.farming.contest.FarmingUpgrades;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
 import net.swofty.type.skyblockgeneric.fishing.ship.FishingShipService;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
@@ -287,6 +288,7 @@ public class PlayerStatistics {
         spare = ItemStatistics.add(spare, skills.getSkillStatistics());
         spare = ItemStatistics.add(spare, SlayerRewards.statistics(player.getSlayerData()));
         spare = ItemStatistics.add(spare, ReaperPepper.getStatistics(player));
+        spare = ItemStatistics.add(spare, FarmingUpgrades.getStatistics(player));
 
         DatapointSkyBlockExperience.PlayerSkyBlockExperience experience = player.getSkyBlockExperience();
         for (int i = 1; i <= experience.getLevel().asInt(); i++) {

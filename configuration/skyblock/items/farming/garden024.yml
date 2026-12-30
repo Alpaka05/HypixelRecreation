@@ -9,19 +9,31 @@ items:
 
   - id: ETHEREAL_VINE
     material: vine
-    rarity: RARE
+    rarity: EPIC
+    lore:
+      - "<7>Allows you to unlock additional plant"
+      - "<7>slots in the <a>Greenhouse <7>by"
+      - "<7>right-clicking on a locked plant slot."
+      - ""
+      - "<8>This elusive vine seems to grow"
+      - "<8>wherever it pleases, bending the"
+      - "<8>rules of nature."
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Ethereal Vine
-      - id: NOT_FINISHED_YET
 
   - id: GREENHOUSE_BLUEPRINT
     material: paper
     rarity: RARE
+    lore:
+      - "<7>This blueprint depicts some sort of"
+      - "<a>Greenhouse <7>structure, maybe <b>Sam"
+      - "<7>would find some use with it."
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Greenhouse Blueprint
-      - id: NOT_FINISHED_YET
+      - id: DEFAULT_SOULBOUND
+        coop_allowed: true
 
   - id: SUNFLOWER_OIL
     material: honey_bottle
@@ -29,14 +41,6 @@ items:
     components:
       - id: CUSTOM_DISPLAY_NAME
         display_name: Sunflower Oil
-      - id: NOT_FINISHED_YET
-
-  - id: COALROOT
-    material: coal
-    rarity: UNCOMMON
-    components:
-      - id: CUSTOM_DISPLAY_NAME
-        display_name: Coalroot
       - id: NOT_FINISHED_YET
 
   - id: JELLY

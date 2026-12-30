@@ -8,6 +8,7 @@ import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
+import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.generic.utility.MathUtility;
 
@@ -20,6 +21,17 @@ public class ActionRegionBlockPlace implements HypixelEventClass {
         final SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
 
         if (player.isBypassBuild()) {
+            return;
+        }
+
+        if (HypixelConst.isGarden()) {
+            SkyBlockEditableWorldHandle garden = player.getEditableWorldHandle();
+            if (garden == null || !garden.canEdit(event.getBlockPosition())) {
+                event.setCancelled(true);
+                if (garden != null) garden.getDeniedBuildMessage(event.getBlockPosition()).ifPresent(player::sendMessage);
+                return;
+            }
+            event.setBlock(event.getBlock().withTag(PLAYER_PLACED_TAG, true));
             return;
         }
 

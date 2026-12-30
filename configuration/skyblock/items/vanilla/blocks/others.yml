@@ -120,6 +120,7 @@ items:
     rarity: COMMON
     material: SOUL_SAND
     components:
+      - id: PLACEABLE
       - id: SELLABLE
         value: 4.0
   - id: TORCH

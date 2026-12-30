@@ -28,9 +28,12 @@ import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointCommissions;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointExperimentation;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenCore;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenGreenhouse;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.farming.contest.ContestBracket;
+import net.swofty.type.skyblockgeneric.farming.contest.JacobContests;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapter;
 import net.swofty.type.skyblockgeneric.fishing.bayou.BayouChapterService;
 import net.swofty.type.skyblockgeneric.fishing.catches.TrophyTier;
@@ -78,7 +81,7 @@ class SkyBlockLevelSteps {
     private static final int[] DOLPHIN_MILESTONES = {250, 1_000, 2_500, 5_000, 10_000};
     private static final List<String> PET_RARITIES = List.of("Common", "Uncommon", "Rare", "Epic", "Legendary");
     private static final List<String> CONTEST_CROPS = List.of("Wheat", "Carrot", "Potato", "Pumpkin", "Sugar Cane", "Melon",
-            "Cactus", "Cocoa Beans", "Mushroom", "Nether Wart");
+            "Cactus", "Cocoa Beans", "Mushroom", "Nether Wart", "Sunflower", "Moonflower", "Wild Rose");
     private static final List<String> GARDEN_CROPS = List.of("WHEAT", "CARROT", "POTATO", "PUMPKIN", "SUGAR_CANE", "MELON_SLICE",
             "CACTUS", "COCOA_BEANS", "MUSHROOM", "NETHER_WART", "MOONFLOWER", "SUNFLOWER", "WILD_ROSE");
 
@@ -163,7 +166,8 @@ class SkyBlockLevelSteps {
     }
 
     static List<SkyBlockLevelStep> jacobsContest() {
-        return CONTEST_CROPS.stream().map(crop -> SkyBlockLevelStep.of("jacobs-contest-" + key(crop), 10, crop, null)).toList();
+        return CONTEST_CROPS.stream().map(crop -> SkyBlockLevelStep.of("jacobs-contest-" + key(crop), 10, crop,
+                player -> JacobContests.hasReached(player, crop.equals("Melon") ? "MELON_SLICE" : key(crop), ContestBracket.GOLD))).toList();
     }
 
     static List<SkyBlockLevelStep> spookyFestival() {
@@ -370,6 +374,11 @@ class SkyBlockLevelSteps {
         return steps;
     }
 
+    static List<SkyBlockLevelStep> dnaMilestones() {
+        return levels("dna-milestone", "DNA Milestone", 1, repeat(15, 6), player -> player.getSkyblockDataHandler()
+                .get(SkyBlockDataHandler.Data.GARDEN_GREENHOUSE, DatapointGardenGreenhouse.class).getValue().getDnaMilestone());
+    }
+
     static List<SkyBlockLevelStep> gardenPlots() {
         return levels("garden-plot", "Plot", 1, repeat(5, 24),
                 player -> (int) garden(player).getUnlockedPlots().stream().filter(plot -> !plot.equals("central")).count());
@@ -380,8 +389,10 @@ class SkyBlockLevelSteps {
     }
 
     static List<SkyBlockLevelStep> anitaUpgrades() {
-        List<SkyBlockLevelStep> steps = new ArrayList<>(levels("anita-double-drops", "Extra Farming Drops", 1, repeat(10, 15), null));
-        steps.addAll(levels("anita-farming-cap", "Farming Level Cap", 1, repeat(10, 10), null));
+        List<SkyBlockLevelStep> steps = new ArrayList<>(levels("anita-double-drops", "Extra Farming Fortune", 1, repeat(10, 15),
+                player -> JacobContests.personal(player).getExtraFarmingFortune()));
+        steps.addAll(levels("anita-farming-cap", "Farming Level Cap", 1, repeat(10, 10),
+                player -> JacobContests.personal(player).getFarmingLevelCap()));
         return steps;
     }
 
