@@ -21,6 +21,9 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.loottable.PityDefinition;
 import net.swofty.type.skyblockgeneric.loottable.PityService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.skilltree.HotfPerks;
+import net.swofty.type.skyblockgeneric.skilltree.HotfService;
+import net.swofty.type.skyblockgeneric.skilltree.SkillTreeState;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
@@ -61,40 +64,41 @@ public final class TreeGiftService {
         List<Text> rewards = new ArrayList<>();
         List<Text> bonusMessages = new ArrayList<>();
         int scaled = Math.max(1, (int) Math.round(multiplier * rewardScale));
-        int essence = switch (treeType) {
+        SkillTreeState tree = HotfService.activeTree(player);
+        int giftsToday = HotfService.giftsToday(player);
+        double loot = HotfPerks.lootMultiplier(tree, giftsToday);
+        int essence = randomRound(switch (treeType) {
             case "MANGROVE" -> 3;
             case "HELIX" -> 4;
             default -> 2;
-        } * scaled;
+        } * scaled * loot) * (HotfPerks.doublesEssence(tree) ? 2 : 1);
         int foragingXp = switch (treeType) {
             case "MANGROVE" -> 1250;
             case "HELIX" -> 1500;
             default -> 1000;
         } * scaled;
+        int hotfXp = hotfExperience(treeType) * scaled;
         increase(player, SkyBlockDataHandler.Data.FOREST_ESSENCE, essence);
-        increase(player, SkyBlockDataHandler.Data.HOTF_EXPERIENCE, 10L * scaled);
+        HotfService.addExperience(player, hotfXp);
         player.getSkills().increase(player, SkillCategories.FORAGING, (double) foragingXp);
         rewards.add(Text.of("<a>Forest Essence <7>x<f>{}", essence));
         rewards.add(Text.of("<a>Foraging Experience <7>x<f>{}", foragingXp));
-        rewards.add(Text.of("<a>HOTF Experience <7>x<f>{}", 10 * scaled));
+        rewards.add(Text.of("<a>HOTF Experience <7>x<f>{}", hotfXp));
         if (treeType.equals("FIG")) {
-            int tender = ThreadLocalRandom.current().nextInt(scaled + 1);
+            int tender = randomRound(ThreadLocalRandom.current().nextInt(scaled + 1) * loot);
             if (tender > 0) player.addAndUpdateItem(ItemType.TENDER_WOOD, tender);
             rewards.add(Text.of("<a>Tender Wood <7>x<f>0-{}", scaled));
         } else if (treeType.equals("MANGROVE")) {
-            int vinesap = ThreadLocalRandom.current().nextInt(scaled + 1);
+            int vinesap = randomRound(ThreadLocalRandom.current().nextInt(scaled + 1) * loot);
             if (vinesap > 0) player.addAndUpdateItem(ItemType.VINESAP, vinesap);
             rewards.add(Text.of("<a>Vinesap <7>x<f>0-{}", scaled));
         }
-        if (treeType.equals("HELIX")) {
-            increase(player, SkyBlockDataHandler.Data.FOREST_WHISPERS, 225L * scaled);
-            rewards.add(Text.of("<a>Forest Whispers <7>x<f>{}", 75 * scaled));
-            rewards.add(Text.of("<a>Forest Whispers <7>x<f>{}", 150 * scaled));
-        } else {
-            int whispers = ThreadLocalRandom.current().nextInt(20 * scaled, 40 * scaled + 1);
-            increase(player, SkyBlockDataHandler.Data.FOREST_WHISPERS, whispers);
-            rewards.add(Text.of("<a>Forest Whispers <7>x<f>{}", whispers));
-        }
+        int baseWhispers = treeType.equals("HELIX") ? 225 * scaled
+                : ThreadLocalRandom.current().nextInt(20 * scaled, 40 * scaled + 1);
+        int whispers = randomRound(baseWhispers * loot) + HotfPerks.whispersPerGift(tree, giftsToday);
+        HotfService.addWhispers(player, whispers);
+        rewards.add(Text.of("<a>Forest Whispers <7>x<f>{}", whispers));
+        HotfService.countGift(player);
         List<Bonus> bonuses = new ArrayList<>(bonuses(treeType));
         int guaranteedRewards = rewards.size();
         double treeLurker = AttributeEffectService.value(player.getHuntingData(), AttributeId.parse("C24")) / 100D;
@@ -156,6 +160,19 @@ public final class TreeGiftService {
 
         player.sendMessage(Text.of("<hover:'{0}'>{1}</hover>",
                 Text.join(Text.literal("\n"), rewards), body));
+    }
+
+    static int hotfExperience(String treeType) {
+        return switch (treeType) {
+            case "MANGROVE" -> 20;
+            case "HELIX" -> 30;
+            default -> 10;
+        };
+    }
+
+    private static int randomRound(double amount) {
+        int whole = (int) amount;
+        return ThreadLocalRandom.current().nextDouble() < amount - whole ? whole + 1 : whole;
     }
 
     private static List<Bonus> bonuses(String treeType) {

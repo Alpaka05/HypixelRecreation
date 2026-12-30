@@ -8,7 +8,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistr
 import java.util.List;
 
 @PetAbilityRegistration(pet = PetHandler.PRECURSOR_DRONE, minimumRarity = Rarity.COMMON, order = 1,
-        implemented = false, notImplementedReason = "awaits a Foraging Axe throwing system")
+        implemented = false, notImplementedReason = "awaits the Grungle Drone Mod")
 public final class GrungleAbility implements PetAbility {
     @Override
     public String getName() {

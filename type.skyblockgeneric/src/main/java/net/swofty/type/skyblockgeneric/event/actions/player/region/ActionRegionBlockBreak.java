@@ -4,20 +4,16 @@ import net.minestom.server.event.player.PlayerBlockBreakEvent;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
-import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
-import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
-import net.swofty.type.skyblockgeneric.foraging.AgathaContest;
 import net.swofty.type.skyblockgeneric.foraging.ForagingTreeManager;
+import net.swofty.type.skyblockgeneric.foraging.TreeCutting;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
-import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
 import net.swofty.type.skyblockgeneric.item.components.RegionSelectorComponent;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
@@ -27,8 +23,6 @@ import net.swofty.type.skyblockgeneric.region.mining.RegionMining;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-
-import java.util.List;
 
 public class ActionRegionBlockBreak implements HypixelEventClass {
 
@@ -117,12 +111,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
             // Authored Park/Galatea trees are handled as a single tracked structure so Sweep can
             // harvest connected logs and the exact original blocks can grow back bottom-up.
             if (ForagingTreeManager.isTreeLog(block)) {
-                List<ForagingTreeManager.HarvestedLog> harvested = ForagingTreeManager.breakLogs(
-                        player, event.getBlockPosition(), heldItem
-                );
-                for (ForagingTreeManager.HarvestedLog log : harvested) {
-                    processTreeLog(player, heldItem, region, log);
-                }
+                TreeCutting.cut(player, heldItem, region, event.getBlockPosition(), false);
                 return;
             }
 
@@ -135,57 +124,6 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
         else {
             event.setCancelled(true);
             return;
-        }
-    }
-
-    private void processTreeLog(SkyBlockPlayer player, SkyBlockItem heldItem, SkyBlockRegion region,
-                                ForagingTreeManager.HarvestedLog harvested) {
-        Material originalMaterial = Material.fromKey(harvested.originalBlock().key());
-        if (originalMaterial == null) return;
-
-        SkyBlockItem brokenItem = harvested.dropType() == null
-                ? new SkyBlockItem(originalMaterial)
-                : new SkyBlockItem(harvested.dropType());
-        List<SkyBlockItem> drops = CustomDropComponent.simulateDrop(
-                brokenItem,
-                player,
-                heldItem,
-                region,
-                HypixelConst.getTypeLoader().getType(),
-                false
-        );
-
-        double fortune = player.getStatistics().allStatistics().getOverall(
-                net.swofty.commons.skyblock.statistics.ItemStatistic.FORAGING_FORTUNE
-        );
-        if (harvested.dropType() == ItemType.FIG_LOG) {
-            fortune += player.getStatistics().allStatistics().getOverall(
-                    net.swofty.commons.skyblock.statistics.ItemStatistic.FIG_FORTUNE
-            );
-        } else if (harvested.dropType() == ItemType.MANGROVE_LOG) {
-            fortune += player.getStatistics().allStatistics().getOverall(
-                    net.swofty.commons.skyblock.statistics.ItemStatistic.MANGROVE_FORTUNE
-            );
-        }
-
-        double multiplier = 1 + fortune * 0.01;
-        for (SkyBlockItem drop : drops) {
-            drop.setAmount((int) Math.ceil(drop.getAmount() * multiplier));
-        }
-
-        // Fire after fortune is applied so collection gains match the items actually awarded.
-        Material harvestedMaterial = Material.fromKey(brokenItem.getMaterial().key());
-        HypixelEventHandler.callCustomEvent(new CustomBlockBreakEvent(
-                player,
-                harvestedMaterial == null ? originalMaterial : harvestedMaterial,
-                harvested.position(),
-                drops,
-                false
-        ));
-
-        for (SkyBlockItem drop : drops) {
-            AgathaContest.onLogs(player, drop.getAttributeHandler().getPotentialType(), drop.getAmount());
-            player.giveLoot(drop, drop.getAmount(), harvested.position().asPos());
         }
     }
 }

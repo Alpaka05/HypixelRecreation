@@ -100,6 +100,16 @@ public class GUISkillCategory extends StatelessView {
                     (_, c) -> c.push(new GUIHeartOfTheMountain(false)));
         }
 
+        if (category == SkillCategories.FORAGING) {
+            layout.slot(47, ItemStacks.item(Material.OAK_SAPLING, 1, """
+                    <2>Heart of the Forest
+                    <7>Improve your foraging abilities with
+                    <7>perks powered by Whispers and Tokens.
+
+                    <e>Click to view!"""),
+                    (_, c) -> c.push(new GUIHeartOfTheForest(false)));
+        }
+
         if (category == SkillCategories.FISHING) {
             layout.slot(47, ItemStacks.item(Material.BOOK, 1, """
                     <a>⚑ Sea Creature Guide

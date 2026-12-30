@@ -17,7 +17,6 @@ import net.minestom.server.timer.Task;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.entity.hologram.HologramEntity;
@@ -28,10 +27,16 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeRarity;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.AxeComponent;
+import net.swofty.type.skyblockgeneric.skilltree.HotfAbilityService;
+import net.swofty.type.skyblockgeneric.skilltree.HotfPerks;
+import net.swofty.type.skyblockgeneric.skilltree.HotfService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
 
 /**
  * Tracks the trees embedded in the Park and Galatea maps. Trees are discovered
@@ -47,6 +52,7 @@ public final class ForagingTreeManager {
     private static final int REGEN_DELAY_TICKS = 20 * 30;
     private static final int REGEN_LAYER_TICKS = 3;
     private static final int LEAF_SEARCH_DISTANCE = 5;
+    private static final int PRECISION_CUTTING_SWEEP = 10;
     private static final int[][] FACES = {
             {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}
     };
@@ -93,7 +99,8 @@ public final class ForagingTreeManager {
     /**
      * Breaks the initially hit log plus all logs selected by Sweep.
      */
-    public static List<HarvestedLog> breakLogs(SkyBlockPlayer player, Point hitPoint, SkyBlockItem tool) {
+    static List<HarvestedLog> breakLogs(SkyBlockPlayer player, Point hitPoint, SkyBlockItem tool, double statisticSweep,
+                                        boolean thrown) {
         Instance instance = player.getInstance();
         BlockPosition hit = BlockPosition.from(hitPoint);
         Block hitBlock = instance.getBlock(hitPoint);
@@ -102,10 +109,9 @@ public final class ForagingTreeManager {
 
         TrackedTree tree = getOrDiscoverTree(instance, hit, hitBlock, kind);
 
-        double sweep = tool.hasComponent(AxeComponent.class)
-                ? player.getStatistics().allStatistics().getOverall(ItemStatistic.SWEEP)
-                : 0;
+        double sweep = 0;
         if (tool.hasComponent(AxeComponent.class)) {
+            sweep = statisticSweep;
             if (kind == TreeKind.FIG)
                 sweep += AttributeEffectService.value(player.getHuntingData(), AttributeId.parse("C19"));
             if (kind == TreeKind.MANGROVE)
@@ -114,11 +120,14 @@ public final class ForagingTreeManager {
                     .filter(definition -> definition.rarity() == AttributeRarity.COMMON)
                     .filter(definition -> player.getHuntingData().level(definition.id()) > 0).count();
             sweep += AttributeEffectService.value(player.getHuntingData(), AttributeId.parse("C20")) * commonAttributes;
-            sweep += EnchantmentFirstImpression.sweep(tool, !tree.contributions.containsKey(player.getUuid()));
+            if (!thrown) sweep += EnchantmentFirstImpression.sweep(tool, !tree.contributions.containsKey(player.getUuid()));
+            if (hit.equals(tree.marks.get(player.getUuid()))) sweep += PRECISION_CUTTING_SWEEP;
+            if (thrown) sweep *= AxeThrow.sweepMultiplier(HotfAbilityService.isActive(player, HotfAbilityService.AXE_TOSS));
         }
         TreePart hitPart = tree.parts.getOrDefault(hit, TreePart.TRUNK);
         boolean correctOrder = tree.isCorrectPart(hitPart);
-        int logCount = calculateLogs(sweep, tree.kind.toughness(hitPart), tree.kind != TreeKind.BASIC && !correctOrder);
+        int logCount = HotfPerks.fellsWholeTree(HotfService.activeTree(player)) ? tree.originalBlocks.size()
+                : calculateLogs(sweep, tree.kind.toughness(hitPart), tree.kind != TreeKind.BASIC && !correctOrder);
 
         List<BlockPosition> selected = selectConnectedLogs(instance, tree, hit, logCount);
         if (selected.isEmpty()) return List.of();
@@ -136,9 +145,11 @@ public final class ForagingTreeManager {
         if (!harvested.isEmpty()) {
             tree.recordContribution(player, harvested.size());
             if (tree.kind != TreeKind.BASIC) {
-                for (HarvestedLog log : harvested) {
+                HotfService.onLogsCut(player, harvested.size());
+                // A whole tree felled at once is too much to animate, and loses all of its leaves below.
+                for (HarvestedLog log : harvested.subList(0, Math.min(harvested.size(), MAX_LOGS_PER_SWEEP))) {
                     tree.animateLog(instance, log.position, log.originalBlock);
-                    tree.decayLeavesNear(instance, BlockPosition.from(log.position));
+                    if (!tree.isFullyBroken()) tree.decayLeavesNear(instance, BlockPosition.from(log.position));
                 }
                 tree.updateHologram(instance);
             }
@@ -171,25 +182,77 @@ public final class ForagingTreeManager {
         TrackedTree indexed = index.get(leaf);
         if (indexed != null) return indexed;
 
-        BlockPosition nearest = null;
-        int nearestDistance = Integer.MAX_VALUE;
-        for (int x = -LEAF_SEARCH_DISTANCE; x <= LEAF_SEARCH_DISTANCE; x++) {
-            for (int y = -LEAF_SEARCH_DISTANCE; y <= LEAF_SEARCH_DISTANCE; y++) {
-                for (int z = -LEAF_SEARCH_DISTANCE; z <= LEAF_SEARCH_DISTANCE; z++) {
-                    BlockPosition candidate = leaf.add(x, y, z);
-                    Block block = instance.getBlock(candidate.asPoint());
-                    if (!isTreeLog(block)) continue;
-                    int distance = Math.abs(x) + Math.abs(y) + Math.abs(z);
-                    if (distance < nearestDistance) {
-                        nearest = candidate;
-                        nearestDistance = distance;
-                    }
-                }
-            }
-        }
+        BlockPosition nearest = nearestLog(instance, leaf, LEAF_SEARCH_DISTANCE, _ -> true);
         if (nearest == null) return null;
         Block log = instance.getBlock(nearest.asPoint());
         return getOrDiscoverTree(instance, nearest, log, getTreeKind(log));
+    }
+
+    private static BlockPosition nearestLog(Instance instance, BlockPosition center, int radius,
+                                            Predicate<BlockPosition> filter) {
+        BlockPosition nearest = null;
+        int nearestDistance = Integer.MAX_VALUE;
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                for (int z = -radius; z <= radius; z++) {
+                    int distance = Math.abs(x) + Math.abs(y) + Math.abs(z);
+                    if (distance >= nearestDistance) continue;
+                    BlockPosition candidate = center.add(x, y, z);
+                    if (!isTreeLog(blockAt(instance, candidate)) || !filter.test(candidate)) continue;
+                    nearest = candidate;
+                    nearestDistance = distance;
+                }
+            }
+        }
+        return nearest;
+    }
+
+    private static Block blockAt(Instance instance, BlockPosition position) {
+        return instance.isChunkLoaded(position.asPoint()) ? instance.getBlock(position.asPoint()) : Block.AIR;
+    }
+
+    static @Nullable Point nearestLog(Instance instance, Point center, int radius) {
+        BlockPosition nearest = nearestLog(instance, BlockPosition.from(center), radius, _ -> true);
+        return nearest == null ? null : nearest.asPoint();
+    }
+
+    /** The nearest log around one that was just cut that belongs to another tree. */
+    static @Nullable Point nearestOtherTree(Instance instance, Point cut, int radius) {
+        Map<BlockPosition, TrackedTree> index = TREES.getOrDefault(instance, Map.of());
+        TrackedTree tree = index.get(BlockPosition.from(cut));
+        BlockPosition nearest = nearestLog(instance, BlockPosition.from(cut), radius,
+                position -> tree == null || !tree.originalBlocks.containsKey(position));
+        return nearest == null ? null : nearest.asPoint();
+    }
+
+    /** Marks one reachable log on every tree around the player and returns them. */
+    static List<Point> markLogs(SkyBlockPlayer player, int radius) {
+        Instance instance = player.getInstance();
+        BlockPosition center = BlockPosition.from(player.getPosition().add(0, player.getEyeHeight(), 0));
+        Map<TrackedTree, List<BlockPosition>> reachable = new LinkedHashMap<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                for (int z = -radius; z <= radius; z++) {
+                    BlockPosition position = center.add(x, y, z);
+                    Block block = blockAt(instance, position);
+                    TreeKind kind = getTreeKind(block);
+                    if (kind == null || Arrays.stream(FACES).noneMatch(face ->
+                            blockAt(instance, position.add(face[0], face[1], face[2])).air())) continue;
+                    reachable.computeIfAbsent(getOrDiscoverTree(instance, position, block, kind), _ -> new ArrayList<>())
+                            .add(position);
+                }
+            }
+        }
+        List<Point> marked = new ArrayList<>();
+        reachable.forEach((tree, logs) -> {
+            BlockPosition mark = tree.marks.get(player.getUuid());
+            if (mark == null || !logs.contains(mark)) {
+                mark = logs.get(ThreadLocalRandom.current().nextInt(logs.size()));
+                tree.marks.put(player.getUuid(), mark);
+            }
+            marked.add(mark.asPoint());
+        });
+        return marked;
     }
 
     private static void scheduleLooseLeafRegeneration(Instance instance, BlockPosition position, Block leaf) {
@@ -395,6 +458,7 @@ public final class ForagingTreeManager {
         private final Set<BlockPosition> broken = new LinkedHashSet<>();
         private final Set<BlockPosition> brokenLeaves = new LinkedHashSet<>();
         private final Map<UUID, Contribution> contributions = new HashMap<>();
+        private final Map<UUID, BlockPosition> marks = new HashMap<>();
         private final List<HologramEntity> hologram = new ArrayList<>();
         private long regenerationVersion;
 
@@ -638,6 +702,7 @@ public final class ForagingTreeManager {
             hologram.forEach(Entity::remove);
             hologram.clear();
             contributions.clear();
+            marks.clear();
         }
     }
 

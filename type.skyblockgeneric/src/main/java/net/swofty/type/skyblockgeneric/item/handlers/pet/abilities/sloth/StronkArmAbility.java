@@ -4,14 +4,15 @@ import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetAbilityRegistration;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEventHandler;
 import net.swofty.type.skyblockgeneric.utility.RarityValue;
 
 import java.util.List;
 
 import static net.swofty.commons.StringUtility.decimalify;
 
-@PetAbilityRegistration(pet = PetHandler.SLOTH, minimumRarity = Rarity.RARE,
-        implemented = false, notImplementedReason = "awaits an Axe-throw mechanic")
+@PetAbilityRegistration(pet = PetHandler.SLOTH, minimumRarity = Rarity.RARE)
 public final class StronkArmAbility implements PetAbility {
     private static final RarityValue<Double> SWEEP_PER_LEVEL =
             new RarityValue<>(0.0, 0.0, 0.2, 0.4, 0.4, 0.0, 0.0);
@@ -32,5 +33,11 @@ public final class StronkArmAbility implements PetAbility {
                 "<7>Gains <2>+" + sweep + " <stat:sweep> <7>and",
                 "<6>+" + foraging + " <stat:foraging_fortune> <7>on <2>Axe <7>throws."
         );
+    }
+
+    @PetEventHandler
+    public void onAxeThrow(PetEvent.AxeThrow event) {
+        event.sweep(event.sweep() + SWEEP_PER_LEVEL.getForRarity(event.rarity()) * event.level());
+        event.foragingFortune(event.foragingFortune() + FORAGING_FORTUNE_PER_LEVEL.getForRarity(event.rarity()) * event.level());
     }
 }

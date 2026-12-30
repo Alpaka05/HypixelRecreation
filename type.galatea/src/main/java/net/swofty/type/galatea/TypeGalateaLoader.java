@@ -15,6 +15,7 @@ import net.swofty.type.generic.tab.TablistManager;
 import net.swofty.type.generic.tab.TablistModule;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.foraging.AgathaContest;
+import net.swofty.type.skyblockgeneric.foraging.PrecisionCutting;
 import net.swofty.type.skyblockgeneric.tabmodules.AccountInformationModule;
 import net.swofty.type.skyblockgeneric.tabmodules.SkyBlockPlayersOnlineModule;
 import org.jetbrains.annotations.Nullable;
@@ -39,6 +40,7 @@ public class TypeGalateaLoader implements SkyBlockTypeLoader {
     public void afterInitialize(MinecraftServer server) {
         TrialOfBlueFlames.TRIAL.init();
         AgathaContest.start();
+        PrecisionCutting.start();
     }
 
     @Override

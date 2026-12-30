@@ -347,7 +347,7 @@ public final class HotmSkillTree {
         return context -> number(context.coreLevel() < 2 ? beforeCoreTwo : afterCoreTwo);
     }
 
-    private static String number(double value) {
+    static String number(double value) {
         double rounded = Math.round(value * 100.0) / 100.0;
         if (rounded == Math.rint(rounded)) return String.format(Locale.ROOT, "%.0f", rounded);
         return String.format(Locale.ROOT, "%.2f", rounded).replaceAll("0+$", "").replaceAll("\\.$", "");

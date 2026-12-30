@@ -89,6 +89,8 @@ import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.skill.SkillCategory;
+import net.swofty.type.skyblockgeneric.skilltree.HotfAbilityService;
+import net.swofty.type.skyblockgeneric.skilltree.HotfPerks;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmPerks;
 import net.swofty.type.skyblockgeneric.slayer.gear.TarantulaGear;
@@ -339,7 +341,7 @@ public class PlayerStatistics {
     public ItemStatistics allStatistics(SkyBlockPlayer causer, LivingEntity enemy) {
         if (player.isReducedToBaseStatistics()) return ItemStatistic.getOfAllBaseValues();
         ItemStatistics base = allNonPetStatistics(causer, enemy);
-        return applyArmorConversions(ItemStatistics.add(base, petStatistics(enemy)));
+        return HotfPerks.convertStatistics(player, applyArmorConversions(ItemStatistics.add(base, petStatistics(enemy))));
     }
 
     private ItemStatistics applyArmorConversions(ItemStatistics total) {
@@ -365,6 +367,8 @@ public class PlayerStatistics {
         base = ItemStatistics.add(base, AccessoryEffects.statistics(player, enemy));
         base = ItemStatistics.add(base, AttributeEffectService.statistics(player, enemy));
         base = ItemStatistics.add(base, HotmPerks.statistics(player));
+        base = ItemStatistics.add(base, HotfPerks.statistics(player));
+        base = ItemStatistics.add(base, HotfAbilityService.statistics(player));
         base = ItemStatistics.add(base, CrimsonEssencePerk.statistics(player));
         base = ItemStatistics.add(base, pickaxeAbilityStatistics());
         base = ItemStatistics.add(base, ItemStatistic.getOfAllBaseValues());
@@ -428,6 +432,10 @@ public class PlayerStatistics {
                 StatisticSourceType.ATTRIBUTE, StatisticModifierType.ATTRIBUTE, null, Material.PRISMARINE_SHARD, null);
         addModifier(modifiers, "Heart of the Mountain", HotmPerks.statistics(player),
                 StatisticSourceType.HEART_OF_THE_MOUNTAIN, StatisticModifierType.PROGRESSION, null, Material.EMERALD, null);
+        addModifier(modifiers, "Heart of the Forest", HotfPerks.statistics(player),
+                StatisticSourceType.HEART_OF_THE_FOREST, StatisticModifierType.PROGRESSION, null, Material.JUNGLE_SAPLING, null);
+        addModifier(modifiers, "Axe Ability", HotfAbilityService.statistics(player),
+                StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.BUFF, null, Material.OAK_SAPLING, null);
         addModifier(modifiers, "Crimson Training", CrimsonEssencePerk.statistics(player),
                 StatisticSourceType.OTHER, StatisticModifierType.PROGRESSION, null, Material.WRITABLE_BOOK, null);
         addModifier(modifiers, "Pickaxe Ability", pickaxeAbilityStatistics(),

@@ -111,8 +111,10 @@ public enum SkyBlockLevelTask {
     TROPHY_FISH(FISHING, "Trophy Fish", Material.TROPICAL_FISH, "Catch every tier of every Trophy Fish.", SkyBlockLevelSteps::trophyFish),
     DOLPHIN_MILESTONES(FISHING, "Dolphin Milestones", Material.COD, "Kill Sea Creatures.", SkyBlockLevelSteps::dolphinMilestones),
 
-    HEART_OF_THE_FOREST(FORAGING, "Heart of the Forest", Material.OAK_SAPLING, "Unlock tiers of the Heart of the Forest.",
-            SkyBlockLevelSteps::heartOfTheForest),
+    HEART_OF_THE_FOREST(FORAGING, "Heart of the Forest", Material.OAK_SAPLING, "Unlock tiers of the Heart of the Forest and collect Forest Whispers.",
+            SkyBlockLevelSteps::heartOfTheForest, SkyBlockLevelCounter.FOREST_WHISPERS),
+    CENTER_OF_THE_FOREST(FORAGING, "Center of the Forest", Material.MANGROVE_WOOD, "Upgrade the Center of the Forest.",
+            SkyBlockLevelSteps::centerOfTheForest),
 
     ACCESSORY_BAG_UPGRADES(MISCELLANEOUS, "Accessory Bag Upgrades", Material.REDSTONE_BLOCK, "Buy slots for your Accessory Bag from Jacobus.",
             SkyBlockLevelSteps::accessoryBagUpgrades),

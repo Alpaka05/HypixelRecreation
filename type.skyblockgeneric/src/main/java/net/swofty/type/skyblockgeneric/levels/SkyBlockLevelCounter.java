@@ -6,6 +6,7 @@ import net.swofty.type.skyblockgeneric.accessory.AccessoryPower;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryFamily;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryRegistry;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMuseum;
+import net.swofty.type.skyblockgeneric.skilltree.HotfService;
 import net.swofty.type.skyblockgeneric.skilltree.HotmService;
 import net.swofty.type.skyblockgeneric.skilltree.TreePowder;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -28,17 +29,17 @@ public enum SkyBlockLevelCounter {
     BESTIARY_TIERS(player -> player.getBestiaryData().getTotalTiers(), tiers -> tiers + tiers / 100 * 10,
             () -> BestiaryRegistry.families().stream().mapToInt(BestiaryFamily::maxTier).sum(), false),
     MITHRIL_POWDER(player -> HotmService.totalPowder(player, TreePowder.MITHRIL),
-            powder -> powderXp(powder, 2_400, 3.75, 12_500_000), () -> 12_500_000, true),
+            powder -> powderXp(powder, 350_000, 2_400, 3.75, 12_500_000), () -> 12_500_000, true),
     GEMSTONE_POWDER(player -> HotmService.totalPowder(player, TreePowder.GEMSTONE),
-            powder -> powderXp(powder, 2_500, 4.25, 20_000_000), () -> 20_000_000, true),
+            powder -> powderXp(powder, 350_000, 2_500, 4.25, 20_000_000), () -> 20_000_000, true),
     GLACITE_POWDER(player -> HotmService.totalPowder(player, TreePowder.GLACITE),
-            powder -> powderXp(powder, 2_500, 4.25, 20_000_000), () -> 20_000_000, true),
+            powder -> powderXp(powder, 350_000, 2_500, 4.25, 20_000_000), () -> 20_000_000, true),
+    FOREST_WHISPERS(HotfService::totalWhispers,
+            whispers -> powderXp(whispers, 600_000, 2_400, 3.75, 12_500_000), () -> 12_500_000, true),
     MINING_FIESTA_ORES(null, ores -> Math.min(ores, 1_000_000) / 5_000, () -> 1_000_000, true),
     FISHING_FESTIVAL_SHARKS(null, sharks -> Math.min(sharks, 5_000) / 50, () -> 5_000, true),
     /** Worth nothing by itself, the Rock Milestones are reached with it. */
     ORES_MINED(null, _ -> 0, () -> 0, true);
-
-    private static final long LINEAR_POWDER = 350_000;
 
     private final @Nullable ToLongFunction<SkyBlockPlayer> measure;
     private final LongToDoubleFunction xp;
@@ -64,11 +65,11 @@ public enum SkyBlockLevelCounter {
         return highest == null ? 0 : xp(highest.getAsLong());
     }
 
-    /** Linear up to 350,000 powder, from there on every point takes longer until the cap is reached. */
-    private static double powderXp(long powder, double perPoint, double factor, long cap) {
-        double linear = Math.floor(Math.min(powder, LINEAR_POWDER) / perPoint);
-        if (powder <= LINEAR_POWDER) return linear;
-        double excess = Math.min(powder, cap) - LINEAR_POWDER;
+    /** Linear up to a certain amount, from there on every point takes longer until the cap is reached. */
+    private static double powderXp(long powder, long linearUntil, double perPoint, double factor, long cap) {
+        double linear = Math.floor(Math.min(powder, linearUntil) / perPoint);
+        if (powder <= linearUntil) return linear;
+        double excess = Math.min(powder, cap) - linearUntil;
         return linear + Math.floor(factor * (Math.sqrt(1 + 8 * Math.sqrt(1_758_267D / cap * excess + 9)) - 3));
     }
 }

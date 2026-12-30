@@ -8,6 +8,7 @@ public final class SkillTreeRegistry {
 
     static {
         register(HotmSkillTree.create());
+        register(HotfSkillTree.create());
     }
 
     private SkillTreeRegistry() {
