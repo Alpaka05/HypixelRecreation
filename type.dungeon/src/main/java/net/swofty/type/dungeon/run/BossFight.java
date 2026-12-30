@@ -81,11 +81,11 @@ abstract class BossFight {
         return target.getPosition().add(0, 1, 0).sub(muzzle(shooter)).asVec();
     }
 
-    protected final void shoot(CatacombsMob shooter, EntityType projectile, Vec direction, double damage) {
+    protected static void shoot(CatacombsMob shooter, EntityType projectile, Vec direction, double damage) {
         if (direction.isZero()) return;
         Vec perTick = direction.normalize().mul(0.6);
         new DungeonProjectile(shooter, projectile, perTick, damage)
-                .setInstance(game.instance(), muzzle(shooter).add(perTick));
+                .setInstance(shooter.getGame().instance(), muzzle(shooter).add(perTick));
     }
 
     private static Pos muzzle(CatacombsMob shooter) {

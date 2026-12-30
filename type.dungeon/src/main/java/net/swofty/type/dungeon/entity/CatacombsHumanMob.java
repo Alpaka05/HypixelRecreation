@@ -20,9 +20,13 @@ import java.util.Map;
  * but not on players. Enemies without a known skin show the default one.
  */
 public class CatacombsHumanMob extends CatacombsMob {
+    private static final String BONZO_SKIN = "12716ecbf5b8da00b05f316ec6af61e8bd02805b21eb8e440151468dc656549c";
     private static final Map<String, String> SKINS = Map.of(
-            "BONZO", "12716ecbf5b8da00b05f316ec6af61e8bd02805b21eb8e440151468dc656549c",
+            "BONZO", BONZO_SKIN,
+            "WATCHER_BONZO", BONZO_SKIN,
             "SCARF", "7de7bbbdf22bfe17980d4e20687e386f11d59ee1db6f8b4762391b79a5ac532d",
+            "PROFESSOR", "9971cee8b833a62fc2a612f3503437fdf93cad692d216b8cf90bbb0538c47dd8",
+            "SHADOW_ASSASSIN", "3399e00f404411e465d74388df132d51fe868ecf86f1c073faffa1d9172ec0f3",
             "ANGRY_ARCHAEOLOGIST", "c48c783458e4cf8518e8ab5863fbc4cb948f90568eeb9a60d16c4fde2b96c033");
 
     public CatacombsHumanMob(CatacombsGame game, Stats stats, String name, Behaviour behaviour, Runnable onDeath) {

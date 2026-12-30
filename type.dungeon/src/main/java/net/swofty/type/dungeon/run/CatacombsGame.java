@@ -51,6 +51,7 @@ import net.swofty.type.dungeon.entity.CatacombsFairy;
 import net.swofty.type.dungeon.entity.CatacombsHumanMob;
 import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.entity.LostAdventurer;
+import net.swofty.type.dungeon.entity.ShadowAssassin;
 import net.swofty.type.dungeon.gui.GUIReviveStone;
 import net.swofty.type.dungeon.gui.GUIRewardChest;
 import net.swofty.type.dungeon.npcs.NPCDungeonMort;
@@ -221,6 +222,7 @@ public class CatacombsGame {
                     CatacombsMobStats.Stats miniboss = stats.minibosses().get(random.nextInt(stats.minibosses().size()));
                     spawnRoomMob(room, runnable -> switch (miniboss.id()) {
                         case "LOST_ADVENTURER" -> new LostAdventurer(this, miniboss, runnable);
+                        case "SHADOW_ASSASSIN" -> new ShadowAssassin(this, miniboss, runnable);
                         case "ANGRY_ARCHAEOLOGIST" -> new AngryArchaeologist(this, miniboss, runnable);
                         default -> new CatacombsHumanMob(this, miniboss, miniboss.displayName(),
                                 CatacombsMob.Behaviour.MELEE, runnable);
@@ -453,6 +455,8 @@ public class CatacombsGame {
 
     private static void removeReviveStones(DungeonPlayer player) {
         player.takeItem(ItemType.REVIVE_STONE, player.getAmountInInventory(ItemType.REVIVE_STONE));
+        player.getStash().getMaterialStash().remove(ItemType.REVIVE_STONE);
+        player.getStash().getItemStash().removeIf(item -> item.getAttributeHandler().getPotentialType() == ItemType.REVIVE_STONE);
     }
 
     // ------------------------------------------------------------------ rooms

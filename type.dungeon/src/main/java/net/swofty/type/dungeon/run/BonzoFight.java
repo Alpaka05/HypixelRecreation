@@ -24,7 +24,7 @@ final class BonzoFight extends BossFight {
     private static final int CHATTER_TICKS = 160;
     private static final int BARRAGE_TICKS = 300;
     private static final int BARRAGE_DURATION = 60;
-    private static final int BARRAGE_VOLLEY_TICKS = 10;
+    static final int BARRAGE_VOLLEY_TICKS = 10;
     private static final int BARRAGE_BALLOONS = 16;
 
     private static final List<String> INTRO = List.of("Gratz for making it this far, but I'm basically unbeatable.",
@@ -100,10 +100,15 @@ final class BonzoFight extends BossFight {
             bonzo.teleport(CatacombsWorld.ARENA_CENTER);
         }
         if (inCycle % BARRAGE_VOLLEY_TICKS != 0) return;
-        double offset = game.random().nextDouble() * Math.PI;
+        throwBalloons(bonzo, stats.projectileDamage());
+    }
+
+    /** One volley of the barrage, in all directions. */
+    static void throwBalloons(CatacombsMob thrower, double damage) {
+        double offset = thrower.getGame().random().nextDouble() * Math.PI;
         for (int index = 0; index < BARRAGE_BALLOONS; index++) {
             double angle = offset + 2 * Math.PI * index / BARRAGE_BALLOONS;
-            shoot(bonzo, EntityType.EGG, new Vec(Math.cos(angle), 0, Math.sin(angle)), stats.projectileDamage());
+            shoot(thrower, EntityType.EGG, new Vec(Math.cos(angle), 0, Math.sin(angle)), damage);
         }
     }
 

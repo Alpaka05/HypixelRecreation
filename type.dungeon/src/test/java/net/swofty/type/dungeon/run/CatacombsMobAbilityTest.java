@@ -3,11 +3,14 @@ package net.swofty.type.dungeon.run;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.entity.metadata.avatar.MannequinMeta;
+import net.minestom.server.event.EventListener;
+import net.minestom.server.event.entity.EntityAttackEvent;
 import net.minestom.server.instance.EntityTracker;
 import net.minestom.server.network.player.ResolvableProfile;
 import net.minestom.server.world.DimensionType;
@@ -27,6 +30,7 @@ import net.swofty.type.dungeon.entity.CatacombsHumanMob;
 import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.entity.LostAdventurer;
 import net.swofty.type.dungeon.entity.LostAdventurer.Armor;
+import net.swofty.type.dungeon.entity.ShadowAssassin;
 import net.swofty.type.dungeon.entity.WatcherUndead;
 import net.swofty.type.dungeon.entity.WatcherUndead.Kind;
 import net.swofty.type.dungeon.run.CatacombsRunTest.TestPlayer;
@@ -50,6 +54,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -84,7 +89,7 @@ class CatacombsMobAbilityTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"BONZO", "SCARF", "ANGRY_ARCHAEOLOGIST"})
+    @ValueSource(strings = {"BONZO", "WATCHER_BONZO", "SCARF", "PROFESSOR", "ANGRY_ARCHAEOLOGIST", "SHADOW_ASSASSIN"})
     void playerShapedMobsWearTheirUnsignedSkin(String id) throws Exception {
         load(CatacombsFloor.FLOOR_TWO, CatacombsMode.NORMAL);
         CatacombsMob mob = new CatacombsHumanMob(game, new Stats(id, id, 1, 100, 1, 0, 0, 0, 0), id,
@@ -176,6 +181,68 @@ class CatacombsMobAbilityTest {
     }
 
     @Test
+    void theShadowAssassinAmbushesFromBehind() throws Exception {
+        List<TestPlayer> party = play(CatacombsFloor.FLOOR_THREE, CatacombsMode.NORMAL);
+        ShadowAssassin assassin = assassin();
+        place(party.getLast(), SPOT.add(12, 0, 0));
+        assassin.aiTick(0);
+        assertFalse(assassin.isAutoViewable(), "nobody is close enough");
+        assertEquals(SPOT.x(), assassin.getPosition().x());
+
+        Pos near = SPOT.add(5, 0, 0).withYaw(0);
+        place(party.getFirst(), near);
+        assassin.aiTick(0);
+        assertTrue(assassin.isAutoViewable());
+        assertEquals(near.x(), assassin.getPosition().x(), 0.001);
+        assertEquals(near.z() - 1.5, assassin.getPosition().z(), 0.001);
+
+        AtomicReference<Double> multiplier = new AtomicReference<>();
+        EventListener<EntityAttackEvent> listener = EventListener.of(EntityAttackEvent.class, event -> {
+            if (event.getEntity() == assassin) multiplier.set(assassin.getDamageMultiplier());
+        });
+        MinecraftServer.getGlobalEventHandler().addListener(listener);
+        try {
+            assassin.attack(party.getFirst(), true);
+            assertEquals(2, multiplier.get());
+            assassin.teleport(near.add(0, 0, 1.5)).join();
+            assassin.attack(party.getFirst(), true);
+            assertEquals(1, multiplier.get());
+        } finally {
+            MinecraftServer.getGlobalEventHandler().removeListener(listener);
+        }
+        assertEquals(1, assassin.getDamageMultiplier());
+    }
+
+    @Test
+    void aHitGivesTheShadowAssassinAway() throws Exception {
+        TestPlayer player = play(CatacombsFloor.FLOOR_THREE, CatacombsMode.NORMAL).getFirst();
+        ShadowAssassin assassin = assassin();
+        hit(assassin, player);
+        assertTrue(assassin.isAutoViewable());
+    }
+
+    @Test
+    void theWatchersBonzoOnlyThrowsBalloonsBelowHalfHealth() throws Exception {
+        List<TestPlayer> party = play(CatacombsFloor.FLOOR_THREE, CatacombsMode.NORMAL);
+        place(party.getFirst(), SPOT.add(4, 0, 0));
+        WatcherBonzo bonzo = new WatcherBonzo(game, () -> {
+        });
+        bonzo.setInstance(game.instance(), SPOT).join();
+        assertEquals(295_000, bonzo.getHealth());
+        for (int tick = 0; tick < 100; tick++) bonzo.aiTick(0);
+        assertEquals(1, balloons().size());
+        balloons().forEach(Entity::remove);
+
+        bonzo.setHealth(140_000);
+        bonzo.teleport(SPOT).join();
+        for (int tick = 0; tick < 10; tick++) bonzo.aiTick(0);
+        assertEquals(16, balloons().size());
+        bonzo.setLastAttack(0);
+        for (int tick = 0; tick < 20; tick++) balloons().forEach(balloon -> balloon.update(0));
+        assertTrue(party.getFirst().isGhost(), "the balloons fly over nobody's head");
+    }
+
+    @Test
     void goldenApplesHealLessEachTimeAndRunOut() throws Exception {
         load(CatacombsFloor.FLOOR_TWO, CatacombsMode.NORMAL);
         LostAdventurer adventurer = adventurer(Armor.YOUNG);
@@ -224,7 +291,11 @@ class CatacombsMobAbilityTest {
     }
 
     private List<TestPlayer> play(CatacombsMode mode) throws Exception {
-        load(CatacombsFloor.FLOOR_TWO, mode);
+        return play(CatacombsFloor.FLOOR_TWO, mode);
+    }
+
+    private List<TestPlayer> play(CatacombsFloor floor, CatacombsMode mode) throws Exception {
+        load(floor, mode);
         for (String name : List.of("First", "Second")) {
             TestPlayer player = new TestPlayer(name, game);
             player.getDungeonData().complete(CatacombsFloor.ENTRANCE, player.getDungeonData().getSelectedClass(), LEVEL_26_XP, 0);
@@ -256,6 +327,17 @@ class CatacombsMobAbilityTest {
         });
         adventurer.setInstance(game.instance(), SPOT).join();
         return adventurer;
+    }
+
+    private ShadowAssassin assassin() {
+        ShadowAssassin assassin = new ShadowAssassin(game, miniboss("SHADOW_ASSASSIN"), () -> {
+        });
+        assassin.setInstance(game.instance(), SPOT).join();
+        return assassin;
+    }
+
+    private List<Entity> balloons() {
+        return game.instance().getEntities().stream().filter(entity -> entity.getEntityType() == EntityType.EGG).toList();
     }
 
     private Stats miniboss(String id) {

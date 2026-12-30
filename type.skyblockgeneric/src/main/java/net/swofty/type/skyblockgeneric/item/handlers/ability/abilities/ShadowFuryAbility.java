@@ -57,7 +57,7 @@ public final class ShadowFuryAbility extends RegisteredAbility {
         AbilityDamage.meleeHit(player, mob, new SkyBlockItem(player.getItemInMainHand()), 1);
     }
 
-    private static Pos behind(SkyBlockMob mob, Predicate<BlockVec> passable) {
+    static Pos behind(SkyBlockMob mob, Predicate<BlockVec> passable) {
         Pos target = mob.getPosition().withPitch(0);
         Vec facing = target.direction();
         Pos behind = target.sub(facing.mul(DISTANCE_BEHIND));

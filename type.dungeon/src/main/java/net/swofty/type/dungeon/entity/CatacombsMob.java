@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
 import net.kyori.adventure.key.Key;
+import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.EquipmentSlot;
@@ -60,6 +61,7 @@ public class CatacombsMob extends BestiaryMob {
         }
     };
     private static final double EQUIPMENT_DROP_CHANCE = 2.5;
+    private static final double DISTANCE_BEHIND = 1.5;
 
     @Getter
     private final CatacombsGame game;
@@ -147,6 +149,14 @@ public class CatacombsMob extends BestiaryMob {
                 .map(DungeonPlayer.class::cast)
                 .sorted(Comparator.comparingDouble(player -> player.getDistanceSquared(this)))
                 .toList();
+    }
+
+    protected final void teleportBehind(DungeonPlayer player) {
+        Pos position = player.getPosition();
+        Pos behind = position.sub(position.withPitch(0).direction().mul(DISTANCE_BEHIND));
+        if (getInstance().getBlock(behind).solid() || getInstance().getBlock(behind.add(0, 1, 0)).solid()) return;
+        getVanillaNavigator().stop();
+        teleport(behind);
     }
 
     @Override

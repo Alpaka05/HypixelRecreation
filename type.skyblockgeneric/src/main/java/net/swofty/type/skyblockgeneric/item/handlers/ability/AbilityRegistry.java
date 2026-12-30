@@ -155,6 +155,7 @@ public class AbilityRegistry {
         register(RicochetRoseAbility.petalBarrage());
         register(new DaggerThrowAbility());
         register(new ShadowFuryAbility());
+        register(new ShadowstepAbility());
         register(new GiantsSlamAbility());
         register(new FlayAbility());
         register(new SalvationAbility());

@@ -71,7 +71,7 @@ public final class WeaponPassives {
                 && isBehind(player.getPosition(), target.getPosition()) ? 2 : 1;
     }
 
-    static boolean isBehind(Pos attacker, Pos target) {
+    public static boolean isBehind(Pos attacker, Pos target) {
         return target.withPitch(0).direction().dot(attacker.sub(target).asVec()) < 0;
     }
 

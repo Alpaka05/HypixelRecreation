@@ -1,12 +1,12 @@
 package net.swofty.type.dungeon.run;
 
-import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.EntityCreature;
 import net.minestom.server.entity.EntityType;
 import net.swofty.commons.text.Text;
 import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.generation.CatacombsFloorPlan.Room;
 import net.swofty.dungeons.catacombs.mob.CatacombsMobStats;
+import net.swofty.type.dungeon.entity.CatacombsMob;
 import net.swofty.type.dungeon.entity.WatcherUndead;
 import net.swofty.type.dungeon.world.CatacombsWorld;
 
@@ -90,13 +90,15 @@ final class WatcherFight {
     private void spawn() {
         spawned++;
         if (game.random().nextInt(3) == 0) say(SPAWN_LINES.get(game.random().nextInt(SPAWN_LINES.size())));
-        WatcherUndead.Kind kind = UNDEAD.get(game.random().nextInt(UNDEAD.size()));
-        Pos position = CatacombsWorld.randomFloor(room, game.random());
-        new WatcherUndead(game, kind, stats.bloodMob(), () -> {
+        Runnable onDeath = () -> {
             if (killed.incrementAndGet() < stats.bloodMobCount() && game.random().nextInt(3) == 0) {
                 say(KILL_LINES.get(game.random().nextInt(KILL_LINES.size())));
             }
-        }).setInstance(game.instance(), position);
+        };
+        boolean bonzo = spawned == 1 && game.getFloor().floor().compareTo(CatacombsFloor.FLOOR_THREE) >= 0;
+        CatacombsMob mob = bonzo ? new WatcherBonzo(game, onDeath)
+                : new WatcherUndead(game, UNDEAD.get(game.random().nextInt(UNDEAD.size())), stats.bloodMob(), onDeath);
+        mob.setInstance(game.instance(), CatacombsWorld.randomFloor(room, game.random()));
     }
 
     private void say(String line) {

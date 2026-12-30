@@ -3947,7 +3947,9 @@ items:
       critical_chance: 1
       critical_damage: 9
     components:
-      - id: NOT_FINISHED_YET
+      - id: ABILITY
+        abilities:
+          - SHADOWSTEP
       - id: SELLABLE
         value: 20000
       - id: STANDARD_ITEM
