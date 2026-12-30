@@ -17,7 +17,6 @@ public enum CustomCollectionAward {
     CRITICAL_DISCOUNT("<9>Critical <7>Exp Discount <a>(-25%)"),
     EFFICIENCY_DISCOUNT("<9>Efficiency <7>Exp Discount <a>(-25%)"),
     GROWTH_DISCOUNT("<9>Growth <7>Exp Discount <a>(-25%)"),
-    LUCK_DISCOUNT("<9>Luck <7>Exp Discount <a>(-25%)"),
     LOOTING_DISCOUNT("<9>Looting <7>Exp Discount <a>(-25%)"),
     SHARPNESS_DISCOUNT("<9>Sharpness <7>Exp Discount <a>(-25%)"),
     SMITE_DISCOUNT("<9>Smite <7>Exp Discount <a>(-25%)"),

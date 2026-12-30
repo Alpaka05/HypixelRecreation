@@ -3,13 +3,9 @@ package net.swofty.type.skyblockgeneric.loottable;
 import lombok.Getter;
 import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
-import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
-import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentChance;
-import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLuck;
 import net.swofty.type.skyblockgeneric.seasonal.spooky.CandyDrops;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-import java.util.Map;
 
 @Getter
 public enum LootAffector {
@@ -28,24 +24,6 @@ public enum LootAffector {
         } else {
             return original + (original * player.getStatistics().allStatistics().getOverall(ItemStatistic.PET_LUCK) * 0.01);
         }
-    }),
-
-    ENCHANTMENT_LUCK((player, original, mob) -> {
-        Map<Integer, Integer> enchants = player.getStatistics().getAllOfEnchants(EnchantmentType.LUCK, true);
-        int total = 0;
-        for (int level : enchants.keySet()) {
-            total += EnchantmentLuck.MULTIPLIERS[level - 1] * enchants.get(level);
-        }
-        return original + (original * total * 0.01);
-    }),
-
-    ENCHANTMENT_CHANCE((player, original, mob) -> {
-        Map<Integer, Integer> enchants = player.getStatistics().getAllOfEnchants(EnchantmentType.CHANCE, true);
-        int total = 0;
-        for (int level : enchants.keySet()) {
-            total += EnchantmentChance.dropChanceBonus(level) * enchants.get(level);
-        }
-        return original + (original * total * 0.01);
     }),
 
     CANDY((player, original, mob) -> original * CandyDrops.chanceMultiplier(player));

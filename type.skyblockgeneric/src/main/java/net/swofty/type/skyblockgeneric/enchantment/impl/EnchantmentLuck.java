@@ -1,25 +1,22 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
 import lombok.NonNull;
-import net.swofty.type.skyblockgeneric.collection.CustomCollectionAward;
 import net.swofty.type.skyblockgeneric.enchantment.abstr.Ench;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.groups.EnchantItemGroups;
 
 import java.util.List;
 
+/** Part of Looting since 0.27.3, kept for the items that still carry it. */
 public class EnchantmentLuck implements Ench {
-    public static final int[] MULTIPLIERS = {5, 10, 15, 20, 25, 30, 35};
-
     @Override
     public String getDescription(int level) {
-        return "Increases the chance for Monsters to drop their armor by <a>" + MULTIPLIERS[level - 1] + "%<7>.";
+        return "<7>Merged into <9>Looting<7>. No longer has an effect.";
     }
 
     @Override
     public ApplyLevels getLevelsToApply(@NonNull SkyBlockPlayer player) {
-        return ApplyLevels.of(10, 20, 30, 40, 50, 75, 200)
-                .discounted(player, CustomCollectionAward.LUCK_DISCOUNT);
+        return ApplyLevels.of(10, 20, 30, 40, 50, 75, 200);
     }
 
     @Override
@@ -29,6 +26,6 @@ public class EnchantmentLuck implements Ench {
 
     @Override
     public List<EnchantItemGroups> getGroups() {
-        return EnchantItemGroups.MELEE_WEAPONS;
+        return List.of();
     }
 }

@@ -32,8 +32,7 @@ public final class LootingAbility implements PetAbility {
         double value = PER_LEVEL.getForRarity(rarity) * level;
 
         return List.of(
-                "<7>Gain <c>" + decimalify(value, 2) + "% <7>more collection",
-                "<7>items from monsters!"
+                "<7>Mobs drop <a>" + decimalify(value, 2) + "% <7>more collection items."
         );
     }
 

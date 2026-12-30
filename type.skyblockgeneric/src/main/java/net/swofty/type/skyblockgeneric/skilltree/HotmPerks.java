@@ -72,8 +72,7 @@ public final class HotmPerks {
         if (!miningIsland) return statistics.build();
 
         statistics.withBase(ItemStatistic.FISHING_SPEED, scaled(tree, "subterranean_fisher", 5, 0.5))
-                .withBase(ItemStatistic.SEA_CREATURE_CHANCE, scaled(tree, "subterranean_fisher", 1, 0.1))
-                .withBase(ItemStatistic.MAGIC_FIND, level(tree, "miners_blessing") * 30D);
+                .withBase(ItemStatistic.SEA_CREATURE_CHANCE, scaled(tree, "subterranean_fisher", 1, 0.1));
         double lonesomeMiner = scaled(tree, "lonesome_miner", 4.5, 0.5);
         for (ItemStatistic statistic : LONESOME_MINER_STATISTICS) {
             statistics.withAdditivePercentage(statistic, lonesomeMiner);

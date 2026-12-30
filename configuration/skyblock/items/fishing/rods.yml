@@ -7,7 +7,8 @@ items:
       DAMAGE: 75
       STRENGTH: 75
       FISHING_SPEED: 35
-      SEA_CREATURE_CHANCE: 2
+      SEA_CREATURE_CHANCE: 4
+      TREASURE_CHANCE: 0.5
     components:
       - id: FISHING_ROD_METADATA
         medium: WATER
@@ -21,10 +22,11 @@ items:
     name: "Rod of Champions"
     rarity: RARE
     default_statistics:
-      DAMAGE: 90
-      STRENGTH: 80
-      FISHING_SPEED: 90
-      SEA_CREATURE_CHANCE: 4
+      DAMAGE: 100
+      STRENGTH: 100
+      FISHING_SPEED: 50
+      SEA_CREATURE_CHANCE: 8
+      TREASURE_CHANCE: 1
     components:
       - id: GEMSTONE
         gemstone_slots:
@@ -63,10 +65,11 @@ items:
     name: "Rod of Legends"
     rarity: EPIC
     default_statistics:
-      DAMAGE: 130
-      STRENGTH: 120
-      FISHING_SPEED: 105
-      SEA_CREATURE_CHANCE: 6
+      DAMAGE: 125
+      STRENGTH: 125
+      FISHING_SPEED: 65
+      SEA_CREATURE_CHANCE: 12
+      TREASURE_CHANCE: 1.5
     components:
       - id: GEMSTONE
         gemstone_slots:
@@ -108,7 +111,8 @@ items:
       DAMAGE: 150
       STRENGTH: 150
       FISHING_SPEED: 80
-      SEA_CREATURE_CHANCE: 8
+      SEA_CREATURE_CHANCE: 15
+      TREASURE_CHANCE: 2
     components:
       - id: GEMSTONE
         gemstone_slots:
@@ -200,8 +204,8 @@ items:
     default_statistics:
       DAMAGE: 100
       STRENGTH: 100
-      FISHING_SPEED: 50
-      SEA_CREATURE_CHANCE: 2
+      FISHING_SPEED: 40
+      SEA_CREATURE_CHANCE: 10
     components:
       - id: GEMSTONE
         gemstone_slots:

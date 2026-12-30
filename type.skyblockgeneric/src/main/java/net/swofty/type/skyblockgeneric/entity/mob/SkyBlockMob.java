@@ -58,7 +58,6 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
-import net.swofty.type.skyblockgeneric.item.components.ArmorComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.loottable.LootAffector;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
@@ -454,10 +453,6 @@ public abstract class SkyBlockMob extends EntityCreature {
             if (CandyDrops.isCandy(record.getItemType())) affectors.add(LootAffector.CANDY);
             if (item.hasComponent(PetComponent.class)) {
                 affectors.add(LootAffector.PET_LUCK);
-            } else if (!shared && item.hasComponent(ArmorComponent.class)) {
-                affectors.add(LootAffector.ENCHANTMENT_LUCK);
-            } else if (!shared) {
-                affectors.add(LootAffector.ENCHANTMENT_CHANCE);
             }
             return affectors;
         });

@@ -218,8 +218,10 @@ items:
       - id: SELLABLE
         value: 2.0
     default_statistics:
-      damage: 10.0
-      strength: 5.0
+      damage: 15
+      strength: 15
+      fishing_speed: 20
+      sea_creature_chance: 2
   - id: BREWING_STAND
     material: brewing_stand
     components:
