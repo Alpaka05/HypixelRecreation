@@ -1,0 +1,229 @@
+items:
+  - id: SMALL_HONEY_DIPPER
+    material: paper
+    name: "Small Honey Dipper"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Bee Pets <7>from"
+      - "<f>Common <7>to <a>Uncommon."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Small Honey Dipper"
+  - id: MEDIUM_HONEY_DIPPER
+    material: paper
+    name: "Medium Honey Dipper"
+    rarity: RARE
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Bee Pets <7>from"
+      - "<a>Uncommon <7>to <9>Rare."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Medium Honey Dipper"
+  - id: LARGE_HONEY_DIPPER
+    material: paper
+    name: "Large Honey Dipper"
+    rarity: EPIC
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Bee Pets <7>from"
+      - "<9>Rare <7>to <5>Epic."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Large Honey Dipper"
+  - id: GIANT_HONEY_DIPPER
+    material: paper
+    name: "Giant Honey Dipper"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Bee Pets <7>from"
+      - "<5>Epic <7>to <6>Legendary."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Giant Honey Dipper"
+  - id: SMALL_PIG_EAR
+    material: player_head
+    name: "Small Pig's Ear"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Pig Pets <7>from"
+      - "<f>Common <7>to <a>Uncommon."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Small Pig's Ear"
+      - id: SKULL_HEAD
+        texture: 59c17e8058a95266400e44dd391eccee1ee1677826fab7454cee1f1e71d3361a
+      - id: EXTRA_RARITY
+        display: PET ITEM
+  - id: MEDIUM_PIG_EAR
+    material: player_head
+    name: "Medium Pig's Ear"
+    rarity: RARE
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Pig Pets <7>from"
+      - "<a>Uncommon <7>to <9>Rare."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Medium Pig's Ear"
+      - id: SKULL_HEAD
+        texture: 450e95998b88450c0f786c96c486626dd3486bfdd4ae0753e445a5ddbd514413
+      - id: EXTRA_RARITY
+        display: PET ITEM
+  - id: LARGE_PIG_EAR
+    material: player_head
+    name: "Large Pig's Ear"
+    rarity: EPIC
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Pig Pets <7>from"
+      - "<9>Rare <7>to <5>Epic."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Large Pig's Ear"
+      - id: SKULL_HEAD
+        texture: ad195baa69706cd84b9ede78c4855811f68e562fec59c617bd169c497a7cb026
+      - id: EXTRA_RARITY
+        display: PET ITEM
+  - id: GIANT_PIG_EAR
+    material: player_head
+    name: "Giant Pig's Ear"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Pig Pets <7>from"
+      - "<5>Epic <7>to <6>Legendary."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Giant Pig's Ear"
+      - id: SKULL_HEAD
+        texture: 7ae8dde28a9870bd1a138fd77116eef459e96ab325c30f592e4bb7415210f80
+      - id: EXTRA_RARITY
+        display: PET ITEM
+  - id: SMALL_FROG_TREAT
+    material: player_head
+    name: "Small Frog Treat"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Frog Pets"
+      - "<7>from <f>Common <7>to <a>Uncommon."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Small Frog Treat"
+      - id: SKULL_HEAD
+        texture: efd8881d02fe9cee859ac597731b2df46bee6d52c446205f9da9dfa7bd111694
+      - id: SELLABLE
+        value: 25000
+  - id: MEDIUM_FROG_TREAT
+    material: player_head
+    name: "Medium Frog Treat"
+    rarity: RARE
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Frog Pets"
+      - "<7>from <a>Uncommon <7>to <9>Rare."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Medium Frog Treat"
+      - id: SKULL_HEAD
+        texture: c245036782c6a7e25ff84c5087a65966d650c033ba37e00965e8b99021b3ecae
+      - id: SELLABLE
+        value: 50000
+  - id: LARGE_FROG_TREAT
+    material: player_head
+    name: "Large Frog Treat"
+    rarity: EPIC
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Frog Pets"
+      - "<7>from <9>Rare <7>to <5>Epic."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Large Frog Treat"
+      - id: SKULL_HEAD
+        texture: e1f27337d1e1a97b67bf33d4517ce0c21de82b70e3bfd45a22201a4d056b600c
+      - id: SELLABLE
+        value: 75000
+  - id: GIANT_FROG_TREAT
+    material: player_head
+    name: "Giant Frog Treat"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Frog Pets"
+      - "<7>from <5>Epic <7>to <6>Legendary."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Giant Frog Treat"
+      - id: SKULL_HEAD
+        texture: 38e3d6aa9880b5ba632e3c2f4766c3071936073a75dcedd445ae7aa572a5098e
+      - id: SELLABLE
+        value: 100000
+  - id: PET_ITEM_PURE_MITHRIL_GEM
+    material: player_head
+    name: "Pure Mithril Gem"
+    rarity: MYTHIC
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Mithril Golem"
+      - "<e>Pets <7>to <d>Mythic <7>rarity."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Pure Mithril Gem"
+      - id: SKULL_HEAD
+        texture: bdb7fc2b69bcd429abfd1ceb1aea10cebf1749a80680c63cd8b60f3a4c7e4ffd
+  - id: MIXED_MITE_GEL
+    material: magenta_dye
+    name: "Mixed Mite Gel"
+    rarity: MYTHIC
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Endermite"
+      - "<e>Pets <7>to <d>Mythic <7>rarity."
+      - ""
+      - "<8><o>Powerful substance combined from"
+      - "<8><o>the plasma membrane of many"
+      - "<8><o>Endermites."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Mixed Mite Gel"
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 15000
+      - id: CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: NONE
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: MITE_GEL
+                amount: 32
+            result:
+              type: MIXED_MITE_GEL
+              amount: 1
+  - id: ENCHANTED_INK_PUDDLE
+    material: paper
+    name: "Enchanted Ink Puddle"
+    rarity: RARE
+    lore:
+      - "<8>Collection Item"
+      - ""
+      - "<7>Don't get it on your hands - it takes"
+      - "<7>a while to wash off."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Enchanted Ink Puddle"
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 128000
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - " A "
+              - "AAA"
+              - " A "
+            ingredients:
+              A:
+                type: ENCHANTED_INK_SAC
+                amount: 32
+            result:
+              type: ENCHANTED_INK_PUDDLE
+              amount: 1

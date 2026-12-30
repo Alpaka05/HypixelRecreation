@@ -62,4 +62,33 @@ class PetDataTest {
         assertEquals(42, old.getExperience());
         assertNull(old.getHeldItem());
     }
+
+    @Test
+    void candyIsSavedAndOldDataStillLoads() {
+        ItemAttributePetData attribute = new ItemAttributePetData();
+        PetData data = new PetData(42, null, null);
+        data.setCandyUsed(3);
+        data.setCandyExperience(60_000);
+        attribute.setValue(data);
+        PetData loaded = attribute.loadFromString(attribute.saveIntoString());
+        assertEquals(3, loaded.getCandyUsed());
+        assertEquals(60_000, loaded.getCandyExperience());
+
+        PetData old = attribute.loadFromString("42.0:::BIG_TEETH");
+        assertEquals(ItemType.BIG_TEETH, old.getHeldItem());
+        assertEquals(0, old.getCandyUsed());
+    }
+
+    @Test
+    void candyIsHiddenOnceALegendaryPetEarnedItsMaximumLevelWithoutIt() {
+        PetData data = new PetData(0, null, null);
+        assertTrue(data.isCandyHidden(Rarity.COMMON));
+        data.setCandyUsed(1);
+        data.setCandyExperience(20_000);
+        data.setLevel(100, Rarity.LEGENDARY);
+        assertFalse(data.isCandyHidden(Rarity.LEGENDARY));
+        data.addExperience(20_000, Rarity.LEGENDARY);
+        assertTrue(data.isCandyHidden(Rarity.LEGENDARY));
+        assertFalse(data.isCandyHidden(Rarity.EPIC));
+    }
 }

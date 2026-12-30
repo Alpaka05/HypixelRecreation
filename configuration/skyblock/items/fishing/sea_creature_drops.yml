@@ -244,6 +244,9 @@ items:
     material: GHAST_TEAR
     name: "Vampire Fang"
     rarity: MYTHIC
+    lore:
+      - "<7>Use at <b>Kat <7>to upgrade <e>Bat Pets <7>to"
+      - "<d>Mythic <7>rarity."
     components:
       - id: SELLABLE
         value: 500000

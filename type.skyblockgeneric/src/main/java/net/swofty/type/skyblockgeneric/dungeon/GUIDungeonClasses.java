@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.dungeon;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
@@ -41,6 +43,7 @@ public class GUIDungeonClasses extends StatelessView {
                 data.setSelectedClass(type);
                 player.setDungeonData(data);
                 c.player().sendMessage("<a>You have selected the <b>{} <a>Dungeon Class!", type.displayName());
+                Autopet.fire(player, AutopetTrigger.SELECT_CLASS, type.name());
                 c.session(DefaultState.class).refresh();
             });
         }

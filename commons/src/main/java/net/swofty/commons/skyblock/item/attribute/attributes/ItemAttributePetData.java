@@ -35,7 +35,12 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
             ItemType skinId = parts[1].isBlank() ? null : ItemType.get(parts[1]);
             String skinVariant = parts[2].isBlank() ? null : parts[2];
             ItemType heldItem = parts.length < 4 || parts[3].isBlank() ? null : ItemType.get(parts[3]);
-            return new PetData(experience, skinId, skinVariant, heldItem);
+            PetData data = new PetData(experience, skinId, skinVariant, heldItem);
+            if (parts.length >= 6) {
+                data.setCandyUsed(Integer.parseInt(parts[4]));
+                data.setCandyExperience(Double.parseDouble(parts[5]));
+            }
+            return data;
         } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
             return new PetData(0, null, null);
         }
@@ -49,7 +54,8 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
         String skinId = data.getSkinId() == null ? "" : data.getSkinId().name();
         String skinVariant = data.getSkinVariant() == null ? "" : data.getSkinVariant();
         String heldItem = data.getHeldItem() == null ? "" : data.getHeldItem().name();
-        return exp + ":" + skinId + ":" + skinVariant + ":" + heldItem;
+        return exp + ":" + skinId + ":" + skinVariant + ":" + heldItem
+                + ":" + data.getCandyUsed() + ":" + data.getCandyExperience();
     }
 
     @Getter
@@ -59,6 +65,8 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
         private ItemType skinId;
         private String skinVariant;
         private ItemType heldItem;
+        private int candyUsed;
+        private double candyExperience;
         private int maxLevel = 100;
 
         public PetData(double experience, ItemType skinId, String skinVariant) {
@@ -81,6 +89,12 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
 
         public void setLevel(int level, Rarity rarity) {
             this.experience = getExperienceForLevel(Math.clamp(level, 1, maxLevel), rarity);
+        }
+
+        /** Legendary pets hide their candy once they earned the maximum level without it. */
+        public boolean isCandyHidden(Rarity rarity) {
+            return candyUsed == 0 || rarity.isAtLeast(Rarity.LEGENDARY)
+                    && experience - candyExperience >= getExperienceForLevel(maxLevel, rarity);
         }
 
         public boolean isMaxLevel(Rarity rarity) {

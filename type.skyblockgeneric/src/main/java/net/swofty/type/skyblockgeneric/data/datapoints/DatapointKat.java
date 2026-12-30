@@ -7,8 +7,10 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class DatapointKat extends SkyBlockDatapoint<DatapointKat.PlayerKat> {
     public static Serializer<PlayerKat> serializer = new Serializer<>() {
@@ -31,6 +33,8 @@ public class DatapointKat extends SkyBlockDatapoint<DatapointKat.PlayerKat> {
                 SkyBlockItem item = new SkyBlockItem(UnderstandableSkyBlockItem.deserialize(obj.getString(key)));
                 katMap.put(Long.parseLong(key), item);
             }
+            // Flowers used to leave the pet behind under its previous time as well
+            if (katMap.size() > 1) katMap.keySet().retainAll(Set.of(Collections.min(katMap.keySet())));
             return new PlayerKat(katMap);
         }
 
@@ -70,7 +74,9 @@ public class DatapointKat extends SkyBlockDatapoint<DatapointKat.PlayerKat> {
         }
 
         public void setFinishedTime(Long timestamp) {
-            setKatMap(timestamp, getPet());
+            SkyBlockItem pet = getPet();
+            katMap.clear();
+            setKatMap(timestamp, pet);
         }
     }
 }

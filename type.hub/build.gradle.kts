@@ -27,3 +27,16 @@ dependencies {
     implementation(libs.tinylog.api)
     implementation(libs.tinylog.impl)
 }
+
+// Skills, collections and shards are loaded relative to the working directory, as on a server.
+val testServer = tasks.register<Sync>("testServer") {
+    into(layout.buildDirectory.dir("test-server"))
+    listOf("configuration/skyblock", "run/configuration/skyblock").forEach { folder ->
+        into(folder) { from(rootProject.file("configuration/skyblock")) }
+    }
+}
+
+tasks.test {
+    dependsOn(testServer)
+    workingDir = layout.buildDirectory.dir("test-server/run").get().asFile
+}

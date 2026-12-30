@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.wardrobe;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.minestom.server.item.ItemStack;
@@ -79,6 +81,7 @@ public final class WardrobeService {
         data.setEquippedSlot(slot);
         if (complete && target.getFirstWorn() == 0) target.setFirstWorn(System.currentTimeMillis());
         save(player);
+        Autopet.fire(player, AutopetTrigger.EQUIP_WARDROBE, String.valueOf(slot + 1));
         return true;
     }
 

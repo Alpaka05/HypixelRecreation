@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.slayer;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetOptions;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import java.util.Map;
 import java.util.Optional;
@@ -124,6 +127,7 @@ public final class SlayerService {
             player.sendMessage("   <5><l>»</l> <7>Slay <c>{} Combat XP <7>worth of {}<7>.",
                 SlayerFormat.commas(tierDefinition.requiredCombatXp()), type.pluralMobName());
             player.playSound(Sound.sound(Key.key("entity.wither.spawn"), Sound.Source.PLAYER, 0.5f, 1.5f));
+            Autopet.fire(player, AutopetTrigger.START_SLAYER);
             return StartResult.started(quest);
         }
     }
@@ -561,6 +565,8 @@ public final class SlayerService {
         ACTIVE_BOSSES.put(player.getUuid(), new ActiveBoss(mob, deadline));
         mob.setInstance(instance, position);
         player.playSound(Sound.sound(Key.key("entity.wither.spawn"), Sound.Source.HOSTILE, 1f, 1f));
+        Autopet.fire(player, AutopetTrigger.BOSS_SPAWN, AutopetOptions.ANY_BOSS, AutopetOptions.ANY_SLAYER_BOSS,
+            definition.type().name());
         return mob;
     }
 

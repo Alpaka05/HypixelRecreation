@@ -14,28 +14,22 @@ items:
           legendary: 325000
           rest: 0
         kat_upgrades:
-          common: null
           uncommon:
-            time: 3600000
-            coins: 5000
-            item: COAL_BLOCK
-            amount: 128
+            time: 60000
+            coins: 0
+            items: {SMALL_HONEY_DIPPER: 1}
           rare:
-            time: 21600000
-            coins: 40000
-            item: GOLD_BLOCK
-            amount: 128
+            time: 3600000
+            coins: 0
+            items: {MEDIUM_HONEY_DIPPER: 1}
           epic:
             time: 86400000
-            coins: 150000
-            item: ENCHANTED_COAL_BLOCK
-            amount: 9
+            coins: 0
+            items: {LARGE_HONEY_DIPPER: 1}
           legendary:
             time: 259200000
-            coins: 450000
-            item: ENCHANTED_GOLD_BLOCK
-            amount: 9
-          rest: null
+            coins: 0
+            items: {GIANT_HONEY_DIPPER: 1}
         base_statistics:
           strength: 5
         per_level_statistics:
@@ -87,6 +81,23 @@ items:
     components:
       - id: PET
         pet_name: Chicken
+        kat_upgrades:
+          uncommon:
+            time: 10000
+            coins: 500
+            items: {RAW_CHICKEN: 128, FEATHER: 128}
+          rare:
+            time: 20000
+            coins: 2500
+            items: {RAW_CHICKEN: 256, FEATHER: 256}
+          epic:
+            time: 30000
+            coins: 5000
+            items: {RAW_CHICKEN: 512, FEATHER: 512}
+          legendary:
+            time: 45000
+            coins: 10000
+            items: {ENCHANTED_RAW_CHICKEN: 8, ENCHANTED_FEATHER: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -146,6 +157,11 @@ items:
     components:
       - id: PET
         pet_name: Crow
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 250000
+            items: {ENCHANTED_MOONFLOWER: 128}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -182,6 +198,21 @@ items:
           epic: 500000
           legendary: 5000000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 15000
+          rare:
+            time: 172800000
+            coins: 75000
+          epic:
+            time: 604800000
+            coins: 900000
+            items: {ENCHANTED_COOKED_FISH: 1}
+          legendary:
+            time: 1036800000
+            coins: 9000000
+            items: {ENCHANTED_COOKED_FISH: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -273,6 +304,19 @@ items:
           legendary: 5000000
           mythic: 10000000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 21600000
+            coins: 15000
+          rare:
+            time: 72000000
+            coins: 75000
+          epic:
+            time: 432000000
+            coins: 900000
+          legendary:
+            time: 864000000
+            coins: 14000000
         base_statistics: {}
         per_level_statistics:
           common:
@@ -310,6 +354,11 @@ items:
           epic: 500000
           legendary: 5000000
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 1728000000
+            coins: 400000000
+            items: {SUMMONING_EYE: 8}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -340,6 +389,27 @@ items:
           legendary: 1000000
           mythic: 2500000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 50000
+            items: {ENCHANTED_ENDER_PEARL: 16}
+          rare:
+            time: 21600000
+            coins: 100000
+            items: {ENCHANTED_ENDER_PEARL: 32}
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {ABSOLUTE_ENDER_PEARL: 8}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {ABSOLUTE_ENDER_PEARL: 64}
+          mythic:
+            time: 3600000
+            coins: 1000000
+            items: {ENDERMAN_CORTEX_REWRITER: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -424,6 +494,19 @@ items:
           legendary: 5000
           mythic: 10000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 10800000
+            coins: 10000
+          rare:
+            time: 36000000
+            coins: 30000
+          epic:
+            time: 172800000
+            coins: 250000
+          legendary:
+            time: 432000000
+            coins: 1000000
         base_statistics: {}
         per_level_statistics:
           common:
@@ -458,6 +541,23 @@ items:
           legendary: 2500000
           mythic: 5000000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 50000
+            items: {ICE_HUNK: 32}
+          rare:
+            time: 172800000
+            coins: 100000
+            items: {ICE_HUNK: 64}
+          epic:
+            time: 259200000
+            coins: 250000
+            items: {ICE_HUNK: 128}
+          legendary:
+            time: 345600000
+            coins: 500000
+            items: {BLUE_ICE_HUNK: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -533,6 +633,27 @@ items:
           legendary: 50000
           mythic: 100000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {RED_MUSHROOM: 256, BROWN_MUSHROOM: 256}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_RED_MUSHROOM: 4, ENCHANTED_BROWN_MUSHROOM: 4}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_RED_MUSHROOM: 8, ENCHANTED_BROWN_MUSHROOM: 8}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_RED_MUSHROOM: 16, ENCHANTED_BROWN_MUSHROOM: 16}
+          mythic:
+            time: 3600000
+            coins: 100000
+            items: {ENCHANTED_RED_MUSHROOM: 32, ENCHANTED_BROWN_MUSHROOM: 32, VAMPIRE_FANG: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -607,6 +728,23 @@ items:
           legendary: 2500000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 250000
+            items: {ENCHANTED_BLAZE_POWDER: 128}
+          rare:
+            time: 172800000
+            coins: 500000
+            items: {ENCHANTED_BLAZE_POWDER: 256}
+          epic:
+            time: 259200000
+            coins: 1000000
+            items: {ENCHANTED_BLAZE_POWDER: 512}
+          legendary:
+            time: 432000000
+            coins: 2500000
+            items: {ENCHANTED_BLAZE_ROD: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -644,6 +782,27 @@ items:
           legendary: 50000
           mythic: 100000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {END_STONE: 512}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_END_STONE: 8}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_END_STONE: 16, MITE_GEL: 32}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_END_STONE: 32, MITE_GEL: 64}
+          mythic:
+            time: 3600000
+            coins: 100000
+            items: {MIXED_MITE_GEL: 1, ENCHANTED_END_STONE: 64}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -684,6 +843,23 @@ items:
           legendary: 250000
           mythic: 5000000
           rest: 0
+        kat_upgrades:
+          rare:
+            time: 21600000
+            coins: 100000
+            items: {ENCHANTED_RAW_FISH: 16}
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {ENCHANTED_RAW_FISH: 32}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {ENCHANTED_RAW_FISH: 64}
+          mythic:
+            time: 3600000
+            coins: 1000000
+            items: {RADIOACTIVE_VIAL: 1}
         base_statistics: {}
         per_level_statistics:
           rare:
@@ -718,6 +894,23 @@ items:
           legendary: 5000
           mythic: 10000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 10000
+            items: {SMALL_FROG_TREAT: 1}
+          rare:
+            time: 7200000
+            coins: 50000
+            items: {MEDIUM_FROG_TREAT: 1}
+          epic:
+            time: 10800000
+            coins: 100000
+            items: {LARGE_FROG_TREAT: 1}
+          legendary:
+            time: 14400000
+            coins: 200000
+            items: {GIANT_FROG_TREAT: 1}
         base_statistics:
           strength: 30
         per_level_statistics:
@@ -766,6 +959,15 @@ items:
           legendary: 100000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {GOLDEN_POWDER: 4}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {GOLDEN_POWDER: 8}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -800,6 +1002,23 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 15000
+            items: {ENCHANTED_ACACIA_LOG: 1}
+          rare:
+            time: 172800000
+            coins: 75000
+            items: {ENCHANTED_ACACIA_LOG: 16}
+          epic:
+            time: 604800000
+            coins: 900000
+            items: {ENCHANTED_ACACIA_LOG: 128}
+          legendary:
+            time: 1036800000
+            coins: 9000000
+            items: {ENCHANTED_ACACIA_LOG: 512}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -842,6 +1061,23 @@ items:
           legendary: 2500000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 250000
+            items: {ENCHANTED_GLACITE: 128}
+          rare:
+            time: 172800000
+            coins: 500000
+            items: {ENCHANTED_GLACITE: 256}
+          epic:
+            time: 259200000
+            coins: 1000000
+            items: {ENCHANTED_GLACITE: 512}
+          legendary:
+            time: 432000000
+            coins: 2500000
+            items: {GLACITE_AMALGAMATION: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1016,6 +1252,24 @@ items:
           legendary: 250000
           mythic: 500000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 20000
+          rare:
+            time: 21600000
+            coins: 100000
+          epic:
+            time: 172800000
+            coins: 500000
+          legendary:
+            time: 432000000
+            coins: 3000000
+            items: {ENCHANTED_PRISMARINE_SHARD: 64}
+          mythic:
+            time: 3600000
+            coins: 1000000
+            items: {GUARDIAN_LUCKY_BLOCK: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1080,6 +1334,27 @@ items:
           legendary: 1000000
           mythic: 2000000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 10000
+            items: {RUSTY_COIN: 4}
+          rare:
+            time: 7200000
+            coins: 50000
+            items: {RUSTY_COIN: 16}
+          epic:
+            time: 21600000
+            coins: 200000
+            items: {BUSTED_BELT_BUCKLE: 8}
+          legendary:
+            time: 172800000
+            coins: 1000000
+            items: {OLD_LEATHER_BOOT: 1}
+          mythic:
+            time: 3600000
+            coins: 1000000
+            items: {SCUTTLER_SHELL: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1126,6 +1401,23 @@ items:
           legendary: 10000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 10000
+            coins: 500
+            items: {LEATHER: 128}
+          rare:
+            time: 20000
+            coins: 2500
+            items: {LEATHER: 256}
+          epic:
+            time: 30000
+            coins: 5000
+            items: {LEATHER: 512}
+          legendary:
+            time: 45000
+            coins: 10000
+            items: {ENCHANTED_LEATHER: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1163,6 +1455,15 @@ items:
           legendary: 100000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {WEAK_WOLF_CATALYST: 4}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {WEAK_WOLF_CATALYST: 8}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -1225,6 +1526,11 @@ items:
           legendary: 5000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 864000000
+            coins: 15000000
+            items: {ENCHANTED_SLIME_BALL: 16}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -1253,6 +1559,23 @@ items:
           legendary: 10000
           mythic: 25000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 10000
+            coins: 500
+            items: {MOVE_JERRY: 1}
+          rare:
+            time: 20000
+            coins: 2500
+            items: {MOVE_JERRY: 1}
+          epic:
+            time: 30000
+            coins: 5000
+            items: {MOVE_JERRY: 1}
+          legendary:
+            time: 45000
+            coins: 10000
+            items: {MOVE_JERRY: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1325,6 +1648,20 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 15000
+          rare:
+            time: 172800000
+            coins: 75000
+          epic:
+            time: 604800000
+            coins: 900000
+          legendary:
+            time: 1036800000
+            coins: 14000000
+            items: {ENCHANTED_RAW_BEEF: 1024}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1367,6 +1704,23 @@ items:
           legendary: 1000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 50000
+            items: {ENCHANTED_MAGMA_CREAM: 8}
+          rare:
+            time: 21600000
+            coins: 100000
+            items: {ENCHANTED_MAGMA_CREAM: 16}
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {ENCHANTED_MAGMA_CREAM: 32}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {ENCHANTED_MAGMA_CREAM: 64}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1434,6 +1788,11 @@ items:
           legendary: 2500000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {GREAT_WHITE_SHARK_TOOTH: 8}
         base_statistics:
           ferocity: 5
           fishing_speed: 10
@@ -1471,6 +1830,27 @@ items:
           legendary: 50000
           mythic: 100000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {MITHRIL: 512}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_MITHRIL: 8}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_MITHRIL: 16}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_MITHRIL: 32}
+          mythic:
+            time: 3600000
+            coins: 100000
+            items: {PET_ITEM_PURE_MITHRIL_GEM: 1, ENCHANTED_MITHRIL: 64}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1537,6 +1917,19 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 15000
+          rare:
+            time: 172800000
+            coins: 75000
+          epic:
+            time: 604800000
+            coins: 900000
+          legendary:
+            time: 1036800000
+            coins: 17000000
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1574,6 +1967,23 @@ items:
           legendary: 250000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 25000
+            items: {ENCHANTED_MYCELIUM: 16}
+          rare:
+            time: 10800000
+            coins: 50000
+            items: {ENCHANTED_MYCELIUM: 32}
+          epic:
+            time: 21600000
+            coins: 100000
+            items: {DIGESTED_MUSHROOMS: 32, ENCHANTED_MYCELIUM: 64}
+          legendary:
+            time: 43200000
+            coins: 250000
+            items: {ENCHANTED_MYCELIUM: 128, DIGESTED_MUSHROOMS: 64}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1611,6 +2021,23 @@ items:
           legendary: 2500000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 250000
+            items: {TARANTULA_SILK: 8}
+          rare:
+            time: 172800000
+            coins: 500000
+            items: {TARANTULA_SILK: 16}
+          epic:
+            time: 259200000
+            coins: 1000000
+            items: {TARANTULA_SILK: 32}
+          legendary:
+            time: 432000000
+            coins: 2500000
+            items: {TARANTULA_SILK: 64}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1648,6 +2075,23 @@ items:
           legendary: 50000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {JUNGLE_LOG: 512}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_JUNGLE_LOG: 8}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_JUNGLE_LOG: 16}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_JUNGLE_LOG: 32}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1746,6 +2190,11 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 864000000
+            coins: 15000000
+            items: {ENCHANTED_FEATHER: 16}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -1799,6 +2248,11 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 1728000000
+            coins: 100000000
+            items: {ENCHANTED_BLAZE_POWDER: 1024}
         base_statistics:
           strength: 10
           intelligence: 50
@@ -1829,6 +2283,23 @@ items:
           legendary: 10000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 60000
+            coins: 100
+            items: {SMALL_PIG_EAR: 1}
+          rare:
+            time: 3600000
+            coins: 10000
+            items: {MEDIUM_PIG_EAR: 1}
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {LARGE_PIG_EAR: 1}
+          legendary:
+            time: 259200000
+            coins: 500000
+            items: {GIANT_PIG_EAR: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1866,6 +2337,23 @@ items:
           legendary: 250000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 25000
+            items: {ENCHANTED_PORK: 16}
+          rare:
+            time: 10800000
+            coins: 50000
+            items: {ENCHANTED_PORK: 32}
+          epic:
+            time: 21600000
+            coins: 100000
+            items: {ENCHANTED_PORK: 64}
+          legendary:
+            time: 43200000
+            coins: 250000
+            items: {ENCHANTED_PORK: 128}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -1934,6 +2422,23 @@ items:
           legendary: 50000
           mythic: 100000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {RABBIT: 512, RABBIT_HIDE: 256, RABBIT_FOOT: 256}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_RAW_RABBIT: 8, ENCHANTED_RABBIT_HIDE: 4, ENCHANTED_RABBIT_FOOT: 4}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_RAW_RABBIT: 16, ENCHANTED_RABBIT_HIDE: 8, ENCHANTED_RABBIT_FOOT: 8}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_RAW_RABBIT: 32, ENCHANTED_RABBIT_HIDE: 16, ENCHANTED_RABBIT_FOOT: 16}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2030,6 +2535,20 @@ items:
           legendary: 10000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 100000
+          rare:
+            time: 172800000
+            coins: 1000000
+          epic:
+            time: 604800000
+            coins: 10000000
+          legendary:
+            time: 1209600000
+            coins: 50000000
+            items: {ENCHANTED_COBBLESTONE: 64}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2095,6 +2614,19 @@ items:
           legendary: 5000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          rare:
+            time: 21600000
+            coins: 100000
+            items: {GEMSTONE_MIXTURE: 8}
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {GEMSTONE_MIXTURE: 16}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {GEMSTONE_MIXTURE: 32}
         base_statistics: {}
         per_level_statistics:
           rare:
@@ -2168,6 +2700,23 @@ items:
           legendary: 50000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {MUTTON: 512, WHITE_WOOL: 512}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_MUTTON: 8, ENCHANTED_WOOL: 8}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_MUTTON: 16, ENCHANTED_WOOL: 16}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_MUTTON: 32, ENCHANTED_WOOL: 32}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2205,6 +2754,23 @@ items:
           legendary: 10000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 10000
+            coins: 500
+            items: {COBBLESTONE: 128}
+          rare:
+            time: 20000
+            coins: 1000
+            items: {COBBLESTONE: 256}
+          epic:
+            time: 30000
+            coins: 5000
+            items: {COBBLESTONE: 512}
+          legendary:
+            time: 45000
+            coins: 10000
+            items: {ENCHANTED_COBBLESTONE: 8}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2242,6 +2808,23 @@ items:
           legendary: 50000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {BONE: 512}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_BONE: 8}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_BONE: 16}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_BONE: 32}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2341,6 +2924,15 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {COMPOST_BUNDLE: 1}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {COMPOST_BUNDLE: 4}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -2369,6 +2961,23 @@ items:
           legendary: 250000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 25000
+            items: {ENCHANTED_RED_SAND: 16}
+          rare:
+            time: 10800000
+            coins: 50000
+            items: {ENCHANTED_RED_SAND: 32}
+          epic:
+            time: 21600000
+            coins: 100000
+            items: {BURNING_EYE: 32, ENCHANTED_RED_SAND: 64}
+          legendary:
+            time: 43200000
+            coins: 250000
+            items: {BURNING_EYE: 64, ENCHANTED_RED_SAND: 128}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2436,6 +3045,23 @@ items:
           legendary: 50000
           mythic: 100000
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {STRING: 512, SPIDER_EYE: 256}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_STRING: 8, ENCHANTED_SPIDER_EYE: 4}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_STRING: 16, ENCHANTED_SPIDER_EYE: 8}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_STRING: 32, ENCHANTED_SPIDER_EYE: 16}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2502,6 +3128,11 @@ items:
           legendary: 5000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 864000000
+            coins: 5000000
+            items: {ENCHANTED_GHAST_TEAR: 64}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -2531,6 +3162,23 @@ items:
           legendary: 500000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 50000
+            items: {ENCHANTED_INK_SAC: 8}
+          rare:
+            time: 21600000
+            coins: 100000
+            items: {ENCHANTED_INK_SAC: 16}
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {ENCHANTED_INK_SAC: 64}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {ENCHANTED_INK_PUDDLE: 1}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2568,6 +3216,15 @@ items:
           legendary: 100000
           mythic: 150000
           rest: 0
+        kat_upgrades:
+          epic:
+            time: 86400000
+            coins: 250000
+            items: {DARK_QUEENS_SOUL_DROP: 4}
+          legendary:
+            time: 604800000
+            coins: 500000
+            items: {DARK_QUEENS_SOUL_DROP: 8}
         base_statistics: {}
         per_level_statistics:
           epic:
@@ -2602,6 +3259,20 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 86400000
+            coins: 15000
+          rare:
+            time: 172800000
+            coins: 75000
+          epic:
+            time: 604800000
+            coins: 900000
+          legendary:
+            time: 1036800000
+            coins: 14000000
+            items: {ENCHANTED_RAW_CHICKEN: 1024}
         base_statistics:
           strength: 5
         per_level_statistics:
@@ -2650,6 +3321,11 @@ items:
           legendary: 5000000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          legendary:
+            time: 864000000
+            coins: 15000000
+            items: {ENCHANTED_RAW_FISH: 16}
         base_statistics:
           health: 50
           defense: 100
@@ -2745,6 +3421,23 @@ items:
           legendary: 250000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 3600000
+            coins: 25000
+            items: {ENCHANTED_COAL: 16}
+          rare:
+            time: 10800000
+            coins: 50000
+            items: {ENCHANTED_COAL: 32}
+          epic:
+            time: 21600000
+            coins: 100000
+            items: {ENCHANTED_COAL: 64}
+          legendary:
+            time: 43200000
+            coins: 250000
+            items: {ENCHANTED_COAL: 128}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2797,6 +3490,23 @@ items:
           legendary: 50000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 300000
+            coins: 5000
+            items: {SPRUCE_LOG: 512}
+          rare:
+            time: 600000
+            coins: 10000
+            items: {ENCHANTED_SPRUCE_LOG: 8}
+          epic:
+            time: 900000
+            coins: 25000
+            items: {ENCHANTED_SPRUCE_LOG: 16}
+          legendary:
+            time: 1800000
+            coins: 50000
+            items: {ENCHANTED_SPRUCE_LOG: 32}
         base_statistics: {}
         per_level_statistics:
           common:
@@ -2844,6 +3554,23 @@ items:
           legendary: 10000
           mythic: 0
           rest: 0
+        kat_upgrades:
+          uncommon:
+            time: 10000
+            coins: 500
+            items: {ROTTEN_FLESH: 128}
+          rare:
+            time: 20000
+            coins: 1000
+            items: {ROTTEN_FLESH: 256}
+          epic:
+            time: 30000
+            coins: 2500
+            items: {ROTTEN_FLESH: 512}
+          legendary:
+            time: 45000
+            coins: 5000
+            items: {ENCHANTED_ROTTEN_FLESH: 8}
         base_statistics: {}
         per_level_statistics:
           common:

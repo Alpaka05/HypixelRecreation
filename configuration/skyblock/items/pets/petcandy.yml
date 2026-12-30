@@ -1,0 +1,168 @@
+items:
+  - id: SIMPLE_CARROT_CANDY
+    material: carrot
+    name: "Simple Carrot Candy"
+    rarity: UNCOMMON
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<a>Carrot Candy <7>gives pets boosts of <e>Pet EXP<7>!"
+      - "<7>Pets can only eat <a>10 <7>candy in their lifetime!"
+      - ""
+      - "<7>Grants <a>20,000 <e>Pet EXP<7>."
+      - ""
+      - "<e>Right-click on your summoned pet to"
+      - "<e>feed it!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Simple Carrot Candy"
+      - id: DISABLE_ANIMATION
+        disabled_animations:
+          - EAT
+      - id: PET_FOOD
+        experience: 20000
+        candy: true
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - "AAA"
+              - "AAA"
+              - "AAA"
+            ingredients:
+              A:
+                type: CARROT
+                amount: 64
+            result:
+              type: SIMPLE_CARROT_CANDY
+              amount: 1
+  - id: GREAT_CARROT_CANDY
+    material: carrot
+    name: "Great Carrot Candy"
+    rarity: RARE
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<a>Carrot Candy <7>gives pets boosts of <e>Pet EXP<7>!"
+      - "<7>Pets can only eat <a>10 <7>candy in their lifetime!"
+      - ""
+      - "<7>Grants <a>200,000 <e>Pet EXP<7>."
+      - ""
+      - "<e>Right-click on your summoned pet to"
+      - "<e>feed it!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Great Carrot Candy"
+      - id: ENCHANTED
+      - id: PET_FOOD
+        experience: 200000
+        candy: true
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_CARROT
+                amount: 40
+              B:
+                type: SIMPLE_CARROT_CANDY
+                amount: 1
+            result:
+              type: GREAT_CARROT_CANDY
+              amount: 1
+  - id: SUPERB_CARROT_CANDY
+    material: golden_carrot
+    name: "Superb Carrot Candy"
+    rarity: EPIC
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<a>Carrot Candy <7>gives pets boosts of <e>Pet EXP<7>!"
+      - "<7>Pets can only eat <a>10 <7>candy in their lifetime!"
+      - ""
+      - "<7>Grants <a>750,000 <e>Pet EXP<7>."
+      - ""
+      - "<e>Right-click on your summoned pet to"
+      - "<e>feed it!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Superb Carrot Candy"
+      - id: ENCHANTED
+      - id: PET_FOOD
+        experience: 750000
+        candy: true
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: FARMING
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: ENCHANTED_GOLDEN_CARROT
+                amount: 3
+              B:
+                type: GREAT_CARROT_CANDY
+                amount: 1
+            result:
+              type: SUPERB_CARROT_CANDY
+              amount: 1
+  - id: ULTIMATE_CARROT_CANDY
+    material: golden_carrot
+    name: "Ultimate Carrot Candy"
+    rarity: LEGENDARY
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<a>Carrot Candy <7>gives pets boosts of <e>Pet EXP<7>!"
+      - "<7>Pets can only eat <a>10 <7>candy in their lifetime!"
+      - ""
+      - "<7>Grants <a>1,500,000 <e>Pet EXP<7>."
+      - ""
+      - "<e>Right-click on your summoned pet to"
+      - "<e>feed it!"
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Ultimate Carrot Candy"
+      - id: ENCHANTED
+      - id: PET_FOOD
+        experience: 1500000
+        candy: true
+      - id: SELLABLE
+        value: 1
+      - id: CRAFTABLE
+        default-craftable: true
+        recipes:
+          - type: SHAPED
+            recipe-type: SPECIAL
+            pattern:
+              - "AAA"
+              - "ABA"
+              - "AAA"
+            ingredients:
+              A:
+                type: SUPERB_CARROT_CANDY
+                amount: 1
+              B:
+                type: ULTIMATE_CARROT_CANDY_UPGRADE
+                amount: 1
+            result:
+              type: ULTIMATE_CARROT_CANDY
+              amount: 10

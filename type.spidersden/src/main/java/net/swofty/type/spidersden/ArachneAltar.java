@@ -1,5 +1,8 @@
 package net.swofty.type.spidersden;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetOptions;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.timer.TaskSchedule;
@@ -15,6 +18,8 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+
+import java.util.List;
 
 public class ArachneAltar {
     private static final Pos ALTAR = new Pos(-282.5, 49, -178.5);
@@ -63,6 +68,8 @@ public class ArachneAltar {
             boss.setInstance(HypixelConst.getInstanceContainer(), ALTAR);
             say(greeting);
             say("The Era of Spiders begins now.");
+            playersInSanctuary().forEach(player -> Autopet.fire(player, AutopetTrigger.BOSS_SPAWN,
+                    AutopetOptions.ANY_BOSS, AutopetOptions.ARACHNE));
         }).delay(TaskSchedule.seconds(seconds)).schedule();
     }
 
@@ -71,9 +78,13 @@ public class ArachneAltar {
     }
 
     private static void announce(Text message) {
-        for (SkyBlockPlayer player : SkyBlockGenericLoader.getLoadedPlayers()) {
+        playersInSanctuary().forEach(player -> player.sendMessage(message));
+    }
+
+    private static List<SkyBlockPlayer> playersInSanctuary() {
+        return SkyBlockGenericLoader.getLoadedPlayers().stream().filter(player -> {
             SkyBlockRegion region = player.getRegion();
-            if (region != null && region.getType() == RegionType.ARACHNES_SANCTUARY) player.sendMessage(message);
-        }
+            return region != null && region.getType() == RegionType.ARACHNES_SANCTUARY;
+        }).toList();
     }
 }

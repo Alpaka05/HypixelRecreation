@@ -127,6 +127,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SIMPLE_CARROT_CANDY
   - amount: 500
     rewards:
     - type: XP
@@ -156,6 +159,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: GREAT_CARROT_CANDY
   - amount: 25000
     rewards:
     - type: XP
@@ -186,6 +192,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: SUPERB_CARROT_CANDY
 - itemType: CACTUS
   rewards:
   - amount: 100

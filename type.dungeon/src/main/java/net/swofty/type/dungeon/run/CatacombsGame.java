@@ -1,5 +1,8 @@
 package net.swofty.type.dungeon.run;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetOptions;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
 import lombok.Getter;
@@ -310,6 +313,7 @@ public class CatacombsGame {
         DungeonMember member = new DungeonMember(player, floor);
         member.setDungeonClass(player.getDungeonData().getSelectedClass());
         members.put(player.getUuid(), member);
+        Autopet.fire(player, AutopetTrigger.ENTER_FLOOR, floor.floor().name());
         player.leaveGhostState();
         removeReviveStones(player);
         mort.sendNPCMessage(player, "Talk to me to change your class and ready up.");
@@ -699,6 +703,8 @@ public class CatacombsGame {
         run.enterBoss();
         members.values().stream().filter(member -> member.getPlayer().isGhost()).forEach(this::revive);
         boss = BossFight.of(this);
+        members.values().forEach(member -> Autopet.fire(member.getPlayer(), AutopetTrigger.BOSS_SPAWN,
+                AutopetOptions.ANY_BOSS, AutopetOptions.ANY_DUNGEON_BOSS, AutopetOptions.dungeonBoss(floor.floor())));
     }
 
     void onBossDefeated() {

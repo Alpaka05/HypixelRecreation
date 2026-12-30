@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentBank;
@@ -980,7 +982,9 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public void enterCombat() {
+        boolean wasInCombat = isInCombat();
         lastCombat = System.currentTimeMillis();
+        if (!wasInCombat) Autopet.fire(this, AutopetTrigger.ENTER_COMBAT);
     }
 
     public boolean isInCombat() {

@@ -36,7 +36,11 @@ items:
     material: player_head
     name: "Ultimate Carrot Candy Upgrade"
     rarity: SPECIAL
+    lore:
+      - "<7>Craft with <5>Superb Carrot Candies"
+      - "<7>efficiently to have them grant"
+      - "<a>1,500,000 <7>pet Exp."
     components:
       - id: SKULL_HEAD
         texture: b1e6f0684ba7d51fb7b0a794e4dfa3da7ce2361bd04a76b37629f01b25b96d00
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED

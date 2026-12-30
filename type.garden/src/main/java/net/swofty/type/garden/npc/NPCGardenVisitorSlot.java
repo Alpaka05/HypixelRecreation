@@ -1,5 +1,7 @@
 package net.swofty.type.garden.npc;
 
+import net.swofty.type.skyblockgeneric.autopet.Autopet;
+import net.swofty.type.skyblockgeneric.autopet.AutopetTrigger;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.item.ItemStack;
@@ -94,6 +96,7 @@ public class NPCGardenVisitorSlot extends HypixelNPC {
             return;
         }
         if (visitor != null) {
+            Autopet.fire(player, AutopetTrigger.GARDEN_VISITOR);
             player.openView(new GardenVisitorOfferView(visitor.getVisitorId()));
         }
     }

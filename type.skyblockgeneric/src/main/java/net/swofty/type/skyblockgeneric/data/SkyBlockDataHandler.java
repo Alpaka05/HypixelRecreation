@@ -56,6 +56,7 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointItemsInSacks;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointAutopet;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointKat;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointLoadouts;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
@@ -750,6 +751,9 @@ public class SkyBlockDataHandler extends DataHandler {
 
         KAT("kat", false, false, false,
                 DatapointKat.class, new DatapointKat("kat")),
+
+        AUTOPET("autopet", false, false, false,
+                DatapointAutopet.class, new DatapointAutopet("autopet")),
 
         FORGE("forge", false, false, false,
                 DatapointForge.class, new DatapointForge("forge")),
