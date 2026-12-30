@@ -50,7 +50,7 @@ class CatacombsGameTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = CatacombsFloor.class, names = {"ENTRANCE", "FLOOR_ONE", "FLOOR_TWO"})
+    @EnumSource(value = CatacombsFloor.class, names = {"ENTRANCE", "FLOOR_ONE", "FLOOR_TWO", "FLOOR_THREE"})
     void theBuiltFloorIsPopulatedAndWalkable(CatacombsFloor floor) throws Exception {
         for (int run = 0; run < 5; run++) {
             CatacombsGame game = new CatacombsGame(CatacombsAPI.floor(floor, CatacombsMode.NORMAL), 2);
@@ -140,6 +140,95 @@ class CatacombsGameTest {
         assertEquals(100_000F, mage.getHealth(), "too far away");
     }
 
+    @ParameterizedTest
+    @EnumSource(CatacombsMode.class)
+    void theProfessorFallsAfterHisGuardiansWentDownTogether(CatacombsMode mode) throws Exception {
+        boolean master = mode == CatacombsMode.MASTER;
+        CatacombsGame game = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.FLOOR_THREE, mode), 2);
+        game.getReady().get(20, TimeUnit.SECONDS);
+        ProfessorFight fight = new ProfessorFight(game);
+        CatacombsMob professor = named(game, "The Professor").getFirst();
+        CatacombsMob chaos = named(game, "Chaos Guardian").getFirst();
+        assertFalse(chaos.damage(hit(1)), "invulnerable while he talks");
+        tick(fight, 307);
+
+        chaos.damage(hit(Float.MAX_VALUE));
+        assertFalse(chaos.isDead());
+        assertFalse(chaos.damage(hit(1)));
+        tick(fight, master ? 140 : 200);
+        assertFalse(chaos.damage(hit(1)), "still down");
+        tick(fight, 1);
+        assertEquals(master ? 108_000_000F : 800_000F, chaos.getHealth());
+        assertFalse(professor.damage(hit(1)), "behind his barrier");
+
+        for (String kind : List.of("Healthy", "Reinforced", "Chaos", "Laser")) {
+            named(game, kind + " Guardian").getFirst().damage(hit(Float.MAX_VALUE));
+        }
+        tick(fight, 2);
+        assertTrue(named(game, "Laser Guardian").isEmpty());
+        assertFalse(professor.damage(hit(1)), "invulnerable while he talks");
+        tick(fight, 210);
+        float full = master ? 600_000_000F : 3_000_000F;
+        assertTrue(professor.damage(hit(Float.MAX_VALUE)));
+        assertEquals(full / 4, professor.getHealth());
+        assertFalse(professor.damage(hit(Float.MAX_VALUE)));
+
+        tick(fight, 212);
+        CatacombsMob giant = named(game, "The Professor").getFirst();
+        assertTrue(professor.isRemoved());
+        assertEquals(full, giant.getHealth());
+        Pos corner = CatacombsWorld.ARENA_CENTER.add(21, 0, 21);
+        assertTrue(game.instance().getBlock(corner).air());
+        tick(fight, 1_250);
+        assertEquals(Block.WATER, game.instance().getBlock(corner));
+        giant.damage(hit(Float.MAX_VALUE));
+        assertTrue(giant.isDead());
+        tick(fight, 45);
+        assertTrue(game.instance().getBlock(corner).air());
+        assertTrue(named(game, "Rogue Guardian").isEmpty());
+    }
+
+    @ParameterizedTest
+    @EnumSource(CatacombsMode.class)
+    void tenHitsStopTheGigaHeal(CatacombsMode mode) throws Exception {
+        CatacombsGame game = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.FLOOR_THREE, mode), 2);
+        game.getReady().get(20, TimeUnit.SECONDS);
+        ProfessorFight fight = new ProfessorFight(game);
+        tick(fight, 307);
+        CatacombsMob healthy = named(game, "Healthy Guardian").getFirst();
+        CatacombsMob laser = named(game, "Laser Guardian").getFirst();
+        float full = laser.getHealth();
+        laser.damage(hit(full / 2));
+
+        tick(fight, 400);
+        float before = healthy.getHealth();
+        for (int index = 0; index < 10; index++) healthy.damage(hit(1_000));
+        assertEquals(mode == CatacombsMode.MASTER ? before : before - 10_000, healthy.getHealth());
+        tick(fight, 100);
+        assertEquals(full / 2, laser.getHealth());
+
+        tick(fight, 300);
+        for (int index = 0; index < 9; index++) healthy.damage(hit(1_000));
+        tick(fight, 100);
+        assertEquals(full, laser.getHealth());
+    }
+
+    @Test
+    void theTrapRoomCanBeEnteredUpToItsPit() throws Exception {
+        CatacombsGame game = new CatacombsGame(CatacombsAPI.floor(CatacombsFloor.FLOOR_THREE, CatacombsMode.NORMAL), 2);
+        game.getReady().get(20, TimeUnit.SECONDS);
+        Set<BlockVec> open = walk(game.instance(), game.spawnPosition(), true);
+        int crushers = 0;
+        for (int x = CatacombsWorld.ORIGIN; x < -40; x++) {
+            for (int z = CatacombsWorld.ORIGIN; z < -40; z++) {
+                if (!game.instance().getBlock(x, CatacombsWorld.FLOOR_Y + 4, z).compare(Block.IRON_BLOCK)) continue;
+                crushers++;
+                assertTrue(open.contains(new BlockVec(x, CatacombsWorld.FLOOR_Y + 1, z)));
+            }
+        }
+        assertEquals(2 * 2 * 5, crushers);
+    }
+
     private static List<CatacombsMob> named(CatacombsGame game, String name) {
         return mobs(game.instance()).stream().filter(mob -> !mob.isDead() && mob.getDisplayName().equals(name)).toList();
     }
@@ -158,8 +247,11 @@ class CatacombsGameTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"MASTER_SKULL_TIER_2", "SCARFS_STUDIES", "ADAPTIVE_BELT", "STONE_BLADE", "RED_SCARF"})
-    void theDropsOfFloorTwoExist(String id) {
+    @ValueSource(strings = {"MASTER_SKULL_TIER_2", "SCARFS_STUDIES", "ADAPTIVE_BELT", "STONE_BLADE", "RED_SCARF",
+            "MASTER_SKULL_TIER_3", "FIRST_MASTER_STAR", "ADAPTIVE_HELMET", "ADAPTIVE_CHESTPLATE", "ADAPTIVE_LEGGINGS", "ADAPTIVE_BOOTS",
+            "SUSPICIOUS_VIAL", "ENCHANTMENT_BANK_2", "ENCHANTMENT_REJUVENATE_2", "ENCHANTMENT_ULTIMATE_JERRY_2",
+            "ENCHANTMENT_WISDOM_1", "ENCHANTMENT_LAST_STAND_1"})
+    void theDropsOfFloorTwoAndThreeExist(String id) {
         assertNotNull(CatacombsGame.item(new CatacombsLoot.Reward(id, 1, 0)));
     }
 

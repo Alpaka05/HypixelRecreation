@@ -32,6 +32,10 @@ final class WatcherFight {
             "Ah, we meet again...",
             "I have done some experiments to develop new abilities for my Skulls.",
             "Let's see how you handle this!");
+    private static final List<String> FLOOR_THREE_INTRO = List.of(
+            "So you made it this far... interesting.",
+            "You are much stronger than I was expecting.",
+            "Not to worry, I recently added a very fine piece to my collection!");
     private static final List<String> SPAWN_LINES = List.of("This guy looks like a fighter.", "Go and live again!",
             "Not bad.", "You'll do.", "Go, fight!", "Hmmm... this one!", "Let's see how you can handle this.");
     private static final List<String> KILL_LINES = List.of("I'm impressed.", "That one was weak anyway.",
@@ -56,7 +60,8 @@ final class WatcherFight {
         this.intro = switch (floor) {
             case ENTRANCE -> ENTRANCE_INTRO;
             case FLOOR_ONE -> FLOOR_ONE_INTRO;
-            default -> FLOOR_TWO_INTRO;
+            case FLOOR_TWO -> FLOOR_TWO_INTRO;
+            default -> FLOOR_THREE_INTRO;
         };
 
         EntityCreature watcher = new EntityCreature(EntityType.ZOMBIE);

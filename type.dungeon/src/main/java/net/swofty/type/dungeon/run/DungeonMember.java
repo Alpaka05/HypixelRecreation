@@ -3,7 +3,6 @@ package net.swofty.type.dungeon.run;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import net.swofty.dungeons.catacombs.CatacombsFloor;
 import net.swofty.dungeons.catacombs.CatacombsFloorDefinition;
 import net.swofty.dungeons.catacombs.CatacombsMode;
 import net.swofty.dungeons.catacombs.classes.DungeonClassType;
@@ -40,7 +39,11 @@ public class DungeonMember {
 
     public long milestoneDamage(int milestone) {
         boolean master = floor.mode() == CatacombsMode.MASTER;
-        long first = floor.floor() == CatacombsFloor.FLOOR_TWO ? master ? 950_000 : 100_000 : master ? 850_000 : 60_000;
+        long first = switch (floor.floor()) {
+            case FLOOR_TWO -> master ? 950_000 : 100_000;
+            case FLOOR_THREE -> master ? 1_050_000 : 150_000;
+            default -> master ? 850_000 : 60_000;
+        };
         return MILESTONES[milestone - 1] * first;
     }
 }

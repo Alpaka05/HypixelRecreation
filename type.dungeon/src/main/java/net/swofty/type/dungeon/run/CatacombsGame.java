@@ -220,6 +220,11 @@ public class CatacombsGame {
                     case THREE_WEIRDOS -> new ThreeWeirdos(this, room);
                     default -> throw new IllegalStateException(room.puzzle() + " has no room");
                 });
+                case TRAP -> {
+                    TrapRoom trap = new TrapRoom(this, room, plan.doorOf(room));
+                    puzzles.add(trap);
+                    secrets.add(new Secret(CatacombsSecretType.CHEST, trap.chest()));
+                }
                 default -> {
                 }
             }
@@ -510,6 +515,8 @@ public class CatacombsGame {
         switch (secret.type) {
             case CHEST -> {
                 openChest(secret.position);
+                Room room = world.roomAt(secret.position);
+                if (room.type() == DungeonRoomType.TRAP) completeRoom(room);
                 grantBlessing(randomBlessing(), random.nextInt(1, 3), finder);
             }
             case WITHER_ESSENCE -> {
@@ -546,7 +553,7 @@ public class CatacombsGame {
     void grantBlessing(BlessingType type, int level, @Nullable DungeonPlayer finder) {
         run.addBlessing(type, level);
         String name = type.displayName() + " " + StringUtility.getAsRomanNumeral(level);
-        ItemStatistics statistics = statistics(type, level);
+        ItemStatistics statistics = statistics(type, level, floor.floor().blessingMultiplier());
         for (DungeonMember member : members.values()) {
             DungeonPlayer player = member.getPlayer();
             if (finder == null) {
@@ -565,7 +572,7 @@ public class CatacombsGame {
         }
     }
 
-    private static ItemStatistics statistics(BlessingType type, int level) {
+    private static ItemStatistics statistics(BlessingType type, int level, double multiplier) {
         ItemStatistics.Builder builder = ItemStatistics.builder();
         for (BlessingEffect effect : type.effects()) {
             ItemStatistic statistic = switch (effect.stat()) {
@@ -578,8 +585,8 @@ public class CatacombsGame {
                 case INTELLIGENCE -> ItemStatistic.INTELLIGENCE;
                 case SPEED -> ItemStatistic.SPEED;
             };
-            if (effect.flat(level) != 0) builder.withBase(statistic, effect.flat(level));
-            if (effect.percent(level) != 0) builder.withAdditivePercentage(statistic, effect.percent(level));
+            if (effect.flat(level) != 0) builder.withBase(statistic, effect.flat(level) * multiplier);
+            if (effect.percent(level) != 0) builder.withAdditivePercentage(statistic, effect.percent(level) * multiplier);
         }
         return builder.build();
     }
@@ -674,6 +681,7 @@ public class CatacombsGame {
         if (closesAtTick >= 0) return;
         if (success) run.complete();
         else run.fail();
+        if (!success && boss != null) boss.onPartyWiped();
         closesAtTick = tick + (success ? CLOSE_AFTER_SUCCESS_TICKS : CLOSE_AFTER_FAILURE_TICKS);
 
         DungeonScoreBreakdown score = run.score();
@@ -729,6 +737,7 @@ public class CatacombsGame {
             case ENTRANCE -> 50;
             case FLOOR_ONE -> master ? 15_200 : 80;
             case FLOOR_TWO -> master ? 20_000 : 160;
+            case FLOOR_THREE -> master ? 35_000 : 400;
             default -> throw new IllegalStateException(floor.floor() + " has no base experience");
         };
     }

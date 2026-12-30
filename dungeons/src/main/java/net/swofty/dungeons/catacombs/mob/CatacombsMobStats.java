@@ -45,6 +45,26 @@ public final class CatacombsMobStats {
             new Stats("UNDEAD_MAGE", "Undead Mage", 1, 60_000_000, 57_000, 0, 188, 1, 100),
             new Stats("UNDEAD_ARCHER", "Undead Archer", 1, 60_000_000, 64_500, 0, 188, 1, 100));
 
+    public record ProfessorStats(Stats boss, Stats healthy, Stats reinforced, Stats chaos, Stats laser,
+                                 Stats rogue, Stats elderRogue) {}
+
+    private static final ProfessorStats PROFESSOR = new ProfessorStats(
+            new Stats("PROFESSOR", "The Professor", 1, 3_000_000, 6_640, 0, 0, 0, 0),
+            new Stats("HEALTHY_GUARDIAN", "Healthy Guardian", 1, 1_000_000, 4_480, 0, 150, 1, 100),
+            new Stats("REINFORCED_GUARDIAN", "Reinforced Guardian", 1, 1_200_000, 5_600, 0, 150, 1, 100),
+            new Stats("CHAOS_GUARDIAN", "Chaos Guardian", 1, 1_000_000, 3_200, 0, 150, 1, 100),
+            new Stats("LASER_GUARDIAN", "Laser Guardian", 1, 1_000_000, 4_800, 0, 150, 1, 100),
+            new Stats("ROGUE_GUARDIAN", "Rogue Guardian", 1, 100_000, 2_640, 0, 100, 1, 100),
+            new Stats("ELDER_ROGUE_GUARDIAN", "Elder Rogue Guardian", 1, 200_000, 4_800, 0, 100, 1, 100));
+    private static final ProfessorStats MASTER_PROFESSOR = new ProfessorStats(
+            new Stats("PROFESSOR", "The Professor", 1, 600_000_000, 150_000, 0, 0, 0, 0),
+            new Stats("HEALTHY_GUARDIAN", "Healthy Guardian", 1, 120_000_000, 90_000, 0, 225, 1, 100),
+            new Stats("REINFORCED_GUARDIAN", "Reinforced Guardian", 1, 140_000_000, 90_000, 0, 225, 1, 100),
+            new Stats("CHAOS_GUARDIAN", "Chaos Guardian", 1, 120_000_000, 60_000, 0, 225, 1, 100),
+            new Stats("LASER_GUARDIAN", "Laser Guardian", 1, 120_000_000, 60_000, 0, 225, 1, 100),
+            new Stats("ROGUE_GUARDIAN", "Rogue Guardian", 1, 20_000_000, 50_000, 0, 150, 1, 100),
+            new Stats("ELDER_ROGUE_GUARDIAN", "Elder Rogue Guardian", 1, 50_000_000, 62_000, 0, 150, 1, 100));
+
     private static final Map<CatacombsFloor, FloorMobs> NORMAL_FLOORS = Map.of(
             CatacombsFloor.ENTRANCE, new FloorMobs(List.of(
                     new Stats("ZOMBIE_GRUNT", "Zombie Grunt", 40, 7_000, 201, 0, 60, 13, 44),
@@ -70,7 +90,19 @@ public final class CatacombsMobStats {
                     new Stats("CRYPT_DREADLORD", "Crypt Dreadlord", 77, 65_000, 1_120, 0, 69, 1, 30)),
                     List.of(new Stats("LOST_ADVENTURER", "Lost Adventurer", 91, 130_000, 856, 100, 110, 1, 125),
                             new Stats("ANGRY_ARCHAEOLOGIST", "Angry Archaeologist", 100, 35_000, 1_152, 1_000, 110, 1, 130)),
-                    new Stats("WATCHER_UNDEAD", "Undead", 3, 32_000, 2_600, 1_000, 125, 1, 100), 11));
+                    new Stats("WATCHER_UNDEAD", "Undead", 3, 32_000, 2_600, 1_000, 125, 1, 100), 11),
+            CatacombsFloor.FLOOR_THREE, new FloorMobs(List.of(
+                    new Stats("ZOMBIE_SOLDIER", "Zombie Soldier", 83, 140_000, 1_640, 0, 52, 1, 30),
+                    new Stats("SKELETON_GRUNT", "Skeleton Grunt", 80, 62_000, 1_600, 0, 52, 1, 30),
+                    new Stats("SKELETON_SOLDIER", "Skeleton Soldier", 86, 90_000, 1_920, 0, 54, 1, 30),
+                    new Stats("SKELETON_MASTER", "Skeleton Master", 88, 99_000, 4_050, 0, 56, 1, 30),
+                    new Stats("CRYPT_LURKER", "Crypt Lurker", 81, 40_000, 1_800, 0, 52, 1, 30),
+                    new Stats("CRYPT_SOULEATER", "Crypt Souleater", 85, 85_000, 2_000, 0, 54, 1, 30),
+                    new Stats("CRYPT_DREADLORD", "Crypt Dreadlord", 87, 118_000, 1_880, 0, 73, 1, 30)),
+                    List.of(new Stats("LOST_ADVENTURER", "Lost Adventurer", 101, 250_000, 1_760, 100, 115, 1, 140),
+                            new Stats("ANGRY_ARCHAEOLOGIST", "Angry Archaeologist", 110, 60_000, 2_280, 1_050, 115, 1, 145),
+                            new Stats("SHADOW_ASSASSIN", "Shadow Assassin", 120, 700_000, 2_300, 0, 115, 1, 100)),
+                    new Stats("WATCHER_UNDEAD", "Undead", 4, 41_000, 2_880, 1_350, 150, 1, 30), 12));
 
     private static final Map<CatacombsFloor, FloorMobs> MASTER_FLOORS = Map.of(
             CatacombsFloor.FLOOR_ONE, new FloorMobs(List.of(
@@ -90,7 +122,19 @@ public final class CatacombsMobStats {
                     new Stats("CRYPT_DREADLORD", "Crypt Dreadlord", 77, 2_025_000, 27_750, 0, 104, 1, 50)),
                     List.of(new Stats("LOST_ADVENTURER", "Lost Adventurer", 90, 14_250_000, 42_000, 100, 165, 1, 125),
                             new Stats("ANGRY_ARCHAEOLOGIST", "Angry Archaeologist", 100, 1_875_000, 40_500, 1_000, 165, 1, 130)),
-                    new Stats("WATCHER_UNDEAD", "Undead", 3, 900_000, 63_000, 1_600, 188, 1, 100), 11));
+                    new Stats("WATCHER_UNDEAD", "Undead", 3, 900_000, 63_000, 1_600, 188, 1, 100), 11),
+            CatacombsFloor.FLOOR_THREE, new FloorMobs(List.of(
+                    new Stats("ZOMBIE_SOLDIER", "Zombie Soldier", 83, 6_000_000, 44_000, 0, 78, 1, 110),
+                    new Stats("SKELETON_GRUNT", "Skeleton Grunt", 80, 6_000_000, 60_000, 0, 78, 1, 30),
+                    new Stats("SKELETON_SOLDIER", "Skeleton Soldier", 86, 7_200_000, 67_500, 0, 81, 1, 30),
+                    new Stats("SKELETON_MASTER", "Skeleton Master", 88, 5_400_000, 75_000, 0, 84, 1, 30),
+                    new Stats("CRYPT_LURKER", "Crypt Lurker", 81, 2_300_000, 36_000, 0, 78, 1, 50),
+                    new Stats("CRYPT_SOULEATER", "Crypt Souleater", 85, 5_100_000, 60_000, 0, 81, 1, 50),
+                    new Stats("CRYPT_DREADLORD", "Crypt Dreadlord", 87, 3_300_000, 42_000, 0, 110, 1, 50)),
+                    List.of(new Stats("LOST_ADVENTURER", "Lost Adventurer", 101, 24_000_000, 70_000, 100, 173, 1, 280),
+                            new Stats("ANGRY_ARCHAEOLOGIST", "Angry Archaeologist", 110, 3_000_000, 64_000, 1_050, 173, 1, 145),
+                            new Stats("SHADOW_ASSASSIN", "Shadow Assassin", 120, 40_000_000, 84_000, 0, 173, 1, 100)),
+                    new Stats("WATCHER_UNDEAD", "Undead", 4, 1_000_000, 72_000, 1_600, 225, 1, 30), 12));
 
     public static boolean playable(CatacombsFloor floor, CatacombsMode mode) {
         return floors(mode).containsKey(floor);
@@ -108,6 +152,10 @@ public final class CatacombsMobStats {
 
     public static ScarfStats scarf(CatacombsMode mode) {
         return mode == CatacombsMode.MASTER ? MASTER_SCARF : SCARF;
+    }
+
+    public static ProfessorStats professor(CatacombsMode mode) {
+        return mode == CatacombsMode.MASTER ? MASTER_PROFESSOR : PROFESSOR;
     }
 
     private static Map<CatacombsFloor, FloorMobs> floors(CatacombsMode mode) {

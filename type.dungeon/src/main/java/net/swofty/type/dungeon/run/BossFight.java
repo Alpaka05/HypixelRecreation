@@ -30,6 +30,7 @@ abstract class BossFight {
         return switch (game.getFloor().floor()) {
             case FLOOR_ONE -> new BonzoFight(game);
             case FLOOR_TWO -> new ScarfFight(game);
+            case FLOOR_THREE -> new ProfessorFight(game);
             default -> throw new IllegalStateException(game.getFloor().floor() + " has no boss fight");
         };
     }
@@ -44,6 +45,9 @@ abstract class BossFight {
     }
 
     protected abstract void tickStage();
+
+    void onPartyWiped() {
+    }
 
     protected final void restartTicks() {
         stageChanged = true;

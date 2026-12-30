@@ -21,7 +21,10 @@ public final class CatacombsLoot {
 
     public record Reward(String id, int amount, int addedCost) {}
 
-    /** {@code weights} are indexed by chest: wood, gold, diamond, emerald, obsidian. */
+    /**
+     * {@code weights} are indexed by chest: wood, gold, diamond, emerald, obsidian. A reward whose quality or
+     * cost depends on the chest has one entry per variant.
+     */
     private record Entry(String id, int quality, int addedCost, int... weights) {}
 
     /** The arrays are indexed by chest as well. */
@@ -107,6 +110,68 @@ public final class CatacombsLoot {
             new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 35, 25, 15, 5, 0),
             new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
 
+    private static final Table FLOOR_THREE = new Table(new int[]{125, 180, 220, 260, 330},
+            new int[]{5, 10, 15, 20, 25}, new int[]{8, 9, 10, 12, 15}, List.of(
+            new Entry("RECOMBOBULATOR_3000", 250, 5_000_000, 0, 0, 0, 0, 4),
+            new Entry("ADAPTIVE_CHESTPLATE", 260, 1_500_000, 0, 0, 0, 1, 0),
+            new Entry("ADAPTIVE_CHESTPLATE", 260, 1_000_000, 0, 0, 0, 0, 1),
+            new Entry("FUMING_POTATO_BOOK", 220, 500_000, 0, 0, 0, 1, 3),
+            new Entry("ADAPTIVE_LEGGINGS", 210, 500_000, 0, 0, 0, 1, 0),
+            new Entry("ADAPTIVE_LEGGINGS", 210, 0, 0, 0, 0, 0, 1),
+            new Entry("ADAPTIVE_HELMET", 185, 250_000, 0, 0, 2, 0, 0),
+            new Entry("ADAPTIVE_HELMET", 185, 0, 0, 0, 0, 2, 2),
+            new Entry("ADAPTIVE_BOOTS", 170, 0, 0, 2, 3, 2, 2),
+            new Entry("HOT_POTATO_BOOK", 160, 0, 0, 5, 7, 7, 5),
+            new Entry("SUSPICIOUS_VIAL", 145, 0, 0, 0, 5, 5, 5),
+            new Entry("ENCHANTMENT_REJUVENATE_2", 130, 0, 0, 0, 0, 10, 0),
+            new Entry("ENCHANTMENT_REJUVENATE_2", 100, 0, 0, 0, 0, 0, 12),
+            new Entry("ENCHANTMENT_COMBO_1", 120, 0, 0, 16, 14, 10, 5),
+            new Entry("ENCHANTMENT_NO_PAIN_NO_GAIN_1", 120, 0, 0, 16, 14, 10, 5),
+            new Entry("NECROMANCER_BROOCH", 110, 0, 2, 14, 14, 5, 4),
+            new Entry("ENCHANTMENT_BANK_1", 100, 0, 20, 15, 5, 18, 0),
+            new Entry("ENCHANTMENT_BANK_2", 100, 0, 0, 0, 0, 0, 8),
+            new Entry("ENCHANTMENT_ULTIMATE_WISE_1", 100, 0, 0, 20, 15, 10, 8),
+            new Entry("ENCHANTMENT_WISDOM_1", 100, 0, 0, 15, 20, 10, 8),
+            new Entry("ENCHANTMENT_LAST_STAND_1", 100, 0, 0, 0, 0, 10, 12),
+            new Entry("ENCHANTMENT_ULTIMATE_JERRY_1", 100, 0, 1, 1, 1, 0, 0),
+            new Entry("ENCHANTMENT_ULTIMATE_JERRY_2", 100, 0, 0, 0, 0, 1, 1),
+            new Entry("ENCHANTMENT_REJUVENATE_1", 80, 0, 30, 40, 30, 18, 0),
+            new Entry("ENCHANTMENT_FEATHER_FALLING_6", 80, 0, 35, 25, 15, 10, 0),
+            new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 30, 20, 10, 5, 0),
+            new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
+
+    private static final Table MASTER_FLOOR_THREE = new Table(new int[]{135, 195, 235, 280, 350},
+            new int[]{15, 32, 45, 55, 70}, new int[]{10, 27, 35, 42, 50}, List.of(
+            new Entry("RECOMBOBULATOR_3000", 250, 5_000_000, 0, 0, 0, 0, 4),
+            new Entry("MASTER_SKULL_TIER_3", 250, 1_000_000, 0, 0, 0, 0, 4),
+            new Entry("FIRST_MASTER_STAR", 280, 4_000_000, 0, 0, 0, 0, 2),
+            new Entry("ADAPTIVE_CHESTPLATE", 260, 1_500_000, 0, 0, 0, 1, 0),
+            new Entry("ADAPTIVE_CHESTPLATE", 260, 1_000_000, 0, 0, 0, 0, 1),
+            new Entry("FUMING_POTATO_BOOK", 220, 500_000, 0, 0, 0, 1, 3),
+            new Entry("ADAPTIVE_LEGGINGS", 210, 500_000, 0, 0, 0, 1, 0),
+            new Entry("ADAPTIVE_LEGGINGS", 210, 0, 0, 0, 0, 0, 1),
+            new Entry("ADAPTIVE_HELMET", 185, 250_000, 0, 0, 2, 0, 0),
+            new Entry("ADAPTIVE_HELMET", 185, 0, 0, 0, 0, 2, 2),
+            new Entry("ADAPTIVE_BOOTS", 170, 0, 0, 2, 3, 2, 2),
+            new Entry("HOT_POTATO_BOOK", 160, 0, 0, 5, 7, 7, 5),
+            new Entry("SUSPICIOUS_VIAL", 145, 0, 0, 0, 5, 5, 5),
+            new Entry("ENCHANTMENT_REJUVENATE_2", 130, 0, 0, 0, 0, 10, 0),
+            new Entry("ENCHANTMENT_REJUVENATE_2", 100, 0, 0, 0, 0, 0, 8),
+            new Entry("ENCHANTMENT_COMBO_1", 120, 0, 0, 16, 14, 10, 5),
+            new Entry("ENCHANTMENT_NO_PAIN_NO_GAIN_1", 120, 0, 0, 16, 14, 10, 5),
+            new Entry("NECROMANCER_BROOCH", 110, 0, 2, 14, 14, 5, 4),
+            new Entry("ENCHANTMENT_BANK_1", 100, 0, 20, 15, 5, 18, 0),
+            new Entry("ENCHANTMENT_BANK_2", 100, 0, 0, 0, 0, 0, 6),
+            new Entry("ENCHANTMENT_ULTIMATE_WISE_1", 100, 0, 0, 20, 15, 10, 6),
+            new Entry("ENCHANTMENT_WISDOM_1", 100, 0, 0, 15, 20, 10, 6),
+            new Entry("ENCHANTMENT_LAST_STAND_1", 100, 0, 0, 0, 0, 10, 8),
+            new Entry("ENCHANTMENT_ULTIMATE_JERRY_1", 100, 0, 1, 1, 1, 0, 0),
+            new Entry("ENCHANTMENT_ULTIMATE_JERRY_2", 100, 0, 0, 0, 0, 1, 1),
+            new Entry("ENCHANTMENT_REJUVENATE_1", 80, 0, 30, 40, 30, 18, 0),
+            new Entry("ENCHANTMENT_FEATHER_FALLING_6", 80, 0, 35, 25, 15, 10, 0),
+            new Entry("ENCHANTMENT_INFINITE_QUIVER_6", 80, 0, 30, 20, 10, 5, 0),
+            new Entry(WITHER_ESSENCE, 10, 0, 1, 1, 1, 1, 1)));
+
     public static List<Reward> roll(CatacombsFloor floor, CatacombsMode mode, CatacombsRewardChest chest, boolean sPlus,
                                     RandomGenerator random) {
         return roll(floor, mode, chest, sPlus, 1, random);
@@ -154,6 +219,7 @@ public final class CatacombsLoot {
         return switch (floor) {
             case FLOOR_ONE -> master ? MASTER_FLOOR_ONE : FLOOR_ONE;
             case FLOOR_TWO -> master ? MASTER_FLOOR_TWO : FLOOR_TWO;
+            case FLOOR_THREE -> master ? MASTER_FLOOR_THREE : FLOOR_THREE;
             default -> throw new IllegalArgumentException(floor.displayName() + " has no reward chests yet");
         };
     }

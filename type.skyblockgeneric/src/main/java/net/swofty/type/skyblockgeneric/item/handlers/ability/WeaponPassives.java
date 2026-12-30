@@ -28,6 +28,8 @@ public final class WeaponPassives {
     private static final double CLEAVE_MAX_SHARE = 0.5;
     private static final double CLEAVE_MIN_SHARE = 0.4;
 
+    private static final float LOVE_TAP_HEAL = 10;
+
     private static final Set<ItemStatistic> COMBAT_STATISTICS =
             EnumSet.range(ItemStatistic.HEALTH, ItemStatistic.SWING_RANGE);
     private static final Set<ServerType> MINING_ISLANDS = Set.of(
@@ -107,6 +109,8 @@ public final class WeaponPassives {
     /** Runs after a melee hit landed on {@code target}. */
     public static void afterMeleeHit(SkyBlockPlayer player, SkyBlockItem weapon, SkyBlockMob target, float damage, boolean critical) {
         player.getAbilityHandler().removeBuff(ExtremeFocusAbility.NEXT_HIT_BUFF);
+        if (weapon.getAttributeHandler().getPotentialType() == ItemType.ZOMBIE_SOLDIER_CUTLASS
+                && player.getDungeonRun() != null) player.heal(LOVE_TAP_HEAL);
         if (!weapon.hasComponent(AbilityComponent.class)
                 || !weapon.getComponent(AbilityComponent.class).getAbilityIds().contains(CLEAVE)
                 || target.getInstance() == null) return;
