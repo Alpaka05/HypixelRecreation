@@ -34,7 +34,7 @@ public class NPCRosemary extends EssenceShopNPC {
             public boolean looking(HypixelPlayer player) {
                 return true;
             }
-        }, EssenceShop.FOREST);
+        }, () -> EssenceShop.FOREST);
     }
 
     @Override

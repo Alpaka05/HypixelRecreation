@@ -12,7 +12,7 @@ public class NPCMarigold extends EssenceShopNPC {
 
     public NPCMarigold() {
         super("Marigold", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NjYjA1OTc1ODJmNWE2YzJmNDQ1ZDhkYTY5NzFiM2YzZThiYmQ5Y2MyOTY4ZmQ2MzA3NWQzNGFiYjAyYzFjYjMifX19",
-                new Pos(181.5, 150, 60.5, 90, 0), EssenceShop.GOLD);
+                new Pos(181.5, 150, 60.5, 90, 0), () -> EssenceShop.GOLD);
     }
 
     @Override

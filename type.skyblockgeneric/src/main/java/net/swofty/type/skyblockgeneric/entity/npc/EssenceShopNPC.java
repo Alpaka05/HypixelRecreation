@@ -14,20 +14,22 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** The keeper of an essence shop, who talks to a player once before the shop opens. */
 public abstract class EssenceShopNPC extends HypixelNPC {
     private static final String GREETING = "greeting";
     private static final String LOCKED = "locked";
 
-    private final EssenceShop shop;
+    /** Looked up on use, because the NPCs of an island are created before the item data the shops need. */
+    private final Supplier<EssenceShop> shop;
 
-    protected EssenceShopNPC(NPCConfiguration configuration, EssenceShop shop) {
+    protected EssenceShopNPC(NPCConfiguration configuration, Supplier<EssenceShop> shop) {
         super(configuration);
         this.shop = shop;
     }
 
-    protected EssenceShopNPC(String name, String texture, Pos position, EssenceShop shop) {
+    protected EssenceShopNPC(String name, String texture, Pos position, Supplier<EssenceShop> shop) {
         this(new HumanConfiguration() {
             @Override
             public String[] holograms(HypixelPlayer player) {
@@ -88,7 +90,7 @@ public abstract class EssenceShopNPC extends HypixelNPC {
     }
 
     private void openShop(SkyBlockPlayer player) {
-        player.openView(new GUIEssencePerkShop(shop));
+        player.openView(new GUIEssencePerkShop(shop.get()));
     }
 
     /** @return whether the player had not been greeted yet */

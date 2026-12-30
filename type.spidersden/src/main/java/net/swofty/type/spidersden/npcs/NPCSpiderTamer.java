@@ -37,7 +37,7 @@ public class NPCSpiderTamer extends EssenceShopNPC {
             public boolean looking(HypixelPlayer player) {
                 return true;
             }
-        }, EssenceShop.SPIDER);
+        }, () -> EssenceShop.SPIDER);
     }
 
     @Override
