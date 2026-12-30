@@ -78,7 +78,7 @@ public class NPCMelody extends HypixelNPC {
 			return;
 		}
 		if (data.isCurrentlyActive(MissionGiveMelodyAcaciaLogs.class)) {
-			if (!player.removeItemFromPlayer(ItemType.ACACIA_LOG, 256)) {
+			if (!player.removeItemFromPlayer(ItemType.ACACIA_LOG, 512)) {
 				sendNPCMessage(player, "It seems like you don't have enough <a>Acacia Logs<f> with you. Please come back when you have collected enough!");
 				return;
 			}
