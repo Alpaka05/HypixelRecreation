@@ -10,6 +10,7 @@ import net.swofty.type.generic.event.HypixelEventClass;
 import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
+import net.swofty.type.skyblockgeneric.building.IslandPortals;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
 import net.swofty.type.skyblockgeneric.foraging.ForagingTreeManager;
 import net.swofty.type.skyblockgeneric.foraging.TreeCutting;
@@ -70,7 +71,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
                 return;
             }
             event.getInstance().setBlock(event.getBlockPosition(), Block.AIR);
-            if (BlockMinionStorage.getStorage(block) == null) {
+            if (BlockMinionStorage.getStorage(block) == null && !IslandPortals.isPortal(block)) {
                 RegionMining.awardDrops(player, item, player.getStatistics().allStatistics(), region, block, event.getBlockPosition());
             }
         }

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user.island;
 
+import net.swofty.type.skyblockgeneric.building.IslandPortals;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
@@ -62,6 +63,7 @@ public class SkyBlockIsland implements SkyBlockEditableWorldHandle {
     private final CoopDatabase.Coop coop;
     private final UUID islandID;
     private final IslandFurnitureManager furnitureManager;
+    private final IslandPortals portals = new IslandPortals(this);
     private volatile boolean created = false;
     private volatile long keepLoadedUntil;
     private volatile CompletableFuture<SharedInstance> loading;

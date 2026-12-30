@@ -3,13 +3,22 @@ package net.swofty.type.generic.utility;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
+import net.kyori.adventure.nbt.BinaryTag;
+import net.kyori.adventure.nbt.CompoundBinaryTag;
+import net.kyori.adventure.nbt.ListBinaryTag;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.tag.Tag;
+import net.swofty.type.generic.block.PlayerHeadBlockHandler;
 import org.json.JSONObject;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.List;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlockUtility {
-
+    private static final Tag<BinaryTag> PROFILE_TAG = Tag.NBT("profile");
 
     public static Block applyTexture(Block block, String texture) {
         JSONObject json = new JSONObject();
@@ -18,12 +27,11 @@ public final class BlockUtility {
         json.put("textures", new JSONObject().put("SKIN",
                 new JSONObject().put("url", "http://textures.minecraft.net/texture/" + texture).put("metadata", new JSONObject().put("model", "slim"))));
 
-        /*
-
-        String texturesEncoded = Base64.getEncoder().encodeToString(json.toString().getBytes());
-        block = block.withTag(ExtraItemTags.SKULL_OWNER, new ExtraItemTags.SkullOwner(null, "25",
-                new PlayerSkin(texturesEncoded, null)));*/
-        return block;
+        String encoded = Base64.getEncoder().encodeToString(json.toString().getBytes(StandardCharsets.UTF_8));
+        CompoundBinaryTag texturesProperty = CompoundBinaryTag.builder()
+                .putString("name", "textures").putString("value", encoded).build();
+        return block.withHandler(new PlayerHeadBlockHandler()).withTag(PROFILE_TAG, CompoundBinaryTag.builder()
+                .put("properties", ListBinaryTag.from(List.of(texturesProperty))).build());
     }
 
     /**

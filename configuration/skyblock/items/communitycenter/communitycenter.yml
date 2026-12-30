@@ -1,13 +1,25 @@
 items:
   - id: ABIPHONE_CONTACTS_TRIO
-    rarity: COMMON
+    rarity: SPECIAL
     material: COMPARATOR
     name: "Abiphone Contacts Trio"
+    lore:
+      - "<8>Consumable"
+      - ""
+      - "<7>Permanently adds <b>+3 <7>contact slots"
+      - "<7>to your <3>Abiphone <7>plan, usable with"
+      - "<7>any current and future <3>Abiphones"
+      - "<7>you own."
+      - ""
+      - "<8>Up to 25 of these may be used."
+      - ""
+      - "<e>Right-click to consume!"
     components:
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: INTERACTABLE
+        handler_id: ABIPHONE_CONTACTS_TRIO
       - id: CUSTOM_DISPLAY_NAME
-        display_name: "\xA7cAbiphone Contacts Trio"
+        display_name: "Abiphone Contacts Trio"
   - id: AUTOPET_RULES_2_PACK
     material: player_head
     name: "Autopet Rules 2 Pack"
@@ -37,7 +49,10 @@ items:
     rarity: EPIC
     components:
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: ABILITY
+        abilities:
+          - GRAND_ZAPPER
+      - id: TRACKED_UNIQUE
   - id: BOOSTER_COOKIE
     material: cookie
     name: "Booster Cookie"
@@ -73,18 +88,31 @@ items:
       - id: ABILITY
         abilities:
           - GRAND_ARCHITECT
+          - BUILT_IN_STORAGE
       - id: ENCHANTED
-      - id: NOT_FINISHED_YET
+      - id: TRACKED_UNIQUE
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Builder's Wand"
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/community_center/bits_shop/builders_wand
   - id: DITTO_BLOB
     material: player_head
     name: "Ditto Blob"
     rarity: LEGENDARY
+    lore:
+      - "<7>Combine this blob in an anvil with any item"
+      - "<7>which is a <d>skinned skull <7>to turn it into a"
+      - "<7>decoration block which you can place on"
+      - "<7>your island."
+      - ""
+      - "<c><l>CAUTION!</l> The item will blob away!"
+      - "<8>(The item will be destroyed)"
     components:
       - id: SKULL_HEAD
         texture: fe6817bd070658e3a5e1e7f55c16ac71a9909b7d0b2c011227a52edf1b0d5b81
-      - id: NOT_FINISHED_YET
+      - id: TRACKED_UNIQUE
+      - id: ANVIL_COMBINABLE
+        handler_id: DITTO_BLOB
   - id: GOD_POTION
     material: player_head
     name: "God Potion"
@@ -101,18 +129,36 @@ items:
     material: player_head
     name: "Heat Core"
     rarity: SPECIAL
+    lore:
+      - "<7>Craft with <5>Enchanted Lava Buckets"
+      - "<7>to upgrade the minion speed bonus"
+      - "<7>to <a>30% <7>and <a>35%<7>."
+      - ""
+      - "<e>Right-click to view recipes!"
     components:
       - id: SKULL_HEAD
         texture: b8ea273849bb4e383f11c849453953c1205b6a00d740aac33040d5020293b4b8
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: RIGHT_CLICK_RECIPE
+        recipe_items:
+          - MAGMA_BUCKET
+          - PLASMA_BUCKET
   - id: HOLOGRAM
     material: player_head
     name: "Hologram"
     rarity: LEGENDARY
+    lore:
+      - "<7>Add some flair to your island with"
+      - "<7>custom floating text!"
     components:
       - id: SKULL_HEAD
         texture: 198528fd7dd066e306403a75e406d620140bec47bb6c77e70e9cd98ded9c9de1
-      - id: NOT_FINISHED_YET
+      - id: EXTRA_UNDER_NAME
+        displays:
+          - Furniture
+          - Colored
+      - id: PLACE_EVENT
+        handler_id: HOLOGRAM
   - id: INFERNO_FUEL_BLOCK
     material: player_head
     name: "Inferno Fuel Block"
@@ -145,7 +191,151 @@ items:
     material: player_head
     name: "Portalizer"
     rarity: SPECIAL
+    lore:
+      - "<7>Combine in an anvil with any <a>Travel"
+      - "<a>Scroll <7>to transform it into a Portal"
+      - "<7>item which can be placed on your"
+      - "<7>private island."
+      - ""
+      - "<8>Note: Some portals are available in"
+      - "<8>various collections with cheap"
+      - "<8>recipes!"
     components:
       - id: SKULL_HEAD
         texture: 2c915db3fc40a79b63c2c453f0c490981e5227c5027501283272138533dea519
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: TRACKED_UNIQUE
+      - id: ANVIL_COMBINABLE
+        handler_id: PORTALIZER
+  - id: DITTO_DECORATION
+    material: player_head
+    name: "Ditto Decoration"
+    rarity: LEGENDARY
+    components:
+      - id: DITTO_DECORATION
+  - id: HUB_CASTLE_PORTAL
+    material: player_head
+    name: "Portal to the Hub Castle"
+    rarity: COMMON
+    lore:
+      - "<7>Placing this item on your private"
+      - "<7>island will create a portal to the <b>Hub"
+      - "<b>Castle<7> for you to use whenever you"
+      - "<7>want!"
+      - ""
+      - "<8>The portal will spawn facing you on"
+      - "<8>the block you click on."
+    components:
+      - id: SKULL_HEAD
+        texture: 6b7e1056f2b7e988845f83dcaa9e68cb851f614c05f7227e8c87c0d8f87df53f
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Portal to the Hub Castle"
+      - id: EXTRA_RARITY
+        display: PORTAL
+      - id: PLACE_EVENT
+        handler_id: TRAVEL_PORTAL
+  - id: MUSEUM_PORTAL
+    material: player_head
+    name: "Portal to the Museum"
+    rarity: COMMON
+    lore:
+      - "<7>Placing this item on your private"
+      - "<7>island will create a portal to the"
+      - "<3>Museum<7> for you to use whenever"
+      - "<7>you want!"
+      - ""
+      - "<8>The portal will spawn facing you on"
+      - "<8>the block you click on."
+    components:
+      - id: SKULL_HEAD
+        texture: 438cf3f8e54afc3b3f91d20a49f324dca1486007fe545399055524c17941f4dc
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Portal to the Museum"
+      - id: EXTRA_RARITY
+        display: PORTAL
+      - id: PLACE_EVENT
+        handler_id: TRAVEL_PORTAL
+  - id: DARK_AUCTION_PORTAL
+    material: player_head
+    name: "Portal to the Dark Auction"
+    rarity: COMMON
+    lore:
+      - "<7>Placing this item on your private"
+      - "<7>island will create a portal to <b>Sirius'"
+      - "<b>Shack<7> for you to use whenever you"
+      - "<7>want!"
+      - ""
+      - "<8>The portal will spawn facing you on"
+      - "<8>the block you click on."
+    components:
+      - id: SKULL_HEAD
+        texture: 7ab83858ebc8ee85c3e54ab13aabfcc1ef2ad446d6a900e471c3f33b78906a5b
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Portal to the Dark Auction"
+      - id: EXTRA_RARITY
+        display: PORTAL
+      - id: PLACE_EVENT
+        handler_id: TRAVEL_PORTAL
+  - id: HUB_CRYPTS_PORTAL
+    material: player_head
+    name: "Portal to the Hub Crypts"
+    rarity: COMMON
+    lore:
+      - "<7>Placing this item on your private"
+      - "<7>island will create a portal to the <b>Hub"
+      - "<b>Crypts<7> for you to use whenever you"
+      - "<7>want!"
+      - ""
+      - "<8>The portal will spawn facing you on"
+      - "<8>the block you click on."
+    components:
+      - id: SKULL_HEAD
+        texture: 1efe1d481c24cdb6be07cb1b7e1387a3065897a0534e53af4db694e7da658ab6
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Portal to the Hub Crypts"
+      - id: EXTRA_RARITY
+        display: PORTAL
+      - id: PLACE_EVENT
+        handler_id: TRAVEL_PORTAL
+  - id: FORAGING_1_PORTAL
+    material: player_head
+    name: "Portal to Birch Park"
+    rarity: COMMON
+    lore:
+      - "<7>Placing this item on your private"
+      - "<7>island will create a portal to <a>Birch"
+      - "<a>Park<7> for you to use whenever you"
+      - "<7>want!"
+      - ""
+      - "<8>The portal will spawn facing you on"
+      - "<8>the block you click on."
+    components:
+      - id: SKULL_HEAD
+        texture: a221f813dacee0fef8c59f76894dbb26415478d9ddfc44c2e708a6d3b7549b
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Portal to Birch Park"
+      - id: EXTRA_RARITY
+        display: PORTAL
+      - id: PLACE_EVENT
+        handler_id: TRAVEL_PORTAL
+  - id: FISHING_1_PORTAL
+    material: player_head
+    name: "Portal to the Backwater Bayou"
+    rarity: COMMON
+    lore:
+      - "<7>Placing this item on your private"
+      - "<7>island will create a portal to the"
+      - "<2>Backwater Bayou<7> for you to use"
+      - "<7>whenever you want!"
+      - ""
+      - "<8>The portal will spawn facing you on"
+      - "<8>the block you click on."
+    components:
+      - id: SKULL_HEAD
+        texture: 1c0cd33590f64d346d98cdd01606938742e715dda6737353306a44f81c8ba426
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Portal to the Backwater Bayou"
+      - id: EXTRA_RARITY
+        display: PORTAL
+      - id: PLACE_EVENT
+        handler_id: TRAVEL_PORTAL

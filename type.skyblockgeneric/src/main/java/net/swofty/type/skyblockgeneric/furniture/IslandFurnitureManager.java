@@ -77,6 +77,21 @@ public final class IslandFurnitureManager {
         save();
     }
 
+    public synchronized void register(FurniturePlacement placement, Instance instance) {
+        register(placement, spawn(placement, instance));
+    }
+
+    public synchronized void updateSettings(UUID placementId, Map<String, String> settings) {
+        FurniturePlacement placement = placements.get(placementId);
+        if (placement == null || island.getIslandInstance() == null) return;
+        register(placement.withSettings(settings), island.getIslandInstance());
+    }
+
+    private static List<LivingEntity> spawn(FurniturePlacement placement, Instance instance) {
+        return placement.furnitureName().equals(HologramFurniture.NAME) ? HologramFurniture.spawn(placement, instance)
+                : Furniture.load(placement.furnitureName(), instance, placement.offset(), placement.rotationYaw());
+    }
+
     public synchronized FurniturePlacement getPlacement(UUID placementId) {
         return placements.get(placementId);
     }
@@ -103,8 +118,7 @@ public final class IslandFurnitureManager {
 
         placements.values().forEach(placement -> {
             try {
-                List<LivingEntity> entities = Furniture.load(
-                        placement.furnitureName(), instance, placement.offset(), placement.rotationYaw());
+                List<LivingEntity> entities = spawn(placement, instance);
                 tagEntities(placement, entities);
                 activeEntities.put(placement.id(), entities);
             } catch (RuntimeException exception) {

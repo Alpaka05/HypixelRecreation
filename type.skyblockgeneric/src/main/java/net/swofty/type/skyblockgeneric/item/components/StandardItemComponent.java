@@ -35,7 +35,7 @@ public class StandardItemComponent extends SkyBlockItemComponent {
         WAND("WAND", null, List.of(EnchantItemGroups.SWORD), RuneableComponent.RuneApplicableTo.WEAPONS, PotatoType.WEAPONS),
         BOW("BOW", ReforgeType.BOWS, List.of(EnchantItemGroups.BOW), RuneableComponent.RuneApplicableTo.WEAPONS, PotatoType.WEAPONS),
         PICKAXE("PICKAXE", ReforgeType.PICKAXES, List.of(EnchantItemGroups.TOOLS), RuneableComponent.RuneApplicableTo.WEAPONS, null),
-        HOE("HOE", ReforgeType.HOES, List.of(EnchantItemGroups.TOOLS), RuneableComponent.RuneApplicableTo.HOES, null),
+        HOE("HOE", ReforgeType.HOES, List.of(EnchantItemGroups.TOOLS, EnchantItemGroups.HOE), RuneableComponent.RuneApplicableTo.HOES, null),
         HELMET("HELMET", ReforgeType.ARMOR, List.of(EnchantItemGroups.ARMOR, EnchantItemGroups.HELMET), RuneableComponent.RuneApplicableTo.HELMETS, PotatoType.ARMOR),
         CHESTPLATE("CHESTPLATE", ReforgeType.ARMOR, List.of(EnchantItemGroups.ARMOR, EnchantItemGroups.CHESTPLATE), RuneableComponent.RuneApplicableTo.CHESTPLATES, PotatoType.ARMOR),
         LEGGINGS("LEGGINGS", ReforgeType.ARMOR, List.of(EnchantItemGroups.ARMOR, EnchantItemGroups.LEGGINGS), RuneableComponent.RuneApplicableTo.LEGGINGS, PotatoType.ARMOR),

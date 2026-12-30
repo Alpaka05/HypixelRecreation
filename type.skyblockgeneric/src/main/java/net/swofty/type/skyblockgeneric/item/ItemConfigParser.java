@@ -78,6 +78,7 @@ import net.swofty.type.skyblockgeneric.item.components.PetFoodComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetSkinComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.PickaxeComponent;
+import net.swofty.type.skyblockgeneric.item.components.DittoDecorationComponent;
 import net.swofty.type.skyblockgeneric.item.components.PlaceEventComponent;
 import net.swofty.type.skyblockgeneric.item.components.PlaceableComponent;
 import net.swofty.type.skyblockgeneric.item.components.PotionDataComponent;
@@ -259,6 +260,7 @@ public class ItemConfigParser {
 					String texture = safeConfig.getString("texture", "value", "");
 					yield new DecorationHeadComponent(texture);
 				}
+				case "DITTO_DECORATION" -> new DittoDecorationComponent();
 				case "DEFAULT_SOULBOUND" -> {
 					boolean coopAllowed = safeConfig.getBoolean("coop_allowed");
 					yield new DefaultSoulboundComponent(coopAllowed);
@@ -589,8 +591,9 @@ public class ItemConfigParser {
 					yield new ReforgableComponent(ReforgeType.valueOf(type));
 				}
 				case "RIGHT_CLICK_RECIPE" -> {
-					String recipeItem = safeConfig.getString("recipe_item");
-					yield new RightClickRecipeComponent(recipeItem);
+					List<String> recipeItems = safeConfig.containsKey("recipe_items")
+							? safeConfig.getList("recipe_items", String.class) : List.of(safeConfig.getString("recipe_item"));
+					yield new RightClickRecipeComponent(recipeItems);
 				}
 				case "RUNEABLE" -> {
 					String applicableTo = safeConfig.getString("applicable_to");

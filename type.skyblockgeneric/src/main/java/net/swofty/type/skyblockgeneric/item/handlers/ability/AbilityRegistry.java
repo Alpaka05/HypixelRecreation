@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.item.handlers.ability;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.event.EventNodes;
+import net.swofty.type.skyblockgeneric.building.BlockZapper;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
 import net.swofty.type.skyblockgeneric.deployable.DeployAbility;
@@ -113,6 +114,11 @@ public class AbilityRegistry {
 
         for (Deployable deployable : Deployable.values()) register(new DeployAbility(deployable));
         register(new BuildersWandAbility());
+        register(BuildersWandAbility.storage());
+        register(new RegisteredAbility("GRAND_ZAPPER", "Grand... Zapper?",
+                (_, _) -> "<7>Right-Click a block to zap all connected blocks of the same type.",
+                RegisteredAbility.AbilityActivation.RIGHT_CLICK_BLOCK, 0, new RegisteredAbility.NoAbilityCost(),
+                (player, _, block, _) -> BlockZapper.zap(player, block)));
         CrimsonWeapons.registerAll();
         register(new SoulcryAbility(EndermanKatana.VOIDEDGE));
         register(new SoulcryAbility(EndermanKatana.VORPAL));

@@ -21,7 +21,7 @@ public final class MiningFiestaEvents implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void onBreak(CustomBlockBreakEvent event) {
         if (event.getPlayerPlaced() || !ElectionManager.isPerkActive(SkyBlockMayor.Perk.MINING_FIESTA)) return;
-        MineableBlock block = MineableBlock.get(event.getMaterial().block());
+        MineableBlock block = MineableBlock.get(event.getMaterial());
         ItemType drop = drop(block);
         if (drop == null || ThreadLocalRandom.current().nextDouble() >= chance(block)) return;
         event.getPlayer().giveLoot(new SkyBlockItem(drop), 1, event.getPoint().asPos());

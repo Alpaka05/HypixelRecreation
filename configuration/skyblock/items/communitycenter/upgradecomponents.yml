@@ -9,11 +9,20 @@ items:
   - id: HYPER_CATALYST_UPGRADER
     material: player_head
     name: "Hyper Catalyst Upgrader"
-    rarity: COMMON
+    rarity: SPECIAL
+    lore:
+      - "<7>Combine with <9>Catalysts<7>, buffing the"
+      - "<7>fuel to <a>x4 <7>for 6 hours duration."
+      - ""
+      - "<e>Right-click to view recipes!"
     components:
       - id: SKULL_HEAD
         texture: e9469a2f7a98593a4b0bd6383d70fcf105904a930beaa0671a999b1930b94953
-      - id: NOT_FINISHED_YET
+      - id: ENCHANTED
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: Hyper Catalyst Upgrade
+      - id: RIGHT_CLICK_RECIPE
+        recipe_item: HYPER_CATALYST
   - id: JUMBO_BACKPACK_UPGRADE
     material: player_head
     name: "Jumbo Backpack Upgrade"

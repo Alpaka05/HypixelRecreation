@@ -396,7 +396,9 @@ public class ItemLore {
 		if (configLore == null) return;
 
 		TextBody.Section section = lore.section(LoreText.Sections.CONFIG_LORE);
-		configLore.forEach(line -> section.line(LoreText.gray(line)));
+		SackComponent sack = lore.item().hasComponent(SackComponent.class)
+				? lore.item().getComponent(SackComponent.class) : null;
+		configLore.forEach(line -> section.line(LoreText.gray(sack == null ? line : sack.withCapacity(lore.item(), line))));
 	}
 
 	/**

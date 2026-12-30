@@ -4,7 +4,10 @@ import net.swofty.type.skyblockgeneric.block.blocks.BlockBrewingStand;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockCenturyCake;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockChest;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockDecoration;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockDittoDecoration;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockExperimentationTable;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockHologram;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockTravelPortal;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockEnchantmentTable;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
 import net.swofty.type.skyblockgeneric.block.impl.CustomSkyBlockBlock;
@@ -17,6 +20,9 @@ public enum BlockType {
     ENCHANTMENT_TABLE(BlockEnchantmentTable.class),
     CENTURY_CAKE(BlockCenturyCake.class),
     MINION_STORAGE(BlockMinionStorage.class),
+    DITTO_DECORATION(BlockDittoDecoration.class),
+    TRAVEL_PORTAL(BlockTravelPortal.class),
+    HOLOGRAM(BlockHologram.class),
     ;
 
     public final Class<? extends CustomSkyBlockBlock> clazz;

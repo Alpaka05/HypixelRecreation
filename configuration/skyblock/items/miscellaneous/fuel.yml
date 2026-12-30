@@ -172,7 +172,7 @@ items:
         output_multiplier: 2.0
         last_time_ms: 3600000
   - id: CATALYST
-    material: end_stone
+    material: nether_star
     name: "Catalyst"
     rarity: RARE
     components:
@@ -181,8 +181,27 @@ items:
         output_multiplier: 3.0
         last_time_ms: 10800000
       - id: ENCHANTED
+      - id: DEFAULT_CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - AAA
+              - ABA
+              - AAA
+            ingredients:
+              A:
+                type: END_STONE
+                amount: 1
+              B:
+                type: CRYSTAL_FRAGMENT
+                amount: 1
+            result:
+              type: CATALYST
+              amount: 1
   - id: HYPER_CATALYST
-    material: end_stone
+    material: nether_star
     name: "Hyper Catalyst"
     rarity: EPIC
     components:
@@ -204,11 +223,11 @@ items:
                 type: CATALYST
                 amount: 1
               B:
-                type: ENCHANTED_END_STONE
-                amount: 8
+                type: HYPER_CATALYST_UPGRADER
+                amount: 1
             result:
               type: HYPER_CATALYST
-              amount: 1
+              amount: 8
   - id: THORNY_VINES
     material: vine
     name: "Thorny Vines"

@@ -4,7 +4,6 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.v2.Components;
@@ -105,10 +104,10 @@ public class GUISackOfSacks implements StatefulView<GUISackOfSacks.SackOfSacksSt
                     int slot = 0;
                     for (ItemStack itemStack : p.getInventory().getItemStacks()) {
                         SkyBlockItem sItem = new SkyBlockItem(itemStack);
-                        ItemType type = sItem.getAttributeHandler().getPotentialType();
-                        if (p.canInsertItemIntoSacks(type)) {
-                            p.getSackItems().increase(type, sItem.getAmount());
-                            p.getInventory().setItemStack(slot, ItemStack.AIR);
+                        int amount = Math.min(sItem.getAmount(), p.getSackSpace(sItem));
+                        if (amount > 0) {
+                            p.getSackItems().increase(sItem, amount);
+                            p.getInventory().setItemStack(slot, itemStack.consume(amount));
                         }
                         slot++;
                     }

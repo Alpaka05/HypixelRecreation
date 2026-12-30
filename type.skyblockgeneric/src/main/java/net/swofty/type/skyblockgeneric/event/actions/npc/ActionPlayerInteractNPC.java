@@ -33,6 +33,12 @@ public class ActionPlayerInteractNPC implements HypixelEventClass {
 					player.sendMessage("<7>[<b>✆<7>] This NPC is already in your contacts list!");
 					return;
 				}
+				int maxContacts = item.getComponent(AbiphoneComponent.class).getMaxContacts(player);
+				if (item.getAttributeHandler().getAbiphoneNPCs().size() >= maxContacts) {
+					player.sendMessage("<7>[<b>✆<7>] <c>Your Abiphone can't hold more than {} contacts!", maxContacts);
+					event.setCancelled(true);
+					return;
+				}
 				abiphoneNPC.onAdd(player, player.getHeldSlot());
 			} else {
 				Logger.warn("NPC " + npc.getClass().getName() + " has an invalid Abiphone key: " + trait.getAbiphoneKey());

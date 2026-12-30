@@ -22,6 +22,7 @@ import net.swofty.type.skyblockgeneric.fishing.bayou.BoxOfJunk;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUIEnrichmentSwapper;
 import net.swofty.type.skyblockgeneric.gui.inventories.sbmenu.GUISkyBlockMenu;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.AbiphoneComponent;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUINewYearCakeBag;
 import net.swofty.type.skyblockgeneric.potion.Consumables;
@@ -94,6 +95,8 @@ public class InteractableRegistry {
         register("AUTOPET_RULES_INTERACT", InteractableItemConfig.builder().rightClickHandler((player, item) -> {
             if (Autopet.consumePack(player)) consumeHeld(player, item);
         }).build());
+        register("ABIPHONE_CONTACTS_TRIO", InteractableItemConfig.builder()
+                .rightClickHandler((player, _) -> AbiphoneComponent.useTrio(player)).build());
         register("MATRIARCHS_PERFUME", InteractableItemConfig.builder().rightClickHandler((player, item) -> {
             if (CrimsonIsleService.applyPerfume(player)) consumeHeld(player, item);
         }).build());

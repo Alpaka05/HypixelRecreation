@@ -16,6 +16,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
 import net.swofty.type.skyblockgeneric.mission.MissionSet;
 import net.swofty.type.skyblockgeneric.mission.missions.MissionUseTeleporter;
+import net.swofty.type.skyblockgeneric.building.PortalDestination;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.utility.WarpPortal;
 
@@ -38,7 +39,8 @@ public class ActionPlayerTravel implements HypixelEventClass {
                 .delay(Duration.ofMillis(500))
                 .schedule();
 
-        Key block = player.getInstance().getBlock(player.getPosition()).key();
+        Block portal = player.getInstance().getBlock(player.getPosition());
+        Key block = portal.key();
         if (block == Block.NETHER_PORTAL.key()) {
             MissionData data = player.getMissionData();
 
@@ -49,6 +51,11 @@ public class ActionPlayerTravel implements HypixelEventClass {
                 return;
             }
 
+            PortalDestination destination = PortalDestination.of(portal);
+            if (destination != null) {
+                destination.send(player);
+                return;
+            }
             player.sendTo(HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_HUB ? ServerType.SKYBLOCK_DUNGEON_HUB : ServerType.SKYBLOCK_HUB);
         }
 
