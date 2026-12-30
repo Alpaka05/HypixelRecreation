@@ -18,7 +18,11 @@ public final class JacobsContestConfig {
     }
 
     public static JacobsContestConfig load() {
-        File file = CONFIG_PATH.toFile();
+        return load(CONFIG_PATH);
+    }
+
+    static JacobsContestConfig load(Path path) {
+        File file = path.toFile();
         if (!file.exists()) {
             return new JacobsContestConfig(Map.of());
         }
@@ -44,6 +48,10 @@ public final class JacobsContestConfig {
 
     public int getDurationDays() {
         return getInt(getSection(root, "calendar"), "contest_duration_days", 1);
+    }
+
+    public int getTopPercent(String bracket, boolean goated) {
+        return getInt(getSection(getSection(root, "brackets"), bracket), goated ? "goated_top_percent" : "default_top_percent", 0);
     }
 
     public List<String> getCrops() {

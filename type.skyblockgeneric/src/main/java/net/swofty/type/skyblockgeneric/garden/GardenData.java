@@ -753,6 +753,12 @@ public final class GardenData {
         private int dnaMilestone = 0;
         private Set<String> ownedGreenhouseSkins = new LinkedHashSet<>(Set.of("default"));
         private String selectedGreenhouseSkin = "default";
+        @Getter
+        @Setter
+        private List<GreenhousePlot> greenhouses = new ArrayList<>();
+        @Getter
+        @Setter
+        private long nextGrowthCycleAt = 0;
 
         public boolean isBlueprintUnlocked() {
             return blueprintUnlocked;
@@ -851,6 +857,28 @@ public final class GardenData {
         }
     }
 
+    /** A Greenhouse with its 10x10 plant slots. The keys are the numbers of the slots, row by row. */
+    @Getter
+    @Setter
+    public static class GreenhousePlot {
+        private String plotId = "";
+        private Set<Integer> slots = new LinkedHashSet<>();
+        private Map<Integer, String> soils = new HashMap<>();
+        private Map<Integer, GreenhousePlant> plants = new HashMap<>();
+    }
+
+    @Getter
+    @Setter
+    public static class GreenhousePlant {
+        private String id = "";
+        private int stage = 0;
+        private double water = 0;
+        private long ripeAt = 0;
+        /** Mutations a player put there only serve as ingredients, they give nothing but themselves. */
+        private boolean placed = false;
+        private int explosions = 0;
+    }
+
     public static class GardenPersonalData {
         private double sowdust = 0;
         private int jacobsTickets = 0;
@@ -866,6 +894,22 @@ public final class GardenData {
         private Set<String> donatedItems = new LinkedHashSet<>();
         private Map<String, Long> exportedItems = new HashMap<>();
         private Set<String> accessFlags = new LinkedHashSet<>();
+        @Getter
+        @Setter
+        private Map<Long, ContestParticipation> farmingContests = new HashMap<>();
+        /** The best bracket ever reached per crop. */
+        @Getter
+        @Setter
+        private Map<String, String> contestBrackets = new HashMap<>();
+        @Getter
+        @Setter
+        private int extraFarmingFortune = 0;
+        @Getter
+        @Setter
+        private int farmingLevelCap = 0;
+        @Getter
+        @Setter
+        private boolean personalBestsPerk = false;
 
         public double getSowdust() {
             return sowdust;
@@ -978,6 +1022,18 @@ public final class GardenData {
         public void setAccessFlags(Set<String> accessFlags) {
             this.accessFlags = accessFlags;
         }
+    }
+
+    /** What a player did in one of Jacob's Farming Contests, kept until the rewards are claimed. */
+    @Getter
+    @Setter
+    public static class ContestParticipation {
+        private Map<String, Long> collected = new HashMap<>();
+        private boolean settled = false;
+        private String crop = "";
+        private String bracket = "";
+        private long position = 0;
+        private long participants = 0;
     }
 
     public static class GardenChipProgress {

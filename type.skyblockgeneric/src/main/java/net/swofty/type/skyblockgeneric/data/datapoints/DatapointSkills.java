@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
 import org.jetbrains.annotations.Nullable;
+import net.swofty.type.skyblockgeneric.farming.contest.FarmingUpgrades;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import lombok.Getter;
@@ -217,6 +218,9 @@ public class DatapointSkills extends SkyBlockDatapoint<DatapointSkills.PlayerSki
         }
 
         private int getUnlockedLevelCap(SkillCategories category) {
+            if (category == SkillCategories.FARMING && attachedPlayer != null) {
+                return Math.min(FarmingUpgrades.farmingLevelCap(attachedPlayer), category.asCategory().getHighestLevel());
+            }
             if (category != SkillCategories.FORAGING || attachedPlayer == null) {
                 return category.asCategory().getHighestLevel();
             }

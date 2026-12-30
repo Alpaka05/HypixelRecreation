@@ -3,6 +3,7 @@ package net.swofty.type.skyblockgeneric.item.handlers.lore;
 import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
 import net.swofty.type.skyblockgeneric.community.project.Memento;
 import net.swofty.type.skyblockgeneric.garden.VinylSet;
+import net.swofty.type.skyblockgeneric.garden.WateringCanTank;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
@@ -43,6 +44,8 @@ public class LoreRegistry {
         ), (item, player) -> "<a>SkyBlock Menu <7>(Click)"));
         register("MEMENTO", new LoreConfig(Memento::lore, null));
         register("VINYL_SET", new LoreConfig((item, player) -> VinylSet.lore(item), null));
+        register("WATERING_CAN", new LoreConfig((item, _) -> WateringCanTank.lore(item), null,
+                LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("GOD_POTION", new LoreConfig(Consumables::godPotionLore, null));
         register("HOT_POTATO_BOOK", new LoreConfig((item, player) -> PotatoType.allLores(), null));
         register("FISHING_ROD", new LoreConfig(

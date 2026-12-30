@@ -41,6 +41,8 @@ public class GUIDesk extends StatelessView {
                 "§7unlocking new milestones!",
                 "",
                 "§7Garden XP: §e" + StringUtility.commaify(core.getExperience())
+                    + (core.getLevel() < 15 ? "§6/§e" + StringUtility.commaify(
+                        net.swofty.type.garden.GardenServices.levels().getRequiredExperience(nextLevel)) : "")
             ));
 
             if (core.getLevel() < 15 && !next.isEmpty()) {
@@ -52,7 +54,7 @@ public class GUIDesk extends StatelessView {
             }
 
             lore.add("§7You currently have §2"
-                + (core.getLevel() * net.swofty.type.garden.GardenServices.levels().getCropGrowthPerLevelPercent())
+                + net.swofty.type.garden.GardenServices.levels().getCropGrowth(core, GardenGuiSupport.greenhouse(player))
                 + " Crop Growth§7!");
             lore.add("");
             lore.add("§eClick to view!");

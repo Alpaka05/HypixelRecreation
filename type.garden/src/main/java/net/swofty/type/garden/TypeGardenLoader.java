@@ -7,6 +7,8 @@ import net.swofty.commons.ServerType;
 import net.swofty.commons.ServiceType;
 import net.swofty.commons.redis.RedisMessageHandler;
 import net.swofty.type.garden.commands.GardenAdminCommand;
+import net.swofty.type.garden.farming.GardenGrowth;
+import net.swofty.type.garden.greenhouse.GreenhouseRuntime;
 import net.swofty.type.garden.npc.NPCAnita;
 import net.swofty.type.garden.npc.NPCGardenVisitorSlot;
 import net.swofty.type.garden.npc.NPCJacob;
@@ -61,6 +63,8 @@ public class TypeGardenLoader implements SkyBlockTypeLoader {
         GardenPestRuntime.start(MinecraftServer.getSchedulerManager());
         GardenVisitorRuntime.start(MinecraftServer.getSchedulerManager());
         GardenBarnRuntime.start(MinecraftServer.getSchedulerManager());
+        GardenGrowth.start(MinecraftServer.getSchedulerManager());
+        GreenhouseRuntime.start(MinecraftServer.getSchedulerManager());
         SkyBlockGarden.runVacantLoop(MinecraftServer.getSchedulerManager());
     }
 

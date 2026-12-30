@@ -7,21 +7,16 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.minestom.server.component.DataComponents;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.commons.ServiceType;
 import net.swofty.commons.StringUtility;
-import net.swofty.commons.protocol.objects.jacobscontest.GetJacobContestScheduleProtocol;
 import net.swofty.commons.skyblock.item.ItemType;
-import net.swofty.proxyapi.ProxyService;
 import net.swofty.type.garden.GardenServices;
 import net.swofty.type.garden.config.GardenBarnSkinDefinition;
 import net.swofty.type.garden.config.GardenConfigRegistry;
-import net.swofty.type.garden.config.GardenPlotDefinition;
 import net.swofty.type.garden.user.SkyBlockGarden;
 import net.swofty.type.garden.visitor.GardenBarnRuntime;
 import net.swofty.type.garden.visitor.VoterBadges;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.gui.inventory.ItemStackCreator;
-import net.swofty.type.skyblockgeneric.calendar.SkyBlockCalendar;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenComposter;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenCore;
@@ -36,14 +31,13 @@ import net.swofty.type.skyblockgeneric.trapper.Pelts;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class GardenGuiSupport {
-    private static final ProxyService JACOBS_CONTEST_SERVICE = new ProxyService(ServiceType.JACOBS_CONTEST);
     private static final Map<String, Material> FALLBACK_MATERIALS = Map.ofEntries(
         Map.entry("DEFAULT", Material.DARK_OAK_PLANKS),
         Map.entry("SPRUCE", Material.SPRUCE_LOG),
@@ -180,7 +174,9 @@ public final class GardenGuiSupport {
             && data.getFuel() >= fuelCost) {
             data.setOrganicMatter(data.getOrganicMatter() - matterCost);
             data.setFuel(data.getFuel() - fuelCost);
-            data.setCompostAvailable(data.getCompostAvailable() + 1);
+            boolean multiDrop = ThreadLocalRandom.current().nextDouble()
+                < GardenServices.composter().calculateMultiDropChance(data.getUpgrades().getOrDefault("multi_drop", 0));
+            data.setCompostAvailable(data.getCompostAvailable() + (multiDrop ? 2 : 1));
             remaining -= cycleMillis;
         }
         data.setLastUpdatedAt(now - remaining);
@@ -216,7 +212,7 @@ public final class GardenGuiSupport {
 
         GardenData.GardenCoreData core = core(player);
         boolean firstUniqueVisit = core.getServedUniqueVisitors().add(visitorId);
-        core.setExperience(core.getExperience() + visitor.getGardenXp());
+        GardenServices.levels().addExperience(player, visitor.getGardenXp());
         core.setCopper(core.getCopper() + Math.round(player.getPetData().dispatch(new PetEvent.ResourceGain(
             player, null, PetEvent.Resource.COPPER, visitor.getCopper())).amount()
             * AccessoryEffects.visitorCopperMultiplier(player)));
@@ -234,7 +230,6 @@ public final class GardenGuiSupport {
 
         if (visitorId.equalsIgnoreCase("carpenter") && !greenhouse(player).isBlueprintUnlocked()) {
             greenhouse(player).setBlueprintUnlocked(true);
-            giveReward(player, GardenServices.visitors().parseReward("GREENHOUSE_BLUEPRINT"));
         }
 
         if (firstUniqueVisit) {
@@ -256,66 +251,6 @@ public final class GardenGuiSupport {
             GardenBarnRuntime.requestImmediateSync(player);
         }
         return removed;
-    }
-
-    public static List<UpcomingContestDisplay> getUpcomingContests(int amount) {
-        if (!JACOBS_CONTEST_SERVICE.isOnline().join()) {
-            return List.of();
-        }
-
-        Object response = JACOBS_CONTEST_SERVICE.handleRequest(
-            new GetJacobContestScheduleProtocol.GetJacobContestScheduleMessage(
-                SkyBlockCalendar.getElapsed(),
-                amount
-            )
-        ).join();
-
-        if (!(response instanceof GetJacobContestScheduleProtocol.GetJacobContestScheduleResponse contests)) {
-            return List.of();
-        }
-
-        int year = contests.year();
-        long previousStart = Long.MIN_VALUE;
-        List<UpcomingContestDisplay> displayEntries = new ArrayList<>();
-        for (GetJacobContestScheduleProtocol.ContestScheduleEntry entry : contests.entries()) {
-            if (previousStart != Long.MIN_VALUE && entry.startTime() < previousStart) {
-                year++;
-            }
-            displayEntries.add(new UpcomingContestDisplay(year, entry));
-            previousStart = entry.startTime();
-        }
-        return displayEntries;
-    }
-
-    public static String formatContestDate(UpcomingContestDisplay display) {
-        return SkyBlockCalendar.getMonthName(display.entry().startTime()) + " "
-            + StringUtility.commaifyAndTh(SkyBlockCalendar.getDay(display.entry().startTime()));
-    }
-
-    public static String formatContestCrops(GetJacobContestScheduleProtocol.ContestScheduleEntry entry, int activeIndex) {
-        List<String> crops = new ArrayList<>();
-        for (int index = 0; index < entry.crops().size(); index++) {
-            String prefix = entry.index() == activeIndex && index == entry.crops().size() - 1 ? "§6☘ " : "§e○ ";
-            crops.add(prefix + "§7" + StringUtility.toNormalCase(entry.crops().get(index)));
-        }
-        return String.join("\n", crops);
-    }
-
-    public static int getMedalCount(SkyBlockPlayer player, String key) {
-        return personal(player).getMedals().getOrDefault(key.toUpperCase(), 0);
-    }
-
-    public static List<GardenPlotDefinition> lockedPlotsFirst(SkyBlockPlayer player) {
-        GardenData.GardenCoreData core = core(player);
-        SkyBlockGarden garden = garden(player);
-        if (garden == null) {
-            return List.of();
-        }
-        return garden.getPlotService().getPlots().stream()
-            .sorted(Comparator
-                .comparing((GardenPlotDefinition plot) -> plot.defaultUnlocked() || core.getUnlockedPlots().contains(plot.id()))
-                .thenComparing(GardenPlotDefinition::id))
-            .toList();
     }
 
     private static ItemStack.Builder baseItem(String itemId, int amount) {
@@ -397,9 +332,8 @@ public final class GardenGuiSupport {
             }
             case "COPPER" -> core(player).setCopper(core(player).getCopper() + amount);
             case "FARMING_XP" -> player.getSkills().increase(player, SkillCategories.FARMING, (double) amount);
-            case "GARDEN_XP" -> core(player).setExperience(core(player).getExperience() + amount);
-            case "JACOBS_TICKET" ->
-                personal(player).setJacobsTickets(personal(player).getJacobsTickets() + (int) amount);
+            case "GARDEN_XP" -> GardenServices.levels().addExperience(player, amount);
+            case "JACOBS_TICKET" -> player.addAndUpdateItem(ItemType.JACOBS_TICKET, (int) amount);
             case "BARN_SKIN_UNLOCK" -> core(player).getOwnedBarnSkins().add(reward.getKey().toLowerCase());
             case "GREENHOUSE_UNLOCK" -> greenhouse(player).setBlueprintUnlocked(true);
             case "SKYMART_UNLOCK" -> core(player).getSkyMartPurchases().add(reward.getKey().toLowerCase());
@@ -430,8 +364,5 @@ public final class GardenGuiSupport {
                 : java.util.concurrent.ThreadLocalRandom.current().nextLong(reward.getMin(), reward.getMax() + 1);
         }
         return 1L;
-    }
-
-    public record UpcomingContestDisplay(int year, GetJacobContestScheduleProtocol.ContestScheduleEntry entry) {
     }
 }

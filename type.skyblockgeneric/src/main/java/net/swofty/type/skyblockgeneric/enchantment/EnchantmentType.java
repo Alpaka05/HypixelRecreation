@@ -135,6 +135,19 @@ public enum EnchantmentType {
     PUNCH(EnchantmentPunch.class),
     OVERLOAD(EnchantmentOverload.class),
     TOXOPHILITE(EnchantmentToxophilite.class),
+    TURBO_WHEAT(EnchantmentTurbo.Wheat.class),
+    TURBO_CARROT(EnchantmentTurbo.Carrot.class),
+    TURBO_POTATO(EnchantmentTurbo.Potato.class),
+    TURBO_PUMPKIN(EnchantmentTurbo.Pumpkin.class),
+    TURBO_CANE(EnchantmentTurbo.Cane.class),
+    TURBO_MELON(EnchantmentTurbo.Melon.class),
+    TURBO_CACTUS(EnchantmentTurbo.Cactus.class),
+    TURBO_COCO(EnchantmentTurbo.Coco.class),
+    TURBO_MUSHROOMS(EnchantmentTurbo.Mushrooms.class),
+    TURBO_WARTS(EnchantmentTurbo.Warts.class),
+    TURBO_SUNFLOWER(EnchantmentTurbo.Sunflower.class),
+    TURBO_MOONFLOWER(EnchantmentTurbo.Moonflower.class),
+    TURBO_ROSE(EnchantmentTurbo.Rose.class),
     ;
 
     private final Class<? extends Ench> clazz;
@@ -177,7 +190,11 @@ public enum EnchantmentType {
             case BANE_OF_ARTHROPODS -> "Bane of Arthropods";
             case LUCK_OF_THE_SEA -> "Luck of the Sea";
             case TRIPLE_STRIKE -> "Triple-Strike";
-            default -> StringUtility.toNormalCase(this.name());
+            case TURBO_CACTUS -> "Turbo-Cacti";
+            case TURBO_COCO -> "Turbo-Cocoa";
+            default -> name().startsWith("TURBO_")
+                    ? "Turbo-" + StringUtility.toNormalCase(name().substring("TURBO_".length()))
+                    : StringUtility.toNormalCase(this.name());
         };
     }
 }

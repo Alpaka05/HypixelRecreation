@@ -37,13 +37,17 @@ public final class GardenConfigRegistry {
     private GardenConfigRegistry() {
     }
 
-    public static synchronized void reload() {
+    public static void reload() {
+        reload(CONFIG_DIR);
+    }
+
+    public static synchronized void reload(Path configDirectory) {
         CONFIGS.clear();
-        File directory = CONFIG_DIR.toFile();
+        File directory = configDirectory.toFile();
         YamlFileUtils.ensureDirectoryExists(directory);
 
         for (String fileName : CONFIG_FILES) {
-            File file = CONFIG_DIR.resolve(fileName).toFile();
+            File file = configDirectory.resolve(fileName).toFile();
             if (!file.exists()) {
                 CONFIGS.put(fileName, Collections.emptyMap());
                 continue;

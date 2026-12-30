@@ -129,8 +129,9 @@ class SkyBlockLevelTest {
                 Map.entry(SkyBlockLevelTask.TIMECHARMS, 800),
                 Map.entry(SkyBlockLevelTask.CONSUMABLE_ITEMS, 135), Map.entry(SkyBlockLevelTask.COLLECT_MOB_TYPES, 33),
                 Map.entry(SkyBlockLevelTask.MINING_FIESTA, 200), Map.entry(SkyBlockLevelTask.FISHING_FESTIVAL, 100),
-                Map.entry(SkyBlockLevelTask.JACOBS_CONTEST, 100), Map.entry(SkyBlockLevelTask.SPOOKY_FESTIVAL, 225),
+                Map.entry(SkyBlockLevelTask.JACOBS_CONTEST, 130), Map.entry(SkyBlockLevelTask.SPOOKY_FESTIVAL, 225),
                 Map.entry(SkyBlockLevelTask.GARDEN_LEVEL, 140), Map.entry(SkyBlockLevelTask.CROP_MILESTONES, 598),
+                Map.entry(SkyBlockLevelTask.DNA_MILESTONES, 90),
                 Map.entry(SkyBlockLevelTask.CROP_UPGRADES, 117), Map.entry(SkyBlockLevelTask.GARDEN_PLOTS, 120),
                 Map.entry(SkyBlockLevelTask.MYTHOLOGICAL_KILLS, 100), Map.entry(SkyBlockLevelTask.RIFT_GUIDE, 357));
         totals.forEach((task, total) -> assertEquals(total.doubleValue(), task.getMaximumXp(), task.name()));

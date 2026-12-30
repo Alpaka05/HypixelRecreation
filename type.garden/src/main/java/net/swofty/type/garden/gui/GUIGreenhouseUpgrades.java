@@ -4,6 +4,7 @@ import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.type.garden.greenhouse.Greenhouse;
 import net.swofty.type.generic.gui.inventory.ItemStackCreator;
 import net.swofty.type.generic.gui.v2.Components;
 import net.swofty.type.generic.gui.v2.DefaultState;
@@ -37,7 +38,7 @@ public class GUIGreenhouseUpgrades extends StatelessView {
             1,
             "§7Blueprint unlocked: " + (greenhouse.isBlueprintUnlocked() ? "§aYes" : "§cNo"),
             "§7Unlocked Greenhouses: §e" + greenhouse.getUnlockedGreenhouses() + "§7/§a" + net.swofty.type.garden.GardenServices.greenhouse().getMaxGreenhouses(),
-            "§7Unlocked crop slots: §e" + greenhouse.getUnlockedSlots().size(),
+            "§7Unlocked crop slots: §e" + greenhouse.getGreenhouses().stream().mapToInt(plot -> plot.getSlots().size()).sum(),
             "§7Spent Ethereal Vines: §d" + greenhouse.getSpentEtherealVines(),
             "",
             "§7DNA milestone progress: §b" + greenhouse.getDnaMilestone() + "§7/§a" + net.swofty.type.garden.GardenServices.greenhouse().getDnaMilestones().size()
@@ -48,40 +49,33 @@ public class GUIGreenhouseUpgrades extends StatelessView {
         layout.slot(15, buildGreenhouseUnlock(player, greenhouse, 3), (click, c) -> tryUnlockGreenhouse(player, greenhouse, 3, c));
 
         layout.slot(21, ItemStackCreator.getStack(
-            "§6Crop Slots",
+            "§6Growth",
             Material.COARSE_DIRT,
             1,
-            "§7Unlocked slots: §a" + greenhouse.getUnlockedSlots().size(),
-            "§7Tracked plot unlocks: §e" + greenhouse.getUnlockedPlots(),
+            "§7Next Stage: §b" + nextStage(greenhouse),
+            "§7Unique crops bonus: §a+" + StringUtility.decimalify(
+                net.swofty.type.garden.GardenServices.greenhouse().getUniqueCropBonus(greenhouse) * 100, 1) + "% §7yield and growth speed",
             "",
-            "§7Use §5Ethereal Vines §7to unlock crop",
-            "§7slots once your Greenhouse is ready.",
-            "",
-            "§7The slot grid and mutation data are",
-            "§7now persisted in Garden profile data."
+            "§7Use §5Ethereal Vines §7on the locked",
+            "§7slots of your Greenhouse to unlock them."
         ));
 
         layout.slot(23, ItemStackCreator.getStack(
-            "§5Mutation Analyzer",
+            "§5Crop Analyzer",
             Material.SPYGLASS,
             1,
-            "§7Analyzed mutations: §a" + greenhouse.getAnalyzedMutations().size(),
-            "§7Tracked harvest counts: §e" + greenhouse.getMutationHarvests().size(),
+            "§7Analyzed mutations: §a" + greenhouse.getAnalyzedMutations().size() + "§7/§a"
+                + net.swofty.type.garden.GardenServices.greenhouse().getMutations().size(),
+            "§7DNA Milestone: §b" + greenhouse.getDnaMilestone(),
             "",
-            "§7Known mutations: §d" + net.swofty.type.garden.GardenServices.greenhouse().getMutations().size(),
-            "§7DNA milestones: §b" + net.swofty.type.garden.GardenServices.greenhouse().getDnaMilestones().size()
-        ));
+            "§eClick to view!"
+        ), (click, c) -> c.push(new GUICropAnalyzer()));
+    }
 
-        layout.slot(25, ItemStackCreator.getStack(
-            "§aHarvest Bounty",
-            Material.MOSS_BLOCK,
-            1,
-            "§7Supported Greenhouse crops: §a" + net.swofty.type.garden.GardenServices.greenhouse().getCrops().size(),
-            "§7Harvest bounty drops: §e" + net.swofty.type.garden.GardenServices.greenhouse().getHarvestBounty().size(),
-            "",
-            "§7Crop, mutation, and bounty tables are",
-            "§7now loaded from §aconfiguration/skyblock/garden§7."
-        ));
+    private static String nextStage(GardenData.GardenGreenhouseData greenhouse) {
+        if (greenhouse.getGreenhouses().isEmpty()) return "-";
+        long minutes = Math.max(0, greenhouse.getNextGrowthCycleAt() - System.currentTimeMillis()) / 60_000;
+        return minutes / 60 + "h " + minutes % 60 + "m";
     }
 
     private net.minestom.server.item.ItemStack.Builder buildGreenhouseUnlock(
@@ -136,6 +130,11 @@ public class GUIGreenhouseUpgrades extends StatelessView {
             player.sendMessage("§cUnlock the previous Greenhouse first.");
             return;
         }
+        if (greenhouseIndex > 1 && (greenhouse.getGreenhouses().isEmpty()
+            || greenhouse.getGreenhouses().getFirst().getSlots().size() < Greenhouse.WIDTH * Greenhouse.WIDTH)) {
+            player.sendMessage("§cUnlock every slot of your first Greenhouse first.");
+            return;
+        }
 
         int unlockCost = net.swofty.type.garden.GardenServices.greenhouse().getUnlockCostForGreenhouse(greenhouseIndex);
         if (unlockCost > 0 && !player.removeItemFromPlayer(ItemType.ETHEREAL_VINE, unlockCost)) {
@@ -147,6 +146,7 @@ public class GUIGreenhouseUpgrades extends StatelessView {
         greenhouse.setGreenhouseUnlocked(true);
         greenhouse.setUnlockedGreenhouses(Math.max(greenhouse.getUnlockedGreenhouses(), greenhouseIndex));
         greenhouse.setSpentEtherealVines(greenhouse.getSpentEtherealVines() + unlockCost);
+        player.sendMessage("§aLeft-click an unlocked plot in the Configure Plots menu to build your Greenhouse there!");
         player.playSuccessSound();
         ctx.session(Object.class).refresh();
     }

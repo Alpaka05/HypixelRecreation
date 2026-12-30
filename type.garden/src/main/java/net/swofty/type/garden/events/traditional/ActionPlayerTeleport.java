@@ -2,6 +2,7 @@ package net.swofty.type.garden.events.traditional;
 
 import net.minestom.server.event.player.PlayerSpawnEvent;
 import net.minestom.server.instance.SharedInstance;
+import net.swofty.type.garden.GardenServices;
 import net.swofty.type.garden.user.SkyBlockGarden;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -28,5 +29,6 @@ public class ActionPlayerTeleport implements HypixelEventClass {
         SharedInstance instance = garden.getSharedInstance().join();
         player.setInstance(instance, player.getRespawnPoint());
         player.teleport(player.getRespawnPoint());
+        GardenServices.levels().updateLevel(player);
     }
 }

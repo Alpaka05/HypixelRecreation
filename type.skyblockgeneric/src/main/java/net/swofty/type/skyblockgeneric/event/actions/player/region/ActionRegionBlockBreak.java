@@ -64,6 +64,7 @@ public class ActionRegionBlockBreak implements HypixelEventClass {
         // Handle island server block breaks
         if (HypixelConst.isIslandServer() || HypixelConst.isGarden()) {
             SkyBlockEditableWorldHandle editableWorld = player.getEditableWorldHandle();
+            if (editableWorld != null && editableWorld.breakBlock(player, item, event.getBlockPosition(), block)) return;
             if (editableWorld == null || !editableWorld.canEdit(event.getBlockPosition())) {
                 if (editableWorld != null) {
                     editableWorld.getDeniedBuildMessage(event.getBlockPosition()).ifPresent(player::sendMessage);

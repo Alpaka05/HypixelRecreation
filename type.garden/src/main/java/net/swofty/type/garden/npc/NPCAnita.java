@@ -1,7 +1,7 @@
 package net.swofty.type.garden.npc;
 
-import net.swofty.type.garden.gui.GUIAnita;
 import net.swofty.type.generic.event.custom.NPCInteractEvent;
+import net.swofty.type.skyblockgeneric.gui.inventories.farming.GUIAnita;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class NPCAnita extends AbstractGardenNpc {

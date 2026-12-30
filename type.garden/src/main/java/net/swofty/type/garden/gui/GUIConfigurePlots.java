@@ -1,10 +1,14 @@
 package net.swofty.type.garden.gui;
 
 import net.minestom.server.inventory.InventoryType;
+import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.Material;
 import net.swofty.commons.StringUtility;
-import net.swofty.type.garden.config.GardenConfigRegistry;
+import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.garden.config.GardenPlotDefinition;
+import net.swofty.type.garden.greenhouse.GreenhouseRuntime;
+import net.swofty.type.garden.plot.GardenPlotService;
+import net.swofty.type.garden.user.SkyBlockGarden;
 import net.swofty.type.generic.gui.inventory.ItemStackCreator;
 import net.swofty.type.generic.gui.v2.Components;
 import net.swofty.type.generic.gui.v2.DefaultState;
@@ -14,9 +18,6 @@ import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-
-import java.util.List;
-import java.util.Map;
 
 public class GUIConfigurePlots extends StatelessView {
     private static final int[] PLOT_SLOTS = {
@@ -38,19 +39,50 @@ public class GUIConfigurePlots extends StatelessView {
 
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
         GardenData.GardenCoreData core = GardenGuiSupport.core(player);
-        List<GardenPlotDefinition> plots = GardenGuiSupport.lockedPlotsFirst(player);
-        for (int i = 0; i < Math.min(PLOT_SLOTS.length, plots.size()); i++) {
-            GardenPlotDefinition plot = plots.get(i);
-            int slot = PLOT_SLOTS[i];
-            layout.slot(slot, buildPlotItem(player, core, plot));
+        SkyBlockGarden garden = GardenGuiSupport.garden(player);
+        if (garden == null) return;
+        for (GardenPlotDefinition plot : garden.getPlotService().getPlots()) {
+            layout.slot(PLOT_SLOTS[plot.gridIndex()], (_, c) -> buildPlotItem((SkyBlockPlayer) c.player(), core, plot),
+                (click, c) -> click((SkyBlockPlayer) c.player(), garden, plot, click.click() instanceof Click.Right, c));
         }
+    }
+
+    private static void click(SkyBlockPlayer player, SkyBlockGarden garden, GardenPlotDefinition plot, boolean right, ViewContext ctx) {
+        GardenData.GardenCoreData core = GardenGuiSupport.core(player);
+        boolean unlocked = plot.defaultUnlocked() || core.getUnlockedPlots().contains(plot.id());
+        if (!unlocked) {
+            unlock(player, garden, plot);
+            ctx.session(Object.class).refresh();
+        } else if (right || plot.defaultUnlocked()) {
+            player.closeInventory();
+            player.teleport(plot.defaultUnlocked() ? player.getRespawnPoint() : GreenhouseRuntime.center(plot));
+        } else if (!"GREENHOUSE".equals(core.getPlotPresets().get(plot.id()))) {
+            String problem = GreenhouseRuntime.build(player, garden, plot);
+            player.sendMessage(problem != null ? problem : "§aYou built a Greenhouse on §bPlot " + plot.number() + "§a!");
+            ctx.session(Object.class).refresh();
+        }
+    }
+
+    private static void unlock(SkyBlockPlayer player, SkyBlockGarden garden, GardenPlotDefinition plot) {
+        GardenData.GardenCoreData core = GardenGuiSupport.core(player);
+        if (core.getLevel() < plot.gardenLevel()) {
+            player.sendMessage("§cYou need Garden Level " + StringUtility.getAsRomanNumeral(plot.gardenLevel()) + " to unlock this plot!");
+            return;
+        }
+        GardenPlotService.Cost cost = garden.getPlotService().getCost(plot, core);
+        if (!player.removeItemFromPlayer(ItemType.valueOf(cost.item()), cost.amount())) {
+            player.sendMessage("§cYou need more Compost to unlock this!");
+            return;
+        }
+        core.getUnlockedPlots().add(plot.id());
+        player.sendMessage("§aUnlocked Garden Plot §7- §b" + plot.number() + "§a!");
+        player.playSuccessSound();
     }
 
     private net.minestom.server.item.ItemStack.Builder buildPlotItem(SkyBlockPlayer player, GardenData.GardenCoreData core, GardenPlotDefinition plot) {
         boolean unlocked = plot.defaultUnlocked() || core.getUnlockedPlots().contains(plot.id());
         Material material = unlocked ? plotMaterial(core, plot) : Material.OAK_BUTTON;
-        String plotNumber = plot.id().replaceAll("\\D+", "");
-        String displayNumber = plotNumber.isBlank() ? plot.id().toUpperCase() : plotNumber;
+        int displayNumber = plot.number();
 
         if ("central".equalsIgnoreCase(plot.id())) {
             return ItemStackCreator.getStack(
@@ -63,35 +95,36 @@ public class GUIConfigurePlots extends StatelessView {
         }
 
         if (!unlocked) {
-            long copperLikeCost = plotCost(plot);
+            GardenPlotService.Cost cost = GardenGuiSupport.garden(player).getPlotService().getCost(plot, core);
+            ItemType item = ItemType.valueOf(cost.item());
+            boolean affordable = player.getAmountInInventory(item) + player.getSackItems().getAmount(item) >= cost.amount();
             return ItemStackCreator.getStack(
                 "§ePlot §7- §b" + displayNumber,
                 material,
                 1,
                 "§7Requirement",
-                "§a✔ Garden Level " + plot.gardenLevel(),
+                (core.getLevel() >= plot.gardenLevel() ? "§a✔" : "§c✖") + " Garden Level " + StringUtility.getAsRomanNumeral(plot.gardenLevel()),
                 "",
                 "§7Cost:",
-                costText(copperLikeCost),
+                "§a" + item.getDisplayName() + " §8x" + cost.amount(),
                 "",
                 "§7Rewards:",
                 "§8+§a3 §6☘ Farming Fortune",
                 "§8+§b5 SkyBlock XP",
                 "",
-                "§cYou need more Compost to unlock this!"
+                affordable ? "§eClick to unlock!" : "§cYou need more Compost to unlock this!"
             );
         }
 
         String preset = StringUtility.toNormalCase(core.getPlotPresets().getOrDefault(plot.id(), plot.displayName()));
-        double cleaned = core.getCleanedPlots().getOrDefault(plot.id(), 0D);
+        boolean greenhouse = "GREENHOUSE".equals(core.getPlotPresets().get(plot.id()));
         return ItemStackCreator.getStack(
             "§aPlot §7- §b" + displayNumber,
             material,
             1,
-            "§7Preset: §a" + preset,
-            cleaned >= 70D ? "§aCleaned: §e" + String.format("%.1f", cleaned) + "%" : "§7Cleaned: §e" + String.format("%.1f", cleaned) + "%",
+            greenhouse ? "§7Greenhouse Plot" : "§7Preset: §a" + preset,
             "",
-            "§eLeft-click to modify!",
+            greenhouse ? "§aYour Greenhouse stands here!" : "§eLeft-click to build a Greenhouse!",
             "§eRight-click to teleport to this plot!"
         );
     }
@@ -106,25 +139,5 @@ public class GUIConfigurePlots extends StatelessView {
             case "GREENHOUSE" -> Material.WHITE_STAINED_GLASS;
             default -> Material.CARVED_PUMPKIN;
         };
-    }
-
-    private long plotCost(GardenPlotDefinition plot) {
-        Map<String, Object> config = GardenConfigRegistry.getConfig("plots.yml");
-        for (Map<String, Object> rawPlot : GardenConfigRegistry.getMapList(config, "plots")) {
-            if (plot.id().equalsIgnoreCase(GardenConfigRegistry.getString(rawPlot, "id", ""))) {
-                return GardenConfigRegistry.getLong(rawPlot, "cost", 0L);
-            }
-        }
-        return 0L;
-    }
-
-    private String costText(long cost) {
-        if (cost <= 0L) {
-            return "§aFree";
-        }
-        if (cost >= 1_000L) {
-            return "§9Compost Bundle §8x" + (cost / 1_000L);
-        }
-        return "§aCompost §8x" + cost;
     }
 }

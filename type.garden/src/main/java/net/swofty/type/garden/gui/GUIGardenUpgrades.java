@@ -35,9 +35,8 @@ public class GUIGardenUpgrades extends StatelessView {
             "§aGreenhouse Upgrades",
             Material.WHITE_STAINED_GLASS,
             1,
-            "§7Unlock Greenhouses, track mutation",
-            "§7analyzer progress, and review slot",
-            "§7and bounty data.",
+            "§7Unlock Greenhouses and analyze the",
+            "§7mutations that grow in them.",
             "",
             "§eClick to view!"
         ), (click, c) -> c.push(new GUIGreenhouseUpgrades()));

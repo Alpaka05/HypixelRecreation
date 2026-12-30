@@ -1,14 +1,19 @@
 package net.swofty.type.garden.level;
 
+import net.swofty.commons.StringUtility;
 import net.swofty.type.garden.GardenServices;
 import net.swofty.type.garden.config.GardenConfigRegistry;
+import net.swofty.type.garden.gui.GardenGuiSupport;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class GardenLevelService {
+    private static final String SEPARATOR = "§3§l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬";
+
     private Map<String, Object> config = Map.of();
     private List<Map<String, Object>> levels = List.of();
 
@@ -23,6 +28,56 @@ public class GardenLevelService {
 
     public int getCropGrowthPerLevelPercent() {
         return GardenConfigRegistry.getInt(config, "crop_growth_per_level_percent", 10);
+    }
+
+    /** Every level after the first one and every DNA milestone speeds up the crops. */
+    public int getCropGrowth(GardenData.GardenCoreData core, GardenData.GardenGreenhouseData greenhouse) {
+        return (core.getLevel() - 1 + greenhouse.getDnaMilestone()) * getCropGrowthPerLevelPercent();
+    }
+
+    public int getCropUnlockLevel(String cropId) {
+        return levels.stream()
+            .filter(entry -> GardenConfigRegistry.getMapList(entry, "rewards").stream()
+                .anyMatch(reward -> "CROP_UNLOCK".equals(reward.get("type")) && cropId.equals(reward.get("key"))))
+            .mapToInt(entry -> GardenConfigRegistry.getInt(entry, "level", 1)).min().orElse(1);
+    }
+
+    /** The experience that has to be collected in total to reach a level. */
+    public long getRequiredExperience(int level) {
+        return levels.stream().filter(entry -> GardenConfigRegistry.getInt(entry, "level", 0) <= level)
+            .mapToLong(entry -> GardenConfigRegistry.getLong(entry, "garden_xp", 0L)).sum();
+    }
+
+    public void addExperience(SkyBlockPlayer player, long amount) {
+        GardenData.GardenCoreData core = GardenGuiSupport.core(player);
+        core.setExperience(core.getExperience() + amount);
+        updateLevel(player);
+    }
+
+    /** Also raises the level of profiles that collected experience before it counted. */
+    public void updateLevel(SkyBlockPlayer player) {
+        GardenData.GardenCoreData core = GardenGuiSupport.core(player);
+        int oldLevel = core.getLevel();
+        int newLevel = levelFor(core.getExperience(), oldLevel);
+        if (newLevel == oldLevel) return;
+        core.setLevel(newLevel);
+
+        player.sendMessage(SEPARATOR);
+        player.sendMessage("  §b§lGARDEN LEVEL UP §3Garden Level §8" + StringUtility.getAsRomanNumeral(oldLevel)
+            + "➜§3" + StringUtility.getAsRomanNumeral(newLevel));
+        player.sendMessage("");
+        player.sendMessage("  §a§lREWARDS");
+        for (int level = oldLevel + 1; level <= newLevel; level++) {
+            getRewardsForLevel(level).forEach(reward -> player.sendMessage("    §8+§a" + reward));
+        }
+        player.sendMessage(SEPARATOR);
+        player.playSuccessSound();
+    }
+
+    int levelFor(long experience, int currentLevel) {
+        int level = currentLevel;
+        while (level < getMaxLevel() && experience >= getRequiredExperience(level + 1)) level++;
+        return level;
     }
 
     public int getSkyBlockXpPerLevel() {

@@ -3,6 +3,7 @@ crop_growth_per_level_percent: 10
 skyblock_xp_per_level: 10
 levels:
   - level: 1
+    garden_xp: 0
     visitor_unlocks: 46
     crop_unlocks:
       - WHEAT
@@ -10,6 +11,7 @@ levels:
       - { type: VISITOR_UNLOCKS, amount: 46 }
       - { type: CROP_UNLOCK, key: WHEAT }
   - level: 2
+    garden_xp: 70
     visitor_unlocks: 9
     crop_unlocks:
       - CARROT
@@ -22,6 +24,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 3
+    garden_xp: 70
     visitor_unlocks: 13
     crop_unlocks:
       - POTATO
@@ -35,6 +38,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 4
+    garden_xp: 140
     visitor_unlocks: 5
     crop_unlocks:
       - PUMPKIN
@@ -48,6 +52,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 5
+    garden_xp: 240
     visitor_unlocks: 5
     crop_unlocks:
       - SUGAR_CANE
@@ -71,6 +76,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 6
+    garden_xp: 600
     visitor_unlocks: 6
     crop_unlocks:
       - MELON_SLICE
@@ -89,6 +95,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 7
+    garden_xp: 1500
     visitor_unlocks: 10
     crop_unlocks:
       - CACTUS
@@ -104,6 +111,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 8
+    garden_xp: 2000
     visitor_unlocks: 9
     crop_unlocks:
       - COCOA_BEANS
@@ -119,6 +127,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 9
+    garden_xp: 2500
     visitor_unlocks: 8
     crop_unlocks:
       - MUSHROOM
@@ -135,6 +144,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 10
+    garden_xp: 3000
     visitor_unlocks: 9
     crop_unlocks:
       - NETHER_WART
@@ -150,6 +160,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 11
+    garden_xp: 10000
     visitor_unlocks: 3
     crop_unlocks:
       - SUNFLOWER
@@ -170,6 +181,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 12
+    garden_xp: 10000
     visitor_unlocks: 9
     crop_unlocks:
       - WILD_ROSE
@@ -185,6 +197,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 13
+    garden_xp: 10000
     visitor_unlocks: 2
     crop_upgrade_tier: 7
     skyblock_xp: 10
@@ -194,6 +207,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 14
+    garden_xp: 10000
     visitor_unlocks: 1
     crop_upgrade_tier: 8
     skyblock_xp: 10
@@ -203,6 +217,7 @@ levels:
       - { type: SKYBLOCK_XP, amount: 10 }
       - { type: CROP_GROWTH, amount: 10 }
   - level: 15
+    garden_xp: 10000
     visitor_unlocks: 2
     crop_upgrade_tier: 9
     barn_skin_unlocks:
