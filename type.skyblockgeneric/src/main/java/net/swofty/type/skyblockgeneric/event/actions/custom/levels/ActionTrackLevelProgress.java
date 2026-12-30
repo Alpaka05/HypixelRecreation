@@ -44,7 +44,7 @@ public class ActionTrackLevelProgress implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void onBreak(CustomBlockBreakEvent event) {
         if (event.getPlayerPlaced()) return;
-        MineableBlock block = MineableBlock.get(event.getMaterial().block());
+        MineableBlock block = MineableBlock.get(event.getMaterial());
         if (block == null || !block.isOre() && !block.isDwarvenMetal() && !block.isGemstone()) return;
 
         PlayerSkyBlockExperience experience = event.getPlayer().getSkyBlockExperience();

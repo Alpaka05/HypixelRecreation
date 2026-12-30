@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.event.actions.item;
 
 import lombok.SneakyThrows;
+import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.event.player.PlayerBlockInteractEvent;
 import net.minestom.server.instance.block.BlockFace;
 import net.minestom.server.item.ItemStack;
@@ -26,6 +27,8 @@ public class ActionItemAbilityBlockRightUse implements HypixelEventClass {
     @SneakyThrows
     @PhasedEvent(node = EventNodes.PLAYER, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void run(PlayerBlockInteractEvent event) {
+        // The client reports a click once for every hand that did nothing with it.
+        if (event.getHand() != PlayerHand.MAIN) return;
         ItemStack itemStack = event.getPlayer().getItemInMainHand();
         SkyBlockItem item = new SkyBlockItem(itemStack);
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();

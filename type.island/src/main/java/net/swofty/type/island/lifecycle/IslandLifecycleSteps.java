@@ -20,6 +20,8 @@ public final class IslandLifecycleSteps {
         IslandLifecycle.register(new SamLoadStep());
         IslandLifecycle.register(new MinionLoadStep());
         IslandLifecycle.register(new PortalBuildStep());
+        IslandLifecycle.register(new TravelPortalLoadStep());
+        IslandLifecycle.register(new TravelPortalSaveStep());
         IslandLifecycle.register(new MinionSaveStep());
         IslandLifecycle.register(new JerrySaveStep());
         IslandLifecycle.register(new SamSaveStep());

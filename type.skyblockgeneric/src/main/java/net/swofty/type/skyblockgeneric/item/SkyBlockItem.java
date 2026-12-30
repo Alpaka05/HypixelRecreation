@@ -248,6 +248,12 @@ public class SkyBlockItem {
 		}
 	}
 
+	/** Turns this item into another one and drops everything it was modified with. */
+	public void transformInto(ItemType type) {
+		attributes = new ArrayList<>();
+		loadAsItemType(type);
+	}
+
 	public ItemAttribute getAttribute(String key) {
 		return attributes.stream().filter(attribute -> attribute.getKey().equals(key)).findFirst().orElse(null);
 	}

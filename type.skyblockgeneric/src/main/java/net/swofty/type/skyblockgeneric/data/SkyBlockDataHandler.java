@@ -729,6 +729,9 @@ public class SkyBlockDataHandler extends DataHandler {
         CHOCOLATE_FACTORY("chocolate_factory", false, false, false,
                 DatapointChocolateFactory.class, new DatapointChocolateFactory("chocolate_factory")),
 
+        ABIPHONE_CONTACT_TRIOS("abiphone_contact_trios", false, false, false,
+                DatapointInteger.class, new DatapointInteger("abiphone_contact_trios", 0)),
+
         SOULFLOW("soulflow", false, false, false,
                 DatapointInteger.class, new DatapointInteger("soulflow", 0)),
 

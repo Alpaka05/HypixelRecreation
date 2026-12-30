@@ -1,16 +1,19 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.protocol.Serializer;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDatapoint;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.RuneComponent;
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class DatapointItemsInSacks extends SkyBlockDatapoint<DatapointItemsInSacks.PlayerItemsInSacks> {
+    private static final String RUNE_LEVEL_SEPARATOR = ";";
 
     public DatapointItemsInSacks(String key, PlayerItemsInSacks value) {
         super(key, value, new Serializer<>() {
@@ -19,6 +22,9 @@ public class DatapointItemsInSacks extends SkyBlockDatapoint<DatapointItemsInSac
                 sb.append("{");
                 for (Map.Entry<ItemType, Integer> entry : value.items.entrySet()) {
                     sb.append("\"").append(entry.getKey().toString()).append("\":").append(entry.getValue()).append(",");
+                }
+                for (Map.Entry<String, Integer> entry : value.runes.entrySet()) {
+                    sb.append("\"").append(entry.getKey()).append("\":").append(entry.getValue()).append(",");
                 }
                 if (sb.charAt(sb.length() - 1) == ',') {
                     sb.deleteCharAt(sb.length() - 1);
@@ -30,16 +36,19 @@ public class DatapointItemsInSacks extends SkyBlockDatapoint<DatapointItemsInSac
             @Override
             public PlayerItemsInSacks deserialize(String json) {
                 JSONObject jsonObject = new JSONObject(json);
-                Map<ItemType, Integer> sacks = new HashMap<>();
+                PlayerItemsInSacks sacks = new PlayerItemsInSacks(new HashMap<>());
                 for (String key : jsonObject.keySet()) {
-                    sacks.put(ItemType.valueOf(key), jsonObject.getInt(key));
+                    if (key.contains(RUNE_LEVEL_SEPARATOR)) sacks.runes.put(key, jsonObject.getInt(key));
+                    else sacks.items.put(ItemType.valueOf(key), jsonObject.getInt(key));
                 }
-                return new PlayerItemsInSacks(sacks);
+                return sacks;
             }
 
             @Override
             public PlayerItemsInSacks clone(PlayerItemsInSacks value) {
-                return new PlayerItemsInSacks(new HashMap<>(value.items));
+                PlayerItemsInSacks copy = new PlayerItemsInSacks(new HashMap<>(value.items));
+                copy.runes.putAll(value.runes);
+                return copy;
             }
         });
     }
@@ -49,9 +58,11 @@ public class DatapointItemsInSacks extends SkyBlockDatapoint<DatapointItemsInSac
     }
 
     @Getter
-    @AllArgsConstructor
+    @RequiredArgsConstructor
     public static class PlayerItemsInSacks {
-        private Map<ItemType, Integer> items;
+        private final Map<ItemType, Integer> items;
+        /** Runes by type and level, such as {@code BLOOD_RUNE;2}. */
+        private final Map<String, Integer> runes = new HashMap<>();
 
         public void set(ItemType type, int amount) {
             items.put(type, amount);
@@ -67,6 +78,24 @@ public class DatapointItemsInSacks extends SkyBlockDatapoint<DatapointItemsInSac
 
         public Integer getAmount(ItemType item) {
             return items.getOrDefault(item, 0);
+        }
+
+        public int getAmount(SkyBlockItem item) {
+            return item.hasComponent(RuneComponent.class) ? runes.getOrDefault(runeKey(item), 0)
+                    : getAmount(item.getAttributeHandler().getPotentialType());
+        }
+
+        public void increase(SkyBlockItem item, int amount) {
+            if (item.hasComponent(RuneComponent.class)) runes.merge(runeKey(item), amount, Integer::sum);
+            else increase(item.getAttributeHandler().getPotentialType(), amount);
+        }
+
+        public void decrease(SkyBlockItem item, int amount) {
+            increase(item, -amount);
+        }
+
+        private static String runeKey(SkyBlockItem rune) {
+            return rune.getAttributeHandler().getTypeAsString() + RUNE_LEVEL_SEPARATOR + rune.getAttributeHandler().getRuneLevel();
         }
     }
 }

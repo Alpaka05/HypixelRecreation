@@ -19,16 +19,22 @@ import net.swofty.type.skyblockgeneric.item.crafting.SkyBlockRecipe;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GUIRecipe extends StatelessView {
     private static final int[] CRAFT_SLOTS = new int[]{10, 11, 12, 19, 20, 21, 28, 29, 30};
 
-    private final SkyBlockItem item;
+    private final List<SkyBlockItem> items;
     private final int recipeIndex;
 
     public GUIRecipe(ItemType type) {
         this(new SkyBlockItem(type), 0);
+    }
+
+    /** The recipes of several items behind one another. */
+    public GUIRecipe(List<ItemType> types) {
+        this(types.stream().map(SkyBlockItem::new).toList(), 0);
     }
 
     public GUIRecipe(SkyBlockItem item) {
@@ -36,13 +42,28 @@ public class GUIRecipe extends StatelessView {
     }
 
     public GUIRecipe(SkyBlockItem item, int recipeIndex) {
-        this.item = item;
+        this(List.of(item), recipeIndex);
+    }
+
+    private GUIRecipe(List<SkyBlockItem> items, int recipeIndex) {
+        this.items = items;
         this.recipeIndex = recipeIndex;
+    }
+
+    private List<SkyBlockRecipe<?>> recipes() {
+        List<SkyBlockRecipe<?>> recipes = new ArrayList<>();
+        for (SkyBlockItem item : items) {
+            if (item.toConfigurableItem() == null) continue;
+            recipes.addAll(SkyBlockRecipe.getFromType(item.getAttributeHandler().getPotentialType()));
+        }
+        return recipes;
     }
 
     @Override
     public ViewConfiguration<DefaultState> configuration() {
-        ItemType type = item.getAttributeHandler().getPotentialType();
+        List<SkyBlockRecipe<?>> recipes = recipes();
+        SkyBlockItem shown = recipeIndex < recipes.size() ? recipes.get(recipeIndex).getResult() : items.getFirst();
+        ItemType type = shown.getAttributeHandler().getPotentialType();
         String name = type != null ? type.getDisplayName() : "Unknown";
         return new ViewConfiguration<>(Text.key("gui_sbmenu.recipe.view.title", name), InventoryType.CHEST_6_ROW);
     }
@@ -58,12 +79,7 @@ public class GUIRecipe extends StatelessView {
                 Text.key("gui_sbmenu.recipe.view.crafting_table"),
                 Text.keyLines("gui_sbmenu.recipe.view.crafting_table.lore")));
 
-        ItemType itemTypeLinker = item.getAttributeHandler().getPotentialType();
-        if (item.toConfigurableItem() == null) {
-            return;
-        }
-
-        List<SkyBlockRecipe<?>> recipes = SkyBlockRecipe.getFromType(itemTypeLinker);
+        List<SkyBlockRecipe<?>> recipes = recipes();
         if (recipes.isEmpty()) {
             return;
         }
@@ -77,7 +93,7 @@ public class GUIRecipe extends StatelessView {
                             Text.key("gui_sbmenu.recipe.view.next"),
                             Text.keyLines("gui_sbmenu.recipe.view.next.lore")),
                     (click, c) -> {
-                        c.push(new GUIRecipe(item, actualRecipeIndex + 1));
+                        c.push(new GUIRecipe(items, actualRecipeIndex + 1));
                     });
         }
 
@@ -87,7 +103,7 @@ public class GUIRecipe extends StatelessView {
                             Text.key("gui_sbmenu.recipe.view.previous"),
                             Text.keyLines("gui_sbmenu.recipe.view.previous.lore")),
                     (click, c) -> {
-                        c.push(new GUIRecipe(item, actualRecipeIndex - 1));
+                        c.push(new GUIRecipe(items, actualRecipeIndex - 1));
                     });
         }
 

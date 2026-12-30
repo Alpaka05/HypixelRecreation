@@ -4,6 +4,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.PotatoType;
 import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeHotPotatoBookData;
 import net.swofty.commons.text.Text;
+import net.swofty.type.skyblockgeneric.building.PortalDestination;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.UltimateEnchantments;
@@ -15,6 +16,9 @@ import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
+import net.swofty.type.skyblockgeneric.item.components.DittoDecorationComponent;
+import net.swofty.type.skyblockgeneric.item.components.SackComponent;
+import net.swofty.type.skyblockgeneric.item.components.TravelScrollComponent;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.skilltree.HotmAbilityService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -122,6 +126,27 @@ public class AnvilCombineRegistry {
                 6, 7, weaponGroups());
         registerEnchantmentUpgrade("TROUBLED_BUBBLE", EnchantmentType.PISCARY,
                 6, 7, Set.of(EnchantItemGroups.FISHING_ROD));
+        register("DITTO_BLOB", new AnvilCombineHandler(
+                (upgradeItem, _) -> DittoDecorationComponent.copy(upgradeItem),
+                (_, upgradeItem, _) -> DittoDecorationComponent.canCopy(upgradeItem),
+                (_, _, _) -> 0
+        ));
+        register("PORTALIZER", new AnvilCombineHandler(
+                (upgradeItem, _) -> upgradeItem.transformInto(portal(upgradeItem).getPortalItem()),
+                (_, upgradeItem, _) -> upgradeItem.getAmount() == 1 && portal(upgradeItem) != null,
+                (_, _, _) -> 0
+        ));
+        register("POCKET_SACK_IN_A_SACK", new AnvilCombineHandler(
+                (upgradeItem, _) -> upgradeItem.getAttributeHandler()
+                        .setPocketSacks(upgradeItem.getAttributeHandler().getPocketSacks() + 1),
+                (_, upgradeItem, _) -> upgradeItem.getAmount() == 1 && upgradeItem.hasComponent(SackComponent.class)
+                        && upgradeItem.getAttributeHandler().getPocketSacks() < SackComponent.MAX_POCKET_SACKS,
+                (_, _, _) -> 0
+        ));
+        registerStackingBook("CHAMPION", EnchantmentType.CHAMPION);
+        registerStackingBook("COMPACT", EnchantmentType.COMPACT);
+        registerStackingBook("CULTIVATING", EnchantmentType.CULTIVATING);
+        registerStackingBook("EXPERTISE", EnchantmentType.EXPERTISE);
         registerStackingBook("HECATOMB", EnchantmentType.HECATOMB);
         registerStackingBook("TOXOPHILITE", EnchantmentType.TOXOPHILITE);
         register("ENCHANTED_BOOK", new AnvilCombineHandler(
@@ -185,6 +210,11 @@ public class AnvilCombineRegistry {
 
     private static Set<EnchantItemGroups> weaponGroups() {
         return Set.copyOf(EnchantItemGroups.MELEE_WEAPONS);
+    }
+
+    private static @Nullable PortalDestination portal(SkyBlockItem scroll) {
+        return scroll.hasComponent(TravelScrollComponent.class)
+                ? PortalDestination.of(scroll.getComponent(TravelScrollComponent.class).getTravelScrollType()) : null;
     }
 
     private static ItemModifier modifier(SkyBlockItem sacrificeItem) {

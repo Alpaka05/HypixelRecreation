@@ -2,6 +2,7 @@ package net.swofty.type.skyblockgeneric.furniture;
 
 import net.minestom.server.coordinate.Pos;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -18,7 +19,24 @@ public record FurniturePlacement(
         double offsetY,
         double offsetZ,
         String entityBackedBlockType,
-        float rotationYaw) {
+        float rotationYaw,
+        Map<String, String> settings) {
+
+    public FurniturePlacement(UUID id,
+                              String furnitureName,
+                              FurnitureLimitPool pool,
+                              String displayName,
+                              double blockX,
+                              double blockY,
+                              double blockZ,
+                              double offsetX,
+                              double offsetY,
+                              double offsetZ,
+                              String entityBackedBlockType,
+                              float rotationYaw) {
+        this(id, furnitureName, pool, displayName, blockX, blockY, blockZ,
+                offsetX, offsetY, offsetZ, entityBackedBlockType, rotationYaw, Map.of());
+    }
 
     public FurniturePlacement(UUID id,
                               String furnitureName,
@@ -39,6 +57,11 @@ public record FurniturePlacement(
         return new Pos(offsetX, offsetY, offsetZ);
     }
 
+    public FurniturePlacement withSettings(Map<String, String> settings) {
+        return new FurniturePlacement(id, furnitureName, pool, displayName, blockX, blockY, blockZ,
+                offsetX, offsetY, offsetZ, entityBackedBlockType, rotationYaw, Map.copyOf(settings));
+    }
+
     public Map<String, Object> serialize() {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("id", id.toString());
@@ -53,6 +76,7 @@ public record FurniturePlacement(
         data.put("offsetZ", offsetZ);
         data.put("entityBackedBlockType", entityBackedBlockType);
         data.put("rotationYaw", rotationYaw);
+        if (!settings.isEmpty()) data.put("settings", settings);
         return data;
     }
 
@@ -71,8 +95,17 @@ public record FurniturePlacement(
                 data.get("entityBackedBlockType") == null
                         ? null
                         : String.valueOf(data.get("entityBackedBlockType")),
-                number(data, "rotationYaw", 0f)
+                number(data, "rotationYaw", 0f),
+                settings(data)
         );
+    }
+
+    private static Map<String, String> settings(Map<?, ?> data) {
+        Map<String, String> settings = new HashMap<>();
+        if (data.get("settings") instanceof Map<?, ?> stored) {
+            stored.forEach((key, value) -> settings.put(String.valueOf(key), String.valueOf(value)));
+        }
+        return Map.copyOf(settings);
     }
 
     private static double number(Map<?, ?> data, String key) {

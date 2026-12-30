@@ -15,6 +15,7 @@ import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ClickContext;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.RuneComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemUpdater;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -28,6 +29,8 @@ public class GUISack implements StatefulView<GUISack.SackState> {
     private final boolean closeGUIButton;
     private final SackSize sackSize;
 
+    private static final int MAX_RUNE_LEVEL = 3;
+
     private static final List<SackSize> SACK_SIZES = List.of(
             new SackSize(14, InventoryType.CHEST_4_ROW, List.of(
                     10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25)),
@@ -39,16 +42,26 @@ public class GUISack implements StatefulView<GUISack.SackState> {
                     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44))
     );
 
-    private static SackSize getSackSize(ItemType sack) {
-        int sackItemSize = 0;
+    /** Every rune has a slot of its own for each of its levels. */
+    private static List<SkyBlockItem> contents(ItemType sack) {
         SkyBlockItem item = new SkyBlockItem(sack);
-
-        if (item.hasComponent(SackComponent.class)) {
-            SackComponent sackInstance = item.getComponent(SackComponent.class);
-            sackItemSize = sackInstance.getValidItems().size();
+        if (!item.hasComponent(SackComponent.class)) return List.of();
+        List<SkyBlockItem> contents = new ArrayList<>();
+        for (ItemType type : item.getComponent(SackComponent.class).getValidItems()) {
+            SkyBlockItem stored = new SkyBlockItem(type);
+            contents.add(stored);
+            if (!stored.hasComponent(RuneComponent.class)) continue;
+            for (int level = 2; level <= MAX_RUNE_LEVEL; level++) {
+                SkyBlockItem rune = new SkyBlockItem(type);
+                rune.getAttributeHandler().setRuneLevel(level);
+                contents.add(rune);
+            }
         }
+        return contents;
+    }
 
-        final int finalSackItemSize = sackItemSize;
+    private static SackSize getSackSize(ItemType sack) {
+        final int finalSackItemSize = contents(sack).size();
 
         return SACK_SIZES.stream()
                 .filter(sackSize -> sackSize.getAmountItems() >= finalSackItemSize)
@@ -92,15 +105,7 @@ public class GUISack implements StatefulView<GUISack.SackState> {
             Components.close(layout, backSlot);
         }
 
-        List<SkyBlockItem> sackItems = new ArrayList<>();
-        SkyBlockItem item = new SkyBlockItem(itemTypeLinker);
-
-        if (item.hasComponent(SackComponent.class)) {
-            SackComponent sackInstance = item.getComponent(SackComponent.class);
-            for (ItemType linker : sackInstance.getValidItems()) {
-                sackItems.add(new SkyBlockItem(linker));
-            }
-        }
+        List<SkyBlockItem> sackItems = contents(itemTypeLinker);
 
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
         int finalMaxStorage = player.getMaxSackStorage(itemTypeLinker);
@@ -109,14 +114,12 @@ public class GUISack implements StatefulView<GUISack.SackState> {
         for (Integer slot : sackSize.getSlots()) {
             if (index < sackItems.size()) {
                 SkyBlockItem skyBlockItem = sackItems.get(index);
-                ItemType linker = skyBlockItem.getAttributeHandler().getPotentialType();
-                int finalIndex = index;
 
                 layout.slot(slot, (s, c) -> {
                     SkyBlockPlayer p = (SkyBlockPlayer) c.player();
                     ItemStack.Builder builder = PlayerItemUpdater.playerUpdate(p, skyBlockItem.getItemStack());
                     List<Text> lore = new ArrayList<>();
-                    Integer amount = p.getSackItems().getAmount(linker);
+                    int amount = p.getSackItems().getAmount(skyBlockItem);
                     lore.add(Text.empty());
                     lore.add(Text.key("gui_sbmenu.bags.sack.stored",
                             Text.empty(),
@@ -130,51 +133,34 @@ public class GUISack implements StatefulView<GUISack.SackState> {
                         lore.add(Text.key("gui_sbmenu.bags.sack.empty"));
                     }
                     return ItemStacks.lore(builder, lore);
-                }, (click, c) -> handleSackItemClick(click, c, linker));
+                }, (click, c) -> handleSackItemClick(click, c, skyBlockItem));
             }
             index++;
         }
     }
 
-    private void handleSackItemClick(ClickContext<SackState> click, ViewContext ctx, ItemType linker) {
+    private void handleSackItemClick(ClickContext<SackState> click, ViewContext ctx, SkyBlockItem stored) {
         SkyBlockPlayer player = (SkyBlockPlayer) ctx.player();
-        Integer amount = player.getSackItems().getAmount(linker);
-
-        if (click.click() instanceof Click.Right) {
-            if (amount == 0) return;
-            if (amount >= 64) {
-                player.getSackItems().decrease(linker, 64);
-                SkyBlockItem itemAdded = new SkyBlockItem(linker);
-                itemAdded.setAmount(64);
-                player.addAndUpdateItem(itemAdded);
-            } else {
-                player.getSackItems().decrease(linker, amount);
-                SkyBlockItem itemAdded = new SkyBlockItem(linker);
-                itemAdded.setAmount(amount);
-                player.addAndUpdateItem(itemAdded);
-            }
-            ctx.session(SackState.class).refresh();
-        } else if (click.click() instanceof Click.Left) {
-            int airSlots = 0;
-            for (ItemStack itemStack : player.getInventory().getItemStacks()) {
-                if (itemStack.isAir()) airSlots++;
-            }
-            int maxSpace = 64 * airSlots;
-            if (amount >= maxSpace) {
-                player.getSackItems().decrease(linker, maxSpace);
-                SkyBlockItem itemAdded = new SkyBlockItem(linker);
-                itemAdded.setAmount(64);
-                for (int i = 0; i < airSlots; i++) {
-                    player.addAndUpdateItem(itemAdded);
-                }
-            } else {
-                player.getSackItems().decrease(linker, amount);
-                SkyBlockItem itemAdded = new SkyBlockItem(linker);
-                itemAdded.setAmount(amount);
-                player.addAndUpdateItem(itemAdded);
-            }
-            ctx.session(SackState.class).refresh();
+        boolean rune = stored.hasComponent(RuneComponent.class);
+        int stackSize = rune ? 1 : 64;
+        int airSlots = 0;
+        for (int slot = 0; slot < 36; slot++) {
+            if (player.getInventory().getItemStack(slot).isAir()) airSlots++;
         }
+
+        int amount = player.getSackItems().getAmount(stored);
+        if (click.click() instanceof Click.Right) amount = Math.min(amount, 64);
+        else if (!(click.click() instanceof Click.Left)) return;
+        if (rune || click.click() instanceof Click.Left) amount = Math.min(amount, stackSize * airSlots);
+        if (amount <= 0) return;
+
+        player.getSackItems().decrease(stored, amount);
+        for (int left = amount; left > 0; left -= stackSize) {
+            SkyBlockItem itemAdded = new SkyBlockItem(stored.getAttributeHandler().getPotentialType(), Math.min(left, stackSize));
+            if (rune) itemAdded.getAttributeHandler().setRuneLevel(stored.getAttributeHandler().getRuneLevel());
+            player.addAndUpdateItem(itemAdded);
+        }
+        ctx.session(SackState.class).refresh();
     }
 
     public record SackState() {}

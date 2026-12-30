@@ -98,6 +98,8 @@ public enum EnchantmentType {
     FIRST_IMPRESSION(EnchantmentFirstImpression.class),
     SUNSET(EnchantmentSunset.class),
     CHAMPION(EnchantmentChampion.class),
+    COMPACT(EnchantmentCompact.class),
+    CULTIVATING(EnchantmentCultivating.class),
     DIVINE_GIFT(EnchantmentDivineGift.class),
     PYROCLASM(EnchantmentPyroclasm.class),
     REJUVENATE(EnchantmentRejuvenate.class),

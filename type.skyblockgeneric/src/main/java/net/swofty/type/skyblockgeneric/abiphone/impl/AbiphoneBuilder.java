@@ -10,6 +10,7 @@ import net.swofty.type.generic.entity.npc.NPCOption;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.user.HypixelPlayer;
 import net.swofty.type.skyblockgeneric.abiphone.AbiphoneNPC;
+import net.swofty.type.skyblockgeneric.building.BuildersWand;
 import net.swofty.type.skyblockgeneric.gui.inventories.builder.GUIBuilder;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -44,6 +45,7 @@ public class AbiphoneBuilder extends AbiphoneNPC {
 								ItemStack item = sp.getInventory().getItemStack(i);
 								if (new SkyBlockItem(item).getItemType() == ItemType.BUILDERS_WAND) {
 									sp.getInventory().setItemStack(i, ItemStack.of(Material.AIR));
+									BuildersWand.storage(new SkyBlockItem(item)).forEach(sp::addAndUpdateItem);
 									dialogue().setDialogue(player, "donate").thenRun(() -> {
 										player.getToggles().set(DatapointToggles.Toggles.ToggleType.HAS_GIVEN_BUILDER_BUILDERS_WAND, true);
 										super.onAdd(player, slot);

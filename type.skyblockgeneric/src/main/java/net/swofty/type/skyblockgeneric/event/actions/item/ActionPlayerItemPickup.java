@@ -50,7 +50,7 @@ public class ActionPlayerItemPickup implements HypixelEventClass {
         ItemType type = dropped.getAttributeHandler().getPotentialType();
         if (player.canInsertItemIntoSacks(type, amount)) {
             player.getSackItems().increase(type, amount);
-        } else {
+        } else if (!player.putRuneIntoSack(dropped)) {
             PersonalAutomation.receive(player, dropped);
         }
         item.remove();

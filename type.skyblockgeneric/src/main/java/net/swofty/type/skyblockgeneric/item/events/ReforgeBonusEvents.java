@@ -33,24 +33,24 @@ public final class ReforgeBonusEvents implements HypixelEventClass {
 
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void onBreak(CustomBlockBreakEvent event) {
-        MineableBlock block = MineableBlock.get(event.getMaterial().block());
+        MineableBlock block = MineableBlock.get(event.getMaterial());
         if (block == null || event.getPlayerPlaced()) return;
         SkyBlockPlayer player = event.getPlayer();
         SkyBlockItem tool = new SkyBlockItem(player.getItemInMainHand());
 
         if (block.isMiningBlock()) {
             ReforgeBonuses.onBlockMined(player);
-            if (block.isOre() && ReforgeBonuses.has(tool, "Refined")) rollEnchantedForm(event);
+            if (block.isOre() && ReforgeBonuses.has(tool, "Refined")) rollEnchantedForm(event, ENCHANTED_FORM_CHANCE);
             int dimensional = block == MineableBlock.TITANIUM ? ReforgeBonuses.worn(player, "Dimensional") : 0;
             if (dimensional > 0) HotmService.addPowder(player, TreePowder.MITHRIL, 10D * dimensional, false);
         } else if (block.getBlockType().baseSkillFortune() == ItemStatistic.FARMING_FORTUNE) {
             if (ReforgeBonuses.has(tool, "Bountiful")) player.addCoins(0.2);
-            if (ReforgeBonuses.has(tool, "Blessed")) rollEnchantedForm(event);
+            if (ReforgeBonuses.has(tool, "Blessed")) rollEnchantedForm(event, ENCHANTED_FORM_CHANCE);
         }
     }
 
-    private static void rollEnchantedForm(CustomBlockBreakEvent event) {
-        if (ThreadLocalRandom.current().nextDouble() >= ENCHANTED_FORM_CHANCE) return;
+    static void rollEnchantedForm(CustomBlockBreakEvent event, double chance) {
+        if (ThreadLocalRandom.current().nextDouble() >= chance) return;
         for (SkyBlockItem drop : event.getDrops()) {
             ItemType enchanted = ItemType.get("ENCHANTED_" + drop.getAttributeHandler().getTypeAsString());
             if (enchanted != null) {

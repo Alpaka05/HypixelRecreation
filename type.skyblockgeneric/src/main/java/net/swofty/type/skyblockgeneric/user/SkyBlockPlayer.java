@@ -73,6 +73,7 @@ import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
 import net.swofty.type.skyblockgeneric.item.components.AbiphoneComponent;
 import net.swofty.type.skyblockgeneric.item.components.ArrowComponent;
+import net.swofty.type.skyblockgeneric.item.components.RuneComponent;
 import net.swofty.type.skyblockgeneric.item.components.SackComponent;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
@@ -393,6 +394,10 @@ public class SkyBlockPlayer extends HypixelPlayer {
         return AccessoryPower.total(getAccessoryBag().getAllAccessories(), getAbiphoneContacts(), isInsideDungeon());
     }
 
+    public DatapointInteger getAbiphoneContactTrios() {
+        return getSkyblockDataHandler().get(SkyBlockDataHandler.Data.ABIPHONE_CONTACT_TRIOS, DatapointInteger.class);
+    }
+
     public int getAbiphoneContacts() {
         return Stream.of(getAllInventoryItems())
                 .filter(item -> item.hasComponent(AbiphoneComponent.class))
@@ -664,6 +669,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             PersonalAutomation.compactSacks(this, type);
             return;
         }
+        if (amount == item.getAmount() && putRuneIntoSack(item)) return;
         if (getSkyBlockExperience().getLevel().asInt() >= 6) {
             PersonalAutomation.receive(this, item);
             return;
@@ -898,7 +904,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
             if (matcher.find()) {
                 String otherCategory = matcher.group(2);
                 if (sackCategory.equals(otherCategory) && skyBlockItem.hasComponent(SackComponent.class)) {
-                    maxStorage += skyBlockItem.getComponent(SackComponent.class).getMaxCapacity();
+                    maxStorage += skyBlockItem.getComponent(SackComponent.class).getCapacity(skyBlockItem);
                 }
             }
         }
@@ -913,7 +919,20 @@ public class SkyBlockPlayer extends HypixelPlayer {
                 .mapToInt(sack -> getMaxSackStorage(sack.getAttributeHandler().getPotentialType())).max().orElse(0);
     }
 
+    /** How many more of an item the player's sacks can take. */
+    public int getSackSpace(SkyBlockItem item) {
+        return Math.max(0, getSackCapacity(item.getAttributeHandler().getPotentialType()) - getSackItems().getAmount(item));
+    }
+
+    /** Runes are stored per level, which only the item itself knows. */
+    public boolean putRuneIntoSack(SkyBlockItem rune) {
+        if (!rune.hasComponent(RuneComponent.class) || getSackSpace(rune) < rune.getAmount()) return false;
+        getSackItems().increase(rune, rune.getAmount());
+        return true;
+    }
+
     public boolean canInsertItemIntoSacks(ItemType item) {
+        if (item == null || new SkyBlockItem(item).hasComponent(RuneComponent.class)) return false;
         for (SkyBlockItem sack : getAllSacks()) {
             if (sack.hasComponent(SackComponent.class)) {
                 SackComponent sackInstance = sack.getComponent(SackComponent.class);

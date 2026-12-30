@@ -194,8 +194,11 @@ public enum MineableBlock {
         return Material.fromKey(block.key());
     }
 
-    public static MineableBlock get(Block block) {
-        Material material = materialOf(block);
+    public static @Nullable MineableBlock get(Block block) {
+        return get(materialOf(block));
+    }
+
+    public static @Nullable MineableBlock get(@Nullable Material material) {
         for (MineableBlock mineableBlock : values()) {
             if (mineableBlock.getMaterial() == material)
                 return mineableBlock;

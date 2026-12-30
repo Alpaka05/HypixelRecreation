@@ -5,6 +5,7 @@ import net.swofty.commons.ServiceType;
 import net.swofty.commons.protocol.objects.itemtracker.TrackedItemUpdateProtocol;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.item.UnderstandableSkyBlockItem;
 import net.swofty.commons.skyblock.item.attribute.attributes.*;
 import net.swofty.commons.skyblock.item.reforge.Reforge;
 import net.swofty.commons.skyblock.item.reforge.ReforgeLoader;
@@ -57,15 +58,31 @@ public class ItemAttributeHandler {
     }
 
     public int getRuneLevel() {
-        if (!(item.hasComponent(RuneableComponent.class))) {
+        if (!item.hasComponent(RuneComponent.class) && !item.hasComponent(RuneableComponent.class)) {
             throw new RuntimeException("Item is not a rune item " + getTypeAsString());
         }
         return ((ItemAttributeRuneLevel) item.getAttribute("rune_level")).getValue();
     }
 
     public void setRuneLevel(int level) {
-        if (!(item.hasComponent(RuneableComponent.class))) throw new RuntimeException("Item is not a rune item");
+        if (!item.hasComponent(RuneComponent.class) && !item.hasComponent(RuneableComponent.class)) throw new RuntimeException("Item is not a rune item");
         ((ItemAttributeRuneLevel) item.getAttribute("rune_level")).setValue(level);
+    }
+
+    public String getDittoHead() {
+        return ((ItemAttributeDittoHead) item.getAttribute("ditto_head")).getValue();
+    }
+
+    public void setDittoHead(String head) {
+        ((ItemAttributeDittoHead) item.getAttribute("ditto_head")).setValue(head);
+    }
+
+    public int getPocketSacks() {
+        return ((ItemAttributePocketSacks) item.getAttribute("pocket_sacks")).getValue();
+    }
+
+    public void setPocketSacks(int amount) {
+        ((ItemAttributePocketSacks) item.getAttribute("pocket_sacks")).setValue(amount);
     }
 
     public ItemAttributeHotPotatoBookData.HotPotatoBookData getHotPotatoBookData() {
@@ -215,6 +232,11 @@ public class ItemAttributeHandler {
         } else {
             throw new RuntimeException("Item is not a pet");
         }
+    }
+
+    /** What a backpack or a Builder's Wand holds, empty for every other item. */
+    public List<UnderstandableSkyBlockItem> getStoredItems() {
+        return ((ItemAttributeBackpackData) item.getAttribute("backpack_data")).getValue().items();
     }
 
     public ItemAttributeBackpackData.BackpackData getBackpackData() {

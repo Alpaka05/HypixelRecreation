@@ -53,12 +53,17 @@ public class BlockDecoration implements CustomSkyBlockBlock, BlockPlaceable, Blo
 
         event.setCancelled(true);
 
-        instance.setBlock(position,
-                BlockUtility.applyTexture(block.toBlock(), texture).
-                        withTag(ITEM_TYPE_TAG, item.getAttributeHandler().getTypeAsString())
-        );
+        instance.setBlock(position, writeItem(BlockUtility.applyTexture(block.toBlock(), texture), item));
         ItemStack itemInHand = player.getItemInMainHand().withAmount(player.getItemInMainHand().amount() - 1);
         player.setItemInMainHand(itemInHand);
+    }
+
+    protected Block writeItem(Block block, SkyBlockItem item) {
+        return block.withTag(ITEM_TYPE_TAG, item.getAttributeHandler().getTypeAsString());
+    }
+
+    protected SkyBlockItem readItem(Block block, String type) {
+        return new SkyBlockItem(ItemType.valueOf(type));
     }
 
     @Override
@@ -69,7 +74,7 @@ public class BlockDecoration implements CustomSkyBlockBlock, BlockPlaceable, Blo
 
         event.setResultBlock(Block.AIR);
 
-        SkyBlockItem skyBlockItem = new SkyBlockItem(ItemType.valueOf(type));
+        SkyBlockItem skyBlockItem = readItem(event.getBlock(), type);
 
         SkyBlockPlayer player = (SkyBlockPlayer) event.getPlayer();
         player.addAndUpdateItem(skyBlockItem);

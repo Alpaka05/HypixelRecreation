@@ -2,7 +2,9 @@ package net.swofty.type.skyblockgeneric.item.handlers.place;
 
 import net.minestom.server.instance.block.Block;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.skyblockgeneric.block.blocks.BlockHologram;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockMinionStorage;
+import net.swofty.type.skyblockgeneric.building.IslandPortals;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointMinionData;
 import net.swofty.type.skyblockgeneric.item.components.MinionComponent;
@@ -59,6 +61,8 @@ public class PlaceEventRegistry {
             BlockMinionStorage.place(event, player,
                     MinionStorage.fromItemType(item.getAttributeHandler().getPotentialType()));
         });
+        register("TRAVEL_PORTAL", IslandPortals::place);
+        register("HOLOGRAM", BlockHologram::place);
         register("CARROT_CRYSTAL_PLACE", (event, player, item) -> {
 
         });
