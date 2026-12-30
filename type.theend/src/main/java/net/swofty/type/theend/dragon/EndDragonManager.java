@@ -26,6 +26,7 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -35,13 +36,13 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class EndDragonManager {
-    private static final List<EndDragonVariant> VARIANTS = List.of(EndDragonVariant.values());
     private static final Pos VAULT_DOOR = new Pos(-597, 12, -276);
     private static EndDragonManager instance;
 
@@ -393,13 +394,9 @@ public final class EndDragonManager {
     }
 
     private EndDragonVariant chooseVariant() {
-        int totalWeight = VARIANTS.stream().mapToInt(EndDragonVariant::weight).sum();
-        int selected = ThreadLocalRandom.current().nextInt(totalWeight);
-        for (EndDragonVariant variant : VARIANTS) {
-            selected -= variant.weight();
-            if (selected < 0) return variant;
-        }
-        return EndDragonVariant.PROTECTOR;
+        double superiorMultiplier = eyePlacers.values().stream().map(SkyBlockGenericLoader::getFromUUID)
+                .filter(Objects::nonNull).mapToDouble(EssencePerk.DRAGON_PIPER::getMultiplier).max().orElse(1);
+        return EndDragonVariant.choose(superiorMultiplier, ThreadLocalRandom.current().nextDouble());
     }
 
     private void updateBossBar() {

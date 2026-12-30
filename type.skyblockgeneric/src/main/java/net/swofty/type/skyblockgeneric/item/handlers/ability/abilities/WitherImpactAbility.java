@@ -10,7 +10,7 @@ public class WitherImpactAbility extends RegisteredAbility {
     public WitherImpactAbility() {
         super("WITHER_IMPACT", "Wither Impact",
                 (_, _) -> "<7>Teleport <a>10 blocks <7>ahead of you. Then implode dealing <c>10,000 <7>damage to nearby enemies. Also applies the <e>Wither Shield <7>scroll ability reducing damage taken and granting an absorption shield for <e>5 <7>seconds.",
-                AbilityActivation.RIGHT_CLICK, 3, new AbilityManaCost(ImplosionAbility.MANA_COST),
+                AbilityActivation.RIGHT_CLICK, 3, new AbilityMovementManaCost(ImplosionAbility.MANA_COST),
                 (player, _, _, _) -> {
                     InstantTransmissionAbility.teleport(player, TELEPORT_DISTANCE);
                     ImplosionAbility.explode(player, player.getPosition(), "Implosion");

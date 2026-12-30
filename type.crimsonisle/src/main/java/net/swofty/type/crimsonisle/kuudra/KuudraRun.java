@@ -22,7 +22,6 @@ import net.swofty.commons.text.TextBody;
 import net.swofty.type.crimsonisle.kuudra.KuudraPerk.Route;
 import net.swofty.type.crimsonisle.npcs.NPCElle;
 import net.swofty.type.generic.HypixelConst;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.crimson.KuudraProgress;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
@@ -49,6 +48,7 @@ import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 
 /**
  * One fight against Kuudra, from Elle's bridge to the reward chests. Player events arrive on different threads, so
@@ -231,8 +231,8 @@ public class KuudraRun {
             return;
         }
         KuudraMember member = new KuudraMember(player);
-        member.setTokens((int) CrimsonEssencePerk.HEADSTART.getValue(player));
-        member.setMasterDamage(Math.min(MAXIMUM_MASTER_DAMAGE, CrimsonEssencePerk.KUUDRA_MASTER.getValue(player)
+        member.setTokens((int) EssencePerk.HEADSTART.getValue(player));
+        member.setMasterDamage(Math.min(MAXIMUM_MASTER_DAMAGE, EssencePerk.KUUDRA_MASTER.getValue(player)
                 * CrimsonIsleService.getData(player).getHighestKuudraWave(tier)));
         members.put(player.getUuid(), member);
         player.leaveGhostState();

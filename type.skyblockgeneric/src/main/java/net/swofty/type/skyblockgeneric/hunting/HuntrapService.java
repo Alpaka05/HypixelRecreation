@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.gui.inventories.hunting.GUIHuntrap;
 import net.swofty.type.skyblockgeneric.item.handlers.place.PlaceEventRegistry;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -47,7 +48,7 @@ public final class HuntrapService {
             }
             String world = HypixelConst.getTypeLoader().getType().name();
             long now = System.currentTimeMillis();
-            long duration = tier.durationMillis();
+            long duration = Math.round(tier.durationMillis() / EssencePerk.TRAPPED.getMultiplier(player));
             if (pool.stream().allMatch(value -> value.category() == AttributeDefinition.AttributeCategory.FOREST)) {
                 duration = Math.round(duration / (1D + AttributeEffectService.value(player.getHuntingData(), AttributeId.parse("U11")) / 100D));
             }

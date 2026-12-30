@@ -4,6 +4,8 @@ import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.event.entity.EntityAttackEvent;
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
+import net.minestom.server.timer.TaskSchedule;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.event.EventNodes;
 import net.swofty.type.generic.event.HypixelEventClass;
@@ -12,13 +14,16 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.entity.ArrowEntityImpl;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
+import net.swofty.type.skyblockgeneric.utility.AttackService;
 import net.swofty.type.theend.dragon.EndDragonManager;
 import net.swofty.type.theend.dragon.EnderDragonEntity;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class ActionEndDragonHit implements HypixelEventClass {
     private static final Map<UUID, Long> MELEE_COOLDOWN = new ConcurrentHashMap<>();
@@ -58,7 +63,17 @@ public class ActionEndDragonHit implements HypixelEventClass {
     private void damageDragon(SkyBlockPlayer player, EnderDragonEntity dragon,
                               net.minestom.server.registry.RegistryKey<net.minestom.server.entity.damage.DamageType> type,
                               net.minestom.server.entity.Entity source, float damage) {
-        dragon.damage(new Damage(type, source, player, player.getPosition(), (float) (damage
-                * AccessoryPassives.dragonDamageMultiplier(player.getStatistics().getActiveAccessories()))));
+        float dealt = (float) (damage * AccessoryPassives.dragonDamageMultiplier(player.getStatistics().getActiveAccessories()));
+        Damage hit = new Damage(type, source, player, player.getPosition(), dealt);
+        dragon.damage(hit);
+
+        double ferocity = player.getStatistics().allStatistics().getOverall(ItemStatistic.FEROCITY)
+                + EssencePerk.RAGEBORN.getValue(player);
+        int extraHits = AttackService.calculateExtraHits(ferocity, ThreadLocalRandom.current().nextDouble(100));
+        for (int extraHit = 1; extraHit <= extraHits; extraHit++) {
+            dragon.scheduler().buildTask(() -> {
+                if (EndDragonManager.isCurrent(dragon) && !dragon.isDead()) dragon.damage(hit);
+            }).delay(TaskSchedule.tick(AttackService.EXTRA_HIT_DELAY_TICKS * extraHit)).schedule();
+        }
     }
 }

@@ -2,6 +2,8 @@ package net.swofty.type.theend.dragon;
 
 import net.swofty.commons.skyblock.item.ItemType;
 
+import java.util.Arrays;
+
 public enum EndDragonVariant {
     PROTECTOR(9_000_000, 0.72, 16, ItemType.PROTECTOR_DRAGON_FRAGMENT),
     OLD(9_000_000, 0.72, 16, ItemType.OLD_DRAGON_FRAGMENT),
@@ -37,5 +39,13 @@ public enum EndDragonVariant {
 
     public ItemType fragment() {
         return fragment;
+    }
+
+    /** @param roll from 0 to 1 */
+    static EndDragonVariant choose(double superiorMultiplier, double roll) {
+        double superiorChance = SUPERIOR.weight * superiorMultiplier
+                / Arrays.stream(values()).mapToInt(EndDragonVariant::weight).sum();
+        if (roll < superiorChance) return SUPERIOR;
+        return values()[(int) ((roll - superiorChance) / (1 - superiorChance) * SUPERIOR.ordinal())];
     }
 }

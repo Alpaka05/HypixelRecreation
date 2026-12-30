@@ -31,6 +31,7 @@ import net.swofty.type.skyblockgeneric.item.components.FishingRodPartComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.CrimsonEquipment;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.slug.SlowAndSteadyAbility;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.region.RegionType;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -46,6 +47,7 @@ public class LavaCatchResolver {
     private static final String HOTSPOT_TAG = "HOTSPOT";
     private static final double HOTSPOT_CREATURE_CHANCE = 15;
     private static final double HOTSPOT_ITEM_BONUS = 20;
+    private static final String SKELETON_FISH = "SKELETON_FISH";
     private static final String PLHLEGBLAST = "PLHLEGBLAST";
     private static final double PLHLEGBLAST_CHANCE = 0.1;
     private static final int SULPHUR_ORE_SEARCH_RADIUS = 4;
@@ -69,7 +71,8 @@ public class LavaCatchResolver {
 
         return TrophyFishRolls.roll(FishingRegistry.getTrophyFish(), conditions(context),
                         context.player().getTrophyFishData(), trophyChance,
-                        () -> TrophyFishRolls.rollTier(context.player(), charm == null ? 0 : charm.level()))
+                        () -> TrophyFishRolls.rollTier(context.player(), charm == null ? 0 : charm.level()),
+                        fish -> SKELETON_FISH.equals(fish.id()) ? EssencePerk.CHILLED_TO_THE_BONE.getMultiplier(context.player()) : 1)
                 .map(caught -> new CatchPayload.TrophyFish(caught.fish(), caught.tier()));
     }
 

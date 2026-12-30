@@ -35,7 +35,6 @@ import net.swofty.type.skyblockgeneric.accessory.BagPower;
 import net.swofty.type.skyblockgeneric.accessory.TuningStat;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryData;
 import net.swofty.type.skyblockgeneric.bestiary.BestiaryMilestones;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
@@ -80,6 +79,7 @@ import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.item.upgrade.DungeonStatistics;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.levels.unlocks.SkyBlockLevelStatisticUnlock;
 import net.swofty.type.skyblockgeneric.mission.MissionData;
@@ -365,7 +365,7 @@ public class PlayerStatistics {
         base = ItemStatistics.add(base, AccessoryEffects.statistics(player, enemy));
         base = ItemStatistics.add(base, AttributeEffectService.statistics(player, enemy));
         base = ItemStatistics.add(base, HotmPerks.statistics(player));
-        base = ItemStatistics.add(base, CrimsonEssencePerk.statistics(player));
+        base = ItemStatistics.add(base, EssencePerk.statistics(player));
         base = ItemStatistics.add(base, pickaxeAbilityStatistics());
         base = ItemStatistics.add(base, ItemStatistic.getOfAllBaseValues());
         return base;
@@ -428,8 +428,8 @@ public class PlayerStatistics {
                 StatisticSourceType.ATTRIBUTE, StatisticModifierType.ATTRIBUTE, null, Material.PRISMARINE_SHARD, null);
         addModifier(modifiers, "Heart of the Mountain", HotmPerks.statistics(player),
                 StatisticSourceType.HEART_OF_THE_MOUNTAIN, StatisticModifierType.PROGRESSION, null, Material.EMERALD, null);
-        addModifier(modifiers, "Crimson Training", CrimsonEssencePerk.statistics(player),
-                StatisticSourceType.OTHER, StatisticModifierType.PROGRESSION, null, Material.WRITABLE_BOOK, null);
+        addModifier(modifiers, "Essence Perks", EssencePerk.statistics(player),
+                StatisticSourceType.OTHER, StatisticModifierType.PROGRESSION, null, Material.NETHER_WART, null);
         addModifier(modifiers, "Pickaxe Ability", pickaxeAbilityStatistics(),
                 StatisticSourceType.TEMPORARY_BUFF, StatisticModifierType.BUFF, null, Material.EMERALD_BLOCK, null);
         addTemporaryModifiers(modifiers);
@@ -750,6 +750,7 @@ public class PlayerStatistics {
     public ItemStatistics attackStatistics(SkyBlockMob mob, boolean ranged) {
         double percent = AttributeEffectService.additiveDamage(player.getHuntingData(), mob, ranged)
                 + AttributeCombat.additiveDamage(player, mob)
+                + EssencePerk.additiveDamage(player, mob)
                 + ArmorSetEffectDispatcher.additiveDamage(player, mob)
                 + player.getPetData().dispatch(new PetEvent.AdditiveDamage(player, null, mob, ranged)).percent();
         return allStatistics(player, mob).addAdditive(ItemStatistic.DAMAGE, percent / 100);

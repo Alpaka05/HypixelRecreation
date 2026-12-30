@@ -115,6 +115,7 @@ class SkyBlockLevelTest {
                 Map.entry(SkyBlockLevelTask.DRAGON_ESSENCE_SHOP, 185), Map.entry(SkyBlockLevelTask.SPIDER_ESSENCE_SHOP, 126),
                 Map.entry(SkyBlockLevelTask.ICE_ESSENCE_SHOP, 121), Map.entry(SkyBlockLevelTask.CRIMSON_ESSENCE_SHOP, 194),
                 Map.entry(SkyBlockLevelTask.GOLD_ESSENCE_SHOP, 188), Map.entry(SkyBlockLevelTask.DIAMOND_ESSENCE_SHOP, 226),
+                Map.entry(SkyBlockLevelTask.FOREST_ESSENCE_SHOP, 171),
                 Map.entry(SkyBlockLevelTask.SLAYER_LEVEL_UP, 3_825), Map.entry(SkyBlockLevelTask.SLAY_DRAGONS, 200),
                 Map.entry(SkyBlockLevelTask.DEFEAT_KUUDRA, 300), Map.entry(SkyBlockLevelTask.DEFEAT_ARACHNE, 60),
                 Map.entry(SkyBlockLevelTask.HEART_OF_THE_MOUNTAIN, 2_818), Map.entry(SkyBlockLevelTask.CORE_OF_THE_MOUNTAIN, 1_000),

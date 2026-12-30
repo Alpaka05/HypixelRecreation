@@ -17,7 +17,6 @@ import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategory;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrade;
 import net.swofty.type.skyblockgeneric.community.CommunityUpgrades;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonFaction;
 import net.swofty.type.skyblockgeneric.crimson.CrimsonIsleService;
 import net.swofty.type.skyblockgeneric.crimson.DojoBelt;
@@ -38,6 +37,8 @@ import net.swofty.type.skyblockgeneric.fishing.registry.FishingRegistry;
 import net.swofty.type.skyblockgeneric.fishing.registry.TrophyFishDefinition;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
+import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.levels.causes.CollectionLevelCause;
 import net.swofty.type.skyblockgeneric.levels.causes.MissionLevelCause;
 import net.swofty.type.skyblockgeneric.levels.causes.SkillLevelCause;
@@ -205,23 +206,10 @@ class SkyBlockLevelSteps {
         return steps;
     }
 
-    /** @param perks the name of every perk followed by its highest level */
-    static List<SkyBlockLevelStep> essenceShop(String essence, Object... perks) {
-        List<SkyBlockLevelStep> steps = new ArrayList<>();
-        for (int index = 0; index < perks.length; index += 2) {
-            steps.addAll(essencePerk(essence, (String) perks[index], (int) perks[index + 1], null));
-        }
-        return steps;
-    }
-
-    static List<SkyBlockLevelStep> crimsonEssenceShop() {
-        return Arrays.stream(CrimsonEssencePerk.values())
-                .flatMap(perk -> essencePerk("CRIMSON", perk.getDisplayName(), perk.getMaximumLevel(), perk::getLevel).stream()).toList();
-    }
-
-    private static List<SkyBlockLevelStep> essencePerk(String essence, String perk, int maximumLevel,
-                                                       @Nullable ToIntFunction<SkyBlockPlayer> level) {
-        return levels("essence-" + essence + "-" + key(perk), perk, 1, Arrays.copyOf(ESSENCE_PERK, maximumLevel), level);
+    static List<SkyBlockLevelStep> essenceShop(Essence essence) {
+        return EssencePerk.of(essence).stream()
+                .flatMap(perk -> levels("essence-" + essence.name() + "-" + key(perk.getDisplayName()), perk.getDisplayName(), 1,
+                        Arrays.copyOf(ESSENCE_PERK, perk.getMaximumLevel()), perk.isFinished() ? perk::getLevel : null).stream()).toList();
     }
 
     static List<SkyBlockLevelStep> slayerLevels() {

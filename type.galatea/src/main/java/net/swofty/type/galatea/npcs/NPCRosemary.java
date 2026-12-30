@@ -1,12 +1,12 @@
 package net.swofty.type.galatea.npcs;
 
 import net.minestom.server.coordinate.Pos;
-import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
-import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.entity.npc.EssenceShopNPC;
+import net.swofty.type.skyblockgeneric.gui.inventories.essence.EssenceShop;
 
-public class NPCRosemary extends HypixelNPC {
+public class NPCRosemary extends EssenceShopNPC {
 
     public NPCRosemary() {
         super(new HumanConfiguration() {
@@ -34,11 +34,14 @@ public class NPCRosemary extends HypixelNPC {
             public boolean looking(HypixelPlayer player) {
                 return true;
             }
-        });
+        }, EssenceShop.FOREST);
     }
 
     @Override
-    public void onClick(NPCInteractEvent event) {
-        event.player().notImplemented();
+    protected String[] greetingLines() {
+        return new String[]{
+                "There have been a lot of people running around the island lately.",
+                "By the way, I also collect <d>Forest Essence<f>, if you have any."
+        };
     }
 }

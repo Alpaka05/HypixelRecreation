@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.fishing.rod.FishingRodPartService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 
 import java.util.ArrayList;
@@ -74,7 +75,8 @@ public final class SeaCreatureSelector {
 
         double tracking = context.player().getStatistics().allStatistics().getOverall(ItemStatistic.TRACKING);
         Map<SeaCreatureDefinition, Double> weights = effectiveWeights(candidates,
-                definition -> weightMultiplier(definition, tagBonuses(context), tracking, wornItems.contains(ItemType.SQUID_HAT)));
+                definition -> weightMultiplier(definition, tagBonuses(context), tracking, wornItems.contains(ItemType.SQUID_HAT))
+                        * (definition.id().equals("REINDRAKE") ? EssencePerk.DRAKE_PIPER.getMultiplier(context.player()) : 1));
         return pick(weights, ThreadLocalRandom.current().nextDouble());
     }
 

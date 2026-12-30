@@ -10,7 +10,6 @@ import net.minestom.server.entity.metadata.other.InteractionMeta;
 import net.minestom.server.instance.block.Block;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.text.Text;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.entity.NameTagStand;
 
 import java.time.Duration;
@@ -18,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 
 /** Elle's supplies: the crates in the lava, the piles which become the Ballista, and its fuel. */
 @RequiredArgsConstructor
@@ -90,7 +90,7 @@ class KuudraSupplies {
                 .findFirst()
                 .ifPresent(crate -> {
                     crate.pull(PULL_BLOCKS * (1 + run.member(player).perk(KuudraPerk.STEADY_HANDS) / 100)
-                            * (1 + CrimsonEssencePerk.STRONGARM.getValue(player) / 100));
+                            * (1 + EssencePerk.STRONGARM.getValue(player) / 100));
                     run.playSound("entity.generic.splash", 1F);
                 });
     }
@@ -232,7 +232,7 @@ class KuudraSupplies {
         member.setLastPunchTick(run.getTick());
         KuudraPlayer player = member.getPlayer();
         if (run.getTick() >= member.getFreshToolsUntilTick()
-                && run.random().nextDouble() * 100 < CrimsonEssencePerk.FRESH_TOOLS.getValue(player)) {
+                && run.random().nextDouble() * 100 < EssencePerk.FRESH_TOOLS.getValue(player)) {
             member.setFreshToolsUntilTick(run.getTick() + FRESH_TOOLS_TICKS);
             player.sendMessage("<a>Your Fresh Tools Perk bonus doubles your building speed for the next {} seconds!", FRESH_TOOLS_TICKS / 20);
         }

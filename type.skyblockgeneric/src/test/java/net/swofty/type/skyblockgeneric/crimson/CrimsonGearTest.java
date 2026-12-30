@@ -35,6 +35,7 @@ import net.swofty.type.skyblockgeneric.item.set.effects.BerserkerBerserkEffect;
 import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.item.upgrade.Essence;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.region.mining.MineableBlock;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -201,20 +202,20 @@ class CrimsonGearTest {
     @Test
     void essencePerksArePaidForAndTakeEffect() {
         Essence.CRIMSON.add(player, 1_549);
-        assertTrue(CrimsonEssencePerk.CRIMSON_TRAINING.upgrade(player));
-        assertTrue(CrimsonEssencePerk.CRIMSON_TRAINING.upgrade(player));
-        assertFalse(CrimsonEssencePerk.CRIMSON_TRAINING.upgrade(player));
+        assertTrue(EssencePerk.CRIMSON_TRAINING.upgrade(player));
+        assertTrue(EssencePerk.CRIMSON_TRAINING.upgrade(player));
+        assertFalse(EssencePerk.CRIMSON_TRAINING.upgrade(player));
         assertEquals(49, Essence.CRIMSON.get(player));
-        assertEquals(5, CrimsonEssencePerk.statistics(player).getOverall(ItemStatistic.COMBAT_WISDOM), 0.01);
+        assertEquals(5, EssencePerk.statistics(player).getOverall(ItemStatistic.COMBAT_WISDOM), 0.01);
 
         Essence.CRIMSON.add(player, 251);
-        assertTrue(CrimsonEssencePerk.HARENA_FORTUNA.upgrade(player));
-        assertTrue(CrimsonEssencePerk.HARENA_FORTUNA.upgrade(player));
-        assertEquals(4, CrimsonEssencePerk.miningFortune(player, MineableBlock.RED_SAND));
-        assertEquals(0, CrimsonEssencePerk.miningFortune(player, MineableBlock.MYCELIUM));
+        assertTrue(EssencePerk.HARENA_FORTUNA.upgrade(player));
+        assertTrue(EssencePerk.HARENA_FORTUNA.upgrade(player));
+        assertEquals(4, EssencePerk.miningFortune(player, MineableBlock.RED_SAND));
+        assertEquals(0, EssencePerk.miningFortune(player, MineableBlock.MYCELIUM));
 
         visit(ServerType.SKYBLOCK_HUB);
-        assertEquals(0, CrimsonEssencePerk.statistics(player).getOverall(ItemStatistic.COMBAT_WISDOM), 0.01);
+        assertEquals(0, EssencePerk.statistics(player).getOverall(ItemStatistic.COMBAT_WISDOM), 0.01);
     }
 
     @Test

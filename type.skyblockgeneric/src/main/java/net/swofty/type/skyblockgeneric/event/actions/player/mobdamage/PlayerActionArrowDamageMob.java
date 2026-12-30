@@ -30,6 +30,7 @@ import net.swofty.type.skyblockgeneric.item.set.impl.SetHitType;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abstr.PetEvent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -94,7 +95,8 @@ public class PlayerActionArrowDamageMob implements HypixelEventClass {
             damage *= EnchantmentOverload.megaCriticalMultiplier(overload.level(), playerStats.getOverall(ItemStatistic.CRITICAL_CHANCE));
         }
 
-        damage = shooter.getPetData().dispatch(new PetEvent.OutgoingDamage(shooter, null, mob, true, damage)).damage();
+        damage = shooter.getPetData().dispatch(new PetEvent.OutgoingDamage(shooter, null, mob, true, damage)).damage()
+                + EssencePerk.openingDamage(shooter, mob);
         PlayerDamageMobValueUpdateEvent valueEvent = new PlayerDamageMobValueUpdateEvent(shooter, (float) damage, mob);
         SkyBlockValueEvent.callValueUpdateEvent(valueEvent);
         float damageAmount = ((Number) valueEvent.getValue()).floatValue();

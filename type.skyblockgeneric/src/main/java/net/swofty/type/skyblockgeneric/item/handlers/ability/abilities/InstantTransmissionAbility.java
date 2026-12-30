@@ -31,7 +31,7 @@ public class InstantTransmissionAbility extends RegisteredAbility {
     public InstantTransmissionAbility(String id, int manaCost, boolean stacks) {
         super(id, "Instant Transmission",
                 (_, item) -> "<7>Teleport <a>%d blocks <7>ahead of you and gain <a>+50 <f>Speed <7>for <a>3 seconds<7>.".formatted(distance(item)),
-                AbilityActivation.RIGHT_CLICK, 0, new AbilityManaCost(manaCost),
+                AbilityActivation.RIGHT_CLICK, 0, new AbilityMovementManaCost(manaCost),
                 (player, item, _, _) -> {
                     boolean strongBlood = player.getArmorSet() == ArmorSetRegistry.STRONG_DRAGON;
                     if (!teleport(player, distance(item) + (strongBlood ? STRONG_BLOOD_DISTANCE : 0))) {

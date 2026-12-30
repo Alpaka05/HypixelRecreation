@@ -1,12 +1,13 @@
 package net.swofty.type.spidersden.npcs;
 
 import net.minestom.server.coordinate.Pos;
-import net.swofty.type.generic.entity.npc.HypixelNPC;
 import net.swofty.type.generic.entity.npc.configuration.HumanConfiguration;
-import net.swofty.type.generic.event.custom.NPCInteractEvent;
 import net.swofty.type.generic.user.HypixelPlayer;
+import net.swofty.type.skyblockgeneric.entity.npc.EssenceShopNPC;
+import net.swofty.type.skyblockgeneric.gui.inventories.essence.EssenceShop;
+import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
-public class NPCSpiderTamer extends HypixelNPC {
+public class NPCSpiderTamer extends EssenceShopNPC {
     public NPCSpiderTamer() {
         super(new HumanConfiguration() {
             @Override
@@ -36,11 +37,26 @@ public class NPCSpiderTamer extends HypixelNPC {
             public boolean looking(HypixelPlayer player) {
                 return true;
             }
-        });
+        }, EssenceShop.SPIDER);
     }
 
     @Override
-    public void onClick(NPCInteractEvent event) {
+    protected boolean isUnlocked(SkyBlockPlayer player) {
+        return player.getBestiaryData().getAmount("ARACHNE_300") > 0 || player.getBestiaryData().getAmount("ARACHNE_500") > 0;
+    }
 
+    @Override
+    protected String[] lockedLines() {
+        return new String[]{
+                "I like staying here with my spiders, but <c>Arachne <f>started capturing some of them.",
+                "Have you killed <c>Arachne <f>yet?"
+        };
+    }
+
+    @Override
+    protected String[] greetingLines() {
+        return new String[]{
+                "If you want, I can help you gain the strength of spiders!"
+        };
     }
 }

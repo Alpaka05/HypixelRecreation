@@ -63,6 +63,7 @@ import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentHecatomb;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
 import org.jetbrains.annotations.Nullable;
 
@@ -557,7 +558,7 @@ public class CatacombsGame {
                 player.sendMessage("<6><l>DUNGEON BUFF!</l> {} <f>found a <d>{}<f>!", finder.getFullDisplayName(), name);
             }
             player.getStatistics().boostStatistic(TemporaryStatistic.builder()
-                    .withStatistics(statistics)
+                    .withStatistics(ItemStatistics.multiply(statistics, EssencePerk.FORBIDDEN_BLESSING.getMultiplier(player)))
                     .withExpirationInMs(floor.rules().maximumDurationSeconds() * 1000L)
                     .withDisplayName(name)
                     .withDisplayColor("<d>")
@@ -707,7 +708,8 @@ public class CatacombsGame {
         int levelBefore = data.catacombsLevel();
         int classBefore = data.classLevel(dungeonClass);
         double hecatomb = hecatombBoost(player, rank);
-        double classXp = base * (1 + hecatomb * 2) * AccessoryEffects.classExperienceMultiplier(player);
+        double classXp = base * (1 + hecatomb * 2) * AccessoryEffects.classExperienceMultiplier(player)
+                * EssencePerk.classExperienceMultiplier(player, dungeonClass);
         double earned = data.complete(floor.floor(), floor.mode(), dungeonClass,
                 base * (1 + hecatomb) * AccessoryEffects.catacombsExperienceMultiplier(player), classXp,
                 LocalDate.now(ZoneOffset.UTC).toEpochDay());
@@ -751,7 +753,8 @@ public class CatacombsGame {
             List<CatacombsRewardChest> available = CatacombsRewardChest.availableChests(floor.floor(), score.total(), member.milestone());
             if (available.isEmpty()) member.getPlayer().sendMessage("<c>You need Class Milestone 2 to open reward chests!");
             available.forEach(chest -> member.getChests().put(chest, CatacombsLoot.roll(floor.floor(), floor.mode(), chest, sPlus,
-                    AccessoryEffects.chestQualityMultiplier(member.getPlayer()), random)));
+                    AccessoryEffects.chestQualityMultiplier(member.getPlayer())
+                            * EssencePerk.BOSS_LUCK.getMultiplier(member.getPlayer()), random)));
         }
         int offset = -4;
         for (CatacombsRewardChest chest : CatacombsRewardChest.availableChests(floor.floor(), score.total(), 2)) {

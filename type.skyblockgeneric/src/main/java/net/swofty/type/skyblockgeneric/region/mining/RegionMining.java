@@ -14,7 +14,6 @@ import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.event.HypixelEventHandler;
-import net.swofty.type.skyblockgeneric.crimson.CrimsonEssencePerk;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentFlowstate;
 import net.swofty.type.skyblockgeneric.event.custom.CustomBlockBreakEvent;
 import net.swofty.type.skyblockgeneric.gems.GemRarity;
@@ -23,6 +22,7 @@ import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CustomDropComponent;
 import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegenConfiguration;
 import net.swofty.type.skyblockgeneric.region.SkyBlockRegion;
 import net.swofty.type.skyblockgeneric.region.mining.handler.SkyBlockMiningHandler;
@@ -178,7 +178,7 @@ public final class RegionMining {
         return statistics.getOverall(type.baseSkillFortune())
                 + statistics.getOverall(type.specificBlockFortune())
                 + (block == MineableBlock.TITANIUM ? HotmPerks.titaniumToolFortune(tool) : 0)
-                + CrimsonEssencePerk.miningFortune(player, block)
+                + EssencePerk.miningFortune(player, block)
                 + ReforgeBonuses.miningFortune(player, tool, block);
     }
 
