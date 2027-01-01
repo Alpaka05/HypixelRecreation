@@ -68,7 +68,7 @@ public final class MaddoxPhone {
                     player.sendMessage("<e>✆ {}", ring);
                     player.playSound(Sound.sound(Key.key("block.note_block.pling"), Sound.Source.PLAYER, 0.6f, 1.6f));
                 }
-            }, TaskSchedule.tick(i * 10), TaskSchedule.stop());
+            }, i == 0 ? TaskSchedule.immediate() : TaskSchedule.tick(i * 10), TaskSchedule.stop());
         }
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
             if (!player.isOnline()) {
