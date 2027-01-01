@@ -10,6 +10,8 @@ applicableItems:
   - "HEARTFIRE_DAGGER"
   - "HEARTMAW_DAGGER"
   - "MAWDUST_DAGGER"
+  - "STARRED_HEARTFIRE_DAGGER"
+  - "STARRED_HEARTMAW_DAGGER"
 bonus:
   - "<8>While a Wisp Pet is active:"
   - "<c>+75 Strength"

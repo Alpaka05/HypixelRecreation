@@ -30,7 +30,6 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class GUIRunicPedestal extends HypixelInventoryGUI {
-    private static final int MAX_RUNE_LEVEL = 3;
     private static final int[] BOTTOM_SLOTS = {45, 46, 47, 48, 50, 51, 52, 53};
     private static final int[] LEFT_RUNIC_SLOTS = {10, 11, 12};
     private static final int[] RIGHT_RUNIC_SLOTS = {14, 15, 16};
@@ -252,6 +251,12 @@ public class GUIRunicPedestal extends HypixelInventoryGUI {
                         return;
                     }
 
+                    int requiredLevel = finalRunicMerge.requiredLevel(itemOnLeft, itemOnRight);
+                    if (player.getSkills().getCurrentLevel(SkillCategories.RUNECRAFTING) < requiredLevel) {
+                        player.sendMessage("<c>You need Runecrafting level {} to apply this rune!", requiredLevel);
+                        return;
+                    }
+
                     isFusing = true;
                     outputItem = finalRunicMerge.merge(itemOnLeft, itemOnRight);
                     itemOnLeft = null;
@@ -307,6 +312,10 @@ public class GUIRunicPedestal extends HypixelInventoryGUI {
         public abstract boolean isValidType(SkyBlockItem itemOnLeft, SkyBlockItem itemOnRight);
         public abstract void onSuccess(SkyBlockPlayer player, SkyBlockItem outputItem);
 
+        public int requiredLevel(SkyBlockItem itemOnLeft, SkyBlockItem itemOnRight) {
+            return 0;
+        }
+
         public static List<RunicMerge> getMerges() {
             return List.of(new RuneRunicMerge(), new RuneWithItemRunicMerge());
         }
@@ -336,7 +345,7 @@ public class GUIRunicPedestal extends HypixelInventoryGUI {
             int runeLevelOnLeft = itemOnLeft.getAttributeHandler().getRuneLevel();
             int runeLevelOnRight = itemOnRight.getAttributeHandler().getRuneLevel();
 
-            return runeLevelOnLeft + runeLevelOnRight <= MAX_RUNE_LEVEL;
+            return runeLevelOnLeft + runeLevelOnRight <= RuneComponent.MAX_LEVEL;
         }
 
         @Override
@@ -350,6 +359,12 @@ public class GUIRunicPedestal extends HypixelInventoryGUI {
     }
 
     public static class RuneWithItemRunicMerge extends RunicMerge {
+        @Override
+        public int requiredLevel(SkyBlockItem itemOnLeft, SkyBlockItem itemOnRight) {
+            SkyBlockItem rune = itemOnLeft.hasComponent(RuneComponent.class) ? itemOnLeft : itemOnRight;
+            return rune.getComponent(RuneComponent.class).getRequiredLevel();
+        }
+
         @Override
         public SkyBlockItem merge(SkyBlockItem itemOnLeft, SkyBlockItem itemOnRight) {
             SkyBlockItem runeItem = itemOnLeft.hasComponent(RuneComponent.class) ? itemOnLeft : itemOnRight;
@@ -375,6 +390,9 @@ public class GUIRunicPedestal extends HypixelInventoryGUI {
                 return false;
 
             SkyBlockItem runableItem = itemOnLeft.hasComponent(RuneableComponent.class) ? itemOnLeft : itemOnRight;
+            SkyBlockItem rune = runableItem == itemOnLeft ? itemOnRight : itemOnLeft;
+            if (!rune.getComponent(RuneComponent.class).getApplicableTo()
+                    .accepts(runableItem.getComponent(RuneableComponent.class).getRuneApplicableTo())) return false;
             ItemAttributeRuneInfusedWith.RuneData runeData = runableItem.getAttributeHandler().getRuneData();
 
             return !runeData.hasRune();

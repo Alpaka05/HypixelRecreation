@@ -5,9 +5,21 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 
-/** Power Orbs and flares, worst to best: a player only profits from the best one in reach. */
+/** Lanterns, Power Orbs and flares, worst to best: a player only profits from the best one in reach. */
 @Getter
 public enum Deployable {
+    MITHRIL_LANTERN("Mithril Lantern", "<a>", "d2a6952d13acf631ce1bebaa0815fcf8a57f66fff69ba51599a936a1160b615b", 5, ItemStatistics.builder()
+            .withBase(ItemStatistic.MINING_SPEED, 40D).withBase(ItemStatistic.MINING_FORTUNE, 10D)),
+    TITANIUM_LANTERN("Titanium Lantern", "<9>", "df46eb02f6860f276f3b0157752a6adca6fc443c28e1e9e41ed2dcf304288210", 5, ItemStatistics.builder()
+            .withBase(ItemStatistic.MINING_SPEED, 60D).withBase(ItemStatistic.MINING_FORTUNE, 15D)
+            .withBase(ItemStatistic.HEAT_RESISTANCE, 5D)),
+    GLACITE_LANTERN("Glacite Lantern", "<5>", "e75c66c2a8f92762da538bf349d207f813028cc1fa56527e20a494fc85b30734", 5, ItemStatistics.builder()
+            .withBase(ItemStatistic.MINING_SPEED, 80D).withBase(ItemStatistic.MINING_FORTUNE, 20D)
+            .withBase(ItemStatistic.HEAT_RESISTANCE, 10D).withBase(ItemStatistic.COLD_RESISTANCE, 5D)),
+    WILL_O_WISP("Will-o'-wisp", "<6>", "6ec1a6957f02a4258e64dc7c520463d92647888499845d784ef0e7abe8f38402", 10, ItemStatistics.builder()
+            .withBase(ItemStatistic.MINING_SPEED, 100D).withBase(ItemStatistic.MINING_FORTUNE, 25D)
+            .withBase(ItemStatistic.HEAT_RESISTANCE, 20D).withBase(ItemStatistic.COLD_RESISTANCE, 10D)
+            .withBase(ItemStatistic.GEMSTONE_SPREAD, 2.5D)),
     RADIANT_POWER_ORB("Radiant", "<a>", "c94d0a068ea50a9de2cef23a92bca4b3678d12ca8a1815d13beac94dfd557125",
             18, 0, 30, 15, ItemStatistics.builder().withBase(ItemStatistic.HEALTH_REGENERATION, 25D)),
     WARNING_FLARE("Warning Flare", "<a>", "22e2bf6c1ec330247927ba63479e5872ac66b06903c86c82b52dac9f1c971458",
@@ -48,6 +60,10 @@ public enum Deployable {
         this(displayName, color, texture, false, range, 60, 5, manaRegeneration, healing, healingOthers, statistics);
     }
 
+    Deployable(String displayName, String color, String texture, int maxPlayers, ItemStatistics.Builder statistics) {
+        this(displayName, color, texture, false, 30, 300, maxPlayers, 0, 0, 0, statistics);
+    }
+
     Deployable(String displayName, String color, String texture, double manaRegeneration, int healing,
                ItemStatistics.Builder statistics) {
         this(displayName, color, texture, true, 40, 180, 8, manaRegeneration, healing, healing, statistics);
@@ -66,6 +82,10 @@ public enum Deployable {
         this.healing = healing;
         this.healingOthers = healingOthers;
         this.statistics = statistics.build();
+    }
+
+    public boolean isMining() {
+        return !flare && healing == 0;
     }
 
     public ItemType item() {

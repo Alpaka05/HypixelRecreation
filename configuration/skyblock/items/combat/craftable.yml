@@ -168,6 +168,68 @@ items:
               type: REAPER_MASK
               amount: 1
       - id: TRACKED_UNIQUE
+  - id: STARRED_REAPER_MASK
+    material: PLAYER_HEAD
+    name: "⚚ Reaper Mask"
+    rarity: LEGENDARY
+    default_statistics:
+      health: 170
+      defense: 100
+      intelligence: 120
+      vitality: 60
+      mending: 60
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 1fc0184473fe882d2895ce7cbc8197bd40ff70bf10d3745de97b6c2a9c5fc78f
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: REVENANT_HORROR
+            level: 7
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: RUBY
+            coins: 0
+          - gemstone: SAPPHIRE
+            coins: 50000
+            items:
+              - FINE_SAPPHIRE_GEM:20
+      - id: UPGRADES
+        levels:
+          - level: 1
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 200}]
+          - level: 2
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 400}]
+          - level: 3
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 600}]
+          - level: 4
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 800}]
+          - level: 5
+            requirements: [{type: ESSENCE, essence: UNDEAD, amount: 1000}]
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "FVF"
+              - "VMV"
+              - "FVF"
+            ingredients:
+              F:
+                type: REVENANT_FRAGMENT
+                amount: 1
+              V:
+                type: REVENANT_VISCERA
+                amount: 8
+              M:
+                type: REAPER_MASK
+                amount: 1
+            result:
+              type: STARRED_REAPER_MASK
+              amount: 1
+      - id: TRACKED_UNIQUE
   - id: REAPER_SCYTHE
     material: diamond_hoe
     name: "Reaper Scythe"

@@ -87,3 +87,19 @@ items:
     components:
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/glacite/uncategorized/perfect_plate
+  - id: CAGED_WISP
+    material: PLAYER_HEAD
+    name: "Caged Wisp"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Loyal companions to the dwarves"
+      - "<7>since the beginning, wisps were once"
+      - "<7>famously used to light the way down"
+      - "<7>in the darkest depths. This one"
+      - "<7>seems to have been stuck in a"
+      - "<7>broken lantern for a long, long time."
+    components:
+      - id: SKULL_HEAD
+        texture: eaf9810a74e7a82c0c2c44566d13e050519ac3520f0da58c074ae07f0385b479
+      - id: SELLABLE
+        value: 5000000.0

@@ -945,6 +945,58 @@ items:
         standard_item_type: HELMET
       - id: SELLABLE
         value: 1000000
+  - id: CROWN_OF_AVARICE
+    material: PLAYER_HEAD
+    name: Crown of Avarice
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 100
+      health: 200
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 9b60d6f6557520c0cb0dfc0a1193f23a2f29de52c18dbb746e4a1a99f18dc61c
+      - id: SELLABLE
+        value: 1000000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "FGF"
+              - "GCG"
+              - "FAF"
+            ingredients:
+              F:
+                type: GRIFFIN_FEATHER
+                amount: 16
+              G:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 8
+              C:
+                type: CROWN_OF_GREED
+                amount: 1
+              A:
+                type: AVARICIOUS_CHALICE
+                amount: 2
+            result:
+              type: CROWN_OF_AVARICE
+              amount: 1
+  - id: CROWN_OF_AVARICE_CELEBRATION
+    material: PLAYER_HEAD
+    name: Crown of Avarice
+    rarity: LEGENDARY
+    default_statistics:
+      defense: 100
+      health: 200
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: HELMET
+      - id: SKULL_HEAD
+        texture: 9b60d6f6557520c0cb0dfc0a1193f23a2f29de52c18dbb746e4a1a99f18dc61c
+      - id: SELLABLE
+        value: 1000000
   - id: CRYPT_BOW
     material: BOW
     rarity: RARE
@@ -4550,6 +4602,104 @@ items:
           - gemstone: SAPPHIRE
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/glacial_scythe
+  - id: STARRED_HEARTFIRE_DAGGER
+    material: STONE_SWORD
+    name: "⚚ Pyrochaos Dagger"
+    rarity: LEGENDARY
+    default_statistics:
+      damage: 170
+      strength: 85
+      critical_damage: 25
+      critical_chance: 10
+      bonus_attack_speed: 20
+    components:
+      - id: INTERACTABLE
+        handler_id: BLAZE_DAGGER_ATTUNE
+      - id: STANDARD_ITEM
+        standard_item_type: SWORD
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+          - gemstone: OPAL
+            coins: 500000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " F "
+              - " F "
+              - "MDM"
+            ingredients:
+              F:
+                type: INFERNO_FRAGMENT
+                amount: 9
+              M:
+                type: MOLTEN_POWDER
+                amount: 64
+              D:
+                type: HEARTFIRE_DAGGER
+                amount: 1
+            result:
+              type: STARRED_HEARTFIRE_DAGGER
+              amount: 1
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/blaze/swords/pyrochaos_dagger
+  - id: STARRED_HEARTMAW_DAGGER
+    material: IRON_SWORD
+    name: "⚚ Deathripper Dagger"
+    rarity: LEGENDARY
+    default_statistics:
+      damage: 170
+      strength: 85
+      critical_damage: 25
+      critical_chance: 10
+      bonus_attack_speed: 20
+    components:
+      - id: INTERACTABLE
+        handler_id: BLAZE_DAGGER_ATTUNE
+      - id: STANDARD_ITEM
+        standard_item_type: SWORD
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 6
+      - id: GEMSTONE
+        gemstone_slots:
+          - gemstone: COMBAT
+            coins: 250000
+          - gemstone: OPAL
+            coins: 500000
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " F "
+              - " F "
+              - "MDM"
+            ingredients:
+              F:
+                type: INFERNO_FRAGMENT
+                amount: 9
+              M:
+                type: MOLTEN_POWDER
+                amount: 64
+              D:
+                type: HEARTMAW_DAGGER
+                amount: 1
+            result:
+              type: STARRED_HEARTMAW_DAGGER
+              amount: 1
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/slayer/blaze/swords/deathripper_dagger
   - id: STARRED_ICE_SPRAY_WAND
     material: STICK
     name: "⚚ Ice Spray Wand"

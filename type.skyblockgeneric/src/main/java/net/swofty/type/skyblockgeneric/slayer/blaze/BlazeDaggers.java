@@ -44,9 +44,11 @@ public final class BlazeDaggers {
         ItemType.FIREDUST_DAGGER, new Dagger(Line.FIREDUST, 1.2, 1.1, 15),
         ItemType.BURSTFIRE_DAGGER, new Dagger(Line.FIREDUST, 1.5, 1.2, 30),
         ItemType.HEARTFIRE_DAGGER, new Dagger(Line.FIREDUST, 2, 1.5, 45),
+        ItemType.STARRED_HEARTFIRE_DAGGER, new Dagger(Line.FIREDUST, 2, 1.5, 45),
         ItemType.MAWDUST_DAGGER, new Dagger(Line.TWILIGHT, 1.5, 1.2, 15),
         ItemType.BURSTMAW_DAGGER, new Dagger(Line.TWILIGHT, 2.5, 1.5, 30),
-        ItemType.HEARTMAW_DAGGER, new Dagger(Line.TWILIGHT, 3.5, 2, 45)
+        ItemType.HEARTMAW_DAGGER, new Dagger(Line.TWILIGHT, 3.5, 2, 45),
+        ItemType.STARRED_HEARTMAW_DAGGER, new Dagger(Line.TWILIGHT, 3.5, 2, 45)
     );
 
     private static @Nullable Dagger daggerOf(@Nullable SkyBlockItem item) {
@@ -175,7 +177,7 @@ public final class BlazeDaggers {
 
     private enum Line {
         FIREDUST(Attunement.ASHEN, Attunement.AURIC, "minecraft:golden_sword", MobType.WITHER, "Burning Vengeance ﬗ",
-            "On hit, <c>repeat<7> the last 6 hits of dealt damage after <a>6s<7> if the Hellion Shield has switched attunement."),
+            "On hit, <c>repeat<7> the last 8 hits of dealt damage after <a>6s<7> if the Hellion Shield has switched attunement."),
         TWILIGHT(Attunement.SPIRIT, Attunement.CRYSTAL, "minecraft:diamond_sword", MobType.SKELETAL, "Wraith Drain",
             "On hit, heal for <c>200<7> + <c>4%❤<7> after <a>6s<7> if the Hellion Shield has switched attunement.");
 

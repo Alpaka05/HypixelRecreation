@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 public final class HellionShield {
     public static final int HITS_PER_SWITCH = 8;
     private static final float REDUCTION = 0.01F;
-    private static final int REMEMBERED_HITS = 6;
+    private static final int REMEMBERED_HITS = 8;
 
     private final Attunement[] cycle;
     private final Map<UUID, Deque<Float>> recentStrikes = new HashMap<>();
@@ -119,7 +119,7 @@ public final class HellionShield {
         }
     }
 
-    /** The damage of the player's last six strikes on this shield, which are then used up. */
+    /** The damage of the player's last eight strikes on this shield, which are then used up. */
     private synchronized double forget(UUID player) {
         Deque<Float> strikes = recentStrikes.remove(player);
         return strikes == null ? 0 : strikes.stream().mapToDouble(Float::doubleValue).sum();

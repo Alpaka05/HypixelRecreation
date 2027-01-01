@@ -52,6 +52,7 @@ import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.Salvation
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.blaze.BlazeDaggers;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.statistics.PlayerStatistics;
 import net.swofty.type.skyblockgeneric.user.statistics.TemporaryStatistic;
@@ -380,6 +381,25 @@ class WeaponBehaviourTest {
         assertTrue(kindlebane.getAttributeHandler().isRecombobulated());
         assertEquals(130, kindlebane.getAttributeHandler().getStatistics().getOverall(ItemStatistic.DAMAGE));
         assertNull(recipe(ItemType.BURSTFIRE_DAGGER).getResult().getAttributeHandler().getEnchantment(EnchantmentType.SHARPNESS));
+    }
+
+    @Test
+    void aFraggedDaggerKeepsItsAttunementAndEnchantments() {
+        SkyBlockItem pyrochaos = new SkyBlockItem(ItemType.HEARTFIRE_DAGGER);
+        pyrochaos.getAttributeHandler().addEnchantment(new SkyBlockEnchantment(EnchantmentType.SHARPNESS, 7));
+        pyrochaos.getAttribute("blaze_attunement").setValue("AURIC");
+        ItemStack[] grid = grid();
+        grid[1] = grid[4] = stack(ItemType.INFERNO_FRAGMENT, 9);
+        grid[6] = grid[8] = stack(ItemType.MOLTEN_POWDER, 64);
+        grid[7] = pyrochaos.getItemStack();
+
+        SkyBlockItem fragged = recipe(ItemType.STARRED_HEARTFIRE_DAGGER).getResultOf(grid);
+
+        assertEquals(ItemType.STARRED_HEARTFIRE_DAGGER, fragged.getAttributeHandler().getPotentialType());
+        assertTrue(BlazeDaggers.onSecondMode(fragged));
+        assertEquals(7, fragged.getAttributeHandler().getEnchantment(EnchantmentType.SHARPNESS).level());
+        assertEquals(170, fragged.getAttributeHandler().getStatistics().getOverall(ItemStatistic.DAMAGE));
+        assertEquals(85, fragged.getAttributeHandler().getStatistics().getOverall(ItemStatistic.STRENGTH));
     }
 
     @Test

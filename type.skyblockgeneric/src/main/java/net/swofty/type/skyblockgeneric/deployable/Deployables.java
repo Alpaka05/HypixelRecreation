@@ -71,7 +71,7 @@ public final class Deployables {
         boolean flaresHeal = HypixelConst.getTypeLoader().getType() == ServerType.SKYBLOCK_CRIMSON_ISLE;
         assigned.forEach((uuid, orb) -> {
             Deployable type = orb.getDeployable();
-            if (type.isFlare() && !flaresHeal) return;
+            if (type.isMining() || type.isFlare() && !flaresHeal) return;
             for (SkyBlockPlayer player : playersIn(orb.getInstance())) {
                 if (!player.getUuid().equals(uuid) || player.getHealth() >= player.getMaxHealth()) continue;
                 player.heal(player == orb.getOwner() ? type.getHealing() : type.getHealingOthers());

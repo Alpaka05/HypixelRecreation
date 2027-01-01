@@ -301,14 +301,14 @@ class InfernoDemonlordFightTest {
     }
 
     @Test
-    void burningVengeanceRepeatsTheLastSixStrikes() {
+    void burningVengeanceRepeatsTheLastEightStrikes() {
         SlayerBossMob boss = spawn(SlayerTier.II, ARENA);
         strikeEightTimes(boss, Attunement.ASHEN);
         assertEquals(9_992_000, boss.getHealth());
         tick(boss, 119);
         assertEquals(9_992_000, boss.getHealth());
         tick(boss, 1);
-        assertEquals(9_986_000, boss.getHealth());
+        assertEquals(9_984_000, boss.getHealth());
     }
 
     private SlayerBossMob spawn(SlayerTier tier, Pos at) {

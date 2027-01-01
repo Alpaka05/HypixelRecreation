@@ -81,6 +81,7 @@ class ZombieSlayerGearTest {
         assertCraftsIntoItself("combat/craftable.yml", "REVENANT_FALCHION");
         assertCraftsIntoItself("combat/craftable.yml", "REAPER_FALCHION");
         assertCraftsIntoItself("combat/craftable.yml", "REAPER_MASK");
+        assertCraftsIntoItself("combat/craftable.yml", "STARRED_REAPER_MASK");
     }
 
     @SuppressWarnings("unchecked")

@@ -69,3 +69,109 @@ items:
         requirements:
           - type: PENDING
             description: "Zorro in Hoppity's Collection"
+  - id: MANTICORE_CLAW
+    material: PAPER
+    name: "Manticore Claw"
+    rarity: LEGENDARY
+    default_statistics:
+      strength: 20
+      critical_damage: 10
+      bonus_attack_speed: 2.5
+      ferocity: 4
+    lore:
+      - "<6>Ability: Chimeric Core"
+      - "<7>Copies <a>10% <7>of your active pet's"
+      - "<c>Combat <7>stats."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: GLOVES
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "AOA"
+              - "AMA"
+              - "GAG"
+            ingredients:
+              A:
+                type: ENCHANTED_ANCIENT_CLAW
+                amount: 64
+              M:
+                type: MANTI_CORE
+                amount: 1
+              G:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 32
+              O:
+                type: AIR
+                amount: 1
+            result:
+              type: MANTICORE_CLAW
+              amount: 1
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/community_center/mayor/diana/manticore_claw
+  - id: LUMINOUS_BRACELET
+    material: PAPER
+    name: "Luminous Bracelet"
+    rarity: UNCOMMON
+    default_statistics:
+      fishing_speed: 1
+      sea_creature_chance: 1
+    lore:
+      - "<7>Earn <6>+20 Coins <7>and <3>+10 Fishing XP"
+      - "<7>when depositing <a>Chum <7>in someone"
+      - "<7>ELSE's bucket."
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: BRACELET
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SKILL
+            skill: FISHING
+            level: 12
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/farming_1/luminous_bracelet
+      - id: NOT_FINISHED_YET
+  - id: RIFT_NECKLACE_OUTSIDE
+    material: PAPER
+    name: "Rift Necklace"
+    rarity: MYTHIC
+    default_statistics:
+      health: 150
+      defense: 30
+      true_defense: 4
+      strength: 25
+      intelligence: 85
+      combat_wisdom: 1
+      farming_wisdom: 1
+      enchanting_wisdom: 1
+    lore:
+      - "<7>Gains more stats and increases in"
+      - "<7>rarity as you obtain more <c>Timecharms<7>."
+      - ""
+      - "<7>Obtained: <c>8/8 Timecharms"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: NECKLACE
+      - id: DEFAULT_SOULBOUND
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/rift/equipment/necklace/rift_necklace_outside
+  - id: DAVIDS_CLOAK
+    material: PAPER
+    name: "David's Cloak"
+    rarity: COMMON
+    default_statistics:
+      health: 50
+    lore:
+      - "<7>The more you Hunt, the stronger this"
+      - "<7>cloak gets!"
+      - ""
+      - "<7>Talk to <b>David <7>to view your progress!"
+    components:
+      - id: STANDARD_ITEM
+        standard_item_type: CLOAK
+      - id: DEFAULT_SOULBOUND
+      - id: ITEM_MODEL
+        item_model: hypixel_skyblock:item/island_relevant/foraging_2/equipment/davids_cloak_1
+      - id: NOT_FINISHED_YET

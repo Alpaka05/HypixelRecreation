@@ -15,6 +15,8 @@ import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.metadata.projectile.ArrowMeta;
 import net.minestom.server.event.entity.projectile.ProjectileCollideWithEntityEvent;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.network.packet.server.play.ParticlePacket;
+import net.minestom.server.particle.Particle;
 import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.generic.event.HypixelEventHandler;
 import net.swofty.type.generic.utility.ScheduleUtility;
@@ -57,6 +59,9 @@ public class ArrowEntityImpl extends LivingEntity {
     private double dragonHomingRange;
     @Setter
     private boolean piercing;
+    /** The level of the Lavatears Rune on the bow, 0 without one. */
+    @Setter
+    private int lavatearsLevel;
     private final Set<Entity> piercedTargets = new HashSet<>();
 
     public ArrowEntityImpl(Entity player, SkyBlockItem arrowItem) {
@@ -114,6 +119,10 @@ public class ArrowEntityImpl extends LivingEntity {
         }
         super.tick(time);
         final Pos posNow = getPosition();
+
+        if (lavatearsLevel > 0 && !hasHit) {
+            instance.sendGroupedPacket(new ParticlePacket(Particle.DRIPPING_LAVA, posNow, Vec.ZERO, 0, lavatearsLevel));
+        }
 
         Vec diff = posNow.sub(posBefore).asVec();
         PhysicsResult result = CollisionUtils.handlePhysics(

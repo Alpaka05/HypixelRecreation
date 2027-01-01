@@ -21,6 +21,11 @@ public class RuneableComponent extends SkyBlockItemComponent {
         CHESTPLATES,
         LEGGINGS,
         BOOTS,
-        HOES,
+        FARMING_TOOLS;
+
+        /** Whether a rune for these items fits on an item of the given kind. */
+        public boolean accepts(RuneApplicableTo item) {
+            return this == item || this == WEAPONS && item == BOWS;
+        }
     }
 }

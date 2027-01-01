@@ -11,3 +11,29 @@ items:
         color: <c>
         applicable_to: WEAPONS
         skull_texture: e02677053dc54245dac4b399d14aae21ee71a010bd9c336c8ecee1a0dbe8f58b
+  - id: LAVATEARS_RUNE
+    material: player_head
+    name: "Lavatears Rune"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Obtained very rarely from slaying"
+      - "<7>Inferno Demonlord."
+    components:
+      - id: RUNE
+        required_level: 25
+        color: <c>
+        applicable_to: BOWS
+        skull_texture: 8c8ccd5f863d82bb097b926bc5f4cca97b19f46e11b3a3a59d001adb89886773
+  - id: FIERY_BURST_RUNE
+    material: player_head
+    name: "Fiery Burst Rune"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Obtained very rarely from slaying"
+      - "<7>Inferno Demonlord."
+    components:
+      - id: RUNE
+        required_level: 25
+        color: <c>
+        applicable_to: FARMING_TOOLS
+        skull_texture: 8d620e4e3d3abfed6ad81a58a56bcd085d9e9efc803cabb21fa6c9e3969e2d2e

@@ -192,6 +192,7 @@ public class BowRegistry {
         ArrowEntityImpl arrow = new ArrowEntityImpl(player, ammunition);
         ItemAttributeHandler bow = new SkyBlockItem(player.getItemInMainHand()).getAttributeHandler();
         arrow.setPiercing(bow.hasEnchantment(EnchantmentType.PIERCING));
+        if (bow.getRuneData().getRuneType() == ItemType.LAVATEARS_RUNE) arrow.setLavatearsLevel(bow.getRuneData().getLevel());
         SkyBlockEnchantment dragonTracer = bow.getEnchantment(EnchantmentType.DRAGON_TRACER);
         if (dragonTracer != null) arrow.setDragonHomingRange(EnchantmentDragonTracer.range(dragonTracer.level()));
         return arrow;

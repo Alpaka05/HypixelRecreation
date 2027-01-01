@@ -173,5 +173,7 @@ items:
       - id: SACK
         valid_items:
           - BLOOD_RUNE
+          - LAVATEARS_RUNE
+          - FIERY_BURST_RUNE
         max_capacity: 64
         handler_id: RUNE_SACK_SACK

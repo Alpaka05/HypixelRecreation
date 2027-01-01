@@ -75,7 +75,7 @@ public final class EquipmentTestPlayer extends SkyBlockPlayer {
     }
 
     @SuppressWarnings("unchecked")
-    private static void parse(Path file) throws IOException {
+    public static void parse(Path file) throws IOException {
         for (Map<String, Object> item : (List<Map<String, Object>>) YamlFileUtils.loadYaml(file.toFile()).get("items")) {
             assertNotNull(ItemConfigParser.parseItem(item), String.valueOf(item.get("id")));
         }
