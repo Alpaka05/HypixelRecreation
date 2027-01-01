@@ -153,9 +153,10 @@ public enum BlockPlacementManager {
         this.placementSupplier = placementSupplier;
     }
 
+    /** Fire, vines and mushroom blocks have the same five sides, but they are only on or off. */
     private static boolean isWallBlock(Block block) {
         var properties = block.properties();
-        return properties.containsKey("north")
+        return "none".equals(properties.get("north"))
             && properties.containsKey("east")
             && properties.containsKey("south")
             && properties.containsKey("west")

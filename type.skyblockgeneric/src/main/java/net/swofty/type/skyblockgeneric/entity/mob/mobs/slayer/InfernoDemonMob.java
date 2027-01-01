@@ -106,9 +106,8 @@ public final class InfernoDemonMob extends SkyBlockMob {
 
     @Override
     public Text buildNameTag() {
-        return Text.of("<8>[<7>Lv{}<8>] {}{} <a>{}<f>/<a>{}<c>❤",
+        return Text.of("<8>[<7>Lv{}<8>] " + demon().colourTag + "{} <a>{}<f>/<a>{}<c>❤",
             live().level(),
-            demon().colourTag,
             demon().circledName,
             SlayerFormat.health(getHealth()),
             SlayerFormat.health(live().health()));
