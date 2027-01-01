@@ -86,8 +86,9 @@ class SpookyFestivalTest {
     }
 
     @Test
-    void chestsHoldCandyAndRarelyTheBatPersonTalisman() {
-        assertEquals(Set.of(ItemType.GREEN_CANDY, ItemType.PURPLE_CANDY, ItemType.CANDY_CORN, ItemType.BAT_PERSON_TALISMAN),
+    void chestsHoldCandyAndRarelyTheBatPersonTalismanOrACupcake() {
+        assertEquals(Set.of(ItemType.GREEN_CANDY, ItemType.PURPLE_CANDY, ItemType.CANDY_CORN, ItemType.BAT_PERSON_TALISMAN,
+                        ItemType.PET_ITEM_SPOOKY_CUPCAKE),
                 Set.copyOf(TrickOrTreat.CONTENTS.getLootTableItems()));
     }
 }

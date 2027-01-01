@@ -40,6 +40,7 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
                 data.setCandyUsed(Integer.parseInt(parts[4]));
                 data.setCandyExperience(Double.parseDouble(parts[5]));
             }
+            if (parts.length >= 7) data.setBlazeKills(Integer.parseInt(parts[6]));
             return data;
         } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
             return new PetData(0, null, null);
@@ -55,7 +56,7 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
         String skinVariant = data.getSkinVariant() == null ? "" : data.getSkinVariant();
         String heldItem = data.getHeldItem() == null ? "" : data.getHeldItem().name();
         return exp + ":" + skinId + ":" + skinVariant + ":" + heldItem
-                + ":" + data.getCandyUsed() + ":" + data.getCandyExperience();
+                + ":" + data.getCandyUsed() + ":" + data.getCandyExperience() + ":" + data.getBlazeKills();
     }
 
     @Getter
@@ -67,6 +68,7 @@ public class ItemAttributePetData extends ItemAttribute<ItemAttributePetData.Pet
         private ItemType heldItem;
         private int candyUsed;
         private double candyExperience;
+        private int blazeKills;
         private int maxLevel = 100;
 
         public PetData(double experience, ItemType skinId, String skinVariant) {

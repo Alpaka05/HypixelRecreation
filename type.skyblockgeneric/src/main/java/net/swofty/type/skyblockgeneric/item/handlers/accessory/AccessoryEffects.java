@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import net.swofty.type.skyblockgeneric.potion.Mixin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.item.handlers.anvilcombine.AnvilCombineRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.SeasonalAccessories.Season;
 import net.minestom.server.tag.Tag;
@@ -220,7 +222,8 @@ public final class AccessoryEffects {
 
     /** How much stronger the weather of an island is for the player. */
     public static double weatherMultiplier(SkyBlockPlayer player) {
-        return 1 + best(active(player), WEATHER) / 100;
+        double mixin = ActiveEffectService.hasMixin(player, Mixin.BLIZZARD) ? Mixin.WEATHER_PERCENT : 0;
+        return 1 + (best(active(player), WEATHER) + mixin) / 100;
     }
 
     public static double dropChanceMultiplier(SkyBlockPlayer player, ItemType drop) {

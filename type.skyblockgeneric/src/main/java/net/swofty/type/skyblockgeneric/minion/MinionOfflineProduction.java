@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import java.util.Arrays;
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacon;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.minestom.server.coordinate.Pos;
@@ -37,8 +39,12 @@ public final class MinionOfflineProduction {
         ItemType fuelType = fuel.getItemTypePassedIn();
         long fuelEnd = Math.clamp(fuel.getExpiry(), from, to);
 
-        work(minion, island, action, from, fuelEnd, fuelType);
-        work(minion, island, action, fuelEnd, to, null);
+        IslandBeacon beacon = minion.getBeacon();
+        long[] changes = {from, fuelEnd, Math.clamp(beacon.scorchedUntil(), from, to), Math.clamp(beacon.poweredUntil(), from, to), to};
+        Arrays.sort(changes);
+        for (int i = 1; i < changes.length; i++) {
+            work(minion, island, action, changes[i - 1], changes[i], changes[i - 1] < fuelEnd ? fuelType : null);
+        }
         BerberisInjector.produceOffline(minion, to - from);
         fuel.refresh(to);
         minion.collectCeramics();
@@ -52,7 +58,7 @@ public final class MinionOfflineProduction {
         for (int i = 0; i < SAMPLED_HARVESTS; i++) samples.add(action.rollDrops(minion, fuel, from));
 
         ItemType speedFuel = fuel == ItemType.SOLAR_PANEL ? null : fuel;
-        long actions = duration / minion.getMillisBetweenActions(minion.getSpeedPercentage(speedFuel));
+        long actions = duration / minion.getMillisBetweenActions(minion.getSpeedPercentage(speedFuel, from));
         while (actions > 0 && action.fillGap(minion, island)) actions--;
 
         double itemsPerHarvest = samples.stream().flatMap(drops -> drops.values().stream())

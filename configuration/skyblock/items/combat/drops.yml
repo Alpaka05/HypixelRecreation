@@ -406,6 +406,15 @@ items:
     rarity: LEGENDARY
     material: PLAYER_HEAD
     name: "Scorched Power Crystal"
+    lore:
+      - "<7>Powers <b>Beacons <7>for up to <3>48 hours"
+      - "<7>at a time!"
+      - ""
+      - "<7>Adds <6>+1% <7>minion speed buff and <a>+20%"
+      - "<7>profile stats to beacons fueled by this"
+      - "<7>power crystal!"
+      - ""
+      - "<7>Has a single use and can be stacked."
     components:
       - id: SELLABLE
         value: 350000.0

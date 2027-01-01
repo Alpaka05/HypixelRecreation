@@ -227,3 +227,132 @@ items:
             result:
               type: ENCHANTED_INK_PUDDLE
               amount: 1
+  - id: UPGRADE_STONE_FROST
+    material: player_head
+    name: "Wisp Upgrade Stone"
+    rarity: RARE
+    lore:
+      - "<7>Upgrades a <a>Droplet Wisp <7>pet to a"
+      - "<9>Frost Wisp <7>pet, resetting its level."
+      - ""
+      - "<e>Right-click on your wisp to upgrade it!"
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: Consumed on use
+      - id: WISP_UPGRADE
+        from: DROPLET_WISP_PET
+        to: FROST_WISP_PET
+      - id: SKULL_HEAD
+        texture: 54ea0dfb794fe9b372f5ec529fc8b8a0f077febf4b74f78972f0c82c3c186248
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "PIP"
+              - "VIK"
+              - "PIP"
+            ingredients:
+              P:
+                type: MOLTEN_POWDER
+                amount: 2
+              I:
+                type: ENCHANTED_PACKED_ICE
+                amount: 1
+              V:
+                type: INFERNO_VERTEX
+                amount: 1
+              K:
+                type: KELVIN_INVERTER
+                amount: 1
+            result:
+              type: UPGRADE_STONE_FROST
+              amount: 1
+  - id: UPGRADE_STONE_GLACIAL
+    material: player_head
+    name: "Wisp Upgrade Stone"
+    rarity: EPIC
+    lore:
+      - "<7>Upgrades a <9>Frost Wisp <7>pet to a"
+      - "<5>Glacial Wisp <7>pet, resetting its level."
+      - ""
+      - "<e>Right-click on your wisp to upgrade it!"
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: Consumed on use
+      - id: WISP_UPGRADE
+        from: FROST_WISP_PET
+        to: GLACIAL_WISP_PET
+      - id: SKULL_HEAD
+        texture: 54ea0dfb794fe9b372f5ec529fc8b8a0f077febf4b74f78972f0c82c3c186248
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "VIV"
+              - "PKP"
+              - "VIV"
+            ingredients:
+              V:
+                type: INFERNO_VERTEX
+                amount: 2
+              I:
+                type: ENCHANTED_PACKED_ICE
+                amount: 6
+              P:
+                type: MOLTEN_POWDER
+                amount: 24
+              K:
+                type: KELVIN_INVERTER
+                amount: 6
+            result:
+              type: UPGRADE_STONE_GLACIAL
+              amount: 1
+  - id: UPGRADE_STONE_SUBZERO
+    material: player_head
+    name: "Wisp Upgrade Stone"
+    rarity: LEGENDARY
+    lore:
+      - "<7>Upgrades a <5>Glacial Wisp <7>pet to a"
+      - "<6>Subzero Wisp <7>pet, resetting its level."
+      - ""
+      - "<e>Right-click on your wisp to upgrade it!"
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: Consumed on use
+      - id: WISP_UPGRADE
+        from: GLACIAL_WISP_PET
+        to: SUBZERO_WISP_PET
+      - id: SKULL_HEAD
+        texture: 54ea0dfb794fe9b372f5ec529fc8b8a0f077febf4b74f78972f0c82c3c186248
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "PAB"
+              - "VSV"
+              - "BIP"
+            ingredients:
+              P:
+                type: MOLTEN_POWDER
+                amount: 64
+              A:
+                type: INFERNO_APEX
+                amount: 1
+              B:
+                type: BLUETOOTH_RING
+                amount: 1
+              V:
+                type: INFERNO_VERTEX
+                amount: 8
+              S:
+                type: SUBZERO_INVERTER
+                amount: 1
+              I:
+                type: ENCHANTED_PACKED_ICE
+                amount: 64
+            result:
+              type: UPGRADE_STONE_SUBZERO
+              amount: 1

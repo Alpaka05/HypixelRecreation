@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.fishing.resolver;
 
+import net.swofty.type.skyblockgeneric.potion.Mixin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureSpawner;
 import lombok.experimental.UtilityClass;
 import net.minestom.server.coordinate.Pos;
@@ -148,6 +150,7 @@ public class LavaCatchResolver {
         double chance = HOTSPOT_CREATURE_CHANCE;
         if (context.hook() != null && "HOTSPOT_HOOK".equals(context.hook().getItemId())) chance += HOTSPOT_ITEM_BONUS;
         if (context.bait() != null && "HOTSPOT_BAIT".equals(context.bait().getItemId())) chance += HOTSPOT_ITEM_BONUS;
+        if (ActiveEffectService.hasMixin(context.player(), Mixin.HOTSPOT_TONIC)) chance += Mixin.HOTSPOT_CREATURE_CHANCE;
         return chance;
     }
 

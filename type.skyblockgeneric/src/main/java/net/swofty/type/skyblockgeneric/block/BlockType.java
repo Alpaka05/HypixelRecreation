@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.block;
 
+import net.swofty.type.skyblockgeneric.block.blocks.BlockBeacon;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockBrewingStand;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockCenturyCake;
 import net.swofty.type.skyblockgeneric.block.blocks.BlockChest;
@@ -23,6 +24,7 @@ public enum BlockType {
     DITTO_DECORATION(BlockDittoDecoration.class),
     TRAVEL_PORTAL(BlockTravelPortal.class),
     HOLOGRAM(BlockHologram.class),
+    BEACON(BlockBeacon.class),
     ;
 
     public final Class<? extends CustomSkyBlockBlock> clazz;

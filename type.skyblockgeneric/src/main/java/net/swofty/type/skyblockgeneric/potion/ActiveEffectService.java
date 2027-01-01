@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.potion;
 
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacons;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -82,6 +83,11 @@ public final class ActiveEffectService {
     public static ItemStatistics statistics(SkyBlockPlayer player, @Nullable LivingEntity enemy) {
         return ItemStatistics.add(active(player).statistics(enemy),
                 stored(player).cakeStatistics(System.currentTimeMillis()));
+    }
+
+    public static boolean hasMixin(SkyBlockPlayer player, Mixin mixin) {
+        ActiveEffects effects = active(player);
+        return effects.getGodPotionMs() > 0 && effects.getMixins().containsKey(mixin);
     }
 
     /** Dodge and Agility each give mob attacks their own chance to miss. */
@@ -170,6 +176,8 @@ public final class ActiveEffectService {
                 wanted.merge(vanilla, effect.type().getVanillaAmplifier(effect.level()), (a, b) -> a > b ? a : b);
             }
         }
+        IslandBeacons.vanillaEffects(player).forEach((effect, amplifier) ->
+                wanted.merge(effect, amplifier, (a, b) -> a > b ? a : b));
         for (PotionEffect effect : List.copyOf(shown.keySet())) {
             if (!wanted.containsKey(effect)) {
                 player.removeEffect(effect);

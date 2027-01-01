@@ -162,3 +162,27 @@ recipes:
     hotm: 10
     seconds: 86400
     ingredients: { GLACITE_LANTERN: 1, CAGED_WISP: 1, PERFECT_PLATE: 1, EVERBURNING_FLAME: 1, ENCHANTED_EMERALD_BLOCK: 8 }
+  - item: POWER_CRYSTAL
+    hotm: 2
+    seconds: 7200
+    ingredients: { STARFALL: 256 }
+  - item: BEACON_2
+    hotm: 2
+    collection: { item: MITHRIL, tier: 9 }
+    seconds: 72000
+    ingredients: { REFINED_MITHRIL: 5, BEACON_1: 1 }
+  - item: BEACON_3
+    hotm: 3
+    collection: { item: MITHRIL, tier: 9 }
+    seconds: 108000
+    ingredients: { REFINED_MITHRIL: 10, BEACON_2: 1 }
+  - item: BEACON_4
+    hotm: 4
+    collection: { item: MITHRIL, tier: 9 }
+    seconds: 144000
+    ingredients: { REFINED_MITHRIL: 20, BEACON_3: 1, PLASMA: 1 }
+  - item: BEACON_5
+    hotm: 5
+    collection: { item: MITHRIL, tier: 9 }
+    seconds: 180000
+    ingredients: { BEACON_4: 1, REFINED_MITHRIL: 40, PLASMA: 5 }

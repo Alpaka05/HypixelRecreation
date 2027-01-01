@@ -19,6 +19,7 @@ public class GUIShopAgnes extends SeasonalShopView {
         attachUpgrade(ItemType.WITCH_ARTIFACT, ItemType.WITCH_RING,
                 new ItemShopPrice(ItemType.SMOLDERING_EMBERS, 64), new ItemShopPrice(ItemType.SPELL_SOOT, 64),
                 new ItemShopPrice(ItemType.GELATINOUS_GLOOP, 64));
+        attach(ItemType.PIG_BRAIN_MIXIN, new ItemShopPrice(ItemType.FROG_LEGS, 128));
         attachPet(ItemType.WITCH_PET, Rarity.COMMON, new ItemShopPrice(ItemType.FESTERING_FLY, 64));
     }
 }

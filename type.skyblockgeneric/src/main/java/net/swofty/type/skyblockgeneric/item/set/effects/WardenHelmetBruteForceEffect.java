@@ -32,13 +32,9 @@ public final class WardenHelmetBruteForceEffect extends ArmorSetEffect {
         return ItemStatistics.add(total, ItemStatistics.builder().withMultiplicative(SPEED, 0.5).build());
     }
 
+    /** Partial steps count as well. */
     @Override
-    public float modifyOutgoingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        double speed = context.player().getStatistics().allStatistics().getOverall(SPEED);
-        return (float) (damage * damageMultiplier(speed));
-    }
-
-    static double damageMultiplier(double halvedSpeed) {
-        return 1 + 0.2 * Math.floor(Math.max(0, halvedSpeed) / 25);
+    public double additiveDamage(ArmorSetContext context, SkyBlockMob mob) {
+        return 20 * Math.max(0, context.player().getStatistics().allStatistics().getOverall(SPEED)) / 25;
     }
 }

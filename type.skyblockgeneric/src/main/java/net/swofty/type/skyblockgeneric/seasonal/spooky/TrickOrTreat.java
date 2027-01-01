@@ -22,12 +22,13 @@ public class TrickOrTreat {
     /** Hypixel does not publish the chance to find a chest nor how long it stays. */
     private static final double CHEST_CHANCE = 0.01;
     private static final Duration CHEST_LIFETIME = Duration.ofMinutes(1);
-    /** The candy of a Trick or Treater and the odds of the other item Hypixel calls "dropped rarely", the Lucky Hoof. */
+    /** The candy of a Trick or Treater and the odds of the other item Hypixel calls "dropped rarely", the Lucky Hoof. Those of the Spooky Cupcake are not published. */
     static final SkyBlockLootTable CONTENTS = new MobLootTable("TRICK_OR_TREAT_CHEST",
             new MobLootTable.Drop(ItemType.GREEN_CANDY, 8, 100, BestiaryDropRarity.COMMON),
             new MobLootTable.Drop(ItemType.PURPLE_CANDY, 1, 50, BestiaryDropRarity.UNCOMMON),
             new MobLootTable.Drop(ItemType.CANDY_CORN, 1, 3.13, BestiaryDropRarity.RARE),
-            new MobLootTable.Drop(ItemType.BAT_PERSON_TALISMAN, 1, 1, BestiaryDropRarity.RARE));
+            new MobLootTable.Drop(ItemType.BAT_PERSON_TALISMAN, 1, 1, BestiaryDropRarity.RARE),
+            new MobLootTable.Drop(ItemType.PET_ITEM_SPOOKY_CUPCAKE, 1, 1, BestiaryDropRarity.RARE));
 
     /** What the chance to find a Trick or Treat Chest is multiplied with for this player. */
     public static double chestChanceMultiplier(SkyBlockPlayer player) {

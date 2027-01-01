@@ -119,3 +119,180 @@ items:
       - id: ENCHANTED
       - id: PET_ITEM
         statistics: {critical_damage: 15}
+  - id: PET_ITEM_LUCKY_CLOVER
+    material: lily_pad
+    name: "Lucky Clover"
+    rarity: EPIC
+    components:
+      - id: ENCHANTED
+      - id: PET_ITEM
+        statistics: {overbloom: 7}
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: FISHING
+            pattern:
+              - "EEE"
+              - "ECE"
+              - "EEE"
+            ingredients:
+              E:
+                type: ENCHANTED_EMERALD
+                amount: 32
+              C:
+                type: LUCKY_CLOVER_CORE
+                amount: 1
+            result:
+              type: PET_ITEM_LUCKY_CLOVER
+              amount: 1
+  - id: POIGNANT_LUCKY_CLOVER
+    material: big_dripleaf
+    name: "Poignant Lucky Clover"
+    rarity: LEGENDARY
+    components:
+      - id: ENCHANTED
+      - id: PET_ITEM
+        statistics: {overbloom: 13}
+  - id: PET_ITEM_SPOOKY_CUPCAKE
+    material: player_head
+    name: "Spooky Cupcake"
+    rarity: UNCOMMON
+    components:
+      - id: SKULL_HEAD
+        texture: 497ad99d53aacce6b7a84d874e67b8c56fadedfdf6a2565c7626cefbfc30c351
+      - id: PET_ITEM
+        statistics: {strength: 30, speed: 20}
+  - id: HEPHAESTUS_RELIC
+    material: player_head
+    name: "Hephaestus Relic"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: 769cd5350a65e7b289027058d2ffd9d82fdaf88408c82d4dbd5b5b5d3262a320
+      - id: PET_ITEM
+        all_statistics_percent: 50
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " R "
+              - "RAR"
+            ingredients:
+              R:
+                type: MINOS_RELIC
+                amount: 1
+              A:
+                type: HEPHAESTUS_ANVIL
+                amount: 1
+            result:
+              type: HEPHAESTUS_RELIC
+              amount: 1
+  - id: HEPHAESTUS_REMEDIES
+    material: player_head
+    name: "Hephaestus Remedies"
+    rarity: LEGENDARY
+    components:
+      - id: SKULL_HEAD
+        texture: e0c0f2fe2cc8e729881fa824cd95f1b2c14bd4b1a1eb9e94fe4ddc6d4d34aeb5
+      - id: PET_ITEM
+        percent_statistics: {strength: 100}
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - " R "
+              - "RAR"
+            ingredients:
+              R:
+                type: ANTIQUE_REMEDIES
+                amount: 1
+              A:
+                type: HEPHAESTUS_ANVIL
+                amount: 1
+            result:
+              type: HEPHAESTUS_REMEDIES
+              amount: 1
+  - id: ZOG_ANVIL
+    material: player_head
+    name: "Zog Anvil"
+    rarity: RARE
+    lore:
+      - "<7>Used in crafting to upgrade pet"
+      - "<7>items purchased from <9>Zog<7>."
+      - ""
+      - "<7>Can also be used to craft the"
+      - "<5>Hephaestus Anvil<7>."
+    components:
+      - id: SKULL_HEAD
+        texture: ab712b0e82bb8ba18a028f15650e43e13354dbe22932553d6b5d6616e635107b
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "CCC"
+              - " F "
+              - "CCC"
+            ingredients:
+              C:
+                type: ANCIENT_CLAW
+                amount: 16
+              F:
+                type: GRIFFIN_FEATHER
+                amount: 16
+            result:
+              type: ZOG_ANVIL
+              amount: 1
+  - id: HEPHAESTUS_ANVIL
+    material: player_head
+    name: "Hephaestus Anvil"
+    rarity: EPIC
+    lore:
+      - "<7>Used in crafting to upgrade pet"
+      - "<7>items dropped from <2>Mythological"
+      - "<7>mobs."
+    components:
+      - id: TRACKED_UNIQUE
+      - id: SKULL_HEAD
+        texture: 588a159e75dc625805393bf6c75870db9a59a4b16e54d81a548750f8c6c99599
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: COMBAT
+            pattern:
+              - "FGF"
+              - " Z "
+              - "CMC"
+            ingredients:
+              F:
+                type: BRAIDED_GRIFFIN_FEATHER
+                amount: 1
+              G:
+                type: ENCHANTED_GOLD_BLOCK
+                amount: 64
+              Z:
+                type: ZOG_ANVIL
+                amount: 1
+              C:
+                type: ENCHANTED_ANCIENT_CLAW
+                amount: 64
+              M:
+                type: MYTHOS_FRAGMENT
+                amount: 32
+            result:
+              type: HEPHAESTUS_ANVIL
+              amount: 1
+  - id: MYTHOS_FRAGMENT
+    material: player_head
+    name: "Mythos Fragment"
+    rarity: RARE
+    lore:
+      - "<7>Drops rarely from <e>Griffin Burrows"
+      - "<7>during Diana's <2>Mythological Ritual<7>."
+    components:
+      - id: SELLABLE
+        value: 25000
+      - id: SKULL_HEAD
+        texture: 7c5e2923b44d7c8fe725735c3415d40cfc95b8d70df115f5633551ecb1ae65e4

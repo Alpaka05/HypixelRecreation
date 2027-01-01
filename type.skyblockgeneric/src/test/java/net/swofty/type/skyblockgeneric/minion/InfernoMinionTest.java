@@ -48,9 +48,9 @@ class InfernoMinionTest {
     @Test
     void fuelMultipliesTheSpeedOfRisingCelsius() {
         IslandMinionData.IslandMinion minion = place(1);
-        assertEquals(18, minion.getSpeedPercentage(null));
-        assertEquals(118 * 11 - 100, minion.getSpeedPercentage(ItemType.INFERNO_FUEL_BLAZE_ROD));
-        assertEquals(118 * 21 - 100, minion.getSpeedPercentage(ItemType.INFERNO_HYPERGOLIC_BLAZE_ROD));
+        assertEquals(18, minion.getSpeedPercentage(null, 0));
+        assertEquals(118 * 11 - 100, minion.getSpeedPercentage(ItemType.INFERNO_FUEL_BLAZE_ROD, 0));
+        assertEquals(118 * 21 - 100, minion.getSpeedPercentage(ItemType.INFERNO_HYPERGOLIC_BLAZE_ROD, 0));
     }
 
     @Test

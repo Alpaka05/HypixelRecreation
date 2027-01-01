@@ -184,3 +184,47 @@ items:
       - id: SELLABLE
         value: 1000.0
       - id: NOT_FINISHED_YET
+  - id: BLAZETEKK_HAM_RADIO
+    material: PLAYER_HEAD
+    name: "Blazetekk™ Ham Radio"
+    rarity: LEGENDARY
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Blazetekk™ Ham Radio"
+      - id: SKULL_HEAD
+        texture: 11398300d02512a7bebc0f9d7a12d67cdf885c9144b38946944d9ef4202c3836
+      - id: INTERACTABLE
+        handler_id: HAM_RADIO_INTERACT
+      - id: LORE_UPDATE
+        handler_id: HAM_RADIO
+      - id: TRACKED_UNIQUE
+      - id: MUSEUM
+        museum_category: WEAPONS
+        game_stage: PROFESSIONAL
+        donation_xp: 16
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 6
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "PVP"
+              - "PLP"
+              - "PVP"
+            ingredients:
+              P:
+                type: MOLTEN_POWDER
+                amount: 16
+              V:
+                type: INFERNO_VERTEX
+                amount: 12
+              L:
+                type: ENCHANTED_REDSTONE_LAMP
+                amount: 64
+            result:
+              type: BLAZETEKK_HAM_RADIO
+              amount: 1

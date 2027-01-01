@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.lion.FirstPounceAbility;
 import lombok.NonNull;
 import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -65,6 +66,7 @@ public class EnchantmentTripleStrike implements Ench, EnchFromTable, EventBasedE
         if (!(receiver instanceof SkyBlockMob mob) || mob.getHitsBy(causer.getUuid()) >= BOOSTED_HITS) {
             return ItemStatistics.empty();
         }
-        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, level * 10D).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE,
+                level * 10D * FirstPounceAbility.multiplier(causer)).build();
     }
 }

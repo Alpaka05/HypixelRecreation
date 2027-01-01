@@ -47,7 +47,9 @@ public final class CentauriBlazeSetup {
     private static final List<Supply> SUPPLIES = List.of(
             new Supply(ItemType.WITHER_CLOAK, 1), new Supply(ItemType.WAND_OF_ATONEMENT, 1),
             new Supply(ItemType.SOS_FLARE, 1), new Supply(ItemType.PLASMAFLUX_POWER_ORB, 1),
-            new Supply(ItemType.WEIRDER_TUBA, 1), new Supply(ItemType.WISPS_ICE_FLAVORED_WATER, 16));
+            new Supply(ItemType.BLAZETEKK_HAM_RADIO, 1), new Supply(ItemType.WEIRDER_TUBA, 1),
+            new Supply(ItemType.WISPS_ICE_FLAVORED_WATER, 16), new Supply(ItemType.BEACON_5, 1),
+            new Supply(ItemType.SCORCHED_POWER_CRYSTAL, 8));
     private static final ItemType PET = ItemType.GOLDEN_DRAGON_PET;
     private static final long EFFECT_DURATION_MS = 24 * 3_600_000L;
 
@@ -123,6 +125,7 @@ public final class CentauriBlazeSetup {
             pets.addPet(pet);
         }
         CentauriItemMaximizer.maximize(player, pet);
+        pet.getAttributeHandler().getPetData().setHeldItem(ItemType.HEPHAESTUS_REMEDIES);
         pets.setEnabled(PET, true);
         pets.updatePetEntityImpl(player);
     }

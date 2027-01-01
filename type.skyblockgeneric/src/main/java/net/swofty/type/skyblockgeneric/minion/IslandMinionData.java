@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacon;
 import lombok.AccessLevel;
 import net.swofty.type.skyblockgeneric.item.components.InfernoFuelComponent;
 import lombok.Getter;
@@ -35,6 +36,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class IslandMinionData {
     private final SkyBlockIsland island;
     private final List<IslandMinion> minions = new CopyOnWriteArrayList<>();
+    @Setter
+    private volatile IslandBeacon beacon = IslandBeacon.NONE;
 
     public IslandMinionData(SkyBlockIsland island) {
         this.island = island;
@@ -258,11 +261,15 @@ public class IslandMinionData {
         public int getSpeedPercentage() {
             ItemType fuel = getFuelExtension().refresh(System.currentTimeMillis())
                     ? getFuelExtension().getItemTypePassedIn() : null;
-            return getSpeedPercentage(fuel == ItemType.SOLAR_PANEL && !isDaytime() ? null : fuel);
+            return getSpeedPercentage(fuel == ItemType.SOLAR_PANEL && !isDaytime() ? null : fuel, System.currentTimeMillis());
         }
 
-        public int getSpeedPercentage(@Nullable ItemType activeFuel) {
-            int percentageSpeedIncrease = isMithrilInfusion() ? 10 : 0;
+        public IslandBeacon getBeacon() {
+            return siblings == null ? IslandBeacon.NONE : siblings.beacon;
+        }
+
+        public int getSpeedPercentage(@Nullable ItemType activeFuel, long time) {
+            int percentageSpeedIncrease = (isMithrilInfusion() ? 10 : 0) + getBeacon().minionSpeed(time);
 
             if (activeFuel != null) {
                 percentageSpeedIncrease += (int) new SkyBlockItem(activeFuel).getComponent(MinionFuelComponent.class).getFuelPercentage();

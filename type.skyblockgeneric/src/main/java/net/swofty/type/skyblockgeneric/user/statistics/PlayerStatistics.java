@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.type.skyblockgeneric.harp.HarpSongs;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryMovement;
@@ -993,8 +994,18 @@ public class PlayerStatistics {
         if (player.isSpeedManaged()) return;
         double speed = Math.min(statistics.getBase(ItemStatistic.SPEED) * statistics.getAdditive(ItemStatistic.SPEED)
                 * statistics.getMultiplicative(ItemStatistic.SPEED),
-                ItemStatistic.SPEED.getCap() + ArmorSetEffectDispatcher.getSpeedCapBonus(player));
+                speedCap(player));
         player.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue((float) (speed / 1000));
+    }
+
+    static double speedCap(SkyBlockPlayer player) {
+        double cap = ItemStatistic.SPEED.getCap() + ArmorSetEffectDispatcher.getSpeedCapBonus(player);
+        for (SkyBlockItem pet : player.getPetData().getActivePets()) {
+            Rarity rarity = pet.getAttributeHandler().getRarity();
+            int level = pet.getAttributeHandler().getPetData().getAsLevel(rarity);
+            for (PetAbility ability : player.getPetData().getAbilities(pet)) cap += ability.getSpeedCapBonus(rarity, level);
+        }
+        return cap;
     }
 
     public static void speedLoop() {

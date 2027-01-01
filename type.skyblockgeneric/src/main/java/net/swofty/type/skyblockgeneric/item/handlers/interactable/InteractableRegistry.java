@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.interactable;
 
+import net.swofty.type.skyblockgeneric.item.handlers.HamRadios;
 import net.swofty.type.skyblockgeneric.autopet.Autopet;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryBagService;
 import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
@@ -149,6 +150,8 @@ public class InteractableRegistry {
         ).build());
         register("GOD_POTION_INTERACT", InteractableItemConfig.builder().rightClickHandler(Consumables::drinkGodPotion).build());
         register("MIXIN_INTERACT", InteractableItemConfig.builder().rightClickHandler(Consumables::drinkMixin).build());
+        register("HAM_RADIO_INTERACT", InteractableItemConfig.builder().rightClickHandler(HamRadios::switchChannel)
+                .leftClickHandler(HamRadios::switchChannel).build());
         register("GUMMY_POLAR_BEAR_INTERACT", InteractableItemConfig.builder().rightClickHandler(
                 (player, _) -> Consumables.eatGummyBear(player)).build());
         register("BOOSTER_COOKIE_INTERACT", InteractableItemConfig.builder().rightClickHandler(

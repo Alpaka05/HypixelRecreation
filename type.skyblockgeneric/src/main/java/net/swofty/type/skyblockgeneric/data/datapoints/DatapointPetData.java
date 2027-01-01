@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.data.datapoints;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import java.util.concurrent.ConcurrentHashMap;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -152,7 +153,7 @@ public class DatapointPetData extends SkyBlockDatapoint<DatapointPetData.UserPet
             if (pet.getAttributeHandler().getPetData().getAsLevel(pet.getAttributeHandler().getRarity()) < 200) return 0;
             SkillCategories skill = pet.getComponent(PetComponent.class).getSkillCategory();
             return (int) petsMap.keySet().stream()
-                    .filter(other -> other != pet)
+                    .filter(other -> other != pet && !WispPets.isWisp(other))
                     .filter(other -> other.getComponent(PetComponent.class).getSkillCategory() == skill)
                     .filter(other -> other.getAttributeHandler().getPetData()
                             .isMaxLevel(other.getAttributeHandler().getRarity()))

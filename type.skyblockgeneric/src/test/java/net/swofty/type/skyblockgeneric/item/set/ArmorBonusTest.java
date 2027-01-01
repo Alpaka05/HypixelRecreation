@@ -211,7 +211,7 @@ class ArmorBonusTest {
         SlayerMinionMob mob = mob(EntityType.ZOMBIE, MobType.UNDEAD);
         wear(ItemType.WARDEN_HELMET);
         assertEquals(50, stat(ItemStatistic.SPEED), 1e-6);
-        assertEquals(140, ArmorSetEffectDispatcher.modifyOutgoingDamage(player, mob, 100), 1e-3);
+        assertEquals(40, ArmorSetEffectDispatcher.additiveDamage(player, mob), 1e-3);
     }
 
     @Test

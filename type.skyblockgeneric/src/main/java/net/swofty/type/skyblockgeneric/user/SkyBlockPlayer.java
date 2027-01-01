@@ -1354,7 +1354,11 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public double reduceTrueDamage(double damage) {
-        double trueDefense = Math.max(0, getStatistics().allStatistics().getOverall(ItemStatistic.TRUE_DEFENSE));
+        return reduceTrueDamage(damage, 0);
+    }
+
+    public double reduceTrueDamage(double damage, double bonusTrueDefense) {
+        double trueDefense = Math.max(0, getStatistics().allStatistics().getOverall(ItemStatistic.TRUE_DEFENSE) + bonusTrueDefense);
         return damage * 100 / (100 + trueDefense);
     }
 

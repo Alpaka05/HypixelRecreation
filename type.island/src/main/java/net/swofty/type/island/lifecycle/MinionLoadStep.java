@@ -1,5 +1,9 @@
 package net.swofty.type.island.lifecycle;
 
+import net.swofty.commons.data.SwoftyData;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacons;
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacon;
 import net.swofty.type.skyblockgeneric.minion.IslandMinionData;
 import net.swofty.type.skyblockgeneric.minion.MinionOfflineProduction;
 import net.swofty.type.skyblockgeneric.user.island.IslandLifecycleContext;
@@ -26,6 +30,7 @@ public class MinionLoadStep implements IslandLifecycleStep {
         Map<String, Object> rawData = (Map<String, Object>) context.island().getDatabase().get("minions", Map.of());
         IslandMinionData minionData = IslandMinionData.deserialize(rawData, context.island());
 
+        minionData.setBeacon(beacon(context));
         context.island().setMinionData(minionData);
 
         long lastSaved = context.island().getLastSaved();
@@ -42,5 +47,14 @@ public class MinionLoadStep implements IslandLifecycleStep {
             }
             minion.spawnMinion(context.island().getIslandInstance());
         });
+    }
+
+    /** Guests can load an island while none of its owners is online. */
+    private static IslandBeacon beacon(IslandLifecycleContext context) {
+        if (!context.onlineMembers().isEmpty()) return IslandBeacons.of(context.onlineMembers().getFirst());
+        if (context.memberProfiles().isEmpty()) return IslandBeacon.NONE;
+        String stored = SwoftyData.profile().get(context.memberProfiles().getFirst(),
+                SkyBlockDataHandler.Data.ISLAND_BEACON.coopField());
+        return stored == null ? IslandBeacon.NONE : IslandBeacon.deserialize(stored);
     }
 }

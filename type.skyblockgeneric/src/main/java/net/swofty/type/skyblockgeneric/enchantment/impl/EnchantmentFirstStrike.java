@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.lion.FirstPounceAbility;
 import lombok.NonNull;
 import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -65,6 +66,7 @@ public class EnchantmentFirstStrike implements Ench, EnchFromTable, EventBasedEn
     @Override
     public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
         if (!(receiver instanceof SkyBlockMob mob) || mob.getHitsBy(causer.getUuid()) > 0) return ItemStatistics.empty();
-        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE, BONUSES[level - 1]).build();
+        return ItemStatistics.builder().withAdditivePercentage(ItemStatistic.DAMAGE,
+                BONUSES[level - 1] * FirstPounceAbility.multiplier(causer)).build();
     }
 }

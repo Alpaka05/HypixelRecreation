@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.lore;
 
+import net.swofty.type.skyblockgeneric.item.handlers.HamRadios;
 import net.swofty.type.skyblockgeneric.accessory.SpiderRelics;
 import net.swofty.type.skyblockgeneric.community.project.Memento;
 import net.swofty.type.skyblockgeneric.garden.VinylSet;
@@ -77,6 +78,7 @@ public class LoreRegistry {
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
         register("MAGIC_8_BALL", new LoreConfig((_, _) -> SeasonalAccessories.lore(), null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
+        register("HAM_RADIO", new LoreConfig(HamRadios::lore, null));
         register("ACCESSORY_TOGGLE", new LoreConfig(AccessoryToggle::lore, null,
                 LoreConfig.LoreConfigLocation.AFTER_ABILITY));
     }

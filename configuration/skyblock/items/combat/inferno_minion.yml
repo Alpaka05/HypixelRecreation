@@ -4,6 +4,9 @@ items:
     name: "Crude Gabagool"
     rarity: UNCOMMON
     components:
+      - id: PET_FOOD
+        experience: 100
+        gabagool: true
       - id: SKULL_HEAD
         texture: "7e6564bbfa749c9e0ef3ac2a3f2110139a55944841d10735cf900d1e29039418"
   - id: VERY_CRUDE_GABAGOOL
@@ -11,6 +14,9 @@ items:
     name: "Very Crude Gabagool"
     rarity: RARE
     components:
+      - id: PET_FOOD
+        experience: 19200
+        gabagool: true
       - id: SKULL_HEAD
         texture: "7717933c40fbf936aa9288513efe19bda4601efc0e4ecad2e023b0c1d28444b"
       - id: CRAFTABLE
@@ -33,6 +39,9 @@ items:
     name: "Fuel Gabagool"
     rarity: RARE
     components:
+      - id: PET_FOOD
+        experience: 3200
+        gabagool: true
       - id: SKULL_HEAD
         texture: "b000aad6388ca47cb6f6cfc88d785671bd4780a850106ef47f2a8a2c3f35b3b1"
       - id: CRAFTABLE
@@ -74,6 +83,9 @@ items:
     name: "Heavy Gabagool"
     rarity: EPIC
     components:
+      - id: PET_FOOD
+        experience: 102400
+        gabagool: true
       - id: SKULL_HEAD
         texture: "704e0ac81e608c5605b505d4e9cd6e75397332c912c1ff8f79afe170f38b7a78"
       - id: CRAFTABLE
@@ -99,6 +111,9 @@ items:
     name: "Hypergolic Gabagool"
     rarity: LEGENDARY
     components:
+      - id: PET_FOOD
+        experience: 3276800
+        gabagool: true
       - id: SKULL_HEAD
         texture: "244489c2432efa89e56411178e60ddde43a654974ad45d13996d48594deea399"
       - id: CRAFTABLE

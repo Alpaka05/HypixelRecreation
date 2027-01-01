@@ -1,5 +1,6 @@
 package net.swofty.type.dwarvenmines.forge;
 
+import java.util.stream.IntStream;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.instance.Instance;
@@ -80,7 +81,9 @@ class ForgeTest {
             @Override
             public ItemCollection[] getCollections() {
                 return new ItemCollection[]{new ItemCollection(ItemType.HARD_STONE, new ItemCollectionReward(50),
-                        new ItemCollectionReward(1000), new ItemCollectionReward(5000), new ItemCollectionReward(50_000))};
+                        new ItemCollectionReward(1000), new ItemCollectionReward(5000), new ItemCollectionReward(50_000)),
+                        new ItemCollection(ItemType.MITHRIL, IntStream.of(50, 250, 1_000, 2_500, 5_000, 10_000, 250_000,
+                                500_000, 1_000_000).mapToObj(ItemCollectionReward::new).toArray(ItemCollectionReward[]::new))};
             }
         });
     }

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.set.effects;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.blaze.BlingArmorAbility;
 import net.minestom.server.entity.attribute.Attribute;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
@@ -47,9 +48,10 @@ abstract class BlazingAuraEffect extends ArmorSetEffect {
     public void onSecond(ArmorSetContext context) {
         SkyBlockPlayer player = context.player();
         int cap = damageCap(player.getCollection().get(ItemType.BLAZE_ROD));
+        double multiplier = BlingArmorAbility.auraMultiplier(player);
         for (SkyBlockMob mob : AbilityDamage.mobsWithin(player.getInstance(), player.getPosition(), RADIUS)) {
             double damage = baseDamage + mob.getAttributeValue(Attribute.MAX_HEALTH) * HEALTH_SHARE;
-            AttackService.applyMagicHit(player, mob, (float) Math.min(cap, damage));
+            AttackService.applyMagicHit(player, mob, (float) (Math.min(cap, damage) * multiplier));
             affect(mob);
         }
     }

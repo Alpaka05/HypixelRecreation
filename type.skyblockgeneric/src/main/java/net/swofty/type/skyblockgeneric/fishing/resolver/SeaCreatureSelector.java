@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.fishing.resolver;
 
+import net.swofty.type.skyblockgeneric.potion.Mixin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.swofty.commons.skyblock.item.ItemType;
@@ -116,6 +118,9 @@ public final class SeaCreatureSelector {
     private static double categoryBonus(FishingContext context, LuckyCategory category, Set<ItemType> wornItems) {
         double bonus = tagBonuses(context).stream()
                 .mapToDouble(bonuses -> bonuses.getOrDefault(category.name(), 0D)).sum();
+        if (category == LuckyCategory.HOTSPOT && ActiveEffectService.hasMixin(context.player(), Mixin.HOTSPOT_TONIC)) {
+            bonus += Mixin.HOTSPOT_CREATURE_CHANCE;
+        }
         return category == LuckyCategory.SHARK
                 ? bonus + festivalFisherBonus(ArmorSetRegistry.SHARK_SCALE.getWornPieceCount(wornItems))
                 : bonus;

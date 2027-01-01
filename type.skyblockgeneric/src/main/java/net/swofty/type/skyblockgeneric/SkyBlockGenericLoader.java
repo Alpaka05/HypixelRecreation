@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric;
 
+import net.swofty.type.skyblockgeneric.item.handlers.HamRadios;
 import net.swofty.type.skyblockgeneric.accessory.AccessoryRegistry;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
 import net.swofty.type.skyblockgeneric.deployable.Deployables;
@@ -396,6 +397,7 @@ public record SkyBlockGenericLoader(HypixelTypeLoader typeLoader) {
         net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryPassives.start();
         ActiveEffectService.start(MinecraftServer.getSchedulerManager());
         Deployables.start(MinecraftServer.getSchedulerManager());
+        HamRadios.start(MinecraftServer.getSchedulerManager());
 
         // Start repeaters
         SkyBlockScoreboard.start();

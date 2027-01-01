@@ -12,7 +12,16 @@ import java.util.List;
 public interface PetAbility {
     String getName();
 
+    default String getName(Rarity rarity) {
+        return getName();
+    }
+
     List<String> getDescription(Rarity rarity, int level);
+
+    /** For abilities that also describe what this one pet has achieved. */
+    default List<String> getDescription(SkyBlockItem pet, Rarity rarity, int level) {
+        return getDescription(rarity, level);
+    }
 
     /**
      * Computes the statistics granted by this pet ability.
@@ -40,6 +49,10 @@ public interface PetAbility {
      */
     default ItemStatistics getStatistics(SkyBlockPlayer player, Rarity rarity, int level) {
         return ItemStatistics.empty();
+    }
+
+    default double getSpeedCapBonus(Rarity rarity, int level) {
+        return 0;
     }
 
     default double getSuperpairsUltraRareBookMultiplier(SkyBlockPlayer player, Rarity rarity, int level) {
