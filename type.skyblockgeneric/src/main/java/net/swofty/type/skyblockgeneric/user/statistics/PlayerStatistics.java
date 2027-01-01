@@ -124,6 +124,9 @@ public class PlayerStatistics {
     private double manaRegenerationPercentBonus;
     @Getter
     private ItemStatistics accessoryStatistics = ItemStatistics.builder().build();
+    /** As of the last {@link #updateAccessoryStatistics}, for what asks with every hit. */
+    @Getter
+    private volatile int accessoryPower;
     @Getter
     private volatile Set<ItemType> activeAccessories = Set.of();
     @Getter
@@ -354,8 +357,9 @@ public class PlayerStatistics {
     }
 
     private ItemStatistics applyArmorConversions(ItemStatistics total) {
-        for (ArmorSetRegistry registry : getWornArmorSets()) {
-            ArmorSetContext context = ArmorSetContext.of(registry, player);
+        Set<ItemType> wornItems = ArmorSetContext.getWornItems(player);
+        for (ArmorSetRegistry registry : ArmorSetRegistry.getWornSets(wornItems)) {
+            ArmorSetContext context = new ArmorSetContext(registry, player, wornItems, registry.getWornPieceCount(wornItems));
             for (ArmorSetEffect effect : registry.getEffects()) {
                 if (effect.isActive(context)) total = effect.convertStatistics(context, total);
             }
@@ -643,7 +647,7 @@ public class PlayerStatistics {
     }
 
     public void updateAccessoryStatistics() {
-        int accessoryPower = player.getMagicalPower();
+        accessoryPower = player.getMagicalPower();
         List<SkyBlockItem> accessories = player.getEffectiveAccessories();
         ItemStatistics total = ItemStatistics.add(tuningStatistics(),
                 player.getAccessoryPowers().getSelected().statistics(accessoryPower));

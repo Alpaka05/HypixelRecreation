@@ -23,7 +23,7 @@ public final class EnchantmentCayenne extends StandardEnchantment implements Pla
 
     @Override
     public ItemStatistics getStatistics(SkyBlockPlayer player, int level) {
-        int magicalPower = player.getMagicalPower();
+        int magicalPower = player.getStatistics().getAccessoryPower();
         int digits = magicalPower == 0 ? 0 : String.valueOf(magicalPower).length();
         return ItemStatistics.builder()
                 .withBase(ItemStatistic.HEALTH, level * 0.2 * digits)

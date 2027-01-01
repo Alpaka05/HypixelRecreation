@@ -444,6 +444,16 @@ public enum ItemType {
 
   BEACH_DYE,
 
+  BEACON_1,
+
+  BEACON_2,
+
+  BEACON_3,
+
+  BEACON_4,
+
+  BEACON_5,
+
   BEADY_EYES,
 
   BEASTMASTER_CREST_COMMON,
@@ -594,6 +604,8 @@ public enum ItemType {
 
   BLAZEN_SPHERE,
 
+  BLAZETEKK_HAM_RADIO,
+
   BLAZE_ASHES,
 
   BLAZE_BELT,
@@ -623,6 +635,8 @@ public enum ItemType {
   BLESSED_BAIT,
 
   BLESSED_FRUIT,
+
+  BLIZZARD_BOTTLE,
 
   BLOCK_DATA_TOOL,
 
@@ -1598,6 +1612,8 @@ public enum ItemType {
 
   DEDICATION_I,
 
+  DEEPTERROR_MIXIN,
+
   DEEP_ROOT,
 
   DEEP_SEA_ORB,
@@ -1801,6 +1817,8 @@ public enum ItemType {
   DRAGON_SCALE,
 
   DRAGON_SHORTBOW,
+
+  DROPLET_WISP_PET,
 
   DROPPER,
 
@@ -2752,6 +2770,8 @@ public enum ItemType {
 
   FROG_PET,
 
+  FROST_WISP_PET,
+
   FROZEN_BAIT,
 
   FROZEN_BAUBLE,
@@ -2865,6 +2885,8 @@ public enum ItemType {
   GLACIAL_SCYTHE,
 
   GLACIAL_TALISMAN,
+
+  GLACIAL_WISP_PET,
 
   GLACITE,
 
@@ -3330,6 +3352,12 @@ public enum ItemType {
 
   HEMOVIBE,
 
+  HEPHAESTUS_ANVIL,
+
+  HEPHAESTUS_RELIC,
+
+  HEPHAESTUS_REMEDIES,
+
   HERMIT_CRAB_PET,
 
   HIGH_CLASS_ARCHFIEND_DICE,
@@ -3400,6 +3428,8 @@ public enum ItemType {
 
   HOTSPOT_TALISMAN,
 
+  HOTSPOT_TONIC_MIXIN,
+
   HOTSPOT_WATER_ORB,
 
   HOT_AURORA_BOOTS,
@@ -3411,6 +3441,8 @@ public enum ItemType {
   HOT_AURORA_LEGGINGS,
 
   HOT_BAIT,
+
+  HOT_CHOCOLATE_MIXIN,
 
   HOT_CRIMSON_BOOTS,
 
@@ -4446,6 +4478,8 @@ public enum ItemType {
 
   MUSEUM_PORTAL,
 
+  MUSHED_MUSHROOM_MIXIN,
+
   MUSHROOM,
 
   MUSHROOM_BOOTS,
@@ -4475,6 +4509,8 @@ public enum ItemType {
   MYTHOS_BOOTS,
 
   MYTHOS_CHESTPLATE,
+
+  MYTHOS_FRAGMENT,
 
   MYTHOS_HELMET,
 
@@ -4932,7 +4968,11 @@ public enum ItemType {
 
   PET_CAKE,
 
+  PET_ITEM_LUCKY_CLOVER,
+
   PET_ITEM_PURE_MITHRIL_GEM,
+
+  PET_ITEM_SPOOKY_CUPCAKE,
 
   PET_LUCK_POTION_1,
 
@@ -4957,6 +4997,8 @@ public enum ItemType {
   PIGS_FOOT,
 
   PIG_AXE,
+
+  PIG_BRAIN_MIXIN,
 
   PIG_MINION,
 
@@ -5015,6 +5057,8 @@ public enum ItemType {
   POCKET_SACK_IN_A_SACK,
 
   PODZOL,
+
+  POIGNANT_LUCKY_CLOVER,
 
   POINTY_EYE,
 
@@ -5083,6 +5127,8 @@ public enum ItemType {
   POWERED_RAIL,
 
   POWER_ARTIFACT,
+
+  POWER_CRYSTAL,
 
   POWER_RELIC,
 
@@ -6906,6 +6952,8 @@ public enum ItemType {
 
   SUBZERO_INVERTER,
 
+  SUBZERO_WISP_PET,
+
   SUGAR,
 
   SUGAR_CANE,
@@ -7247,6 +7295,12 @@ public enum ItemType {
   UNSTABLE_DRAGON_HELMET,
 
   UNSTABLE_DRAGON_LEGGINGS,
+
+  UPGRADE_STONE_FROST,
+
+  UPGRADE_STONE_GLACIAL,
+
+  UPGRADE_STONE_SUBZERO,
 
   VACCINE_ARTIFACT,
 
@@ -7693,6 +7747,8 @@ public enum ItemType {
   YOUNG_DRAGON_LEGGINGS,
 
   Z,
+
+  ZOG_ANVIL,
 
   ZOMBIE_ARTIFACT,
 

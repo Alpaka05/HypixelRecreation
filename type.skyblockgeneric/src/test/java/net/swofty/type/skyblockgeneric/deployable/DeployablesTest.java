@@ -105,7 +105,7 @@ class DeployablesTest {
         assertEquals(miningSpeed + 100, stat(owner, ItemStatistic.MINING_SPEED), 0.01);
         assertEquals(spread + 2.5, stat(owner, ItemStatistic.GEMSTONE_SPREAD), 0.01);
 
-        Deployables.deploy(friend, Deployable.RADIANT_POWER_ORB);
+        Deployables.deploy(friend, Deployable.RADIANT_POWER_ORB, false);
         assertEquals(miningSpeed, stat(owner, ItemStatistic.MINING_SPEED), 0.01);
     }
 

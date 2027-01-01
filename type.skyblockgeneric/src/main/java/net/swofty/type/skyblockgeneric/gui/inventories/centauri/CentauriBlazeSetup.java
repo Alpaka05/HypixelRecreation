@@ -44,9 +44,9 @@ public final class CentauriBlazeSetup {
             ItemType.DEMONLORD_GAUNTLET, "Glistening");
     private static final List<ItemType> DAGGERS = List.of(ItemType.STARRED_HEARTFIRE_DAGGER, ItemType.STARRED_HEARTMAW_DAGGER);
     private static final List<ItemType> SUPPORT_WEAPONS = List.of(ItemType.RAGNAROCK_AXE, ItemType.HYPERION);
+    private static final List<ItemType> TOOLS = List.of(ItemType.WITHER_CLOAK, ItemType.WAND_OF_ATONEMENT,
+            ItemType.SOS_FLARE, ItemType.PLASMAFLUX_POWER_ORB);
     private static final List<Supply> SUPPLIES = List.of(
-            new Supply(ItemType.WITHER_CLOAK, 1), new Supply(ItemType.WAND_OF_ATONEMENT, 1),
-            new Supply(ItemType.SOS_FLARE, 1), new Supply(ItemType.PLASMAFLUX_POWER_ORB, 1),
             new Supply(ItemType.BLAZETEKK_HAM_RADIO, 1), new Supply(ItemType.WEIRDER_TUBA, 1),
             new Supply(ItemType.WISPS_ICE_FLAVORED_WATER, 16), new Supply(ItemType.BEACON_5, 1),
             new Supply(ItemType.SCORCHED_POWER_CRYSTAL, 8));
@@ -63,6 +63,7 @@ public final class CentauriBlazeSetup {
         wearEquipment(player);
         DAGGERS.forEach(type -> player.addAndUpdateItem(maximized(player, type, Gemstone.JASPER, EnchantmentType.ONE_FOR_ALL)));
         SUPPORT_WEAPONS.forEach(type -> player.addAndUpdateItem(maximized(player, type, Gemstone.JASPER, EnchantmentType.CHIMERA)));
+        TOOLS.forEach(type -> player.addAndUpdateItem(maximized(player, new SkyBlockItem(type), Gemstone.JASPER)));
         SUPPLIES.forEach(supply -> player.addAndUpdateItem(new SkyBlockItem(supply.type(), supply.amount())));
         summonPet(player);
         drinkEffects(player);
@@ -99,8 +100,7 @@ public final class CentauriBlazeSetup {
         EQUIPMENT_REFORGES.forEach((type, reforge) -> {
             SkyBlockItem piece = new SkyBlockItem(type);
             piece.getAttributeHandler().setReforge(reforge);
-            CentauriItemMaximizer.maximize(player, piece, Gemstone.OPAL);
-            giveBack(player, LoadoutManager.equipPiece(player, piece));
+            giveBack(player, LoadoutManager.equipPiece(player, maximized(player, piece, Gemstone.OPAL)));
         });
     }
 
@@ -112,6 +112,10 @@ public final class CentauriBlazeSetup {
         SkyBlockItem item = new SkyBlockItem(type);
         int level = ultimate.getEnch().getLevelsToApply(player).maximumLevel();
         item.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(ultimate, level));
+        return maximized(player, item, gemstone);
+    }
+
+    private static SkyBlockItem maximized(SkyBlockPlayer player, SkyBlockItem item, Gemstone gemstone) {
         CentauriItemMaximizer.maximize(player, item, gemstone);
         return item;
     }

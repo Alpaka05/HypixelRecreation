@@ -227,23 +227,6 @@ class InfernoDemonlordSimulationTest {
         assertTrue(result.seconds() <= 40, result.toString());
     }
 
-    // TEMP
-    @Test
-    void variants() {
-        for (String helmet : List.of("CROWN_OF_AVARICE", "INFERNAL_CRIMSON_HELMET", "PRIMORDIAL_HELMET", "WARDEN_HELMET"))
-            for (String petItem : List.of("HEPHAESTUS_REMEDIES", "HEPHAESTUS_RELIC", "PET_ITEM_SPOOKY_CUPCAKE")) {
-            Fighter f = toyBox();
-            SkyBlockItem h = new SkyBlockItem(ItemType.valueOf(helmet));
-            h.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(EnchantmentType.HABANERO_TACTICS, 5));
-            net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriItemMaximizer.maximize(f, h);
-            f.setHelmet(h.getItemStack());
-            PlayerItemOrigin.getFromCache(f.getUuid()).put(PlayerItemOrigin.HELMET, h);
-            f.getPetData().getEnabledPet().getAttributeHandler().getPetData().setHeldItem(ItemType.valueOf(petItem));
-            System.out.println("VARIANT " + helmet + " " + petItem);
-            fight(f, false);
-        }
-    }
-
     @Test
     void aMidProfileHasTheDamageForTierFour() {
         fight(mid(), true);

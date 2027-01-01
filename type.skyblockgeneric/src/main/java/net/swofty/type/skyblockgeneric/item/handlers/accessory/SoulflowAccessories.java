@@ -50,7 +50,7 @@ public final class SoulflowAccessories {
 
     /** Whether an accessory with a Soulflow upkeep is switched on and can pay for it. */
     public static boolean isRunning(SkyBlockPlayer player, ItemType accessory) {
-        return isEnabled(player, accessory) && soulflow(player) > 0;
+        return soulflow(player) > 0 && isEnabled(player, accessory);
     }
 
     static void convert(SkyBlockPlayer player) {

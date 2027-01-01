@@ -162,7 +162,9 @@ public class SkyBlockItem {
 			loadAsMaterial(Material.AIR);
 			return;
 		}
-		String itemType = item.getTag(Tag.String("item_type"));
+		// ItemStack#getTag deserializes the whole custom data on every call
+		TagHandler tags = TagHandler.fromCompound(item.get(DataComponents.CUSTOM_DATA, CustomData.EMPTY).nbt());
+		String itemType = tags.getTag(Tag.String("item_type"));
 		ItemStatistics statistics = ItemStatistics.empty();
 
 		ItemType type = ItemType.get(itemType);
@@ -175,22 +177,12 @@ public class SkyBlockItem {
 
 		ConfigurableSkyBlockItem config = ConfigurableSkyBlockItem.getFromID(itemType);
 
-		// ItemStack#getTag deserializes the whole custom data on every call
-		TagHandler tags = TagHandler.fromCompound(item.get(DataComponents.CUSTOM_DATA, CustomData.EMPTY).nbt());
-		for (ItemAttribute attribute : ItemAttribute.getPossibleAttributes()) {
+		for (ItemAttribute attribute : attributes) {
 			String savedValue = tags.getTag(Tag.String(attribute.getKey()));
-			if (savedValue != null) {
-				attribute.setValue(attribute.loadFromString(savedValue));
-				attributes.removeIf(a -> a.getKey().equals(attribute.getKey()));
-				attributes.add(attribute);
-			} else {
-				attribute.setValue(attribute.getDefaultValue(statistics));
-				attributes.removeIf(a -> a.getKey().equals(attribute.getKey()));
-				attributes.add(attribute);
-			}
+			attribute.setValue(savedValue != null ? attribute.loadFromString(savedValue) : attribute.getDefaultValue(statistics));
 		}
 
-        migrateLegacyFishingRodState(item);
+        migrateLegacyFishingRodState(tags);
 
 		if (config != null) {
 			ItemAttributeStatistics statisticsAttribute = (ItemAttributeStatistics) getAttribute("statistics");
@@ -198,8 +190,8 @@ public class SkyBlockItem {
 		}
 	}
 
-    private void migrateLegacyFishingRodState(ItemStack item) {
-        String legacy = item.getTag(Tag.String("fishing_rod_state"));
+    private void migrateLegacyFishingRodState(TagHandler tags) {
+        String legacy = tags.getTag(Tag.String("fishing_rod_state"));
         if (legacy == null || legacy.isBlank()) {
             return;
         }
@@ -255,7 +247,8 @@ public class SkyBlockItem {
 	}
 
 	public ItemAttribute getAttribute(String key) {
-		return attributes.stream().filter(attribute -> attribute.getKey().equals(key)).findFirst().orElse(null);
+		for (ItemAttribute attribute : attributes) if (attribute.getKey().equals(key)) return attribute;
+		return null;
 	}
 
 	public @Nullable ConfigurableSkyBlockItem toConfigurableItem() {
