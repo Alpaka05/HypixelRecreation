@@ -174,8 +174,8 @@ class InfernoDemonlordSimulationTest {
         fighter.arena = Arena.create();
         CentauriBlazeSetup.apply(fighter);
         fighter.wearPutOnArmor();
-        fighter.ashenAuric = fighter.carried(ItemType.HEARTFIRE_DAGGER);
-        fighter.spiritCrystal = fighter.carried(ItemType.HEARTMAW_DAGGER);
+        fighter.ashenAuric = fighter.carried(ItemType.STARRED_HEARTFIRE_DAGGER);
+        fighter.spiritCrystal = fighter.carried(ItemType.STARRED_HEARTMAW_DAGGER);
         fighter.hold(Attunement.ASHEN);
         fighter.assume("10 Dominus stacks", additive(100));
         fighter.assume("SOS Flare", Deployable.SOS_FLARE.getStatistics());
@@ -230,21 +230,18 @@ class InfernoDemonlordSimulationTest {
     // TEMP
     @Test
     void variants() {
-        for (String reforge : List.of("Fabled", "Withered", "Coldfused")) for (boolean chimera : new boolean[]{false, true})
-            for (BagPower power : List.of(BagPower.BLOODY, BagPower.HURTFUL, BagPower.STRONG, BagPower.SHADED)) {
+        for (String helmet : List.of("CROWN_OF_AVARICE", "INFERNAL_CRIMSON_HELMET", "PRIMORDIAL_HELMET", "WARDEN_HELMET"))
+            for (String gloves : List.of("DEMONLORD_GAUNTLET", "MANTICORE_CLAW")) {
             Fighter f = toyBox();
-            for (SkyBlockItem d : List.of(f.ashenAuric, f.spiritCrystal)) {
-                d.getAttributeHandler().setReforge(reforge);
-                if (chimera) {
-                    SkyBlockItem fresh = d;
-                    fresh.getAttributeHandler().removeEnchantment(EnchantmentType.ONE_FOR_ALL);
-                    fresh.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(EnchantmentType.CHIMERA, 5));
-                    net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriItemMaximizer.maximize(f, fresh);
-                }
-            }
-            f.hold(Attunement.ASHEN);
-            net.swofty.type.skyblockgeneric.accessory.AccessoryBagService.learn(f, power);
-            System.out.println("VARIANT " + reforge + " " + (chimera ? "CHIM" : "OFA") + " " + power);
+            SkyBlockItem h = new SkyBlockItem(ItemType.valueOf(helmet));
+            h.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(EnchantmentType.HABANERO_TACTICS, 5));
+            net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriItemMaximizer.maximize(f, h);
+            f.setHelmet(h.getItemStack());
+            PlayerItemOrigin.getFromCache(f.getUuid()).put(PlayerItemOrigin.HELMET, h);
+            SkyBlockItem g = new SkyBlockItem(ItemType.valueOf(gloves));
+            net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriItemMaximizer.maximize(f, g);
+            net.swofty.type.skyblockgeneric.loadout.LoadoutManager.equipPiece(f, g);
+            System.out.println("VARIANT " + helmet + " " + gloves);
             fight(f, false);
         }
     }

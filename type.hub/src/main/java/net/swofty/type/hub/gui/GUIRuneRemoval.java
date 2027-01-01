@@ -109,7 +109,7 @@ public class GUIRuneRemoval extends HypixelInventoryGUI {
 
         ItemAttributeRuneInfusedWith.RuneData runeData = item.getAttributeHandler().getRuneData();
         if (item.getAmount() > 1 ||
-                item.hasComponent(RuneableComponent.class) ||
+                !item.hasComponent(RuneableComponent.class) ||
                 runeData == null ||
                 !runeData.hasRune()) {
             set(new GUIItem(22) {

@@ -73,8 +73,7 @@ public final class CrownOfAvariceOverindulgenceEffect extends ArmorSetEffect {
 
     @Override
     public float modifyOutgoingDamage(ArmorSetContext context, SkyBlockMob mob, float damage) {
-        return CrownOfGreedIndulgenceEffect.isMythological(mob)
-                ? damage * damageMultiplier(coinsConsumed(wornHelmet(context.player()))).floatValue() : damage;
+        return damage * damageMultiplier(coinsConsumed(wornHelmet(context.player()))).floatValue();
     }
 
     @Override

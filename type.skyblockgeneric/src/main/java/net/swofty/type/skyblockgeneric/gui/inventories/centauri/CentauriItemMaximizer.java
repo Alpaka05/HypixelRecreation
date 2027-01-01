@@ -22,6 +22,7 @@ import net.swofty.type.skyblockgeneric.item.components.HotPotatoableComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetComponent;
 import net.swofty.type.skyblockgeneric.item.components.ReforgableComponent;
 import net.swofty.type.skyblockgeneric.item.components.UpgradesComponent;
+import net.swofty.type.skyblockgeneric.item.set.effects.CrownOfAvariceOverindulgenceEffect;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -36,7 +37,7 @@ public final class CentauriItemMaximizer {
     private static final ItemStatistic[] MELEE_STATISTICS = {ItemStatistic.DAMAGE, ItemStatistic.STRENGTH,
             ItemStatistic.CRITICAL_CHANCE, ItemStatistic.CRITICAL_DAMAGE};
     private static final Map<ReforgeType, String> ENDGAME_REFORGES = Map.of(ReforgeType.ARMOR, "Ancient",
-            ReforgeType.SWORDS, "Withered", ReforgeType.EQUIPMENT, "Strengthened");
+            ReforgeType.SWORDS, "Fabled", ReforgeType.EQUIPMENT, "Strengthened");
 
     private CentauriItemMaximizer() {}
 
@@ -53,6 +54,7 @@ public final class CentauriItemMaximizer {
         applied += maximizeStars(item);
         applied += applyBestReforge(item);
         applied += maximizePet(item);
+        applied += feedCrown(item);
 
         ItemAttributeHandler handler = item.getAttributeHandler();
         if (handler.getRarity().isCanReforge() && !handler.isRecombobulated()) {
@@ -115,7 +117,7 @@ public final class CentauriItemMaximizer {
     }
 
     /**
-     * Keeps a chosen reforge. Otherwise melee gear gets the one that grows with the Catacombs level, bows the one with
+     * Keeps a chosen reforge. Otherwise melee gear gets what the endgame uses, bows the one with
      * the most melee statistics and tools the one with the most of any.
      */
     private static int applyBestReforge(SkyBlockItem item) {
@@ -144,6 +146,14 @@ public final class CentauriItemMaximizer {
         Rarity rarity = item.getAttributeHandler().getRarity();
         if (pet.isMaxLevel(rarity)) return 0;
         pet.setLevel(item.getComponent(PetComponent.class).getMaxLevel(), rarity);
+        return 1;
+    }
+
+    private static int feedCrown(SkyBlockItem item) {
+        ItemAttributeHandler handler = item.getAttributeHandler();
+        if (handler.getPotentialType() != ItemType.CROWN_OF_AVARICE
+                || handler.getCoinsConsumed() >= CrownOfAvariceOverindulgenceEffect.MAX_COINS_CONSUMED) return 0;
+        handler.setCoinsConsumed(CrownOfAvariceOverindulgenceEffect.MAX_COINS_CONSUMED);
         return 1;
     }
 

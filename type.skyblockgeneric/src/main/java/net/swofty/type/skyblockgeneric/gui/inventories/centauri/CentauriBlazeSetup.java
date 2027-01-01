@@ -35,14 +35,14 @@ public final class CentauriBlazeSetup {
     private record Supply(ItemType type, int amount) {
     }
 
-    private static final List<ItemType> ARMOR = List.of(ItemType.PRIMORDIAL_HELMET, ItemType.INFERNAL_CRIMSON_CHESTPLATE,
+    private static final List<ItemType> ARMOR = List.of(ItemType.CROWN_OF_AVARICE, ItemType.INFERNAL_CRIMSON_CHESTPLATE,
             ItemType.INFERNAL_CRIMSON_LEGGINGS, ItemType.INFERNAL_CRIMSON_BOOTS);
     private static final Map<ItemType, String> EQUIPMENT_REFORGES = Map.of(
-            ItemType.BONE_NECKLACE, "Strengthened",
+            ItemType.RIFT_NECKLACE_OUTSIDE, "Strengthened",
             ItemType.ANNIHILATION_CLOAK, "Blood-Soaked",
             ItemType.THE_PRIMORDIAL, "Bloodshot",
             ItemType.DEMONLORD_GAUNTLET, "Glistening");
-    private static final List<ItemType> DAGGERS = List.of(ItemType.HEARTFIRE_DAGGER, ItemType.HEARTMAW_DAGGER);
+    private static final List<ItemType> DAGGERS = List.of(ItemType.STARRED_HEARTFIRE_DAGGER, ItemType.STARRED_HEARTMAW_DAGGER);
     private static final List<ItemType> SUPPORT_WEAPONS = List.of(ItemType.RAGNAROCK_AXE, ItemType.HYPERION);
     private static final List<Supply> SUPPLIES = List.of(
             new Supply(ItemType.WITHER_CLOAK, 1), new Supply(ItemType.WAND_OF_ATONEMENT, 1),
@@ -140,6 +140,6 @@ public final class CentauriBlazeSetup {
     private static void fillAccessoryBag(SkyBlockPlayer player) {
         CentauriAccessoryMaximizer.maximize(player);
         player.getAccessoryPowers().setTuning(Map.of(TuningStat.CRIT_DAMAGE, player.getTuningPoints()));
-        AccessoryBagService.learn(player, BagPower.BLOODY);
+        AccessoryBagService.learn(player, BagPower.STRONG);
     }
 }

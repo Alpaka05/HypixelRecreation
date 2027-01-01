@@ -87,14 +87,14 @@ class CrownOfAvariceTest {
     }
 
     @Test
-    void everyDigitStrengthensTheWearerAgainstMythologicalMobs() {
+    void everyDigitAddsDamageAndMagicFindAgainstMythologicalMobs() {
         assertAgainstMinotaur(ItemType.CROWN_OF_AVARICE, 0, 0, 100);
         assertAgainstMinotaur(ItemType.CROWN_OF_AVARICE, 1_234, 4, 106);
         assertAgainstMinotaur(ItemType.CROWN_OF_AVARICE, 1_000_000_000, 10, 115);
         assertAgainstMinotaur(ItemType.CROWN_OF_AVARICE_CELEBRATION, 0, 10, 115);
 
         assertEquals(0, ArmorSetEffectDispatcher.getStatisticsAgainst(player, zombie).getOverall(ItemStatistic.MAGIC_FIND));
-        assertEquals(100, ArmorSetEffectDispatcher.modifyOutgoingDamage(player, zombie, 100), 1e-3);
+        assertEquals(115, ArmorSetEffectDispatcher.modifyOutgoingDamage(player, zombie, 100), 1e-3);
         assertEquals(100, ArmorSetEffectDispatcher.modifyIncomingDamage(player, zombie, 100), 1e-3);
     }
 
