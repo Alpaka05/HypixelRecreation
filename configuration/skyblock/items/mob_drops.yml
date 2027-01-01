@@ -34,7 +34,6 @@ items:
         texture: db9ffd85bf0283a588706e3d27afb9d4917e06f2ba717c1aea68dc79393b91f4
       - id: SELLABLE
         value: 50
-      - id: NOT_FINISHED_YET
   - id: GOLDEN_POWDER
     material: GLOWSTONE_DUST
     name: Golden Powder

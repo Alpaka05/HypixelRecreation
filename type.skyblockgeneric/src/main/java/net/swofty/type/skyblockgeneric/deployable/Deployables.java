@@ -19,14 +19,16 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 /** The deployables standing on this server and who profits from which: one per owner, one buff per player. */
 public final class Deployables {
+    private static final Comparator<DeployedOrb> BEST =
+            Comparator.comparing(DeployedOrb::getDeployable).thenComparing(DeployedOrb::isJalapeno);
     private static final Map<UUID, DeployedOrb> DEPLOYED = new ConcurrentHashMap<>();
-    private static volatile Map<UUID, Deployable> buffs = Map.of();
+    private static volatile Map<UUID, DeployedOrb> buffs = Map.of();
 
     private Deployables() {
     }
 
-    public static void deploy(SkyBlockPlayer owner, Deployable deployable) {
-        DeployedOrb orb = new DeployedOrb(owner, deployable);
+    public static void deploy(SkyBlockPlayer owner, Deployable deployable, boolean jalapeno) {
+        DeployedOrb orb = new DeployedOrb(owner, deployable, jalapeno);
         DeployedOrb previous = DEPLOYED.put(owner.getUuid(), orb);
         if (previous != null) previous.remove();
         orb.setInstance(owner.getInstance(), orb.startPosition());
@@ -36,18 +38,18 @@ public final class Deployables {
     }
 
     public static ItemStatistics statistics(SkyBlockPlayer player) {
-        Deployable buff = buffs.get(player.getUuid());
+        DeployedOrb buff = buffs.get(player.getUuid());
         return buff == null ? ItemStatistics.empty() : buff.getStatistics();
     }
 
     public static double manaRegeneration(SkyBlockPlayer player) {
-        Deployable buff = buffs.get(player.getUuid());
-        return buff == null ? 0 : buff.getManaRegeneration();
+        DeployedOrb buff = buffs.get(player.getUuid());
+        return buff == null ? 0 : buff.getDeployable().getManaRegeneration();
     }
 
     public static String displayName(SkyBlockPlayer player) {
-        Deployable buff = buffs.get(player.getUuid());
-        return buff == null ? "" : buff.getDisplayName();
+        DeployedOrb buff = buffs.get(player.getUuid());
+        return buff == null ? "" : buff.getDeployable().getDisplayName();
     }
 
     public static void start(Scheduler scheduler) {
@@ -83,13 +85,10 @@ public final class Deployables {
         Map<UUID, DeployedOrb> assigned = new HashMap<>();
         for (DeployedOrb orb : DEPLOYED.values()) {
             for (SkyBlockPlayer player : inRange(orb)) {
-                assigned.merge(player.getUuid(), orb, (current, other) ->
-                        other.getDeployable().compareTo(current.getDeployable()) > 0 ? other : current);
+                assigned.merge(player.getUuid(), orb, (current, other) -> BEST.compare(other, current) > 0 ? other : current);
             }
         }
-        Map<UUID, Deployable> best = new HashMap<>();
-        assigned.forEach((uuid, orb) -> best.put(uuid, orb.getDeployable()));
-        buffs = Map.copyOf(best);
+        buffs = Map.copyOf(assigned);
         return assigned;
     }
 

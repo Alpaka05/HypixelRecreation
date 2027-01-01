@@ -14,6 +14,7 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -25,6 +26,18 @@ import java.util.regex.Pattern;
 public record BazaarProduct(String id, @Nullable ItemType itemType, @Nullable SkyBlockEnchantment enchantment,
                             @Nullable Essence essence) {
     private static final Pattern ENCHANTMENT_ID = Pattern.compile("ENCHANTMENT_(.+)_(\\d+)");
+    /** Hypixel kept the ids of enchantments it renamed. */
+    private static final Map<String, EnchantmentType> RENAMED_ENCHANTMENTS = Map.ofEntries(
+            Map.entry("AIMING", EnchantmentType.DRAGON_TRACER),
+            Map.entry("ARCANE", EnchantmentType.WOODSPLITTER),
+            Map.entry("DRAGON_HUNTER", EnchantmentType.GRAVITY),
+            Map.entry("FEROCIOUS_MANA", EnchantmentType.VIVACIOUS_VITALITY),
+            Map.entry("HARDENED_MANA", EnchantmentType.HARDENED_VITALITY),
+            Map.entry("MAGMARIZER", EnchantmentType.PYROCLASM),
+            Map.entry("MANA_VAMPIRE", EnchantmentType.VAMPIRIC_VITALITY),
+            Map.entry("STRONG_MANA", EnchantmentType.STRONG_VITALITY),
+            Map.entry("SYPHON", EnchantmentType.DRAIN),
+            Map.entry("ULTIMATE_REITERATE", EnchantmentType.DUPLEX));
     private static final String ESSENCE_PREFIX = "ESSENCE_";
     private static final int INVENTORY_SLOTS = 36;
     private static final int MAXIMUM_STACKABLE_ORDER = 71_680;
@@ -53,6 +66,8 @@ public record BazaarProduct(String id, @Nullable ItemType itemType, @Nullable Sk
     }
 
     private static @Nullable EnchantmentType enchantmentType(String name) {
+        EnchantmentType renamed = RENAMED_ENCHANTMENTS.get(name);
+        if (renamed != null) return renamed;
         String shortName = name.startsWith("ULTIMATE_") ? name.substring("ULTIMATE_".length()) : name;
         EnchantmentType match = null;
         for (EnchantmentType type : EnchantmentType.values()) {

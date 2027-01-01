@@ -22,8 +22,10 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.entity.mob.BestiaryMob;
+import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.miniboss.CrimsonMinibossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.LavaSeaCreatureProfiles;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureProfile;
@@ -31,6 +33,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
@@ -180,6 +183,8 @@ public final class EquipmentEffects {
     public static void onMobKill(SkyBlockPlayer player, SkyBlockMob mob) {
         Set<ItemType> worn = CrimsonEquipment.getWorn(player);
         if (mob instanceof SlayerMiniBossMob miniBoss) onMiniBossKill(player, worn, miniBoss);
+        if (!(mob instanceof SlayerBossMob || mob instanceof CrimsonMinibossMob || isSpiderBoss(mob))
+                && !isOn(ServerType.SKYBLOCK_DUNGEON) && ReforgeBonuses.rollsCocoon(player)) cocoon(player, mob);
         if (worn.contains(ItemType.SOULWEAVER_GLOVES) && isOn(ServerType.SKYBLOCK_DUNGEON)
                 && mob.getLastDamageSource() != null
                 && mob.getLastDamageSource().getType().equals(DamageType.PLAYER_ATTACK)) HauntedSkull.summon(player);
@@ -207,16 +212,26 @@ public final class EquipmentEffects {
         if (fragment != null) player.giveLoot(new SkyBlockItem(fragment), 1, mob.getPosition());
     }
 
-    private static void cocoon(SkyBlockPlayer player, SlayerMiniBossMob mob) {
+    /** A new mob of the same kind, null for those that only exist as part of a fight. */
+    static @Nullable SkyBlockMob hatch(SkyBlockPlayer player, SkyBlockMob cocooned) {
+        if (cocooned instanceof SlayerMiniBossMob miniBoss) return SlayerMiniBossMob.create(player.getUuid(), miniBoss.kind());
+        if (cocooned instanceof SeaCreatureMob seaCreature) {
+            return SeaCreatureMob.create(seaCreature.getProfile(), seaCreature.getOwnerUuid(), false);
+        }
+        MobRegistry registry = MobRegistry.getFromMob(cocooned);
+        return registry == null ? null : registry.asMob();
+    }
+
+    private static void cocoon(SkyBlockPlayer player, SkyBlockMob mob) {
         Instance instance = mob.getInstance();
-        if (instance == null) return;
+        SkyBlockMob hatched = instance == null ? null : hatch(player, mob);
+        if (hatched == null) return;
         Pos position = mob.getPosition();
-        SlayerMiniBossMob.Kind kind = mob.kind();
-        player.sendMessage("<a><l>CAUGHT! </l><c>You cocooned a <6>{}<c>!", kind.displayName());
+        player.sendMessage("<a><l>CAUGHT! </l><c>You cocooned a <6>{}<c>!", mob.getDisplayName());
         player.playSound(Sound.sound(Key.key("entity.spider.ambient"), Sound.Source.HOSTILE, 1f, 0.6f));
         MinecraftServer.getSchedulerManager().scheduleTask(() -> {
             if (!player.isRemoved() && player.getInstance() == instance) {
-                SlayerMiniBossMob.create(player.getUuid(), kind).setInstance(instance, position);
+                hatched.setInstance(instance, position);
             }
         }, TaskSchedule.seconds(COCOON_HATCH_SECONDS), TaskSchedule.stop());
     }

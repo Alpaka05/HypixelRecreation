@@ -13,6 +13,7 @@ import lombok.Setter;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.ai.GoalSelector;
 import net.minestom.server.entity.ai.TargetSelector;
+import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.item.ItemStack;
@@ -110,6 +111,13 @@ public final class SeaCreatureMob extends BestiaryMob {
     @Override public @Nullable SkyBlockLootTable getLootTable() { return ability.dropsLoot() ? live().lootTable() : null; }
     @Override public SkillCategories getSkillCategory() { return SkillCategories.FISHING; }
     @Override public String getMobID() { return live().id(); }
+
+    public void reduceHealth(double percent) {
+        double health = getAttributeValue(Attribute.MAX_HEALTH) * (1 - percent / 100);
+        getAttribute(Attribute.MAX_HEALTH).setBaseValue(health);
+        setHealth((float) health);
+        updateCustomName(buildNameTag());
+    }
 
     public boolean isShark() {
         return getMobID().endsWith("_SHARK");

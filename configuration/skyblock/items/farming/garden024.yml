@@ -109,7 +109,6 @@ items:
         texture: bc67fe81f0bb3ded80ffa7c647ada12a0ff11fd06d3cf3adc241aa7c115b1960
       - id: SELLABLE
         value: 25000
-      - id: NOT_FINISHED_YET
   - id: CLIPPED_WINGS
     material: PLAYER_HEAD
     name: "Clipped Wings"
@@ -136,7 +135,6 @@ items:
         texture: 65e326062cdc949b883027f9a34a77db3e42976b224d936739cb0abd751368d7
       - id: SELLABLE
         value: 25000
-      - id: NOT_FINISHED_YET
   - id: BOOKWORMS_FAVORITE_BOOK
     material: book
     name: "Bookworm's Favorite Book"
@@ -190,7 +188,6 @@ items:
         texture: 5494f900dc681b6feba12ac746db229f9c0e39cd0da49d9d893ca16233309237
       - id: SELLABLE
         value: 75000
-      - id: NOT_FINISHED_YET
   - id: FIRE_IN_A_BOTTLE
     material: experience_bottle
     rarity: RARE

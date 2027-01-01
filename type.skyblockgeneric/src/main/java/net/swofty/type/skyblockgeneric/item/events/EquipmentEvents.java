@@ -13,6 +13,7 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeCombat;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.InteractableComponent;
 import net.swofty.type.skyblockgeneric.item.handlers.equipment.EquipmentEffects;
+import net.swofty.type.skyblockgeneric.item.handlers.necromancy.Necromancy;
 import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -20,6 +21,7 @@ public final class EquipmentEvents implements HypixelEventClass {
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void onKill(PlayerKilledSkyBlockMobEvent event) {
         EquipmentEffects.onMobKill(event.getPlayer(), event.getKilledMob());
+        Necromancy.onMobKilled(event.getPlayer(), event.getKilledMob());
     }
 
     @PhasedEvent(node = EventNodes.ENTITY, requireDataLoaded = false, phase = EventPhase.GAMEPLAY)

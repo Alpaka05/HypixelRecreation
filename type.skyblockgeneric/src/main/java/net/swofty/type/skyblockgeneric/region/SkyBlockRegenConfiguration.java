@@ -95,6 +95,12 @@ public abstract class SkyBlockRegenConfiguration {
         return Optional.ofNullable(activeMiningTasks.get(block.asBlockVec()));
     }
 
+    /** Halves the time until a block that was just broken is back. */
+    public void regenerateTwiceAsFast(Pos block) {
+        long now = System.currentTimeMillis();
+        findMiningTask(block).ifPresent(task -> task.setRegenerationTime(now + (task.getRegenerationTime() - now) / 2));
+    }
+
     public Optional<Block> getInitialBlockFromPos(Pos block) {
         return findMiningTask(block).map(MiningTask::getInitialReviveBlock);
     }

@@ -209,6 +209,9 @@ collections:
     - type: XP
       data:
         xp: 4
+    - type: RECIPE_UNLOCK
+      data:
+        unlockedItemType: LIVING_ALLOY
   - amount: 5000
     rewards:
     - type: XP

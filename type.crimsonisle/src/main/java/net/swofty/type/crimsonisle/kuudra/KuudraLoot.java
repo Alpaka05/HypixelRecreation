@@ -81,7 +81,7 @@ public class KuudraLoot {
         for (int index = 0; index < SHARDS.size(); index++) entries.add(shard(SHARDS.get(index).id(), shardChances[index]));
         entries.add(item("WHEEL_OF_FATE", 1, 0.53, 1.19, 1.25, 1.40, 1.65));
         Stream.of("FATAL_TEMPO", "INFERNO").forEach(book -> entries.add(new Entry(Kind.ULTIMATE_BOOK, book, 1, ULTIMATE_BOOKS)));
-        Stream.of("FEROCIOUS_MANA", "HARDENED_MANA", "MANA_VAMPIRE", "STRONG_MANA")
+        Stream.of("VIVACIOUS_VITALITY", "HARDENED_VITALITY", "VAMPIRIC_VITALITY", "STRONG_VITALITY")
                 .forEach(book -> entries.add(new Entry(Kind.MANA_BOOK, book, 1, MANA_BOOKS)));
         double[] small = {0, 0, 7.82, 6.35, 5.89};
         double[] medium = {0, 0, 0, 0.63, 0.59};
@@ -89,6 +89,7 @@ public class KuudraLoot {
         entries.add(new Entry(Kind.ESSENCE, "CRIMSON", 500, small));
         entries.add(new Entry(Kind.ESSENCE, "CRIMSON", 2_500, medium));
         entries.add(new Entry(Kind.ESSENCE, "CRIMSON", 10_000, large));
+        entries.add(item("KUUDRA_MANDIBLE", 1, 0, 0, 1.44, 1.41, 1.38));
         entries.add(item("KUUDRA_TEETH", 5, small));
         entries.add(item("KUUDRA_TEETH", 25, medium));
         entries.add(item("KUUDRA_TEETH", 100, large));

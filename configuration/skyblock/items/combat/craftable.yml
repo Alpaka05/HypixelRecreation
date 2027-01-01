@@ -238,6 +238,9 @@ items:
       damage: 333.0
       speed: 10.0
     components:
+      - id: ABILITY
+        abilities:
+          - RAISE_SOULS
       - id: DEFAULT_CRAFTABLE
         recipes:
           - type: SHAPED
@@ -269,7 +272,6 @@ items:
           - type: SLAYER
             slayer: REVENANT_HORROR
             level: 7
-      - id: NOT_FINISHED_YET
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/reaper_scythe
   - id: REVENANT_FALCHION

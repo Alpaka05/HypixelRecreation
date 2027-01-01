@@ -13,9 +13,13 @@ import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.HypixelTypeLoader;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
+import net.swofty.type.skyblockgeneric.entity.mob.MobRegistry;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.crimsonisle.MobCrimsonBlaze;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.island.MobCow;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.LavaSeaCreatureProfiles;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
 import net.swofty.type.skyblockgeneric.gui.inventories.GUISynthesizer;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CraftableComponent;
@@ -58,6 +62,25 @@ class EquipmentEffectsTest {
         List.copyOf(SkyBlockMob.getMobs()).forEach(SkyBlockMob::remove);
         MinecraftServer.getInstanceManager().unregisterInstance(instance);
         HypixelConst.setTypeLoader(originalTypeLoader);
+    }
+
+    @Test
+    void cocoonsHatchTheSameKindOfMob() {
+        SlayerMiniBossMob miniBoss = SlayerMiniBossMob.create(player.getUuid(), SlayerMiniBossMob.Kind.values()[0]);
+        assertEquals(miniBoss.kind(), ((SlayerMiniBossMob) EquipmentEffects.hatch(player, miniBoss)).kind());
+
+        SeaCreatureMob taurus = SeaCreatureMob.create(LavaSeaCreatureProfiles.TAURUS);
+        SeaCreatureMob hatched = (SeaCreatureMob) EquipmentEffects.hatch(player, taurus);
+        assertEquals("TAURUS", hatched.getMobID());
+        assertFalse(hatched.isCountingTowardsCap());
+
+        MobRegistry registry = new MobRegistry(MobCow.class);
+        MobRegistry.REGISTERED_MOBS.add(registry);
+        try {
+            assertInstanceOf(MobCow.class, EquipmentEffects.hatch(player, new MobCow()));
+        } finally {
+            MobRegistry.REGISTERED_MOBS.remove(registry);
+        }
     }
 
     @Test

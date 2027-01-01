@@ -18,6 +18,7 @@ import net.swofty.type.skyblockgeneric.SkyBlockGenericLoader;
 import net.swofty.type.skyblockgeneric.farming.HarvestFeast;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.loottable.LootAnnouncement;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -100,16 +101,17 @@ public final class GardenPestHunt {
         long now = System.currentTimeMillis();
         Long lastPull = LAST_PULLS.put(player, now);
         long pulled = lastPull == null ? LONGEST_PULL_MS : Math.min(LONGEST_PULL_MS, now - lastPull);
-        double damage = vacuum.getAttributeHandler().getStatistics().getOverall(ItemStatistic.DAMAGE) * pulled / 1_000;
+        double damage = player.getStatistics().mainHandStatistics(null, null).getOverall(ItemStatistic.DAMAGE)
+                * ReforgeBonuses.pestDamageMultiplier(vacuum) * pulled / 1_000;
         double range = VACUUM_RANGES.get(vacuum.getAttributeHandler().getPotentialType());
 
         for (PestEntity pest : ENTITIES.values()) {
             if (pest.getInstance() != player.getInstance() || pest.getDistanceSquared(player) > range * range) continue;
-            if (pest.vacuum(damage)) kill(player, pest);
+            if (pest.vacuum(damage)) kill(player, pest, vacuum);
         }
     }
 
-    private static void kill(SkyBlockPlayer player, PestEntity entity) {
+    private static void kill(SkyBlockPlayer player, PestEntity entity, SkyBlockItem vacuum) {
         GardenData.GardenPestState pest = entity.getState();
         ENTITIES.remove(pest);
         entity.remove();
@@ -118,12 +120,13 @@ public final class GardenPestHunt {
                         active.getPestId().equals(pest.getPestId()) && active.getSpawnedAt() == pest.getSpawnedAt()));
         GardenData.GardenPestsData pests = GardenGuiSupport.pests(player);
         pests.setStoredPests(pests.getStoredPests() + 1);
+        ReforgeBonuses.onPestKilled(player);
         player.getBestiaryData().increase("PEST_" + pest.getPestId(), 1);
 
         String crop = GardenConfigRegistry.getString(definition(pest), "crop", "");
         ItemStatistics statistics = player.getStatistics().allStatistics();
         for (PestDrops.Drop drop : PestDrops.roll(GardenConfigRegistry.getConfig("pest_drops.yml"), pest.getPestId(),
-                fortune(statistics, crop), ThreadLocalRandom.current())) {
+                fortune(statistics, crop) + ReforgeBonuses.pestFortune(vacuum), ThreadLocalRandom.current())) {
             award(player, entity, drop);
         }
         ItemType material = seasonalMaterial(pest, crop, statistics.getOverall(ItemStatistic.OVERBLOOM));

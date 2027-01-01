@@ -213,7 +213,6 @@ items:
         mining_level: 24
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/blooming_thorns
-      - id: NOT_FINISHED_YET
   - id: BOO_STONE
     material: PLAYER_HEAD
     name: "Boo Stone"
@@ -287,7 +286,6 @@ items:
         texture: fd86767d4f1ca2868b675696c72178cd74c4eb6c28f3c7afc82edd090ca2ca46
       - id: SELLABLE
         value: 770
-      - id: NOT_FINISHED_YET
   - id: CROSSGUARD_POLISH
     material: PAPER
     name: "Crossguard Polish"
@@ -805,7 +803,6 @@ items:
         texture: ba3da17119c4ca06ed0ed9aa0d9352712ee021085484e99cc1c9439d6abcf7ff
       - id: SELLABLE
         value: 1
-      - id: NOT_FINISHED_YET
   - id: HASHBROWN
     material: PLAYER_HEAD
     name: "Hashbrown"
@@ -945,7 +942,6 @@ items:
         texture: c89b6d34d2e267f159cfac7900e8d0a33e992754147adedf2faad4775022fb17
       - id: SELLABLE
         value: 1
-      - id: NOT_FINISHED_YET
   - id: LARGE_WALNUT
     material: PLAYER_HEAD
     name: "Large Walnut"
@@ -989,13 +985,34 @@ items:
       - ""
       - "<4>❣ <c>Requires <a>Mining Skill 5<c>."
     components:
+      - id: CRAFTABLE
+        default-craftable: false
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "ABB"
+              - "AAB"
+              - "CCB"
+            ingredients:
+              A:
+                type: ENCHANTED_IRON_INGOT
+                amount: 4
+              B:
+                type: ENCHANTED_GOLD_INGOT
+                amount: 4
+              C:
+                type: ENCHANTED_COPPER_INGOT
+                amount: 4
+            result:
+              type: LIVING_ALLOY
+              amount: 1
       - id: REFORGE_STONE
         reforge: "Lively"
         cost: 25000
         mining_level: 5
       - id: ITEM_MODEL
         item_model: minecraft:netherite_scrap
-      - id: NOT_FINISHED_YET
   - id: LUCKY_DICE
     material: PLAYER_HEAD
     name: "Lucky Dice"
@@ -1112,7 +1129,6 @@ items:
             result:
               type: MARSHROOM
               amount: 1
-      - id: NOT_FINISHED_YET
   - id: METEOR_SHARD
     material: PLAYER_HEAD
     name: "Meteor Chunk"
@@ -2011,7 +2027,6 @@ items:
             result:
               type: SHRIVELED_CORNEA
               amount: 1
-      - id: NOT_FINISHED_YET
   - id: SKYMART_BROCHURE
     material: PLAYER_HEAD
     name: "SkyMart Brochure"

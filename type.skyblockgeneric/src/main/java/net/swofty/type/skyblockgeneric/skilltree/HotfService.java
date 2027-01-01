@@ -3,6 +3,8 @@ package net.swofty.type.skyblockgeneric.skilltree;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTF;
+import net.swofty.type.skyblockgeneric.foraging.TreeGiftService;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelTask;
 import net.swofty.type.skyblockgeneric.loadout.LoadoutManager;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
@@ -195,7 +197,7 @@ public final class HotfService {
             save(player);
             whispers += 200L * dailyWishes;
         }
-        if (whispers > 0) addWhispers(player, whispers);
+        if (whispers > 0) addWhispers(player, TreeGiftService.randomRound(whispers * ReforgeBonuses.forestWhispersMultiplier(player)));
     }
 
     private static long today() {

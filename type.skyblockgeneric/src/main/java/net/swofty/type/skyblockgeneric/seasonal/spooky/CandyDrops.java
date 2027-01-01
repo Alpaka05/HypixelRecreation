@@ -5,6 +5,7 @@ import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.black_cat.CandyLoverAbility;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -22,7 +23,7 @@ public class CandyDrops {
     /** What the chance of a mob to drop candy is multiplied with for this player. */
     public static double chanceMultiplier(SkyBlockPlayer player) {
         return SpookyFestival.isActive() ? chanceMultiplier(player.getStatistics().getActiveAccessories())
-                * blackCatMultiplier(player.getPetData().getEnabledPet()) : 1;
+                * blackCatMultiplier(player.getPetData().getEnabledPet()) * ReforgeBonuses.candyMultiplier(player) : 1;
     }
 
     static double chanceMultiplier(Set<ItemType> accessories) {

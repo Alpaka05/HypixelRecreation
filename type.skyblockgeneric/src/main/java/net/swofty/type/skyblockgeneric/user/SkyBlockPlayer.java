@@ -69,6 +69,7 @@ import net.swofty.type.skyblockgeneric.event.value.events.MaxHealthValueUpdateEv
 import net.swofty.type.skyblockgeneric.event.value.events.MiningValueUpdateEvent;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockEditableWorldHandle;
 import net.swofty.type.skyblockgeneric.garden.SkyBlockGardenHandle;
+import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 import net.swofty.type.skyblockgeneric.item.components.AccessoryComponent;
@@ -110,6 +111,7 @@ import java.util.*;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
@@ -401,7 +403,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public int getTuningPoints() {
-        return AccessoryPower.tuningPoints(getAccessoryBag().getAllAccessories(), getMagicalPower());
+        return AccessoryPower.tuningPoints(getAccessoryBag().getAllAccessories(), getMagicalPower())
+                + (int) AttributeEffectService.value(this, "L25");
     }
 
     public int getAbiphoneContacts() {
@@ -554,6 +557,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
 
     @Override
     public void takeKnockback(float strength, double x, double z) {
+        if (ThreadLocalRandom.current().nextDouble(100) < AttributeEffectService.value(this, "E26")) return;
         double multiplier = ArmorSetEffectDispatcher.getKnockbackMultiplier(this);
         if (multiplier > 0) super.takeKnockback((float) (strength * multiplier), x, z);
     }
@@ -1274,8 +1278,8 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     private static int experienceToNextLevel(int level) {
-        if (level <= 16) return 2 * level + 7;
-        if (level <= 31) return 5 * level - 38;
+        if (level <= 15) return 2 * level + 7;
+        if (level <= 30) return 5 * level - 38;
         return 9 * level - 158;
     }
 

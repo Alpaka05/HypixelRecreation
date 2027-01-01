@@ -28,7 +28,7 @@ public final class ReforgeBonusEvents implements HypixelEventClass {
 
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)
     public void onKill(PlayerKilledSkyBlockMobEvent event) {
-        ReforgeBonuses.onMobKilled(event.getPlayer());
+        ReforgeBonuses.onMobKilled(event.getPlayer(), event.getKilledMob());
     }
 
     @PhasedEvent(node = EventNodes.CUSTOM, requireDataLoaded = true, phase = EventPhase.GAMEPLAY)

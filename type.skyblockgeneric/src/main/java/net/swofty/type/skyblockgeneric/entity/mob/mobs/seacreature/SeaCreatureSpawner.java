@@ -16,6 +16,8 @@ import net.minestom.server.instance.Instance;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.HypixelConst;
+import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 import org.tinylog.Logger;
@@ -96,6 +98,9 @@ public final class SeaCreatureSpawner {
                 }
             } else {
                 caught = add(profile, angler.getUuid(), true, instance, position);
+                int reduction = LavaSeaCreatureProfiles.ALL.contains(profile)
+                        ? ReforgeBonuses.lavaSeaCreatureReduction(new SkyBlockItem(angler.getItemInMainHand())) : 0;
+                if (reduction > 0) caught.reduceHealth(reduction);
                 caught.setRodSlot(angler.getHeldSlot());
             }
             angler.getPetData().dispatch(new PetEvent.SeaCreatureSpawned(angler, null, caught));

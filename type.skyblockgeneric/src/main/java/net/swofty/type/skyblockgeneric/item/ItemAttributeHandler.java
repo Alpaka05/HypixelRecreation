@@ -27,6 +27,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
@@ -569,6 +571,24 @@ public class ItemAttributeHandler {
 
     public void setMixins(List<String> mixins) {
         ((ItemAttributeMixins) item.getAttribute("mixins")).setValue(List.copyOf(mixins));
+    }
+
+    public Set<String> getLavaSeaCreaturesKilled() {
+        return ((ItemAttributeLavaSeaCreatures) item.getAttribute("lava_sea_creatures")).getValue();
+    }
+
+    public void addLavaSeaCreatureKilled(String seaCreature) {
+        Set<String> killed = new TreeSet<>(getLavaSeaCreaturesKilled());
+        killed.add(seaCreature);
+        ((ItemAttributeLavaSeaCreatures) item.getAttribute("lava_sea_creatures")).setValue(killed);
+    }
+
+    public List<ItemAttributeSouls.Soul> getSouls() {
+        return ((ItemAttributeSouls) item.getAttribute("necromancy_souls")).getValue();
+    }
+
+    public void setSouls(List<ItemAttributeSouls.Soul> souls) {
+        ((ItemAttributeSouls) item.getAttribute("necromancy_souls")).setValue(List.copyOf(souls));
     }
 
     public void setNewYearCakeYear(int year) {

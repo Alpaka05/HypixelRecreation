@@ -17,6 +17,7 @@ import net.swofty.type.skyblockgeneric.farming.FarmingCrop;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
+import net.swofty.type.skyblockgeneric.region.mining.MiningFormulas;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.List;
@@ -86,7 +87,6 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             return;
         }
 
-        Map<String, Object> chosen = eligible.get(ThreadLocalRandom.current().nextInt(eligible.size()));
         SkyBlockGarden garden = GardenGuiSupport.garden(player);
         if (garden == null) {
             return;
@@ -97,11 +97,18 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             ? "central"
             : plotService.getPlotAt(player.getPosition()).id();
 
-        GardenData.GardenPestState pest = new GardenData.GardenPestState();
-        pest.setPestId(GardenConfigRegistry.getString(chosen, "id", ""));
-        pest.setPlotId(plotId);
-        pest.setSpawnedAt(now);
-        pests.getActivePests().add(pest);
+        int bonusPests = MiningFormulas.rollPercentage(player.getStatistics().allStatistics()
+            .getOverall(ItemStatistic.BONUS_PEST_CHANCE), ThreadLocalRandom.current().nextDouble());
+        for (int spawned = 0; spawned <= bonusPests; spawned++) {
+            Map<String, Object> chosen = eligible.get(ThreadLocalRandom.current().nextInt(eligible.size()));
+            GardenData.GardenPestState pest = new GardenData.GardenPestState();
+            pest.setPestId(GardenConfigRegistry.getString(chosen, "id", ""));
+            pest.setPlotId(plotId);
+            pest.setSpawnedAt(now + spawned);
+            pests.getActivePests().add(pest);
+            player.sendMessage("§cA §6" + GardenConfigRegistry.getString(chosen, "display_name", "Pest")
+                + " §chas infested your Garden!");
+        }
         pests.setCooldownEndsAt(now + GardenServices.pests().calculateSpawnCooldownSeconds(new net.swofty.type.garden.pest.GardenPestService.CooldownModifiers(
             false,
             0,
@@ -111,8 +118,5 @@ public class ActionGardenBlockBreak implements HypixelEventClass {
             pests.isRepellentMax()
         )) * 1000L);
         pests.setLastSpawnCheckAt(now);
-
-        String displayName = GardenConfigRegistry.getString(chosen, "display_name", "Pest");
-        player.sendMessage("§cA §6" + displayName + " §chas infested your Garden!");
     }
 }

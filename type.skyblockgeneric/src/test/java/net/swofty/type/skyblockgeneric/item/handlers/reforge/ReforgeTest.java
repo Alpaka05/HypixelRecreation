@@ -26,10 +26,15 @@ import net.swofty.type.skyblockgeneric.data.datapoints.DatapointDungeons;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointInventory;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
+import net.swofty.type.skyblockgeneric.enchantment.SkyBlockEnchantment;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.LavaSeaCreatureProfiles;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.WaterSeaCreatures;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMinionMob;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
 import net.swofty.type.skyblockgeneric.item.components.ReforgeStoneComponent;
 import net.swofty.type.skyblockgeneric.item.updater.PlayerItemOrigin;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -47,6 +52,7 @@ import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,7 +94,7 @@ class ReforgeTest {
     private static boolean isRelevant(Map<String, Object> item) {
         List<Map<String, Object>> components = (List<Map<String, Object>>) item.get("components");
         return components != null && components.stream().anyMatch(component ->
-                Set.of("REFORGE_STONE", "STANDARD_ITEM").contains(String.valueOf(component.get("id"))));
+                Set.of("REFORGE_STONE", "STANDARD_ITEM", "REFORGABLE").contains(String.valueOf(component.get("id"))));
     }
 
     @BeforeEach
@@ -327,6 +333,82 @@ class ReforgeTest {
 
         assertEquals(1, ReforgeBonuses.bonusLevels(player, EnchantmentType.VAMPIRISM));
         assertEquals(0, ReforgeBonuses.bonusLevels(player, EnchantmentType.SHARPNESS));
+    }
+
+    @Test
+    void chompRemembersEveryKindOfLavaSeaCreature() {
+        SkyBlockItem rod = reforged(ItemType.ROD_OF_THE_SEA, "Chomp");
+        player.getInventory().setItemStack(5, rod.getItemStack());
+        hold(reforged(ItemType.ASPECT_OF_THE_DRAGON, "Fabled"));
+        ReforgeBonuses.onMobKilled(player, SeaCreatureMob.create(LavaSeaCreatureProfiles.TAURUS));
+        ReforgeBonuses.onMobKilled(player, SeaCreatureMob.create(LavaSeaCreatureProfiles.TAURUS));
+        ReforgeBonuses.onMobKilled(player, SeaCreatureMob.create(LavaSeaCreatureProfiles.THUNDER));
+        ReforgeBonuses.onMobKilled(player, SeaCreatureMob.create(WaterSeaCreatures.ALL.getFirst()));
+
+        SkyBlockItem used = new SkyBlockItem(player.getInventory().getItemStack(5));
+        assertEquals(Set.of("TAURUS", "THUNDER"), used.getAttributeHandler().getLavaSeaCreaturesKilled());
+        assertEquals(2, ReforgeBonuses.lavaSeaCreatureReduction(used));
+        assertEquals(0, ReforgeBonuses.lavaSeaCreatureReduction(rod));
+
+        SeaCreatureMob taurus = SeaCreatureMob.create(LavaSeaCreatureProfiles.TAURUS);
+        float health = taurus.getHealth();
+        taurus.reduceHealth(20);
+        assertEquals(health * 0.8, taurus.getHealth(), health * 0.001);
+    }
+
+    @Test
+    void mantidCountsTheLastTwentyPests() {
+        wear("Mantid");
+        double before = statistic(ItemStatistic.BONUS_PEST_CHANCE);
+        ReforgeBonuses.onPestKilled(player);
+        assertEquals(before + 4 * 0.25, statistic(ItemStatistic.BONUS_PEST_CHANCE), 0.001);
+
+        for (int pest = 0; pest < 40; pest++) ReforgeBonuses.onPestKilled(player);
+        assertEquals(before + 4 * 5, statistic(ItemStatistic.BONUS_PEST_CHANCE), 0.001);
+    }
+
+    @Test
+    void thornyGrowsWithTheThornsOfTheArmor() {
+        wear("Perfect");
+        for (PlayerItemOrigin origin : List.of(PlayerItemOrigin.HELMET, PlayerItemOrigin.CHESTPLATE)) {
+            PlayerItemOrigin.getFromCache(player.getUuid()).get(origin).getAttributeHandler()
+                    .addEnchantment(new SkyBlockEnchantment(EnchantmentType.THORNS, 3));
+        }
+        SkyBlockItem cloak = reforged(ItemType.GHAST_CLOAK, "Thorny");
+
+        assertEquals(0.6, ReforgeBonuses.getStatistics(player, cloak, cloak.getAttributeHandler().getReforge())
+                .getBase(ItemStatistic.OVERBLOOM), 0.0001);
+    }
+
+    @Test
+    void candiedAndMarshyCountEveryPiece() {
+        wear("Candied");
+        assertEquals(1.04, ReforgeBonuses.candyMultiplier(player), 0.0001);
+        assertEquals(1, ReforgeBonuses.forestWhispersMultiplier(player), 0.0001);
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.INVENTORY, DatapointInventory.class).getValue()
+                .setCloak(reforged(ItemType.GHAST_CLOAK, "Marshy").toUnderstandable());
+        assertEquals(1.01, ReforgeBonuses.forestWhispersMultiplier(player), 0.0001);
+    }
+
+    @Test
+    void vacuumsTakeTheirStones() {
+        SkyBlockItem vacuum = new SkyBlockItem(ItemType.INFINI_VACUUM);
+        player.setCoins(200_000);
+        player.miningLevel = 15;
+        assertTrue(ReforgeService.applyStone(player, vacuum, new SkyBlockItem(ItemType.CLIPPED_WINGS)));
+        assertEquals(2, ReforgeBonuses.pestDamageMultiplier(vacuum));
+        assertEquals(0, ReforgeBonuses.pestFortune(vacuum));
+        assertTrue(ReforgeService.applyStone(player, vacuum, new SkyBlockItem(ItemType.BEADY_EYES)));
+        assertEquals(100, ReforgeBonuses.pestFortune(vacuum));
+    }
+
+    @Test
+    void onlyStonesWithoutTheirSystemAreUnfinished() {
+        Set<String> unfinished = Arrays.stream(ItemType.values()).map(SkyBlockItem::new)
+                .filter(item -> item.hasComponent(ReforgeStoneComponent.class) && item.hasComponent(NotFinishedYetComponent.class))
+                .map(item -> item.getItemType().name()).collect(Collectors.toSet());
+        assertEquals(Set.of("BLAZEN_SPHERE", "HOT_STUFF", "FRIGID_HUSK", "PETRIFIED_STARFALL", "DAEDALUS_NOTES",
+                "GEOMETRIC_ODDITY", "MORNING_DEW", "EXTREMELY_MILD_ADHESIVE", "HASHBROWN", "SPIRIT_DECOY"), unfinished);
     }
 
     @Test

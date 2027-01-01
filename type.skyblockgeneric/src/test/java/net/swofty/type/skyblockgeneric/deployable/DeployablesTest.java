@@ -111,14 +111,14 @@ class DeployablesTest {
 
     @Test
     void onlyTheLastDeployableOfAnOwnerStands() {
-        Deployables.deploy(owner, Deployable.OVERFLUX_POWER_ORB);
-        Deployables.deploy(owner, Deployable.RADIANT_POWER_ORB);
+        Deployables.deploy(owner, Deployable.OVERFLUX_POWER_ORB, false);
+        Deployables.deploy(owner, Deployable.RADIANT_POWER_ORB, false);
         assertEquals(1, instance.getEntities().stream().filter(DeployedOrb.class::isInstance).count());
     }
 
     @Test
     void anOrbReadsItsNameAndSecondsAndEndsAfterAMinute() {
-        DeployedOrb orb = new DeployedOrb(owner, Deployable.PLASMAFLUX_POWER_ORB);
+        DeployedOrb orb = new DeployedOrb(owner, Deployable.PLASMAFLUX_POWER_ORB, false);
         orb.setInstance(instance, orb.startPosition()).join();
         assertTrue(name(orb).contains("Plasmaflux") && name(orb).contains("60s"), name(orb));
         for (int second = 1; second < 60; second++) assertTrue(orb.countDown());
@@ -129,8 +129,8 @@ class DeployablesTest {
     void theBestDeployableInReachCountsAndHeals() {
         double strength = stat(owner, ItemStatistic.STRENGTH);
         double regeneration = stat(owner, ItemStatistic.HEALTH_REGENERATION);
-        Deployables.deploy(owner, Deployable.RADIANT_POWER_ORB);
-        Deployables.deploy(friend, Deployable.PLASMAFLUX_POWER_ORB);
+        Deployables.deploy(owner, Deployable.RADIANT_POWER_ORB, false);
+        Deployables.deploy(friend, Deployable.PLASMAFLUX_POWER_ORB, false);
         assertEquals(strength + 35, stat(owner, ItemStatistic.STRENGTH), 0.01);
         assertEquals(regeneration + 125, stat(owner, ItemStatistic.HEALTH_REGENERATION), 0.01);
         assertEquals(1.25, Deployables.manaRegeneration(owner));
@@ -144,9 +144,22 @@ class DeployablesTest {
     }
 
     @Test
+    void aJalapenoBookAddsCritsToTheBuff() {
+        double critDamage = stat(owner, ItemStatistic.CRITICAL_DAMAGE);
+        double critChance = stat(owner, ItemStatistic.CRITICAL_CHANCE);
+        double strength = stat(owner, ItemStatistic.STRENGTH);
+        Deployables.deploy(friend, Deployable.PLASMAFLUX_POWER_ORB, false);
+        Deployables.deploy(owner, Deployable.PLASMAFLUX_POWER_ORB, true);
+
+        assertEquals(critDamage + 5, stat(owner, ItemStatistic.CRITICAL_DAMAGE), 0.01);
+        assertEquals(critChance + 1, stat(owner, ItemStatistic.CRITICAL_CHANCE), 0.01);
+        assertEquals(strength + 35, stat(owner, ItemStatistic.STRENGTH), 0.01);
+    }
+
+    @Test
     void theSosFlareProtectsAgainstTrueDamageAndHealsOnTheCrimsonIsle() {
         double burn = owner.reduceTrueDamage(955);
-        Deployables.deploy(owner, Deployable.SOS_FLARE);
+        Deployables.deploy(owner, Deployable.SOS_FLARE, false);
         assertEquals(burn, owner.reduceTrueDamage(955) * 1.3, 0.5);
         owner.setHealth(10);
         Deployables.second();
