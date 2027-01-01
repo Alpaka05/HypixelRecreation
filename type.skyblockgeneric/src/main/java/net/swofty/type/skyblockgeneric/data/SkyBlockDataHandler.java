@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.data;
 
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointIslandBeacon;
 import net.swofty.type.generic.data.datapoints.DatapointMapStringLong;
 import lombok.Getter;
 import lombok.SneakyThrows;
@@ -770,6 +771,9 @@ public class SkyBlockDataHandler extends DataHandler {
 
         FORGE("forge", false, false, false,
                 DatapointForge.class, new DatapointForge("forge")),
+
+        ISLAND_BEACON("island_beacon", false, true, false,
+                DatapointIslandBeacon.class, new DatapointIslandBeacon("island_beacon")),
 
         GARDEN_CORE("garden_core", false, true, false,
                 DatapointGardenCore.class, new DatapointGardenCore("garden_core")),

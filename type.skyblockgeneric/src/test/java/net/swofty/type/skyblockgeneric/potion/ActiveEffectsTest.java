@@ -1,5 +1,8 @@
 package net.swofty.type.skyblockgeneric.potion;
 
+import net.swofty.type.skyblockgeneric.item.components.NotFinishedYetComponent;
+import net.swofty.type.skyblockgeneric.item.components.InteractableComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.item.ItemStack;
 import net.swofty.commons.ServerType;
@@ -192,6 +195,31 @@ class ActiveEffectsTest {
         useHeld(ItemType.SPIDER_EGG_MIXIN);
         assertEquals(36 * HOUR, effects().getMixins().get(Mixin.SPIDER_EGG));
         assertEquals(critDamage + 95, stat(player, ItemStatistic.CRITICAL_DAMAGE), 0.01);
+    }
+
+    @Test
+    void theNewMixinsGrantTheirStatistics() {
+        effects().addGodPotion(HOUR);
+        double health = stat(player, ItemStatistic.HEALTH);
+        double defense = stat(player, ItemStatistic.DEFENSE);
+        double fishingSpeed = stat(player, ItemStatistic.FISHING_SPEED);
+        for (Mixin mixin : Mixin.values()) effects().addMixin(mixin, HOUR);
+        assertEquals(health + 210, stat(player, ItemStatistic.HEALTH), 0.01);
+        assertEquals(defense + 40, stat(player, ItemStatistic.DEFENSE), 0.01);
+        assertEquals(fishingSpeed + 30, stat(player, ItemStatistic.FISHING_SPEED), 0.01);
+        assertEquals(1.1, AccessoryEffects.weatherMultiplier(player), 1e-9);
+        assertTrue(ActiveEffectService.hasMixin(player, Mixin.END_PORTAL_FUMES));
+        effects().tick(2 * HOUR, true);
+        assertFalse(ActiveEffectService.hasMixin(player, Mixin.END_PORTAL_FUMES));
+    }
+
+    @Test
+    void everyMixinIsAConfiguredItemThatCanBeDrunk() {
+        for (Mixin mixin : Mixin.values()) {
+            SkyBlockItem item = BuffTestWorld.item(mixin.getItem());
+            assertTrue(item.hasComponent(InteractableComponent.class), mixin.name());
+            assertFalse(item.hasComponent(NotFinishedYetComponent.class), mixin.name());
+        }
     }
 
     @Test

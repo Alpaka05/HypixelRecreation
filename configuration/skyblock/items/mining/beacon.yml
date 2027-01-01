@@ -1,0 +1,163 @@
+items:
+  - id: BEACON_1
+    material: BEACON
+    name: "Beacon I"
+    rarity: RARE
+    lore:
+      - "<7>Tier: <b>I"
+      - ""
+      - "<7>Can be placed on your private island."
+      - ""
+      - "<7>Grants special buffs to the island"
+      - "<7>owners when powered by <d>Power"
+      - "<d>Crystals <7>obtained from the forge in"
+      - "<7>the <2>Dwarven Mines<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Beacon I"
+      - id: ENCHANTED
+      - id: PLACEABLE
+        block_type: BEACON
+      - id: SELLABLE
+        value: 1540
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 1
+      - id: CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: MINING
+            pattern:
+              - "GGG"
+              - "GSG"
+              - "MMM"
+            ingredients:
+              G:
+                type: GLASS
+                amount: 1
+              S:
+                type: STARFALL
+                amount: 64
+              M:
+                type: ENCHANTED_MITHRIL
+                amount: 64
+            result:
+              type: BEACON_1
+              amount: 1
+  - id: BEACON_2
+    material: BEACON
+    name: "Beacon II"
+    rarity: RARE
+    lore:
+      - "<7>Tier: <b>II"
+      - ""
+      - "<7>Can be placed on your private island."
+      - ""
+      - "<7>Grants special buffs to the island"
+      - "<7>owners when powered by <d>Power"
+      - "<d>Crystals <7>obtained from the forge in"
+      - "<7>the <2>Dwarven Mines<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Beacon II"
+      - id: ENCHANTED
+      - id: PLACEABLE
+        block_type: BEACON
+      - id: SELLABLE
+        value: 7100
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 2
+  - id: BEACON_3
+    material: BEACON
+    name: "Beacon III"
+    rarity: EPIC
+    lore:
+      - "<7>Tier: <b>III"
+      - ""
+      - "<7>Can be placed on your private island."
+      - ""
+      - "<7>Grants special buffs to the island"
+      - "<7>owners when powered by <d>Power"
+      - "<d>Crystals <7>obtained from the forge in"
+      - "<7>the <2>Dwarven Mines<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Beacon III"
+      - id: ENCHANTED
+      - id: PLACEABLE
+        block_type: BEACON
+      - id: SELLABLE
+        value: 16300
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 3
+  - id: BEACON_4
+    material: BEACON
+    name: "Beacon IV"
+    rarity: EPIC
+    lore:
+      - "<7>Tier: <b>IV"
+      - ""
+      - "<7>Can be placed on your private island."
+      - ""
+      - "<7>Grants special buffs to the island"
+      - "<7>owners when powered by <d>Power"
+      - "<d>Crystals <7>obtained from the forge in"
+      - "<7>the <2>Dwarven Mines<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Beacon IV"
+      - id: ENCHANTED
+      - id: PLACEABLE
+        block_type: BEACON
+      - id: SELLABLE
+        value: 33700
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 4
+  - id: BEACON_5
+    material: BEACON
+    name: "Beacon V"
+    rarity: EPIC
+    lore:
+      - "<7>Tier: <b>V"
+      - ""
+      - "<7>Can be placed on your private island."
+      - ""
+      - "<7>Grants special buffs to the island"
+      - "<7>owners when powered by <d>Power"
+      - "<d>Crystals <7>obtained from the forge in"
+      - "<7>the <2>Dwarven Mines<7>."
+    components:
+      - id: CUSTOM_DISPLAY_NAME
+        display_name: "Beacon V"
+      - id: ENCHANTED
+      - id: PLACEABLE
+        block_type: BEACON
+      - id: SELLABLE
+        value: 68000
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 5
+  - id: POWER_CRYSTAL
+    material: NETHER_STAR
+    name: "Power Crystal"
+    rarity: EPIC
+    lore:
+      - "<7>Powers <b>Beacons <7>for up to <3>48 hours"
+      - "<7>at a time!"
+      - ""
+      - "<7>Can be obtained through refining at forges in the"
+      - "<2>Dwarven Mines<7>."
+      - ""
+      - "<7>Has a single use and can be stacked."
+    components:
+      - id: ENCHANTED
+      - id: SELLABLE
+        value: 1920

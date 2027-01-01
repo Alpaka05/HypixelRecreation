@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.slayer.blaze;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.kyori.adventure.key.Key;
@@ -81,8 +82,10 @@ public final class FirePillar {
         if (pillar == null) {
             return;
         }
-        for (int hits = ReforgeBonuses.firePillarHits(player); hits > 0; hits--) {
-            if (pillar.hit()) ReforgeBonuses.onFirePillarBroken(player);
+        for (int hits = ReforgeBonuses.firePillarHits(player) * WispPets.firePillarHits(player); hits > 0; hits--) {
+            if (!pillar.hit()) continue;
+            ReforgeBonuses.onFirePillarBroken(player);
+            WispPets.onFirePillarBroken(player);
         }
     }
 

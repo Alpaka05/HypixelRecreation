@@ -29,13 +29,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** A player with an empty profile that is not written anywhere, and with any Taming level. */
+/** A player with an empty profile that is not written anywhere, and with any Taming and Combat level. */
 public final class PetTestPlayer extends SkyBlockPlayer {
     private static final List<String> FAMILIES = List.of("pets", "pets/petitems", "pets/petcandy", "pets/petupgrades",
             "communitycenter/katitems");
 
     public final List<Component> messages = new ArrayList<>();
     public int taming;
+    public int combat;
     private final Instance world = BuffTestWorld.instance();
 
     @SuppressWarnings("unchecked")
@@ -102,7 +103,7 @@ public final class PetTestPlayer extends SkyBlockPlayer {
         return new DatapointSkills.PlayerSkills(new HashMap<>(), ItemStatistics.empty()) {
             @Override
             public Integer getCurrentLevel(SkillCategories category) {
-                return category == SkillCategories.TAMING ? taming : 0;
+                return category == SkillCategories.TAMING ? taming : category == SkillCategories.COMBAT ? combat : 0;
             }
         };
     }

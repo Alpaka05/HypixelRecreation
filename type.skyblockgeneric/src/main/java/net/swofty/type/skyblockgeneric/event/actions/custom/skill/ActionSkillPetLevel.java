@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.custom.skill;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.item.handlers.pet.PetExperience;
@@ -26,7 +27,7 @@ public class ActionSkillPetLevel implements HypixelEventClass {
         SkyBlockPlayer player = event.getPlayer();
         SkyBlockItem enabledPet = player.getPetData().getEnabledPet();
 
-        if (enabledPet == null) return;
+        if (enabledPet == null || WispPets.isWisp(enabledPet)) return;
         PetComponent pet = enabledPet.getComponent(PetComponent.class);
         SkillCategories skill = event.getSkillCategory();
         double baseExperience = PetExperience.base(pet.getSkillCategory(), skill, xp);

@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item;
 
+import net.swofty.type.skyblockgeneric.item.components.WispUpgradeComponent;
 import net.swofty.type.skyblockgeneric.item.components.InfernoFuelComponent;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import io.sentry.Sentry;
@@ -571,7 +572,9 @@ public class ItemConfigParser {
 						safeConfig.getInt("deployable_duration", 1)
 				);
 				case "PET_FOOD" -> new PetFoodComponent(safeConfig.getDouble("experience"),
-						safeConfig.getBoolean("candy", false));
+						safeConfig.getBoolean("candy", false), safeConfig.getBoolean("gabagool", false));
+				case "WISP_UPGRADE" -> new WispUpgradeComponent(ItemType.valueOf(safeConfig.getString("from")),
+						ItemType.valueOf(safeConfig.getString("to")));
 				case "PICKAXE" -> new PickaxeComponent();
 				case "PLACEABLE" -> {
 					String blockType = safeConfig.getString("block_type");

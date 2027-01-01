@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.components;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import lombok.Getter;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -104,7 +105,7 @@ public class PetComponent extends SkyBlockItemComponent {
 
         List<PetAbility> abilities = PetAbilityRegistry.getAbilities(item);
 
-        lore.add("<8>" + skillCategory.asCategory().getName() + " Pet");
+        lore.add(WispPets.isWisp(item) ? "<8>Gabagool Pet, feed to gain XP" : "<8>" + skillCategory.asCategory().getName() + " Pet");
         lore.add(" ");
 
         ItemStatistics statistics = getStatistics(item);
@@ -121,8 +122,8 @@ public class PetComponent extends SkyBlockItemComponent {
 
         for (PetAbility ability : abilities) {
             lore.add(" ");
-            lore.add("<6>" + ability.getName());
-            lore.addAll(ability.getDescription(rarity, level));
+            lore.add("<6>" + ability.getName(rarity));
+            lore.addAll(ability.getDescription(item, rarity, level));
             String notImplemented = PetAbilityRegistry.notImplementedLine(ability);
             if (notImplemented != null) {
                 lore.add(" ");

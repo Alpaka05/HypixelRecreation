@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.enchantment.impl;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.lion.FirstPounceAbility;
 import net.minestom.server.entity.LivingEntity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
@@ -31,7 +32,7 @@ public final class EnchantmentCombo extends UltimateEnchantment implements Event
 
     @Override
     public ItemStatistics getStatisticsOnDamage(SkyBlockPlayer causer, LivingEntity receiver, int level) {
-        return percent(ItemStatistic.DAMAGE, level * kills(causer, level));
+        return percent(ItemStatistic.DAMAGE, level * kills(causer, level) * FirstPounceAbility.multiplier(causer));
     }
 
     private static double kills(SkyBlockPlayer player, int level) {

@@ -3581,3 +3581,127 @@ items:
         skull_texture: 56fc854bb84cf4b7697297973e02b79bc10698460b51a639c60e5e417734e11
         handler_id: ZOMBIE
       - id: TRACKED_UNIQUE
+  - id: DROPLET_WISP_PET
+    material: player_head
+    name: "Droplet Wisp Pet"
+    rarity: UNCOMMON
+    components:
+      - id: PET
+        pet_name: Droplet Wisp
+        george_price:
+          common: 0
+          uncommon: 12500
+          rare: 0
+          epic: 0
+          legendary: 0
+          mythic: 0
+          rest: 0
+        base_statistics: {}
+        per_level_statistics:
+          uncommon:
+            health: 1
+            damage: 0.1
+        particle: 3
+        skill_category: COMBAT
+        skull_texture: b412e70375ec99ee38ae94b30e9b10752d459662b54794dfe66fe6a183c672d3
+        handler_id: WISP
+      - id: TRACKED_UNIQUE
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            pattern:
+              - "AAA"
+              - "AEA"
+              - "AAA"
+            ingredients:
+              A:
+                type: DERELICT_ASHE
+                amount: 1
+              E:
+                type: OMEGA_ENCHANTED_EGG
+                amount: 1
+            result:
+              type: DROPLET_WISP_PET
+              amount: 1
+  - id: FROST_WISP_PET
+    material: player_head
+    name: "Frost Wisp Pet"
+    rarity: RARE
+    components:
+      - id: PET
+        pet_name: Frost Wisp
+        george_price:
+          common: 0
+          uncommon: 0
+          rare: 50000
+          epic: 0
+          legendary: 0
+          mythic: 0
+          rest: 0
+        base_statistics: {}
+        per_level_statistics:
+          rare:
+            health: 2.5
+            true_defense: 0.15
+            damage: 0.15
+            intelligence: 0.5
+        particle: 3
+        skill_category: COMBAT
+        skull_texture: 1d8ad9936d758c5ea30b0b7cc7c67c2bfcea829ecf2425c0b50fc92a26ae23d0
+        handler_id: WISP
+      - id: TRACKED_UNIQUE
+  - id: GLACIAL_WISP_PET
+    material: player_head
+    name: "Glacial Wisp Pet"
+    rarity: EPIC
+    components:
+      - id: PET
+        pet_name: Glacial Wisp
+        george_price:
+          common: 0
+          uncommon: 0
+          rare: 0
+          epic: 500000
+          legendary: 0
+          mythic: 0
+          rest: 0
+        base_statistics: {}
+        per_level_statistics:
+          epic:
+            health: 4
+            true_defense: 0.3
+            damage: 0.2
+            intelligence: 1.25
+        particle: 3
+        skill_category: COMBAT
+        skull_texture: 3e2018feebe1a99177b3cb196d4e44521268b4b3eb56e6419cb0253cdbf0456c
+        handler_id: WISP
+      - id: TRACKED_UNIQUE
+  - id: SUBZERO_WISP_PET
+    material: player_head
+    name: "Subzero Wisp Pet"
+    rarity: LEGENDARY
+    components:
+      - id: PET
+        pet_name: Subzero Wisp
+        george_price:
+          common: 0
+          uncommon: 0
+          rare: 0
+          epic: 0
+          legendary: 5000000
+          mythic: 0
+          rest: 0
+        base_statistics: {}
+        per_level_statistics:
+          legendary:
+            health: 6
+            true_defense: 0.35
+            damage: 0.25
+            intelligence: 2.5
+        particle: 3
+        skill_category: COMBAT
+        skull_texture: 7a0eb37e58c942eca4d33ab44e26eb1910c783788510b0a53b6f4d18881e237e
+        handler_id: WISP
+      - id: TRACKED_UNIQUE

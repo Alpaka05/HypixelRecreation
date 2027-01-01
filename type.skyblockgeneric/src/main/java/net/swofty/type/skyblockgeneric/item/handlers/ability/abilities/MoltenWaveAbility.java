@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.item.handlers.ability.abilities;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.abilities.golden_dragon.GoldPowerAbility;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
@@ -33,18 +34,18 @@ public class MoltenWaveAbility extends RegisteredAbility {
     public MoltenWaveAbility(String id, boolean fragged) {
         super(id, "Molten Wave",
                 (_, item) -> "<7>Cast a wave of molten gold in the direction you are facing! Deals up to <c>"
-                        + StringUtility.commaify(damage(item.getAttributeHandler().getDarkAuctionPrice(), fragged)) + " <7>damage.",
+                        + StringUtility.commaify(damage(item.getAttributeHandler().getDarkAuctionPrice(), fragged, 1)) + " <7>damage.",
                 AbilityActivation.RIGHT_CLICK, 20, new AbilityManaCost(500),
                 (player, item, _, _) -> cast(player, item, fragged));
     }
 
-    static int damage(long pricePaid, boolean fragged) {
+    static int damage(long pricePaid, boolean fragged, double greedMultiplier) {
         double bonus = REGULAR_BONUS * (double) Math.min(pricePaid, REGULAR_PRICE_CAP) / REGULAR_PRICE_CAP;
         if (fragged && pricePaid > REGULAR_PRICE_CAP) {
             double share = (double) (Math.min(pricePaid, FRAGGED_PRICE_CAP) - REGULAR_PRICE_CAP) / (FRAGGED_PRICE_CAP - REGULAR_PRICE_CAP);
             bonus += (FRAGGED_BONUS - REGULAR_BONUS) * share;
         }
-        return BASE_DAMAGE + (int) bonus;
+        return BASE_DAMAGE + (int) (bonus * greedMultiplier);
     }
 
     private static boolean cast(SkyBlockPlayer player, SkyBlockItem item, boolean fragged) {
@@ -53,7 +54,8 @@ public class MoltenWaveAbility extends RegisteredAbility {
         Vec forward = origin.withPitch(0).direction();
         if (isBlocked(instance, origin.add(forward))) return false;
 
-        double damage = AbilityDamage.initial(player, damage(item.getAttributeHandler().getDarkAuctionPrice(), fragged), SCALING);
+        double damage = AbilityDamage.initial(player, damage(item.getAttributeHandler().getDarkAuctionPrice(), fragged,
+                GoldPowerAbility.staffMultiplier(player)), SCALING);
         Vec side = new Vec(-forward.z(), 0, forward.x());
         Set<SkyBlockMob> alreadyHit = new HashSet<>();
         AtomicInteger distance = new AtomicInteger();

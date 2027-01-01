@@ -459,15 +459,14 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
                         <7>added to <c>God Potions <7>in a brewing
                         <7>stand and lasts for the full duration.
 
-                        <7>Gain <d>+15♣ Pet Luck <7>and <6>+0.05x
-                        <6>Chocolate <7>per second.
+                        <7>Gain <6>+0.05x Chocolate Production
+                        <7>per second and <b>+1 Cold Resistance<7>.
 
                         <7>Duration: <a>36h 0m
 
                         <7>The duration of Mixins can be stacked!
 
                         <e>Right-click to consume!
-                        <8>(Requires active Booster Cookie)
 
                         <4>❣ <c>Requires <c>Chocolate Factory VI<c>.
                         <9><l>RARE
@@ -486,15 +485,14 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
                     <7>added to <c>God Potions <7>in a brewing
                     <7>stand and lasts for the full duration.
 
-                    <7>Gain <d>+15♣ Pet Luck <7>and <6>+0.05x
-                    <6>Chocolate <7>per second.
+                    <7>Gain <6>+0.05x Chocolate Production
+                    <7>per second and <b>+1 Cold Resistance<7>.
 
                     <7>Duration: <a>36h 0m
 
                     <7>The duration of Mixins can be stacked!
 
                     <e>Right-click to consume!
-                    <8>(Requires active Booster Cookie)
 
                     <9><l>RARE
 </l>
@@ -503,7 +501,8 @@ public class GUIChocolateShop implements StatefulView<GUIChocolateShop.State> {
 
                     <e>Click to trade!""",
                     ChocolateFactoryHelper.formatChocolate(1_500_000_000L));
-        }, (click, c) -> handlePurchase((SkyBlockPlayer) c.player(), 1_500_000_000L, "<9>Hot Chocolate Mixin", 5, c));
+        }, (click, c) -> purchaseAccessory((SkyBlockPlayer) c.player(), 1_500_000_000L,
+                ItemType.HOT_CHOCOLATE_MIXIN, null, "<9>Hot Chocolate Mixin", 5, c));
 
         // Slot 29: Chocolate Fortune
         layout.slot(29, (s, c) -> {

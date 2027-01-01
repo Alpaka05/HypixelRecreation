@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -291,7 +292,7 @@ final class InfernoDemonlordAbility extends SlayerAbilitySupport {
 
     /** True damage that True Defense softens, unlike the demons' beam and trail. */
     private static void burn(SlayerBossMob boss, SkyBlockPlayer player, double damage) {
-        trueDamage(boss, player, player.reduceTrueDamage(damage));
+        trueDamage(boss, player, player.reduceTrueDamage(damage, WispPets.trueDefenseAgainst(player, boss)));
     }
 
     private boolean splitDue(SlayerBossMob boss) {

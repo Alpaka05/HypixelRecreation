@@ -23,6 +23,7 @@ public class GUIShopMoby extends ShopView {
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.CHUM_SINKER), 1, buckets(4, 15)));
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.CHUMMING_TALISMAN), 1,
                 new ItemShopPrice(ItemType.FULL_CHUM_BUCKET, 32)));
+        attachItem(ShopItem.Single(new SkyBlockItem(ItemType.MUSHED_MUSHROOM_MIXIN), 1, buckets(64, 80)));
     }
 
     private static ShopPrice buckets(int buckets, int mushrooms) {

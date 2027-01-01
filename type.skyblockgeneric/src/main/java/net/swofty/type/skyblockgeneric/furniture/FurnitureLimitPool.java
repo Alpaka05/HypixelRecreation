@@ -13,7 +13,8 @@ public enum FurnitureLimitPool {
     SOCIAL_DISPLAY(1),
     TRAINING_DUMMY(4),
     FARMING_CONTEST_DISPLAY(1),
-    BINGO_DISPLAY(1);
+    BINGO_DISPLAY(1),
+    BEACON(1);
 
     private final int limit;
 

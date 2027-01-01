@@ -198,9 +198,12 @@ items:
       - id: SELLABLE
         value: 250000
   - id: LUCKY_CLOVER_CORE
-    material: EMERALD
+    material: LIME_DYE
     name: "Lucky Clover Core"
     rarity: EPIC
+    lore:
+      - "<7>Used to craft the Lucky Clover pet"
+      - "<7>item."
   - id: LUCKY_HOOF
     material: IRON_HORSE_ARMOR
     name: "Lucky Hoof"

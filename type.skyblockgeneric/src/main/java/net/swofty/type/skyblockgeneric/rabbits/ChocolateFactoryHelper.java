@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.rabbits;
 
+import net.swofty.type.skyblockgeneric.potion.Mixin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -36,7 +38,8 @@ public class ChocolateFactoryHelper {
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#,##0.0");
 
     public static void updateProduction(SkyBlockPlayer player) {
-        mutateData(player, data -> data.updateChocolateFromProduction(AccessoryEffects.chocolatePerSecond(player)));
+        mutateData(player, data -> data.updateChocolateFromProduction(
+                AccessoryEffects.chocolatePerSecond(player), bonusMultiplier(player)));
     }
 
     public static DatapointChocolateFactory.ChocolateFactoryData getData(SkyBlockPlayer player) {
@@ -441,5 +444,13 @@ public class ChocolateFactoryHelper {
         RABBIT_SHRINE,
         TIME_TOWER,
         COACH_JACKRABBIT
+    }
+
+    public static double chocolatePerSecond(SkyBlockPlayer player) {
+        return getData(player).getChocolatePerSecond(AccessoryEffects.chocolatePerSecond(player), bonusMultiplier(player));
+    }
+
+    private static double bonusMultiplier(SkyBlockPlayer player) {
+        return ActiveEffectService.hasMixin(player, Mixin.HOT_CHOCOLATE) ? Mixin.CHOCOLATE_PRODUCTION : 0;
     }
 }

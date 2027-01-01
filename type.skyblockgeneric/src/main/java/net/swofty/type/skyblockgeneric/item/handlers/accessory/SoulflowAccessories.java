@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.item.handlers.accessory;
 
+import net.swofty.type.skyblockgeneric.potion.Mixin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.UUID;
@@ -55,7 +57,8 @@ public final class SoulflowAccessories {
         for (Converter converter : Converter.values()) {
             if (!isEnabled(player, converter.accessory)) continue;
             double missing = Math.max(0, converter.overflow - player.getOverflowMana());
-            double manaPerSoulflow = (double) converter.overflow / converter.soulflow;
+            double manaPerSoulflow = (double) converter.overflow / converter.soulflow
+                    * (ActiveEffectService.hasMixin(player, Mixin.END_PORTAL_FUMES) ? Mixin.FUMES_OVERFLOW_MULTIPLIER : 1);
             int spent = Math.min(soulflow(player), (int) Math.ceil(missing / manaPerSoulflow));
             spend(player, spent);
             player.addOverflowMana((float) Math.min(missing, spent * manaPerSoulflow));

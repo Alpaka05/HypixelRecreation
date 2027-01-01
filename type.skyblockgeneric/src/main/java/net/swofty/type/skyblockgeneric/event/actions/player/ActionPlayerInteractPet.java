@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.player;
 
+import net.swofty.type.skyblockgeneric.item.components.WispUpgradeComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetFoodComponent;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
 import net.minestom.server.entity.PlayerHand;
@@ -25,6 +26,8 @@ public class ActionPlayerInteractPet implements HypixelEventClass {
             heldItem.getComponent(PetSkinComponent.class).apply(player, heldItem, target);
         } else if (heldItem.hasComponent(PetItemComponent.class)) {
             heldItem.getComponent(PetItemComponent.class).apply(player, heldItem, target);
+        } else if (heldItem.hasComponent(WispUpgradeComponent.class)) {
+            heldItem.getComponent(WispUpgradeComponent.class).apply(player, target);
         } else if (heldItem.hasComponent(PetFoodComponent.class)) {
             heldItem.getComponent(PetFoodComponent.class).offer(player, heldItem, target);
         }

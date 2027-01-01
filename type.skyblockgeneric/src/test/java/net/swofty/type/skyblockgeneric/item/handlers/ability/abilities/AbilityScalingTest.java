@@ -7,10 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class AbilityScalingTest {
     @Test
     void midasStaffDamageGrowsWithThePricePaidUpToTheCap() {
-        assertEquals(6_000, MoltenWaveAbility.damage(0, false));
-        assertEquals(19_000, MoltenWaveAbility.damage(50_000_000, false));
-        assertEquals(32_000, MoltenWaveAbility.damage(500_000_000, false));
-        assertEquals(40_000, MoltenWaveAbility.damage(500_000_000, true));
+        assertEquals(6_000, MoltenWaveAbility.damage(0, false, 1));
+        assertEquals(19_000, MoltenWaveAbility.damage(50_000_000, false, 1));
+        assertEquals(32_000, MoltenWaveAbility.damage(500_000_000, false, 1));
+        assertEquals(40_000, MoltenWaveAbility.damage(500_000_000, true, 1));
     }
 
     @Test

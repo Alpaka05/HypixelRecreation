@@ -1,5 +1,9 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
+import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.type.skyblockgeneric.item.pet.PetTestPlayer;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointPetData;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.util.ArrayList;
@@ -202,6 +206,27 @@ class InfernoDemonlordFightTest {
         }
         tick(boss, FirePillar.SECONDS * 20);
         assertTrue(owner.damageTaken.stream().noneMatch(damage -> damage > 1_000));
+    }
+
+    @Test
+    void aSummonedWispSoftensImmolateAndBreaksPillarsTwiceAsFast() throws Exception {
+        PetTestPlayer.loadItems();
+        SkyBlockItem wisp = PetTestPlayer.pet(ItemType.SUBZERO_WISP_PET, Rarity.LEGENDARY, 100);
+        wisp.getAttributeHandler().getPetData().setBlazeKills(200_000);
+        owner.pets.addPet(wisp);
+        SlayerBossMob boss = spawn(SlayerTier.II, ARENA);
+        tick(boss, 20);
+        owner.pets.setEnabled(ItemType.SUBZERO_WISP_PET, true);
+        tick(boss, 20);
+        assertEquals(List.of(65F, 65F / 1.6F), owner.damageTaken);
+
+        pillar(boss);
+        for (int clicks = 1; clicks <= FirePillar.HITS / 2; clicks++) {
+            Point lowest = blocks(Block.ORANGE_CONCRETE).stream()
+                .min(java.util.Comparator.comparingDouble(Point::y)).orElseThrow();
+            for (int hits = WispPets.firePillarHits(owner); hits > 0; hits--) assertTrue(FirePillar.hit(arena, lowest));
+            assertEquals(FirePillar.HEIGHT - clicks, blocks(Block.ORANGE_CONCRETE).size());
+        }
     }
 
     @Test
@@ -414,6 +439,7 @@ class InfernoDemonlordFightTest {
         private final List<Float> damageTaken = new ArrayList<>();
         private Pos position;
         private ItemStack held = ItemStack.AIR;
+        private final DatapointPetData.UserPetData pets = new DatapointPetData.UserPetData();
 
         private TestPlayer(Arena arena, Pos position) {
             super(new GameProfile(UUID.randomUUID(), "BlazeFightTest"), new PlayerConnection() {
@@ -438,6 +464,11 @@ class InfernoDemonlordFightTest {
         @Override
         public ItemStack getItemInMainHand() {
             return held == null ? ItemStack.AIR : held;
+        }
+
+        @Override
+        public DatapointPetData.UserPetData getPetData() {
+            return pets;
         }
 
         @Override

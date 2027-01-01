@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.user.statistics;
 
+import net.swofty.type.skyblockgeneric.item.handlers.HamRadios;
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacons;
 import net.swofty.type.skyblockgeneric.community.BoosterCookies;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -12,14 +14,16 @@ import net.swofty.type.skyblockgeneric.potion.ActiveEffects;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
 
-/** What potions, cakes, the Booster Cookie and deployables add to the statistics. */
+/** What potions, cakes, the Booster Cookie, deployables, the beacon and the Ham Radio add to the statistics. */
 public final class PlayerBuffs {
     private PlayerBuffs() {
     }
 
     public static ItemStatistics statistics(SkyBlockPlayer player, @Nullable LivingEntity enemy) {
         ItemStatistics total = ItemStatistics.add(ActiveEffectService.statistics(player, enemy), Deployables.statistics(player));
-        return ItemStatistics.add(total, BoosterCookies.getStatistics(player));
+        total = ItemStatistics.add(total, BoosterCookies.getStatistics(player));
+        total = ItemStatistics.add(total, IslandBeacons.statistics(player));
+        return ItemStatistics.add(total, HamRadios.statistics(player));
     }
 
     static Map<String, ItemStatistics> sources(SkyBlockPlayer player) {
@@ -35,6 +39,8 @@ public final class PlayerBuffs {
         sources.put("Century Cakes", ActiveEffectService.stored(player).cakeStatistics(System.currentTimeMillis()));
         sources.put(Deployables.displayName(player), Deployables.statistics(player));
         sources.put("Community Center", BoosterCookies.getStatistics(player));
+        sources.put("Beacon", IslandBeacons.statistics(player));
+        sources.put("Blazetekk™ Ham Radio", HamRadios.statistics(player));
         return sources;
     }
 }

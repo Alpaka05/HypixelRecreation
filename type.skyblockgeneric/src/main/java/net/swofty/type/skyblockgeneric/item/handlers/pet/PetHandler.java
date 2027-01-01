@@ -79,6 +79,7 @@ public enum PetHandler {
     TIGER,
     TURTLE,
     TYRANNOSAURUS,
+    WISP,
     WITCH,
     WITHER_SKELETON,
     WOLF,

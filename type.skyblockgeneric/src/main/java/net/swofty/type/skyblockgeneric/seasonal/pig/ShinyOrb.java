@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.seasonal.pig;
 
+import net.swofty.type.skyblockgeneric.potion.Mixin;
+import net.swofty.type.skyblockgeneric.potion.ActiveEffectService;
 import lombok.Getter;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -90,6 +92,11 @@ public final class ShinyOrb {
         owner.addAndUpdateItem(new SkyBlockItem(ItemType.SHINY_SHARD));
         Text reward = ShinyOrbLoot.roll().grant(owner);
         owner.sendMessage("<6><l>SHINY! <e>You received a <9>Shiny Token <e>and {} <e>from the Shiny Pig's orb!", reward);
+        if (ActiveEffectService.hasMixin(owner, Mixin.PIG_BRAIN)
+                && ThreadLocalRandom.current().nextDouble() < Mixin.SHINY_PIG_EXTRA_ITEM_CHANCE) {
+            owner.sendMessage("<6><l>SHINY! <e>You received an extra {} <e>from the Shiny Pig's orb!",
+                    ShinyOrbLoot.roll().grant(owner));
+        }
     }
 
     private void remove() {

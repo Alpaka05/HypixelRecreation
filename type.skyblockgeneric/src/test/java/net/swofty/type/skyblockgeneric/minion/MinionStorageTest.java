@@ -1,5 +1,7 @@
 package net.swofty.type.skyblockgeneric.minion;
 
+import net.swofty.type.skyblockgeneric.beacon.IslandBeacon;
+import net.swofty.commons.skyblock.item.attribute.attributes.ItemAttributeMinionData;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.instance.InstanceContainer;
@@ -193,6 +195,23 @@ class MinionStorageTest {
         long harvests = 3 * HOUR / minion.getMillisBetweenActions(0) / 2;
         assertEquals(Math.min(960, harvests * 4), (long) contents(minion).get(ItemType.COBBLESTONE));
         assertNull(minion.getFuelExtension().getItemTypePassedIn());
+    }
+
+    @Test
+    void theBeaconOnlyHelpsWhileItIsPowered() {
+        IslandMinionData minions = new IslandMinionData(null);
+        IslandMinionData.IslandMinion minion = minions.initializeMinion(MINION, MinionRegistry.COBBLESTONE,
+                new ItemAttributeMinionData.MinionData(11, 0), false);
+        fill(Block.COBBLESTONE);
+        long start = NOW - 6 * HOUR;
+        minions.setBeacon(new IslandBeacon(5, null, start + 3 * HOUR, start + HOUR));
+        assertEquals(11, minion.getSpeedPercentage(null, start));
+        assertEquals(10, minion.getSpeedPercentage(null, start + HOUR));
+        assertEquals(0, minion.getSpeedPercentage(null, start + 3 * HOUR));
+
+        MinionOfflineProduction.simulate(minion, island, start, start + 4 * HOUR / 10);
+        long harvests = 4 * HOUR / 10 / minion.getMillisBetweenActions(11) / 2;
+        assertEquals(harvests, (long) contents(minion).get(ItemType.COBBLESTONE));
     }
 
     @Test

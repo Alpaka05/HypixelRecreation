@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.event.actions.player.mobdamage;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import net.minestom.server.entity.damage.EntityDamage;
 import net.minestom.server.event.entity.EntityAttackEvent;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -70,6 +71,7 @@ public class PlayerActionDamagedAttacked implements HypixelEventClass {
         double resistance = AttributeEffectService.resistanceDefense(player.getHuntingData(), mob)
                 + ArmorEnchantments.bonusDefense(player, mob, baseDefense, !melee)
                 + ReforgeBonuses.defenseAgainst(player, mob)
+                + WispPets.defenseAgainst(player, mob)
                 + AttributeCombat.lifelineDefense(player, playerStatistics);
         double resistanceMultiplier = (100D + Math.max(0, baseDefense))
                 / (100D + Math.max(0, baseDefense + resistance));

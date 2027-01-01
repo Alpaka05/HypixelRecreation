@@ -1,5 +1,6 @@
 package net.swofty.type.skyblockgeneric.entity.mob;
 
+import net.swofty.type.skyblockgeneric.item.handlers.pet.WispPets;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.DungeonAccessories;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryGrowth;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
@@ -420,7 +421,7 @@ public abstract class SkyBlockMob extends EntityCreature {
         SkyBlockItem weapon = new SkyBlockItem(player.getItemInMainHand());
         SkyBlockEnchantment champion = weapon.getAttributeHandler().getEnchantment(EnchantmentType.CHAMPION);
         return BlazeDaggers.combatWisdom(weapon, getMobTypes()) + EndermanKatana.combatWisdom(player, this)
-                + EquipmentEffects.combatWisdom(player, this)
+                + EquipmentEffects.combatWisdom(player, this) + WispPets.combatWisdom(player, this)
                 + (champion == null ? 0 : EnchantmentChampion.combatWisdom(champion.level()));
     }
 
