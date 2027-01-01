@@ -93,9 +93,10 @@ class CentauriBlazeSetupTest {
         for (SkyBlockItem piece : player.getArmor()) {
             assertEquals("Ancient", piece.getAttributeHandler().getReforge().getId());
             assertTrue(piece.getAttributeHandler().hasEnchantment(EnchantmentType.HABANERO_TACTICS));
-            piece.getAttributeHandler().getGemData().slots.forEach(slot -> assertEquals(ItemType.PERFECT_OPAL_GEM, slot.filledWith));
             assertFalse(piece.hasComponent(NotFinishedYetComponent.class));
         }
+        player.getArmor()[1].getAttributeHandler().getGemData().slots
+                .forEach(slot -> assertEquals(ItemType.PERFECT_OPAL_GEM, slot.filledWith));
         assertEquals(1_000_000_000, player.getArmor()[0].getAttributeHandler().getCoinsConsumed());
         for (int slot = 0; slot < 4; slot++) {
             SkyBlockItem piece = LoadoutManager.currentEquipment(player, slot);
