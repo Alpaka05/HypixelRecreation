@@ -6,6 +6,8 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.metadata.other.ArmorStandMeta;
+import net.swofty.commons.skyblock.statistics.ItemStatistic;
+import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.commons.text.Text;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.skyblockgeneric.item.components.PetItemComponent;
@@ -14,19 +16,25 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 /** The floating head of a Power Orb with its seconds left, or a flare that rises into the sky. */
 @Getter
 class DeployedOrb extends LivingEntity {
+    private static final ItemStatistics JALAPENO_STATISTICS = ItemStatistics.builder()
+            .withBase(ItemStatistic.CRITICAL_DAMAGE, 5D).withBase(ItemStatistic.CRITICAL_CHANCE, 1D).build();
     private static final double FLARE_HEIGHT = 20;
     private static final double FLARE_RISE_PER_TICK = 0.5;
     private static final float SPIN_PER_TICK = 6;
 
     private final SkyBlockPlayer owner;
     private final Deployable deployable;
+    private final boolean jalapeno;
+    private final ItemStatistics statistics;
     private final Pos centre;
     private int secondsLeft;
 
-    DeployedOrb(SkyBlockPlayer owner, Deployable deployable) {
+    DeployedOrb(SkyBlockPlayer owner, Deployable deployable, boolean jalapeno) {
         super(EntityType.ARMOR_STAND);
         this.owner = owner;
         this.deployable = deployable;
+        this.jalapeno = jalapeno;
+        this.statistics = jalapeno ? ItemStatistics.add(deployable.getStatistics(), JALAPENO_STATISTICS) : deployable.getStatistics();
         this.centre = owner.getPosition().withView(0, 0);
         this.secondsLeft = deployable.getSeconds() * PetItemComponent.deployableDuration(owner);
 

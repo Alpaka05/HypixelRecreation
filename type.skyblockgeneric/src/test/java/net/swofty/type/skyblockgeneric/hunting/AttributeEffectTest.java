@@ -1,6 +1,7 @@
 package net.swofty.type.skyblockgeneric.hunting;
 
 import net.minestom.server.MinecraftServer;
+import net.minestom.server.coordinate.Vec;
 import net.minestom.server.instance.InstanceContainer;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
@@ -63,6 +64,24 @@ class AttributeEffectTest {
 
         max("E6");
         assertEquals(48, AttributeEffectService.resistanceDefense(player.getHuntingData(), new MobCrimsonBlaze()), 1e-6);
+    }
+
+    @Test
+    void tuningBoxGrantsATuningPointPerLevel() {
+        int points = player.getTuningPoints();
+        max("L25");
+        assertEquals(points + 10, player.getTuningPoints());
+    }
+
+    @Test
+    void shellNegatesKnockback() {
+        player.takeKnockback(1, 1, 0);
+        assertNotEquals(Vec.ZERO, player.getVelocity());
+
+        player.setVelocity(Vec.ZERO);
+        max("E26");
+        for (int hit = 0; hit < 50; hit++) player.takeKnockback(1, 1, 0);
+        assertEquals(Vec.ZERO, player.getVelocity());
     }
 
     @Test

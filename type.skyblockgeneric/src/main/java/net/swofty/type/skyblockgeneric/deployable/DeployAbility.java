@@ -7,6 +7,7 @@ import lombok.NonNull;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
+import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class DeployAbility extends RegisteredAbility {
@@ -16,8 +17,8 @@ public class DeployAbility extends RegisteredAbility {
     public DeployAbility(Deployable deployable) {
         super("DEPLOY_" + deployable.name(), "Deploy", (_, _) -> description(deployable),
                 AbilityActivation.RIGHT_CLICK, cooldownTicks(deployable), cost(deployable),
-                (player, _, _, _) -> {
-                    Deployables.deploy(player, deployable);
+                (player, item, _, _) -> {
+                    Deployables.deploy(player, deployable, ItemModifier.JALAPENO_BOOK.countOn(item) > 0);
                     return true;
                 });
     }

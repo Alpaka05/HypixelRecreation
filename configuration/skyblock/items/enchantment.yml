@@ -176,7 +176,6 @@ items:
       - "<9>+5 Crit Damage <7>and <9>+1 Crit"
       - "<9>Chance<7>."
     components:
-      - id: NOT_FINISHED_YET
       - id: ANVIL_COMBINABLE
         handler_id: ITEM_MODIFIER
       - id: ENCHANTED

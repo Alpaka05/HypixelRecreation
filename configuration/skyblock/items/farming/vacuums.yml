@@ -13,6 +13,8 @@ items:
       - "<7>Deals <c>100  Damage <7>per second to"
       - "<7>nearby <2> Pests<7>."
     components:
+      - id: REFORGABLE
+        reforge_type: VACUUMS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/skymart_vacuum
 
@@ -30,6 +32,8 @@ items:
       - "<7>Deals <c>150  Damage <7>per second to"
       - "<7>nearby <2> Pests<7>."
     components:
+      - id: REFORGABLE
+        reforge_type: VACUUMS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/skymart_turbo_vacuum
 
@@ -47,6 +51,8 @@ items:
       - "<7>Deals <c>200  Damage <7>per second to"
       - "<7>nearby <2> Pests<7>."
     components:
+      - id: REFORGABLE
+        reforge_type: VACUUMS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/skymart_hyper_vacuum
 
@@ -64,5 +70,7 @@ items:
       - "<7>Deals <c>300  Damage <7>per second to"
       - "<7>nearby <2> Pests<7>."
     components:
+      - id: REFORGABLE
+        reforge_type: VACUUMS
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/island_relevant/garden/vacuum/infini_vacuum

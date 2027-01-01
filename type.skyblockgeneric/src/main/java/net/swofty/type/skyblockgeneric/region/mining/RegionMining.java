@@ -94,6 +94,9 @@ public final class RegionMining {
         awardDrops(player, tool, statistics, region, block, position);
 
         MineableBlock mineable = MineableBlock.get(block);
+        if (mineable != null && mineable.isOre() && ReforgeBonuses.has(tool, "Lively")) {
+            region.getType().getMiningHandler().regenerateTwiceAsFast(position.asPos());
+        }
         if (mineable == null || !mineable.isMiningBlock()) return;
         HotmAbilityService.onBlockMined(player);
         EnchantmentFlowstate.onBlockMined(player, tool);

@@ -165,6 +165,17 @@ public enum MineableBlock {
         return blockType.baseSkillFortune() == ItemStatistic.MINING_FORTUNE;
     }
 
+    /** The least and most experience an ore drops, as in vanilla. */
+    public int[] getExperienceRange() {
+        return switch (this) {
+            case ORE_COAL -> new int[]{0, 2};
+            case ORE_REDSTONE -> new int[]{1, 5};
+            case ORE_LAPIS, ORE_QUARTZ -> new int[]{2, 5};
+            case ORE_DIAMOND, ORE_EMERALD -> new int[]{3, 7};
+            default -> new int[]{0, 0};
+        };
+    }
+
     public int getMithrilPowder() {
         return switch (this) {
             case MITHRIL_WEAK, MITHRIL_WEAK2 -> 1;

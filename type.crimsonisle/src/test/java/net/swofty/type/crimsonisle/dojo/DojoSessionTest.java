@@ -19,7 +19,10 @@ import net.swofty.type.crimsonisle.dojo.tests.MasterySession;
 import net.swofty.type.crimsonisle.dojo.tests.StaminaSession;
 import net.swofty.type.crimsonisle.dojo.tests.SwiftnessSession;
 import net.swofty.type.crimsonisle.dojo.tests.TenacitySession;
+import net.swofty.type.generic.data.domain.PlayerDataService;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
+import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,6 +33,7 @@ import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.BiFunction;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -53,6 +57,8 @@ class DojoSessionTest {
     @BeforeEach
     void setUp() {
         player = new DojoTestPlayer(instance);
+        PlayerDataService.store(SkyBlockDomain.KEY, player.getUuid(),
+                SkyBlockDataHandler.initUserWithDefaultData(player.getUuid(), UUID.randomUUID()));
         arena = DojoArena.acquire(instance);
         arena.load().join();
     }
@@ -61,6 +67,7 @@ class DojoSessionTest {
     void tearDown() {
         arena.release();
         player.remove();
+        PlayerDataService.evict(SkyBlockDomain.KEY, player.getUuid());
     }
 
     private <S extends DojoSession> S start(BiFunction<DojoTestPlayer, DojoArena, S> factory) {

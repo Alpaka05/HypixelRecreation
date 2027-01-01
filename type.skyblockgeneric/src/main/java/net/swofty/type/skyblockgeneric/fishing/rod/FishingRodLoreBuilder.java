@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.commons.skyblock.item.Rarity;
+import net.swofty.commons.skyblock.item.reforge.Reforge;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.gems.Gemstone;
@@ -74,6 +75,10 @@ public final class FishingRodLoreBuilder {
             lore.add("Bayou to apply parts to this rod.");
         }
 
+        Reforge reforge = item.getAttributeHandler().getReforge();
+        if (reforge != null && !reforge.getBonus().isEmpty()) {
+            ItemLore.reforgeBonusLines(item, reforge).forEach(line -> lore.add(line.serialize()));
+        }
         if (item.hasComponent(net.swofty.type.skyblockgeneric.item.components.ReforgableComponent.class)) {
             lore.add("This item can be reforged!");
         }

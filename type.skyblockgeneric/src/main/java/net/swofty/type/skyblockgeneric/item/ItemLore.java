@@ -31,6 +31,7 @@ import net.swofty.type.skyblockgeneric.item.components.*;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.RegisteredAbility;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.upgrade.DungeonStatistics;
 import net.swofty.type.skyblockgeneric.item.upgrade.ItemModifier;
@@ -56,6 +57,8 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class ItemLore {
@@ -526,8 +529,17 @@ public class ItemLore {
 		if (!lore.item().hasComponent(ReforgableComponent.class) || reforge == null || reforge.getBonus().isEmpty()) return;
 
 		TextBody.Section section = lore.section(LoreText.Sections.REFORGE_BONUS);
-		section.line(Text.of("<9>{} Bonus", reforge.getName()));
-		reforge.getBonus().forEach(line -> section.line(LoreText.gray(line)));
+		reforgeBonusLines(lore.item(), reforge).forEach(section::line);
+	}
+
+	public static List<Text> reforgeBonusLines(SkyBlockItem item, Reforge reforge) {
+		List<Text> lines = new ArrayList<>();
+		lines.add(Text.of("<9>{} Bonus", reforge.getName()));
+		reforge.getBonus().forEach(line -> lines.add(LoreText.gray(line)));
+		if (reforge.getId().equals("Chomp")) {
+			lines.add(Text.of("<7>Current Reduction: <c>-{}% ❤", ReforgeBonuses.lavaSeaCreatureReduction(item)));
+		}
+		return lines;
 	}
 
 	private static void fillRecipes(LoreText lore) {

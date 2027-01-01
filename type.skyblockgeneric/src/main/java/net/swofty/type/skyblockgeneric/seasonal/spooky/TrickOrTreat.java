@@ -26,6 +26,7 @@ public class TrickOrTreat {
     static final SkyBlockLootTable CONTENTS = new MobLootTable("TRICK_OR_TREAT_CHEST",
             new MobLootTable.Drop(ItemType.GREEN_CANDY, 8, 100, BestiaryDropRarity.COMMON),
             new MobLootTable.Drop(ItemType.PURPLE_CANDY, 1, 50, BestiaryDropRarity.UNCOMMON),
+            new MobLootTable.Drop(ItemType.CANDY_CORN, 1, 3.13, BestiaryDropRarity.RARE),
             new MobLootTable.Drop(ItemType.BAT_PERSON_TALISMAN, 1, 1, BestiaryDropRarity.RARE));
 
     /** What the chance to find a Trick or Treat Chest is multiplied with for this player. */

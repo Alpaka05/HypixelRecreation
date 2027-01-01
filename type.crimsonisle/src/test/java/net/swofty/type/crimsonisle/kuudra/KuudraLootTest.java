@@ -1,5 +1,6 @@
 package net.swofty.type.crimsonisle.kuudra;
 
+import net.minestom.server.MinecraftServer;
 import net.swofty.commons.skyblock.item.attribute.ItemAttribute;
 import net.swofty.type.crimsonisle.kuudra.KuudraLoot.Kind;
 import net.swofty.type.crimsonisle.kuudra.KuudraLoot.Reward;
@@ -21,6 +22,7 @@ class KuudraLootTest {
 
     @BeforeAll
     static void initialize() {
+        MinecraftServer.init();
         if (ItemAttribute.getPossibleAttributes().isEmpty()) ItemAttribute.registerItemAttributes();
     }
 
@@ -38,6 +40,17 @@ class KuudraLootTest {
                     chests.stream().anyMatch(chest -> chest.get(1).id().equals("HEAVY_PEARL")), tier.name());
             assertEquals(new int[]{80, 200, 400, 800, 2_000}[tier.ordinal()], chests.getFirst().get(3).amount());
         }
+    }
+
+    @Test
+    void chestsHoldVitalityBooksAndTheMandible() {
+        List<Reward> second = IntStream.range(0, ROLLS)
+                .mapToObj(_ -> KuudraLoot.rollPaid(KuudraTier.INFERNAL, 0, random).get(1)).toList();
+        List.of("VIVACIOUS_VITALITY", "HARDENED_VITALITY", "VAMPIRIC_VITALITY", "STRONG_VITALITY").forEach(book ->
+                assertTrue(second.stream().anyMatch(reward -> reward.id().equals(book) && reward.level() == 5), book));
+        assertEquals(1.38, second.stream().filter(reward -> reward.id().equals("KUUDRA_MANDIBLE")).count() * 100D / ROLLS, 0.4);
+        assertTrue(IntStream.range(0, ROLLS).mapToObj(_ -> KuudraLoot.rollPaid(KuudraTier.BASIC, 0, random).get(1))
+                .noneMatch(reward -> reward.id().equals("KUUDRA_MANDIBLE")));
     }
 
     @Test

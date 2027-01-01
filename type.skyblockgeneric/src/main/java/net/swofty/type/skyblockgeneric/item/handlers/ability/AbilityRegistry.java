@@ -10,6 +10,7 @@ import net.swofty.type.skyblockgeneric.deployable.DeployAbility;
 import net.swofty.type.skyblockgeneric.deployable.Deployable;
 import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.*;
 import net.swofty.type.skyblockgeneric.item.handlers.bow.BowRegistry;
+import net.swofty.type.skyblockgeneric.item.handlers.necromancy.Necromancy;
 import net.swofty.type.skyblockgeneric.slayer.enderman.EndermanKatana;
 import net.swofty.type.skyblockgeneric.slayer.gear.SlayerAbilities;
 import net.swofty.type.skyblockgeneric.slayer.zombie.HalberdThrow;
@@ -127,6 +128,7 @@ public class AbilityRegistry {
         register(new GravityStormAbility());
         register(new CellsAlignmentAbility());
         SlayerAbilities.all().forEach(AbilityRegistry::register);
+        register(Necromancy.ability());
 
         register(new InstantHealAbility("INSTANT_HEAL_ZOMBIE", 320, 64, 7));
         register(new InstantHealAbility("INSTANT_HEAL_ORNATE", 420, 84, 7));

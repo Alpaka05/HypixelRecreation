@@ -19,6 +19,7 @@ import net.swofty.type.skyblockgeneric.elections.SkyBlockMayor;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
+import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.LavaSeaCreatureProfiles;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreatureMob;
 import net.swofty.type.skyblockgeneric.item.ItemAttributeHandler;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -48,11 +49,18 @@ public final class ReforgeBonuses {
     private static final Set<EnchantmentType> BLOOD_SOAKED_ENCHANTMENTS = Set.of(EnchantmentType.LIFE_STEAL,
             EnchantmentType.DRAIN, EnchantmentType.VAMPIRISM);
 
+    private static final int INVENTORY_SLOTS = 36;
     private static final double FABLED_MAX_BONUS = 0.15;
     private static final int FANGED_HIT = 7;
     private static final double RIDICULOUS_CRIT_CHANCE = 20;
     private static final int OXIDIZING_BLOCKS = 10;
     private static final long OXIDIZING_WINDOW_MS = 30_000;
+    private static final double BLOODSHOT_COCOON_CHANCE = 2.5;
+    private static final int CHOMP_MAX_PERCENT = 20;
+    private static final int MANTID_KILLS = 20;
+    private static final double MANTID_PEST_CHANCE = 0.25;
+    private static final long MANTID_WINDOW_MS = 600_000;
+    private static final Tag<Deque<Long>> PESTS_KILLED_AT = Tag.Transient("reforge-pests-killed-at");
     private static final Tag<Deque<Long>> MINED_AT = Tag.Transient("reforge-mined-at");
 
     private static final double GILDED_CHANCE = 0.01;
@@ -119,6 +127,9 @@ public final class ReforgeBonuses {
                     ? base(ItemStatistic.TREASURE_CHANCE, 1) : ItemStatistics.empty();
             case "Salty" -> server() == ServerType.SKYBLOCK_JERRYS_WORKSHOP
                     ? getReforgeStatistics(item, reforge) : ItemStatistics.empty();
+            case "Thorny" -> base(ItemStatistic.OVERBLOOM,
+                    0.1 * player.getEnchantmentHandler().getTotalArmorLevel(EnchantmentType.THORNS));
+            case "Mantid" -> base(ItemStatistic.BONUS_PEST_CHANCE, MANTID_PEST_CHANCE * recentPestKills(player));
             case "Oxidizing" -> hasMinedRecently(player) ? base(ItemStatistic.SPEED, 25) : ItemStatistics.empty();
             default -> ItemStatistics.empty();
         };
@@ -213,7 +224,8 @@ public final class ReforgeBonuses {
         player.setMana(Math.min(player.getMaxMana(), player.getMana() + 50));
     }
 
-    public static void onMobKilled(SkyBlockPlayer player) {
+    public static void onMobKilled(SkyBlockPlayer player, SkyBlockMob mob) {
+        if (mob instanceof SeaCreatureMob seaCreature) onSeaCreatureKilled(player, seaCreature);
         if (!isHolding(player, "Gilded") || player.isIronman() || player.getInstance() == null) return;
         ThreadLocalRandom random = ThreadLocalRandom.current();
         if (random.nextDouble() >= GILDED_CHANCE) return;
@@ -232,6 +244,55 @@ public final class ReforgeBonuses {
         });
     }
 
+    private static void onSeaCreatureKilled(SkyBlockPlayer player, SeaCreatureMob seaCreature) {
+        if (isHolding(player, "Stiff")) player.giveLoot(new SkyBlockItem(ItemType.CHUM), 1, seaCreature.getPosition());
+        if (!LavaSeaCreatureProfiles.ALL.contains(seaCreature.getProfile())) return;
+        for (int slot = 0; slot < INVENTORY_SLOTS; slot++) {
+            SkyBlockItem rod = new SkyBlockItem(player.getInventory().getItemStack(slot));
+            if (!has(rod, "Chomp") || rod.getAttributeHandler().getLavaSeaCreaturesKilled().contains(seaCreature.getMobID())) continue;
+            player.updateItemInSlot(slot, item -> item.getAttributeHandler().addLavaSeaCreatureKilled(seaCreature.getMobID()));
+        }
+    }
+
+    /** How much less health, in percent, the Lava Sea Creatures fished with this rod have. */
+    public static int lavaSeaCreatureReduction(SkyBlockItem rod) {
+        return has(rod, "Chomp")
+                ? Math.min(CHOMP_MAX_PERCENT, rod.getAttributeHandler().getLavaSeaCreaturesKilled().size()) : 0;
+    }
+
+    public static boolean rollsCocoon(SkyBlockPlayer player) {
+        return worn(player, "Bloodshot") > 0 && ThreadLocalRandom.current().nextDouble(100) < BLOODSHOT_COCOON_CHANCE;
+    }
+
+    public static double candyMultiplier(SkyBlockPlayer player) {
+        return 1 + 0.01 * worn(player, "Candied");
+    }
+
+    public static double forestWhispersMultiplier(SkyBlockPlayer player) {
+        return 1 + 0.01 * worn(player, "Marshy");
+    }
+
+    public static double pestFortune(SkyBlockItem vacuum) {
+        return has(vacuum, "Beady") ? 100 : 0;
+    }
+
+    public static double pestDamageMultiplier(SkyBlockItem vacuum) {
+        return has(vacuum, "Buzzing") ? 2 : 1;
+    }
+
+    public static void onPestKilled(SkyBlockPlayer player) {
+        remember(player, PESTS_KILLED_AT, MANTID_KILLS);
+    }
+
+    private static int recentPestKills(SkyBlockPlayer player) {
+        Deque<Long> killedAt = player.getTag(PESTS_KILLED_AT);
+        if (killedAt == null) return 0;
+        long oldest = System.currentTimeMillis() - MANTID_WINDOW_MS;
+        synchronized (killedAt) {
+            return (int) killedAt.stream().filter(time -> time >= oldest).count();
+        }
+    }
+
     private static int random(int bound) {
         return ThreadLocalRandom.current().nextInt(bound);
     }
@@ -245,11 +306,15 @@ public final class ReforgeBonuses {
     }
 
     public static void onBlockMined(SkyBlockPlayer player) {
-        Deque<Long> minedAt = player.getTag(MINED_AT);
-        if (minedAt == null) player.setTag(MINED_AT, minedAt = new ArrayDeque<>());
-        synchronized (minedAt) {
-            if (minedAt.size() == OXIDIZING_BLOCKS) minedAt.removeFirst();
-            minedAt.addLast(System.currentTimeMillis());
+        remember(player, MINED_AT, OXIDIZING_BLOCKS);
+    }
+
+    private static void remember(SkyBlockPlayer player, Tag<Deque<Long>> tag, int limit) {
+        Deque<Long> times = player.getTag(tag);
+        if (times == null) player.setTag(tag, times = new ArrayDeque<>());
+        synchronized (times) {
+            if (times.size() == limit) times.removeFirst();
+            times.addLast(System.currentTimeMillis());
         }
     }
 

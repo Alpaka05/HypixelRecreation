@@ -18,6 +18,7 @@ import net.swofty.type.skyblockgeneric.hunting.AttributeEffectService;
 import net.swofty.type.skyblockgeneric.hunting.AttributeId;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.reforge.ReforgeBonuses;
 import net.swofty.type.skyblockgeneric.loottable.PityDefinition;
 import net.swofty.type.skyblockgeneric.loottable.PityService;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
@@ -95,7 +96,8 @@ public final class TreeGiftService {
         }
         int baseWhispers = treeType.equals("HELIX") ? 225 * scaled
                 : ThreadLocalRandom.current().nextInt(20 * scaled, 40 * scaled + 1);
-        int whispers = randomRound(baseWhispers * loot) + HotfPerks.whispersPerGift(tree, giftsToday);
+        int whispers = randomRound((randomRound(baseWhispers * loot) + HotfPerks.whispersPerGift(tree, giftsToday))
+                * ReforgeBonuses.forestWhispersMultiplier(player));
         HotfService.addWhispers(player, whispers);
         rewards.add(Text.of("<a>Forest Whispers <7>x<f>{}", whispers));
         HotfService.countGift(player);
@@ -170,7 +172,7 @@ public final class TreeGiftService {
         };
     }
 
-    private static int randomRound(double amount) {
+    public static int randomRound(double amount) {
         int whole = (int) amount;
         return ThreadLocalRandom.current().nextDouble() < amount - whole ? whole + 1 : whole;
     }

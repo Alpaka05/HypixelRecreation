@@ -75,7 +75,7 @@ public final class AbilityDamage {
         return against / general;
     }
 
-    static double afterDefense(double damage, double defense) {
+    public static double afterDefense(double damage, double defense) {
         return damage * 100 / (100 + Math.max(0, defense));
     }
 
