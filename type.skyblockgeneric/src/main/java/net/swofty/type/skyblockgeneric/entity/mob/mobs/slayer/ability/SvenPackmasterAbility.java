@@ -92,6 +92,11 @@ public final class SvenPackmasterAbility extends LeapingSlayerAbility {
     }
 
     @Override
+    public String timerPrefix() {
+        return council == null ? "" : council.timerPrefix();
+    }
+
+    @Override
     public void onDeath(SlayerBossMob boss) {
         pups.forEach(AlphaWolfMob::despawnQuietly);
         pups.clear();

@@ -8,6 +8,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.particle.Particle;
+import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -15,13 +16,15 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Sven Packmaster V. The boss hides in one of four Alpha Chiefs and is only vulnerable outside:
  * <ul>
- *   <li>1M damage to the possessed Chief drives it out for five seconds.</li>
+ *   <li>1M damage to the possessed Chief stuns that Chief and drives the boss out for five seconds.</li>
  *   <li>Killing another Chief triggers <b>Spectrerush</b>: a heavy hit on the owner and five stacks of
  *       Bloodfrenzy, after which the boss is out as well, but takes only a fifth of the damage.</li>
  *   <li><b>Dematerialization</b> from 66 %: it no longer shows which Chief it goes for.</li>
  *   <li><b>Polterage</b> from 33 %: no more possession; it pulls its target in, floats up and uses the
  *       possessed attacks itself while two of the Chiefs join in.</li>
  * </ul>
+ * Solvers (SkyHanni, CaribouStonks) tell the possessed Chief by the boss's name tag floating over it and by
+ * pairs of soul particles on it.
  */
 final class AlphaCouncil {
     static final double EJECT_DAMAGE = 1_000_000;
@@ -31,9 +34,11 @@ final class AlphaCouncil {
     private static final double SPECTRERUSH_DAMAGE_TAKEN = 0.2;
     private static final int VULNERABLE_TICKS = 100;
     private static final int LEVITATE_TICKS = 60;
+    private static final double CHIEF_HEALTH = 8_000_000;
+    private static final int SOULS = 2;
     /* Hypixel does not publish these. */
-    private static final double CHIEF_HEALTH = 1_000_000;
     private static final int CHIEF_RETURN_TICKS = 300;
+    private static final int SOUL_INTERVAL_TICKS = 10;
 
     private final SlayerBossMob boss;
     private final SvenPackmasterAbility ability;
@@ -44,6 +49,8 @@ final class AlphaCouncil {
     private double damageTaken;
     private boolean polterage;
     private boolean ended;
+    private boolean waitingForChief;
+    private long vulnerableUntil;
     private int phase;
 
     AlphaCouncil(SlayerBossMob boss, SvenPackmasterAbility ability, WolfAttacks attacks) {
@@ -57,6 +64,7 @@ final class AlphaCouncil {
             summon(breed);
         }
         possessNext();
+        ability.repeating(boss, SOUL_INTERVAL_TICKS, SOUL_INTERVAL_TICKS, this::showSouls);
     }
 
     synchronized void end() {
@@ -94,6 +102,20 @@ final class AlphaCouncil {
         return chiefs;
     }
 
+    /** {@code Vulnerable (5s) Protected (80%) 5 }: how long the boss is out, what it resists and its Bloodfrenzy. */
+    synchronized String timerPrefix() {
+        StringBuilder prefix = new StringBuilder();
+        long left = vulnerableUntil - System.currentTimeMillis();
+        if (possessed == null && !polterage && left > 0) {
+            prefix.append("Vulnerable (").append(Math.ceilDiv(left, 1000L)).append("s) ");
+            if (damageTaken < 1) {
+                prefix.append("Protected (").append(Math.round((1 - damageTaken) * 100)).append("%) ");
+            }
+        }
+        int stacks = ability.frenzy().stacks();
+        return stacks > 0 ? prefix.append(stacks).append(' ').toString() : prefix.toString();
+    }
+
     private void summon(WolfBreed breed) {
         AlphaWolfMob chief = new AlphaWolfMob(boss, attacks, breed, 5, CHIEF_HEALTH, this::onChiefDeath);
         chiefs.add(chief);
@@ -103,7 +125,8 @@ final class AlphaCouncil {
 
     synchronized void possessNext() {
         List<AlphaWolfMob> alive = chiefs.stream().filter(chief -> !chief.isDead() && !chief.isRemoved()).toList();
-        if (ended || polterage || alive.isEmpty()) {
+        waitingForChief = alive.isEmpty();
+        if (ended || polterage || waitingForChief) {
             return;
         }
         phase++;
@@ -115,9 +138,12 @@ final class AlphaCouncil {
         boss.setFrozen(true);
         boolean hidden = boss.getHealth() <= LeapingSlayerAbility.maxHealth(boss) * 2 / 3;
         if (hidden) {
-            boss.setInvisible(true);
+            hideIn(next);
         } else {
             LeapingSlayerAbility.leap(boss, next.getPosition());
+            for (int tick = 2; tick < LeapingSlayerAbility.LEAP_TICKS; tick += 2) {
+                ability.delayed(boss, tick, () -> souls(boss));
+            }
             ability.delayed(boss, LeapingSlayerAbility.LEAP_TICKS, () -> vanishInto(next));
         }
         next.possess(this::onPossessedDamage);
@@ -125,16 +151,36 @@ final class AlphaCouncil {
 
     private synchronized void vanishInto(AlphaWolfMob chief) {
         if (possessed == chief) {
-            boss.setInvisible(true);
+            hideIn(chief);
             WolfAttacks.particle(boss.getInstance(), chief.getPosition().add(0, 0.5, 0), Particle.WITCH, 30);
         }
+    }
+
+    private void hideIn(AlphaWolfMob chief) {
+        boss.setInvisible(true);
+        boss.floatNameTagsOver(chief);
+    }
+
+    private void showYourself() {
+        boss.setInvisible(false);
+        boss.floatNameTagsOver(null);
+    }
+
+    private synchronized void showSouls() {
+        if (possessed != null && boss.isInvisible()) {
+            souls(possessed);
+        }
+    }
+
+    private static void souls(SkyBlockMob at) {
+        WolfAttacks.particle(at.getInstance(), at.getPosition().add(0, 0.5, 0), Particle.SOUL, SOULS);
     }
 
     private synchronized void onPossessedDamage(float amount) {
         damageToPossessed += amount;
         AlphaWolfMob chief = possessed;
         if (chief != null && damageToPossessed >= EJECT_DAMAGE) {
-            chief.setResting(true);
+            chief.stun();
             comeOut(1);
         }
     }
@@ -144,7 +190,7 @@ final class AlphaCouncil {
         if (ended || boss.isRemoved()) {
             return;
         }
-        ability.delayed(boss, CHIEF_RETURN_TICKS, () -> summon(chief.breed()));
+        ability.delayed(boss, CHIEF_RETURN_TICKS, () -> returnChief(chief.breed()));
         if (polterage) {
             return;
         }
@@ -157,12 +203,20 @@ final class AlphaCouncil {
         ability.addFrenzy(boss, SPECTRERUSH_STACKS);
     }
 
+    private synchronized void returnChief(WolfBreed breed) {
+        summon(breed);
+        if (waitingForChief) {
+            possessNext();
+        }
+    }
+
     /** Puts the boss next to its Chief, vulnerable, and sends it into another one when the time is up. */
     private void comeOut(double takes) {
         AlphaWolfMob chief = possessed;
         possessed = null;
         damageTaken = takes;
-        boss.setInvisible(false);
+        vulnerableUntil = System.currentTimeMillis() + VULNERABLE_TICKS * 50L;
+        showYourself();
         boss.setFrozen(false);
         if (chief != null) {
             chief.release();
@@ -174,7 +228,7 @@ final class AlphaCouncil {
 
     private synchronized void endVulnerability(int startedIn) {
         if (phase == startedIn) {
-            chiefs.forEach(chief -> chief.setResting(false));
+            chiefs.forEach(AlphaWolfMob::recover);
             possessNext();
         }
     }
@@ -186,7 +240,8 @@ final class AlphaCouncil {
             possessed = null;
         }
         damageTaken = 1;
-        boss.setInvisible(false);
+        showYourself();
+        chiefs.forEach(AlphaWolfMob::recover);
         boss.setFrozen(true);
         polterageRound();
         teleportAround();

@@ -13,12 +13,14 @@ import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.metadata.animal.tameable.WolfMeta;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
+import net.swofty.commons.text.Text;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.loottable.OtherLoot;
 import net.swofty.type.skyblockgeneric.loottable.SkyBlockLootTable;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
+import net.swofty.type.skyblockgeneric.slayer.SlayerFormat;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -39,6 +41,8 @@ final class AlphaWolfMob extends SkyBlockMob {
     private final Consumer<AlphaWolfMob> onDeath;
     private volatile @Nullable Consumer<Float> possession;
     private volatile boolean resting;
+    private volatile boolean stunned;
+    private float healthBeforeStun;
     private double orbit = Math.random() * 2 * Math.PI;
     private int age;
     private long busyUntil;
@@ -87,6 +91,28 @@ final class AlphaWolfMob extends SkyBlockMob {
         if (resting) {
             getVanillaNavigator().stop();
         }
+    }
+
+    /** Knocked out by driving the boss out: down to one health, out of the fight and out of reach until {@link #recover()}. */
+    void stun() {
+        healthBeforeStun = getHealth();
+        stunned = true;
+        setHealth(1);
+        updateCustomName(buildNameTag());
+        setResting(true);
+    }
+
+    void recover() {
+        if (stunned) {
+            stunned = false;
+            setHealth(healthBeforeStun);
+            updateCustomName(buildNameTag());
+        }
+        setResting(false);
+    }
+
+    boolean isStunned() {
+        return stunned;
     }
 
     /** Leaves movement to an attack for a while. */
@@ -142,6 +168,9 @@ final class AlphaWolfMob extends SkyBlockMob {
 
     @Override
     public boolean damage(@NotNull Damage damage) {
+        if (stunned) {
+            return false;
+        }
         Consumer<Float> possessor = possession;
         if (possessor == null) {
             return super.damage(damage);
@@ -161,6 +190,23 @@ final class AlphaWolfMob extends SkyBlockMob {
     public void kill() {
         super.kill();
         onDeath.accept(this);
+    }
+
+    /** On tier V {@code [Lv512] ☠ Warrior Wolf 8M/8M❤}, {@code 0/8M} while stunned. */
+    @Override
+    public Text buildNameTag() {
+        if (tier < 5) {
+            return super.buildNameTag();
+        }
+        return Text.of("<8>[<7>Lv{}<8>] <c>☠ {} <a>{}<f>/<a>{}<c>❤", getLevel(), breed.displayName(),
+            SlayerFormat.health(stunned ? 0 : getHealth()), SlayerFormat.health(maxHealth));
+    }
+
+    /** The owner line sits on entity id + 3, where SkyHanni looks for it. */
+    @Override
+    protected List<Text> getExtraNameTagLines() {
+        return tier < 5 ? List.of()
+            : List.of(Text.literal(""), Text.of("<8>{}'s <c><l>SLAYER BOSS", boss.getOwnerName()));
     }
 
     @Override public String getDisplayName() { return breed.displayName(); }

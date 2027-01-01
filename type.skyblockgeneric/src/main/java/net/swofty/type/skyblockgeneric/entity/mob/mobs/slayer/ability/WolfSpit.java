@@ -1,6 +1,8 @@
 package net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.ability;
 
 import java.util.function.Consumer;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.sound.Sound;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
@@ -35,6 +37,7 @@ final class WolfSpit extends Entity {
         Vec aim = target.add(0, 1, 0).sub(from).asVec();
         if (!aim.isZero()) {
             new WolfSpit(aim.normalize(), onHit).setInstance(instance, from);
+            instance.playSound(Sound.sound(Key.key("entity.llama.spit"), Sound.Source.HOSTILE, 1f, 1f), from);
         }
     }
 

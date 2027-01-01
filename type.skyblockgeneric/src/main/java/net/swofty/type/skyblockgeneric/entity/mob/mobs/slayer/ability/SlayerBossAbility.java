@@ -40,6 +40,11 @@ public interface SlayerBossAbility {
         return null;
     }
 
+    /** Shown in front of the time left, e.g. {@code Vulnerable (5s) }. */
+    default String timerPrefix() {
+        return "";
+    }
+
     /** Whether arrows do nothing to the boss. */
     default boolean isImmuneToRanged() {
         return false;

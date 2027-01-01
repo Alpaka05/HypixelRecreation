@@ -27,16 +27,27 @@ public record SlayerBossProfile(
     }
 
     public String displayName() {
-        return isAtonedHorror() ? bossName() : bossName() + " " + tier.tier().numeral();
+        return hasOwnName() ? bossName() : bossName() + " " + tier.tier().numeral();
     }
 
-    /** The name without a tier; tier V of the Zombie slayer goes by its own name and shows no numeral. */
+    /** The name without a tier; tier V of the Zombie and the Wolf slayer go by their own names and show no numeral. */
     public String bossName() {
-        return isAtonedHorror() ? "Atoned Horror" : type.displayName();
+        if (isAtonedHorror()) {
+            return "Atoned Horror";
+        }
+        return isPackmasterSoul() ? "Packmaster Soul" : type.displayName();
+    }
+
+    public boolean hasOwnName() {
+        return isAtonedHorror() || isPackmasterSoul();
     }
 
     public boolean isAtonedHorror() {
         return type == SlayerType.REVENANT_HORROR && tier.tier() == SlayerTier.V;
+    }
+
+    public boolean isPackmasterSoul() {
+        return type == SlayerType.SVEN_PACKMASTER && tier.tier() == SlayerTier.V;
     }
 
     public ItemStatistics asBaseStatistics() {

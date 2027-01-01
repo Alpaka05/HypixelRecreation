@@ -14,7 +14,6 @@ import net.swofty.type.skyblockgeneric.slayer.SlayerLoot;
 import net.swofty.type.skyblockgeneric.slayer.SlayerService;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
-import net.swofty.type.skyblockgeneric.slayer.SlayerTier;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.commons.skyblock.statistics.ItemStatistics;
 import net.swofty.type.skyblockgeneric.entity.mob.MobType;
@@ -76,7 +75,7 @@ public final class SlayerBossMob extends SkyBlockMob {
             return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} <a>{}<f>/<a>{}<c>❤",
                 form.level(), form.displayName(), SlayerFormat.health(getHealth()), SlayerFormat.health(form.health()));
         }
-        if (live.isAtonedHorror()) {
+        if (live.hasOwnName()) {
             return Text.of("<8>[<7>Lv{}<8>] <c>☠ <b>{} <a>{}<f>/<a>{}<c>❤",
                 live.tier().bossLevel(), live.bossName(), SlayerFormat.health(getHealth()), SlayerFormat.health(live.tier().bossHealth()));
         }
@@ -177,7 +176,7 @@ public final class SlayerBossMob extends SkyBlockMob {
             lastTimerUpdate = time;
             long left = SlayerService.bossTimeLeft(ownerUuid);
             if (left >= 0) {
-                setExtraNameTagLine(0, Text.of("<c>{}", SlayerFormat.timer(left)));
+                setExtraNameTagLine(0, Text.of("<c>{}{}", ability.timerPrefix(), SlayerFormat.timer(left)));
             }
         }
     }
@@ -213,7 +212,7 @@ public final class SlayerBossMob extends SkyBlockMob {
     @Override
     public List<MobType> getMobTypes() {
         SlayerBossProfile live = live();
-        return live.type() == SlayerType.SVEN_PACKMASTER && live.tier().tier() == SlayerTier.V
+        return live.isPackmasterSoul()
             ? List.of(MobType.ANIMAL, MobType.ARCANE)
             : live.mobTypes();
     }

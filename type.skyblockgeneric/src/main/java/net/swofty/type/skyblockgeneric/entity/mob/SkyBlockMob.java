@@ -108,6 +108,7 @@ public abstract class SkyBlockMob extends EntityCreature {
     private NameTagStand nameDisplayEntity;
     /** Further name tag lines above the first one (slayer boss timer, owner line), ids + 2, + 3, ... */
     private final List<NameTagStand> extraNameTags = new ArrayList<>();
+    private volatile @Nullable SkyBlockMob nameTagHost;
 
     // Fully self-contained vanilla navigator (own A* + own follow loop + vanilla physics). Every mob
     // movement goal paths through this instead of Minestom's Navigator.
@@ -578,7 +579,27 @@ public abstract class SkyBlockMob extends EntityCreature {
     }
 
     private Pos extraNameTagPosition(int index) {
+        SkyBlockMob host = nameTagHost;
+        if (host != null) {
+            return host.extraNameTagPosition(host.extraNameTags.size() + 1 + index);
+        }
         return getPosition().add(0, getBoundingBox().height() + 0.3 + index * 0.3, 0);
+    }
+
+    private void moveNameTag(NameTagStand stand, Pos target) {
+        if (stand.getInstance() == getInstance() && stand.getPosition().distanceSquared(target) > 0.0025) {
+            stand.teleport(target);
+        }
+    }
+
+    /** Lets this mob's name tags float above those of {@code host} instead of over itself; null brings them back. */
+    public void floatNameTagsOver(@Nullable SkyBlockMob host) {
+        nameTagHost = host;
+        if (host == null) {
+            addPassenger(nameDisplayEntity);
+        } else {
+            removePassenger(nameDisplayEntity);
+        }
     }
 
     private void removeNameTags() {
@@ -672,12 +693,11 @@ public abstract class SkyBlockMob extends EntityCreature {
         // Drive our own vanilla navigator's path-follow loop.
         if (!isFrozen()) this.vanillaNavigator.tick();
 
+        if (nameTagHost != null) {
+            moveNameTag(nameDisplayEntity, extraNameTagPosition(-1));
+        }
         for (int i = 0; i < extraNameTags.size(); i++) {
-            NameTagStand stand = extraNameTags.get(i);
-            Pos target = extraNameTagPosition(i);
-            if (stand.getInstance() == instance && stand.getPosition().distanceSquared(target) > 0.0025) {
-                stand.teleport(target);
-            }
+            moveNameTag(extraNameTags.get(i), extraNameTagPosition(i));
         }
 
         try {

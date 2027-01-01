@@ -33,6 +33,7 @@ final class WolfAttacks {
     private static final double BLAST_RADIUS = 5;
     private static final double SHOCKWAVE_RADIUS = 9;
     private static final double CONTACT_RANGE = 2;
+    private static final byte FANGS_BITE = 4;
 
     private final SlayerBossMob boss;
     private final SvenPackmasterAbility ability;
@@ -89,6 +90,8 @@ final class WolfAttacks {
                 for (int i = 0; i < 3; i++) {
                     after(attacker, 1 + i * 25, () -> {
                         attacker.teleport(target.getPosition());
+                        attacker.getInstance().playSound(Sound.sound(Key.key("entity.enderman.teleport"),
+                            Sound.Source.HOSTILE, 1f, 1f), target.getPosition());
                         blast(attacker, 20, player -> possessedHit(attacker, player, POSSESSED_BLAST_DAMAGE));
                     });
                 }
@@ -161,7 +164,7 @@ final class WolfAttacks {
             for (Pos pit : pits) {
                 Entity fang = new Entity(EntityType.EVOKER_FANGS);
                 fang.setNoGravity(true);
-                fang.setInstance(instance, pit);
+                fang.setInstance(instance, pit).thenRun(() -> fang.triggerStatus(FANGS_BITE));
                 fang.scheduler().buildTask(fang::remove).delay(net.minestom.server.timer.TaskSchedule.tick(22)).schedule();
             }
         });
