@@ -5,9 +5,14 @@ import net.swofty.commons.StringUtility;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItemComponent;
 
+import net.swofty.type.skyblockgeneric.item.handlers.lore.LoreConfig;
+
 import java.util.List;
 
 public class RuneComponent extends SkyBlockItemComponent {
+    public static final int MAX_LEVEL = 3;
+    private static final int LORE_WIDTH = 36;
+
     @Getter
     private final int requiredLevel;
     @Getter
@@ -27,11 +32,14 @@ public class RuneComponent extends SkyBlockItemComponent {
         addInheritedComponent(new TrackedUniqueComponent());
         addInheritedComponent(new ExtraUnderNameComponent(getExtraDisplay()));
         addInheritedComponent(new SkullHeadComponent((item) -> skullTexture));
-        addInheritedComponent(new LoreUpdateComponent(List.of(
-                "<7>Apply this rune to weapons or",
-                "<7>fuse two together at the Runic",
-                "<7>Pedestal!"
-        ), false));
+        addInheritedComponent(new LoreUpdateComponent(new LoreConfig((item, _) ->
+                usage(item.getAttributeHandler().getRuneLevel()), null, LoreConfig.LoreConfigLocation.AFTER_ABILITY), false));
+    }
+
+    private List<String> usage(int level) {
+        String items = applicableTo.name().toLowerCase().replace('_', ' ');
+        return StringUtility.splitByWordAndLength("Apply this rune to " + items
+                + (level < MAX_LEVEL ? " or fuse two together" : "") + " at the Runic Pedestal!", LORE_WIDTH);
     }
 
     private List<String> getExtraDisplay() {

@@ -7,6 +7,7 @@ import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.instance.InstanceContainer;
 import net.swofty.commons.ServerType;
 import net.swofty.commons.skyblock.item.ItemType;
+import net.swofty.commons.skyblock.item.Rarity;
 import net.swofty.commons.skyblock.statistics.ItemStatistic;
 import net.swofty.type.generic.HypixelConst;
 import net.swofty.type.generic.HypixelTypeLoader;
@@ -19,12 +20,14 @@ import net.swofty.type.skyblockgeneric.gui.inventories.GUISynthesizer;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
 import net.swofty.type.skyblockgeneric.item.components.CraftableComponent;
 import net.swofty.type.skyblockgeneric.item.components.StandardItemComponent;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -122,6 +125,32 @@ class EquipmentEffectsTest {
         for (int i = 0; i < 12; i++) new MobCow().setInstance(instance, new Pos(1, 0, 1)).join();
 
         assertEquals(alone + 30, player.stat(ItemStatistic.DEFENSE), 1e-6);
+    }
+
+    @Test
+    void manticoreClawCopiesATenthOfThePet() throws IOException {
+        EquipmentTestPlayer.parse(Path.of("../configuration/skyblock/items/pets.yml"));
+        SkyBlockItem tiger = new SkyBlockItem(ItemType.TIGER_PET);
+        tiger.getAttributeHandler().getPetData().setLevel(100, Rarity.LEGENDARY);
+        tiger.getAttributeHandler().setRarity(Rarity.LEGENDARY);
+        player.getPetData().addPet(tiger);
+        player.getPetData().setEnabled(ItemType.TIGER_PET, true);
+        double petStrength = WeaponPassives.petCombatStatistics(player).getOverall(ItemStatistic.STRENGTH);
+        double strength = player.stat(ItemStatistic.STRENGTH);
+        assertTrue(petStrength > 0);
+
+        player.wear(ItemType.MANTICORE_CLAW);
+
+        assertEquals(strength + 20 + petStrength / 10, player.stat(ItemStatistic.STRENGTH), 1e-6);
+    }
+
+    @Test
+    void riftNecklaceGrantsTheStatisticsOfAllTimecharms() {
+        double intelligence = player.stat(ItemStatistic.INTELLIGENCE);
+        double trueDefense = player.stat(ItemStatistic.TRUE_DEFENSE);
+        player.wear(ItemType.RIFT_NECKLACE_OUTSIDE);
+        assertEquals(intelligence + 85, player.stat(ItemStatistic.INTELLIGENCE), 1e-6);
+        assertEquals(trueDefense + 4, player.stat(ItemStatistic.TRUE_DEFENSE), 1e-6);
     }
 
     @Test

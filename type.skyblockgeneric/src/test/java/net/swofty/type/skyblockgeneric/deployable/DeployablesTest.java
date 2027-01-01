@@ -68,6 +68,7 @@ class DeployablesTest {
                 .getAbility(RegisteredAbility.AbilityActivation.RIGHT_CLICK);
         assertNotNull(ability);
         assertTrue(item.hasComponent(ItemRequirementsComponent.class));
+        if (deployable.isMining()) return; // made in the Forge
         assertTrue(item.hasComponent(CraftableComponent.class));
         assertFalse(item.getComponent(CraftableComponent.class).getRecipes().isEmpty());
     }
@@ -83,6 +84,29 @@ class DeployablesTest {
         assertTrue(ability.execute(owner, item));
         assertEquals(maxMana / 2, owner.getMana(), 1);
         assertEquals(50, owner.getVitality(), 0.01);
+    }
+
+    @Test
+    void theWispCostsOnlyManaAndYieldsToPowerOrbs() {
+        RegisteredAbility ability = new DeployAbility(Deployable.WILL_O_WISP);
+        double miningSpeed = stat(owner, ItemStatistic.MINING_SPEED);
+        double spread = stat(owner, ItemStatistic.GEMSTONE_SPREAD);
+        float maxMana = owner.getMaxMana();
+        owner.setMana(maxMana);
+        double vitality = owner.getVitality();
+        owner.setHealth(10);
+
+        assertTrue(ability.execute(owner, new SkyBlockItem(ItemType.WILL_O_WISP)));
+        Deployables.second();
+
+        assertEquals(maxMana / 2, owner.getMana(), 1);
+        assertEquals(vitality, owner.getVitality(), 0.01);
+        assertEquals(10, owner.getHealth(), 0.01);
+        assertEquals(miningSpeed + 100, stat(owner, ItemStatistic.MINING_SPEED), 0.01);
+        assertEquals(spread + 2.5, stat(owner, ItemStatistic.GEMSTONE_SPREAD), 0.01);
+
+        Deployables.deploy(friend, Deployable.RADIANT_POWER_ORB);
+        assertEquals(miningSpeed, stat(owner, ItemStatistic.MINING_SPEED), 0.01);
     }
 
     @Test

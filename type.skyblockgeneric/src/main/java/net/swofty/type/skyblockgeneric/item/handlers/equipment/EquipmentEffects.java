@@ -30,6 +30,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.seacreature.SeaCreaturePr
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerMiniBossMob;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.WeaponPassives;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetRegistry;
 import net.swofty.type.skyblockgeneric.item.set.impl.ArmorSetContext;
 import net.swofty.type.skyblockgeneric.slayer.SlayerType;
@@ -53,6 +54,7 @@ public final class EquipmentEffects {
     private static final String BLOODRUSH_COOLDOWN = "shadow_assassin_bloodrush_cooldown";
     private static final long SCOURGE_MEMORY_MS = 60_000;
     private static final int COCOON_HATCH_SECONDS = 6;
+    private static final double MANTICORE_CLAW_PET_SHARE = 0.1;
 
     private EquipmentEffects() {
     }
@@ -84,6 +86,10 @@ public final class EquipmentEffects {
         }
         if (worn.contains(ItemType.SHRIVELED_BRACELET) && isSpiderBoss(enemy)) {
             total = total.addBase(ItemStatistic.MAGIC_FIND, 5D);
+        }
+        if (worn.contains(ItemType.MANTICORE_CLAW)) {
+            total = ItemStatistics.add(total,
+                    ItemStatistics.multiply(WeaponPassives.petCombatStatistics(player), MANTICORE_CLAW_PET_SHARE));
         }
         if (worn.contains(ItemType.PELT_BELT) && Trapper.isInDesert(player)) {
             total = total.addBase(ItemStatistic.SPEED, 30D);

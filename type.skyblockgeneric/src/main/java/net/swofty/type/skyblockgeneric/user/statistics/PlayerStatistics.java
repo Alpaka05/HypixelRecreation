@@ -141,7 +141,7 @@ public class PlayerStatistics {
             if (item == null) continue;
             ItemAttributeRuneInfusedWith.RuneData runeData = item.getAttributeHandler().getRuneData();
             if (!runeData.hasRune()) continue;
-            if (runeData.getRuneType() == runeType) continue;
+            if (runeData.getRuneType() != runeType) continue;
 
             return item;
         }

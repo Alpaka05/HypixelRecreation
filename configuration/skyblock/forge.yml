@@ -146,3 +146,19 @@ recipes:
     hotm: 10
     seconds: 28800
     ingredients: { POWER_ARTIFACT: 1, PERFECT_PLATE: 1, GLACITE_AMALGAMATION: 32 }
+  - item: MITHRIL_LANTERN
+    hotm: 2
+    seconds: 1800
+    ingredients: { LANTERN: 1, REFINED_MITHRIL: 1, ENCHANTED_EMERALD: 16 }
+  - item: TITANIUM_LANTERN
+    hotm: 5
+    seconds: 14400
+    ingredients: { MITHRIL_LANTERN: 1, REFINED_TITANIUM: 2, ENCHANTED_EMERALD_BLOCK: 1 }
+  - item: GLACITE_LANTERN
+    hotm: 8
+    seconds: 43200
+    ingredients: { TITANIUM_LANTERN: 1, GLACITE_AMALGAMATION: 4, ENCHANTED_EMERALD_BLOCK: 2 }
+  - item: WILL_O_WISP
+    hotm: 10
+    seconds: 86400
+    ingredients: { GLACITE_LANTERN: 1, CAGED_WISP: 1, PERFECT_PLATE: 1, EVERBURNING_FLAME: 1, ENCHANTED_EMERALD_BLOCK: 8 }

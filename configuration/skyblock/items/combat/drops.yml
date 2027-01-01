@@ -411,3 +411,18 @@ items:
         value: 350000.0
       - id: SKULL_HEAD
         texture: f099d4e25a569e2d018bd8d7e1a40ad2ccbc9bd1fd2ed48688bcc3f62a96213a
+  - id: MANTI_CORE
+    rarity: LEGENDARY
+    material: PLAYER_HEAD
+    name: "Manti-core"
+    lore:
+      - "<7>An array of cells from different"
+      - "<7>creatures mashed together in some"
+      - "<7>crude, unnatural arrangement."
+    components:
+      - id: SKULL_HEAD
+        texture: d4f1eb29bf8314703394c624c5832e0dfbce8fa6c25870205d67d96ed743bf90
+      - id: SELLABLE
+        value: 5000000.0
+      - id: RIGHT_CLICK_RECIPE
+        recipe_item: MANTICORE_CLAW

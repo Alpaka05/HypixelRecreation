@@ -122,3 +122,65 @@ items:
             result:
               type: INFERNO_APEX
               amount: 1
+  - id: TELEPORTER_PILL
+    material: PLAYER_HEAD
+    name: "Teleporter Pill"
+    rarity: RARE
+    lore:
+      - "<7>Right-click to consume a really nice,"
+      - "<7>really good pill."
+      - ""
+      - "<7>Consuming it allows you to use"
+      - "<7>teleport pads on your private island"
+      - "<7>from anywhere."
+    components:
+      - id: SKULL_HEAD
+        texture: 722058c7cc8521ee1599e89e3e2a13ac6e0fac2ce0b3667f9b7955170f1cae3e
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: SLAYER
+            slayer: INFERNO_DEMONLORD
+            level: 4
+      - id: NOT_FINISHED_YET
+      - id: DEFAULT_CRAFTABLE
+        recipes:
+          - type: SHAPED
+            recipe-type: INFERNO_DEMONLORD
+            requirements:
+              - type: SLAYER
+                slayer: INFERNO_DEMONLORD
+                level: 4
+                message: "<7>You must have <c>Blaze Slayer IV"
+            pattern:
+              - "MSM"
+              - "VTV"
+              - "MSM"
+            ingredients:
+              M:
+                type: MOLTEN_POWDER
+                amount: 1
+              S:
+                type: ENCHANTED_SUGAR
+                amount: 64
+              V:
+                type: INFERNO_VERTEX
+                amount: 1
+              T:
+                type: TELEPORT_PAD
+                amount: 64
+            result:
+              type: TELEPORTER_PILL
+              amount: 1
+  - id: TELEPORT_PAD
+    material: END_PORTAL_FRAME
+    name: "Teleport Pad"
+    rarity: UNCOMMON
+    lore:
+      - "<7>Places a Teleport Pad down, allowing"
+      - "<7>you to teleport to any other"
+      - "<7>Teleport Pad on your private island!"
+      - "<8>Maximum of 56 per island."
+    components:
+      - id: SELLABLE
+        value: 1000.0
+      - id: NOT_FINISHED_YET

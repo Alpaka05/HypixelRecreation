@@ -38,9 +38,11 @@ class BlazeDaggerConfigTest {
         "FIREDUST_DAGGER,2,ASHEN,1.2,1.1,1,15",
         "BURSTFIRE_DAGGER,4,ASHEN,1.5,1.2,1,30",
         "HEARTFIRE_DAGGER,6,ASHEN,2,1.5,1,45",
+        "STARRED_HEARTFIRE_DAGGER,6,ASHEN,2,1.5,1,45",
         "MAWDUST_DAGGER,2,SPIRIT,1.5,1,1.2,15",
         "BURSTMAW_DAGGER,4,SPIRIT,2.5,1,1.5,30",
-        "HEARTMAW_DAGGER,6,SPIRIT,3.5,1,2,45"
+        "HEARTMAW_DAGGER,6,SPIRIT,3.5,1,2,45",
+        "STARRED_HEARTMAW_DAGGER,6,SPIRIT,3.5,1,2,45"
     })
     void daggersAreCraftableAndCarryTheirBonuses(String id, int slayerLevel, Attunement first, double infernal,
                                                  double wither, double skeletal, double wisdom) throws IOException {

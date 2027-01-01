@@ -39,7 +39,7 @@ public final class CrownOfGreedIndulgenceEffect extends ArmorSetEffect {
         return isMythological(mob) ? damage * 1.25F : damage;
     }
 
-    private static boolean isMythological(LivingEntity enemy) {
+    static boolean isMythological(LivingEntity enemy) {
         return enemy instanceof SkyBlockMob mob && mob.getMobTypes().contains(MobType.MYTHOLOGICAL);
     }
 }

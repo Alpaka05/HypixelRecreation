@@ -12,6 +12,7 @@ import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.PlayerKilledSkyBlockMobEvent;
 import net.swofty.type.skyblockgeneric.user.PlayerEnchantmentHandler;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.AccessoryEffects;
+import net.swofty.type.skyblockgeneric.item.set.effects.CrownOfAvariceOverindulgenceEffect;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 public class CoinDropHandler implements HypixelEventClass {
@@ -41,6 +42,6 @@ public class CoinDropHandler implements HypixelEventClass {
 
         coinsDropped = (int) Math.round((baseCoins + scavengedCoins + AccessoryEffects.scavengedCoins(player, mob)) * bestiaryBoost);
 
-        player.addCoins(coinsDropped);
+        player.addCoins(CrownOfAvariceOverindulgenceEffect.coinsFor(player, mob, coinsDropped));
     }
 }

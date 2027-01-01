@@ -587,6 +587,14 @@ public class ItemAttributeHandler {
         ((ItemAttributeDarkAuctionPrice) item.getAttribute("dark_auction_price")).setValue(price);
     }
 
+    public long getCoinsConsumed() {
+        return ((ItemAttributeCoinsConsumed) item.getAttribute("coins_consumed")).getValue();
+    }
+
+    public void setCoinsConsumed(long coins) {
+        ((ItemAttributeCoinsConsumed) item.getAttribute("coins_consumed")).setValue(coins);
+    }
+
     public List<AbiphoneNPC> getAbiphoneNPCs() {
         return ((ItemAttributeAbiphoneContacts) item.getAttribute("abiphone_contacts")).getValue().stream()
                 .map(AbiphoneRegistry::getFromId)

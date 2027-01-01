@@ -302,3 +302,75 @@ items:
             result:
               type: SOS_FLARE
               amount: 1
+  - id: MITHRIL_LANTERN
+    material: PLAYER_HEAD
+    name: "Mithril Lantern"
+    rarity: UNCOMMON
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: "Mining Deployable"
+      - id: SKULL_HEAD
+        texture: d2a6952d13acf631ce1bebaa0815fcf8a57f66fff69ba51599a936a1160b615b
+      - id: ABILITY
+        abilities:
+          - DEPLOY_MITHRIL_LANTERN
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 2
+  - id: TITANIUM_LANTERN
+    material: PLAYER_HEAD
+    name: "Titanium Lantern"
+    rarity: RARE
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: "Mining Deployable"
+      - id: SKULL_HEAD
+        texture: df46eb02f6860f276f3b0157752a6adca6fc443c28e1e9e41ed2dcf304288210
+      - id: ABILITY
+        abilities:
+          - DEPLOY_TITANIUM_LANTERN
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 5
+  - id: GLACITE_LANTERN
+    material: PLAYER_HEAD
+    name: "Glacite Lantern"
+    rarity: EPIC
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: "Mining Deployable"
+      - id: SKULL_HEAD
+        texture: e75c66c2a8f92762da538bf349d207f813028cc1fa56527e20a494fc85b30734
+      - id: ABILITY
+        abilities:
+          - DEPLOY_GLACITE_LANTERN
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 8
+  - id: WILL_O_WISP
+    material: PLAYER_HEAD
+    name: "Will-o'-wisp"
+    rarity: LEGENDARY
+    components:
+      - id: EXTRA_UNDER_NAME
+        display: "Mining Deployable"
+      - id: SKULL_HEAD
+        texture: 6ec1a6957f02a4258e64dc7c520463d92647888499845d784ef0e7abe8f38402
+      - id: ABILITY
+        abilities:
+          - DEPLOY_WILL_O_WISP
+      - id: EXTRA_RARITY
+        display: DEPLOYABLE
+      - id: ITEM_REQUIREMENTS
+        requirements:
+          - type: HEART_OF_THE_MOUNTAIN
+            level: 10

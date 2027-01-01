@@ -85,14 +85,19 @@ public final class WeaponPassives {
     }
 
     private static ItemStatistics daedalusStatistics(SkyBlockPlayer player, int damagePerTamingLevel) {
+        return petCombatStatistics(player).addBase(ItemStatistic.DAMAGE,
+                (double) damagePerTamingLevel * player.getSkills().getCurrentLevel(SkillCategories.TAMING));
+    }
+
+    /** The base Combat stats of the active pet. */
+    public static ItemStatistics petCombatStatistics(SkyBlockPlayer player) {
         ItemStatistics.Builder statistics = ItemStatistics.builder();
         SkyBlockItem pet = player.getPetData().getEnabledPet();
         if (pet != null) {
             ItemStatistics petStatistics = pet.getComponent(PetComponent.class).getStatistics(pet);
             COMBAT_STATISTICS.forEach(statistic -> statistics.withBase(statistic, petStatistics.getBase(statistic)));
         }
-        return statistics.build().addBase(ItemStatistic.DAMAGE,
-                (double) damagePerTamingLevel * player.getSkills().getCurrentLevel(SkillCategories.TAMING));
+        return statistics.build();
     }
 
     /** The regular bonus is stored on the sword when it is won; only the raised cap comes on top. */

@@ -20,6 +20,7 @@ public class GUIShopMoby extends ShopView {
         attachItem(ShopItem.Stackable(new SkyBlockItem(ItemType.EMPTY_CHUM_BUCKET), 1, new CombinedShopPrice(List.of(
                 new CoinShopPrice(2_000), new ItemShopPrice(ItemType.GLOWING_MUSHROOM, 8)))));
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.GLOWY_CHUM_BAIT), 16, buckets(1, 4)));
+        attachItem(ShopItem.Single(new SkyBlockItem(ItemType.LUMINOUS_BRACELET), 1, buckets(2, 10)));
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.CHUM_SINKER), 1, buckets(4, 15)));
         attachItem(ShopItem.Single(new SkyBlockItem(ItemType.CHUMMING_TALISMAN), 1,
                 new ItemShopPrice(ItemType.FULL_CHUM_BUCKET, 32)));

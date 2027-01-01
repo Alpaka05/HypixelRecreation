@@ -31,7 +31,8 @@ public final class ZombieProjectileAbsorptionEffect extends ArmorSetEffect {
     /** Triggers on projectiles, and on every hit while the Reaper Mask is worn. */
     public static void onHit(SkyBlockPlayer player, boolean projectile) {
         if (player.getArmorSet() != ArmorSetRegistry.ZOMBIE) return;
-        boolean reaperMask = new SkyBlockItem(player.getHelmet()).getAttributeHandler().getPotentialType() == ItemType.REAPER_MASK;
+        ItemType helmet = new SkyBlockItem(player.getHelmet()).getAttributeHandler().getPotentialType();
+        boolean reaperMask = helmet == ItemType.REAPER_MASK || helmet == ItemType.STARRED_REAPER_MASK;
         if (projectile || reaperMask) HealOverTime.start(player, ACTIVE_HEAL, 10, 5);
     }
 }

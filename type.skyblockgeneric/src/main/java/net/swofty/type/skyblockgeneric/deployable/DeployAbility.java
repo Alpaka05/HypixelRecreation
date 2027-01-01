@@ -31,7 +31,7 @@ public class DeployAbility extends RegisteredAbility {
         if (deployable.isFlare()) {
             return new DeployCost(deployable == Deployable.SOS_FLARE ? 250 : 300, false, FLARE_VITALITY);
         }
-        return new DeployCost(50, true, ORB_VITALITY);
+        return new DeployCost(50, true, deployable.isMining() ? 0 : ORB_VITALITY);
     }
 
     private static String description(Deployable deployable) {
@@ -39,11 +39,14 @@ public class DeployAbility extends RegisteredAbility {
         List<String> lines = new ArrayList<>();
         lines.add(place + "<a>" + deployable.getSeconds() / 60 + "m <7>buffing up to <b>" + deployable.getMaxPlayers()
                 + " <7>players within <a>" + deployable.getRange() + " <7>blocks.");
+        if (deployable == Deployable.GLACITE_LANTERN || deployable == Deployable.WILL_O_WISP) {
+            lines.add("<7>Affects all players inside a <b>Glacite Mineshaft<7>, regardless of distance.");
+        }
         lines.add("");
         lines.add(deployable.getColor() + (deployable.isFlare() ? "Flare" : "Orb") + " Buff: " + deployable.getDisplayName());
         if (deployable.isFlare()) {
             lines.add("<7>Heal <c>" + deployable.getHealing() + "❤ <7>per second while on the <c>Crimson Isle<7>.");
-        } else {
+        } else if (!deployable.isMining()) {
             lines.add("<7>Heal yourself for <c>" + deployable.getHealing() + "❤ <7>per second.");
             lines.add("<7>Heal others for <c>" + deployable.getHealingOthers() + "❤ <7>per second.");
         }
@@ -63,12 +66,14 @@ public class DeployAbility extends RegisteredAbility {
     private static final class DeployCost extends AbilityManaCost {
         private final int mana;
         private final boolean percentOfMaximum;
+        private final int vitalityCost;
         private final AbilityVitalityCost vitality;
 
         private DeployCost(int mana, boolean percentOfMaximum, int vitality) {
             super(mana);
             this.mana = mana;
             this.percentOfMaximum = percentOfMaximum;
+            this.vitalityCost = vitality;
             this.vitality = new AbilityVitalityCost(vitality);
         }
 
@@ -96,7 +101,8 @@ public class DeployAbility extends RegisteredAbility {
 
         @Override
         public String getLoreDisplay() {
-            return "<8>Mana Cost: <3>" + mana + (percentOfMaximum ? "% of max" : "") + "\n" + vitality.getLoreDisplay();
+            String manaDisplay = "<8>Mana Cost: <3>" + mana + (percentOfMaximum ? "% of max" : "");
+            return vitalityCost == 0 ? manaDisplay : manaDisplay + "\n" + vitality.getLoreDisplay();
         }
     }
 }
