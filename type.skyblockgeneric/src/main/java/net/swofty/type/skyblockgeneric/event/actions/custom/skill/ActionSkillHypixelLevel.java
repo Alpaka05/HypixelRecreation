@@ -6,6 +6,7 @@ import net.swofty.type.generic.event.phase.EventPhase;
 import net.swofty.type.generic.event.phase.PhasedEvent;
 import net.swofty.type.skyblockgeneric.event.custom.SkillUpdateEvent;
 import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
+import net.swofty.type.skyblockgeneric.levels.abstr.SkyBlockLevelCauseAbstr;
 import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -24,7 +25,8 @@ public class ActionSkillHypixelLevel implements HypixelEventClass {
         if (oldLevel == newLevel) return;
 
         for (int level = oldLevel + 1; level <= newLevel; level++) {
-            player.getSkyBlockExperience().addExperience(SkyBlockLevelCause.getSkillCause(skillCategory, level));
+            SkyBlockLevelCauseAbstr cause = SkyBlockLevelCause.getSkillCause(skillCategory, level);
+            if (cause != null) player.getSkyBlockExperience().addExperience(cause);
         }
     }
 }

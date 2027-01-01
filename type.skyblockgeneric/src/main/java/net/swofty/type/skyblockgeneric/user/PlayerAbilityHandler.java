@@ -97,6 +97,11 @@ public class PlayerAbilityHandler {
         abilityCooldowns.remove(cooldownKey(item.name(), abilityId));
     }
 
+    /** Starts the cooldown as if the ability had been used {@code passedMs} ago. */
+    public void startCooldown(ItemType item, String abilityId, long passedMs) {
+        abilityCooldowns.put(cooldownKey(item.name(), abilityId), System.currentTimeMillis() - passedMs);
+    }
+
     private static String cooldownKey(String item, String abilityId) {
         return item + ":" + abilityId;
     }

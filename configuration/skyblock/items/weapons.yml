@@ -1,6 +1,7 @@
 items:
   - id: AIMING_BOW
     material: BOW
+    name: "Aiming Bow"
     rarity: EPIC
     default_statistics:
       damage: 100
@@ -11,6 +12,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_bow
   - id: ALCHEMISTS_STAFF
     material: POPPY
+    name: "The Alchemist's Staff"
     rarity: RARE
     default_statistics:
       damage: 50
@@ -28,6 +30,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/alchemists_staff
   - id: ANTI_SENTIENT_PICKAXE
     material: WOODEN_PICKAXE
+    name: "Anti-Sentient Pickaxe"
     rarity: EPIC
     default_statistics:
       rift_damage: 5
@@ -38,6 +41,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/mountaintop/anti_sentient_pickaxe
   - id: ARACK
     material: IRON_SWORD
+    name: "Arack"
     rarity: EPIC
     default_statistics:
       damage: 90
@@ -48,6 +52,7 @@ items:
         item_model: hypixel_skyblock:item/combat_1/arack
   - id: ARCHER_DUNGEON_ABILITY_2
     material: BOW
+    name: "Stun Bow"
     rarity: UNCOMMON
     components:
       - id: STANDARD_ITEM
@@ -57,6 +62,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_bow
   - id: ARCHER_DUNGEON_ABILITY_3
     material: BOW
+    name: "Healing Bow"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -200,6 +206,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/aspect_of_the_jerry
   - id: ASPECT_OF_THE_JERRY_SIGNATURE
     material: WOODEN_SWORD
+    name: "Aspect of the Jerry, Signature Edition"
     rarity: UNCOMMON
     default_statistics:
       damage: 2
@@ -210,6 +217,7 @@ items:
         item_model: hypixel_skyblock:item/events/century/aspect_of_the_jerry_signature
   - id: ASPECT_OF_THE_LEECH_1
     material: WOODEN_SHOVEL
+    name: "Aspect of the Leech"
     rarity: UNCOMMON
     components:
       - id: STANDARD_ITEM
@@ -218,6 +226,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/wands/aspect_of_the_leech_1
   - id: ASPECT_OF_THE_LEECH_2
     material: WOODEN_SHOVEL
+    name: "Aspect of the Leech"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -260,6 +269,7 @@ items:
               amount: 1
   - id: ASPECT_OF_THE_LEECH_3
     material: WOODEN_SHOVEL
+    name: "Aspect of the Leech"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -498,6 +508,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/zombie/weapons/halberd_of_the_shredded
   - id: BASIC_CHICKEN_AXE
     material: WOODEN_AXE
+    name: "Basic Chicken Axe"
     rarity: COMMON
     default_statistics:
       damage: 10
@@ -508,6 +519,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/basic_chicken_axe
   - id: BASIC_COW_AXE
     material: WOODEN_AXE
+    name: "Basic Cow Axe"
     rarity: COMMON
     default_statistics:
       damage: 10
@@ -518,6 +530,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/basic_cow_axe
   - id: BASIC_MUSHROOM_COW_AXE
     material: WOODEN_AXE
+    name: "Basic Mooshroom Axe"
     rarity: COMMON
     default_statistics:
       damage: 10
@@ -528,6 +541,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/basic_mushroom_cow_axe
   - id: BASIC_PIG_AXE
     material: WOODEN_AXE
+    name: "Basic Pig Axe"
     rarity: COMMON
     default_statistics:
       damage: 10
@@ -538,6 +552,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/basic_pig_axe
   - id: BASIC_RABBIT_AXE
     material: WOODEN_AXE
+    name: "Basic Rabbit Axe"
     rarity: COMMON
     default_statistics:
       damage: 10
@@ -548,6 +563,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/basic_rabbit_axe
   - id: BASIC_SHEEP_AXE
     material: WOODEN_AXE
+    name: "Basic Sheep Axe"
     rarity: COMMON
     default_statistics:
       damage: 10
@@ -558,6 +574,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/basic_sheep_axe
   - id: BAT_WAND
     material: PAPER
+    name: "Spirit Sceptre"
     rarity: LEGENDARY
     default_statistics:
       damage: 180
@@ -584,6 +601,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/spirit_sceptre
   - id: BINGO_BLASTER
     material: PAPER
+    name: "Bingo Blaster"
     rarity: EPIC
     default_statistics:
       ability_damage: 20
@@ -643,6 +661,7 @@ items:
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 10}]
   - id: BONE_BOOMERANG
     material: BONE
+    name: "Bonemerang"
     rarity: LEGENDARY
     default_statistics:
       damage: 270
@@ -663,6 +682,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/bonemerang
   - id: BONZO_STAFF
     material: BLAZE_ROD
+    name: "Bonzo's Staff"
     rarity: RARE
     default_statistics:
       damage: 160
@@ -686,6 +706,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/bonzos_staff
   - id: BOSS_SPIRIT_BOW
     material: BOW
+    name: "Spirit Bow"
     rarity: EPIC
     default_statistics:
       damage: 1
@@ -851,6 +872,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/blaze/swords/mawdredge_dagger
   - id: CELESTE_WAND
     material: STICK
+    name: "Celeste Wand"
     rarity: UNCOMMON
     components:
       - id: ABILITY
@@ -867,6 +889,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/celeste_wand
   - id: CHICKEN_AXE
     material: STONE_AXE
+    name: "Advanced Chicken Axe"
     rarity: UNCOMMON
     default_statistics:
       damage: 20
@@ -882,6 +905,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/chicken_axe
   - id: CHRONO_PICKAXE
     material: IRON_PICKAXE
+    name: "Chrono Pickaxe"
     rarity: EPIC
     default_statistics:
       rift_damage: 5
@@ -892,6 +916,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/mountaintop/timite_collection/chrono_pickaxe
   - id: CLEAVER
     material: GOLDEN_SWORD
+    name: "Cleaver"
     rarity: UNCOMMON
     default_statistics:
       damage: 60
@@ -906,6 +931,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/cleaver
   - id: CONJURING_SWORD
     material: STONE_SWORD
+    name: "Conjuring"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -920,6 +946,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/conjuring
   - id: COW_AXE
     material: STONE_AXE
+    name: "Advanced Cow Axe"
     rarity: UNCOMMON
     default_statistics:
       damage: 20
@@ -999,6 +1026,7 @@ items:
         value: 1000000
   - id: CRYPT_BOW
     material: BOW
+    name: "Soulstealer Bow"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -1013,6 +1041,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/soulstealer_bow
   - id: CRYPT_DREADLORD_SWORD
     material: IRON_SWORD
+    name: "Dreadlord Sword"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -1027,6 +1056,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/dreadlord_sword
   - id: CRYPT_WITHERLORD_SWORD
     material: DIAMOND_SWORD
+    name: "Crypt Witherlord Sword"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -1041,6 +1071,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_sword
   - id: CUTLASS
     material: IRON_SWORD
+    name: "Cutlass"
     rarity: LEGENDARY
     default_statistics:
       damage: 1
@@ -1146,6 +1177,7 @@ items:
         item_model: hypixel_skyblock:item/community_center/mayor/diana/daedalus_blade
   - id: DEATH_BOW
     material: BOW
+    name: "Death Bow"
     rarity: EPIC
     default_statistics:
       damage: 300
@@ -1162,6 +1194,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/death_bow
   - id: DECENT_BOW
     material: BOW
+    name: "Decent Bow"
     rarity: UNCOMMON
     default_statistics:
       damage: 45
@@ -1172,6 +1205,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/decent_bow
   - id: DRAGON_SHORTBOW
     material: BOW
+    name: "Dragon Shortbow"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -1194,6 +1228,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/combat_3/dragon_shortbow
   - id: EARTH_SHARD
     material: STONE_SWORD
+    name: "Earthen Blade"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -1253,6 +1288,7 @@ items:
               amount: 1
   - id: ELECTRIC_WAND_ITEM
     material: STICK
+    name: "Electric Wand"
     rarity: RARE
     default_statistics:
       damage: 10
@@ -1264,6 +1300,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_wand
   - id: EMBER_ROD
     material: BLAZE_ROD
+    name: "Ember Rod"
     rarity: EPIC
     default_statistics:
       damage: 80
@@ -1320,6 +1357,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/emerald_blade
   - id: ENDER_BOW
     material: BOW
+    name: "Ender Bow"
     rarity: RARE
     default_statistics:
       damage: 60
@@ -1355,6 +1393,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/combat_3/weapons/ender_bow
   - id: END_STONE_BOW
     material: BOW
+    name: "End Stone Bow"
     rarity: EPIC
     default_statistics:
       damage: 140
@@ -1370,6 +1409,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/combat_3/weapons/end_stone_bow
   - id: END_STONE_SWORD
     material: GOLDEN_SWORD
+    name: "End Stone Sword"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -1482,6 +1522,7 @@ items:
             requirements: [{type: ITEM, item: MUTATED_BLAZE_ASHES, amount: 640}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
   - id: EON_PICKAXE
     material: GOLDEN_PICKAXE
+    name: "Eon Pickaxe"
     rarity: EPIC
     default_statistics:
       rift_damage: 5
@@ -1492,6 +1533,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/mountaintop/timite_collection/eon_pickaxe
   - id: EXPLOSIVE_BOW
     material: BOW
+    name: "Explosive Bow"
     rarity: EPIC
     default_statistics:
       damage: 100
@@ -1543,6 +1585,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/fancy_sword
   - id: FARMING_WAND
     material: GOLDEN_HOE
+    name: "Wand of Farming"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -1551,6 +1594,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/dreadfarm/wand_of_farming
   - id: FEL_SWORD
     material: STONE_SWORD
+    name: "Fel Sword"
     rarity: EPIC
     default_statistics:
       damage: 190
@@ -1829,6 +1873,7 @@ items:
             requirements: [{type: ITEM, item: LUMINO_FIBER, amount: 20}, {type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: FLAMING_FLAY
     material: FISHING_ROD
+    name: "Flaming Flay"
     rarity: LEGENDARY
     default_statistics:
       damage: 200
@@ -1859,6 +1904,7 @@ items:
         item_model: hypixel_skyblock:item/fishing/misc/flaming_flay
   - id: FLAMING_SWORD
     material: IRON_SWORD
+    name: "Flaming Sword"
     rarity: UNCOMMON
     default_statistics:
       damage: 50
@@ -1870,6 +1916,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/flaming_sword
   - id: FLORID_ZOMBIE_SWORD
     material: GOLDEN_SWORD
+    name: "Florid Zombie Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 150
@@ -1950,6 +1997,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/spider/fly_swatter
   - id: FROZEN_SCYTHE
     material: IRON_HOE
+    name: "Frozen Scythe"
     rarity: RARE
     default_statistics:
       damage: 80
@@ -1985,6 +2033,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/frozen_scythe
   - id: GATEWAY_WAND
     material: PAPER
+    name: "Gateway Wand"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -1993,6 +2042,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_wand
   - id: GEMSTONE_GAUNTLET
     material: PLAYER_HEAD
+    name: "Gemstone Gauntlet"
     rarity: LEGENDARY
     default_statistics:
       damage: 300
@@ -2035,6 +2085,7 @@ items:
               amount: 1
   - id: GENERALS_HOPE_OF_THE_RESISTANCE
     material: SUNFLOWER
+    name: "Staff of the Rising Sun"
     rarity: LEGENDARY
     components:
       - id: STANDARD_ITEM
@@ -2043,6 +2094,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/staff_of_the_rising_sun_2
   - id: GHOUL_BUSTER
     material: IRON_HOE
+    name: "Ghoul Buster"
     rarity: EPIC
     default_statistics:
       damage: 140
@@ -2113,6 +2165,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/giants_sword
   - id: GIANT_CLEAVER
     material: GOLDEN_SWORD
+    name: "Giant Cleaver"
     rarity: LEGENDARY
     default_statistics:
       damage: 235
@@ -2131,6 +2184,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/giant_cleaver
   - id: GLACIAL_SCYTHE
     material: DIAMOND_HOE
+    name: "Glacial Scythe"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -2172,6 +2226,7 @@ items:
               amount: 1
   - id: GOLD_SWORD
     material: GOLDEN_SWORD
+    name: "Golden Sword"
     rarity: COMMON
     default_statistics:
       damage: 20
@@ -2180,6 +2235,7 @@ items:
         standard_item_type: SWORD
   - id: GOLEM_SWORD
     material: IRON_SWORD
+    name: "Golem Sword"
     rarity: RARE
     default_statistics:
       damage: 125
@@ -2213,6 +2269,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/golem_sword
   - id: GREAT_SPOOK_SWORD
     material: WOODEN_SWORD
+    name: "Great Spook Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 0
@@ -2261,6 +2318,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/support_items/gyrokinetic_wand
   - id: HARVESTING_SWORD
     material: DIAMOND_SWORD
+    name: "Harvesting Sword"
     rarity: UNCOMMON
     default_statistics:
       damage: 50
@@ -2269,6 +2327,7 @@ items:
         standard_item_type: SWORD
   - id: HEALING_CIRCLE_ITEM
     material: STICK
+    name: "Healing Circle"
     rarity: RARE
     default_statistics:
       damage: 10
@@ -2466,6 +2525,7 @@ items:
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 500}]
   - id: HOPE_OF_THE_RESISTANCE
     material: SUNFLOWER
+    name: "Staff of the Rising Sun"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -2474,6 +2534,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/staff_of_the_rising_sun
   - id: HORSEMAN_SCYTHE
     material: DIAMOND_HOE
+    name: "Horseman's Scythe"
     rarity: LEGENDARY
     default_statistics:
       damage: 100
@@ -2498,6 +2559,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/hunters_knife
   - id: HURRICANE_BOW
     material: BOW
+    name: "Hurricane Bow"
     rarity: EPIC
     default_statistics:
       damage: 120
@@ -2595,6 +2657,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/hyperion
   - id: HYPER_CLEAVER
     material: GOLDEN_SWORD
+    name: "Hyper Cleaver"
     rarity: EPIC
     default_statistics:
       damage: 175
@@ -2642,6 +2705,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/ice_spray_wand
   - id: INK_WAND
     material: STICK
+    name: "Ink Wand"
     rarity: EPIC
     default_statistics:
       damage: 130
@@ -2693,6 +2757,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/spirit_shortbow
   - id: JERRY_STAFF
     material: GOLDEN_HORSE_ARMOR
+    name: "Jerry-chine Gun"
     rarity: EPIC
     default_statistics:
       damage: 80
@@ -2792,6 +2857,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/last_breath
   - id: LEAPING_SWORD
     material: GOLDEN_SWORD
+    name: "Leaping Sword"
     rarity: EPIC
     default_statistics:
       damage: 150
@@ -2831,6 +2897,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/leaping_sword
   - id: LEECH_SWORD
     material: WOODEN_SWORD
+    name: "Leech Sword"
     rarity: RARE
     default_statistics:
       rift_damage: 3
@@ -2877,6 +2944,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/livid_dagger
   - id: MACHINE_GUN_BOW
     material: BOW
+    name: "Machine Gun Shortbow"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -2891,6 +2959,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/machine_gun_shortbow
   - id: MAGMA_BOW
     material: BOW
+    name: "Magma Bow"
     rarity: EPIC
     default_statistics:
       damage: 100
@@ -2993,6 +3062,7 @@ items:
         item_model: hypixel_skyblock:item/community_center/mayor/scorpius/midas_staff
   - id: MIRRORED_BOW
     material: BOW
+    name: "woB"
     rarity: COMMON
     components:
       - id: STANDARD_ITEM
@@ -3042,6 +3112,7 @@ items:
               amount: 1
   - id: MUSHROOM_COW_AXE
     material: STONE_AXE
+    name: "Advanced Mooshroom Axe"
     rarity: UNCOMMON
     default_statistics:
       damage: 20
@@ -3057,6 +3128,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/mushroom_cow_axe
   - id: NECROMANCER_SWORD
     material: IRON_SWORD
+    name: "Necromancer Sword"
     rarity: LEGENDARY
     default_statistics:
       defense: 125
@@ -3172,6 +3244,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/crafts/null_edge
   - id: ORNATE_ZOMBIE_SWORD
     material: GOLDEN_SWORD
+    name: "Ornate Zombie Sword"
     rarity: EPIC
     default_statistics:
       damage: 110
@@ -3221,6 +3294,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/ornate_zombie_sword
   - id: PIGMAN_SWORD
     material: GOLDEN_SWORD
+    name: "Piglin Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 200
@@ -3262,6 +3336,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/pigman_sword
   - id: PIG_AXE
     material: STONE_AXE
+    name: "Advanced Pig Axe"
     rarity: UNCOMMON
     default_statistics:
       damage: 20
@@ -3277,6 +3352,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/pig_axe
   - id: POLYMORPH_WAND
     material: STICK
+    name: "Polymorph Wand"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -3380,6 +3456,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/prismarine_blade
   - id: PRISMARINE_BOW
     material: BOW
+    name: "Prismarine Bow"
     rarity: UNCOMMON
     default_statistics:
       damage: 50
@@ -3418,6 +3495,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/prismarine_bow
   - id: RABBIT_AXE
     material: STONE_AXE
+    name: "Advanced Rabbit Axe"
     rarity: UNCOMMON
     default_statistics:
       damage: 20
@@ -3502,6 +3580,7 @@ items:
             requirements: [{type: ITEM, item: HALLOWED_SKULL, amount: 20}, {type: ITEM, item: SPELL_POWDER, amount: 10}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 6000}]
   - id: RAIDER_AXE
     material: IRON_SWORD
+    name: "Raider Sword"
     rarity: RARE
     default_statistics:
       damage: 80
@@ -3586,6 +3665,7 @@ items:
               amount: 1
   - id: REVENANT_SWORD
     material: DIAMOND_SWORD
+    name: "Revenant Falchion"
     rarity: RARE
     default_statistics:
       damage: 90
@@ -3621,6 +3701,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/rogue_sword
   - id: RUNAANS_BOW
     material: BOW
+    name: "Runaan's Bow"
     rarity: LEGENDARY
     default_statistics:
       damage: 160
@@ -3659,6 +3740,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/runaans_bow
   - id: RUNIC_STAFF
     material: BLAZE_ROD
+    name: "Aurora Staff"
     rarity: LEGENDARY
     default_statistics:
       damage: 20
@@ -3683,6 +3765,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/aurora_staff
   - id: SAVANA_BOW
     material: BOW
+    name: "Savanna Bow"
     rarity: UNCOMMON
     default_statistics:
       damage: 50
@@ -3864,6 +3947,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/scylla
   - id: SEISMIC_WAVE_STICK
     material: STICK
+    name: "Seismic Wave"
     rarity: RARE
     default_statistics:
       damage: 10
@@ -3875,6 +3959,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_wand
   - id: SELF_RECURSIVE_PICKAXE
     material: DIAMOND_PICKAXE
+    name: "Self-Recursive Pickaxe"
     rarity: RARE
     default_statistics:
       rift_damage: 5
@@ -3965,6 +4050,7 @@ items:
               amount: 1
   - id: SHARP_STEAK_STAKE
     material: COOKED_MUTTON
+    name: "Super Sharp 'n Stabby Steak Stake"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -3977,6 +4063,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/castle/super_sharp_and_stabby_steak_stake
   - id: SHEEP_AXE
     material: STONE_AXE
+    name: "Advanced Sheep Axe"
     rarity: UNCOMMON
     default_statistics:
       damage: 20
@@ -3992,6 +4079,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/sheep_axe
   - id: SILENT_DEATH
     material: IRON_SWORD
+    name: "Silent Death"
     rarity: EPIC
     default_statistics:
       damage: 85
@@ -4016,6 +4104,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/silent_death
   - id: SILK_EDGE_SWORD
     material: GOLDEN_SWORD
+    name: "Silk-Edge Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 175
@@ -4060,6 +4149,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/silver_fang
   - id: SILVERTWIST_KARAMBIT
     material: IRON_SWORD
+    name: "Silver-Twist Karambit"
     rarity: EPIC
     default_statistics:
       rift_damage: 6
@@ -4074,6 +4164,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/castle/swords/silver_twist_karambit
   - id: SILVER_LACED_KARAMBIT
     material: IRON_SWORD
+    name: "Silver-Laced Karambit"
     rarity: EPIC
     default_statistics:
       rift_damage: 5
@@ -4125,6 +4216,7 @@ items:
               amount: 1
   - id: SLIME_BOW
     material: BOW
+    name: "Slime Bow"
     rarity: EPIC
     default_statistics:
       damage: 100
@@ -4163,6 +4255,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/slime_bow
   - id: SNIPER_BOW
     material: BOW
+    name: "Sniper Bow"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -4177,6 +4270,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/sniper_bow
   - id: SOULS_REBOUND
     material: BOW
+    name: "Souls Rebound"
     rarity: EPIC
     default_statistics:
       damage: 450
@@ -4279,6 +4373,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/soul_whip
   - id: SPIDER_QUEENS_STINGER
     material: BOW
+    name: "Spider Queen's Stinger"
     rarity: EPIC
     default_statistics:
       damage: 360
@@ -4346,6 +4441,7 @@ items:
               amount: 1
   - id: SPIRIT_SWORD
     material: IRON_SWORD
+    name: "Spirit Sword"
     rarity: EPIC
     default_statistics:
       damage: 210
@@ -4382,6 +4478,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/squire_sword
   - id: STAFF_OF_THE_RISING_MOON
     material: POPPY
+    name: "Staff of the Rising Moon"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -4434,6 +4531,7 @@ items:
         rewards: [{type: ESSENCE, essence: CRIMSON, amount: 10}]
   - id: STARLIGHT_WAND
     material: STICK
+    name: "Starlight Wand"
     rarity: RARE
     components:
       - id: ABILITY
@@ -4450,6 +4548,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/starlight_wand
   - id: STARRED_BAT_WAND
     material: PAPER
+    name: "Spirit Sceptre"
     rarity: LEGENDARY
     default_statistics:
       damage: 190
@@ -4476,6 +4575,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/spirit_sceptre_fragged
   - id: STARRED_BONE_BOOMERANG
     material: BONE
+    name: "Bonemerang"
     rarity: LEGENDARY
     default_statistics:
       damage: 320
@@ -4496,6 +4596,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/dungeons/bonemerang
   - id: STARRED_BONZO_STAFF
     material: BLAZE_ROD
+    name: "Bonzo's Staff"
     rarity: RARE
     default_statistics:
       damage: 160
@@ -4587,6 +4688,7 @@ items:
         item_model: hypixel_skyblock:item/community_center/mayor/diana/daedalus_blade_fragged
   - id: STARRED_GLACIAL_SCYTHE
     material: DIAMOND_HOE
+    name: "Glacial Scythe"
     rarity: EPIC
     default_statistics:
       damage: 130
@@ -4749,6 +4851,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/ice_spray_wand
   - id: STARRED_ITEM_SPIRIT_BOW
     material: BOW
+    name: "Spirit Shortbow"
     rarity: LEGENDARY
     default_statistics:
       damage: 220
@@ -4953,6 +5056,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/shadow_fury_fragged
   - id: STARRED_SPIDER_QUEENS_STINGER
     material: BOW
+    name: "Spider Queen's Stinger"
     rarity: EPIC
     default_statistics:
       damage: 600
@@ -4963,6 +5067,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/spider_queens_stinger
   - id: STARRED_STONE_BLADE
     material: STONE_SWORD
+    name: "Adaptive Blade"
     rarity: EPIC
     default_statistics:
       damage: 190
@@ -4982,6 +5087,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/adaptive_blade_fragged
   - id: STARRED_VENOMS_TOUCH
     material: BOW
+    name: "Venom's Touch"
     rarity: EPIC
     default_statistics:
       damage: 370
@@ -4993,6 +5099,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/venoms_touch
   - id: STARRED_YETI_SWORD
     material: IRON_SWORD
+    name: "Yeti Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 160
@@ -5018,6 +5125,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/winter/weapons/yeti_sword_fragged
   - id: STEAK_STAKE
     material: COOKED_MUTTON
+    name: "Steak Stake"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -5030,6 +5138,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/zones/castle/steak_stake
   - id: STING
     material: IRON_SWORD
+    name: "Sting"
     rarity: LEGENDARY
     default_statistics:
       damage: 150
@@ -5084,6 +5193,7 @@ items:
               amount: 1
   - id: STINGER_BOW
     material: BOW
+    name: "Stinger Bow"
     rarity: RARE
     components:
       - id: STANDARD_ITEM
@@ -5098,6 +5208,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_bow
   - id: STONE_BLADE
     material: STONE_SWORD
+    name: "Adaptive Blade"
     rarity: EPIC
     default_statistics:
       damage: 170
@@ -5200,6 +5311,7 @@ items:
             requirements: [{type: ITEM, item: TENTACLE_MEAT, amount: 100}, {type: ITEM, item: ENCHANTED_SULPHUR_CUBE, amount: 64}, {type: ITEM, item: HEAVY_PEARL, amount: 5}, {type: ESSENCE, essence: CRIMSON, amount: 12000}]
   - id: SUPER_CLEAVER
     material: GOLDEN_SWORD
+    name: "Super Cleaver"
     rarity: RARE
     default_statistics:
       damage: 105
@@ -5213,6 +5325,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/super_cleaver
   - id: SUPER_UNDEAD_BOW
     material: BOW
+    name: "Super Undead Bow"
     rarity: EPIC
     default_statistics:
       damage: 220
@@ -5291,6 +5404,7 @@ items:
         item_model: hypixel_skyblock:item/community_center/mayor/diana/sword_of_revelations
   - id: TACTICIAN_MURDER_WEAPON
     material: STONE_SWORD
+    name: "Tactician's Murder Weapon"
     rarity: RARE
     default_statistics:
       rift_damage: 4
@@ -5301,6 +5415,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/weapons/tacticians_murder_weapon
   - id: TACTICIAN_SWORD
     material: WOODEN_SWORD
+    name: "Tactician's Sword"
     rarity: RARE
     default_statistics:
       damage: 50
@@ -5312,6 +5427,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/tacticians_sword
   - id: TARANTULA_FANG
     material: STONE_SWORD
+    name: "Tarantula Fang"
     rarity: RARE
     default_statistics:
       damage: 90
@@ -5425,6 +5541,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/terminator
   - id: TEST_WAND_WEAPON
     material: STICK
+    name: "Test Rift Wand"
     rarity: RARE
     default_statistics:
       rift_damage: 20
@@ -5433,6 +5550,7 @@ items:
         standard_item_type: SWORD
   - id: TIME_KNIFE
     material: NETHER_STAR
+    name: "Time Shuriken"
     rarity: SPECIAL
     components:
       - id: STANDARD_ITEM
@@ -5441,6 +5559,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/weapons/time_shuriken
   - id: TORMENTOR
     material: IRON_SWORD
+    name: "Tormentor"
     rarity: LEGENDARY
     default_statistics:
       damage: 525
@@ -5476,6 +5595,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/crimson_isle/tormentor
   - id: TRIBAL_SPEAR
     material: STICK
+    name: "Tribal Spear"
     rarity: RARE
     default_statistics:
       strength: 100
@@ -5486,6 +5606,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/tribal_spear
   - id: UNDEAD_BOW
     material: BOW
+    name: "Undead Bow"
     rarity: RARE
     default_statistics:
       damage: 80
@@ -5567,6 +5688,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/valkyrie
   - id: VENOMOUS_SWORD
     material: IRON_SWORD
+    name: "Venomous Sword"
     rarity: UNCOMMON
     default_statistics:
       damage: 30
@@ -5577,6 +5699,7 @@ items:
         item_model: hypixel_skyblock:item/broken/broken_sword
   - id: VENOMS_TOUCH
     material: BOW
+    name: "Venom's Touch"
     rarity: EPIC
     default_statistics:
       damage: 250
@@ -5721,6 +5844,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/enderman/weapons/katanas/voidwalker_katana
   - id: VOID_SWORD
     material: DIAMOND_SWORD
+    name: "Void Sword"
     rarity: EPIC
     default_statistics:
       damage: 125
@@ -5930,6 +6054,7 @@ items:
         item_model: hypixel_skyblock:item/slayer/zombie/wands/wand_of_mending
   - id: WAND_OF_RECALL
     material: IRON_HOE
+    name: "Wand of Recall"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -6066,6 +6191,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/wither_bow
   - id: WITHER_CLOAK
     material: STONE_SWORD
+    name: "Wither Cloak Sword"
     rarity: EPIC
     default_statistics:
       defense: 250
@@ -6082,8 +6208,12 @@ items:
             tier: 7
       - id: ITEM_MODEL
         item_model: hypixel_skyblock:item/uncategorized/wither_cloak_sword
+      - id: ABILITY
+        abilities:
+          - CREEPER_VEIL
   - id: WIZARD_WAND
     material: BLAZE_ROD
+    name: "Wizard Wand"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -6092,6 +6222,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/wizard_wand
   - id: WOOD_SWORD
     material: WOODEN_SWORD
+    name: "Wooden Sword"
     rarity: COMMON
     default_statistics:
       damage: 20
@@ -6100,6 +6231,7 @@ items:
         standard_item_type: SWORD
   - id: WYLD_SWORD
     material: WOODEN_SWORD
+    name: "Wyld Sword"
     rarity: UNCOMMON
     default_statistics:
       rift_damage: 2
@@ -6110,6 +6242,7 @@ items:
         item_model: hypixel_skyblock:item/island_relevant/rift/weapons/wyld_sword
   - id: YETI_SWORD
     material: IRON_SWORD
+    name: "Yeti Sword"
     rarity: LEGENDARY
     default_statistics:
       damage: 150
@@ -6156,6 +6289,7 @@ items:
               amount: 1
   - id: ZOMBIE_COMMANDER_WHIP
     material: FISHING_ROD
+    name: "Zombie Commander Whip"
     rarity: EPIC
     default_statistics:
       damage: 65
@@ -6173,6 +6307,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/zombie_commander_whip
   - id: ZOMBIE_KNIGHT_SWORD
     material: IRON_SWORD
+    name: "Zombie Knight Sword"
     rarity: EPIC
     components:
       - id: STANDARD_ITEM
@@ -6187,6 +6322,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/zombie_knight_sword
   - id: ZOMBIE_SOLDIER_CUTLASS
     material: IRON_SWORD
+    name: "Zombie Soldier Cutlass"
     rarity: EPIC
     default_statistics:
       damage: 52
@@ -6211,6 +6347,7 @@ items:
         item_model: hypixel_skyblock:item/uncategorized/zombie_soldier_cutlass
   - id: ZOMBIE_SWORD
     material: IRON_SWORD
+    name: "Zombie Sword"
     rarity: RARE
     default_statistics:
       damage: 100

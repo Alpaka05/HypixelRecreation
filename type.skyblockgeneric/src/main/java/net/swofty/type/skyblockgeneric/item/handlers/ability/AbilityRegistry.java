@@ -45,6 +45,7 @@ public class AbilityRegistry {
 
         register(new ImplosionAbility());
         register(new WitherShieldAbility());
+        register(new CreeperVeilAbility());
         register(new ShadowWarpAbility());
         register(new WitherImpactAbility());
         register(new InstantTransmissionAbility("INSTANT_TRANSMISSION", 50, true));

@@ -13,6 +13,7 @@ import net.minestom.server.timer.TaskSchedule;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossMob;
 import net.swofty.type.skyblockgeneric.item.set.ArmorSetEffectDispatcher;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CreeperVeilAbility;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import org.jetbrains.annotations.Nullable;
@@ -44,7 +45,7 @@ public final class AttackService {
 
     private static boolean applyHit(SkyBlockPlayer attacker, SkyBlockMob target, float baseDamage, boolean critical,
                                     HitType hitType, RegistryKey<DamageType> type, @Nullable Entity knockbackSource) {
-        if (target.isRemoved() || target.isDead()) return false;
+        if (target.isRemoved() || target.isDead() || CreeperVeilAbility.isVeiled(attacker)) return false;
         float damage = (float) (baseDamage * target.getDamageTakenMultiplier());
 
         Instance instance = target.getInstance();

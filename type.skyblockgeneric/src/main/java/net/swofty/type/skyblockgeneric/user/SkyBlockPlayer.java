@@ -7,6 +7,8 @@ import net.swofty.type.skyblockgeneric.item.components.ItemRequirementsComponent
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentBank;
 import net.swofty.type.skyblockgeneric.enchantment.impl.EnchantmentLastStand;
 import net.minestom.server.entity.damage.Damage;
+import net.minestom.server.entity.damage.DamageType;
+import net.swofty.type.skyblockgeneric.item.handlers.ability.abilities.CreeperVeilAbility;
 import net.swofty.type.skyblockgeneric.enchantment.ArmorEnchantments;
 import net.swofty.type.skyblockgeneric.entity.mob.SkyBlockMob;
 import net.swofty.type.skyblockgeneric.item.handlers.accessory.PersonalAutomation;
@@ -1021,6 +1023,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     @Override
     public boolean damage(@NotNull Damage damage) {
         if (System.currentTimeMillis() < immuneUntil) return false;
+        if (damage.getType() != DamageType.OUT_OF_WORLD && CreeperVeilAbility.blocks(this, damage.getAmount())) return false;
         float reduced = AccessoryEffects.reduceEnvironmentalDamage(this, damage);
         if (reduced <= 0 && damage.getAmount() > 0) return false;
         damage.setAmount(reduced);
@@ -1038,6 +1041,7 @@ public class SkyBlockPlayer extends HypixelPlayer {
     }
 
     public void regenerateVitality(float maxVitality) {
+        if (CreeperVeilAbility.isVeiled(this)) return;
         vitality = Math.min(maxVitality, vitality + maxVitality * VITALITY_REGENERATION_PER_SECOND);
     }
 
