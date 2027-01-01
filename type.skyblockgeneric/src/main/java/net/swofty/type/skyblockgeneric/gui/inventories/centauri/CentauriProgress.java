@@ -9,6 +9,7 @@ import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
 import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointFairySouls;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHunting;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSlayer;
@@ -76,6 +77,11 @@ final class CentauriProgress {
         player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.FAIRY_SOULS, DatapointFairySouls.class).setValue(souls);
         FairySoulHandler handler = player.getFairySoulHandler();
         while (handler.canExchange()) handler.exchange();
+    }
+
+    static void reachHotmTier(SkyBlockPlayer player, int tier) {
+        DatapointHOTM.PlayerHOTMData hotm = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).getValue();
+        while (hotm.getTier() < tier) hotm.addExperience(hotm.getNextTierXp() - hotm.getExperience());
     }
 
     static void maxBank(SkyBlockPlayer player) {

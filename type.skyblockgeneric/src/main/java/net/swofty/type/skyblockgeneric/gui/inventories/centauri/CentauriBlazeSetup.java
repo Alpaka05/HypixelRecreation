@@ -51,6 +51,7 @@ public final class CentauriBlazeSetup {
             new Supply(ItemType.WISPS_ICE_FLAVORED_WATER, 3), new Supply(ItemType.BEACON_5, 1),
             new Supply(ItemType.SCORCHED_POWER_CRYSTAL, 8));
     private static final ItemType PET = ItemType.GOLDEN_DRAGON_PET;
+    private static final int BEACON_HOTM_TIER = 5;
     private static final long EFFECT_DURATION_MS = 24 * 3_600_000L;
 
     public static void apply(SkyBlockPlayer player) {
@@ -68,6 +69,7 @@ public final class CentauriBlazeSetup {
         summonPet(player);
         drinkEffects(player);
         fillAccessoryBag(player);
+        player.setHealth(player.getMaxHealth());
     }
 
     private static void raiseProgress(SkyBlockPlayer player) {
@@ -79,6 +81,7 @@ public final class CentauriBlazeSetup {
         CentauriProgress.maxFairySouls(player);
         CentauriProgress.maxBank(player);
         EssencePerk.unlockAll(player);
+        CentauriProgress.reachHotmTier(player, BEACON_HOTM_TIER);
         KuudraTier.INFERNAL.addCompletion(player);
     }
 

@@ -18,6 +18,7 @@ import net.swofty.type.skyblockgeneric.accessory.BagPower;
 import net.swofty.type.skyblockgeneric.bank.PersonalBankService;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDomain;
+import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
 import net.swofty.type.skyblockgeneric.enchantment.EnchantmentType;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
@@ -116,6 +117,7 @@ class CentauriBlazeSetupTest {
         }
         assertEquals(1_000_000_000, PersonalBankService.data(player).getAmount());
         assertNull(player.getFairySouls().getNextExchangeLevel());
+        assertEquals(5, player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.HOTM, DatapointHOTM.class).getValue().getTier());
         assertFalse(player.getFairySoulHandler().canExchange());
         int souls = player.getFairySouls().getAllFairySouls().size();
         assertEquals(FairySoul.getFairySouls().size(), souls);
