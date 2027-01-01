@@ -37,6 +37,26 @@ public final class PersonalBankService {
         return true;
     }
 
+    /** Raises the account to its last tier and the balance to at least {@code balance}. Blocks like {@link #withdraw}. */
+    public static boolean maximize(SkyBlockPlayer player, double balance) {
+        if (player.isCoop()) {
+            return DataMutexService.withSynchronizedData(
+                player.getSkyblockDataHandler().getCurrentProfileId(),
+                SkyBlockDataHandler.Data.BANK_DATA,
+                (DatapointBankData.BankData bank) -> maximize(bank, balance)
+            ) == DataMutexService.Outcome.APPLIED;
+        }
+        player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BANK_DATA, DatapointBankData.class)
+                .setValue(maximize(data(player), balance));
+        return true;
+    }
+
+    private static DatapointBankData.BankData maximize(DatapointBankData.BankData bank, double balance) {
+        bank.setAccountTier(BankAccountTier.PALATIAL);
+        bank.setAmount(Math.max(bank.getAmount(), balance));
+        return bank;
+    }
+
     public static boolean isUnlocked(SkyBlockPlayer player) {
         return player.getCollection().get(ItemType.EMERALD) >= COLLECTION[0];
     }

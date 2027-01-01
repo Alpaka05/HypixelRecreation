@@ -369,6 +369,13 @@ public enum EssencePerk {
         return true;
     }
 
+    public static void unlockAll(SkyBlockPlayer player) {
+        DatapointMapStringLong datapoint = datapoint(player);
+        Map<String, Long> levels = new HashMap<>(datapoint.getValue());
+        for (EssencePerk perk : values()) if (perk.finished) levels.put(perk.name(), (long) perk.getMaximumLevel());
+        datapoint.setValue(levels);
+    }
+
     public static ItemStatistics statistics(SkyBlockPlayer player) {
         ServerType server = HypixelConst.getTypeLoader().getType();
         ItemStatistics total = ItemStatistics.empty();

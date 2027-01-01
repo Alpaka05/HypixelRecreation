@@ -27,20 +27,29 @@ import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public final class CentauriItemMaximizer {
     private static final Set<ReforgeType> COMBAT_GEAR = Set.of(ReforgeType.SWORDS, ReforgeType.BOWS, ReforgeType.ARMOR, ReforgeType.EQUIPMENT);
     private static final ItemStatistic[] MELEE_STATISTICS = {ItemStatistic.DAMAGE, ItemStatistic.STRENGTH,
             ItemStatistic.CRITICAL_CHANCE, ItemStatistic.CRITICAL_DAMAGE};
+    private static final Map<ReforgeType, String> ENDGAME_REFORGES = Map.of(ReforgeType.ARMOR, "Ancient",
+            ReforgeType.SWORDS, "Withered", ReforgeType.EQUIPMENT, "Strengthened");
 
     private CentauriItemMaximizer() {}
 
     public static int maximize(SkyBlockPlayer player, SkyBlockItem item) {
+        return maximize(player, item, Gemstone.JASPER);
+    }
+
+    /** @param gemstone what goes into every empty slot that takes it */
+    static int maximize(SkyBlockPlayer player, SkyBlockItem item, Gemstone gemstone) {
         int applied = 0;
         applied += maximizeEnchantments(player, item);
         applied += maximizePotatoBooks(item);
-        applied += maximizeGemstones(item);
+        applied += maximizeGemstones(item, gemstone);
         applied += maximizeStars(item);
         applied += applyBestReforge(item);
         applied += maximizePet(item);
@@ -105,7 +114,10 @@ public final class CentauriItemMaximizer {
         return missing;
     }
 
-    /** Keeps a chosen reforge; otherwise combat gear gets the one with the most melee statistics and tools the one with the most of any. */
+    /**
+     * Keeps a chosen reforge. Otherwise melee gear gets the one that grows with the Catacombs level, bows the one with
+     * the most melee statistics and tools the one with the most of any.
+     */
     private static int applyBestReforge(SkyBlockItem item) {
         ItemAttributeHandler handler = item.getAttributeHandler();
         if (!item.hasComponent(ReforgableComponent.class) || handler.getReforge() != null
@@ -113,7 +125,8 @@ public final class CentauriItemMaximizer {
         int level = handler.getRarity().ordinal() + 1;
         ReforgeType type = item.getComponent(ReforgableComponent.class).getReforgeType();
         ItemStatistic[] rated = COMBAT_GEAR.contains(type) ? MELEE_STATISTICS : ItemStatistic.values();
-        Reforge best = ReforgeLoader.getReforgesForType(type).stream()
+        Reforge best = ENDGAME_REFORGES.containsKey(type) ? ReforgeLoader.getReforge(ENDGAME_REFORGES.get(type))
+                : ReforgeLoader.getReforgesForType(type).stream()
                 .max(Comparator.comparingDouble(reforge -> totalStatistics(reforge, level, rated))).orElse(null);
         if (best == null) return 0;
         handler.setReforge(best);
@@ -151,16 +164,18 @@ public final class CentauriItemMaximizer {
         return applied;
     }
 
-    private static int maximizeGemstones(SkyBlockItem item) {
+    private static int maximizeGemstones(SkyBlockItem item, Gemstone preferred) {
         if (!item.hasComponent(GemstoneComponent.class)) return 0;
         GemstoneComponent component = item.getComponent(GemstoneComponent.class);
         ItemAttributeGemData.GemData data = item.getAttributeHandler().getGemData();
         int applied = 0;
 
         for (int index = 0; index < component.getSlots().size(); index++) {
-            Gemstone gemstone = component.getSlots().get(index).slot().getValidGemstones().getFirst();
-            ItemType perfectGem = gemstone.getItem().getLast();
+            List<Gemstone> valid = component.getSlots().get(index).slot().getValidGemstones();
             ItemAttributeGemData.GemData.GemSlots current = data.getGem(index);
+            Gemstone gemstone = current == null ? null : Gemstone.getFromItemType(current.getFilledWith());
+            if (gemstone == null) gemstone = valid.contains(preferred) ? preferred : valid.getFirst();
+            ItemType perfectGem = gemstone.getItem().getLast();
             if (current == null) {
                 data.putGem(new ItemAttributeGemData.GemData.GemSlots(index, perfectGem, true));
                 applied++;

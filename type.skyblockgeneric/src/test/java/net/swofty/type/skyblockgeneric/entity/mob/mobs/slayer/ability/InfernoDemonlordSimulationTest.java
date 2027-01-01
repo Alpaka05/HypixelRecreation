@@ -48,6 +48,7 @@ import net.swofty.type.skyblockgeneric.entity.mob.mobs.slayer.SlayerBossProfile;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamageMob;
 import net.swofty.type.skyblockgeneric.event.actions.player.mobdamage.PlayerActionDamagedAttacked;
 import net.swofty.type.skyblockgeneric.event.value.SkyBlockValueEvent;
+import net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriBlazeSetup;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
 import net.swofty.type.skyblockgeneric.item.ItemConfigParser;
 import net.swofty.type.skyblockgeneric.item.SkyBlockItem;
@@ -167,6 +168,21 @@ class InfernoDemonlordSimulationTest {
         return fighter;
     }
 
+    /** What the Toy Box hands out with one click. */
+    private static Fighter toyBox() {
+        Fighter fighter = new Fighter("ToyBox");
+        fighter.arena = Arena.create();
+        CentauriBlazeSetup.apply(fighter);
+        fighter.wearPutOnArmor();
+        fighter.ashenAuric = fighter.carried(ItemType.HEARTFIRE_DAGGER);
+        fighter.spiritCrystal = fighter.carried(ItemType.HEARTMAW_DAGGER);
+        fighter.hold(Attunement.ASHEN);
+        fighter.assume("10 Dominus stacks", additive(100));
+        fighter.assume("SOS Flare", Deployable.SOS_FLARE.getStatistics());
+        fighter.healPerSecond = 120 + 50;
+        return fighter;
+    }
+
     /** Combat 45, Blaze Slayer 6 and the daggers it unlocks, but Burning armor and half the accessories. */
     private static Fighter mid() {
         Fighter fighter = new Fighter("Mid");
@@ -203,6 +219,37 @@ class InfernoDemonlordSimulationTest {
     }
 
     @Test
+    void theToyBoxSetupFarmsTierFour() {
+        fight(toyBox(), true);
+        Result result = fight(toyBox(), false);
+
+        assertTrue(result.killed(), result.toString());
+        assertTrue(result.seconds() <= 40, result.toString());
+    }
+
+    // TEMP
+    @Test
+    void variants() {
+        for (String reforge : List.of("Fabled", "Withered", "Coldfused")) for (boolean chimera : new boolean[]{false, true})
+            for (BagPower power : List.of(BagPower.BLOODY, BagPower.HURTFUL, BagPower.STRONG, BagPower.SHADED)) {
+            Fighter f = toyBox();
+            for (SkyBlockItem d : List.of(f.ashenAuric, f.spiritCrystal)) {
+                d.getAttributeHandler().setReforge(reforge);
+                if (chimera) {
+                    SkyBlockItem fresh = d;
+                    fresh.getAttributeHandler().removeEnchantment(EnchantmentType.ONE_FOR_ALL);
+                    fresh.getAttributeHandler().applyEnchantment(new SkyBlockEnchantment(EnchantmentType.CHIMERA, 5));
+                    net.swofty.type.skyblockgeneric.gui.inventories.centauri.CentauriItemMaximizer.maximize(f, fresh);
+                }
+            }
+            f.hold(Attunement.ASHEN);
+            net.swofty.type.skyblockgeneric.accessory.AccessoryBagService.learn(f, power);
+            System.out.println("VARIANT " + reforge + " " + (chimera ? "CHIM" : "OFA") + " " + power);
+            fight(f, false);
+        }
+    }
+
+    @Test
     void aMidProfileHasTheDamageForTierFour() {
         fight(mid(), true);
         Result result = fight(mid(), false);
@@ -216,11 +263,7 @@ class InfernoDemonlordSimulationTest {
      *                      one who keeps out of their reach
      */
     private static Result fight(Fighter player, boolean demonsConnect) {
-        Arena arena = new Arena();
-        MinecraftServer.getInstanceManager().registerInstance(arena);
-        for (int x = -3; x <= 3; x++) {
-            for (int z = -3; z <= 3; z++) arena.loadChunk(x, z).join();
-        }
+        Arena arena = Arena.create();
         player.enter(arena);
 
         SlayerDefinition definition = SlayerRegistry.get(SlayerType.INFERNO_DEMONLORD);
@@ -330,6 +373,15 @@ class InfernoDemonlordSimulationTest {
             setGenerator(unit -> unit.modifier().fillHeight(FLOOR - 4, FLOOR + 1, Block.NETHERRACK));
         }
 
+        private static Arena create() {
+            Arena arena = new Arena();
+            MinecraftServer.getInstanceManager().registerInstance(arena);
+            for (int x = -3; x <= 3; x++) {
+                for (int z = -3; z <= 3; z++) arena.loadChunk(x, z).join();
+            }
+            return arena;
+        }
+
         private List<Point> pillar() {
             List<Point> blocks = new ArrayList<>();
             for (int x = -20; x <= 20; x++) {
@@ -387,8 +439,10 @@ class InfernoDemonlordSimulationTest {
                 }
             });
             this.name = name;
-            PlayerDataService.store(SkyBlockDomain.KEY, getUuid(),
-                    SkyBlockDataHandler.initUserWithDefaultData(getUuid(), UUID.randomUUID()));
+            SkyBlockDataHandler data = SkyBlockDataHandler.initUserWithDefaultData(getUuid(), UUID.randomUUID());
+            // Without an owner nothing is written through to Redis
+            for (SkyBlockDataHandler.Data datapoint : SkyBlockDataHandler.Data.values()) data.get(datapoint).setUser(null);
+            PlayerDataService.store(SkyBlockDomain.KEY, getUuid(), data);
         }
 
         private void progress(int skillLevel, int slayerXp, double skyBlockXp, int attributeLevel) {
@@ -421,6 +475,18 @@ class InfernoDemonlordSimulationTest {
                 slots[i].setStack(this, piece.getItemStack());
                 PlayerItemOrigin.getFromCache(getUuid()).put(slots[i], piece);
             }
+        }
+
+        private void wearPutOnArmor() {
+            SkyBlockItem[] armor = getArmor();
+            PlayerItemOrigin[] slots = {PlayerItemOrigin.HELMET, PlayerItemOrigin.CHESTPLATE,
+                    PlayerItemOrigin.LEGGINGS, PlayerItemOrigin.BOOTS};
+            for (int i = 0; i < slots.length; i++) PlayerItemOrigin.getFromCache(getUuid()).put(slots[i], armor[i]);
+        }
+
+        private SkyBlockItem carried(ItemType type) {
+            return Arrays.stream(getInventory().getItemStacks()).map(SkyBlockItem::new)
+                    .filter(item -> item.getAttributeHandler().getPotentialType() == type).findFirst().orElseThrow();
         }
 
         /** Every {@code step}th finished accessory with the Bloody power, all tuning points in Crit Damage. */

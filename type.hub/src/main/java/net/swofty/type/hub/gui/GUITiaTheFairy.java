@@ -11,10 +11,6 @@ import net.swofty.type.generic.gui.inventory.HypixelInventoryGUI;
 import net.swofty.type.generic.gui.inventory.ItemStacks;
 import net.swofty.type.generic.gui.inventory.item.GUIClickableItem;
 import net.swofty.type.generic.user.HypixelPlayer;
-import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointBackpacks;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointFairySouls;
-import net.swofty.type.skyblockgeneric.levels.SkyBlockLevelCause;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 import net.swofty.type.skyblockgeneric.user.fairysouls.FairySoulExchangeLevels;
 
@@ -32,7 +28,7 @@ public class GUITiaTheFairy extends HypixelInventoryGUI {
         set(GUIClickableItem.getCloseItem(49));
 
         int collectedAmount = ((SkyBlockPlayer) getPlayer()).getFairySouls().getCollectedFairySouls().size();
-        boolean canExchange = collectedAmount >= 5;
+        boolean canExchange = ((SkyBlockPlayer) getPlayer()).getFairySoulHandler().canExchange();
         FairySoulExchangeLevels nextLevel = ((SkyBlockPlayer) getPlayer()).getFairySouls().getNextExchangeLevel();
 
         set(new GUIClickableItem(22) {
@@ -45,23 +41,9 @@ public class GUITiaTheFairy extends HypixelInventoryGUI {
                 }
 
                 player.closeInventory();
-                player.getFairySouls().exchange();
-                player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.FAIRY_SOULS, DatapointFairySouls.class)
-                                .setValue(player.getFairySouls());
+                player.getFairySoulHandler().exchange();
                 player.sendMessage("<a>You have exchanged your Fairy Souls for rewards!");
                 nextLevel.getDisplay().forEach(line -> player.sendMessage(line));
-
-                player.getSkyBlockExperience().addExperience(
-                        SkyBlockLevelCause.getFairySoulExchangeCause(nextLevel.ordinal())
-                );
-
-                DatapointBackpacks.PlayerBackpacks backpacks = ((SkyBlockPlayer) getPlayer()).getSkyblockDataHandler().get(
-                        SkyBlockDataHandler.Data.BACKPACKS, DatapointBackpacks.class
-                ).getValue();
-                backpacks.setUnlockedSlots(backpacks.getUnlockedSlots() +
-                        nextLevel.getBackpackSlots());
-                ((SkyBlockPlayer) getPlayer()).getSkyblockDataHandler().get(SkyBlockDataHandler.Data.BACKPACKS, DatapointBackpacks.class)
-                        .setValue(backpacks);
             }
 
             @Override
@@ -73,12 +55,14 @@ public class GUITiaTheFairy extends HypixelInventoryGUI {
                         Text.of("<7>and I will reward you with"),
                         Text.of("<7>SkyBlock XP and Backpack Slots!"),
                         Text.empty(),
-                        Text.of("<7>Fairy Souls: " + (canExchange ? "<a>" : "<e>") + "{}<7>/<d>5", collectedAmount),
-                        Text.empty(),
-                        Text.of("<7>Next Reward:")
+                        Text.of("<7>Fairy Souls: " + (canExchange ? "<a>" : "<e>") + "{}<7>/<d>5", collectedAmount)
                 ));
 
-                nextLevel.getDisplay().forEach(line -> lore.add(Text.of("<7>{}", Text.parse(line))));
+                if (nextLevel != null) {
+                    lore.add(Text.empty());
+                    lore.add(Text.of("<7>Next Reward:"));
+                    nextLevel.getDisplay().forEach(line -> lore.add(Text.of("<7>{}", Text.parse(line))));
+                }
 
                 lore.addAll(List.of(
                         Text.empty(),

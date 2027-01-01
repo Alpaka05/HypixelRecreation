@@ -3,10 +3,8 @@ package net.swofty.type.skyblockgeneric.gui.inventories.centauri;
 import net.minestom.server.inventory.InventoryType;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
-import net.swofty.dungeons.catacombs.CatacombsFloor;
-import net.swofty.dungeons.catacombs.CatacombsMode;
-import net.swofty.dungeons.catacombs.classes.DungeonClassType;
 import net.swofty.type.skyblockgeneric.item.set.KuudraTier;
+import net.swofty.type.skyblockgeneric.item.upgrade.EssencePerk;
 import net.swofty.commons.skyblock.item.ItemType;
 import net.swofty.type.generic.data.datapoints.DatapointInteger;
 import net.swofty.type.generic.data.datapoints.DatapointLong;
@@ -15,21 +13,16 @@ import net.swofty.type.generic.gui.v2.View;
 import net.swofty.type.generic.gui.v2.ViewConfiguration;
 import net.swofty.type.generic.gui.v2.ViewLayout;
 import net.swofty.type.generic.gui.v2.context.ViewContext;
-import net.swofty.type.skyblockgeneric.collection.CollectionCategories;
 import net.swofty.type.skyblockgeneric.data.SkyBlockDataHandler;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenCore;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointGardenPersonal;
 import net.swofty.type.skyblockgeneric.data.datapoints.DatapointHOTM;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSkills;
-import net.swofty.type.skyblockgeneric.data.datapoints.DatapointSlayer;
 import net.swofty.type.skyblockgeneric.experimentation.ExperimentationRNGMeter;
 import net.swofty.type.skyblockgeneric.garden.GardenData;
 import net.swofty.type.skyblockgeneric.hunting.AttributeRegistry;
 import net.swofty.type.skyblockgeneric.rngmeter.RNGMeterService;
-import net.swofty.type.skyblockgeneric.skill.SkillCategories;
 import net.swofty.type.skyblockgeneric.slayer.SlayerRNGMeter;
 import net.swofty.type.skyblockgeneric.slayer.SlayerRegistry;
-import net.swofty.type.skyblockgeneric.slayer.SlayerType;
 import net.swofty.type.skyblockgeneric.skilltree.HotfService;
 import net.swofty.type.skyblockgeneric.user.SkyBlockPlayer;
 
@@ -37,8 +30,6 @@ import java.util.function.Consumer;
 import java.util.function.ObjDoubleConsumer;
 
 public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
-    private static final double CATACOMBS_50_XP = 569_809_640;
-
     @Override
     public ViewConfiguration<State> configuration() {
         return ViewConfiguration.withString((state, ctx) -> "Toy Box", InventoryType.CHEST_6_ROW);
@@ -52,9 +43,9 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
         action(layout, 11, Material.POTION, "<6>Potion Seller", "<8>My potions are too strong for you.", "<7>Claim a <c>God Potion<7>!", p -> give(p, ItemType.GOD_POTION)); //should give all potion effects instead of god potion for a long time
         action(layout, 12, Material.DIAMOND_PICKAXE, "<6>Max Items", "<8>The Great Sword begotten in dragon's breath...", "<7>Maximise the stack in your hand.", this::maxItem);
         action(layout, 13, Material.GOLD_BLOCK, "<6>Duplicate Item", "<8>The original is impossible to discern.", "<7>Duplicate the item you are holding.", this::duplicate);
-        action(layout, 14, Material.PAINTING, "<6>Max Collections", "<8>Gotta collect 'em all.", "<7>Max every available collection.", this::maxCollections);
-        action(layout, 15, Material.DIAMOND_SWORD, "<6>Max Skills", "<8>Gotta collect 'em all.", "<7>Max every skill.", this::maxSkills);
-        action(layout, 16, Material.ROTTEN_FLESH, "<6>Max Slayers", "<8>Gotta collect 'em all.", "<7>Impress Maddox!", this::maxSlayers);
+        action(layout, 14, Material.PAINTING, "<6>Max Collections", "<8>Gotta collect 'em all.", "<7>Max every available collection.", CentauriProgress::maxCollections);
+        action(layout, 15, Material.DIAMOND_SWORD, "<6>Max Skills", "<8>Gotta collect 'em all.", "<7>Max every skill.", CentauriProgress::maxSkills);
+        action(layout, 16, Material.ROTTEN_FLESH, "<6>Max Slayers", "<8>Gotta collect 'em all.", "<7>Impress Maddox!", CentauriProgress::maxSlayers);
         action(layout, 19, Material.PRISMARINE_CRYSTALS, "<5>50k HOTM Exp", "<8>The power of a pickaxe.", "<7>Gain <5>50,000 HOTM Experience<7>.", p -> hotm(p).addExperience(50_000));
         action(layout, 20, Material.GUNPOWDER, "<a>Big ol' chunk o' Powder!", "<8>Mindcraft.", "<7>Get 2,000,000 of each powder.", p -> { hotm(p).addMithrilPowder(2_000_000); hotm(p).addGemstonePowder(2_000_000); });
         action(layout, 21, Material.EMERALD, "<a>5k Gems", "<8>Get rich quick.", "<7>Set your gem purse to 5,000.", p -> p.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.GEMS, DatapointInteger.class).setValue(5_000));
@@ -68,9 +59,14 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
         askingAction(layout, 31, Material.SUNFLOWER, "<a>\"Organically Grown\" Garden Levels!", "<7>Increase Garden Experience by a custom amount.",
                 (p, amount) -> updateGarden(p, garden -> garden.setExperience(garden.getExperience() + (long) amount)));
         action(layout, 32, Material.MAGMA_CREAM, "<6>Max Kuudra", "<8>No keys required.", "<7>Complete every Kuudra Tier once.", p -> KuudraTier.INFERNAL.addCompletion(p));
-        action(layout, 33, Material.WITHER_SKELETON_SKULL, "<c>Max Catacombs", "<8>Watch out for the Watcher.", "<7>Complete every floor and reach <c>Catacombs 50<7>.", this::maxCatacombs);
+        action(layout, 33, Material.WITHER_SKELETON_SKULL, "<c>Max Catacombs", "<8>Watch out for the Watcher.", "<7>Complete every floor and reach <c>Catacombs 50<7>.", CentauriProgress::maxCatacombs);
         action(layout, 34, Material.REDSTONE_BLOCK, "<6>Max Accessory Bag", "<8>Jacobus hates this trick.", "<7>Fill your bag with the best accessories.", CentauriAccessoryMaximizer::maximize);
         action(layout, 37, Material.OAK_SAPLING, "<2>50k HOTF Exp", "<8>The power of an axe.", "<7>Gain <2>50,000 HOTF Experience<7>.", p -> HotfService.addExperience(p, 50_000));
+        action(layout, 38, Material.PRISMARINE_SHARD, "<6>Max Attributes", "<8>Syphoned to the last drop.", "<7>Syphon every Attribute to level X.", CentauriProgress::maxAttributes);
+        action(layout, 39, Material.PLAYER_HEAD, "<d>Max Fairy Souls", "<8>Tia can take a day off.", "<7>Find and exchange every <d>Fairy Soul<7>.", CentauriProgress::maxFairySouls);
+        action(layout, 40, Material.BLAZE_ROD, "<c>Blaze Setup", "<8>Even demons fear you.", "<7>Max your profile and wear the best gear for <c>Blaze Slayer<7>.", CentauriBlazeSetup::apply);
+        action(layout, 41, Material.NETHER_STAR, "<5>Max Essence Perks", "<8>Malik, Bonnie and friends.", "<7>Unlock every perk of the Essence Shops.", EssencePerk::unlockAll);
+        action(layout, 42, Material.GOLD_INGOT, "<6>Max Bank", "<8>Your dragon will love it.", "<7>Get the best account with <6>1,000,000,000 Coins<7>.", CentauriProgress::maxBank);
         info(layout, 50, Material.OAK_SIGN, "<a>Got Suggestions?", "<7>Share Alpha Network utility ideas in our discord!");
         Components.back(layout, 48, ctx);
         Components.close(layout, 49);
@@ -90,33 +86,6 @@ public final class GUICentauriToyBox implements View<GUICentauriToyBox.State> {
             if (applied == 0) player.sendMessage("<e>That item has no supported upgrades left to apply.");
             else player.sendMessage("<a>Applied <e>{} <a>maximum item upgrades!", applied);
         });
-    }
-
-    private void maxCollections(SkyBlockPlayer player) {
-        CollectionCategories.getCategories().forEach(category -> {
-            for (var collection : category.getCollections()) player.getCollection().set(collection.type(), Integer.MAX_VALUE);
-        });
-    }
-
-    private void maxSkills(SkyBlockPlayer player) {
-        var skills = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SKILLS, DatapointSkills.class).getValue();
-        for (SkillCategories category : SkillCategories.values()) skills.setRaw(player, category, 1_000_000_000D);
-    }
-
-    private void maxSlayers(SkyBlockPlayer player) {
-        var slayers = player.getSkyblockDataHandler().get(SkyBlockDataHandler.Data.SLAYER, DatapointSlayer.class).getValue();
-        for (SlayerType type : SlayerType.values()) slayers.progress(type).setXp(Integer.MAX_VALUE);
-    }
-
-    private void maxCatacombs(SkyBlockPlayer player) {
-        var dungeons = player.getDungeonData();
-        for (CatacombsMode mode : CatacombsMode.values()) {
-            for (CatacombsFloor floor : CatacombsFloor.values()) {
-                if (floor.supports(mode)) dungeons.complete(floor, mode, DungeonClassType.BERSERK, 0, 0, 0);
-            }
-        }
-        dungeons.complete(CatacombsFloor.FLOOR_SEVEN, DungeonClassType.BERSERK, CATACOMBS_50_XP, 0);
-        player.setDungeonData(dungeons);
     }
 
     private void setRngMeters(SkyBlockPlayer player, double progress) {
